@@ -1,74 +1,55 @@
-# Bronarchitectuur (Beta Basis)
+# Bronarchitectuur
 
-Dit document definieert de minimale bronstandaard voor analyses op PolitiekCorrect.
-Doel: claims herleidbaar maken, bias verlagen en kennislacunes expliciet markeren.
+Uitwerking van de bronregels uit `methodiek.md`. Bij verschil is de methodiek leidend. Formaten: `onderzoek/README.md`.
 
-## 1) Principes
+Doel: elke claim herleidbaar en controleerbaar maken, en kennislacunes eerlijk tonen. Kwaliteit gaat boven aantal: er zijn geen minimumaantallen bronnen, omdat die opvulling uitlokken.
 
-- Gebruik primaire bronnen waar mogelijk (officiele datasets, wetten, rapporten).
-- Elke inhoudelijke claim in laag 3 moet herleidbaar zijn naar ten minste 1 bron.
-- Belangrijke claims (impact op groepen, budget, uitvoerbaarheid) moeten 2+ onafhankelijke bronnen hebben.
-- Bij conflicterende bronnen: beide tonen, verschillen benoemen, geen geforceerde conclusie.
-- Bij onvoldoende data: score `?` + kennislacune, nooit invullen op basis van gevoel.
+## 1. Principes
 
-## 2) Minimale bronmix per thema (streef: 20-40)
+- Primaire bronnen waar mogelijk: officiële statistiek, planbureaus, kamerstukken, wetten, peer-reviewed onderzoek.
+- Elke feitelijke claim heeft minstens één bronverwijzing met letterlijk citaat en vindplaats.
+- Spreken bronnen elkaar tegen: beide tonen, verschil benoemen, geen geforceerde conclusie.
+- Onvoldoende data: score `?` of soort `indicatief`, plus een kennislacune. Nooit invullen op gevoel.
+- Alleen bronnen opnemen die in dezelfde run zijn geopend.
 
-Gebruik onderstaande categorieen als baseline. De minimale aantallen zijn per thema.
+## 2. Categorieën
 
-1. Officiele statistiek (min 4)
-   - CBS StatLine, Kadaster, Eurostat, etc.
-2. Prognoses/ramingen (min 3)
-   - ABF/PBL/CPB of vergelijkbaar.
-3. Beleid en uitvoering (min 4)
-   - Ministeries, uitvoeringsagenda's, voortgangsrapportages.
-4. Financieel-economisch (min 3)
-   - Koopkracht, woonlasten, budgetimpact, rente/financiering.
-5. Toezicht/juridisch (min 2)
-   - Toezichthouders, wetgeving, jurisprudentie, uitvoerbaarheidskaders.
-6. Wetenschappelijke literatuur (min 3)
-   - Peer-reviewed studies / methodisch sterke papers.
-7. Regionale/operationele verdieping (min 3)
-   - Woondeals, regionale dashboards, gemeentelijke uitvoeringsdata.
-8. Politieke posities (geen minimum, wel volledig voor alle partijen met zetels)
-   - Verkiezingsprogramma's, CPB Keuzes in Kaart, coalitieakkoord.
-   - Alleen bron voor *wat een partij of kabinet wil*, nooit voor een feitelijke claim.
+| Categorie | Voorbeelden |
+|---|---|
+| statistiek | CBS StatLine, Eurostat, OESO, Kadaster |
+| prognose | CPB, PBL, SCP, ABF |
+| beleid | Kamerbrieven, begrotingen, uitvoeringsrapportages |
+| financieel | Koopkracht, budgetimpact, financiering |
+| juridisch | Wetten, jurisprudentie, toezichthouders, Raad van State |
+| wetenschap | Peer-reviewed studies, methodisch sterke working papers |
+| regionaal | Regionale dashboards, gemeentelijke data |
+| politieke-positie | Verkiezingsprogramma's, CPB Keuzes in Kaart, coalitieakkoord. Alleen bron voor wat iemand wil, nooit voor een feit |
 
-## 3) Kwaliteitschecks per bron
+## 3. Eén zekerheidsschaal
 
-Per bron registreer je:
+| Zekerheid | Wanneer |
+|---|---|
+| hoog | Twee of meer onafhankelijke bronnen uit verschillende categorieën die overeenstemmen, of één officiële meting van precies deze grootheid |
+| midden | Eén betrouwbare bron, of meerdere bronnen uit dezelfde categorie |
+| laag | Bronnen spreken elkaar tegen, zijn methodisch zwak, of het effect is indicatief |
 
-- Titel
-- URL
-- Publicatiedatum
-- Uitgevende instantie
-- Type (dataset, rapport, wet, beleidsbrief, paper)
-- Betrouwbaarheid (hoog/midden/laag)
-- Dekking (nationaal/regionaal/lokaal)
-- Relevante claim(s) die op deze bron steunen
-- Laatst gecontroleerd op geldigheid (datum)
+Kennislacune (`?`): geen bruikbare bron. Altijd met een registratie in `kennislacunes`.
 
-## 4) Scoringsregels voor onderbouwing
+## 4. Controle
 
-- `Robuust`: claim heeft >=2 bronnen uit verschillende categorieen.
-- `Beperkt`: claim heeft 1 bron of 2 bronnen uit dezelfde categorie.
-- `Onzeker`: bronnen spreken elkaar tegen of zijn methodisch zwak.
-- `Kennislacune`: onvoldoende bronbasis, markeer met `?`.
+1. **Bronscript** (code): haalt elke URL op en controleert of het citaat in de tekst voorkomt. Uitkomst gaat naar de toetser.
+2. **Toetser**: controleert of het citaat de claim draagt.
+3. **Maandelijks**: het bronscript draait opnieuw over gepubliceerde dossiers; kapotte of gewijzigde bronnen worden gemeld.
 
-## 5) Publicatie-eisen voor Laag 3 (beta)
+## 5. Publicatie-eisen laag 3
 
-Een thema mag pas "volledige onderbouwing (basis)" tonen als:
+Een subthema wordt pas gepubliceerd als:
 
-- Minimaal 20 bronnen zijn opgenomen;
-- Elke geanalyseerde maatregel ten minste 3 bronverwijzingen heeft;
-- Alle `?`-scores een expliciete kennislacune-notitie hebben;
-- Minstens 1 bron per categorie 1 t/m 5 aanwezig is.
+- kader en dossier `status: goedgekeurd` hebben;
+- het bronscript geen onopgeloste fouten meldt;
+- elke `?` en elk indicatief effect een kennislacune of toelichting heeft;
+- elke maatregel kosten, dekking en de vier checks heeft.
 
-## 6) Workflow voor agents
+## 6. Historie
 
-Zie `docs/methodiek.md` hoofdstuk 7 en `onderzoek/README.md`. Oorspronkelijke opzet:
-
-1. Broninventarisatie per subthema (ruwe lijst).
-2. Deduplicatie en kwaliteitslabeling.
-3. Claim-to-source mapping.
-4. Kennislacunes automatisch afleiden.
-5. Maandelijkse link-check en datum-refresh.
+`woningbeleid-bronnen-template.md` is de bronlijst van v0.1 en dient alleen als startpunt voor het Wonen-kader. `actuele-beleidsmonitor.md` is een ontwerp voor een latere fase.

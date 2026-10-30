@@ -129,6 +129,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   // Samenvatten over runs: groepseffecten (mediaan), juridische strijdigheid (meerderheid, gelijk = strijdig),
   // conflicten (vereniging), overlap (hoogste factor), neveneffecten (mediaan per doel).
   const groepNetto = new Map<string, Map<string, number>>();
+  const inkomenLaag = new Map<string, number>();
   const strijdig = new Set<string>();
   const conflicten = new Set<string>();
   const overlap = new Map<string, number>();
@@ -145,6 +146,10 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       perGroep.set(g.id, mediaan(vals));
     }
     groepNetto.set(id, perGroep);
+    inkomenLaag.set(
+      id,
+      mediaan(runs.map((r) => SCORE_WAARDE[r.maatregelen.find((m) => m.id === id)?.inkomenseffecten?.laag ?? "0"]))
+    );
 
     const oordelen = runs.map((r) => r.maatregelen.find((m) => m.id === id)?.toetsen.juridisch);
     if (oordelen.filter((o) => o === "strijdig").length * 2 >= oordelen.length) strijdig.add(id);
@@ -271,6 +276,11 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
           if (conflicten.has(sleutel(set[a], set[b]))) return `conflict: ${set[a]} en ${set[b]}`;
       const kwetsbaar = groepsVerschil(set).find((g) => g.netto <= -2 && groepen.find((x) => x.id === g.groep)?.kwetsbaar);
       if (kwetsbaar) return `kwetsbare groep ${kwetsbaar.groep} gaat er sterk op achteruit`;
+      // Methodiek H11.13: de laagste inkomensgroep geldt altijd als kwetsbaar.
+      let laag = 0;
+      for (const id of set) if (!huidig.has(id)) laag += inkomenLaag.get(id)!;
+      for (const id of huidigLijst) if (!set.includes(id)) laag -= inkomenLaag.get(id)!;
+      if (laag <= -2) return "laagste inkomensgroep gaat er sterk op achteruit";
       return null;
     })();
     if (reden) uitgesloten.push({ maatregelIds: set, reden });

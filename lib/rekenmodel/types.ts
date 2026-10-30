@@ -81,6 +81,7 @@ export interface ScoringMaatregel {
   overlapMet?: { maatregel: string; subdoel: string; factor: number }[];
   conflicteertMet?: string[];
   groepseffecten: { groep: string; score: Score }[];
+  inkomenseffecten?: { laag: Score; midden: Score; hoog: Score };
   neveneffecten?: { uitkomstdoel: string; score: number }[];
   checks?: {
     klimaat?: { score: number };

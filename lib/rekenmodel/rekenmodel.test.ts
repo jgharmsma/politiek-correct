@@ -168,6 +168,19 @@ test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstell
   assert.deepEqual([...r.voorstel.toegevoegd].sort(), ["kwetsbaar", "vangnet"]);
 });
 
+test("de laagste inkomensgroep geldt altijd als kwetsbaar", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "regressief", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("regressief", 30, { inkomenseffecten: { laag: "--", midden: "+", hoog: "++" } })]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.toegevoegd, []);
+  assert.ok(r.uitgesloten.some((u) => u.reden.includes("laagste inkomensgroep")));
+});
+
 test("overlap voorkomt dubbeltelling", () => {
   const maatregelen: DossierMaatregel[] = [
     { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },

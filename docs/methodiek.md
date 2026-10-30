@@ -310,6 +310,7 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 8. Het pakket wordt gekozen op een voorzichtige schatting (20e percentiel), wat bewezen maatregelen voortrekt boven veelbelovende maar onbewezen maatregelen.
 9. Kwetsbaarheid, klimaat, vrijheid en regeldruk, en houdbaarheid zijn verplichte checks met gelijk gewicht.
 10. *(v1.2-concept, nog vast te stellen)* De prijs van geld: € 500 extra netto last per huishouden per jaar kost 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
+11. *(v1.2-concept, nog vast te stellen)* De laagste inkomensgroep geldt altijd als kwetsbaar voor de harde regel dat een kwetsbare groep er niet sterk op achteruit mag gaan.
 
 ## 10. Presentatie
 
@@ -323,7 +324,7 @@ Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger ge
 
 ## 11. Uitwerking in het rekenmodel (v1.2-concept)
 
-Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volgen uit H4 en H6; alleen punt 1 is een nieuwe waardekeuze (H9.10).
+Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volgen uit H4 en H6; nieuwe waardekeuzes zijn punt 1 (H9.10) en punt 13 (H9.11).
 
 1. **Kosten-subdoel:** de score is 50 bij de kosten van het huidige beleid en daalt (of stijgt) met 50 punten per € 500 extra (of minder) netto last per huishouden per jaar, begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze, niet in de getoonde themascore; de kosten worden naast de score getoond ("kost € x per huishouden per jaar").
 2. **Voorzichtige keuze:** het model kiest het pakket met het hoogste 20e percentiel van de *verbetering ten opzichte van huidig beleid* (dezelfde trekkingen voor beide). Huidig beleid heeft per definitie verbetering 0, dus het AI-voorstel wijkt alleen af als het met 80% zekerheid beter is.
@@ -335,6 +336,10 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 8. **Zoeken:** tot 10 maatregelen worden alle combinaties doorgerekend; daarboven alleen de vooraf samengestelde pakketten plus huidig beleid.
 9. **Gelijke stand:** bij gelijke voorzichtige verbetering wint het goedkoopste pakket. Zekerheid en uitvoerbaarheid als eerdere beslisregels (H6.2) volgen in een latere versie.
 10. **Begrotingsoverzicht over thema's:** volgt zodra er meer dan één thema is doorgerekend.
+11. **Startpunt standaardtrend:** de trend loopt vanaf de laatste meting, met de helling van een lineaire fit over de laatste 10 meetjaren.
+12. **Reeksbreuk:** heeft een reeks binnen de laatste 10 jaar een breuk (definitie of indeling gewijzigd), dan telt alleen de periode na de breuk. Zijn dat minder dan 5 meetjaren, dan is de basislijn "geen verandering" met als band de laatste waarde tot de trend sinds de breuk.
+13. **Kwetsbaarheid:** de grens "niet-veel-maar-toereikend" (5.4) wordt niet meer gepubliceerd en is vervangen door de CBS-armoedegrens. Een groep is kwetsbaar als meer dan de helft onder die grens valt, of per definitie zonder buffer is. Omdat een indeling naar bijvoorbeeld woonsituatie lage inkomens over groepen verspreidt, geldt harde regel 6.2.1 daarnaast **altijd voor de laagste inkomensgroep** (inkomenseffect "laag").
+14. **Vrijheid-indicatoren:** een indicator die regulering meet (zoals het aandeel gereguleerde huurwoningen) heeft een politiek omstreden richting en is dus `context` (4.2). D5 telt dan mee via de verplichte vrijheidscheck als neveneffect. Een vrijheid-indicator telt alleen als de richting breed gedragen is, zoals administratieve lasten bij gelijk doelbereik.
 
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
@@ -345,4 +350,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 0.1 | 2026-03 | Werkdocument `project-plan.txt` |
 | 1.0-concept | 2026-10-30 | Doelen en thema's herzien, doelbereikscore, groepen als mensen, dekking verplicht, pakketkeuze in code, biaswaarborgen |
 | 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
-| 1.2-concept | 2026-10-30 | Uitwerking rekenmodel (H11) en waardekeuze prijs van geld (H9.10), nog vast te stellen door de eigenaar |
+| 1.2-concept | 2026-10-31 | Uitwerking rekenmodel (H11), waardekeuzes prijs van geld (H9.10) en laagste inkomensgroep altijd kwetsbaar (H9.11), regels voor trend, reeksbreuk en vrijheid-indicatoren; nog vast te stellen door de eigenaar |

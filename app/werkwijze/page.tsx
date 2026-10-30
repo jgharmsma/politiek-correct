@@ -44,7 +44,7 @@ const ROLLEN: Rol[] = [
     wie: "AI",
     model: "Claude Opus (Anthropic)",
     doet:
-      "Heeft de methodiek onafhankelijk beoordeeld voordat die werd vastgesteld. Daardoor zijn onder meer kosten, Europese vergelijking en de gevoeligheidsanalyse toegevoegd.",
+      "Beoordeelt de methodiek kritisch voordat die wordt vastgesteld, en zoekt naar zwakke plekken en ingebouwde politieke voorkeuren.",
   },
   {
     naam: "Bronscript",

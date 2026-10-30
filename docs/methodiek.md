@@ -1,0 +1,329 @@
+# Methodiek PolitiekCorrect (v1.1-concept)
+
+Status: concept, opgesteld door de hoofdagent op 2026-10-30 en verbeterd na een onafhankelijke architectuurreview. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+
+Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
+
+## 0. Uitgangspunt
+
+PolitiekCorrect laat zien hoe een AI, zonder achterban of electoraal belang, per beleidsthema tot het best verdedigbare beleid komt, en hoe dat zich verhoudt tot het huidige beleid.
+
+Een volledig waardevrije analyse bestaat niet. Wie doelen kiest, groepen afbakent of gewichten zet, maakt waardekeuzes. PolitiekCorrect doet niet alsof die keuzes er niet zijn. Het:
+
+1. verankert ze zo veel mogelijk in bestaande, breed geaccepteerde kaders (CBS Monitor Brede Welvaart, Europese vergelijking, wettelijke normen);
+2. kiest waar dat niet kan de meest neutrale standaard (gelijke gewichten, elke persoon telt even zwaar);
+3. benoemt alle overige keuzes in hoofdstuk 9 en rekent na of de uitkomst ervan afhangt (gevoeligheidsanalyse).
+
+Ook de AI zelf kan een bias uit trainingsdata hebben. Hoofdstuk 8 beschrijft de maatregelen daartegen. Waar de agents tekortschieten, controleert code en niet een andere agent.
+
+## 1. Opbouw in één oogopslag
+
+```
+Uitkomstdoelen (8, universeel)          wat beleid uiteindelijk moet opleveren
+  └─ Thema (14)                         beleidsterrein, bijv. Wonen
+       └─ Subthema (3-6 per thema)      bijv. Betaalbaarheid huur
+            ├─ Subdoelen (2-5)          meetbaar: indicator + schaal + bron
+            ├─ Huidig beleid            wat het kabinet nu doet en heeft aangekondigd
+            ├─ Kandidaatmaatregelen     uit alle partijprogramma's, adviesorganen en buitenland
+            └─ AI-voorstel              beste pakket volgens het rekenmodel en de harde regels
+```
+
+## 2. Uitkomstdoelen
+
+Verankerd in de CBS Monitor Brede Welvaart (dimensies "hier en nu", "later" en "elders"), aangevuld met rechtsstaat en vrijheid. Zonder die laatste neigt een analysekader structureel naar overheidsingrijpen als oplossing.
+
+| # | Uitkomstdoel | Omvat |
+|---|---|---|
+| D1 | Bestaanszekerheid en welvaart | Inkomen, koopkracht, werk, vermogen, vaste lasten en belastingdruk |
+| D2 | Gezondheid en welbevinden | Fysieke en mentale gezondheid, levensvoldoening |
+| D3 | Veiligheid | Fysieke, sociale, digitale en nationale veiligheid |
+| D4 | Gelijke kansen | Toegang tot onderwijs, zorg, wonen en werk, ongeacht achtergrond |
+| D5 | Vrijheid en rechtsstaat | Grondrechten, rechtszekerheid, eigendom, keuzevrijheid, regeldruk, onderwijsvrijheid |
+| D6 | Sociale samenhang en vertrouwen | Vertrouwen in elkaar en in instituties, democratische en nationale zeggenschap, identiteit en gemeenschap |
+| D7 | Leefomgeving, natuur en klimaat | Milieu, biodiversiteit, klimaat, ruimtelijke kwaliteit |
+| D8 | Houdbaarheid voor later | Overheidsfinanciën, schulden, doelmatigheid van de overheid, klimaatlasten en kapitaal voor volgende generaties |
+
+Het effect op andere landen ("elders") is geen apart doel, maar wordt per maatregel benoemd als het relevant is.
+
+**Ten opzichte van v0.1:** "Uitvoerbaarheid" en "Transparantie" zijn geen uitkomsten voor burgers. Uitvoerbaarheid is een toets per maatregel (5.5). Transparantie is een werkprincipe van het platform en valt voor de overheid onder D6. Veiligheid, vrijheid en rechtsstaat, sociale samenhang en doelmatigheid van de overheid ontbraken en zijn toegevoegd.
+
+## 3. Thema's
+
+De lijst dekt de hele rijksbegroting: elk begrotingshoofdstuk valt onder minstens één thema. Zo kan niemand een thema weglaten omdat het onwelgevallig is.
+
+| # | Thema | Subthema's (startpunt, de onderzoeker mag aanvullen) |
+|---|---|---|
+| 1 | Wonen | Betaalbaarheid huur, woningbouw en aanbod, koopmarkt en starters, grond en ruimte, verduurzaming woningvoorraad, dakloosheid en sociale huur |
+| 2 | Bestaanszekerheid en sociale zekerheid | Minimuminkomen en armoede, toeslagenstelsel, schulden, arbeidsongeschiktheid, AOW en ouderen |
+| 3 | Economie, werk en belastingen | Belastingstelsel en lastendruk, arbeidsmarkt en flexwerk, ondernemerschap en regeldruk, pensioenen, concurrentiepositie |
+| 4 | Zorg | Toegankelijkheid en wachttijden, kosten en eigen risico, ggz, ouderenzorg, preventie |
+| 5 | Onderwijs, cultuur en media | Kansengelijkheid, lerarentekort, basisvaardigheden, onderwijsvrijheid en stelsel, mbo en hoger onderwijs, cultuur en publieke omroep |
+| 6 | Jeugd en gezin | Jeugdzorg, kinderopvang, kindregelingen, armoede onder kinderen |
+| 7 | Klimaat en energie | Energietransitie, netcongestie, CO2-reductie, klimaatadaptatie, energierekening |
+| 8 | Landbouw, stikstof en natuur | Stikstof en vergunningen, toekomst van boeren, natuurherstel, water en bodem |
+| 9 | Mobiliteit en infrastructuur | Openbaar vervoer, wegen en files, bereikbaarheid regio, onderhoud infrastructuur |
+| 10 | Veiligheid en justitie | Criminaliteit en ondermijning, politiecapaciteit, rechtspraak en straffen, cyberveiligheid |
+| 11 | Migratie en integratie | Asiel en opvang, arbeidsmigratie, inburgering en samenleven, terugkeer |
+| 12 | Europa, defensie en buitenland | Defensie, EU-bevoegdheden en nationale zeggenschap, EU-afdracht en baten, handel, ontwikkelingssamenwerking |
+| 13 | Digitalisering en privacy | Digitale overheid, privacy en datagebruik, AI en algoritmes, digitale weerbaarheid |
+| 14 | Democratie, bestuur en rechtsstaat | Vertrouwen en uitvoering, omvang en doelmatigheid van de overheid, decentralisatie, grondrechten en discriminatie, herstel toeslagenaffaire, transparantie en lobby |
+
+**Ten opzichte van v0.1:** "Stikstof en natuur" stond twee keer en is samengevoegd met landbouw, dat ontbrak. Toegevoegd: Bestaanszekerheid, Jeugd en gezin, Mobiliteit, Defensie, Digitalisering, cultuur en media, en onderwerpen die in v0.1 eenzijdig ontbraken (lastendruk, regeldruk, omvang van de overheid, onderwijsvrijheid, nationale zeggenschap).
+
+**Volgorde van uitwerking:** eerst krijgen alle thema's een kader (hoofdstuk 7). Daarna volgen de dossiers in volgorde van de hoogste som van (a) beschikbaarheid van data en (b) afstand tot de Europese top. Wonen is als pilot al gestart en wordt eerst gebruikt om de methode te testen.
+
+## 4. Subdoelen en de score
+
+### 4.1 Subdoel
+
+Elk subthema heeft 2 tot 5 subdoelen. Een subdoel is altijd meetbaar:
+
+| Veld | Voorbeeld |
+|---|---|
+| Omschrijving | Huishoudens met een laag inkomen kunnen hun huur betalen |
+| Indicator | Aandeel huurders in het laagste inkomenskwintiel met een woonquote boven 40% |
+| Huidige waarde + peiljaar + bron | x% (2024, CBS WoON) |
+| Schaal: 0 en 100 | zie 4.2 |
+| Politiek doel (markering) | bijv. kabinetsdoel of wettelijke norm, als markering op de schaal |
+| Richting (hoger of lager is beter) + onderbouwing | zie 4.2 |
+| Dient uitkomstdoel(en) | D1, D4 |
+
+Elk subthema heeft verplicht deze **symmetrische set**, zodat geen soort effect structureel buiten beeld blijft:
+
+- minstens één **verdelingsindicator** (positie van lage inkomens of een kwetsbare groep);
+- een **kostenindicator**: netto budgettaire last per huishouden, die voor ieder subthema hetzelfde wordt berekend (4.4);
+- een **vrijheid- en regeldrukindicator** zodra een kandidaatmaatregel gebod, verbod, vergunningplicht of prijsregulering bevat.
+
+### 4.2 Schaal
+
+De schaal is in alle thema's gelijk, zodat themascores vergelijkbaar zijn:
+
+- **100** = het niveau van de best presterende Europese landen: het 90e percentiel van de EU-27-waarden in het meest recente jaar.
+- **0** = het 10e percentiel van de EU-27-waarden.
+- Ontbreekt Europese data, dan geldt de Nederlandse reeks over de laatste 25 jaar (P90 en P10), en wordt de indicator gemarkeerd als "alleen Nederlandse vergelijking".
+
+Het **politieke doel** (wettelijke norm, kabinetsdoel) is geen 100, maar wordt als markering op de schaal getoond. Zo is zichtbaar of de politiek zelf hoger of lager mikt dan de Europese top.
+
+**Richting:** dat een hogere of lagere waarde beter is, moet volgen uit wet, parlement of brede wetenschappelijke consensus. Is de richting zelf politiek omstreden (bijvoorbeeld de hoogte van migratie, defensie-uitgaven of belastingdruk), dan wordt het geen doelbereik-indicator maar een **context-indicator**. Die wordt getoond, maar telt niet mee in de score, en de keuze wordt in hoofdstuk 9 benoemd.
+
+Schaal, richting en subdoelen worden **bevroren** bij goedkeuring van het kader. Een wijziging vraagt een nieuwe kaderversie.
+
+### 4.3 Score
+
+```
+score indicator  = (waarde - P10) / (P90 - P10) x 100, begrensd op 0 en 100
+                   (omgekeerd als lager beter is)
+subthemascore    = gemiddelde van de subdoelen (gelijke gewichten)
+themascore       = gemiddelde van de subthema's (gelijke gewichten)
+```
+
+Elke score bestaat in drie varianten, en het rekenmodel berekent ze alle drie op dezelfde manier:
+
+| Score | Betekenis |
+|---|---|
+| **Nu** | Meest recente meting |
+| **Huidig beleid** | Verwachting op de horizonjaren als het huidige beleid doorloopt |
+| **AI-voorstel** | Verwachting op de horizonjaren met het AI-pakket |
+
+**Horizonjaren:** 2030 en 2035. De gepubliceerde score is het gemiddelde van beide, zodat maatregelen die later werken (woningbouw, onderwijs, defensie) niet structureel achterblijven.
+
+**Basislijn huidig beleid:** de officiële prognose van een planbureau of ABF als die bestaat; anders de standaardtrend: lineair over de laatste 10 meetjaren, met als band "geen verandering" tot "trend x 1,5".
+
+**Hetzelfde model voor beide scenario's:** het AI-voorstel wordt berekend als `basislijn - effecten van huidige maatregelen die het pakket schrapt + effecten van maatregelen die het pakket toevoegt`. Alle effecten komen uit dezelfde blinde scoring (8.3). Zo heeft geen van beide scenario's een andere, gunstigere schattingsmethode.
+
+**Onzekerheid:** het rekenmodel trekt per effect waarden uit zijn bandbreedte (seeded Monte Carlo) en publiceert per score het midden en een 80%-band, bijvoorbeeld "42 (36-49)". Overlappen de banden van huidig beleid en AI-voorstel, dan is de uitkomst **"verschil niet aantoonbaar"**.
+
+Er wordt geen score gepubliceerd zonder goedgekeurd kader. Een thema zonder kader toont "Nog niet geanalyseerd".
+
+### 4.4 Kosten
+
+Elke maatregel heeft kosten met bandbreedte (miljoen euro per jaar, structureel) en een dekking. Kosten tellen op twee manieren mee:
+
+1. via de kostenindicator van het subthema (netto budgettaire last per huishouden);
+2. via de groeps- en inkomenseffecten van de dekking (wie betaalt).
+
+Een maatregel zonder eigen dekking wordt doorgerekend met **twee standaarddekkingen**: (a) generieke lastenverzwaring naar draagkracht en (b) generieke uitgavenverlaging. Verandert de pakketkeuze tussen die twee, dan meldt het rekenmodel dat de keuze afhangt van de dekking.
+
+Het rekenmodel maakt een **begrotingsoverzicht over alle thema's heen**: de som van kosten en dekkingen van alle AI-voorstellen. Dat overzicht staat op de site.
+
+## 5. Maatregelen beoordelen
+
+### 5.1 Kandidaatmaatregelen
+
+Per subthema worden **alle** serieuze opties verzameld:
+
+- het huidige beleid en aangekondigde maatregelen van het kabinet;
+- voorstellen uit de verkiezingsprogramma's van alle partijen met zetels in de Tweede Kamer (bron: programma's en CPB Keuzes in Kaart);
+- adviezen van planbureaus, adviesraden en toezichthouders;
+- aanpakken die in vergelijkbare landen aantoonbaar werken of falen.
+
+De lijst moet minstens één optie bevatten in elk kwadrant van twee assen: **markt versus overheid** en **behoudend versus vernieuwend**. Ontbreekt een kwadrant terwijl er serieuze voorstellen bestaan, dan keurt de toetser af.
+
+### 5.2 Neutraal sjabloon
+
+Voordat er gescoord wordt, herschrijft de hoofdagent elke maatregel in een vast sjabloon zonder partijtaal: **instrument, doelgroep, omvang, kosten, looptijd**. Bijvoorbeeld: niet "huurbevriezing om huurders te beschermen" maar "wettelijk maximum op de jaarlijkse huurverhoging van 0% voor huurwoningen in het middensegment, looptijd 3 jaar".
+
+### 5.3 Effect per maatregel
+
+Elk effect geldt ten opzichte van **dezelfde situatie zonder deze maatregel**. Per maatregel:
+
+1. **Effect op elke subdoel-indicator**, in de eenheid van de indicator (niet in scorepunten), voor 2030 en 2035, van een van drie soorten:
+   - `direct-gemeten`: de bron meet dit effect op deze indicator;
+   - `afgeleid`: berekend uit een bronparameter (bijv. een elasticiteit) met een vastgelegde afleiding (parameter, aannames, formule). Het rekenmodel voert de formule uit;
+   - `indicatief`: alleen richting en grootteklasse. De klassen zijn klein, middel en groot, uitgedrukt als 2, 5 en 10% van de schaal (P90 - P10). De band is altijd 0 tot 2x de klasse.
+2. **Overlap** met andere maatregelen op dezelfde indicator: welk deel van het effect verdwijnt als beide worden ingevoerd (factor 0-1). Daarnaast **conflicten**: maatregelen die niet samen kunnen.
+3. **Groepseffecten** (5.4) op de schaal ++ / + / 0 / - / -- / ?, inclusief de lasten van de dekking.
+4. **Incidentie**: kosten of baten bij organisaties (corporaties, verhuurders, bedrijven, pensioenfondsen, gemeenten) worden vertaald naar de mensen bij wie ze uiteindelijk terechtkomen (huurders, eigenaren, werknemers, pensioendeelnemers, belastingbetalers), met bron.
+5. **Neveneffecten** op uitkomstdoelen buiten de subdoelen, op de schaal -2 tot +2.
+6. **Zekerheid**: hoog, midden of laag (zie `bronarchitectuur.md`).
+
+### 5.4 Bevolkingsgroepen
+
+Groepen zijn mensen, geen organisaties. Gemeenten, de rijksoverheid, corporaties en bedrijven zijn **betrokken partijen**: hun positie wordt beschreven, maar telt alleen mee via incidentie (5.3 punt 4). Natuur valt onder D7 en toekomstige generaties onder D8.
+
+Per thema kiest de kaderfase een **indeling waarin iedere inwoner in precies één groep valt**, met de omvang uit CBS-data. Voorbeeld Wonen: huurders sociale huur, huurders vrije sector, particuliere verhuurders, eigenaar-bewoners, inwonende woningzoekenden, dak- en thuislozen. Daarnaast wordt elke maatregel uitgesplitst naar **inkomen** (laag / midden / hoog), zodat zichtbaar is wie betaalt.
+
+Een groep is **kwetsbaar** als meer dan de helft van de leden onder de CBS-grens "niet-veel-maar-toereikend" valt, of als de groep per definitie zonder buffer is (bijv. dakloos). Geen eigen oordeel van de onderzoeker.
+
+**Netto groepseffect van een pakket:** tel de waarden op (++ = 2, + = 1, 0 = 0, - = -1, -- = -2, inclusief dekking) en begrens op -2 tot +2. `?` telt als 0 en wordt als lacune getoond.
+
+**Breedte:** elke persoon telt even zwaar. Het rekenmodel toont welk deel van de bevolking er netto op vooruit- en achteruitgaat: "Voor 61% van de inwoners positief, voor 9% negatief."
+
+### 5.5 Toetsen en verplichte checks
+
+| Toets | Waarden |
+|---|---|
+| Uitvoerbaarheid | Hoog / Midden / Laag (capaciteit, uitvoeringsorganisaties, tijd) |
+| Juridische houdbaarheid | Past binnen huidige wet / vraagt wetswijziging / strijdig met Grondwet, EU-recht of verdragen |
+| Tijdshorizon | Effect binnen 2 jaar / 2-10 jaar / later dan 10 jaar |
+
+Vier **verplichte checks**, gelijk behandeld: elke check wordt per maatregel ingevuld en getoond, en telt via de neveneffecten mee.
+
+| Check | Vraag |
+|---|---|
+| Kwetsbaarheid | Treft het mensen met weinig buffer onevenredig? |
+| Klimaat (D7) | Effect op uitstoot en klimaatrisico? |
+| Vrijheid en regeldruk (D5) | Nieuwe geboden, verboden, vergunningplichten of administratieve lasten? |
+| Houdbaarheid (D8) | Effect op staatsschuld en lasten voor latere generaties? |
+
+## 6. Het AI-voorstel
+
+### 6.1 Pakketwaarde
+
+Het rekenmodel beoordeelt elk mogelijk pakket (combinatie van maatregelen plus dekking) op:
+
+```
+pakketwaarde = conservatieve subthemascore van het pakket
+             + neveneffecten (per stap op de schaal -2..+2: 2% van de schaal, behandeld als indicatief)
+```
+
+De **conservatieve schatting** is het 20e percentiel van de Monte Carlo-uitkomst, niet het midden. Daarmee winnen maatregelen met bewijs van maatregelen zonder bewijs, en wordt ruis niet als winst gekozen.
+
+Zijn er meer dan 20 kandidaatmaatregelen, dan stelt de onderzoeker vooraf 5 tot 10 samenhangende pakketten samen, die de toetser op volledigheid controleert.
+
+### 6.2 Harde regels
+
+1. Geen kwetsbare groep gaat er netto op -2 op achteruit, tenzij het pakket een vangnet bevat dat dat herstelt.
+2. Geen strijdigheid met Grondwet, EU-recht of verdragen. Een maatregel die een wetswijziging vraagt mag, maar wordt zo gemarkeerd.
+3. Kosten zijn gedekt binnen het pakket.
+4. Maatregelen in het pakket conflicteren niet.
+
+Bij gelijke waarde wint achtereenvolgens: hogere zekerheid, hogere uitvoerbaarheid, lagere kosten.
+
+### 6.3 Gevoeligheidsanalyse
+
+Het rekenmodel herhaalt de keuze met:
+
+- de alternatieve standaarddekking (4.4);
+- een schaal op basis van P25-P75 in plaats van P10-P90;
+- elk subdoel één keer weggelaten.
+
+Wint steeds hetzelfde pakket, dan heet het voorstel **robuust**. Wisselt de winnaar, dan publiceert de site geen winnaar maar "de keuze hangt af van ..." met de opties.
+
+### 6.4 Advies en vergelijking
+
+De hoofdagent schrijft het advies in gewone taal: wat verandert er, wie gaat erop vooruit, wie levert in en waarom dit volgens deze methode de best verdedigbare keuze is. Een compromis is een geldige uitkomst. Is de onzekerheid te groot om te kiezen, dan is dat het advies.
+
+Per subthema staan huidig beleid en AI-voorstel naast elkaar, met de verschillen per maatregel en per groep. In v1 wordt alleen met het huidige kabinetsbeleid vergeleken, niet met individuele partijen, zodat de site geen stemhulp wordt.
+
+## 7. Werkproces
+
+| Rol | Wie | Doet |
+|---|---|---|
+| Eigenaar | Mens | Stelt de methodiek en de waardekeuzes (hoofdstuk 9) één keer formeel vast. Start daarna runs. Kiest geen uitkomsten, scores of maatregelen. |
+| Onderzoeker | Subagent `pc-onderzoeker` | Kader per thema, inventaris en blinde scoring per subthema, met bronnen |
+| Toetser | Subagent `pc-toetser` | Onafhankelijke controle van kader, dossier en publiekstekst |
+| Bronscript | Code (`scripts/bronnencheck`) | Haalt elke URL op en controleert of het geciteerde fragment in de bron staat |
+| Rekenmodel | Code (`lib/rekenmodel/`) | Alle scores, banden, pakketkeuze, gevoeligheid en begrotingsoverzicht |
+| Hoofdagent | Claude in dit project | Regie, neutraal sjabloon, rekenmodel draaien, advies schrijven, website bijwerken |
+
+Stappen per thema:
+
+1. **Kader**: subthema's, subdoelen, schalen, richting, groepsindeling. Bronscript, daarna toetser. Na het kader is de score "Nu" bekend.
+2. **Inventaris per subthema**: huidig beleid, kandidaatmaatregelen, feiten, kosten, steelman.
+3. **Neutraal sjabloon**: hoofdagent herschrijft de maatregelen zonder herkomst en partijtaal.
+4. **Blind scoren**: drie onafhankelijke scoringsruns plus één spiegelrun (8.4). De spreiding tussen runs telt mee als extra onzekerheid.
+5. **Toetsen**: bronscript, daarna toetser. Maximaal twee herstelrondes. Na twee afgekeurde rondes wordt het subthema **niet gepubliceerd**, met de reden op de site.
+6. **Rekenen**: rekenmodel.
+7. **Publiekstekst**: hoofdagent schrijft laag 1 en 2; toetser controleert die op taal en op trouw aan de data.
+8. **Publicatie**: laag 3 met dossier, bronnen, toetsrapporten, berekening, gevoeligheid en peildatum.
+
+Opslag en formaat: zie `onderzoek/README.md`.
+
+## 8. Waarborgen tegen bias
+
+### 8.1 Scheiding van taken
+De onderzoeker beoordeelt niet zijn eigen werk. Een aparte toetser moet elk kader, dossier en publiekstekst goedkeuren.
+
+### 8.2 Steelman per stroming
+Elke inventaris beschrijft het sterkste argument van elk van deze stromingen, in termen die aanhangers zelf herkennen: sociaaldemocratisch/socialistisch, groen, sociaal-liberaal, christendemocratisch, conservatief-liberaal en nationaal-conservatief. Een stroming zonder standpunt op het subthema wordt zo vermeld.
+
+### 8.3 Blind scoren
+Inventariseren en scoren zijn aparte agentruns. De scorende run krijgt de maatregelen in het neutrale sjabloon, zonder herkomst en zonder vermelding of iets huidig beleid is. Herkomst wordt pas na het scoren teruggezet. Dit is geen garantie: het model kan bekende maatregelen herkennen. Daarom zijn er ook meerdere runs en een spiegeltoets.
+
+### 8.4 Spiegeltoets
+Per dossier worden minstens twee maatregelen met een tegengestelde politieke kleur opnieuw gescoord in een formulering met de omgekeerde politieke codering. Het verschil met de oorspronkelijke score wordt gemeten. Een systematisch verschil telt mee als onzekerheid en wordt in het toetsrapport benoemd.
+
+### 8.5 Rekenen en controleren in code
+Scores, afleidingen en de bronnencontrole draaien in code, niet in een agent. Elke score op de site is reproduceerbaar uit het dossier. Per scoringsrun worden model, datum en een hash van de instructies vastgelegd.
+
+### 8.6 Taal
+Geen woorden die een oordeel inbouwen ("eerlijk", "onrechtvaardig", "falend") tenzij gedefinieerd. Effecten worden beschreven, niet gekwalificeerd. Op laag 1 en 2 geen jargon: "doelbereik", "percentiel" en "verdelingsindicator" komen alleen in laag 3 voor.
+
+### 8.7 Openheid
+De methodiek, de agentinstructies, alle dossiers en toetsrapporten zijn openbaar in laag 3.
+
+### 8.8 Eén modelfamilie
+Onderzoeker en toetser draaien op hetzelfde soort model, dus hun fouten kunnen samenhangen. Daarom wegen de mechanische controles (bronscript, meerdere runs, spiegeltoets, gevoeligheidsanalyse) zwaarder dan het oordeel van de toetser. Een tweede scorer van een andere modelfamilie is een gewenste uitbreiding.
+
+## 9. Waardekeuzes (expliciet)
+
+Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien waar de uitkomst van afhangt:
+
+1. De uitkomstdoelen volgen de Brede Welvaart, aangevuld met vrijheid en rechtsstaat.
+2. De meetlat is de Europese top (P90 van de EU-27), niet het politieke doel. Het politieke doel wordt wel getoond.
+3. Subdoelen en subthema's wegen gelijk.
+4. Elke persoon weegt even zwaar. Bescherming van kwetsbare groepen loopt via een harde regel, niet via een gewicht.
+5. Indicatoren waarvan de gewenste richting politiek omstreden is, tellen niet mee in de score.
+6. Ontbrekende dekking wordt doorgerekend met zowel lastenverzwaring als uitgavenverlaging.
+7. Horizon 2030 en 2035, gelijk gewogen.
+8. Het pakket wordt gekozen op een voorzichtige schatting (20e percentiel), wat bewezen maatregelen voortrekt boven veelbelovende maar onbewezen maatregelen.
+9. Kwetsbaarheid, klimaat, vrijheid en regeldruk, en houdbaarheid zijn verplichte checks met gelijk gewicht.
+
+## 10. Presentatie
+
+| Laag | Toont |
+|---|---|
+| 1. Eén oogopslag | Per thema een woordlabel en kleur ("ver onder Europese top", "rond het midden", "bij de Europese top"), met het getal en de band. Daarnaast: "AI-voorstel waarschijnlijk beter", "verschil onzeker" of "keuze hangt af van ...", plus in één regel wie er het meest op vooruitgaat en wie inlevert. |
+| 2. Vertel me meer | Per subthema in gewone taal: de echte cijfers in hun eigen eenheid ("x% van de huurders met een laag inkomen betaalt meer dan 40% aan huur"), het politieke doel, wat het kabinet doet, wat de AI voorstelt, wie wint en wie inlevert, en de kosten. |
+| 3. Volledige onderbouwing | Dossier, bronnen met citaten, berekening, gevoeligheidsanalyse, toetsrapporten, kennislacunes, waardekeuzes, begrotingsoverzicht en peildatum. Te downloaden. |
+
+Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger gepresenteerd.
+
+## Versiebeheer
+
+| Versie | Datum | Wijziging |
+|---|---|---|
+| 0.1 | 2026-03 | Werkdocument `project-plan.txt` |
+| 1.0-concept | 2026-10-30 | Doelen en thema's herzien, doelbereikscore, groepen als mensen, dekking verplicht, pakketkeuze in code, biaswaarborgen |
+| 1.1-concept | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |

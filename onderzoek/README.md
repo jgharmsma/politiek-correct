@@ -1,0 +1,211 @@
+# Onderzoek
+
+Hier staan alle onderzoeksresultaten. De website leest zijn data uit deze map; niets op de site wordt met de hand ingevuld. Methode: `../docs/methodiek.md` (leidend). Bronregels: `../docs/bronarchitectuur.md`.
+
+## Mappen
+
+```
+onderzoek/
+  <thema-slug>/
+    bronnen.json          bronregister van het thema (ID's <AFK>-nnn)
+    kader.json            subthema's, subdoelen, schalen, richting, groepsindeling
+    kader.md              leesbare toelichting en redenering
+    kader.toets.md        toetsrapport
+    <subthema-slug>/
+      inventaris.json     huidig beleid, kandidaatmaatregelen met herkomst, kosten, steelman
+      inventaris.md
+      sjabloon.json       maatregelen in neutraal sjabloon, zonder herkomst (door hoofdagent)
+      scoring-<n>.json    blinde scoringsrun n (1-3) en scoring-spiegel.json
+      dossier.json        samengevoegd: sjabloon + scoringen + herkomst (door hoofdagent)
+      dossier.md          leesbare redenering, kennislacunes
+      dossier.toets.md    toetsrapport
+      publiek.md          tekst laag 1 en 2 (door hoofdagent)
+      publiek.toets.md
+```
+
+| Thema-slug | Afkorting bron-ID |
+|---|---|
+| `wonen` | WON |
+| `bestaanszekerheid` | BES |
+| `economie` | ECO |
+| `zorg` | ZRG |
+| `onderwijs` | OND |
+| `jeugd-gezin` | JGD |
+| `klimaat-energie` | KLE |
+| `landbouw-natuur` | LAN |
+| `mobiliteit` | MOB |
+| `veiligheid` | VEI |
+| `migratie` | MIG |
+| `europa-defensie` | EUD |
+| `digitalisering` | DIG |
+| `democratie` | DEM |
+
+## Status
+
+Elk JSON-bestand heeft een veld `status`: `concept`, `afgekeurd` of `goedgekeurd`. Alleen de toetser zet `goedgekeurd`. Alleen `goedgekeurd` gaat naar het rekenmodel en de website. Na twee afgekeurde herstelrondes zet de hoofdagent `status: "niet-gepubliceerd"` met een `reden`.
+
+## Bronverwijzing
+
+Overal waar een bron wordt aangehaald, gebruik je dit object en niet alleen een ID:
+
+```json
+{ "id": "WON-001", "citaat": "letterlijke passage uit de bron", "vindplaats": "tabel 3 / p. 12 / StatLine-tabel 85036NED" }
+```
+
+Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `citaat` de exacte waarde met rij en kolom in `vindplaats`.
+
+## bronnen.json
+
+```json
+{
+  "thema": "wonen",
+  "bronnen": [
+    {
+      "id": "WON-001",
+      "titel": "",
+      "url": "https://...",
+      "uitgever": "CBS",
+      "datum": "2025-06-01",
+      "categorie": "statistiek | prognose | beleid | financieel | juridisch | wetenschap | regionaal | politieke-positie",
+      "type": "dataset | rapport | wet | kamerstuk | paper | programma",
+      "betrouwbaarheid": "hoog | midden | laag",
+      "dekking": "nationaal | regionaal | lokaal | europees",
+      "gecontroleerd": "2026-10-30"
+    }
+  ]
+}
+```
+
+`politieke-positie` is een bron voor wat een partij of kabinet wil, nooit voor een feitelijke claim.
+
+## kader.json
+
+```json
+{
+  "thema": "wonen",
+  "versie": 1,
+  "status": "concept",
+  "peildatum": "2026-10-30",
+  "groepsindeling": {
+    "dimensie": "woonsituatie",
+    "groepen": [
+      { "id": "huur-sociaal", "naam": "Huurders sociale huur", "aantalPersonen": 0, "bron": {}, "kwetsbaar": false, "kwetsbaarOnderbouwing": "aandeel onder CBS-grens niet-veel-maar-toereikend: x%" }
+    ]
+  },
+  "subthemas": [
+    {
+      "id": "betaalbaarheid-huur",
+      "naam": "Betaalbaarheid huur",
+      "subdoelen": [
+        {
+          "id": "woonquote-laag",
+          "rol": "doel | verdeling | kosten | vrijheid | context",
+          "omschrijving": "",
+          "indicator": "",
+          "eenheid": "%",
+          "richting": "hoger-beter | lager-beter",
+          "richtingOnderbouwing": { "soort": "wet | parlement | consensus", "bron": {} },
+          "huidig": { "waarde": 0, "jaar": 2024, "bron": {} },
+          "schaal": { "p10": 0, "p90": 0, "basis": "eu27 | nl-25jaar", "jaar": 2024, "bron": {} },
+          "schaalAlternatief": { "p25": 0, "p75": 0 },
+          "politiekDoel": { "waarde": 0, "soort": "wet | kabinet | parlement", "bron": {} },
+          "basislijn": {
+            "2030": { "waarde": 0, "laag": 0, "hoog": 0 },
+            "2035": { "waarde": 0, "laag": 0, "hoog": 0 },
+            "methode": "prognose | standaardtrend",
+            "bron": {}
+          },
+          "uitkomstdoelen": ["D1", "D4"]
+        }
+      ]
+    }
+  ],
+  "kennislacunes": [{ "id": "KL-WON-001", "omschrijving": "", "benodigdeData": "" }]
+}
+```
+
+`rol: "context"` is een indicator met politiek omstreden richting: wordt getoond, telt niet mee. De rol `kosten` is verplicht per subthema; de waarde wordt door het rekenmodel uit de maatregelkosten afgeleid.
+
+## inventaris.json
+
+```json
+{
+  "thema": "wonen",
+  "subthema": "betaalbaarheid-huur",
+  "status": "concept",
+  "peildatum": "2026-10-30",
+  "huidigBeleid": { "omschrijving": "", "maatregelIds": ["m-..."], "bronnen": [{}] },
+  "maatregelen": [
+    {
+      "id": "m-...",
+      "naam": "",
+      "omschrijving": "",
+      "herkomst": [{ "soort": "kabinet | partij | adviesorgaan | buitenland", "naam": "", "bron": {} }],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": { "markt-overheid": "markt | overheid | midden", "behoudend-vernieuwend": "behoudend | vernieuwend | midden" },
+      "kosten": { "mlnPerJaar": 0, "laag": 0, "hoog": 0, "bronnen": [{}] },
+      "dekking": { "omschrijving": "", "eigen": true }
+    }
+  ],
+  "pakketten": [{ "id": "p-...", "maatregelIds": [], "toelichting": "" }],
+  "steelman": [{ "stroming": "sociaaldemocratisch | groen | sociaal-liberaal | christendemocratisch | conservatief-liberaal | nationaal-conservatief", "kernargument": "", "geenStandpunt": false, "bronnen": [{}] }],
+  "betrokkenPartijen": [{ "naam": "", "positie": "" }]
+}
+```
+
+`pakketten` alleen als er meer dan 20 maatregelen zijn (methodiek 6.1).
+
+## sjabloon.json (hoofdagent)
+
+```json
+{ "maatregelen": [{ "id": "m-...", "instrument": "", "doelgroep": "", "omvang": "", "kosten": "", "looptijd": "" }] }
+```
+
+Geen herkomst, geen `onderdeelHuidigBeleid`, geen partijtaal.
+
+## scoring-n.json (blinde scoringsrun)
+
+```json
+{
+  "run": { "nummer": 1, "soort": "normaal | spiegel", "model": "", "datum": "", "instructieHash": "" },
+  "maatregelen": [
+    {
+      "id": "m-...",
+      "effecten": [
+        {
+          "subdoel": "woonquote-laag",
+          "basis": "zonder-deze-maatregel",
+          "soort": "direct-gemeten | afgeleid | indicatief",
+          "2030": { "waarde": 0, "laag": 0, "hoog": 0 },
+          "2035": { "waarde": 0, "laag": 0, "hoog": 0 },
+          "klasse": "klein | middel | groot",
+          "richting": "positief | negatief",
+          "afleiding": { "parameter": { "waarde": 0, "bron": {} }, "aannames": [""], "formule": "basis * elasticiteit * verandering" },
+          "bronnen": [{}]
+        }
+      ],
+      "overlapMet": [{ "maatregel": "m-...", "subdoel": "woonquote-laag", "factor": 0.5 }],
+      "conflicteertMet": ["m-..."],
+      "groepseffecten": [{ "groep": "huur-sociaal", "score": "++ | + | 0 | - | -- | ?", "toelichting": "", "bronnen": [{}] }],
+      "inkomenseffecten": { "laag": "0", "midden": "0", "hoog": "0" },
+      "incidentie": [{ "organisatie": "corporaties", "effect": "", "landtBij": ["huur-sociaal"], "bronnen": [{}] }],
+      "neveneffecten": [{ "uitkomstdoel": "D5", "score": -1, "toelichting": "" }],
+      "checks": {
+        "kwetsbaarheid": { "vlag": false, "toelichting": "" },
+        "klimaat": { "score": 0, "toelichting": "" },
+        "vrijheidRegeldruk": { "score": 0, "toelichting": "" },
+        "houdbaarheid": { "score": 0, "toelichting": "" }
+      },
+      "toetsen": { "uitvoerbaarheid": "Hoog | Midden | Laag", "juridisch": "past | wetswijziging | strijdig", "tijdshorizon": "kort | middellang | lang" },
+      "zekerheid": "hoog | midden | laag"
+    }
+  ],
+  "kennislacunes": []
+}
+```
+
+Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid van de indicator; bij `afgeleid` ook `afleiding` (het rekenmodel herberekent de waarde uit de formule). Bij `indicatief` alleen `klasse` en `richting`. Checks en neveneffecten gebruiken de schaal -2 tot +2.
+
+## dossier.json (hoofdagent)
+
+Samenvoeging van `sjabloon.json`, alle `scoring-*.json` en de herkomst uit `inventaris.json`, met `status` en `versie`. Scores (schaalpunten, banden, pakketkeuze, gevoeligheid, breedte) staan hier niet in: die berekent `lib/rekenmodel/`.

@@ -29,6 +29,9 @@ Gebruik onderstaande categorieen als baseline. De minimale aantallen zijn per th
    - Peer-reviewed studies / methodisch sterke papers.
 7. Regionale/operationele verdieping (min 3)
    - Woondeals, regionale dashboards, gemeentelijke uitvoeringsdata.
+8. Politieke posities (geen minimum, wel volledig voor alle partijen met zetels)
+   - Verkiezingsprogramma's, CPB Keuzes in Kaart, coalitieakkoord.
+   - Alleen bron voor *wat een partij of kabinet wil*, nooit voor een feitelijke claim.
 
 ## 3) Kwaliteitschecks per bron
 
@@ -60,7 +63,9 @@ Een thema mag pas "volledige onderbouwing (basis)" tonen als:
 - Alle `?`-scores een expliciete kennislacune-notitie hebben;
 - Minstens 1 bron per categorie 1 t/m 5 aanwezig is.
 
-## 6) Workflow voor agents (straks)
+## 6) Workflow voor agents
+
+Zie `docs/methodiek.md` hoofdstuk 7 en `onderzoek/README.md`. Oorspronkelijke opzet:
 
 1. Broninventarisatie per subthema (ruwe lijst).
 2. Deduplicatie en kwaliteitslabeling.

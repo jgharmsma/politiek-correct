@@ -30,7 +30,7 @@ const ROLLEN: Rol[] = [
     wie: "AI",
     model: "Grok 4.7 (xAI)",
     doet:
-      "Draait in een afgeschermde omgeving zonder toegang tot de rest van het systeem. Zoekt per thema de cijfers, doelen en Europese vergelijking op, verzamelt alle maatregelen van kabinet, partijen, planbureaus en buitenland, en schat hun effecten in. Elke bewering krijgt een bron met letterlijk citaat.",
+      "Zoekt cijfers, doelen en alle maatregelen op en schat hun effecten in, elke bewering met letterlijk citaat. Draait afgeschermd, zodat verborgen instructies op een webpagina de rest van het systeem niet kunnen bereiken.",
   },
   {
     naam: "Toetser",

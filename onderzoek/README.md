@@ -125,6 +125,8 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
 }
 ```
 
+`schaal.p10` en `schaal.p90` (en `p25`/`p75`) zijn percentielen van de ruwe waarden, dus `p10` is altijd het kleinste getal. Bij `lager-beter` geeft het rekenmodel 100 punten bij `p10` en 0 bij `p90`.
+
 `rol: "context"` is een indicator met politiek omstreden richting: wordt getoond, telt niet mee. De rol `kosten` is verplicht per subthema; de waarde wordt door het rekenmodel uit de maatregelkosten afgeleid.
 
 ## inventaris.json

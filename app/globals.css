@@ -46,10 +46,73 @@ html {
   --muted: #334155;
   --subtle: #64748b;
 
+  --band-bg: #e8edf5;
+  --stat-bg: #1e293b;
+  --icon: #334155;
+  --link: #1d4f91;
+  --link-hover: #153b6a;
+  --ok: #15803d;
+  --notice-bg: #fef3c7;
+  --notice-border: #fcd34d;
+  --notice-text: #78350f;
+  --badge-active-text: #92400e;
+  --hover-bg: #ecf2fb;
+  color-scheme: light;
+
   --score-kritiek: #c0392b;
   --score-matig: #e67e22;
   --score-redelijk: #2e86ab;
   --score-goed: #1a7a1a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --background: #0f172a;
+  --foreground: #e5e7eb;
+  --card-bg: #1e293b;
+  --card-border: #334155;
+  --muted: #cbd5e1;
+  --subtle: #94a3b8;
+  --band-bg: #162033;
+  --stat-bg: #020617;
+  --icon: #cbd5e1;
+  --link: #93c5fd;
+  --link-hover: #bfdbfe;
+  --ok: #4ade80;
+  --notice-bg: #3b2a0c;
+  --notice-border: #a16207;
+  --notice-text: #fde68a;
+  --badge-active-text: #fde68a;
+  --hover-bg: #253349;
+  color-scheme: dark;
+  }
+  :root:not([data-theme="light"]) .logo-thema {
+    filter: invert(1) hue-rotate(180deg) brightness(1.15);
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #0f172a;
+  --foreground: #e5e7eb;
+  --card-bg: #1e293b;
+  --card-border: #334155;
+  --muted: #cbd5e1;
+  --subtle: #94a3b8;
+  --band-bg: #162033;
+  --stat-bg: #020617;
+  --icon: #cbd5e1;
+  --link: #93c5fd;
+  --link-hover: #bfdbfe;
+  --ok: #4ade80;
+  --notice-bg: #3b2a0c;
+  --notice-border: #a16207;
+  --notice-text: #fde68a;
+  --badge-active-text: #fde68a;
+  --hover-bg: #253349;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .logo-thema {
+  filter: invert(1) hue-rotate(180deg) brightness(1.15);
 }
 
 body {
@@ -65,16 +128,16 @@ h1, h2, h3 {
 }
 
 a.text-link {
-  color: #1d4f91;
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 a.text-link:hover {
-  color: #153b6a;
+  color: var(--link-hover);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #1d4f91;
+  outline: 2px solid var(--link);
   outline-offset: 2px;
 }

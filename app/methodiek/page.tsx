@@ -128,7 +128,7 @@ export default function MethodiekPagina() {
           </p>
           <p
             className="mt-6 max-w-3xl rounded-lg px-4 py-3 text-sm leading-relaxed"
-            style={{ background: "#fef3c7", color: "#78350f", border: "1px solid #fcd34d" }}
+            style={{ background: "var(--notice-bg)", color: "var(--notice-text)", border: "1px solid var(--notice-border)" }}
           >
             Deze pagina beschrijft nog de proefversie v0.1. Inmiddels is een nieuwe methodiek (v1.1) vastgesteld, met
             onder meer acht uitkomstdoelen, veertien thema&apos;s, vergelijking met de Europese top, verplichte
@@ -172,7 +172,7 @@ export default function MethodiekPagina() {
             <div className="flex items-start gap-4 mb-4">
               <span
                 className="text-2xl font-bold tabular-nums shrink-0 w-9 h-9 flex items-center justify-center rounded-full"
-                style={{ background: "#e8edf5", color: "var(--foreground)" }}
+                style={{ background: "var(--band-bg)", color: "var(--foreground)" }}
               >
                 1
               </span>
@@ -194,7 +194,7 @@ export default function MethodiekPagina() {
             <div className="flex items-start gap-4 mb-4">
               <span
                 className="text-2xl font-bold tabular-nums shrink-0 w-9 h-9 flex items-center justify-center rounded-full"
-                style={{ background: "#e8edf5", color: "var(--foreground)" }}
+                style={{ background: "var(--band-bg)", color: "var(--foreground)" }}
               >
                 2
               </span>
@@ -216,7 +216,7 @@ export default function MethodiekPagina() {
             <div className="flex items-start gap-4 mb-4">
               <span
                 className="text-2xl font-bold tabular-nums shrink-0 w-9 h-9 flex items-center justify-center rounded-full"
-                style={{ background: "#e8edf5", color: "var(--foreground)" }}
+                style={{ background: "var(--band-bg)", color: "var(--foreground)" }}
               >
                 3
               </span>
@@ -284,7 +284,7 @@ export default function MethodiekPagina() {
       </section>
 
       {/* Scoringslegenda */}
-      <section className="border-y py-10 sm:py-12" style={{ background: "#e8edf5", borderColor: "var(--card-border)" }}>
+      <section className="border-y py-10 sm:py-12" style={{ background: "var(--band-bg)", borderColor: "var(--card-border)" }}>
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8" style={{ color: "var(--foreground)" }}>
             Zo lees je de scores
@@ -448,7 +448,7 @@ export default function MethodiekPagina() {
       </section>
 
       {/* Accordion principes */}
-      <section className="border-t py-10 sm:py-14" style={{ borderColor: "var(--card-border)", background: "#e8edf5" }}>
+      <section className="border-t py-10 sm:py-14" style={{ borderColor: "var(--card-border)", background: "var(--band-bg)" }}>
         <div className="max-w-3xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: "var(--foreground)" }}>
             Onze principes
@@ -559,7 +559,7 @@ export default function MethodiekPagina() {
 
       {/* Beperkingen */}
       <section className="py-10 sm:py-12">
-        <div className="max-w-3xl mx-auto px-4 rounded-2xl p-6 sm:p-8" style={{ background: "#e2e8f0" }}>
+        <div className="max-w-3xl mx-auto px-4 rounded-2xl p-6 sm:p-8" style={{ background: "var(--band-bg)" }}>
           <h2 className="text-xl sm:text-2xl font-bold mb-6" style={{ color: "var(--foreground)" }}>
             Wat dit platform niet is
           </h2>
@@ -586,7 +586,7 @@ export default function MethodiekPagina() {
       </section>
 
       {/* CTA */}
-      <section className="py-12 sm:py-16" style={{ background: "#1e293b", color: "#f8fafc" }}>
+      <section className="py-12 sm:py-16" style={{ background: "var(--stat-bg)", color: "#f8fafc" }}>
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="text-2xl sm:text-3xl font-bold mb-6">Klaar om te beginnen?</h2>
           <Link

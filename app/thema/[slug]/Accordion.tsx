@@ -61,7 +61,7 @@ export default function Accordion({
     >
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-150 hover:bg-[#ecf2fb]"
+        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-150 hover:bg-[var(--hover-bg)]"
         style={{ background: "var(--card-bg)" }}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -139,7 +139,7 @@ export default function Accordion({
                 {regels.map((r, i) => (
                   <tr
                     key={i}
-                    className="hover:bg-[#ecf2fb] transition-colors"
+                    className="hover:bg-[var(--hover-bg)] transition-colors"
                     style={{ borderBottom: "1px solid var(--card-border)" }}
                   >
                     <td className="py-2.5 pr-4 text-sm" style={{ color: "var(--foreground)" }}>

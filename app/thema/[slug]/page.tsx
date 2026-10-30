@@ -19,7 +19,7 @@ function ThemaHeader({ thema }: { thema: Thema }) {
 
       <div
         className="mb-4 rounded-lg px-4 py-3 text-sm leading-relaxed max-w-3xl"
-        style={{ background: "#fef3c7", color: "#78350f", border: "1px solid #fcd34d" }}
+        style={{ background: "var(--notice-bg)", color: "var(--notice-text)", border: "1px solid var(--notice-border)" }}
       >
         <strong>Proefversie v0.1 (maart 2026).</strong> Deze analyse is met de hand opgesteld, is niet getoetst en
         volgt niet de huidige methodiek. De scores en het advies zijn daarom niet betrouwbaar. Wonen wordt opnieuw

@@ -34,9 +34,9 @@ function StatusBadge({ status }: { status: HomepageThema["status"] }) {
     <span
       className="inline-block whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full"
       style={{
-        color: actief ? "#92400e" : "var(--subtle)",
-        background: actief ? "#fef3c7" : "var(--background)",
-        border: `1px solid ${actief ? "#fcd34d" : "var(--card-border)"}`,
+        color: actief ? "var(--badge-active-text)" : "var(--subtle)",
+        background: actief ? "var(--notice-bg)" : "var(--background)",
+        border: `1px solid ${actief ? "var(--notice-border)" : "var(--card-border)"}`,
       }}
     >
       {STATUS_LABEL[status]}
@@ -95,7 +95,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
         </p>
         <p
           className="text-sm max-w-2xl mb-8 rounded-lg px-4 py-3"
-          style={{ background: "#fef3c7", color: "#78350f", border: "1px solid #fcd34d" }}
+          style={{ background: "var(--notice-bg)", color: "var(--notice-text)", border: "1px solid var(--notice-border)" }}
         >
           Concept. De analyses worden opnieuw opgebouwd volgens een nieuwe, strengere methodiek. Er zijn nog geen
           scores gepubliceerd. Wonen is het eerste thema dat wordt onderzocht.
@@ -110,7 +110,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
           </a>
           <Link
             href="/methodiek"
-            className="inline-flex justify-center items-center rounded-lg px-5 py-3 text-sm font-semibold border-2 transition hover:bg-white/60"
+            className="inline-flex justify-center items-center rounded-lg px-5 py-3 text-sm font-semibold border-2 transition hover:bg-[var(--hover-bg)]"
             style={{ borderColor: "var(--card-border)", color: "var(--foreground)" }}
           >
             Hoe werkt dit?
@@ -122,7 +122,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
       <section
         id="uitleg-drie-lagen"
         className="border-y py-10 sm:py-12"
-        style={{ background: "#e8edf5", borderColor: "var(--card-border)" }}
+        style={{ background: "var(--band-bg)", borderColor: "var(--card-border)" }}
       >
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-10" style={{ color: "var(--foreground)" }}>
@@ -131,7 +131,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             <div className="text-center md:text-left">
               <div className="mb-3 flex justify-center md:justify-start" aria-hidden>
-                <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "#334155" }}>
+                <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "var(--icon)" }}>
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 7v5l3 2" strokeLinecap="round" />
                 </svg>
@@ -145,7 +145,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
             </div>
             <div className="text-center md:text-left">
               <div className="mb-3 flex justify-center md:justify-start" aria-hidden>
-                <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "#334155" }}>
+                <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "var(--icon)" }}>
                   <path d="M4 6h16M4 12h16M4 18h10" strokeLinecap="round" />
                   <rect x="15" y="15" width="5" height="5" rx="1" />
                 </svg>
@@ -159,7 +159,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
             </div>
             <div className="text-center md:text-left">
               <div className="mb-3 flex justify-center md:justify-start" aria-hidden>
-                <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "#334155" }}>
+                <svg className="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ color: "var(--icon)" }}>
                   <path d="M8 4h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
                   <path d="M9 12h6M9 16h4" strokeLinecap="round" />
                   <circle cx="16" cy="16" r="3.5" />
@@ -180,7 +180,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
       {/* Statistieken */}
       <section
         className="py-8 sm:py-10"
-        style={{ background: "#1e293b", color: "#f8fafc" }}
+        style={{ background: "var(--stat-bg)", color: "#f8fafc" }}
       >
         <div className="max-w-5xl mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
@@ -219,7 +219,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
       {/* Waarom blok */}
       <section
         className="border-t py-10 sm:py-14"
-        style={{ background: "#e8edf5", borderColor: "var(--card-border)" }}
+        style={{ background: "var(--band-bg)", borderColor: "var(--card-border)" }}
       >
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>
@@ -233,15 +233,15 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
             </p>
             <ul className="text-base leading-relaxed space-y-4" style={{ color: "var(--muted)" }}>
               <li className="flex gap-3">
-                <span className="text-green-700 font-bold shrink-0">✓</span>
+                <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
                 <span>Geen partijkleur, geen adverteerders</span>
               </li>
               <li className="flex gap-3">
-                <span className="text-green-700 font-bold shrink-0">✓</span>
+                <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
                 <span>Elke persoon telt even zwaar</span>
               </li>
               <li className="flex gap-3">
-                <span className="text-green-700 font-bold shrink-0">✓</span>
+                <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
                 <span>Onzekerheid wordt altijd benoemd</span>
               </li>
             </ul>

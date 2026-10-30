@@ -28,9 +28,9 @@ const ROLLEN: Rol[] = [
   {
     naam: "Onderzoeker",
     wie: "AI",
-    model: "Claude Sonnet (Anthropic)",
+    model: "Grok 4.7 (xAI)",
     doet:
-      "Zoekt per thema de cijfers, doelen en Europese vergelijking op, verzamelt alle maatregelen van kabinet, partijen, planbureaus en buitenland, en schat hun effecten in. Elke bewering krijgt een bron met letterlijk citaat.",
+      "Draait in een afgeschermde omgeving zonder toegang tot de rest van het systeem. Zoekt per thema de cijfers, doelen en Europese vergelijking op, verzamelt alle maatregelen van kabinet, partijen, planbureaus en buitenland, en schat hun effecten in. Elke bewering krijgt een bron met letterlijk citaat.",
   },
   {
     naam: "Toetser",
@@ -102,7 +102,8 @@ const STAPPEN: { titel: string; tekst: string }[] = [
 
 const BEPERKINGEN: string[] = [
   "Een AI-model kan een voorkeur hebben die het uit zijn trainingsdata heeft overgenomen. Blind beoordelen, meerdere rondes, de omgekeerde-bewoordingstoets en controles in code verkleinen dat risico, maar nemen het niet volledig weg.",
-  "Onderzoeker en toetser zijn modellen van dezelfde maker. Hun fouten kunnen dus op elkaar lijken. Daarom wegen de controles in code zwaarder dan het oordeel van de toetser.",
+  "Onderzoeker (xAI) en toetser (Anthropic) komen van verschillende makers, zodat ze minder snel dezelfde fouten maken. De hoofdagent en de toetser komen wel van dezelfde maker. Daarom wegen de controles in code zwaarder dan het oordeel van de toetser.",
+  "Valt het onderzoeksmodel tijdelijk uit, dan neemt een ander model het werk over. Welk model elk stuk onderzoek heeft gedaan, staat in het dossier.",
   "Effecten van beleid in de toekomst zijn schattingen. Elke score heeft daarom een marge. Is het verschil kleiner dan de marge, dan staat er dat het verschil niet aantoonbaar is.",
   "Sommige keuzes zijn niet neutraal te maken, bijvoorbeeld dat elke persoon even zwaar telt. Die keuzes staan allemaal benoemd in de methodiek.",
   "Dit is een concept. Er zijn nog geen analyses volgens deze werkwijze gepubliceerd.",

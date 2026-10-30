@@ -1,0 +1,38 @@
+// Rekent een thema door: leest kader.json en elk <subthema>/dossier.json en schrijft <subthema>/resultaat.json.
+// Gebruik: npm run reken -- <thema> [--concept]   (--concept rekent ook niet-goedgekeurde bestanden, alleen voor de pilot)
+
+import fs from "node:fs";
+import path from "node:path";
+import { berekenSubthema, Dossier, Kader } from "../lib/rekenmodel";
+
+const [thema, ...vlaggen] = process.argv.slice(2);
+if (!thema) {
+  console.error("Gebruik: npm run reken -- <thema> [--concept]");
+  process.exit(1);
+}
+const concept = vlaggen.includes("--concept");
+const map = path.join(process.cwd(), "onderzoek", thema);
+const kader = JSON.parse(fs.readFileSync(path.join(map, "kader.json"), "utf8")) as Kader;
+if (kader.status !== "goedgekeurd" && !concept) {
+  console.error(`Kader ${thema} is niet goedgekeurd (status ${kader.status}).`);
+  process.exit(1);
+}
+
+for (const st of kader.subthemas) {
+  const dossierPad = path.join(map, st.id, "dossier.json");
+  if (!fs.existsSync(dossierPad)) continue;
+  const dossier = JSON.parse(fs.readFileSync(dossierPad, "utf8")) as Dossier;
+  if (dossier.status !== "goedgekeurd" && !concept) {
+    console.log(`${st.id}: overgeslagen (status ${dossier.status})`);
+    continue;
+  }
+  const r = berekenSubthema(kader, dossier);
+  const uit = { ...r, berekend: new Date().toISOString(), kaderVersie: kader.versie, concept: kader.status !== "goedgekeurd" || dossier.status !== "goedgekeurd" };
+  fs.writeFileSync(path.join(map, st.id, "resultaat.json"), JSON.stringify(uit, null, 2) + "\n");
+  const f = (v: { p10: number; p50: number; p90: number }) => `${v.p50.toFixed(0)} (${v.p10.toFixed(0)}-${v.p90.toFixed(0)})`;
+  console.log(
+    `${st.id}: nu ${r.nu?.toFixed(0) ?? "?"} | huidig beleid ${f(r.huidigBeleid)} | AI-voorstel ${f(r.aiVoorstel)} | ` +
+      `verschil ${r.verschilAantoonbaar ? "aantoonbaar" : "niet aantoonbaar"} | robuust ${r.robuust} | ` +
+      `toegevoegd [${r.voorstel.toegevoegd.join(", ")}] geschrapt [${r.voorstel.geschrapt.join(", ")}]`
+  );
+}

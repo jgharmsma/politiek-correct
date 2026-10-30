@@ -1,0 +1,357 @@
+// Rekenmodel per subthema (methodiek H4 en H6, uitwerking in H11).
+// Pure functies: zelfde kader + dossier + seed geeft altijd dezelfde uitkomst.
+
+import { rekenFormule } from "./expressie";
+import { maakRng, mediaan, percentiel, trekBand, verdeling } from "./kans";
+import {
+  Dossier,
+  Effect,
+  HORIZONNEN,
+  Kader,
+  SCORE_WAARDE,
+  ScoringRun,
+  Subdoel,
+  Verdeling,
+} from "./types";
+
+/** Extra netto last per huishouden per jaar (euro) die 50 punten kost op het kosten-subdoel. */
+export const KOSTEN_EURO_PER_50_PUNTEN = 500;
+/** Grootteklassen voor indicatieve effecten, als deel van de schaal (P90 - P10). */
+export const INDICATIEF_KLASSE = { klein: 0.02, middel: 0.05, groot: 0.1 } as const;
+/** Punten per stap neveneffect (-2..+2); getrokken uit 0 tot 2x dit getal. */
+export const NEVENEFFECT_PUNTEN_PER_STAP = 2;
+/** Tot dit aantal maatregelen worden alle combinaties doorgerekend; daarboven alleen vooraf samengestelde pakketten. */
+export const VOLLEDIG_ZOEKEN_MAX = 10;
+/** Voorzichtige schatting: dit percentiel van de verbetering ten opzichte van huidig beleid. */
+export const VOORZICHTIG_PERCENTIEL = 0.2;
+
+const CHECK_DOEL = { klimaat: "D7", vrijheidRegeldruk: "D5", houdbaarheid: "D8" } as const;
+
+export type SchaalVariant = "p10p90" | "p25p75";
+
+export interface Opties {
+  iteraties?: number;
+  seed?: number;
+  schaal?: SchaalVariant;
+  zonderSubdoel?: string;
+  gevoeligheid?: boolean;
+}
+
+export interface Pakket {
+  maatregelIds: string[];
+  toegevoegd: string[];
+  geschrapt: string[];
+}
+
+export interface SubthemaResultaat {
+  thema: string;
+  subthema: string;
+  iteraties: number;
+  seed: number;
+  nu: number | null;
+  huidigBeleid: Verdeling;
+  aiVoorstel: Verdeling;
+  verschil: Verdeling;
+  verschilAantoonbaar: boolean;
+  voorstel: Pakket;
+  kostenPerHuishouden: Verdeling;
+  breedte: { positief: number; negatief: number; neutraal: number; perGroep: { groep: string; netto: number }[] };
+  subdoelen: { id: string; nu: number | null; huidigBeleid: Verdeling; aiVoorstel: Verdeling }[];
+  robuust: boolean | null;
+  gevoeligheid: { variant: string; voorstel: string[]; zelfde: boolean }[];
+  aantalPakkettenBekeken: number;
+  uitgesloten: { maatregelIds: string[]; reden: string }[];
+  waarschuwingen: string[];
+}
+
+export function schaalScore(waarde: number, sd: Subdoel, variant: SchaalVariant = "p10p90"): number {
+  const [lo, hi] =
+    variant === "p25p75" && sd.schaalAlternatief
+      ? [sd.schaalAlternatief.p25, sd.schaalAlternatief.p75]
+      : [sd.schaal!.p10, sd.schaal!.p90];
+  if (hi === lo) return 50;
+  const f = sd.richting === "hoger-beter" ? (waarde - lo) / (hi - lo) : (hi - waarde) / (hi - lo);
+  return Math.max(0, Math.min(100, f * 100));
+}
+
+function telMee(sd: Subdoel): boolean {
+  return (sd.rol === "doel" || sd.rol === "verdeling" || sd.rol === "vrijheid") && !!sd.schaal && !!sd.basislijn;
+}
+
+function trekEffect(e: Effect, sd: Subdoel, h: (typeof HORIZONNEN)[number], rng: () => number): number {
+  if (e.soort === "indicatief") {
+    if (!e.klasse || !e.richting || !sd.schaal) return 0;
+    const k = INDICATIEF_KLASSE[e.klasse] * Math.abs(sd.schaal.p90 - sd.schaal.p10);
+    const grootte = rng() * 2 * k;
+    const beter = e.richting === "positief" ? 1 : -1;
+    return sd.richting === "hoger-beter" ? beter * grootte : -beter * grootte;
+  }
+  if (e.soort === "afgeleid" && e.afleiding) {
+    const vars: Record<string, number> = {};
+    for (const [naam, band] of Object.entries(e.afleiding.variabelen)) vars[naam] = trekBand(band, rng);
+    return rekenFormule(h === "2030" ? e.afleiding.formule2030 : e.afleiding.formule2035, vars);
+  }
+  const band = e[h];
+  return band ? trekBand(band, rng) : 0;
+}
+
+function deelverzamelingen(ids: string[]): string[][] {
+  const uit: string[][] = [];
+  for (let mask = 0; mask < 1 << ids.length; mask++) uit.push(ids.filter((_, i) => mask & (1 << i)));
+  return uit;
+}
+
+export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties = {}): SubthemaResultaat {
+  const N = opties.iteraties ?? 1000;
+  const seed = opties.seed ?? 20261030;
+  const variant = opties.schaal ?? "p10p90";
+  const waarschuwingen: string[] = [];
+
+  const st = kader.subthemas.find((s) => s.id === dossier.subthema);
+  if (!st) throw new Error(`Subthema ${dossier.subthema} ontbreekt in kader ${kader.thema}`);
+
+  const subdoelen = st.subdoelen.filter((sd) => telMee(sd) && sd.id !== opties.zonderSubdoel);
+  if (subdoelen.length === 0) throw new Error(`Subthema ${st.id} heeft geen subdoelen die meetellen`);
+  if (variant === "p25p75" && subdoelen.some((sd) => !sd.schaalAlternatief))
+    throw new Error("Schaalvariant p25p75 vraagt schaalAlternatief bij elk subdoel");
+  const heeftKosten = st.subdoelen.some((sd) => sd.rol === "kosten");
+  if (!heeftKosten) waarschuwingen.push("Geen kosten-subdoel in kader; kosten tellen niet mee in de pakketkeuze.");
+
+  const runs: ScoringRun[] = dossier.scoringen.filter((r) => r.run.soort === "normaal");
+  if (runs.length === 0) throw new Error("Dossier heeft geen normale scoringsrun");
+
+  const ids = dossier.maatregelen.map((m) => m.id);
+  const idx = new Map(ids.map((id, i) => [id, i]));
+  const huidig = new Set(dossier.maatregelen.filter((m) => m.onderdeelHuidigBeleid).map((m) => m.id));
+  const groepen = kader.groepsindeling.groepen;
+  const gedekteDoelen = new Set(subdoelen.flatMap((sd) => sd.uitkomstdoelen ?? []));
+
+  // Samenvatten over runs: groepseffecten (mediaan), juridische strijdigheid (meerderheid, gelijk = strijdig),
+  // conflicten (vereniging), overlap (hoogste factor), neveneffecten (mediaan per doel).
+  const groepNetto = new Map<string, Map<string, number>>();
+  const strijdig = new Set<string>();
+  const conflicten = new Set<string>();
+  const overlap = new Map<string, number>();
+  const neven = new Map<string, number>();
+  const sleutel = (a: string, b: string) => [a, b].sort().join("|");
+
+  for (const id of ids) {
+    const perGroep = new Map<string, number>();
+    for (const g of groepen) {
+      const vals = runs.map((r) => {
+        const s = r.maatregelen.find((m) => m.id === id)?.groepseffecten.find((x) => x.groep === g.id)?.score;
+        return s ? SCORE_WAARDE[s] : 0;
+      });
+      perGroep.set(g.id, mediaan(vals));
+    }
+    groepNetto.set(id, perGroep);
+
+    const oordelen = runs.map((r) => r.maatregelen.find((m) => m.id === id)?.toetsen.juridisch);
+    if (oordelen.filter((o) => o === "strijdig").length * 2 >= oordelen.length) strijdig.add(id);
+
+    const perDoel = new Map<string, number[]>();
+    for (const r of runs) {
+      const m = r.maatregelen.find((x) => x.id === id);
+      if (!m) {
+        waarschuwingen.push(`Maatregel ${id} ontbreekt in run ${r.run.nummer}.`);
+        continue;
+      }
+      for (const c of m.conflicteertMet ?? []) conflicten.add(sleutel(id, c));
+      for (const o of m.overlapMet ?? []) {
+        const k = `${sleutel(id, o.maatregel)}|${o.subdoel}`;
+        overlap.set(k, Math.max(overlap.get(k) ?? 0, Math.max(0, Math.min(1, o.factor))));
+      }
+      const doelen = new Map<string, number>();
+      for (const n of m.neveneffecten ?? []) doelen.set(n.uitkomstdoel, n.score);
+      for (const [check, doel] of Object.entries(CHECK_DOEL)) {
+        const c = m.checks?.[check as keyof typeof CHECK_DOEL];
+        if (c) doelen.set(doel, c.score);
+      }
+      for (const [doel, score] of doelen) perDoel.set(doel, [...(perDoel.get(doel) ?? []), score]);
+    }
+    let som = 0;
+    for (const [doel, scores] of perDoel) {
+      if (gedekteDoelen.has(doel)) continue;
+      while (scores.length < runs.length) scores.push(0);
+      som += mediaan(scores);
+    }
+    neven.set(id, som);
+  }
+
+  // Trekkingen (gemeenschappelijk voor alle pakketten, zodat verschillen zuiver zijn).
+  const rng = maakRng(seed);
+  const S = subdoelen.length;
+  const M = ids.length;
+  const basis: number[][][] = [];
+  const eff: number[][][][] = [];
+  const kost: number[][] = [];
+  const nevenU: number[][] = [];
+  for (let i = 0; i < N; i++) {
+    basis.push(subdoelen.map((sd) => HORIZONNEN.map((h) => trekBand(sd.basislijn![h], rng))));
+    eff.push(
+      ids.map((id) => {
+        const run = runs[Math.floor(rng() * runs.length)];
+        const m = run.maatregelen.find((x) => x.id === id);
+        return subdoelen.map((sd) => {
+          const e = m?.effecten.find((x) => x.subdoel === sd.id);
+          return HORIZONNEN.map((h) => (e ? trekEffect(e, sd, h, rng) : 0));
+        });
+      })
+    );
+    kost.push(dossier.maatregelen.map((m) => trekBand(m.kosten, rng)));
+    nevenU.push(ids.map(() => rng() * 2 * NEVENEFFECT_PUNTEN_PER_STAP));
+  }
+
+  function effectSom(i: number, set: string[], s: number, h: number): number {
+    const waarden = set.map((id) => eff[i][idx.get(id)!][s][h]);
+    let som = waarden.reduce((a, b) => a + b, 0);
+    for (let a = 0; a < set.length; a++)
+      for (let b = a + 1; b < set.length; b++) {
+        const f = overlap.get(`${sleutel(set[a], set[b])}|${subdoelen[s].id}`);
+        if (!f) continue;
+        som -= f * (Math.abs(waarden[a]) < Math.abs(waarden[b]) ? waarden[a] : waarden[b]);
+      }
+    return som;
+  }
+
+  const huidigLijst = ids.filter((id) => huidig.has(id));
+  const effHuidig = Array.from({ length: N }, (_, i) =>
+    subdoelen.map((_, s) => HORIZONNEN.map((_, h) => effectSom(i, huidigLijst, s, h)))
+  );
+
+  function subdoelScores(i: number, set: string[]): number[] {
+    return subdoelen.map((sd, s) => {
+      const per = HORIZONNEN.map((_, h) => {
+        const waarde = basis[i][s][h] - effHuidig[i][s][h] + effectSom(i, set, s, h);
+        return schaalScore(waarde, sd, variant);
+      });
+      return per.reduce((a, b) => a + b, 0) / per.length;
+    });
+  }
+
+  const totaalKosten = (i: number, set: string[]) => set.reduce((a, id) => a + kost[i][idx.get(id)!], 0);
+  const kostenPerHh = (i: number, set: string[]) =>
+    ((totaalKosten(i, set) - totaalKosten(i, huidigLijst)) * 1e6) / kader.huishoudens.aantal;
+
+  function pakketwaarde(i: number, set: string[]): number {
+    const scores = subdoelScores(i, set);
+    if (heeftKosten) scores.push(Math.max(0, Math.min(100, 50 - (kostenPerHh(i, set) / KOSTEN_EURO_PER_50_PUNTEN) * 50)));
+    const gem = scores.reduce((a, b) => a + b, 0) / scores.length;
+    let nevenTerm = 0;
+    for (const id of set) if (!huidig.has(id)) nevenTerm += neven.get(id)! * nevenU[i][idx.get(id)!];
+    for (const id of huidigLijst) if (!set.includes(id)) nevenTerm -= neven.get(id)! * nevenU[i][idx.get(id)!];
+    return gem + nevenTerm;
+  }
+
+  function groepsVerschil(set: string[]): { groep: string; netto: number }[] {
+    return groepen.map((g) => {
+      let n = 0;
+      for (const id of set) if (!huidig.has(id)) n += groepNetto.get(id)!.get(g.id)!;
+      for (const id of huidigLijst) if (!set.includes(id)) n -= groepNetto.get(id)!.get(g.id)!;
+      return { groep: g.id, netto: Math.max(-2, Math.min(2, n)) };
+    });
+  }
+
+  // Kandidaten en harde regels.
+  let kandidaten: string[][];
+  if (M <= VOLLEDIG_ZOEKEN_MAX) kandidaten = deelverzamelingen(ids);
+  else {
+    if (!dossier.pakketten?.length) throw new Error(`Meer dan ${VOLLEDIG_ZOEKEN_MAX} maatregelen zonder vooraf samengestelde pakketten`);
+    kandidaten = [huidigLijst, ...dossier.pakketten.map((p) => p.maatregelIds)];
+  }
+  const uitgesloten: { maatregelIds: string[]; reden: string }[] = [];
+  const geldig = kandidaten.filter((set) => {
+    const zelfdeAlsHuidig = set.length === huidigLijst.length && set.every((id) => huidig.has(id));
+    if (zelfdeAlsHuidig) return true;
+    const reden = (() => {
+      const nieuwStrijdig = set.find((id) => strijdig.has(id) && !huidig.has(id));
+      if (nieuwStrijdig) return `strijdig met hoger recht: ${nieuwStrijdig}`;
+      for (let a = 0; a < set.length; a++)
+        for (let b = a + 1; b < set.length; b++)
+          if (conflicten.has(sleutel(set[a], set[b]))) return `conflict: ${set[a]} en ${set[b]}`;
+      const kwetsbaar = groepsVerschil(set).find((g) => g.netto <= -2 && groepen.find((x) => x.id === g.groep)?.kwetsbaar);
+      if (kwetsbaar) return `kwetsbare groep ${kwetsbaar.groep} gaat er sterk op achteruit`;
+      return null;
+    })();
+    if (reden) uitgesloten.push({ maatregelIds: set, reden });
+    return !reden;
+  });
+
+  // Keuze: hoogste voorzichtige verbetering ten opzichte van huidig beleid.
+  const waardeHuidig = Array.from({ length: N }, (_, i) => pakketwaarde(i, huidigLijst));
+  let beste = huidigLijst;
+  let besteVoorzichtig = 0;
+  let besteKosten = 0;
+  for (const set of geldig) {
+    const d = Array.from({ length: N }, (_, i) => pakketwaarde(i, set) - waardeHuidig[i]);
+    const voorzichtig = percentiel(d, VOORZICHTIG_PERCENTIEL);
+    const kosten = mediaan(Array.from({ length: N }, (_, i) => kostenPerHh(i, set)));
+    if (voorzichtig > besteVoorzichtig + 1e-9 || (Math.abs(voorzichtig - besteVoorzichtig) <= 1e-9 && kosten < besteKosten)) {
+      beste = set;
+      besteVoorzichtig = voorzichtig;
+      besteKosten = kosten;
+    }
+  }
+
+  const gemiddeld = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const scoreHuidig = Array.from({ length: N }, (_, i) => subdoelScores(i, huidigLijst));
+  const scoreAi = Array.from({ length: N }, (_, i) => subdoelScores(i, beste));
+  const thHuidig = scoreHuidig.map(gemiddeld);
+  const thAi = scoreAi.map(gemiddeld);
+  const verschil = verdeling(thAi.map((v, i) => v - thHuidig[i]));
+
+  const nuScores = subdoelen.map((sd) => (sd.huidig ? schaalScore(sd.huidig.waarde, sd, variant) : null));
+  const nu = nuScores.every((x) => x !== null) ? gemiddeld(nuScores as number[]) : null;
+
+  const perGroep = groepsVerschil(beste);
+  const totaal = groepen.reduce((a, g) => a + g.aantalPersonen, 0) || 1;
+  const aandeel = (f: (n: number) => boolean) =>
+    perGroep.reduce((a, g) => a + (f(g.netto) ? groepen.find((x) => x.id === g.groep)!.aantalPersonen : 0), 0) / totaal;
+
+  const resultaat: SubthemaResultaat = {
+    thema: kader.thema,
+    subthema: st.id,
+    iteraties: N,
+    seed,
+    nu,
+    huidigBeleid: verdeling(thHuidig),
+    aiVoorstel: verdeling(thAi),
+    verschil,
+    verschilAantoonbaar: verschil.p10 > 0 || verschil.p90 < 0,
+    voorstel: {
+      maatregelIds: beste,
+      toegevoegd: beste.filter((id) => !huidig.has(id)),
+      geschrapt: huidigLijst.filter((id) => !beste.includes(id)),
+    },
+    kostenPerHuishouden: verdeling(Array.from({ length: N }, (_, i) => kostenPerHh(i, beste))),
+    breedte: { positief: aandeel((n) => n > 0), negatief: aandeel((n) => n < 0), neutraal: aandeel((n) => n === 0), perGroep },
+    subdoelen: subdoelen.map((sd, s) => ({
+      id: sd.id,
+      nu: nuScores[s],
+      huidigBeleid: verdeling(scoreHuidig.map((x) => x[s])),
+      aiVoorstel: verdeling(scoreAi.map((x) => x[s])),
+    })),
+    robuust: null,
+    gevoeligheid: [],
+    aantalPakkettenBekeken: geldig.length,
+    uitgesloten,
+    waarschuwingen: [...new Set(waarschuwingen)],
+  };
+
+  if (opties.gevoeligheid !== false) {
+    const varianten: { naam: string; opties: Opties }[] = [];
+    if (st.subdoelen.filter(telMee).every((sd) => sd.schaalAlternatief))
+      varianten.push({ naam: "schaal P25-P75", opties: { schaal: "p25p75" } });
+    else resultaat.waarschuwingen.push("Gevoeligheid schaal P25-P75 niet mogelijk: schaalAlternatief ontbreekt.");
+    if (subdoelen.length > 1)
+      for (const sd of subdoelen) varianten.push({ naam: `zonder subdoel ${sd.id}`, opties: { zonderSubdoel: sd.id } });
+    const zelfde = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+    for (const v of varianten) {
+      const r = berekenSubthema(kader, dossier, { ...opties, ...v.opties, gevoeligheid: false });
+      resultaat.gevoeligheid.push({ variant: v.naam, voorstel: r.voorstel.maatregelIds, zelfde: zelfde(r.voorstel.maatregelIds, beste) });
+    }
+    resultaat.robuust = resultaat.gevoeligheid.every((g) => g.zelfde);
+  }
+
+  return resultaat;
+}

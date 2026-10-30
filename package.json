@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --import tsx --test lib/rekenmodel/*.test.ts",
+    "reken": "tsx scripts/reken.ts",
+    "bronnencheck": "tsx scripts/bronnencheck.ts"
   },
   "dependencies": {
     "next": "16.2.1",
@@ -18,6 +21,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tailwindcss": "^4",
+    "tsx": "^4.19.2",
     "typescript": "^5"
   }
 }

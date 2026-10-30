@@ -86,6 +86,7 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
   "versie": 1,
   "status": "concept",
   "peildatum": "2026-10-30",
+  "huishoudens": { "aantal": 0, "jaar": 2025, "bron": {} },
   "groepsindeling": {
     "dimensie": "woonsituatie",
     "groepen": [
@@ -180,7 +181,15 @@ Geen herkomst, geen `onderdeelHuidigBeleid`, geen partijtaal.
           "2035": { "waarde": 0, "laag": 0, "hoog": 0 },
           "klasse": "klein | middel | groot",
           "richting": "positief | negatief",
-          "afleiding": { "parameter": { "waarde": 0, "bron": {} }, "aannames": [""], "formule": "basis * elasticiteit * verandering" },
+          "afleiding": {
+            "variabelen": {
+              "basis": { "waarde": 0, "laag": 0, "hoog": 0, "bron": {} },
+              "elasticiteit": { "waarde": 0, "laag": 0, "hoog": 0, "bron": {} }
+            },
+            "aannames": [""],
+            "formule2030": "basis * elasticiteit * 0.1",
+            "formule2035": "basis * elasticiteit * 0.1"
+          },
           "bronnen": [{}]
         }
       ],
@@ -204,7 +213,7 @@ Geen herkomst, geen `onderdeelHuidigBeleid`, geen partijtaal.
 }
 ```
 
-Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid van de indicator; bij `afgeleid` ook `afleiding` (het rekenmodel herberekent de waarde uit de formule). Bij `indicatief` alleen `klasse` en `richting`. Checks en neveneffecten gebruiken de schaal -2 tot +2.
+Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid van de indicator; bij `afgeleid` ook `afleiding`. Formules mogen alleen getallen, namen uit `variabelen`, `+ - * /` en haakjes bevatten; het rekenmodel rekent ze uit en gebruikt `laag`/`hoog` van de variabelen voor de bandbreedte. De ingevulde `2030`/`2035`-waarden zijn dan alleen ter controle. Bij `indicatief` alleen `klasse` en `richting`. Checks en neveneffecten gebruiken de schaal -2 tot +2.
 
 ## dossier.json (hoofdagent)
 

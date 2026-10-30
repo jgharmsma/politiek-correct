@@ -309,6 +309,7 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 7. Horizon 2030 en 2035, gelijk gewogen.
 8. Het pakket wordt gekozen op een voorzichtige schatting (20e percentiel), wat bewezen maatregelen voortrekt boven veelbelovende maar onbewezen maatregelen.
 9. Kwetsbaarheid, klimaat, vrijheid en regeldruk, en houdbaarheid zijn verplichte checks met gelijk gewicht.
+10. *(v1.2-concept, nog vast te stellen)* De prijs van geld: € 500 extra netto last per huishouden per jaar kost 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
 
 ## 10. Presentatie
 
@@ -320,6 +321,23 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 
 Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger gepresenteerd.
 
+## 11. Uitwerking in het rekenmodel (v1.2-concept)
+
+Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volgen uit H4 en H6; alleen punt 1 is een nieuwe waardekeuze (H9.10).
+
+1. **Kosten-subdoel:** de score is 50 bij de kosten van het huidige beleid en daalt (of stijgt) met 50 punten per € 500 extra (of minder) netto last per huishouden per jaar, begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze, niet in de getoonde themascore; de kosten worden naast de score getoond ("kost € x per huishouden per jaar").
+2. **Voorzichtige keuze:** het model kiest het pakket met het hoogste 20e percentiel van de *verbetering ten opzichte van huidig beleid* (dezelfde trekkingen voor beide). Huidig beleid heeft per definitie verbetering 0, dus het AI-voorstel wijkt alleen af als het met 80% zekerheid beter is.
+3. **Verschil aantoonbaar:** als de 80%-band van het verschil tussen AI-voorstel en huidig beleid de nul niet bevat. Dat is strenger en zuiverder dan het vergelijken van twee losse banden.
+4. **Meerdere scoringsruns:** per trekking wordt per maatregel een willekeurige run gekozen. De spreiding tussen runs telt zo vanzelf mee in de band. Groepseffecten zijn de mediaan over runs; "strijdig met hoger recht" geldt bij een meerderheid of gelijke stand van de runs. De spiegelrun telt niet mee in de score; het verschil staat in het toetsrapport.
+5. **Overlap:** als twee maatregelen in een pakket op hetzelfde subdoel overlappen, wordt het kleinste van de twee effecten met de hoogst opgegeven overlapfactor verminderd.
+6. **Neveneffecten:** alleen op uitkomstdoelen die niet al door de subdoelen van het subthema worden gemeten (anders dubbeltelling). De checks klimaat, vrijheid en houdbaarheid gelden als neveneffect op D7, D5 en D8.
+7. **Standaarddekking:** beide varianten (lastenverzwaring, uitgavenverlaging) tellen in v1 even zwaar via het kosten-subdoel. Het verschil zit in wie betaalt en wordt in woorden getoond; de gevoeligheidsanalyse op dekking (H6.3) vervalt daarom tot een rekenmodel per inkomensgroep bestaat.
+8. **Zoeken:** tot 10 maatregelen worden alle combinaties doorgerekend; daarboven alleen de vooraf samengestelde pakketten plus huidig beleid.
+9. **Gelijke stand:** bij gelijke voorzichtige verbetering wint het goedkoopste pakket. Zekerheid en uitvoerbaarheid als eerdere beslisregels (H6.2) volgen in een latere versie.
+10. **Begrotingsoverzicht over thema's:** volgt zodra er meer dan één thema is doorgerekend.
+
+Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
+
 ## Versiebeheer
 
 | Versie | Datum | Wijziging |
@@ -327,3 +345,4 @@ Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger ge
 | 0.1 | 2026-03 | Werkdocument `project-plan.txt` |
 | 1.0-concept | 2026-10-30 | Doelen en thema's herzien, doelbereikscore, groepen als mensen, dekking verplicht, pakketkeuze in code, biaswaarborgen |
 | 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
+| 1.2-concept | 2026-10-30 | Uitwerking rekenmodel (H11) en waardekeuze prijs van geld (H9.10), nog vast te stellen door de eigenaar |

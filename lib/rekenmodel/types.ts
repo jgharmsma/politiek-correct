@@ -1,0 +1,120 @@
+// Typen voor het rekenmodel. Volgen de formaten in onderzoek/README.md.
+
+export type Score = "++" | "+" | "0" | "-" | "--" | "?";
+
+export const SCORE_WAARDE: Record<Score, number> = {
+  "++": 2,
+  "+": 1,
+  "0": 0,
+  "-": -1,
+  "--": -2,
+  "?": 0,
+};
+
+export type Horizon = "2030" | "2035";
+export const HORIZONNEN: Horizon[] = ["2030", "2035"];
+
+export interface BronRef {
+  id: string;
+  citaat?: string;
+  vindplaats?: string;
+}
+
+export interface Band {
+  waarde: number;
+  laag?: number;
+  hoog?: number;
+}
+
+export type SubdoelRol = "doel" | "verdeling" | "kosten" | "vrijheid" | "context";
+
+export interface Subdoel {
+  id: string;
+  rol: SubdoelRol;
+  omschrijving?: string;
+  indicator?: string;
+  eenheid?: string;
+  richting: "hoger-beter" | "lager-beter";
+  huidig?: { waarde: number; jaar?: number; bron?: BronRef };
+  schaal?: { p10: number; p90: number; basis?: string };
+  schaalAlternatief?: { p25: number; p75: number };
+  basislijn?: Record<Horizon, Band> & { methode?: string };
+  uitkomstdoelen?: string[];
+}
+
+export interface Groep {
+  id: string;
+  naam: string;
+  aantalPersonen: number;
+  kwetsbaar: boolean;
+}
+
+export interface Kader {
+  thema: string;
+  versie?: number;
+  status: string;
+  peildatum?: string;
+  huishoudens: { aantal: number };
+  groepsindeling: { dimensie?: string; groepen: Groep[] };
+  subthemas: { id: string; naam: string; subdoelen: Subdoel[] }[];
+}
+
+export interface Afleiding {
+  variabelen: Record<string, Band>;
+  formule2030: string;
+  formule2035: string;
+}
+
+export interface Effect {
+  subdoel: string;
+  soort: "direct-gemeten" | "afgeleid" | "indicatief";
+  "2030"?: Band;
+  "2035"?: Band;
+  klasse?: "klein" | "middel" | "groot";
+  richting?: "positief" | "negatief";
+  afleiding?: Afleiding;
+}
+
+export interface ScoringMaatregel {
+  id: string;
+  effecten: Effect[];
+  overlapMet?: { maatregel: string; subdoel: string; factor: number }[];
+  conflicteertMet?: string[];
+  groepseffecten: { groep: string; score: Score }[];
+  neveneffecten?: { uitkomstdoel: string; score: number }[];
+  checks?: {
+    klimaat?: { score: number };
+    vrijheidRegeldruk?: { score: number };
+    houdbaarheid?: { score: number };
+  };
+  toetsen: { juridisch: "past" | "wetswijziging" | "strijdig"; uitvoerbaarheid?: string };
+}
+
+export interface ScoringRun {
+  run: { nummer: number | string; soort: "normaal" | "spiegel" };
+  maatregelen: ScoringMaatregel[];
+}
+
+export interface DossierMaatregel {
+  id: string;
+  naam?: string;
+  onderdeelHuidigBeleid: boolean;
+  // Netto budgettaire last in miljoen euro per jaar, inclusief eigen dekking. Positief = kost geld.
+  kosten: Band;
+  dekking?: { eigen: boolean; omschrijving?: string };
+}
+
+export interface Dossier {
+  thema: string;
+  subthema: string;
+  status: string;
+  maatregelen: DossierMaatregel[];
+  scoringen: ScoringRun[];
+  pakketten?: { id: string; maatregelIds: string[] }[];
+}
+
+export interface Verdeling {
+  p10: number;
+  p50: number;
+  p90: number;
+}

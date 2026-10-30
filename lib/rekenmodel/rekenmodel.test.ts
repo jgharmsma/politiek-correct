@@ -1,0 +1,220 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { rekenFormule } from "./expressie";
+import { berekenSubthema, schaalScore } from "./subthema";
+import { Dossier, DossierMaatregel, Kader, ScoringMaatregel } from "./types";
+
+const kader: Kader = {
+  thema: "test",
+  status: "goedgekeurd",
+  huishoudens: { aantal: 8_000_000 },
+  groepsindeling: {
+    groepen: [
+      { id: "arm", naam: "Weinig buffer", aantalPersonen: 2_000_000, kwetsbaar: true },
+      { id: "rest", naam: "Overig", aantalPersonen: 8_000_000, kwetsbaar: false },
+    ],
+  },
+  subthemas: [
+    {
+      id: "sub",
+      naam: "Sub",
+      subdoelen: [
+        {
+          id: "aanbod",
+          rol: "doel",
+          richting: "hoger-beter",
+          huidig: { waarde: 50 },
+          schaal: { p10: 0, p90: 100 },
+          schaalAlternatief: { p25: 25, p75: 75 },
+          basislijn: { "2030": { waarde: 50, laag: 48, hoog: 52 }, "2035": { waarde: 50, laag: 48, hoog: 52 } },
+          uitkomstdoelen: ["D1"],
+        },
+        {
+          id: "last",
+          rol: "verdeling",
+          richting: "lager-beter",
+          huidig: { waarde: 40 },
+          schaal: { p10: 20, p90: 60 },
+          schaalAlternatief: { p25: 30, p75: 50 },
+          basislijn: { "2030": { waarde: 40 }, "2035": { waarde: 40 } },
+          uitkomstdoelen: ["D4"],
+        },
+        { id: "kosten", rol: "kosten", richting: "lager-beter" },
+      ],
+    },
+  ],
+};
+
+function maatregel(id: string, effect2030: number, extra: Partial<ScoringMaatregel> = {}): ScoringMaatregel {
+  return {
+    id,
+    effecten: [
+      { subdoel: "aanbod", soort: "direct-gemeten", "2030": { waarde: effect2030, laag: effect2030 * 0.8, hoog: effect2030 * 1.2 }, "2035": { waarde: effect2030 } },
+    ],
+    groepseffecten: [
+      { groep: "arm", score: "0" },
+      { groep: "rest", score: effect2030 > 0 ? "+" : "0" },
+    ],
+    toetsen: { juridisch: "past" },
+    ...extra,
+  };
+}
+
+function dossier(maatregelen: DossierMaatregel[], scoring: ScoringMaatregel[], runs = 1): Dossier {
+  return {
+    thema: "test",
+    subthema: "sub",
+    status: "goedgekeurd",
+    maatregelen,
+    scoringen: Array.from({ length: runs }, (_, n) => ({ run: { nummer: n + 1, soort: "normaal" as const }, maatregelen: scoring })),
+  };
+}
+
+const gratis = { waarde: 0 };
+const opties = { iteraties: 300, gevoeligheid: false };
+
+test("schaalscore houdt rekening met richting en begrenst op 0-100", () => {
+  const [aanbod, last] = kader.subthemas[0].subdoelen;
+  assert.equal(schaalScore(50, aanbod), 50);
+  assert.equal(schaalScore(150, aanbod), 100);
+  assert.equal(schaalScore(20, last), 100);
+  assert.equal(schaalScore(60, last), 0);
+  assert.equal(schaalScore(30, last, "p25p75"), 100);
+});
+
+test("formules rekenen correct en weigeren alles behalve rekenkunde", () => {
+  assert.equal(rekenFormule("basis * (1 + groei) - 2", { basis: 10, groei: 0.5 }), 13);
+  assert.equal(rekenFormule("-a / 4", { a: 8 }), -2);
+  assert.throws(() => rekenFormule("process.exit(1)", {}));
+  assert.throws(() => rekenFormule("onbekend * 2", {}));
+  assert.throws(() => rekenFormule("1 +", {}));
+});
+
+test("zonder maatregelen met effect blijft huidig beleid staan en is er geen aantoonbaar verschil", () => {
+  const d = dossier([{ id: "a", onderdeelHuidigBeleid: true, kosten: gratis }], [maatregel("a", 0)]);
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.maatregelIds, ["a"]);
+  assert.equal(r.verschilAantoonbaar, false);
+  assert.equal(r.verschil.p50, 0);
+});
+
+test("een gratis maatregel met duidelijk effect wordt gekozen en is reproduceerbaar", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("b", 10)]
+  );
+  const r1 = berekenSubthema(kader, d, opties);
+  const r2 = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r1.voorstel.toegevoegd, ["b"]);
+  assert.ok(r1.verschilAantoonbaar);
+  assert.ok(r1.aiVoorstel.p50 > r1.huidigBeleid.p50);
+  assert.deepEqual(r1, r2);
+  assert.equal(r1.breedte.positief, 0.8);
+});
+
+test("kosten tellen mee: hetzelfde effect voor veel geld verliest van niets doen", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "duur", onderdeelHuidigBeleid: false, kosten: { waarde: 8000 } },
+    ],
+    [maatregel("a", 0), maatregel("duur", 2)]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.toegevoegd, []);
+});
+
+test("harde regels: strijdig recht, conflicten en sterke achteruitgang van kwetsbaren worden uitgesloten", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "strijdig", onderdeelHuidigBeleid: false, kosten: gratis },
+      { id: "kwetsbaar", onderdeelHuidigBeleid: false, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+      { id: "c", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [
+      maatregel("a", 0),
+      maatregel("strijdig", 30, { toetsen: { juridisch: "strijdig" } }),
+      maatregel("kwetsbaar", 30, { groepseffecten: [{ groep: "arm", score: "--" }, { groep: "rest", score: "++" }] }),
+      maatregel("b", 10, { conflicteertMet: ["c"] }),
+      maatregel("c", 8),
+    ]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.ok(!r.voorstel.maatregelIds.includes("strijdig"));
+  assert.ok(!r.voorstel.maatregelIds.includes("kwetsbaar"));
+  assert.ok(!(r.voorstel.maatregelIds.includes("b") && r.voorstel.maatregelIds.includes("c")));
+  assert.ok(r.voorstel.maatregelIds.includes("b"));
+});
+
+test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstellen", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "kwetsbaar", onderdeelHuidigBeleid: false, kosten: gratis },
+      { id: "vangnet", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [
+      maatregel("a", 0),
+      maatregel("kwetsbaar", 30, { groepseffecten: [{ groep: "arm", score: "--" }, { groep: "rest", score: "++" }] }),
+      maatregel("vangnet", 0, { groepseffecten: [{ groep: "arm", score: "++" }, { groep: "rest", score: "0" }] }),
+    ]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual([...r.voorstel.toegevoegd].sort(), ["kwetsbaar", "vangnet"]);
+});
+
+test("overlap voorkomt dubbeltelling", () => {
+  const maatregelen: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    { id: "c", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const zonder = berekenSubthema(kader, dossier(maatregelen, [maatregel("a", 0), maatregel("b", 10), maatregel("c", 10)]), opties);
+  const met = berekenSubthema(
+    kader,
+    dossier(maatregelen, [maatregel("a", 0), maatregel("b", 10, { overlapMet: [{ maatregel: "c", subdoel: "aanbod", factor: 1 }] }), maatregel("c", 10)]),
+    opties
+  );
+  assert.ok(met.aiVoorstel.p50 < zonder.aiVoorstel.p50 - 2);
+});
+
+test("afgeleide effecten worden uit de formule berekend, niet uit de ingevulde waarde", () => {
+  const afgeleid = maatregel("b", 0, {
+    effecten: [
+      {
+        subdoel: "aanbod",
+        soort: "afgeleid",
+        "2030": { waarde: 999 },
+        afleiding: { variabelen: { basis: { waarde: 100 }, el: { waarde: 0.1 } }, formule2030: "basis * el", formule2035: "basis * el" },
+      },
+    ],
+  });
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), afgeleid]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  const aanbod = r.subdoelen.find((s) => s.id === "aanbod")!;
+  assert.ok(Math.abs(aanbod.aiVoorstel.p50 - 60) < 1.5, `verwacht ~60, kreeg ${aanbod.aiVoorstel.p50}`);
+});
+
+test("gevoeligheidsanalyse draait varianten en meldt robuustheid", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("b", 10)]
+  );
+  const r = berekenSubthema(kader, d, { iteraties: 200 });
+  assert.equal(r.gevoeligheid.length, 3);
+  assert.equal(typeof r.robuust, "boolean");
+});

@@ -1,6 +1,6 @@
-# Methodiek PolitiekCorrect (v1.1-concept)
+# Methodiek PolitiekCorrect (v1.1)
 
-Status: concept, opgesteld door de hoofdagent op 2026-10-30 en verbeterd na een onafhankelijke architectuurreview. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: vastgesteld door de eigenaar op 2026-10-30, inclusief de waardekeuzes in hoofdstuk 9. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -326,4 +326,4 @@ Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger ge
 |---|---|---|
 | 0.1 | 2026-03 | Werkdocument `project-plan.txt` |
 | 1.0-concept | 2026-10-30 | Doelen en thema's herzien, doelbereikscore, groepen als mensen, dekking verplicht, pakketkeuze in code, biaswaarborgen |
-| 1.1-concept | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
+| 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |

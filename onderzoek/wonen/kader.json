@@ -1,0 +1,1274 @@
+{
+  "thema": "wonen",
+  "versie": 1,
+  "status": "concept",
+  "peildatum": "2026-10-30",
+  "huishoudens": {
+    "aantal": 8474674,
+    "jaar": 2026,
+    "bron": {
+      "id": "WON-009",
+      "citaat": "\"TotaalParticuliereHuishoudens_1\":8474674",
+      "vindplaats": "71486ned, RegioS=NL01, LeeftijdReferentiepersoon=Totaal (10000), Perioden=2026JJ00 (1 januari 2026), kolom TotaalParticuliereHuishoudens_1"
+    }
+  },
+  "groepsindeling": {
+    "dimensie": "woonsituatie",
+    "peiljaar": 2024,
+    "kwetsbaarCriterium": {
+      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt (methode CBS/SCP/Nibud, vervangt niet-veel-maar-toereikend), of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep (inkomenseffect 'laag'); dat regelt het rekenmodel, niet deze indeling. Uitkomst: alleen dak-en-thuisloos is kwetsbaar.",
+      "regel": "methodiek H11.13",
+      "bron": {
+        "id": "WON-007",
+        "citaat": "Voor de armoedekwalificatie wordt de nieuwe meetmethode van het CBS, SCP en Nibud gehanteerd.",
+        "vindplaats": "86127NED, tabeltoelichting (TableInfos, ShortDescription)"
+      }
+    },
+    "totaalPersonen": 17942942,
+    "groepen": [
+      {
+        "id": "eigenaar-bewoner",
+        "naam": "Eigenaar-bewoners (inclusief inwonenden en particuliere verhuurders die zelf in een koopwoning wonen)",
+        "aantalPersonen": 11341200,
+        "bron": {
+          "id": "WON-006",
+          "citaat": "11341.2",
+          "vindplaats": "86127NED, Geslacht=Totaal mannen en vrouwen (T001038), Leeftijd=Totaal (10000), Perioden=2024JJ00 (voorlopig), kenmerk 'Woningbezit: eigen woning' (1014800), kolom PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "aandeel onder de CBS-armoedegrens (H11.13): 0,6% (86127NED, PersonenArmRelatief_22 = 0.6); ook tot 150% van die grens 3,3%"
+      },
+      {
+        "id": "huur-met-huurtoeslag",
+        "naam": "Huurders met huurtoeslag (corporatie en particulier)",
+        "aantalPersonen": 2443800,
+        "bron": {
+          "id": "WON-006",
+          "citaat": "2443.8",
+          "vindplaats": "86127NED, Geslacht=Totaal mannen en vrouwen (T001038), Leeftijd=Totaal (10000), Perioden=2024JJ00 (voorlopig), kenmerk 'Woningbezit: huurwoning met huurtoeslag' (1014900), kolom PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "aandeel onder de CBS-armoedegrens: 9,4% (PersonenArmRelatief_22 = 9.4), onder de drempel van 50% (H11.13). Ter informatie: tot 125% van de grens 43,8%, tot 150% 64,6%. Lage inkomens in deze groep vallen onder de harde regel voor de laagste inkomensgroep"
+      },
+      {
+        "id": "huur-zonder-huurtoeslag",
+        "naam": "Huurders zonder huurtoeslag (corporatie, gereguleerd particulier, middenhuur en vrije sector)",
+        "aantalPersonen": 3722300,
+        "bron": {
+          "id": "WON-006",
+          "citaat": "3722.3",
+          "vindplaats": "86127NED, Geslacht=Totaal mannen en vrouwen (T001038), Leeftijd=Totaal (10000), Perioden=2024JJ00 (voorlopig), kenmerk 'Woningbezit: huurwoning geen huurtoeslag' (1014950), kolom PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "aandeel onder de CBS-armoedegrens: 6,9% (PersonenArmRelatief_22 = 6.9); tot 150% van de grens 18,7%"
+      },
+      {
+        "id": "institutioneel",
+        "naam": "Bewoners van institutionele huishoudens (zorginstellingen, opvang, detentie e.d.)",
+        "aantalPersonen": 289000,
+        "bron": {
+          "id": "WON-008",
+          "citaat": "\"PersonenInInstitutioneleHuishoudens_64\":289",
+          "vindplaats": "85496NED, Perioden=2024JJ00, kolom PersonenInInstitutioneleHuishoudens_64 (x 1 000, peildatum 1 januari 2024)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "CBS publiceert geen armoedecijfer voor institutionele huishoudens (buiten de populatie van 86127NED); criterium H11.13 niet toetsbaar en de groep is niet per definitie zonder buffer, daarom niet kwetsbaar (zie KL-WON-004)"
+      },
+      {
+        "id": "dak-en-thuisloos",
+        "naam": "Dakloze mensen (CBS-schatting, 18 tot 65 jaar)",
+        "aantalPersonen": 33000,
+        "bron": {
+          "id": "WON-010",
+          "citaat": "\"DaklozeMensen_1\":33.0",
+          "vindplaats": "85616NED, Persoonskenmerken=Totaal personen (T009002), Perioden=2024JJ00 (peildatum 1 januari 2024, voorlopig), kolom DaklozeMensen_1 (x 1 000)"
+        },
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "per definitie zonder buffer (methodiek 5.4: dakloos)"
+      },
+      {
+        "id": "overig-particulier",
+        "naam": "Overige inwoners in particuliere huishoudens zonder waargenomen inkomen of buiten de armoedestatistiek",
+        "aantalPersonen": 113642,
+        "bron": {
+          "id": "WON-008",
+          "citaat": "\"TotaleBevolking_1\":17942942",
+          "vindplaats": "Restgroep, berekend: totale bevolking 1 januari 2024 (85496NED, Perioden=2024JJ00, TotaleBevolking_1 = 17942942) min 17.507.300 personen in 86127NED (T009002, PersonenTotaal_1 = 17507.3) min 289.000 institutioneel (WON-008) min 33.000 dakloos (WON-010) = 113.642. Aanname: dakloze mensen vallen niet in de populatie van 86127NED; niet geverifieerd (KL-WON-014)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "geen inkomensgegevens beschikbaar; criterium niet toetsbaar (zie KL-WON-014)"
+      }
+    ]
+  },
+  "subthemas": [
+    {
+      "id": "betaalbaarheid-huur",
+      "naam": "Betaalbaarheid huur",
+      "subdoelen": [
+        {
+          "id": "overbelasting-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
+          "indicator": "Housing cost overburden rate (woonlasten inclusief energie, na aftrek huurtoeslag, boven 40% van het besteedbaar inkomen) van personen met een inkomen onder 60% van het mediane equivalente inkomen, alle woonvormen",
+          "eenheid": "% van de personen onder 60% mediaan",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "WON-004",
+              "citaat": "The Commission aims to promote policies that increase the supply of affordable housing, improve energy efficiency in buildings and support vulnerable populations such as low-income households and the homeless.",
+              "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Context"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-003",
+                "citaat": "The housing cost overburden rate is used in the Social Scoreboard of the European Pillar of Social Rights",
+                "vindplaats": "Glossary: Housing cost overburden rate, tweede alinea"
+              },
+              {
+                "id": "WON-005",
+                "citaat": "We maken afspraken om ook de komende jaren de huren gematigd te laten",
+                "vindplaats": "Nationale Prestatieafspraken 2025-2035, Inleiding, p. 3 (vervolg: 'groeien en het Rijk investeert daarnaast in de betaalbaarheid door vereenvoudiging en verhoging van de huurtoeslag')"
+              }
+            ]
+          },
+          "huidig": {
+            "waarde": 29.9,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-002",
+              "citaat": "29.9",
+              "vindplaats": "ilc_lvho07a, unit=PC, rskpovth=B_60 (Below 60%), age=TOTAL, sex=T, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 16.3,
+            "p90": 44.76,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-002",
+              "citaat": "Housing cost overburden rate by age, sex and poverty status",
+              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. Filter: rskpovth=B_60, age=TOTAL, sex=T"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 20.45,
+            "p75": 31.7
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 22.8,
+              "laag": 19.3,
+              "hoog": 29.9
+            },
+            "2035": {
+              "waarde": 15.8,
+              "laag": 8.7,
+              "hoog": 29.9
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "WON-002",
+              "citaat": "42.9",
+              "vindplaats": "Reeks NL 2016-2025 (10 meetjaren; 2016 = 42.9 met breukvlag b, 2025 = 29.9); OLS-helling -1,412 %-punt per jaar; waarde = laatste meting + helling x (jaar - 2025); band: geen verandering tot helling x 1,5 (methodiek 4.3)"
+            }
+          },
+          "uitkomstdoelen": [
+            "D1",
+            "D4"
+          ],
+          "toelichting": "Omvat ook eigenaren met een laag inkomen; 68,6% van de personen onder 60% mediaan in NL is huurder (WON-017, tenure=RENT, rskpovth=B_60, 2025). Geen politiek doel voor deze indicator gevonden."
+        },
+        {
+          "id": "overbelasting-huur-marktprijs",
+          "rol": "doel",
+          "omschrijving": "Huurders die een marktconforme huur betalen geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
+          "indicator": "Housing cost overburden rate van huurders met een huur tegen marktprijs (Eurostat tenure RENT_MKT). In NL sinds 2021 ongeveer 5,5% van de bevolking, vooral vrije sector (zie kader.md over de herindeling in 2021)",
+          "eenheid": "% van de huurders tegen marktprijs",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "WON-004",
+              "citaat": "The Commission aims to promote policies that increase the supply of affordable housing, improve energy efficiency in buildings and support vulnerable populations such as low-income households and the homeless.",
+              "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Context"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-005",
+                "citaat": "We maken afspraken om ook de komende jaren de huren gematigd te laten",
+                "vindplaats": "Nationale Prestatieafspraken 2025-2035, Inleiding, p. 3 (vervolg: 'groeien en het Rijk investeert daarnaast in de betaalbaarheid door vereenvoudiging en verhoging van de huurtoeslag')"
+              }
+            ]
+          },
+          "huidig": {
+            "waarde": 39.5,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-001",
+              "citaat": "39.5",
+              "vindplaats": "ilc_lvho07c, unit=PC, tenure=RENT_MKT (Tenant, rent at market price), geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 14.0,
+            "p90": 37.56,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-001",
+              "citaat": "Housing cost overburden rate by tenure status",
+              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. Filter: tenure=RENT_MKT"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 18.25,
+            "p75": 27.0
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 39.5,
+              "laag": 39.5,
+              "hoog": 39.55
+            },
+            "2035": {
+              "waarde": 39.5,
+              "laag": 39.5,
+              "hoog": 39.6
+            },
+            "methode": "standaardtrend",
+            "reeksbreuk": {
+              "jaar": 2021,
+              "meetjarenNaBreuk": 5,
+              "regel": "methodiek H11.12"
+            },
+            "bron": {
+              "id": "WON-001",
+              "citaat": "40.7",
+              "vindplaats": "Reeks NL 2021-2025 (2021 = 40.7, 2025 = 39.5). Breuk in 2021 (herindeling huurstatus, WON-017: aandeel RENT_MKT 2020 = 30.1, 2021 = 4.0). Regel H11.12: basislijn = geen verandering (laatste waarde 39.5); band van de laatste waarde tot de trend sinds de breuk (OLS-helling 2021-2025 +0,010 per jaar, vanaf de laatste meting: 2030 = 39.55, 2035 = 39.60)"
+            }
+          },
+          "uitkomstdoelen": [
+            "D1",
+            "D4"
+          ],
+          "toelichting": "Reeksbreuk 2021: Eurostat deelt Nederlandse huurders sinds 2021 anders in (aandeel RENT_MKT van 30,1% in 2020 naar 4,0% in 2021, niet gemarkeerd als breuk); daarom basislijn volgens H11.12. NL ligt in 2025 boven de EU-P90 (39,5 tegen 37,56): de score is 0. Vergelijkbaarheid tussen landen is beperkt doordat de indeling marktprijs/gereduceerde prijs per land verschilt."
+        },
+        {
+          "id": "overbelasting-huur-gereduceerd",
+          "rol": "doel",
+          "omschrijving": "Huurders met een gereguleerde of verlaagde huur geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
+          "indicator": "Housing cost overburden rate van huurders met een huur onder marktprijs of zonder huur (Eurostat tenure RENT_FR). In NL sinds 2021 ongeveer 25,7% van de bevolking, vooral sociale huur",
+          "eenheid": "% van de huurders met gereduceerde huur",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "WON-004",
+              "citaat": "The Commission aims to promote policies that increase the supply of affordable housing, improve energy efficiency in buildings and support vulnerable populations such as low-income households and the homeless.",
+              "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Context"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-005",
+                "citaat": "We maken afspraken om ook de komende jaren de huren gematigd te laten",
+                "vindplaats": "Nationale Prestatieafspraken 2025-2035, Inleiding, p. 3 (vervolg: 'groeien en het Rijk investeert daarnaast in de betaalbaarheid door vereenvoudiging en verhoging van de huurtoeslag')"
+              }
+            ]
+          },
+          "huidig": {
+            "waarde": 12.9,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-001",
+              "citaat": "12.9",
+              "vindplaats": "ilc_lvho07c, unit=PC, tenure=RENT_FR (Tenant, rent at reduced price or free), geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 2.95,
+            "p90": 13.1,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-001",
+              "citaat": "Housing cost overburden rate by tenure status",
+              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. Filter: tenure=RENT_FR; 26 lidstaten, DK ontbreekt voor 2025"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 4.4,
+            "p75": 10.32
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 12.9,
+              "laag": 0.0,
+              "hoog": 12.9
+            },
+            "2035": {
+              "waarde": 12.9,
+              "laag": 0.0,
+              "hoog": 12.9
+            },
+            "methode": "standaardtrend",
+            "reeksbreuk": {
+              "jaar": 2021,
+              "meetjarenNaBreuk": 5,
+              "regel": "methodiek H11.12"
+            },
+            "bron": {
+              "id": "WON-001",
+              "citaat": "21.2",
+              "vindplaats": "Reeks NL 2021-2025 (2021 = 21.2, 2022 = 26.1, 2023 = 21.9, 2024 = 14.3, 2025 = 12.9). Breuk in 2021 (herindeling huurstatus, WON-017: aandeel RENT_FR 2020 = 0.8, 2021 = 25.9). Regel H11.12: basislijn = geen verandering (laatste waarde 12.9); band van de laatste waarde tot de trend sinds de breuk (OLS-helling 2021-2025 -2,84 per jaar, vanaf de laatste meting, begrensd op 0: 2030 = 0, 2035 = 0)"
+            }
+          },
+          "uitkomstdoelen": [
+            "D1",
+            "D4"
+          ],
+          "controlereeks": {
+            "omschrijving": "CBS-woonquote (netto huur plus bijkomende woonlasten, gedeeld door besteedbaar inkomen) van huurders van een woningcorporatie, Nederland 2024",
+            "waarde": 25.4,
+            "eenheid": "%",
+            "jaar": 2024,
+            "bron": {
+              "id": "WON-011",
+              "citaat": "\"Woonquote_5\":25.4",
+              "vindplaats": "85949NED, EigenaarHuurder=Huurder van een woningcorporatie (A047047), Huishoudenskenmerken=Totaal, Woningkenmerken=Totaal, Regio=Nederland, Perioden=2024JJ00 (voorlopig), kolom Woonquote_5 (gemiddelde woonquote)"
+            }
+          },
+          "toelichting": "Reeksbreuk 2021: Eurostat deelt Nederlandse huurders sinds 2021 anders in (aandeel RENT_FR van 0,8% in 2020 naar 25,9% in 2021, niet gemarkeerd als breuk); daarom basislijn volgens H11.12. De onderkant van de band (0) volgt mechanisch uit de korte, dalende reeks sinds de breuk."
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema betaalbaarheid huur, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "afgeleid-door-rekenmodel",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid (onderzoek/README.md). Noemer: kader.huishoudens."
+        },
+        {
+          "id": "regulering-huurprijs",
+          "rol": "context",
+          "omschrijving": "Deel van de huurwoningen waarvoor een wettelijke maximale huurprijs geldt",
+          "indicator": "Aandeel huurwoningen met een wettelijke maximale huurprijs (puntenstelsel sociale huur en middenhuur tot en met 186 punten)",
+          "eenheid": "% van de huurvoorraad",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context-indicator volgens methodiek H11.14: een indicator die regulering meet heeft een politiek omstreden richting (4.2). D5 telt mee via de verplichte vrijheidscheck per maatregel. Een vervangende vrijheid-indicator met breed gedragen richting (administratieve lasten voor verhuurders en huurders bij gelijk doelbereik) is niet gevonden: KL-WON-016."
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Geen landelijke reeks gevonden van het aantal of aandeel gereguleerde huurwoningen na invoering van de Wet betaalbare huur (1 juli 2024). Zie KL-WON-001."
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woningbouw-aanbod",
+      "naam": "Woningbouw, aanbod en ruimte",
+      "subdoelen": [
+        {
+          "id": "woningtekort",
+          "rol": "doel",
+          "omschrijving": "Het aantal woningen sluit aan bij het aantal huishoudens dat een woning zoekt",
+          "indicator": "Statistisch woningtekort (ABF Primos) als % van de woningvoorraad",
+          "eenheid": "% van de woningvoorraad",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "parlement",
+            "bron": {
+              "id": "WON-012",
+              "citaat": "Nederland kampt met een groot woningtekort.",
+              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1 Aanleiding en doel"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-014",
+                "citaat": "Hierbij houden we vast aan het doel van het realiseren van 100.000",
+                "vindplaats": "Kamerstuk 32847, nr. 1493, p. 4"
+              }
+            ],
+            "toelichting": "Richting geldt tot het streefpercentage van 2%; daaronder noemt ABF risico's op leegstand (WON-014, voetnoot 2). Met de huidige schaal (P10 3,48) speelt dat niet."
+          },
+          "huidig": {
+            "waarde": 4.6,
+            "jaar": 2026,
+            "bron": {
+              "id": "WON-013",
+              "citaat": "4,6% van de woningvoorraad geraamd",
+              "vindplaats": "Primos-prognose 2026, Samenvatting, p. 5; ook tabel 3.2"
+            }
+          },
+          "schaal": {
+            "p10": 3.48,
+            "p90": 4.82,
+            "basis": "nl-25jaar",
+            "jaar": 2026,
+            "bron": {
+              "id": "WON-013",
+              "citaat": "Woningtekort: % van de woningvoorraad",
+              "vindplaats": "Primos-prognose 2026, tabel 3.2, reeks 2018-2026 (3,4 / 3,8 / 4,2 / 3,5 / 3,9 / 4,8 / 4,9 / 4,8 / 4,6). Alleen Nederlandse vergelijking en slechts 9 jaar: de methode is in 2018 herzien (zie KL-WON-006)"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 3.8,
+            "p75": 4.8
+          },
+          "politiekDoel": {
+            "waarde": 2.0,
+            "soort": "kabinet",
+            "bron": {
+              "id": "WON-014",
+              "citaat": "uitgangspunt het terugdringen van het woningtekort naar 2 procent in",
+              "vindplaats": "Kamerstuk 32847, nr. 1493, p. 4 (herijking woondeals 2027-2036)"
+            }
+          },
+          "basislijn": {
+            "2030": {
+              "waarde": 3.8,
+              "laag": null,
+              "hoog": null
+            },
+            "2035": {
+              "waarde": 2.9,
+              "laag": null,
+              "hoog": null
+            },
+            "methode": "prognose",
+            "bron": {
+              "id": "WON-013",
+              "citaat": "Verwacht wordt dat het tekort in 2031 tot 315.000 is teruggelopen, hetgeen dan 3,6% van de",
+              "vindplaats": "Primos-prognose 2026, par. 3.5.4, p. 45; 2041: 1,9%. 2030 en 2035 lineair geïnterpoleerd tussen 2026 (4,6%), 2031 (3,6%) en 2041 (1,9%). Band niet gepubliceerd (KL-WON-006)"
+            }
+          },
+          "uitkomstdoelen": [
+            "D1",
+            "D4"
+          ]
+        },
+        {
+          "id": "overbewoning-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen wonen niet in een te kleine woning",
+          "indicator": "Overcrowding rate (te weinig kamers voor de huishoudenssamenstelling) van personen onder 60% van het mediane equivalente inkomen",
+          "eenheid": "% van de personen onder 60% mediaan",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "WON-004",
+              "citaat": "The Commission aims to promote policies that increase the supply of affordable housing, improve energy efficiency in buildings and support vulnerable populations such as low-income households and the homeless.",
+              "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Context"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-018",
+                "citaat": "The overcrowding rate is defined as the percentage of the population living in an overcrowded household",
+                "vindplaats": "Glossary: Overcrowding rate"
+              }
+            ]
+          },
+          "huidig": {
+            "waarde": 13.4,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-015",
+              "citaat": "13.4",
+              "vindplaats": "ilc_lvho05a, unit=PC, rskpovth=B_60, age=TOTAL, sex=T, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 12.6,
+            "p90": 41.6,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-015",
+              "citaat": "Overcrowding rate by age, sex and poverty status - total population",
+              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. Filter: rskpovth=B_60, age=TOTAL, sex=T"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 21.95,
+            "p75": 37.85
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 13.4,
+              "laag": 13.4,
+              "hoog": 13.4
+            },
+            "2035": {
+              "waarde": 13.4,
+              "laag": 13.4,
+              "hoog": 13.4
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "WON-015",
+              "citaat": "14.6",
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 14.6, 2025 = 13.4); OLS-helling +0,002 per jaar; band geen verandering tot helling x 1,5"
+            }
+          },
+          "uitkomstdoelen": [
+            "D2",
+            "D4"
+          ]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema woningbouw, aanbod en ruimte, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "afgeleid-door-rekenmodel",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid (onderzoek/README.md). Noemer: kader.huishoudens."
+        },
+        {
+          "id": "doorlooptijd-woningbouw",
+          "rol": "vrijheid",
+          "omschrijving": "Regels en procedures vertragen woningbouw zo weinig mogelijk",
+          "indicator": "Gemiddelde doorlooptijd van initiatief tot oplevering van een woningbouwproject",
+          "eenheid": "jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "parlement",
+            "bron": {
+              "id": "WON-012",
+              "citaat": "Versnellen van procedures",
+              "vindplaats": "MvT Kamerstuk 36512, nr. 3, inhoudsopgave par. 3.1.9"
+            }
+          },
+          "huidig": {
+            "waarde": 10,
+            "jaar": 2024,
+            "bron": {
+              "id": "WON-012",
+              "citaat": "van initiatief tot realisatie – gemiddeld tien jaar",
+              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1 Aanleiding en doel"
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D5",
+            "D1"
+          ],
+          "toelichting": "Eén puntschatting, geen reeks en geen Europese vergelijking (KL-WON-007)."
+        }
+      ]
+    },
+    {
+      "id": "koopmarkt-starters",
+      "naam": "Koopmarkt en starters",
+      "subdoelen": [
+        {
+          "id": "overbelasting-eigenaren-hypotheek",
+          "rol": "doel",
+          "omschrijving": "Eigenaar-bewoners met een hypotheek kunnen hun woonlasten dragen",
+          "indicator": "Housing cost overburden rate van eigenaren met een hypotheek of woninglening (Eurostat tenure OWN_L)",
+          "eenheid": "% van de eigenaren met hypotheek",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "WON-004",
+              "citaat": "The Commission aims to promote policies that increase the supply of affordable housing, improve energy efficiency in buildings and support vulnerable populations such as low-income households and the homeless.",
+              "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Context"
+            }
+          },
+          "huidig": {
+            "waarde": 1.1,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-001",
+              "citaat": "1.1",
+              "vindplaats": "ilc_lvho07c, unit=PC, tenure=OWN_L, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 1.02,
+            "p90": 10.84,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-001",
+              "citaat": "Housing cost overburden rate by tenure status",
+              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. Filter: tenure=OWN_L"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 1.75,
+            "p75": 5.25
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 0.2,
+              "laag": 0.0,
+              "hoog": 1.1
+            },
+            "2035": {
+              "waarde": 0.0,
+              "laag": 0.0,
+              "hoog": 1.1
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "WON-001",
+              "citaat": "3.1",
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 3.1 met breukvlag b, 2025 = 1.1); OLS-helling -0,175 per jaar; begrensd op 0"
+            }
+          },
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "toelichting": "Meet de lasten van zittende eigenaren, niet de toegang voor starters."
+        },
+        {
+          "id": "toegang-starters",
+          "rol": "verdeling",
+          "omschrijving": "Jonge huishoudens en huishoudens met een middeninkomen kunnen een woning kopen",
+          "indicator": "Voorlopig: aandeel eigenaar-bewoners onder huishoudens met een hoofdbewoner van 25-34 jaar (definitie en bron nog vast te stellen)",
+          "eenheid": "%",
+          "richting": "hoger-beter",
+          "richtingOnderbouwing": {
+            "soort": "parlement",
+            "bron": null,
+            "toelichting": "Bron voor de richting nog niet geopend (KL-WON-008)"
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet gevonden binnen deze run (KL-WON-008)"
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D4",
+            "D1"
+          ]
+        },
+        {
+          "id": "eigenwoningbezit",
+          "rol": "context",
+          "omschrijving": "Aandeel inwoners dat in een eigen woning woont",
+          "indicator": "Aandeel van de bevolking in een koopwoning (Eurostat tenure OWN)",
+          "eenheid": "% van de bevolking",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context-indicator: of meer eigenwoningbezit beter is, is politiek omstreden (methodiek 4.2)."
+          },
+          "huidig": {
+            "waarde": 68.8,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-017",
+              "citaat": "68.8",
+              "vindplaats": "ilc_lvho02, unit=PC, tenure=OWN, hhcomp=TOTAL, rskpovth=TOTAL, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 60.2,
+            "p90": 90.44,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-017",
+              "citaat": "Distribution of population by tenure status, type of household and income group",
+              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. Filter: tenure=OWN, hhcomp=TOTAL, rskpovth=TOTAL"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 67.85,
+            "p75": 84.15
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 68.9,
+              "laag": 68.8,
+              "hoog": 68.9
+            },
+            "2035": {
+              "waarde": 68.9,
+              "laag": 68.8,
+              "hoog": 69.0
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "WON-017",
+              "citaat": "69.0",
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 69.0, 2025 = 68.8); OLS-helling +0,013 per jaar"
+            }
+          },
+          "uitkomstdoelen": [
+            "D1"
+          ]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema koopmarkt en starters, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "afgeleid-door-rekenmodel",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid (onderzoek/README.md). Noemer: kader.huishoudens."
+        },
+        {
+          "id": "leennormen",
+          "rol": "context",
+          "omschrijving": "Strengheid van de wettelijke leennormen voor een hypotheek",
+          "indicator": "Voorlopig: wettelijke maximale financieringslast en loan-to-value (definitie nog vast te stellen)",
+          "eenheid": "nog vast te stellen",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context volgens methodiek H11.14: meet regulering, richting omstreden. D5 telt mee via de vrijheidscheck. Waarde nog niet uitgewerkt (KL-WON-011)"
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet uitgewerkt in deze run (KL-WON-011)"
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verduurzaming-woningvoorraad",
+      "naam": "Verduurzaming woningvoorraad",
+      "subdoelen": [
+        {
+          "id": "warm-wonen-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen kunnen hun woning voldoende warm houden",
+          "indicator": "Aandeel personen onder 60% van het mediane equivalente inkomen dat de woning niet voldoende warm kan houden (zelfrapportage, EU-SILC)",
+          "eenheid": "% van de personen onder 60% mediaan",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "WON-004",
+              "citaat": "The Commission aims to promote policies that increase the supply of affordable housing, improve energy efficiency in buildings and support vulnerable populations such as low-income households and the homeless.",
+              "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Context"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-004",
+                "citaat": "The ability to keep the house adequately warm explicitly focuses on affordability",
+                "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Housing discrimination and affordability"
+              }
+            ]
+          },
+          "huidig": {
+            "waarde": 21.3,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-016",
+              "citaat": "21.3",
+              "vindplaats": "ilc_mdes01, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 8.14,
+            "p90": 32.2,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-016",
+              "citaat": "Inability to keep home adequately warm",
+              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. Filter: hhcomp=TOTAL, rskpovth=B_60"
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 10.4,
+            "p75": 25.25
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 30.0,
+              "laag": 21.3,
+              "hoog": 34.4
+            },
+            "2035": {
+              "waarde": 38.8,
+              "laag": 21.3,
+              "hoog": 47.5
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "WON-016",
+              "citaat": "7.9",
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 7.9, 2022 = 14.9, 2023 = 21.6, 2025 = 21.3); OLS-helling +1,749 per jaar"
+            }
+          },
+          "uitkomstdoelen": [
+            "D2",
+            "D7",
+            "D4"
+          ],
+          "toelichting": "Trend sterk beïnvloed door de energieprijzen van 2022-2023; de lineaire doortrekking is waarschijnlijk te hoog (KL-WON-015)."
+        },
+        {
+          "id": "efg-labels",
+          "rol": "doel",
+          "omschrijving": "Weinig woningen met een slecht energielabel",
+          "indicator": "Aandeel woningen met energielabel E, F of G",
+          "eenheid": "% van de woningvoorraad",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "parlement",
+            "bron": {
+              "id": "WON-005",
+              "citaat": "Woningcorporaties blijven onverminderd inzet plegen om uiterlijk in 2028 alle E, F en G-labels uit de",
+              "vindplaats": "Nationale Prestatieafspraken 2025-2035, hoofdstuk Verduurzaming, 'Uitfaseren E-, F- en G-label-woningen'"
+            }
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet gevonden binnen deze run (KL-WON-009)"
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": {
+            "waarde": 0,
+            "soort": "kabinet",
+            "bron": {
+              "id": "WON-005",
+              "citaat": "Woningcorporaties blijven onverminderd inzet plegen om uiterlijk in 2028 alle E, F en G-labels uit de",
+              "vindplaats": "Nationale Prestatieafspraken 2025-2035; geldt alleen voor corporatiewoningen, jaar 2028"
+            }
+          },
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D7",
+            "D2"
+          ]
+        },
+        {
+          "id": "co2-woningen",
+          "rol": "doel",
+          "omschrijving": "Lagere broeikasgasuitstoot van woningen",
+          "indicator": "Directe CO2-uitstoot van woningen (Mton per jaar)",
+          "eenheid": "Mton CO2-eq per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": null,
+            "toelichting": "Klimaatwet; bron nog niet geopend in deze run (KL-WON-010)"
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet uitgewerkt in deze run; PBL Klimaat- en Energieverkenning is de aangewezen prognose (KL-WON-010)"
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "prognose",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D7"
+          ]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema verduurzaming woningvoorraad, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "afgeleid-door-rekenmodel",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid (onderzoek/README.md). Noemer: kader.huishoudens."
+        },
+        {
+          "id": "administratieve-lasten-verduurzaming",
+          "rol": "vrijheid",
+          "omschrijving": "Lage administratieve lasten voor woningeigenaren en verhuurders bij verduurzaming, bij gelijk doelbereik",
+          "indicator": "Voorlopig: administratieve lasten (uren of euro per jaar) van verduurzamingsregels voor woningeigenaren en verhuurders (definitie en bron nog vast te stellen)",
+          "eenheid": "nog vast te stellen",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek H11.14 noemt administratieve lasten bij gelijk doelbereik als vrijheid-indicator met breed gedragen richting. Externe bron en waarde nog niet gevonden (KL-WON-011)"
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet uitgewerkt in deze run (KL-WON-011)"
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dakloosheid-sociale-huur",
+      "naam": "Dakloosheid en sociale huur",
+      "subdoelen": [
+        {
+          "id": "dakloze-mensen",
+          "rol": "verdeling",
+          "omschrijving": "Zo weinig mogelijk mensen zijn dakloos",
+          "indicator": "Geschat aantal dakloze mensen van 18 tot 65 jaar op 1 januari (CBS, geregistreerd plus bijschatting)",
+          "eenheid": "x 1.000 personen",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "parlement",
+            "bron": {
+              "id": "WON-012",
+              "citaat": "is de beëindiging van dakloosheid in 2030",
+              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 3.2.4 (Nationaal Actieplan Dakloosheid: Eerst een Thuis; Lissabon Verklaring)"
+            }
+          },
+          "huidig": {
+            "waarde": 33.0,
+            "jaar": 2024,
+            "bron": {
+              "id": "WON-010",
+              "citaat": "\"DaklozeMensen_1\":33.0",
+              "vindplaats": "85616NED, Persoonskenmerken=T009002, Perioden=2024JJ00 (voorlopig)"
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": {
+            "waarde": 0,
+            "soort": "kabinet",
+            "bron": {
+              "id": "WON-012",
+              "citaat": "is de beëindiging van dakloosheid in 2030",
+              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 3.2.4"
+            }
+          },
+          "basislijn": {
+            "2030": {
+              "waarde": 33.0,
+              "laag": 33.0,
+              "hoog": 52.2
+            },
+            "2035": {
+              "waarde": 33.0,
+              "laag": 33.0,
+              "hoog": 68.2
+            },
+            "methode": "standaardtrend",
+            "reeksbreuk": {
+              "jaar": 2022,
+              "meetjarenNaBreuk": 3,
+              "regel": "methodiek H11.12"
+            },
+            "bron": {
+              "id": "WON-010",
+              "citaat": "\"DaklozeMensen_1\":26.6",
+              "vindplaats": "85616NED, reeks 2022-2024 (26.6 / 30.6 / 33.0). Breuk: nieuwe CBS-schattingsmethode vanaf peildatum 2022 (oudere reeks 80799ned/84990NED niet vergelijkbaar). Regel H11.12: basislijn = geen verandering (33.0); band tot de trend sinds de breuk (OLS-helling +3,2 duizend per jaar, vanaf de laatste meting: 2030 = 52.2, 2035 = 68.2)"
+            }
+          },
+          "uitkomstdoelen": [
+            "D1",
+            "D2",
+            "D4"
+          ],
+          "toelichting": "Reeksbreuk 2022 (nieuwe CBS-methode), 3 meetjaren erna: basislijn volgens H11.12. Geen schaal: geen vergelijkbare EU-27-data en de Nederlandse reeks in deze methode loopt pas vanaf 2022 (KL-WON-013)."
+        },
+        {
+          "id": "zoektijd-sociale-huur",
+          "rol": "doel",
+          "omschrijving": "Woningzoekenden vinden binnen redelijke tijd een sociale huurwoning",
+          "indicator": "Gemiddelde inschrijfduur of zoektijd bij toewijzing van een sociale huurwoning (definitie nog vast te stellen)",
+          "eenheid": "jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "parlement",
+            "bron": null,
+            "toelichting": "Bron nog niet geopend (KL-WON-012)"
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Geen landelijke reeks gevonden in deze run (KL-WON-012)"
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D4",
+            "D1"
+          ]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema dakloosheid en sociale huur, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "afgeleid-door-rekenmodel",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid (onderzoek/README.md). Noemer: kader.huishoudens."
+        }
+      ]
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-WON-001",
+      "omschrijving": "Aantal en aandeel huurwoningen met een wettelijke maximale huurprijs na invoering van de Wet betaalbare huur (context-indicator betaalbaarheid-huur) niet gevonden.",
+      "benodigdeData": "Landelijke reeks gereguleerde huurwoningen naar segment (sociaal, middenhuur, vrij), bijv. uit WoON, Staat van de Volkshuisvesting of de evaluatie van de Wet betaalbare huur (2027)."
+    },
+    {
+      "id": "KL-WON-002",
+      "omschrijving": "Kostenindicatoren hebben geen Europese schaal; waarde en basislijn komen uit het rekenmodel.",
+      "benodigdeData": "Besluit hoofdagent over schaal voor de kostenindicator (methodiek 4.4 noemt geen schaal)."
+    },
+    {
+      "id": "KL-WON-003",
+      "omschrijving": "Eurostat-reeksen naar huurstatus (RENT_MKT, RENT_FR) hebben voor NL een ongemarkeerde breuk in 2021: het aandeel RENT_MKT daalt van 30,1% naar 4,0% en RENT_FR stijgt van 0,8% naar 25,9%. Opgelost met regel H11.12 (basislijn geen verandering, band tot trend sinds de breuk). Open: officiële bevestiging van de herindeling.",
+      "benodigdeData": "Methodologische toelichting van CBS/Eurostat over de herindeling van huurstatus in EU-SILC NL 2021; CBS-woonquote (85949NED) blijft Nederlandse controlereeks."
+    },
+    {
+      "id": "KL-WON-004",
+      "omschrijving": "Criterium vastgesteld in H11.13 (CBS-armoedegrens). Open: voor institutionele huishoudens en de restgroep is geen armoedecijfer beschikbaar.",
+      "benodigdeData": "CBS-maatwerk: armoede onder bewoners van institutionele huishoudens."
+    },
+    {
+      "id": "KL-WON-005",
+      "omschrijving": "Personen- en armoedecijfers zijn niet uitgesplitst naar corporatiehuur en particuliere huur; de groepsindeling gebruikt daarom huurtoeslag ja/nee.",
+      "benodigdeData": "CBS-maatwerk: personen en armoede naar type verhuurder (corporatie, particulier gereguleerd, middenhuur, vrije sector)."
+    },
+    {
+      "id": "KL-WON-006",
+      "omschrijving": "Woningtekort: geen Europese vergelijking; Nederlandse reeks volgens huidige methode alleen 2018-2026; Primos publiceert geen band voor het tekort; 2030 en 2035 zijn geïnterpoleerd uit 2026, 2031 en 2041.",
+      "benodigdeData": "Jaarlijkse tekortprognose met onzekerheidsband van ABF; Europese spanningsindicator."
+    },
+    {
+      "id": "KL-WON-007",
+      "omschrijving": "Doorlooptijd woningbouw: één puntschatting (gemiddeld tien jaar), geen reeks.",
+      "benodigdeData": "Monitor doorlooptijden van plan tot oplevering, bijv. uit Landelijke Monitor Voortgang Woningbouw."
+    },
+    {
+      "id": "KL-WON-008",
+      "omschrijving": "Verdelingsindicator voor starters en jongeren op de koopmarkt niet uitgewerkt.",
+      "benodigdeData": "CBS of Eurostat: eigenwoningbezit naar leeftijd en inkomen; Kadaster: aandeel starters bij aankopen."
+    },
+    {
+      "id": "KL-WON-009",
+      "omschrijving": "Aandeel woningen met energielabel E, F of G niet opgezocht.",
+      "benodigdeData": "RVO/CBS-reeks energielabels woningvoorraad; Europese vergelijking ontbreekt waarschijnlijk."
+    },
+    {
+      "id": "KL-WON-010",
+      "omschrijving": "CO2-uitstoot woningen en PBL-prognose (KEV) niet opgezocht.",
+      "benodigdeData": "PBL Klimaat- en Energieverkenning, sector gebouwde omgeving, deel woningen; Eurostat env_air_gge voor EU-schaal per inwoner."
+    },
+    {
+      "id": "KL-WON-011",
+      "omschrijving": "Leennormen (context) en administratieve lasten verduurzaming (vrijheid) niet uitgewerkt; koopmarkt-starters heeft geen vrijheid-indicator met breed gedragen richting.",
+      "benodigdeData": "Na de inventaris vaststellen welke geboden of verboden voorkomen; daarna indicator kiezen."
+    },
+    {
+      "id": "KL-WON-012",
+      "omschrijving": "Geen landelijke reeks wachttijd of zoektijd sociale huur gevonden.",
+      "benodigdeData": "Landelijke registratie inschrijfduur bij toewijzing (corporaties, WoON)."
+    },
+    {
+      "id": "KL-WON-013",
+      "omschrijving": "Dakloosheid: geen vergelijkbare EU-27-data; CBS-reeks in huidige methode vanaf 2022 (3 meetjaren); personen onder 18 en vanaf 65 jaar niet meegeteld; cijfers 2025 nog niet in StatLine.",
+      "benodigdeData": "Nieuwe CBS-cijfers; ETHOS-conforme Europese telling."
+    },
+    {
+      "id": "KL-WON-014",
+      "omschrijving": "Overlap tussen de CBS-schatting van dakloze mensen en de populaties van 86127NED en institutionele huishoudens is niet vastgesteld; de restgroep is rekenkundig bepaald.",
+      "benodigdeData": "CBS-toelichting over de populatieafbakening van de daklozenschatting."
+    },
+    {
+      "id": "KL-WON-016",
+      "omschrijving": "Geen vrijheid-indicator met breed gedragen richting gevonden voor betaalbaarheid-huur (H11.14). Kandidaat: administratieve lasten van huurregels voor verhuurders en huurders bij gelijk doelbereik; geen meting gevonden. D5 telt tot dan mee via de vrijheidscheck per maatregel.",
+      "benodigdeData": "Meting van administratieve lasten van huurprijsregels (bijv. ATR-advies of regeldrukparagraaf Wet betaalbare huur, Kamerstuk 36496) in uren of euro per jaar."
+    },
+    {
+      "id": "KL-WON-015",
+      "omschrijving": "Energiearmoede-indicator: de standaardtrend wordt gedreven door de energiecrisis 2022-2023.",
+      "benodigdeData": "Prognose energiearmoede (TNO/PBL) of kaderregel voor schokjaren."
+    }
+  ]
+}

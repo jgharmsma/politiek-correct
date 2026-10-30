@@ -17,15 +17,26 @@ if (!thema) {
   process.exit(1);
 }
 const map = path.join(process.cwd(), "onderzoek", thema);
-const bronnen = new Map<string, Bron>(
-  (JSON.parse(fs.readFileSync(path.join(map, "bronnen.json"), "utf8")).bronnen as Bron[]).map((b) => [b.id, b])
-);
+// Bronregister: bronnen.json van het thema plus eventuele bronnen-*.json in submappen (bijv. van een inventaris).
+function bronBestanden(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return bronBestanden(p);
+    return e.name === "bronnen.json" || /^bronnen-.+\.json$/.test(e.name) ? [p] : [];
+  });
+}
+const bronnen = new Map<string, Bron>();
+for (const f of bronBestanden(map))
+  for (const b of JSON.parse(fs.readFileSync(f, "utf8")).bronnen as Bron[]) {
+    if (bronnen.has(b.id)) console.error(`Waarschuwing: bron-ID ${b.id} staat in meer dan één bronnenbestand (${path.relative(map, f)}).`);
+    bronnen.set(b.id, b);
+  }
 
 function alleJson(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) return alleJson(p);
-    return e.name.endsWith(".json") && e.name !== "bronnen.json" && e.name !== "resultaat.json" ? [p] : [];
+    return e.name.endsWith(".json") && !/^bronnen(-.+)?\.json$/.test(e.name) && e.name !== "resultaat.json" ? [p] : [];
   });
 }
 
@@ -63,7 +74,10 @@ function htmlNaarTekst(html: string): string {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&euro;/g, "\u20ac")
+    .replace(/&([a-z])(acute|grave|uml|circ);/gi, (_, l) => l);
 }
 
 const cache = new Map<string, { tekst?: string; fout?: string }>();
@@ -85,7 +99,7 @@ async function haalTekst(url: string): Promise<{ tekst?: string; fout?: string }
       if (type.includes("pdf") || url.toLowerCase().endsWith(".pdf")) {
         const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pc-bron-")), "bron.pdf");
         fs.writeFileSync(tmp, buf);
-        uit = { tekst: execFileSync("pdftotext", ["-layout", tmp, "-"], { maxBuffer: 200 * 1024 * 1024 }).toString("utf8") };
+        uit = { tekst: execFileSync("pdftotext", ["-layout", tmp, "-"], { maxBuffer: 200 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8") };
         fs.rmSync(path.dirname(tmp), { recursive: true, force: true });
       } else if (type.includes("json") || type.includes("csv") || type.includes("text/plain")) uit = { tekst: buf.toString("utf8") };
       else uit = { tekst: htmlNaarTekst(buf.toString("utf8")) };

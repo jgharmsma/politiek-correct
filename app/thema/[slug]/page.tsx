@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThema } from "@/lib/data";
-import { themaScoreKleur } from "@/lib/data/scores";
 import { Thema, Subthema, BELANGENGROEPEN } from "@/lib/data/types";
 import Accordion from "./Accordion";
 import AiAdviesContent from "./AiAdviesContent";
 
 function ThemaHeader({ thema }: { thema: Thema }) {
-  const kleur = themaScoreKleur(thema.score);
   return (
     <header>
       <div className="flex flex-wrap items-center gap-3 mb-3">
@@ -17,31 +15,15 @@ function ThemaHeader({ thema }: { thema: Thema }) {
         >
           {thema.naam}
         </h1>
-        <span
-          className="text-sm font-semibold px-2.5 py-1 rounded-full"
-          style={{
-            color: kleur,
-            background: kleur + "18",
-            border: `1px solid ${kleur}40`,
-          }}
-        >
-          {thema.status}
-        </span>
       </div>
 
-      <div className="mb-4">
-        <div className="flex items-baseline gap-1.5 mb-2">
-          <span className="text-4xl font-bold tabular-nums" style={{ color: kleur }}>
-            {thema.score}
-          </span>
-          <span className="text-lg" style={{ color: "var(--subtle)" }}>/100</span>
-        </div>
-        <div className="h-2 w-full max-w-sm rounded-full" style={{ background: "var(--card-border)" }}>
-          <div
-            className="h-2 rounded-full"
-            style={{ width: `${thema.score}%`, background: kleur }}
-          />
-        </div>
+      <div
+        className="mb-4 rounded-lg px-4 py-3 text-sm leading-relaxed max-w-3xl"
+        style={{ background: "#fef3c7", color: "#78350f", border: "1px solid #fcd34d" }}
+      >
+        <strong>Proefversie v0.1 (maart 2026).</strong> Deze analyse is met de hand opgesteld, is niet getoetst en
+        volgt niet de huidige methodiek. De scores en het advies zijn daarom niet betrouwbaar. Wonen wordt opnieuw
+        onderzocht volgens methodiek v1.1; deze pagina wordt dan vervangen.
       </div>
 
       <p className="text-lg leading-relaxed max-w-3xl" style={{ color: "var(--muted)" }}>
@@ -264,8 +246,7 @@ export default async function ThemaPagina({
       >
         <div className="max-w-4xl mx-auto px-4 py-5">
           <p className="text-sm" style={{ color: "var(--subtle)" }}>
-            {new Date().getFullYear()} PolitiekCorrect.com -- Scores zijn indicatief en gebaseerd
-            op openbare bronnen. Geen partijpolitieke affiliatie.
+            {new Date().getFullYear()} PolitiekCorrect.com -- Proefversie v0.1, niet getoetst. Geen partijpolitieke affiliatie.
           </p>
         </div>
       </footer>

@@ -126,6 +126,14 @@ export default function MethodiekPagina() {
           <p className="text-lg sm:text-xl max-w-3xl leading-relaxed" style={{ color: "var(--muted)" }}>
             Geen meningen, geen agenda. Alleen data, doorrekeningen en eerlijke afwegingen.
           </p>
+          <p
+            className="mt-6 max-w-3xl rounded-lg px-4 py-3 text-sm leading-relaxed"
+            style={{ background: "#fef3c7", color: "#78350f", border: "1px solid #fcd34d" }}
+          >
+            Deze pagina beschrijft nog de proefversie v0.1. Inmiddels is een nieuwe methodiek (v1.1) vastgesteld, met
+            onder meer acht uitkomstdoelen, veertien thema&apos;s, vergelijking met de Europese top, verplichte
+            kostendekking en onafhankelijke toetsing van elk onderzoek. Deze uitleg wordt binnenkort vervangen.
+          </p>
         </div>
       </section>
 

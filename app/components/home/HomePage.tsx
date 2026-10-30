@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { getHomepagePillsForSlug } from "@/lib/data/homepage-pills";
 import type { HomepageThema } from "@/lib/data";
-import { themaScoreKleur } from "@/lib/data/scores";
 import { FadeInCard } from "./FadeInCard";
 
 function SlotIcoon({ className }: { className?: string }) {
@@ -24,150 +22,57 @@ function SlotIcoon({ className }: { className?: string }) {
   );
 }
 
-function ScoreBalk({ score }: { score: number }) {
-  const kleur = themaScoreKleur(score);
-  return (
-    <div className="mt-3 mb-1">
-      <div className="flex items-baseline gap-1 mb-2">
-        <span className="text-xl font-bold tabular-nums" style={{ color: kleur }}>
-          {score}
-        </span>
-        <span className="text-sm font-medium" style={{ color: "var(--subtle)" }}>
-          /100
-        </span>
-      </div>
-      <div className="h-1.5 w-full rounded-full" style={{ background: "var(--card-border)" }}>
-        <div
-          className="h-1.5 rounded-full"
-          style={{ width: `${score}%`, background: kleur, opacity: 0.85 }}
-        />
-      </div>
-    </div>
-  );
-}
+const STATUS_LABEL: Record<HomepageThema["status"], string> = {
+  "nog-niet-geanalyseerd": "Nog niet geanalyseerd",
+  "in-onderzoek": "In onderzoek",
+  gepubliceerd: "Gepubliceerd",
+};
 
-function StatusBadge({ status, score }: { status: string; score: number }) {
-  const kleur = themaScoreKleur(score);
+function StatusBadge({ status }: { status: HomepageThema["status"] }) {
+  const actief = status === "in-onderzoek";
   return (
     <span
-      className="inline-block text-sm font-semibold px-2.5 py-1 rounded-full shrink-0"
+      className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full shrink-0"
       style={{
-        color: kleur,
-        background: kleur + "18",
-        border: `1px solid ${kleur}40`,
+        color: actief ? "#92400e" : "var(--subtle)",
+        background: actief ? "#fef3c7" : "var(--background)",
+        border: `1px solid ${actief ? "#fcd34d" : "var(--card-border)"}`,
       }}
     >
-      {status}
+      {STATUS_LABEL[status]}
     </span>
   );
 }
 
-function ImpactPills({ slug }: { slug: string }) {
-  const pills = getHomepagePillsForSlug(slug);
-  if (pills.length === 0) return null;
-  return (
-    <div className="mt-3 flex flex-wrap gap-1.5">
-      {pills.map((p) => (
-        <span
-          key={p.label}
-          className="text-xs font-medium px-2 py-0.5 rounded-full"
-          style={
-            p.tone === "neg"
-              ? {
-                  color: "#991b1b",
-                  background: "#fee2e2",
-                  border: "1px solid #fecaca",
-                }
-              : {
-                  color: "#166534",
-                  background: "#dcfce7",
-                  border: "1px solid #bbf7d0",
-                }
-          }
-        >
-          {p.label}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 function ThemaKaart({ thema, index }: { thema: HomepageThema; index: number }) {
-  const kleur = themaScoreKleur(thema.score);
-  const isKlikbaar = thema.isUitgewerkt;
-
-  const kaartInhoud = (
-    <div className="flex h-full flex-col">
-      <div className="flex items-start justify-between gap-3 mb-1">
-        <h2 className="text-base sm:text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
-          {thema.naam}
-        </h2>
-        <StatusBadge status={thema.status} score={thema.score} />
-      </div>
-
-      <ScoreBalk score={thema.score} />
-
-      <p className="text-sm leading-relaxed mt-3" style={{ color: "var(--muted)" }}>
-        {thema.tagline}
-      </p>
-
-      <ImpactPills slug={thema.slug} />
-
-      {thema.isUitgewerkt ? (
-        <div className="mt-auto pt-5">
-          <span
-            className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold border-2 shadow-sm transition group-hover:brightness-[0.97] group-hover:shadow"
-            style={{
-              color: kleur,
-              borderColor: `${kleur}55`,
-              background: `${kleur}14`,
-            }}
-          >
-            Bekijk analyse
-            <span aria-hidden className="text-base leading-none">
-              →
-            </span>
-          </span>
-        </div>
-      ) : (
-        <div
-          className="mt-auto pt-4 flex items-center gap-2 text-xs sm:text-sm font-normal"
-          style={{ color: "var(--subtle)" }}
-        >
-          <SlotIcoon className="shrink-0 opacity-80" />
-          <span>Analyse in voorbereiding</span>
-        </div>
-      )}
-    </div>
-  );
-
-  const shellClass =
-    "group block h-full rounded-xl p-6 transition-colors duration-150 hover:bg-[#ecf2fb]";
-
   return (
     <FadeInCard index={index}>
-      {isKlikbaar ? (
-        <Link
-          href={`/thema/${thema.slug}`}
-          className={shellClass}
-          style={{
-            background: "var(--card-bg)",
-            border: "1px solid var(--card-border)",
-          }}
-        >
-          {kaartInhoud}
-        </Link>
-      ) : (
-        <div
-          className={shellClass}
-          style={{
-            background: "var(--card-bg)",
-            border: "1px solid var(--card-border)",
-          }}
-        >
-          {kaartInhoud}
+      <div
+        className="flex h-full flex-col rounded-xl p-6"
+        style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+      >
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <h2 className="text-base sm:text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
+            {thema.naam}
+          </h2>
+          <StatusBadge status={thema.status} />
         </div>
-      )}
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          {thema.subthemas.join(" · ")}
+        </p>
+        {thema.archiefSlug ? (
+          <div className="mt-auto pt-4">
+            <Link href={`/thema/${thema.archiefSlug}`} className="text-sm font-semibold text-link">
+              Bekijk proefversie v0.1 →
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-auto pt-4 flex items-center gap-2 text-xs sm:text-sm" style={{ color: "var(--subtle)" }}>
+            <SlotIcoon className="shrink-0 opacity-80" />
+            <span>Nog geen analyse</span>
+          </div>
+        )}
+      </div>
     </FadeInCard>
   );
 }
@@ -185,8 +90,15 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
           <br />
           echt voor jou?
         </h1>
-        <p className="text-base sm:text-lg max-w-2xl mb-8" style={{ color: "var(--muted)" }}>
+        <p className="text-base sm:text-lg max-w-2xl mb-4" style={{ color: "var(--muted)" }}>
           AI rekent het door. Zonder agenda, zonder partijkleur.
+        </p>
+        <p
+          className="text-sm max-w-2xl mb-8 rounded-lg px-4 py-3"
+          style={{ background: "#fef3c7", color: "#78350f", border: "1px solid #fcd34d" }}
+        >
+          Concept. De analyses worden opnieuw opgebouwd volgens een nieuwe, strengere methodiek. Er zijn nog geen
+          scores gepubliceerd. Wonen is het eerste thema dat wordt onderzocht.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <a
@@ -228,7 +140,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
                 Één oogopslag
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Zie per thema hoe het beleid scoort voor alle Nederlanders.
+                Zie per thema hoe ver Nederland van de Europese top zit, met huidig beleid en met het AI-voorstel.
               </p>
             </div>
             <div className="text-center md:text-left">
@@ -273,20 +185,20 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
         <div className="max-w-5xl mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">10</p>
-              <p className="text-sm mt-1 opacity-90">thema&apos;s geanalyseerd</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">14</p>
+              <p className="text-sm mt-1 opacity-90">thema&apos;s</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">13</p>
-              <p className="text-sm mt-1 opacity-90">belangengroepen</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">1</p>
+              <p className="text-sm mt-1 opacity-90">in onderzoek</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">47</p>
-              <p className="text-sm mt-1 opacity-90">maatregelen doorgerekend</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">0</p>
+              <p className="text-sm mt-1 opacity-90">gepubliceerd</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">100%</p>
-              <p className="text-sm mt-1 opacity-90">AI-analyse</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">v1.1</p>
+              <p className="text-sm mt-1 opacity-90">methodiek</p>
             </div>
           </div>
         </div>
@@ -326,7 +238,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
               </li>
               <li className="flex gap-3">
                 <span className="text-green-700 font-bold shrink-0">✓</span>
-                <span>Alle groepen wegen even zwaar</span>
+                <span>Elke persoon telt even zwaar</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-green-700 font-bold shrink-0">✓</span>
@@ -356,7 +268,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
             </Link>
           </div>
           <p className="text-xs" style={{ color: "var(--subtle)" }}>
-            {new Date().getFullYear()} PolitiekCorrect.com. Scores zijn indicatief.
+            {new Date().getFullYear()} PolitiekCorrect.com. Concept: nog geen analyses gepubliceerd.
           </p>
         </div>
       </footer>

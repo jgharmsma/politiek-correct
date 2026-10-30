@@ -32,7 +32,7 @@ function StatusBadge({ status }: { status: HomepageThema["status"] }) {
   const actief = status === "in-onderzoek";
   return (
     <span
-      className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full shrink-0"
+      className="inline-block whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full"
       style={{
         color: actief ? "#92400e" : "var(--subtle)",
         background: actief ? "#fef3c7" : "var(--background)",
@@ -51,12 +51,12 @@ function ThemaKaart({ thema, index }: { thema: HomepageThema; index: number }) {
         className="flex h-full flex-col rounded-xl p-6"
         style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
       >
-        <div className="flex items-start justify-between gap-3 mb-3">
-          <h2 className="text-base sm:text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
-            {thema.naam}
-          </h2>
+        <div className="mb-3">
           <StatusBadge status={thema.status} />
         </div>
+        <h2 className="text-base sm:text-lg font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
+          {thema.naam}
+        </h2>
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
           {thema.subthemas.join(" · ")}
         </p>

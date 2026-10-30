@@ -97,6 +97,7 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
     {
       "id": "betaalbaarheid-huur",
       "naam": "Betaalbaarheid huur",
+      "status": "concept | afgekeurd | goedgekeurd",
       "subdoelen": [
         {
           "id": "woonquote-laag",

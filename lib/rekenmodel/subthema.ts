@@ -64,14 +64,15 @@ export interface SubthemaResultaat {
   waarschuwingen: string[];
 }
 
-export function schaalScore(waarde: number, sd: Subdoel, variant: SchaalVariant = "p10p90"): number {
+/** Schaalscore. Met begrens=false loopt de score door buiten 0-100, zodat effecten buiten de schaal meetellen (H11.15). */
+export function schaalScore(waarde: number, sd: Subdoel, variant: SchaalVariant = "p10p90", begrens = true): number {
   const [lo, hi] =
     variant === "p25p75" && sd.schaalAlternatief
       ? [sd.schaalAlternatief.p25, sd.schaalAlternatief.p75]
       : [sd.schaal!.p10, sd.schaal!.p90];
   if (hi === lo) return 50;
   const f = sd.richting === "hoger-beter" ? (waarde - lo) / (hi - lo) : (hi - waarde) / (hi - lo);
-  return Math.max(0, Math.min(100, f * 100));
+  return begrens ? Math.max(0, Math.min(100, f * 100)) : f * 100;
 }
 
 function telMee(sd: Subdoel): boolean {
@@ -224,11 +225,11 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     subdoelen.map((_, s) => HORIZONNEN.map((_, h) => effectSom(i, huidigLijst, s, h)))
   );
 
-  function subdoelScores(i: number, set: string[]): number[] {
+  function subdoelScores(i: number, set: string[], begrens = true): number[] {
     return subdoelen.map((sd, s) => {
       const per = HORIZONNEN.map((_, h) => {
         const waarde = basis[i][s][h] - effHuidig[i][s][h] + effectSom(i, set, s, h);
-        return schaalScore(waarde, sd, variant);
+        return schaalScore(waarde, sd, variant, begrens);
       });
       return per.reduce((a, b) => a + b, 0) / per.length;
     });
@@ -239,8 +240,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     ((totaalKosten(i, set) - totaalKosten(i, huidigLijst)) * 1e6) / kader.huishoudens.aantal;
 
   function pakketwaarde(i: number, set: string[]): number {
-    const scores = subdoelScores(i, set);
-    if (heeftKosten) scores.push(Math.max(0, Math.min(100, 50 - (kostenPerHh(i, set) / KOSTEN_EURO_PER_50_PUNTEN) * 50)));
+    const scores = subdoelScores(i, set, false);
+    if (heeftKosten) scores.push(50 - (kostenPerHh(i, set) / KOSTEN_EURO_PER_50_PUNTEN) * 50);
     const gem = scores.reduce((a, b) => a + b, 0) / scores.length;
     let nevenTerm = 0;
     for (const id of set) if (!huidig.has(id)) nevenTerm += neven.get(id)! * nevenU[i][idx.get(id)!];
@@ -308,7 +309,11 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const scoreAi = Array.from({ length: N }, (_, i) => subdoelScores(i, beste));
   const thHuidig = scoreHuidig.map(gemiddeld);
   const thAi = scoreAi.map(gemiddeld);
-  const verschil = verdeling(thAi.map((v, i) => v - thHuidig[i]));
+  // Verschil zonder begrenzing: ook verbetering buiten de schaal telt (H11.15).
+  const ongebondenHuidig = Array.from({ length: N }, (_, i) => gemiddeld(subdoelScores(i, huidigLijst, false)));
+  const verschil = verdeling(
+    Array.from({ length: N }, (_, i) => gemiddeld(subdoelScores(i, beste, false)) - ongebondenHuidig[i])
+  );
 
   const nuScores = subdoelen.map((sd) => (sd.huidig ? schaalScore(sd.huidig.waarde, sd, variant) : null));
   const nu = nuScores.every((x) => x !== null) ? gemiddeld(nuScores as number[]) : null;

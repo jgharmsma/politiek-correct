@@ -219,6 +219,24 @@ test("afgeleide effecten worden uit de formule berekend, niet uit de ingevulde w
   assert.ok(Math.abs(aanbod.aiVoorstel.p50 - 60) < 1.5, `verwacht ~60, kreeg ${aanbod.aiVoorstel.p50}`);
 });
 
+test("effecten buiten de schaal tellen mee in keuze en verschil, de getoonde score blijft 0-100", () => {
+  const buiten: Kader = JSON.parse(JSON.stringify(kader));
+  const aanbod = buiten.subthemas[0].subdoelen[0];
+  aanbod.basislijn = { "2030": { waarde: -50 }, "2035": { waarde: -50 } };
+  aanbod.huidig = { waarde: -50 };
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("b", 20)]
+  );
+  const r = berekenSubthema(buiten, d, opties);
+  assert.deepEqual(r.voorstel.toegevoegd, ["b"]);
+  assert.ok(r.verschilAantoonbaar);
+  assert.equal(r.subdoelen.find((s) => s.id === "aanbod")!.aiVoorstel.p50, 0);
+});
+
 test("gevoeligheidsanalyse draait varianten en meldt robuustheid", () => {
   const d = dossier(
     [

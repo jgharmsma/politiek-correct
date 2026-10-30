@@ -341,6 +341,12 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 13. **Kwetsbaarheid:** de grens "niet-veel-maar-toereikend" (5.4) wordt niet meer gepubliceerd en is vervangen door de CBS-armoedegrens. Een groep is kwetsbaar als meer dan de helft onder die grens valt, of per definitie zonder buffer is. Omdat een indeling naar bijvoorbeeld woonsituatie lage inkomens over groepen verspreidt, geldt harde regel 6.2.1 daarnaast **altijd voor de laagste inkomensgroep** (inkomenseffect "laag").
 14. **Vrijheid-indicatoren:** een indicator die regulering meet (zoals het aandeel gereguleerde huurwoningen) heeft een politiek omstreden richting en is dus `context` (4.2). D5 telt dan mee via de verplichte vrijheidscheck als neveneffect. Een vrijheid-indicator telt alleen als de richting breed gedragen is, zoals administratieve lasten bij gelijk doelbereik.
 
+15. **Begrenzing alleen voor weergave:** getoonde scores liggen tussen 0 en 100. De pakketkeuze en het verschil tussen huidig beleid en AI-voorstel rekenen onbegrensd door, zodat een verbetering ook telt als Nederland (nog) buiten de Europese schaal ligt.
+16. **Reeksbreuk (aanscherping van 12):** de regel geldt letterlijk: bij 5 of meer meetjaren na de breuk geldt de standaardtrend. Een trend wordt in het middenscenario niet verder doorgetrokken dan de laagste of hoogste waarde die in de gebruikte periode is gemeten; de onbegrensde trend en "geen verandering" vormen de band. Een meetwijziging (nieuwe bron, verbeterde meting) telt als reeksbreuk. Het schaallabel noemt het werkelijke aantal jaren.
+17. **Goedkeuring per subthema:** elk subthema in `kader.json` heeft een eigen `status`. De toetser keurt per subthema goed; alleen goedgekeurde subthema's liggen vast en worden gepubliceerd. Subthema's met voorlopige definities blijven `concept`.
+18. **Inkomensgroepen:** laag = eerste kwintiel van het besteedbaar huishoudinkomen (CBS), midden = tweede tot en met vierde kwintiel, hoog = vijfde kwintiel. De harde regel uit punt 13 geldt voor "laag".
+19. **Kosten-subdoel en neveneffecten:** de uitkomstdoelen van het kosten-subdoel tellen niet mee bij het uitsluiten van neveneffecten (punt 6). Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer

@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
+}
+
+/* Homepage: kaarten verschijnen zacht bij scrollen */
+.home-card-enter {
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+  transition-delay: var(--stagger, 0ms);
+}
+
+.home-card-enter.home-card-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+:root {
+  --background: #f1f4fa;
+  --foreground: #111827;
+  --card-bg: #ffffff;
+  --card-border: #d2dbea;
+  --muted: #334155;
+  --subtle: #64748b;
+
+  --score-kritiek: #c0392b;
+  --score-matig: #e67e22;
+  --score-redelijk: #2e86ab;
+  --score-goed: #1a7a1a;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+a.text-link {
+  color: #1d4f91;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.text-link:hover {
+  color: #153b6a;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #1d4f91;
+  outline-offset: 2px;
 }

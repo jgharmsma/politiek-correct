@@ -20,6 +20,13 @@ export default function SiteNav() {
 
         <div className="flex items-center gap-5">
           <Link
+            href="/werkwijze"
+            className="text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
+            style={{ color: "var(--muted)" }}
+          >
+            Hoe de AI werkt
+          </Link>
+          <Link
             href="/methodiek"
             className="text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
             style={{ color: "var(--muted)" }}

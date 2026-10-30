@@ -260,6 +260,9 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
             <Link href="/methodiek" className="text-link">
               Methodiek
             </Link>
+            <Link href="/werkwijze" className="text-link">
+              Hoe de AI werkt
+            </Link>
             <Link href="/over" className="text-link">
               Over
             </Link>

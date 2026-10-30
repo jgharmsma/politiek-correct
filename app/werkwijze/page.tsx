@@ -1,0 +1,222 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Hoe de AI werkt | PolitiekCorrect.com",
+  description:
+    "Welke AI-agents het onderzoek doen, welke modellen ze gebruiken, wat de mens wel en niet beslist, en welke controles er zijn.",
+};
+
+type Rol = { naam: string; wie: string; model: string; doet: string };
+
+// Houd deze lijst gelijk met docs/methodiek.md hoofdstuk 7 en de agentbestanden in .claude/agents/.
+const ROLLEN: Rol[] = [
+  {
+    naam: "Eigenaar",
+    wie: "Mens",
+    model: "Geen",
+    doet:
+      "Heeft de methodiek en de waardekeuzes één keer vastgesteld en zet het onderzoek aan. Kiest geen scores, maatregelen of uitkomsten.",
+  },
+  {
+    naam: "Hoofdagent",
+    wie: "AI",
+    model: "Claude Opus (Anthropic)",
+    doet:
+      "Heeft de methodiek opgesteld, verdeelt het werk over de andere agents, herschrijft maatregelen in neutrale taal, draait het rekenmodel en schrijft de teksten op deze site.",
+  },
+  {
+    naam: "Onderzoeker",
+    wie: "AI",
+    model: "Claude Sonnet (Anthropic)",
+    doet:
+      "Zoekt per thema de cijfers, doelen en Europese vergelijking op, verzamelt alle maatregelen van kabinet, partijen, planbureaus en buitenland, en schat hun effecten in. Elke bewering krijgt een bron met letterlijk citaat.",
+  },
+  {
+    naam: "Toetser",
+    wie: "AI",
+    model: "Claude Opus (Anthropic)",
+    doet:
+      "Krijgt een aparte opdracht: fouten en eenzijdigheid vinden. Controleert bronnen, ontbrekende opties of groepen, gelijke strengheid voor alle politieke kanten, en de teksten op deze site. Keurt goed of af.",
+  },
+  {
+    naam: "Architectuurreviewer",
+    wie: "AI",
+    model: "Claude Opus (Anthropic)",
+    doet:
+      "Heeft de methodiek onafhankelijk beoordeeld voordat die werd vastgesteld. Daardoor zijn onder meer kosten, Europese vergelijking en de gevoeligheidsanalyse toegevoegd.",
+  },
+  {
+    naam: "Bronscript",
+    wie: "Code",
+    model: "Geen AI",
+    doet:
+      "Haalt elke bron op en controleert of het geciteerde fragment er letterlijk in staat. Zo vallen verzonnen of verkeerd overgenomen bronnen op.",
+  },
+  {
+    naam: "Rekenmodel",
+    wie: "Code",
+    model: "Geen AI",
+    doet:
+      "Berekent alle scores, onzekerheidsmarges en het beste pakket maatregelen. Geen agent of mens vult een score in. Elke uitkomst is met dezelfde gegevens opnieuw te berekenen.",
+  },
+];
+
+const STAPPEN: { titel: string; tekst: string }[] = [
+  {
+    titel: "Kader",
+    tekst:
+      "Per thema legt de onderzoeker vast wat er gemeten wordt: subthema's, meetbare doelen, hoe Nederland er nu voor staat en waar het beste en zwakste deel van Europa zit.",
+  },
+  {
+    titel: "Inventaris",
+    tekst:
+      "Per subthema: wat doet het kabinet nu, en welke andere maatregelen liggen er, van alle partijen in de Tweede Kamer, planbureaus, adviesraden en het buitenland. Ook het sterkste argument van elke politieke stroming wordt opgeschreven.",
+  },
+  {
+    titel: "Neutraal herschrijven",
+    tekst:
+      "De hoofdagent schrijft elke maatregel opnieuw op in een vast format: wat, voor wie, hoeveel, wat kost het. Zonder partijnaam en zonder politieke woordkeus.",
+  },
+  {
+    titel: "Blind beoordelen",
+    tekst:
+      "Drie aparte beoordelingsrondes schatten de effecten in, zonder te weten van wie een maatregel komt of of het huidig beleid is. Een vierde ronde test dezelfde maatregelen in omgekeerde politieke bewoordingen.",
+  },
+  {
+    titel: "Toetsen",
+    tekst:
+      "Eerst controleert het bronscript alle citaten, daarna beoordeelt de toetser het geheel. Na twee afgekeurde rondes wordt een onderwerp niet gepubliceerd, met de reden erbij.",
+  },
+  {
+    titel: "Rekenen",
+    tekst:
+      "Het rekenmodel vergelijkt huidig beleid met alle combinaties van maatregelen, inclusief kosten. Het voorstel wijkt alleen af van het huidige beleid als het met ruime marge beter uitkomt. Daarna wordt gecontroleerd of de uitkomst blijft staan bij andere redelijke keuzes.",
+  },
+  {
+    titel: "Uitleggen",
+    tekst:
+      "De hoofdagent schrijft de uitkomst in gewone taal op: wat verandert er, wie gaat erop vooruit en wie levert in. De toetser controleert of die tekst klopt met de berekening.",
+  },
+];
+
+const BEPERKINGEN: string[] = [
+  "Een AI-model kan een voorkeur hebben die het uit zijn trainingsdata heeft overgenomen. Blind beoordelen, meerdere rondes, de omgekeerde-bewoordingstoets en controles in code verkleinen dat risico, maar nemen het niet volledig weg.",
+  "Onderzoeker en toetser zijn modellen van dezelfde maker. Hun fouten kunnen dus op elkaar lijken. Daarom wegen de controles in code zwaarder dan het oordeel van de toetser.",
+  "Effecten van beleid in de toekomst zijn schattingen. Elke score heeft daarom een marge. Is het verschil kleiner dan de marge, dan staat er dat het verschil niet aantoonbaar is.",
+  "Sommige keuzes zijn niet neutraal te maken, bijvoorbeeld dat elke persoon even zwaar telt. Die keuzes staan allemaal benoemd in de methodiek.",
+  "Dit is een concept. Er zijn nog geen analyses volgens deze werkwijze gepubliceerd.",
+];
+
+function Kaart({ rol }: { rol: Rol }) {
+  return (
+    <div className="rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+        <h3 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
+          {rol.naam}
+        </h3>
+        <span
+          className="text-xs font-semibold px-2 py-0.5 rounded-full"
+          style={{ color: "var(--muted)", background: "var(--background)", border: "1px solid var(--card-border)" }}
+        >
+          {rol.wie} · {rol.model}
+        </span>
+      </div>
+      <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+        {rol.doet}
+      </p>
+    </div>
+  );
+}
+
+export default function WerkwijzePagina() {
+  return (
+    <div className="min-h-full max-w-4xl mx-auto px-4 py-12 space-y-12" style={{ background: "var(--background)" }}>
+      <header className="space-y-4">
+        <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
+          Hoe de AI werkt
+        </h1>
+        <p className="text-lg leading-relaxed max-w-3xl" style={{ color: "var(--muted)" }}>
+          Het onderzoek op deze site wordt gedaan door een team van AI-agents, elk met een eigen taak. Een mens zet het
+          werk aan, maar beslist niet wat eruit komt. Op deze pagina staat wie wat doet, welke modellen we gebruiken en
+          waar de grenzen liggen.
+        </p>
+      </header>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Wie doet wat
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {ROLLEN.map((r) => (
+            <Kaart key={r.naam} rol={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Van vraag tot uitkomst
+        </h2>
+        <ol className="space-y-4">
+          {STAPPEN.map((s, i) => (
+            <li key={s.titel} className="flex gap-4">
+              <span
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)", color: "var(--foreground)" }}
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
+                  {s.titel}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                  {s.tekst}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Hoe de methodiek tot stand kwam
+        </h2>
+        <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
+          De eerste opzet (versie 0.1, maart 2026) was een werkdocument. In oktober 2026 heeft de hoofdagent daarop een
+          nieuwe methodiek gebaseerd. Die volgt waar mogelijk bestaande kaders, zoals de Brede Welvaart-monitor van het
+          CBS. Een aparte reviewagent heeft hem kritisch beoordeeld, en de verbeteringen zijn overgenomen. Op 30
+          oktober 2026 heeft de eigenaar versie 1.1 vastgesteld, inclusief de waardekeuzes die niet neutraal te maken
+          zijn. Daarna verandert de methodiek alleen nog met een nieuw versienummer.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Grenzen van deze aanpak
+        </h2>
+        <ul className="space-y-3">
+          {BEPERKINGEN.map((b) => (
+            <li key={b} className="flex gap-3 leading-relaxed" style={{ color: "var(--muted)" }}>
+              <span aria-hidden className="shrink-0 font-bold" style={{ color: "var(--subtle)" }}>
+                ·
+              </span>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+        <Link href="/methodiek" className="text-link">
+          Naar de methodiek
+        </Link>
+        <Link href="/" className="text-link">
+          ← Terug naar home
+        </Link>
+      </div>
+    </div>
+  );
+}

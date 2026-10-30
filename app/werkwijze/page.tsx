@@ -37,7 +37,7 @@ const ROLLEN: Rol[] = [
     wie: "AI",
     model: "Claude Opus (Anthropic)",
     doet:
-      "Krijgt een aparte opdracht: fouten en eenzijdigheid vinden. Controleert bronnen, ontbrekende opties of groepen, gelijke strengheid voor alle politieke kanten, en de teksten op deze site. Keurt goed of af.",
+      "Controleert het werk van de onderzoeker en de teksten op deze site: kloppen de bronnen, ontbreken er opties of groepen, en wordt elke politieke kant even streng beoordeeld? Keurt goed of af.",
   },
   {
     naam: "Architectuurreviewer",

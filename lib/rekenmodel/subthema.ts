@@ -64,6 +64,8 @@ export interface SubthemaResultaat {
   robuust: boolean | null;
   gevoeligheid: { variant: string; voorstel: string[]; zelfde: boolean }[];
   aantalPakkettenBekeken: number;
+  /** Per geldig pakket: voorzichtige (P20) en verwachte (P50) verbetering ten opzichte van huidig beleid. */
+  kandidaten: { maatregelIds: string[]; voorzichtig: number; verwacht: number }[];
   uitgesloten: { maatregelIds: string[]; reden: string }[];
   waarschuwingen: string[];
 }
@@ -277,41 +279,66 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     kandidaten = [huidigLijst, ...dossier.pakketten.map((p) => p.maatregelIds)];
   }
   const uitgesloten: { maatregelIds: string[]; reden: string }[] = [];
-  const geldig = kandidaten.filter((set) => {
+  function redenVan(set: string[]): string | null {
     const zelfdeAlsHuidig = set.length === huidigLijst.length && set.every((id) => huidig.has(id));
-    if (zelfdeAlsHuidig) return true;
-    const reden = (() => {
-      const nieuwStrijdig = set.find((id) => strijdig.has(id) && !huidig.has(id));
-      if (nieuwStrijdig) return `strijdig met hoger recht: ${nieuwStrijdig}`;
-      for (let a = 0; a < set.length; a++)
-        for (let b = a + 1; b < set.length; b++)
-          if (conflicten.has(sleutel(set[a], set[b]))) return `conflict: ${set[a]} en ${set[b]}`;
-      const kwetsbaar = groepsVerschil(set).find((g) => g.netto <= -2 && groepen.find((x) => x.id === g.groep)?.kwetsbaar);
-      if (kwetsbaar) return `kwetsbare groep ${kwetsbaar.groep} gaat er sterk op achteruit`;
-      // Methodiek H11.13: de laagste inkomensgroep geldt altijd als kwetsbaar.
-      let laag = 0;
-      for (const id of set) if (!huidig.has(id)) laag += inkomenLaag.get(id)!;
-      for (const id of huidigLijst) if (!set.includes(id)) laag -= inkomenLaag.get(id)!;
-      if (laag <= -2) return "laagste inkomensgroep gaat er sterk op achteruit";
-      return null;
-    })();
+    if (zelfdeAlsHuidig) return null;
+    const nieuwStrijdig = set.find((id) => strijdig.has(id) && !huidig.has(id));
+    if (nieuwStrijdig) return `strijdig met hoger recht: ${nieuwStrijdig}`;
+    for (let a = 0; a < set.length; a++)
+      for (let b = a + 1; b < set.length; b++)
+        if (conflicten.has(sleutel(set[a], set[b]))) return `conflict: ${set[a]} en ${set[b]}`;
+    const kwetsbaar = groepsVerschil(set).find((g) => g.netto <= -2 && groepen.find((x) => x.id === g.groep)?.kwetsbaar);
+    if (kwetsbaar) return `kwetsbare groep ${kwetsbaar.groep} gaat er sterk op achteruit`;
+    // Methodiek H11.13: de laagste inkomensgroep geldt altijd als kwetsbaar.
+    let laag = 0;
+    for (const id of set) if (!huidig.has(id)) laag += inkomenLaag.get(id)!;
+    for (const id of huidigLijst) if (!set.includes(id)) laag -= inkomenLaag.get(id)!;
+    if (laag <= -2) return "laagste inkomensgroep gaat er sterk op achteruit";
+    return null;
+  }
+  const geldig = kandidaten.filter((set) => {
+    const reden = redenVan(set);
     if (reden) uitgesloten.push({ maatregelIds: set, reden });
     return !reden;
   });
 
   // Keuze: hoogste voorzichtige verbetering ten opzichte van huidig beleid.
   const waardeHuidig = Array.from({ length: N }, (_, i) => pakketwaarde(i, huidigLijst));
+  const kandidaatScores: { maatregelIds: string[]; voorzichtig: number; verwacht: number }[] = [];
   let beste = huidigLijst;
   let besteVoorzichtig = 0;
   let besteKosten = 0;
-  for (const set of geldig) {
+  function beoordeel(set: string[]): boolean {
     const d = Array.from({ length: N }, (_, i) => pakketwaarde(i, set) - waardeHuidig[i]);
     const voorzichtig = percentiel(d, VOORZICHTIG_PERCENTIEL);
+    kandidaatScores.push({ maatregelIds: set, voorzichtig, verwacht: mediaan(d) });
     const kosten = mediaan(Array.from({ length: N }, (_, i) => kostenPerHh(i, set)));
     if (voorzichtig > besteVoorzichtig + 1e-9 || (Math.abs(voorzichtig - besteVoorzichtig) <= 1e-9 && kosten < besteKosten)) {
       beste = set;
       besteVoorzichtig = voorzichtig;
       besteKosten = kosten;
+      return true;
+    }
+    return false;
+  }
+  for (const set of geldig) beoordeel(set);
+
+  // H11.42: bij vooraf samengestelde pakketten ook lokaal zoeken: vanuit het beste pakket één maatregel erbij of eraf,
+  // zolang de voorzichtige verbetering stijgt. Zo blijft "huidig beleid plus of min één maatregel" niet onbekeken.
+  if (M > VOLLEDIG_ZOEKEN_MAX) {
+    const gezien = new Set(kandidaten.map((k) => [...k].sort().join("|")));
+    for (let stap = 0; stap < 15; stap++) {
+      let verbeterd = false;
+      const vertrek = beste;
+      for (const id of ids) {
+        const set = vertrek.includes(id) ? vertrek.filter((x) => x !== id) : [...vertrek, id];
+        const k = [...set].sort().join("|");
+        if (gezien.has(k)) continue;
+        gezien.add(k);
+        if (redenVan(set)) continue;
+        if (beoordeel(set)) verbeterd = true;
+      }
+      if (!verbeterd) break;
     }
   }
 
@@ -362,7 +389,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     })),
     robuust: null,
     gevoeligheid: [],
-    aantalPakkettenBekeken: geldig.length,
+    aantalPakkettenBekeken: kandidaatScores.length,
+    kandidaten: [...kandidaatScores].sort((a, b) => b.verwacht - a.verwacht).slice(0, 15),
     uitgesloten,
     waarschuwingen: [...new Set(waarschuwingen)],
   };

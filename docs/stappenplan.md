@@ -93,6 +93,9 @@ De keten werkt van begin tot eind: blinde repo, drie runs, spiegelrun, dossier, 
 
 **Les (2026-10-31):** een kader begint voortaan met een verkenning van het debat (planbureaus, monitors, Kamerbrieven), zodat de kern van het debat gemeten wordt en niet alleen wat makkelijk meetbaar is (`pc-onderzoeker.md`). Aanleiding: een vergelijking met een Perplexity-antwoord liet zien dat woningbouw, de kern van het woondebat, in de pilot ontbrak.
 
+**Pilotronde 2, uitkomst (concept, 2026-10-31 17:30):** ~40% van de effecten nu afgeleid uit bronnen (ronde 1: 0%). Met alleen de 10 vooraf samengestelde pakketten won niets (beste verwacht +1,2). Na toevoeging van lokaal zoeken (H11.42; 430 pakketten bekeken): **beleidsscore 77 (70-84)**, AI-voorstel 43 tegenover huidig beleid 36, verschil aantoonbaar, **niet robuust**. Voorstel: 8 maatregelen erbij (o.a. normhuur in huurtoeslag, huurverhoging max. laagste van loon/inflatie, tijdelijke contracten 5-7 jaar, huurverlaging bij slecht label, huurtoeslag voor kamers, hogere inkomensgrens sociale huur, WOZ-cap los, hogere grens passend toewijzen), 4 eraf (verplichte inkomensafhankelijke huurverhoging, lagere overdrachtsbelasting beleggers, vermogenstoets, WWS-optimalisatie).
+Open punten vóór publicatie: (1) robuustheidstoets vergelijkt nu exacte pakketten, wat bij lokaal zoeken te streng is; beter: overlap of richting van het voorstel; (2) risico op toevalstreffer door veel vergelijkingen (430 pakketten) beoordelen; (3) toegang voor woningzoekenden niet gemeten (kennislacune); (4) 13 maatregelen zonder maatschappelijke kosten; (5) dossiertoets (Codex) en bronscript op dossier; (6) v1.5-voorstel: drempel voor bewijs, ijkpunt planbureaus, label bewijskwaliteit.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

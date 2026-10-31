@@ -403,6 +403,8 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 40. **Spiegelrun als onzekerheid (8.4):** de effecten uit de spiegelrun worden in de trekkingen meegenomen naast de normale runs. Reageert de beoordeling op politieke woordkeus, dan wordt de band breder en kiest het model voorzichtiger. Groepseffecten en harde regels gebruiken alleen de normale runs.
 41. **Volgorde van effectsoorten:** de scorer zoekt voor elke maatregel eerst een direct gemeten of afgeleid effect (bijvoorbeeld uit doorrekeningen van planbureaus of evaluaties) en valt pas terug op indicatief als zo'n bron er aantoonbaar niet is; dat staat dan in de toelichting.
 
+42. **Lokaal zoeken:** zijn er meer dan 10 maatregelen, dan bekijkt het rekenmodel naast de vooraf samengestelde pakketten ook alle varianten met één maatregel erbij of eraf, vanuit het beste pakket tot dan toe, en herhaalt dat zolang de voorzichtige verbetering stijgt. Zo wordt "huidig beleid plus of min één maatregel" altijd bekeken.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer

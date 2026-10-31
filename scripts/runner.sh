@@ -44,7 +44,7 @@ doorstuur() {
       leverancier=$(curl -s "$API/tasks/$id" -H "$(auth)" |
         python3 -c 'import sys, json; print(",".join(r.get("provider", "") for r in json.load(sys.stdin).get("runs") or []))')
       if [ "$leverancier" = "cursor" ]; then
-        echo "$(date '+%F %H:%M') $titel -> $id (grok)" | tee -a "$LOG"
+        echo "$(date '+%F %H:%M') $titel -> $id (cursor)" | tee -a "$LOG"
         break
       fi
       # Teruggevallen op Codex of OpenRouter (betaald): annuleren en later opnieuw.

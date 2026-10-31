@@ -8,20 +8,20 @@ Per thema: subthema's, meetbare subdoelen, Europese schaal, basislijn 2030/2035,
 
 | Thema | Kader | Runner-taak | Toets |
 |---|---|---|---|
-| Wonen | herstelronde 1 klaar | task_20ecf0af0c | ronde 2 loopt |
+| Wonen | laatste herstelronde loopt | task_8b4ba0beab | ronde 2 afgekeurd |
 | Bestaanszekerheid | loopt | task_b75428a488 | |
 | Economie | loopt | task_38c5c4350e | |
 | Zorg | loopt | task_ff4fc3c387 | |
 | Onderwijs | loopt | task_71136ad463 | |
-| Jeugd en gezin | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
+| Jeugd en gezin | gepauzeerd tot de eerste zes getoetst zijn | | |
 | Klimaat en energie | loopt | task_2ff7da52c5 | |
 | Landbouw en natuur | loopt | task_9b1c4e546c | |
-| Mobiliteit | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
-| Veiligheid | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
-| Migratie | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
-| Europa en defensie | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
-| Digitalisering | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
-| Democratie | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
+| Mobiliteit | gepauzeerd tot de eerste zes getoetst zijn | | |
+| Veiligheid | gepauzeerd tot de eerste zes getoetst zijn | | |
+| Migratie | gepauzeerd tot de eerste zes getoetst zijn | | |
+| Europa en defensie | gepauzeerd tot de eerste zes getoetst zijn | | |
+| Digitalisering | gepauzeerd tot de eerste zes getoetst zijn | | |
+| Democratie | gepauzeerd tot de eerste zes getoetst zijn | | |
 
 ## Fase 2: pilot Wonen, betaalbaarheid huur
 

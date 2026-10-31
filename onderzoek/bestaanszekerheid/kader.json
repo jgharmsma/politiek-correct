@@ -1,0 +1,971 @@
+{
+  "thema": "bestaanszekerheid",
+  "versie": 1,
+  "status": "concept",
+  "peildatum": "2026-10-31",
+  "huishoudens": {
+    "aantal": 8474674,
+    "jaar": 2026,
+    "bron": {
+      "id": "BES-023",
+      "citaat": "\"TotaalParticuliereHuishoudens_1\":8474674",
+      "vindplaats": "71486ned, RegioS=NL01, LeeftijdReferentiepersoon bevat 10000, Perioden=2026JJ00, kolom TotaalParticuliereHuishoudens_1"
+    },
+    "bronPeildatum": {
+      "id": "BES-024",
+      "citaat": "Huishoudens; samenstelling, grootte, regio, 1 januari",
+      "vindplaats": "71486ned, TableInfos, Title"
+    }
+  },
+  "groepsindeling": {
+    "dimensie": "sociaaleconomische categorie",
+    "peiljaar": 2024,
+    "kwetsbaarCriterium": {
+      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Geen van de SEC-groepen haalt 50 procent. Het hoogste aandeel is 21,6 procent bij ontvangers van een sociale voorziening. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Dat regelt het rekenmodel.",
+      "regel": "methodiek H11.13",
+      "bron": {
+        "id": "BES-017",
+        "citaat": "Voor de armoedekwalificatie wordt de nieuwe meetmethode van het CBS, SCP en Nibud gehanteerd.",
+        "vindplaats": "86127NED, TableInfos, ShortDescription"
+      }
+    },
+    "bronEenheid": {
+      "id": "BES-018",
+      "citaat": "per 1 januari van het verslagjaar",
+      "vindplaats": "86127NED, DataProperties, Key PersonenTotaal_1, Description"
+    },
+    "bronEenheidX1000": {
+      "id": "BES-018",
+      "citaat": "\"Unit\":\"x 1 000\"",
+      "vindplaats": "86127NED, DataProperties, Key PersonenTotaal_1, veld Unit"
+    },
+    "bronInstitutioneelEenheid": {
+      "id": "BES-021",
+      "citaat": "\"Unit\":\"x 1 000\"",
+      "vindplaats": "85496NED, DataProperties, Key PersonenInInstitutioneleHuishoudens_64, veld Unit. TotaleBevolking_1 heeft Unit aantal."
+    },
+    "bronLabels": {
+      "id": "BES-019",
+      "citaat": "SEC: werknemer",
+      "vindplaats": "86127NED, PersoonsEnHuishoudenskenmerken. 2017551 werknemer, 2016951 zelfstandige, 2017200 ontvanger werkloosheidsuitkering, 2017201 ontvanger van sociale voorziening, 2017350 arbeidsongeschikte, 2017554 pensioenontvanger, 2017570 (school)kind of student, 2017550 overige (zonder inkomen)."
+    },
+    "bronInstitutioneel": {
+      "id": "BES-021",
+      "citaat": "personen die samen een woonruimte bewonen en daar bedrijfsmatig worden voorzien in dagelijkse levensbehoeften.",
+      "vindplaats": "85496NED, DataProperties, Key PersonenInInstitutioneleHuishoudens_64, Description. Eenheid x 1 000. Cijfers vanaf 1995 weer per 1 januari."
+    },
+    "totaalPersonen": 17942942,
+    "groepen": [
+      {
+        "id": "werknemer",
+        "naam": "Werknemer",
+        "aantalPersonen": 7097000,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":7097.0",
+          "vindplaats": "86127NED, Geslacht=T001038, Leeftijd=10000 (twee spaties in de sleutel), PersoonsEnHuishoudenskenmerken=2017551 (SEC: werknemer), Perioden=2024JJ00, kolom PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 1,7 procent (PersonenArmRelatief_22 = 1.7). Onder de drempel van 50 procent (H11.13)."
+      },
+      {
+        "id": "zelfstandige",
+        "naam": "Zelfstandige",
+        "aantalPersonen": 1465700,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":1465.7",
+          "vindplaats": "86127NED, kenmerk 2016951 (SEC: zelfstandige), verder hetzelfde filter, PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 3,9 procent (PersonenArmRelatief_22 = 3.9)."
+      },
+      {
+        "id": "werkloosheidsuitkering",
+        "naam": "Ontvanger van een werkloosheidsuitkering",
+        "aantalPersonen": 73300,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":73.3",
+          "vindplaats": "86127NED, kenmerk 2017200 (SEC: ontvanger werkloosheidsuitkering), PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 9,5 procent (PersonenArmRelatief_22 = 9.5)."
+      },
+      {
+        "id": "sociale-voorziening",
+        "naam": "Ontvanger van een sociale voorziening",
+        "aantalPersonen": 573600,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":573.6",
+          "vindplaats": "86127NED, kenmerk 2017201 (SEC: ontvanger van sociale voorziening), PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 21,6 procent (PersonenArmRelatief_22 = 21.6). Hoogste aandeel van de SEC-groepen, nog onder 50 procent. Niet per definitie zonder buffer: de groep heeft een uitkering."
+      },
+      {
+        "id": "arbeidsongeschikt",
+        "naam": "Arbeidsongeschikte",
+        "aantalPersonen": 544000,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":544.0",
+          "vindplaats": "86127NED, kenmerk 2017350 (SEC: arbeidsongeschikte), PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 5,4 procent (PersonenArmRelatief_22 = 5.4)."
+      },
+      {
+        "id": "pensioen",
+        "naam": "Pensioenontvanger",
+        "aantalPersonen": 3343000,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":3343.0",
+          "vindplaats": "86127NED, kenmerk 2017554 (SEC: pensioenontvanger), PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 1,4 procent (PersonenArmRelatief_22 = 1.4)."
+      },
+      {
+        "id": "schoolkind-student",
+        "naam": "Schoolkind of student",
+        "aantalPersonen": 3993800,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":3993.8",
+          "vindplaats": "86127NED, kenmerk 2017570 (SEC: (school)kind of student), PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 3,0 procent (PersonenArmRelatief_22 = 3.0). Dit is de armoede van het huishouden waarin het kind of de student woont, niet een eigen inkomen."
+      },
+      {
+        "id": "overig-zonder-inkomen",
+        "naam": "Overige personen zonder inkomen",
+        "aantalPersonen": 416900,
+        "bron": {
+          "id": "BES-016",
+          "citaat": "\"PersonenTotaal_1\":416.9",
+          "vindplaats": "86127NED, kenmerk 2017550 (SEC: overige (zonder inkomen)), PersonenTotaal_1 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 12,5 procent (PersonenArmRelatief_22 = 12.5). Geen eigen inkomen is niet hetzelfde als per definitie zonder buffer: het armoedepercentage gaat over het huishouden. 12,5 procent ligt onder 50 procent."
+      },
+      {
+        "id": "institutioneel",
+        "naam": "Bewoners van institutionele huishoudens",
+        "aantalPersonen": 289000,
+        "bron": {
+          "id": "BES-020",
+          "citaat": "\"PersonenInInstitutioneleHuishoudens_64\":289",
+          "vindplaats": "85496NED, Perioden=2024JJ00, kolom PersonenInInstitutioneleHuishoudens_64 (x 1 000)"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "De armoedestatistiek dekt particuliere huishoudens. Voor institutionele huishoudens is het criterium H11.13 niet toetsbaar. De groep is niet per definitie zonder buffer. kwetsbaar=false is een keuze bij ontbrekende data (KL-BES-006)."
+      },
+      {
+        "id": "overig-buiten-statistiek",
+        "naam": "Overige inwoners buiten de armoedestatistiek en buiten institutionele huishoudens",
+        "aantalPersonen": 146642,
+        "bron": {
+          "id": "BES-020",
+          "citaat": "\"TotaleBevolking_1\":17942942",
+          "vindplaats": "Restgroep, berekend: totale bevolking 2024JJ00 (85496NED, TotaleBevolking_1 = 17942942, eenheid aantal) min 17.507.300 personen in 86127NED (T009002, PersonenTotaal_1 = 17507.3, x 1 000) min 289.000 institutioneel = 146.642"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Geen armoedecijfer. Het criterium H11.13 is niet toetsbaar. kwetsbaar=false is een keuze bij ontbrekende data (KL-BES-006)."
+      }
+    ],
+    "inkomensindeling": {
+      "regel": "methodiek H11.18",
+      "peiljaar": 2024,
+      "inkomensbegrip": "besteedbaar huishoudinkomen",
+      "eenheid": "particuliere huishoudens",
+      "bronBegrip": {
+        "id": "BES-027",
+        "citaat": "Besteedbaar inkomen",
+        "vindplaats": "83932NED, Inkomensbegrippen, code A043966"
+      },
+      "groepen": [
+        {
+          "id": "laag",
+          "naam": "Laag",
+          "omschrijving": "Eerste kwintiel van het besteedbaar huishoudinkomen: de 1e en 2e 10%-groep.",
+          "aantalHuishoudens": 1652400,
+          "afleiding": "2 x 826,2 duizend = 1.652.400 huishoudens",
+          "bron": {
+            "id": "BES-025",
+            "citaat": "\"ParticuliereHuishoudens_1\":826.2",
+            "vindplaats": "83932NED, Inkomensbegrippen=A043966, KenmerkenVanHuishoudens=1050010, Perioden=2024JJ00, kolom ParticuliereHuishoudens_1 (x 1 000). Elke 10%-groep telt 826,2 duizend huishoudens."
+          },
+          "bronLabel": {
+            "id": "BES-026",
+            "citaat": "1e 10%-groep (laag inkomen)",
+            "vindplaats": "83932NED, Inkomensklassen, codes A028702 en A028703"
+          }
+        },
+        {
+          "id": "midden",
+          "naam": "Midden",
+          "omschrijving": "Tweede tot en met vierde kwintiel: de 3e tot en met 8e 10%-groep.",
+          "aantalHuishoudens": 4957200,
+          "afleiding": "6 x 826,2 duizend = 4.957.200 huishoudens",
+          "bron": {
+            "id": "BES-025",
+            "citaat": "\"ParticuliereHuishoudens_1\":826.2",
+            "vindplaats": "83932NED, zelfde filter, elke 10%-groep 826,2 duizend"
+          }
+        },
+        {
+          "id": "hoog",
+          "naam": "Hoog",
+          "omschrijving": "Vijfde kwintiel: de 9e en 10e 10%-groep.",
+          "aantalHuishoudens": 1652400,
+          "afleiding": "2 x 826,2 duizend = 1.652.400 huishoudens",
+          "bron": {
+            "id": "BES-025",
+            "citaat": "\"ParticuliereHuishoudens_1\":826.2",
+            "vindplaats": "83932NED, zelfde filter, elke 10%-groep 826,2 duizend"
+          },
+          "bronLabel": {
+            "id": "BES-026",
+            "citaat": "10e 10%-groep (hoog inkomen)",
+            "vindplaats": "83932NED, Inkomensklassen, codes A028710 en A028711"
+          }
+        }
+      ],
+      "totaalHuishoudens": 8262200,
+      "totaalBron": {
+        "id": "BES-025",
+        "citaat": "\"ParticuliereHuishoudens_1\":8262.2",
+        "vindplaats": "83932NED, Inkomensklassen=T001226, verder hetzelfde filter, ParticuliereHuishoudens_1 (x 1 000)"
+      },
+      "hardeRegel": "Harde regel 6.2.1 (methodiek H11.13) geldt voor de groep laag.",
+      "toelichting": "Een kwintiel is de som van twee opeenvolgende 10%-groepen. De tabel telt 8.262.200 particuliere huishoudens in 2024. Dat is niet de 8.474.674 huishoudens op 1 januari 2026 en niet de bevolking van 17.942.942. De Eurostat-grens van 60 procent van de mediaan is een andere afbakening dan het eerste kwintiel."
+    }
+  },
+  "subthemas": [
+    {
+      "id": "minimuminkomen-armoede",
+      "naam": "Minimuminkomen en armoede",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "armoederisico",
+          "rol": "doel",
+          "omschrijving": "Minder mensen hebben een besteedbaar inkomen onder 60 procent van het nationale mediane inkomen",
+          "indicator": "At-risk-of-poverty rate: aandeel personen met een gestandaardiseerd besteedbaar inkomen na sociale overdrachten onder 60 procent van de nationale mediaan (Eurostat ilc_li02, statinfo MED_EI, rskpovth B_60, leeftijd totaal)",
+          "eenheid": "% van de personen",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "BES-005",
+              "citaat": "De bestaanszekerheid der bevolking en spreiding van welvaart zijn voorwerp van zorg der overheid.",
+              "vindplaats": "Grondwet, artikel 20 lid 1, consolidatie 2023-02-22"
+            },
+            "aanvullend": [
+              {
+                "id": "BES-004",
+                "citaat": "to reduce the number of people at risk of poverty or social exclusion by at least 15 million by 2030",
+                "vindplaats": "Living conditions in Europe - poverty and social exclusion, alinea over de EU2030 target"
+              },
+              {
+                "id": "BES-003",
+                "citaat": "This indicator does not measure wealth or poverty, but low income in comparison to other residents in that country, which does not necessarily imply a low standard of living.",
+                "vindplaats": "Glossary: At-risk-of-poverty rate, tweede alinea"
+              }
+            ],
+            "toelichting": "Artikel 20 noemt dit percentage niet. De richting lager-beter volgt uit de grondwettelijke zorg voor bestaanszekerheid en uit het EU-doel om het aantal mensen met een armoederisico of sociale uitsluiting te verminderen. Dat doel is gekwantificeerd voor AROPE, niet voor dit percentage, dus politiekDoel blijft leeg. Eurostat waarschuwt dat de indicator relatief laag inkomen meet en niet welvaart of armoede (BES-003)."
+          },
+          "huidig": {
+            "waarde": 13.4,
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-001",
+              "citaat": "13.4",
+              "vindplaats": "ilc_li02, statinfo=MED_EI, rskpovth=B_60, unit=PC, sex=T, age=TOTAL, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 12.04,
+            "p90": 20.24,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-001",
+              "citaat": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, lineaire interpolatie (positie = (n-1) x p). Landenwaarden in kader.md. LT heeft vlag p, SK en LU vlag b; ze blijven in de doorsnede."
+            }
+          },
+          "schaalAlternatief": { "p25": 13.4, "p75": 19.05 },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": { "waarde": 13.46, "laag": 13.4, "hoog": 13.49 },
+            "2035": { "waarde": 13.52, "laag": 13.4, "hoog": 13.58 },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-002",
+              "citaat": "12.7",
+              "vindplaats": "NL, MED_EI, B_60, age=TOTAL. Reeks 2016-2025: 12.7 (vlag b), 13.2, 13.3, 13.2, 13.4, 14.4, 14.5, 13.0, 12.1, 13.4. OLS-helling +0,012121 %-punt per jaar. Midden = 13,4 + helling x (jaar-2025). Band: geen verandering tot helling x 1,5. De vlag b staat op 2016, het begin van het venster van 10 jaar."
+            }
+          },
+          "uitkomstdoelen": ["D1", "D4"],
+          "toelichting": "Geen planbureauprognose van deze indicator gevonden; daarom standaardtrend (KL-BES-001). Het midden blijft binnen het gemeten bereik 12,1 tot 14,5. NL 13,4 ligt tussen P10 (12,04) en P25 (13,40); P25 is gelijk aan de Nederlandse waarde. De bevolkingsgewogen EU27_2020-waarde in dezelfde dataset is 16,3 en telt niet mee in de percentielen. De CBS-armoedegrens is een andere definitie: 3,1 procent in 2024, voorlopig (KL-BES-003)."
+        },
+        {
+          "id": "armoedekloof",
+          "rol": "verdeling",
+          "omschrijving": "Mensen onder de armoedegrens van 60 procent van de mediaan zitten daar minder ver onder",
+          "indicator": "Relative median at-risk-of-poverty gap: afstand tussen het mediane gestandaardiseerde inkomen van mensen onder de drempel en de drempel, als percentage van de drempel (ilc_li11, MED_EI, B_60, leeftijd totaal)",
+          "eenheid": "% van de armoedegrens",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "BES-005",
+              "citaat": "De bestaanszekerheid der bevolking en spreiding van welvaart zijn voorwerp van zorg der overheid.",
+              "vindplaats": "Grondwet, artikel 20 lid 1"
+            },
+            "aanvullend": [
+              {
+                "id": "BES-008",
+                "citaat": "expressed as a percentage of the at-risk-of-poverty threshold",
+                "vindplaats": "Glossary: Relative median at-risk-of-poverty gap, eerste alinea"
+              }
+            ],
+            "toelichting": "De kloof meet hoe ver het mediane inkomen van mensen onder de drempel onder die drempel ligt. Lager betekent dat die mensen minder ver onder de grens zitten. Artikel 20 noemt de kloof niet. Het EU2030-doel (BES-004) gaat over het aantal mensen, niet over deze diepte."
+          },
+          "huidig": {
+            "waarde": 16.0,
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-006",
+              "citaat": "16.0",
+              "vindplaats": "ilc_li11, statinfo=MED_EI, rskpovth=B_60, sex=T, age=TOTAL, unit=PC, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 16.62,
+            "p90": 26.36,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-006",
+              "citaat": "Relative at risk of poverty gap by poverty threshold - EU-SILC and ECHP surveys",
+              "vindplaats": "27 lidstaten, 2025, PERCENTILE.INC. LT vlag p, LU en SK vlag b. Landenwaarden in kader.md."
+            }
+          },
+          "schaalAlternatief": { "p25": 18.35, "p75": 24.5 },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": { "waarde": 16, "laag": 15.45, "hoog": 16 },
+            "2035": { "waarde": 16, "laag": 14.91, "hoog": 16 },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-007",
+              "citaat": "17.3",
+              "vindplaats": "NL, MED_EI, B_60, age=TOTAL, sex=T. Reeks 2016-2025: 17.3 (vlag b), 17.8, 18.3, 17.1, 17.6, 19.0, 19.2, 17.4, 17.3, 16.0. Helling -0,072727 %-punt per jaar. Onbegrensd midden 2030 is 15,64 en 2035 is 15,27, beide onder het minimum van de reeks (16,0). H11.16: het midden stopt op 16,0. De band is de onbegrensde trend x 1,5 tot geen verandering."
+            }
+          },
+          "uitkomstdoelen": ["D1", "D4"],
+          "toelichting": "NL 16,0 ligt onder P10 (16,62). De getoonde score loopt daar tegen 100 aan. H11.15: de pakketkeuze rekent onbegrensd door. De indicator beschrijft alleen mensen die al onder de drempel zitten. Een daling van het armoederisico verandert de samenstelling van die groep en kan de kloof veranderen zonder dat dezelfde mensen erop vooruitgaan."
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema minimuminkomen en armoede, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Vastgelegd in methodiek 4.1, 4.4 en H11.1. Geen externe bron nodig."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. Het formaat kent alleen prognose en standaardtrend. De waarde vult het rekenmodel in. H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Telt alleen mee in de pakketkeuze."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: kader.huishoudens (8.474.674 op 1 januari 2026). D1 en D8 sluiten neveneffecten niet uit (H11.19)."
+        },
+        {
+          "id": "voorwaarden-bijstand",
+          "rol": "context",
+          "omschrijving": "Voorwaarden en verplichtingen die aan het sociaal minimum zijn verbonden",
+          "indicator": "Mate van verplichtingen, tegenprestatie of sanctionering in de bijstand bij gelijk doelbereik van het minimuminkomen. Niet gemeten.",
+          "eenheid": "niet vastgesteld",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Kandidaatmaatregelen in dit subthema kunnen een gebod of verbod bevatten (tegenprestatie, sollicitatieplicht). De richting van strengere of lossere voorwaarden is politiek omstreden (H11.14). Een vrijheid-indicator met breed gedragen richting, zoals administratieve lasten bij gelijk doelbereik, is niet gevonden (KL-BES-004). D5 blijft via de vrijheidscheck meetellen, daarom geen uitkomstdoel D5."
+          },
+          "huidig": { "waarde": null, "jaar": null, "bron": null },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": { "2030": null, "2035": null, "methode": "standaardtrend", "bron": null },
+          "uitkomstdoelen": []
+        }
+      ]
+    },
+    {
+      "id": "schulden",
+      "naam": "Schulden",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "betalingsachterstand",
+          "rol": "doel",
+          "omschrijving": "Minder mensen hebben een betalingsachterstand op huur, hypotheek, energie of een afbetaling",
+          "indicator": "Aandeel personen in huishoudens met een achterstand op hypotheek of huur, energierekeningen of afbetaling (Eurostat ilc_mdes05, hhcomp TOTAL, rskpovth TOTAL)",
+          "eenheid": "% van de personen",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "BES-005",
+              "citaat": "die niet in het bestaan kunnen voorzien, hebben een bij de wet te regelen recht op bijstand van overheidswege.",
+              "vindplaats": "Grondwet, artikel 20 lid 3"
+            },
+            "aanvullend": [
+              {
+                "id": "BES-014",
+                "citaat": "Arrears (mortgage or rent, utility bills or hire purchase) from 2003 onwards",
+                "vindplaats": "ilc_mdes05, datasetlabel"
+              }
+            ],
+            "toelichting": "Artikel 20 lid 3 noemt betalingsachterstanden niet. De richting lager-beter koppelt de grondwettelijke zorg voor wie niet in het bestaan kan voorzien aan een indicator die onbetaalde huur, hypotheek, energie of afbetaling meet. Een glossary-zin die deze indicator als deprivatie benoemt, is in deze run niet geopend."
+          },
+          "huidig": {
+            "waarde": 3.5,
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-014",
+              "citaat": "3.5",
+              "vindplaats": "ilc_mdes05, hhcomp=TOTAL, rskpovth=TOTAL, unit=PC, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 4.22,
+            "p90": 15.2,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-014",
+              "citaat": "Arrears (mortgage or rent, utility bills or hire purchase) from 2003 onwards",
+              "vindplaats": "27 lidstaten, rskpovth=TOTAL, 2025, PERCENTILE.INC. LT vlag p, LU vlag b. Landenwaarden in kader.md."
+            }
+          },
+          "schaalAlternatief": { "p25": 5.95, "p75": 10.55 },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": { "waarde": 2.64, "laag": 2.21, "hoog": 3.5 },
+            "2035": { "waarde": 2.6, "laag": 0.93, "hoog": 3.5 },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-015",
+              "citaat": "5.0",
+              "vindplaats": "NL, hhcomp=TOTAL, rskpovth=TOTAL. Reeks 2016-2025: 5.0 (vlag b), 4.6, 3.8, 4.0, 3.2, 2.6, 2.9, 2.6, 3.9, 3.5. Helling -0,171515 %-punt per jaar. Midden 2030 = 2,64, binnen het bereik 2,6 tot 5,0. Onbegrensd midden 2035 = 1,78, onder het minimum 2,6, dus midden 2035 = 2,6 (H11.16). Band = trend x 1,5 tot geen verandering."
+            }
+          },
+          "uitkomstdoelen": ["D1"],
+          "toelichting": "NL 3,5 ligt onder P10 (4,22). Getoonde score loopt tegen 100 aan; de pakketkeuze niet (H11.15). De indicator omvat ook huur en hypotheek en overlapt daardoor met woonlasten in het thema wonen (KL-BES-009)."
+        },
+        {
+          "id": "betalingsachterstand-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Mensen onder 60 procent van de mediaan hebben minder vaak een betalingsachterstand",
+          "indicator": "Zelfde achterstand als betalingsachterstand, beperkt tot personen onder 60 procent van de mediaan (ilc_mdes05, hhcomp TOTAL, rskpovth B_60)",
+          "eenheid": "% van de personen onder 60% mediaan",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "BES-005",
+              "citaat": "die niet in het bestaan kunnen voorzien, hebben een bij de wet te regelen recht op bijstand van overheidswege.",
+              "vindplaats": "Grondwet, artikel 20 lid 3"
+            },
+            "toelichting": "Zelfde richting als betalingsachterstand, nu voor de groep onder 60 procent van de mediaan. Die grens is niet het eerste kwintiel uit H11.18."
+          },
+          "huidig": {
+            "waarde": 11.2,
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-014",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 10.64,
+            "p90": 31.98,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-014",
+              "citaat": "Arrears (mortgage or rent, utility bills or hire purchase) from 2003 onwards",
+              "vindplaats": "27 lidstaten, rskpovth=B_60, 2025, PERCENTILE.INC. Landenwaarden in kader.md."
+            }
+          },
+          "schaalAlternatief": { "p25": 13.35, "p75": 23 },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": { "waarde": 9.9, "laag": 9.26, "hoog": 11.2 },
+            "2035": { "waarde": 8.61, "laag": 7.31, "hoog": 11.2 },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-015",
+              "citaat": "12.8",
+              "vindplaats": "NL, hhcomp=TOTAL, rskpovth=B_60. Reeks 2016-2025: 12.8 (vlag b), 14.1, 10.4, 13.1, 9.8, 9.1, 7.9, 7.7, 14.3, 11.2. Helling -0,259394 %-punt per jaar. Bereik 7,7 tot 14,3. Midden 2030 = 9,90 en 2035 = 8,61, beide binnen het bereik. Band = trend x 1,5 tot geen verandering (11,2)."
+            }
+          },
+          "uitkomstdoelen": ["D1", "D4"],
+          "toelichting": "NL 11,2 ligt vlak boven P10 (10,64). De reeks springt van 7,7 in 2023 naar 14,3 in 2024 en terug naar 11,2 in 2025, zonder breukvlag na 2016. De trend dempt die sprong. Overlap met het totale achterstandspercentage: mensen onder 60 procent van de mediaan zitten in beide indicatoren."
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema schulden, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. H11.1. Telt alleen mee in de pakketkeuze."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: kader.huishoudens. D1 en D8 sluiten neveneffecten niet uit (H11.19)."
+        },
+        {
+          "id": "voorwaarden-schuldhulp",
+          "rol": "context",
+          "omschrijving": "Voorwaarden van schuldhulp en wettelijke schuldsanering",
+          "indicator": "Mate van voorwaarden, wachttijd of verplichtingen in schuldhulpverlening en de Wsnp. Niet gemeten.",
+          "eenheid": "niet vastgesteld",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Strengere of ruimere toegang tot schuldsanering is politiek omstreden (H11.14). Geen gemeten vrijheid-indicator met breed gedragen richting (KL-BES-010)."
+          },
+          "huidig": { "waarde": null, "jaar": null, "bron": null },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": { "2030": null, "2035": null, "methode": "standaardtrend", "bron": null },
+          "uitkomstdoelen": []
+        }
+      ]
+    },
+    {
+      "id": "aow-ouderen",
+      "naam": "AOW en ouderen",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "armoederisico-65plus",
+          "rol": "verdeling",
+          "omschrijving": "Minder mensen van 65 jaar of ouder hebben een inkomen onder 60 procent van de mediaan",
+          "indicator": "At-risk-of-poverty rate van personen van 65 jaar of ouder (ilc_li02, age Y_GE65, MED_EI, B_60)",
+          "eenheid": "% van de personen van 65 jaar of ouder",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "BES-005",
+              "citaat": "De bestaanszekerheid der bevolking en spreiding van welvaart zijn voorwerp van zorg der overheid.",
+              "vindplaats": "Grondwet, artikel 20 lid 1"
+            },
+            "aanvullend": [
+              {
+                "id": "BES-004",
+                "citaat": "Progress towards this target is monitored through the AROPE rate, published by Eurostat.",
+                "vindplaats": "Living conditions in Europe - poverty and social exclusion, zin direct na het EU2030-doel"
+              }
+            ],
+            "toelichting": "De leeftijdsgroep 65 jaar of ouder is de verdelingsindicator van dit subthema. Artikel 20 noemt de AOW-leeftijd niet. Het EU-doel van 15 miljoen is AROPE, niet dit percentage van 65-plussers. De AOW-gerechtigde leeftijd in Nederland is niet gelijk aan 65 (KL-BES-008)."
+          },
+          "huidig": {
+            "waarde": 15.2,
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-009",
+              "citaat": "15.2",
+              "vindplaats": "ilc_li02, age=Y_GE65, statinfo=MED_EI, rskpovth=B_60, sex=T, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 8.94,
+            "p90": 35.9,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-009",
+              "citaat": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+              "vindplaats": "27 lidstaten, age=Y_GE65, 2025, PERCENTILE.INC. SK en LU vlag b, LT vlag p. Landenwaarden in kader.md."
+            }
+          },
+          "schaalAlternatief": { "p25": 11.8, "p75": 25.25 },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": { "waarde": 17.1, "laag": 15.2, "hoog": 19.85 },
+            "2035": { "waarde": 17.1, "laag": 15.2, "hoog": 24.5 },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-010",
+              "citaat": "9.0",
+              "vindplaats": "NL, age=Y_GE65, MED_EI, B_60. Reeks 2016-2025: 9.0 (vlag b), 10.0, 10.8, 11.8, 11.6, 16.4, 17.1, 12.6, 12.4, 15.2. Helling +0,62 %-punt per jaar. Bereik 9,0 tot 17,1. Onbegrensd midden 2030 = 18,3 en 2035 = 21,4, beide boven 17,1. H11.16: midden stopt op 17,1. Band = onbegrensde trend x 1,5 tot geen verandering (15,2)."
+            }
+          },
+          "uitkomstdoelen": ["D1", "D4"],
+          "toelichting": "NL 15,2 ligt tussen P25 (11,80) en P75 (25,25), terwijl het armoederisico van de hele bevolking (13,4) dicht bij P10 ligt. 65-plussers zitten ook in het totale armoederisico (KL-BES-011). De reeks stijgt scherp in 2021-2022 zonder breukvlag en daalt daarna deels. De band is daardoor breed. Geen planbureauprognose gevonden."
+        },
+        {
+          "id": "relatief-mediaaninkomen-65plus",
+          "rol": "context",
+          "omschrijving": "Het mediane inkomen van mensen van 65 jaar of ouder ten opzichte van mensen jonger dan 65",
+          "indicator": "Relative median income ratio (65+): verhouding van het mediane gestandaardiseerde besteedbare inkomen van 65-plussers tot dat van mensen jonger dan 65 (ilc_pnp2). De glossary zegt aged above 65 en aged below 65. De dataset gebruikt leeftijdsklasse Y_GE65, label 65 years or over. Of die grens precies dezelfde personen dekt, is niet vastgesteld.",
+          "eenheid": "verhouding",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "BES-013",
+              "citaat": "The relative median income ratio is defined as the ratio of the median equivalised disposable income of people aged above 65 to the median equivalised disposable income of those aged below 65.",
+              "vindplaats": "Glossary: Relative median income ratio, eerste alinea"
+            },
+            "toelichting": "Context (methodiek 4.2 en H11.14). Een hogere verhouding betekent een inkomen van ouderen dichter bij dat van mensen onder 65, of daarboven. Hoe hoog die verhouding moet zijn, is de pensioendiscussie (AOW-leeftijd, opbouw, premie) en is niet vastgelegd als breed gedragen richting. De indicator telt niet mee. De waarden staan wel, zodat een latere kaderversie ze kan gebruiken."
+          },
+          "huidig": {
+            "waarde": 0.76,
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-011",
+              "citaat": "0.76",
+              "vindplaats": "ilc_pnp2, sex=T, statinfo=R_MED_I, age=Y_GE65, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 0.66,
+            "p90": 0.99,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-011",
+              "citaat": "Relative median income ratio (65+) - EU-SILC and ECHP surveys",
+              "vindplaats": "27 lidstaten, 2025, PERCENTILE.INC. LT vlag p, LU vlag b. Landenwaarden in kader.md. Telt niet mee zolang de rol context is."
+            }
+          },
+          "schaalAlternatief": { "p25": 0.76, "p75": 0.91 },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": { "waarde": 0.73, "laag": 0.707, "hoog": 0.76 },
+            "2035": { "waarde": 0.73, "laag": 0.654, "hoog": 0.76 },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-012",
+              "citaat": "0.82",
+              "vindplaats": "NL, sex=T. Reeks 2016-2025: 0.82 (vlag b), 0.81, 0.81, 0.80, 0.80, 0.74, 0.73, 0.78, 0.78, 0.76. Helling -0,007091 per jaar. Bereik 0,73 tot 0,82. Onbegrensd midden zakt onder 0,73; H11.16 zet het midden op 0,73. Band = trend x 1,5 tot geen verandering (0,76)."
+            }
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "NL 0,76 is gelijk aan P25. De waarde 0,76 betekent volgens de glossary dat het mediane inkomen van de oudere groep 76 procent is van dat van de jongere groep. P25 gelijk aan Nederland is toeval van de interpolatie, geen aparte meting."
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema AOW en ouderen, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. H11.1. Telt alleen mee in de pakketkeuze."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: kader.huishoudens. D1 en D8 sluiten neveneffecten niet uit (H11.19). Het subdoel armoederisico-65plus meet D1 al wel."
+        },
+        {
+          "id": "aow-leeftijd",
+          "rol": "context",
+          "omschrijving": "Leeftijd waarop de AOW ingaat",
+          "indicator": "Wettelijke AOW-leeftijd. Niet als reeks uitgewerkt in deze run.",
+          "eenheid": "jaar",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Of een hogere of lagere AOW-leeftijd beter is, is politiek omstreden (methodiek 4.2). Daarom context, niet een doel. De waarde is niet uitgewerkt (KL-BES-008)."
+          },
+          "huidig": { "waarde": null, "jaar": null, "bron": null },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": { "2030": null, "2035": null, "methode": "standaardtrend", "bron": null },
+          "uitkomstdoelen": []
+        }
+      ]
+    },
+    {
+      "id": "toeslagenstelsel",
+      "naam": "Toeslagenstelsel",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "niet-gebruik",
+          "rol": "verdeling",
+          "omschrijving": "Minder mensen die recht hebben op een toeslag laten die ongebruikt",
+          "indicator": "Niet-gebruik van huurtoeslag, zorgtoeslag of kindgebonden budget. Definitie en reeks niet vastgelegd in deze run.",
+          "eenheid": "% van de rechthebbenden",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "BES-005",
+              "citaat": "De bestaanszekerheid der bevolking en spreiding van welvaart zijn voorwerp van zorg der overheid.",
+              "vindplaats": "Grondwet, artikel 20 lid 1"
+            },
+            "toelichting": "Voorlopige definitie (H11.17). Lager niet-gebruik volgt uit de zorg voor bestaanszekerheid alleen als de toeslag het beoogde minimum bereikt. Die koppeling is niet per toeslag vastgesteld. Geen waarde, geen schaal (KL-BES-005)."
+          },
+          "huidig": { "waarde": null, "jaar": null, "bron": null },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": { "2030": null, "2035": null, "methode": "standaardtrend", "bron": null },
+          "uitkomstdoelen": ["D1", "D4"]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema toeslagenstelsel, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. H11.1."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: kader.huishoudens."
+        },
+        {
+          "id": "uitvoeringslast-toeslagen",
+          "rol": "vrijheid",
+          "omschrijving": "Minder administratieve lasten van toeslagen bij hetzelfde recht",
+          "indicator": "Administratieve lasten van aanvraag, wijziging en terugvordering van toeslagen voor huishoudens en uitvoerders, bij gelijk doelbereik. Niet gemeten.",
+          "eenheid": "niet vastgesteld",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "H11.14: administratieve lasten bij gelijk doelbereik hebben een breed gedragen richting (lager is beter). De meting ontbreekt (KL-BES-005). Zonder schaal telt het subdoel niet mee. Terugvorderen op zich is context: minder terugvorderingen kunnen juiste correcties of minder fouten zijn, en die richting is omstreden."
+          },
+          "huidig": { "waarde": null, "jaar": null, "bron": null },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": { "2030": null, "2035": null, "methode": "standaardtrend", "bron": null },
+          "uitkomstdoelen": ["D5"]
+        }
+      ]
+    },
+    {
+      "id": "arbeidsongeschiktheid",
+      "naam": "Arbeidsongeschiktheid",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "armoede-arbeidsongeschikten",
+          "rol": "verdeling",
+          "omschrijving": "Minder arbeidsongeschikten leven in een huishouden onder de armoedegrens",
+          "indicator": "CBS-aandeel personen met sociaaleconomische categorie arbeidsongeschikte dat in een arm huishouden woont (86127NED). Dit is de CBS/SCP/Nibud-grens, niet het Eurostat-armoederisico. Voorlopige definitie.",
+          "eenheid": "% van de arbeidsongeschikten in de armoedestatistiek",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "BES-005",
+              "citaat": "De bestaanszekerheid der bevolking en spreiding van welvaart zijn voorwerp van zorg der overheid.",
+              "vindplaats": "Grondwet, artikel 20 lid 1"
+            },
+            "toelichting": "Voorlopig (H11.17). Geen EU-27-reeks van het armoederisico van arbeidsongeschikten gevonden. Een schaal over de zeven CBS-jaren 2018-2024 is niet gebouwd: dat zou een smalle Nederlandse schaal van een andere definitie zijn (KL-BES-007)."
+          },
+          "huidig": {
+            "waarde": 5.4,
+            "jaar": 2024,
+            "bron": {
+              "id": "BES-016",
+              "citaat": "\"PersonenArmRelatief_22\":5.4",
+              "vindplaats": "86127NED, kenmerk 2017350 (SEC: arbeidsongeschikte), Perioden=2024JJ00 (voorlopig), PersonenArmRelatief_22"
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen schaal en geen basislijn. Het subdoel telt niet mee tot een vergelijkbare reeks is vastgelegd."
+          },
+          "uitkomstdoelen": ["D1", "D4"]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema arbeidsongeschiktheid, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. H11.1."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: kader.huishoudens."
+        },
+        {
+          "id": "wia-toegang",
+          "rol": "context",
+          "omschrijving": "De poort tot een arbeidsongeschiktheidsuitkering",
+          "indicator": "Strengheid van de toegang tot WIA, WAO of Wajong (keuring, wachttijd, drempel). Niet gemeten.",
+          "eenheid": "niet vastgesteld",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Een strengere of ruimere poort is politiek omstreden (H11.14). Context, zonder waarde (KL-BES-007)."
+          },
+          "huidig": { "waarde": null, "jaar": null, "bron": null },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": { "2030": null, "2035": null, "methode": "standaardtrend", "bron": null },
+          "uitkomstdoelen": []
+        }
+      ]
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-BES-001",
+      "omschrijving": "Geen prognose van een planbureau of ABF gevonden voor het Eurostat-armoederisico, de armoedekloof, de betalingsachterstand of het armoederisico van 65-plussers. De basislijn is de standaardtrend uit methodiek 4.3 en H11.11/H11.16.",
+      "benodigdeData": "Een gepubliceerde raming van CPB, SCP of Eurostat van precies deze indicatoren voor 2030 en 2035."
+    },
+    {
+      "id": "KL-BES-002",
+      "omschrijving": "Het EU2030-doel vermindert het aantal mensen met een armoederisico of sociale uitsluiting met minstens 15 miljoen. De voortgang loopt via AROPE, niet via het AROP-percentage of de kloof. Daarom is politiekDoel leeg.",
+      "benodigdeData": "Een wettelijk of kabinetsdoel dat dezelfde indicator en dezelfde populatie noemt, als dat bestaat."
+    },
+    {
+      "id": "KL-BES-003",
+      "omschrijving": "Het Eurostat-armoederisico (13,4 procent in 2025, relatief) en de CBS-armoede (3,1 procent in 2024, voorlopig, budgetmethode CBS/SCP/Nibud) meten niet hetzelfde. De CBS-reeks is een controle, geen subdoel. Het inkomensjaar achter EU-SILC 2025 is in deze run niet apart bevestigd.",
+      "benodigdeData": "De Eurostat-toelichting bij het inkomensreferentiejaar van SILC 2025, en een brug tussen de CBS-grens en de 60-procentgrens voor Nederland."
+    },
+    {
+      "id": "KL-BES-004",
+      "omschrijving": "Geen gemeten vrijheid-indicator met breed gedragen richting voor minimuminkomen (administratieve lasten van de bijstand bij gelijk doelbereik). Voorwaarden van de bijstand zijn context.",
+      "benodigdeData": "Een reeks van administratieve lasten of tijdsbesteding voor bijstandsgerechtigden en gemeenten."
+    },
+    {
+      "id": "KL-BES-005",
+      "omschrijving": "Toeslagenstelsel is voorlopig. Niet-gebruik, terugvorderingen en uitvoeringslast hebben geen waarde of schaal. Het subthema heeft geen subdoel dat meetelt.",
+      "benodigdeData": "Niet-gebruik per toeslag met een vaste definitie en meerdere jaren, plus een lastenmeting van aanvraag en terugvordering."
+    },
+    {
+      "id": "KL-BES-006",
+      "omschrijving": "De acht SEC-bladcategorieën tellen op tot de 17.507.300 personen in de armoedestatistiek. Institutioneel (289.000) en de rest (146.642) maken het bevolkingstotaal van 17.942.942 vol. Voor die twee groepen is armoede niet bekend. Of dakloze mensen in de rest of in institutioneel vallen, is niet getoetst. CBS zegt in de tabeltoelichting niet letterlijk dat elke persoon in precies een SEC valt; de optelling is het rekenkundige bewijs binnen deze tabel.",
+      "benodigdeData": "Een CBS-tekst die de SEC-codes als uitsluitende indeling definieert, en een armoedecijfer voor institutionele huishoudens."
+    },
+    {
+      "id": "KL-BES-007",
+      "omschrijving": "Arbeidsongeschiktheid is voorlopig. Alleen het CBS-armoedepercentage van SEC arbeidsongeschikte in 2024 (5,4 procent, voorlopig) is vastgelegd. Geen EU-schaal en geen basislijn. De WIA-poort is context zonder waarde.",
+      "benodigdeData": "Een EU-vergelijkbare reeks van armoede of uitkeringsadequaatheid van arbeidsongeschikten, of een besluit om de Nederlandse reeks 2018-2024 als schaal te gebruiken."
+    },
+    {
+      "id": "KL-BES-008",
+      "omschrijving": "De wettelijke AOW-leeftijd is niet uitgewerkt. De indicator armoederisico-65plus gebruikt 65 jaar of ouder, niet de Nederlandse AOW-leeftijd. De glossary van de inkomensverhouding zegt aged above 65; de dataset zegt 65 years or over.",
+      "benodigdeData": "De geldende AOW-leeftijd met bron, en een Eurostat-toelichting of Y_GE65 dezelfde personen zijn als aged above 65."
+    },
+    {
+      "id": "KL-BES-009",
+      "omschrijving": "Betalingsachterstand omvat huur en hypotheek en overlapt met woonlasten in het thema wonen. Een effect kan in beide thema's terugkomen.",
+      "benodigdeData": "Een uitsplitsing van ilc_mdes05 naar huur, hypotheek, energie en afbetaling, zodat de overlap met wonen te schatten is."
+    },
+    {
+      "id": "KL-BES-010",
+      "omschrijving": "Geen gemeten indicator van de voorwaarden van schuldhulp of de Wsnp. Die voorwaarden zijn context.",
+      "benodigdeData": "Aantallen en wachttijden in schuldhulpverlening, met een bron die de gekozen richting draagt of bevestigt dat de richting omstreden blijft."
+    },
+    {
+      "id": "KL-BES-011",
+      "omschrijving": "Mensen van 65 jaar of ouder zitten in het totale armoederisico en in het armoederisico van 65-plussers. De twee subthema's wegen daardoor ouderen zwaarder als beide worden gemiddeld.",
+      "benodigdeData": "Geen extra data. Scoringsruns moeten de overlap noemen."
+    },
+    {
+      "id": "KL-BES-012",
+      "omschrijving": "In de EU-doorsnede 2025 heeft Litouwen bij meerdere indicatoren de vlag p (voorlopig) en hebben Slowakije en Luxemburg soms vlag b. De landen zijn meegeteld. De Nederlandse tijdreeks heeft een breukvlag op 2016, aan het begin van het venster van tien jaar.",
+      "benodigdeData": "De Eurostat-toelichting bij de breuk van 2016 voor Nederland, als die de sprong bij 65-plussers verklaart."
+    }
+  ]
+}

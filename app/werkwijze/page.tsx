@@ -40,7 +40,7 @@ const ROLLEN: Rol[] = [
   {
     naam: "Toetser",
     wie: "AI",
-    model: "GPT-5.6 Sol (OpenAI)",
+    model: "GPT-6.1 Sol (OpenAI)",
     doet:
       "Controleert het werk van de onderzoeker en de teksten op deze site: kloppen de bronnen, ontbreken er opties of groepen, en wordt elke politieke kant even streng beoordeeld? Keurt goed of af.",
   },
@@ -241,14 +241,6 @@ export default function WerkwijzePagina() {
         </ul>
       </section>
 
-      <div className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-        <Link href="/methodiek" className="text-link">
-          Naar de methodiek
-        </Link>
-        <Link href="/" className="text-link">
-          ← Terug naar home
-        </Link>
-      </div>
     </div>
   );
 }

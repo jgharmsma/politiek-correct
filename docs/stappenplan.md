@@ -10,7 +10,7 @@ PolitiekCorrect laat zien hoe een AI zonder achterban tot het best verdedigbare 
 |---|---|---|
 | Hoofdagent | Claude (Opus) in een sessie in deze map | regie, rekenmodel, site, samenvoegen |
 | Onderzoeker | Harvey, Grok 4.7, via de Specialist Runner | `.claude/agents/pc-onderzoeker.md` |
-| Toetser | GPT-5.6 Sol (OpenAI) via Cursor als runner-taak (zie `AGENTS.md`); Claude-subagent alleen als reserve | `.claude/agents/pc-toetser.md` |
+| Toetser | GPT-6.1 Sol (OpenAI) via Codex als runner-taak (zie `AGENTS.md`); GPT-5.6 Sol via Cursor en Claude als reserve | `.claude/agents/pc-toetser.md` |
 | Bronscript | code | `npm run bronnencheck -- <thema> [bestand]` |
 | Rekenmodel | code | `lib/rekenmodel/`, `npm test`, `npm run reken -- <thema>` |
 
@@ -56,7 +56,7 @@ Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `o
 
 | Thema | Stand | Lopende taak | Daarna |
 |---|---|---|---|
-| Wonen (pilot betaalbaarheid-huur) | kader v2 en inventaris hersteld en samengevoegd, bronscript ok | toets kader v2 ronde 2 en toets inventaris ronde 2 (GPT) | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
+| Wonen (pilot betaalbaarheid-huur) | **kader v2 en inventaris goedgekeurd** | geen | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
 | Bestaanszekerheid | **goedgekeurd**: minimuminkomen-armoede, schulden, aow-ouderen | geen | inventaris per goedgekeurd subthema |
 | Zorg | **goedgekeurd**: toegankelijkheid-wachttijden, kosten-eigen-risico | geen | inventaris per goedgekeurd subthema |
 | Economie | belastingstelsel-lastendruk goedgekeurd; herstelronde 2 klaar | toets ronde 3, laatste (GPT) | |
@@ -102,6 +102,7 @@ Wachtrij van deze toetsronde: `onderzoek/runner/2026-10-31-toetsen-2.jsonl`.
 | 2026-10-31 | Toetser: Sonnet voor kaders, Opus voor inventarissen, dossiers en publiekstekst |
 | 2026-10-31 | Methodiek v1.2 vastgesteld (H11.1-31, waardekeuzes H9.10-12) |
 | 2026-10-31 | Nieuwe kaders pas starten na hertoets van de eerste zes |
+| 2026-10-31 | Codex-pool ingezet: toetser GPT-6.1 Sol via Codex met netwerk (runner-fix `df8da2b`, drop-in `codex-network.conf`) |
 | 2026-10-31 | Toetser wordt GPT-5.6 Sol via Cursor (runner), wegens weinig Claude-tokens; levert een derde modelfamilie |
 | 2026-10-31 | Methodiek v1.4 vastgesteld: kostensubdoel meet maatschappelijke kosten (belastingen, premies en toeslagen zijn overdrachten), terugvalregel bij ontbrekende verdelingsdata, H11.32-37 |
 | 2026-10-31 | Methodiek v1.3 vastgesteld: hoofdgetal is de beleidsscore (afstand van huidig beleid tot het AI-voorstel); positie in Europa is context |

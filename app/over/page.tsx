@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Over",
+  description:
+    "PolitiekCorrect.com is een onafhankelijk platform dat overheidsbeleid analyseert op impact per belangengroep, zonder partijaffiliatie.",
+  alternates: { canonical: "/over" },
+};
 
 export default function OverPage() {
   return (

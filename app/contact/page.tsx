@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Vragen over de methodiek, bronnen of een analyse van PolitiekCorrect.com? Neem contact op.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
@@ -7,12 +15,20 @@ export default function ContactPage() {
         Contact
       </h1>
       <p className="leading-relaxed mb-4" style={{ color: "var(--muted)" }}>
-        Vragen over de methodiek, bronnen of een specifieke analyse? Neem contact op via het kanaal dat
-        voor jou het handigst is. We lezen alle berichten, maar kunnen niet op elk verzoek individueel
-        reageren.
+        Vragen over de methodiek, bronnen of een specifieke analyse? Een vast contactkanaal volgt
+        zodra analyses openbaar gaan. Tot die tijd kun je de methodiek en werkwijze op deze site
+        nalezen.
       </p>
       <p className="leading-relaxed mb-8 text-sm" style={{ color: "var(--subtle)" }}>
-        (Voeg hier wanneer beschikbaar een e-mailadres of formulier toe.)
+        Zie{" "}
+        <Link href="/methodiek" className="text-link font-semibold">
+          Methodiek
+        </Link>{" "}
+        en{" "}
+        <Link href="/werkwijze" className="text-link font-semibold">
+          Hoe de AI werkt
+        </Link>
+        .
       </p>
       <Link href="/" className="text-link font-semibold">
         ← Terug naar home

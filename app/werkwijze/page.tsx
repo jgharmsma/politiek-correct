@@ -4,9 +4,10 @@ import Image, { type StaticImageData } from "next/image";
 import fotoJaap from "../images/jaap-harmsma.jpg";
 
 export const metadata: Metadata = {
-  title: "Hoe de AI werkt | PolitiekCorrect.com",
+  title: "Hoe de AI werkt",
   description:
     "Welke AI-agents het onderzoek doen, welke modellen ze gebruiken, wat de mens wel en niet beslist, en welke controles er zijn.",
+  alternates: { canonical: "/werkwijze" },
 };
 
 type Persoon = { naam: string; foto: StaticImageData; linkedin: string };

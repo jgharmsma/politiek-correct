@@ -90,15 +90,8 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
           <br />
           echt voor jou?
         </h1>
-        <p className="text-base sm:text-lg max-w-2xl mb-4" style={{ color: "var(--muted)" }}>
+        <p className="text-base sm:text-lg max-w-2xl mb-8" style={{ color: "var(--muted)" }}>
           AI rekent het door. Zonder agenda, zonder partijkleur.
-        </p>
-        <p
-          className="text-sm max-w-2xl mb-8 rounded-lg px-4 py-3"
-          style={{ background: "var(--notice-bg)", color: "var(--notice-text)", border: "1px solid var(--notice-border)" }}
-        >
-          Concept. De analyses worden opnieuw opgebouwd volgens een nieuwe, strengere methodiek. Er zijn nog geen
-          scores gepubliceerd. Wonen is het eerste thema dat wordt onderzocht.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <a

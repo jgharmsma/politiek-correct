@@ -1,9 +1,43 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThema } from "@/lib/data";
 import { Thema, Subthema, BELANGENGROEPEN } from "@/lib/data/types";
 import Accordion from "./Accordion";
 import AiAdviesContent from "./AiAdviesContent";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const thema = getThema(slug);
+  if (!thema) {
+    return { title: "Thema niet gevonden" };
+  }
+  const description =
+    thema.tagline?.slice(0, 155) ||
+    `Beleidsanalyse over ${thema.naam} op PolitiekCorrect.com (proefversie).`;
+  const path = `/thema/${thema.slug}`;
+  return {
+    title: thema.naam,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: `${thema.naam} | PolitiekCorrect.com`,
+      description,
+      url: path,
+      images: [{ url: "/og-image.png", width: 880, height: 229, alt: "Politiek Correct - AI Beleidsanalyse" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${thema.naam} | PolitiekCorrect.com`,
+      description,
+      images: ["/og-image.png"],
+    },
+  };
+}
 
 function ThemaHeader({ thema }: { thema: Thema }) {
   return (

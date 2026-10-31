@@ -1,12 +1,67 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "PolitiekCorrect.com",
-  description:
-    "Onpartijdig AI-beleidsadviesplatform dat politieke maatregelen doorrekent op impact per belangengroep.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME}: AI doorrekent beleid per belangengroep`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "nl_NL",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME}: AI doorrekent beleid per belangengroep`,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 880,
+        height: 229,
+        alt: "Politiek Correct - AI Beleidsanalyse",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME}: AI doorrekent beleid per belangengroep`,
+    description: SITE_DESCRIPTION,
+    images: ["/og-image.png"],
+  },
 };
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      inLanguage: "nl-NL",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_TAGLINE,
+      logo: `${SITE_URL}/og-image.png`,
+    },
+  ],
+};
+
+const UMAMI_WEBSITE_ID = "61f24238-cf6e-4a13-baaf-555dd87481d5";
 
 export default function RootLayout({
   children,
@@ -22,10 +77,20 @@ export default function RootLayout({
             __html: `try{var t=localStorage.getItem("thema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="min-h-screen flex flex-col">
         <SiteNav />
         <div className="flex-1">{children}</div>
+        <Script
+          src="https://politiekcorrect.com/u/script.js"
+          strategy="afterInteractive"
+          data-website-id={UMAMI_WEBSITE_ID}
+          data-host-url="https://politiekcorrect.com/u"
+        />
       </body>
     </html>
   );

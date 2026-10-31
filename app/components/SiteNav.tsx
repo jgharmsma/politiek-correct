@@ -9,18 +9,25 @@ export default function SiteNav() {
       className="border-b"
       style={{ borderColor: "var(--card-border)", background: "var(--card-bg)" }}
     >
-      <div className="pagina h-22 sm:h-24 flex items-center justify-between gap-4">
+      <div className="pagina h-24 sm:h-28 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center">
           <Image
             src={logo}
             alt="Politiek Correct - AI Beleidsanalyse"
-            height={52}
+            height={62}
             priority
-            className="logo-thema h-9 w-auto sm:h-[52px]"
+            className="logo-thema h-11 w-auto sm:h-[62px]"
           />
         </Link>
 
         <div className="flex items-center gap-3 sm:gap-5">
+          <Link
+            href="/"
+            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
+            style={{ color: "var(--muted)" }}
+          >
+            Home
+          </Link>
           <Link
             href="/werkwijze"
             className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
@@ -36,16 +43,6 @@ export default function SiteNav() {
           >
             Methodiek
           </Link>
-          <span
-            className="hidden sm:inline-block text-sm px-2.5 py-0.5 rounded-full font-semibold"
-            style={{
-              color: "var(--muted)",
-              background: "var(--background)",
-              border: "1px solid var(--card-border)",
-            }}
-          >
-            Beta
-          </span>
           <ThemaKnop />
         </div>
       </div>

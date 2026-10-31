@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Methodiek | PolitiekCorrect.com",
+  title: "Methodiek",
   description:
     "Hoe PolitiekCorrect het huidige beleid vergelijkt met het best verdedigbare alternatief: doelen, meetlat, beoordeling van maatregelen, harde regels, waarborgen en waardekeuzes.",
+  alternates: { canonical: "/methodiek" },
 };
 
 // Houd deze pagina gelijk met docs/methodiek.md (v1.4). Gewone taal; het jargon staat alleen in het volledige document.

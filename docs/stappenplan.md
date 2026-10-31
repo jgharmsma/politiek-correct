@@ -82,7 +82,7 @@ De keten werkt van begin tot eind: blinde repo, drie runs, spiegelrun, dossier, 
 4. **Overeenstemming tussen runs:** richting gelijk in 56 van 80 cellen, tegengesteld in 1.
 5. **Spiegelrun:** de politieke woordkeus veranderde de beoordeling in 3 van 8 cellen (o.a. uitbreiding huurregulering naar 250 punten: +2/+2/0 neutraal, -1 in rechtse woordkeus). Het rekenmodel neemt de spiegel nog niet mee als onzekerheid (methodiek 8.4 vraagt dat wel).
 
-**Pilotronde 2 loopt automatisch:** `scripts/pilot-ronde2.sh` (log `onderzoek/runner/pilot-ronde2.log`) wacht op de inventaristoets en doet daarna zelf sjabloon (Codex), lekcontrole, blinde repo, vier runs (Grok), dossier en `npm run reken`. Bij een onverwachte uitkomst stopt het met "GESTOPT" in de log; ronde 1 staat in `onderzoek/wonen/betaalbaarheid-huur/ronde-1/`. Stopt de sessie, dan kan het script opnieuw gestart worden; het pakt de eerstvolgende stap op zolang er niets half is.
+**Pilotronde 2 loopt automatisch:** `scripts/pilot-ronde2.sh` (log `onderzoek/runner/pilot-ronde2.log`) wacht op de inventaristoets en doet daarna zelf sjabloon (Codex), lekcontrole, blinde repo, vier runs (Grok), dossier en `npm run reken`. Bij een onverwachte uitkomst stopt het met "GESTOPT" in de log; ronde 1 staat in `onderzoek/wonen/betaalbaarheid-huur/ronde-1/`. Het script draait in de sessie die het startte en stopt als die sessie stopt. Opnieuw starten begint vooraan; bekijk bij een onderbreking eerst de log en `scripts/runner.sh status`, en voer de resterende stappen zo nodig met de hand uit.
 
 **Pilotronde 2 (voorbereiding):**
 1. Klaar: rekenmodel neemt de spiegelrun mee als onzekerheid (H11.40); scorer zoekt eerst gekwantificeerde effecten (H11.41, `pc-onderzoeker.md`).

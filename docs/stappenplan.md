@@ -119,6 +119,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Dossiertoets 3: goedgekeurd** (`dossier.toets-3.md`). Definitief berekend: **voorlopige beleidsscore 80 (74-88), bewijs zwak**. Sitedata via `scripts/publicatie.py wonen betaalbaarheid-huur` naar `lib/data/publicatie/`; proefpagina `app/proef/wonen-betaalbaarheid-huur/page.tsx` live op /proef/wonen-betaalbaarheid-huur (noindex, niet in menu of sitemap). Uitleg afwijkingen planbureaus (WOZ-cap, ovb, Wbh) in de pagina op basis van mediane neveneffecten. **Loopt:** toets publiekstekst (Codex), wachtrij `onderzoek/runner/2026-11-01-publiekstekst-toets.jsonl`. Open: ijkpunt kent het nieuwe voorstel nog niet volledig (inflatievolgend huurbeleid sociale huur niet vergeleken); eigenaar beoordeelt de proefpagina. Daarna: woningbouw-aanbod (inventaris, sjabloon, blind scoren) voor de themascore Wonen.
 
+**Besluit eigenaar 1-11:** Wonen compleet maken in twee sporen. Wachtrij `onderzoek/runner/2026-11-01-wonen-compleet.jsonl`: (1) inventaris woningbouw-aanbod (Harvey, WON-1001+), daarna toets inventaris (Codex), sjabloon en sleutel (Codex), blinde repo voor dit subthema, 3 runs + spiegel, `scripts/dossier.py`, dossiertoets, reken, `scripts/publicatie.py`, publiekstekst; (2) nieuwe kaderversie voor koopmarkt-starters (WON-1101+), verduurzaming-woningvoorraad (WON-1201+) en dakloosheid-sociale-huur (WON-1301+) in `onderzoek/wonen/<id>/kader-subthema.*`, daarna kadertoets (Codex) en bij goedkeuring opnemen in kader.json. Themascore = gemiddelde van de subthema's (4.3); ontbrekende subthema's worden op de site benoemd.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

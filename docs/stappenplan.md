@@ -63,7 +63,7 @@ Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `o
 | Klimaat en energie | energierekening goedgekeurd; herstelronde 2 klaar (terugvalregel) | toets ronde 3, laatste (GPT) | |
 | Onderwijs | herstelronde 2 klaar (terugvalregel) | toets ronde 3, laatste (GPT) | |
 | Landbouw en natuur | herstelronde 2 klaar | toets ronde 3, laatste (GPT) | |
-| Jeugd en gezin | aangepast aan v1.4 | toets ronde 1 (GPT) | |
+| Jeugd en gezin | toets ronde 1: armoede-kinderen goedgekeurd, kinderopvang afgekeurd, twee subthema's concept | geen | herstel kinderopvang: tweede meetellend subdoel en ouders/verzorgers zichtbaar maken |
 | Overige zes thema's | nog niet gestart | | starten zodra de hertoetsen goed zijn; opdrachten in `onderzoek/runner/later-zeven-kaders-v1.1.jsonl` eerst bijwerken naar v1.4 en Jeugd eruit |
 
 Wachtrij van deze toetsronde: `onderzoek/runner/2026-10-31-toetsen-2.jsonl`.

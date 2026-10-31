@@ -36,18 +36,20 @@ doorstuur() {
   while read -r regel; do
     [ -z "$regel" ] && continue
     titel=$(echo "$regel" | python3 -c 'import sys, json; print(json.load(sys.stdin)["title"])')
+    # Verwachte leverancier: prefix van devModel (bijv. codex:...), anders cursor (Grok/Cursor-modellen).
+    verwacht=$(echo "$regel" | python3 -c 'import sys, json, re; m=re.match(r"^(codex|claude-biz|claude|openrouter|cursor):", json.load(sys.stdin).get("devModel") or ""); print(m.group(1) if m else "cursor")')
     for poging in $(seq 1 40); do
-      while [ "$(vrije_grok_plekken)" -lt 1 ]; do sleep 60; done
+      [ "$verwacht" = "cursor" ] && while [ "$(vrije_grok_plekken)" -lt 1 ]; do sleep 60; done
       id=$(curl -s -X POST "$API/tasks" -H "$(auth)" -H "Content-Type: application/json" -d "$regel" |
         python3 -c 'import sys, json; print(json.load(sys.stdin).get("id", ""))')
       sleep 90
       leverancier=$(curl -s "$API/tasks/$id" -H "$(auth)" |
         python3 -c 'import sys, json; print(",".join(r.get("provider", "") for r in json.load(sys.stdin).get("runs") or []))')
-      if [ "$leverancier" = "cursor" ]; then
-        echo "$(date '+%F %H:%M') $titel -> $id (cursor)" | tee -a "$LOG"
+      if [ "$leverancier" = "$verwacht" ]; then
+        echo "$(date '+%F %H:%M') $titel -> $id ($leverancier)" | tee -a "$LOG"
         break
       fi
-      # Teruggevallen op Codex of OpenRouter (betaald): annuleren en later opnieuw.
+      # Teruggevallen op een andere leverancier (bijv. OpenRouter, betaald): annuleren en later opnieuw.
       curl -s -X POST "$API/tasks/$id/cancel" -H "$(auth)" >/dev/null
       echo "$(date '+%F %H:%M') $titel: viel terug op [$leverancier], geannuleerd" >>"$LOG"
       sleep 300

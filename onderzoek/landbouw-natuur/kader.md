@@ -1,94 +1,125 @@
-# Kader Landbouw, stikstof en natuur (versie 1)
+# Kader Landbouw, stikstof en natuur (versie 1, herstelronde 1)
 
 Peildatum: 2026-10-31. Status: concept. Bronnen gecontroleerd: 2026-10-31.
-Methode: `docs/methodiek.md` v1.1, hoofdstuk 4 en 5.4, met H11 punten 11 tot en met 19 (v1.2-concept). Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (LAN-001 tot en met LAN-013).
+Methode: `docs/methodiek.md` v1.2, hoofdstuk 4, 5.4 en H11 punten 1 tot en met 31. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (LAN-001 tot en met LAN-022).
 
-De vier startsubthema's uit methodiek H3 blijven apart. Water, natuurherstel en het inkomen van boeren meten niet hetzelfde als ammoniak of het areaal onder de kritische depositiewaarde (KDW). Samenvoegen zou die verschillen verbergen.
+Deze tekst is herstelronde 1 na het afgekeurde toetsrapport `kader.toets.md`. De toetser keurt per subthema goed (H11.17). Tot die goedkeuring staat overal `status: concept`.
+
+Twee subdoelen hebben een schaal en een basislijn en kunnen meetellen: ammoniak per hectare (EU-27) en nitraat in grondwater (Nederlandse reeks, 17 jaar). Het areaal onder de KDW heeft een wettelijk doel en een prognoseband, maar geen schaal. De andere subthema's blijven voorlopig.
 
 ## Volledigheid per subthema
 
-| Subthema | Status | Wat is ingevuld | Wat ontbreekt |
+| Subthema | Status | Wat meetelt | Wat ontbreekt |
 |---|---|---|---|
-| `stikstof-vergunningen` | concept | Ammoniak per hectare is uitgewerkt: EU-27-schaal (P10, P25, P75, P90), richting, basislijn 2030 en 2035. Areaal onder de KDW heeft een meting (2024), een wettelijk doel en een basislijnmidden, geen schaal. | Verdeling van stikstoflasten, vergunninglasten, EU-schaal en band van het KDW-percentage. |
-| `toekomst-van-boeren` | concept, voorlopig | Armoede van agrarische huishoudens: 0,7% in 2022. Kosten-subdoel leeg, zoals voorgeschreven. Aantal bedrijven en regeldruk zijn context zonder waarde. | Schaal, basislijn, persoonsindeling boer/niet-boer. |
-| `natuurherstel` | concept, voorlopig | Vastgesteld dat de Eurostat-vogelindex alleen een EU-totaal is. Kosten-subdoel leeg. Herstelplicht is context zonder waarde. | Nederlandse waarde, schaal, richtingbron. |
-| `water-en-bodem` | concept, voorlopig | Dataset nitraat in grondwater is geopend en niet als schaal gebruikt, omdat niet alle lidstaten erin zitten. | Richtingbron, percentielen, bodem en ecologische waterkwaliteit. |
-
-Alleen `ammoniak-per-hectare` heeft een volledige schaal en basislijn. De andere subdoelen blijven concept omdat de definitie voorlopig is of de schaal ontbreekt (H11.17). Zonder schaal telt een subdoel niet mee in het rekenmodel.
+| `stikstof-vergunningen` | concept | Ammoniak per hectare: EU-27-schaal en begrensde basislijn. | Verdeling van stikstoflasten, vergunninglasten, schaal van het KDW-percentage. Eén subdoel dat meetelt, en dat is D7. |
+| `toekomst-van-boeren` | concept, voorlopig | Armoede agrarische huishoudens: 0,7% in 2022, reeks van drie jaar. | Schaal en basislijn (te weinig meetjaren). |
+| `natuurherstel` | concept, voorlopig | Kosten-subdoel leeg, zoals voorgeschreven. Verdeling leeg. | Nederlandse vogelindex, richtingbron. |
+| `water-en-bodem` | concept | Nitraat in grondwater: Nederlandse schaal 2007-2023 en begrensde basislijn. | EU-schaal (vergelijkbaarheid beperkt), verdeling, bodem, ecologische waterkwaliteit. |
 
 ## Schaal en basislijn
 
-P10, P25, P75 en P90 zijn percentielen van de ruwe landwaarden, met lineaire interpolatie: positie = (n - 1) x p, zoals Excel PERCENTILE.INC. Bij `lager-beter` hoort de score 100 bij P10. Dat omkeren doet het rekenmodel.
+P10, P25, P75 en P90 zijn percentielen van de ruwe waarden, met lineaire interpolatie: positie = (n - 1) x p, zoals Excel PERCENTILE.INC. Bij `lager-beter` hoort de score 100 bij P10. Dat omkeren doet het rekenmodel.
 
-Zonder breuk in de laatste tien meetjaren: helling is de kleinste kwadraten over die jaren, start op de laatste meting. De band loopt van geen verandering tot helling x 1,5 (methodiek 4.3 en H11.11).
+Standaardtrend (H11.11, H11.26, H11.27): helling is de kleinste kwadraten over de laatste 10 metingen, start op de laatste meting. Het midden gaat niet voorbij de laagste of hoogste gemeten waarde in dat venster (H11.23), ook zonder reeksbreuk. De band loopt van geen verandering tot de onbegrensde trend maal 1,5, en blijft binnen `bereik`.
 
-Een meetwijziging telt als reeksbreuk (H11.16). Minder dan vijf meetjaren na de breuk: het midden is geen verandering. De band tot de trend sinds de breuk blijft leeg als die trend niet in de geopende tekst staat.
+Een meetwijziging telt als reeksbreuk (H11.16). Minder dan vijf meetjaren na de breuk, of minder dan tien metingen zonder breuk: geen standaardtrend en geen schaal (H11.22). Een prognose die beide horizonjaren dekt, heeft methode `prognose`. H11.28 (`prognose+trend`) is hier niet gebruikt: er is geen prognose die voor 2035 stopt.
 
-Het kosten-subdoel heeft geen waarde en geen schaal (H11.1). `basislijn.methode` is `standaardtrend` omdat het formaat alleen `prognose` en `standaardtrend` kent.
+Het kosten-subdoel heeft geen waarde en geen schaal (H11.1). `bereik` is daar null, omdat een netto last negatief kan zijn. Labels op subdoelen zijn informatief en sluiten neveneffecten niet uit (H11.6, v1.2).
 
 ## Stikstof en vergunningen
 
 ### Ammoniak per hectare
 
-Eurostat meet ammoniak uit de landbouw in kilogram per hectare gebruikte cultuurgrond (LAN-001). Nederland 2024: 53,6 kg/ha. De dataset is bijgewerkt op 27 oktober 2026. Op de Nederlandse waarneming staat geen statusvlag.
+Eurostat meet ammoniak uit de landbouw in kilogram per hectare cultuurgrond (LAN-001, LAN-015). Nederland 2024: 53,6 kg/ha. Geen statusvlag op de Nederlandse reeks.
 
-Richting lager is beter: de NEC-richtlijn legt nationale reductieverplichtingen vast voor ammoniak (LAN-002). Die verplichting is een percentage van de totale emissie, niet een waarde in kg per hectare. Het politieke doel op deze indicator blijft daarom leeg (KL-LAN-002). De bijlage met het Nederlandse percentage is niet geopend.
+Richting lager is beter, soort consensus, niet wet (H11.25). De metadata zegt dat de NEC-richtlijn nationale reductieverplichtingen vastlegt voor ammoniak (LAN-002, bijgewerkt 10 maart 2026). Die verplichting gaat over de totale emissie, niet over kilogram per hectare. Een kleiner areaal cultuurgrond verhoogt deze indicator ook als de tonnen dalen.
 
-Totale emissie, ter vergelijking, uit dezelfde dataset: 136.964 ton in 2005 en 96.274 ton in 2024. Dat is een daling van 40.690 ton, 29,7% van de waarde van 2005. Die procenten staan niet als veld in de bron. Ze volgen uit de twee tonnen. Of dat de NEC-verplichting haalt, is hier niet vastgesteld.
+Totale emissie, zelfde dataset, eenheid ton (LAN-016): 136.964 in 2005 en 96.274 in 2024. Verschil 40.690 ton, 29,7 procent van 136.964. Per hectare: 71,2 in 2005 en 53,6 in 2024, een daling van 24,7 procent. Die procenten staan niet als veld in de bron. Of Nederland de NEC-verplichting haalt, is hier niet vastgesteld (KL-LAN-002).
 
-**EU-27, 2024, kg per hectare.** Gesorteerd: LV 6,3, EE 8,7, BG 9,6, LT 10,1, FI 11,2, RO 11,7, SK 11,9, EL 14,2 (geschat), HU 14,3, PT 15, SE 15,5, HR 16,3, ES 17,4, CZ 17,6, FR 18,9, PL 21,2, DK 22,1, IT 24,1, DE 25,2, AT 25,8, IE 25,8, SI 32,2, LU 38,5, BE 40,8, NL 53,6, CY 56,9 (voorlopig), MT 115,5.
+**EU-27, 2024, kg per hectare.** Gefilterde URL, eenheid KG_HA, jaar 2024: `https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sdg_02_60/A.KG_HA.?format=TSV&startPeriod=2024&endPeriod=2024` (LAN-015).
 
-n = 27. Positie P10 = 2,6, dus 9,6 + 0,6 x (10,1 - 9,6) = 9,90. P25 = 6,5: 11,9 + 0,5 x (14,2 - 11,9) = 13,05. P75 = 19,5: 25,8. P90 = 23,4: 40,8 + 0,4 x (53,6 - 40,8) = 45,92.
+Gesorteerd, alleen lidstaten: LV 6,3, EE 8,7, BG 9,6, LT 10,1, FI 11,2, RO 11,7, SK 11,9, EL 14,2 (geschat), HU 14,3, PT 15,0, SE 15,5, HR 16,3, ES 17,4, CZ 17,6, FR 18,9, PL 21,2, DK 22,1, IT 24,1, DE 25,2, AT 25,8, IE 25,8, SI 32,2, LU 38,5, BE 40,8, NL 53,6, CY 56,9 (voorlopig), MT 115,5.
 
-Malta (115,5) en Cyprus (voorlopig) trekken de bovenkant op. Nederland ligt boven P90 en ook boven P75 (25,8). De indicator deelt door de cultuurgrond. Een kleiner areaal verhoogt de waarde ook als de tonnen dalen. Dat is een eigenschap van de definitie, geen meetfout.
+n = 27. P10 = 9,90. P25 = 13,05. P75 = 25,8. P90 = 45,92. CH, IS, NO, TR en het EU-aggregaat tellen niet mee.
 
-**Basislijn, geen breuk.** Reeks 2015-2024: 62, 64, 65,4, 63,4, 60,2, 60, 59,1, 58,1, 55,9, 53,6. Helling -1,102424 kg/ha per jaar. Start 53,6 in 2024.
+Nederland ligt boven P90. `bereik` is 0 tot 200. 200 ligt boven Malta (115,5) en is geen wettelijk plafond. Een negatieve uitstoot per hectare komt niet voor, dus de ondergrens is 0.
 
-- 2030, zes jaar later: 53,6 - 6,6145 = 46,99. Onderkant van de band (helling x 1,5): 43,68. Bovenkant: 53,6 (geen verandering).
-- 2035, elf jaar later: 41,47. Onderkant: 35,41. Bovenkant: 53,6.
+**Basislijn, H11.23.** Reeks 2015-2024 (LAN-001): 62,0, 64,0, 65,4, 63,4, 60,2, 60,0, 59,1, 58,1, 55,9, 53,6. Helling -1,102424 kg/ha per jaar. Laagste waarde in dit venster: 53,6 (2024). Hoogste: 65,4 (2017). De trend daalt, dus het midden blijft 53,6 in 2030 en in 2035. De onbegrensde trend zou 46,99 (2030) en 41,47 (2035) zijn. Die waarden zijn niet het midden.
 
-46,99 ligt nog boven P90 (45,92). 41,47 ligt eronder. De getoonde score van de huidige waarde is 0. H11.15 houdt de pakketkeuze onbegrensd.
+- 2030: midden 53,6, band 43,68 tot 53,6.
+- 2035: midden 53,6, band 35,41 tot 53,6.
 
-Dit getal is niet het percentage natuur onder de KDW. Depositie telt ook stikstofoxiden en bronnen uit het buitenland.
+43,68 en 35,41 zijn helling maal 1,5 (H11.27) en liggen boven 0. 53,6 ligt boven P90, dus de getoonde score van het midden is 0. De onderkant van de band ligt onder P90.
 
 ### Areaal onder de KDW
 
-Artikel 2.15a van de Omgevingswet, geldend vanaf 1 juli 2026, zet de omgevingswaarde op ten minste 40% in 2025, 50% in 2030 en 74% in 2035 (LAN-003). Richting: hoger is beter. `politiekDoel` is 50, het doel op de eerste horizon. 74% staat in de toelichting bij het subdoel.
+Artikel 2.15a van de Omgevingswet, geldend vanaf 1 juli 2026, zet de omgevingswaarde op ten minste 40 procent in 2025, 50 procent in 2030 en 74 procent in 2035 (LAN-003). De wet noemt dit percentage van het areaal, dus de richting hoger is beter is wet (H11.25). `politiekDoel` is 50, het doel op de eerste horizon.
 
-RIVM, 2 oktober 2026: in 2024 was de neerslag op 31% van het stikstofgevoelige oppervlak lager dan de KDW (LAN-004). Dezelfde tekst zegt dat de Monitor 2026 de cijfers vanaf 2005 opnieuw heeft berekend. Dat is een meetwijziging (H11.16). Van de nieuwe reeks staat in het nieuwsbericht alleen 2024. Minder dan vijf meetjaren: het midden van de basislijn is geen verandering, 31 in 2030 en in 2035. De band tot de trend sinds de herberekening is leeg (KL-LAN-001).
+De Monitor 2026 (RIVM-rapport 2026-0018, LAN-014) schrijft uit: 21 procent in 2005, 30 procent in het jaar voor 2024, en 31 procent in 2024. Het rapport zegt dat 31 procent de berekening met gemiddelde weersomstandigheden is, en dat de cijfers vanaf 2005 opnieuw zijn berekend. De volledige reeks staat in figuren, niet in een tabel in de tekst. Drie uitgeschreven jaren zijn te weinig voor een schaal (H11.26). Zonder schaal telt het subdoel niet mee.
 
-CLO, versie van 14 oktober 2026, noemt een voorlopig cijfer van 29% voor 2024, en circa 30% in 2023 tegen 21% in 2005 (LAN-005). 29 en 31 zijn niet dezelfde meting. Huidig volgt de latere monitor (31). De CLO-reeks is niet aan de herberekening geplakt.
+CLO (LAN-005), archiefversie van 14 oktober 2026, noemt een voorlopig cijfer van 29 procent voor 2024 en verwijst naar de Monitor 2025. 29 en 31 zijn niet dezelfde meting. Huidig volgt de Monitor 2026.
 
-Geen EU-27-reeks van dit percentage. Zonder schaal telt het subdoel niet mee.
+Prognose in hetzelfde rapport, beleid dat op 1 mei 2024 concreet was: tussen 32 en 34 procent in 2030 en tussen 33 en 39 procent in 2035. Het rapport zegt ook dat deze editie geen nieuwe verwachtingen bevat. Er is geen puntwaarde, dus `waarde` is leeg en de band is de gepubliceerde band. Methode `prognose`. H11.28 geldt niet, want de band dekt 2035. `bereik` is 0 tot 100.
 
-Een verdelingsindicator voor wie de lasten van stikstofmaatregelen draagt, is niet gevonden (KL-LAN-003). Een meting van vergunningplicht of administratieve lasten bij een gelijk depositiedoel evenmin (KL-LAN-005). Beide staan als leeg subdoel, de vergunningplicht als context (H11.14).
+Een verdelingsindicator voor de lasten van stikstofmaatregelen is niet gevonden (KL-LAN-003). Uitkomstdoel van dat lege subdoel is alleen D1 (H11.20), niet D4. Vergunningplicht blijft context (H11.14, H11.24).
 
 ## Toekomst van boeren
 
-In 2022 was 0,7% van de agrarische huishoudens arm, tegen 4,0% van alle huishoudens (LAN-011). Het ging om 400 van de 56 duizend agrarische huishoudens. 56 duizend is afgerond. 6% viel in de 20% laagste besteedbare inkomens, meer dan de helft (56%) in de hoogste 20%. Gemiddeld 3,1 gezinsleden. Het bericht zegt dat het armoedepercentage de laatste jaren niet veel is veranderd, zonder een reeks waarden.
+In 2022 was 0,7 procent van de agrarische huishoudens arm, tegen 4,0 procent van alle huishoudens (LAN-011). Het ging om 400 van de 56 duizend agrarische huishoudens. 56 duizend is afgerond. De tabel in het bericht, kolommen 2022, 2021 en 2020, geeft voor agrarische huishoudens 0,7, 0,7 en 0,8 procent. Dat zijn drie meetjaren. Het bericht zegt dat de cijfers met de nieuwe armoedemethode van CBS, Nibud en SCP zijn berekend. Dat is een meetwijziging tegenover oudere armoedecijfers (H11.16). Drie jaren zijn te weinig voor een schaal of een standaardtrend (H11.22, H11.26).
 
-Geen EU-27-vergelijking en geen meetreeks, dus geen schaal en geen basislijn (KL-LAN-006). De richting lager is beter is de richting van de armoedestatistiek. Een aparte wettelijke norm voor deze groep is niet geopend. Zonder schaal telt het subdoel niet mee.
+6 procent viel in de 20 procent laagste besteedbare inkomens, meer dan de helft (56 procent) in de hoogste 20 procent. De tabel noemt 55,7 procent in de vijfde 20%-groep. Gemiddeld 3,1 gezinsleden. Dat product is niet als persoonsaantal gebruikt.
 
-De 20%-groepen in het bericht zijn niet het kwintielschema van H11.18, en de armoedegrens is niet het eerste kwintiel. 0,7% onder de armoedegrens is ruim onder de helft, dus deze huishoudens zouden op H11.13 niet kwetsbaar zijn. Ze zijn geen aparte bevolkingsgroep: een persoonsaantal uit 56 duizend maal 3,1 is niet gemaakt, omdat 56 duizend is afgerond (KL-LAN-004).
+De richting lager is beter is niet als wet vastgelegd: een wet die dit percentage noemt, is niet geopend (H11.25). Uitkomstdoel alleen D1. 0,7 procent onder de armoedegrens is ruim onder de helft, dus deze huishoudens zouden op H11.13 niet kwetsbaar zijn. Ze zijn geen groep in de indeling (KL-LAN-004).
 
-Het aantal landbouwbedrijven is context. Of meer of minder bedrijven beter is, is omstreden (methodiek 4.2). De waarde is niet ingevuld (KL-LAN-007). Regeldruk bij gelijk doel evenmin (KL-LAN-008).
+Het aantal landbouwbedrijven is context (H11.24). Regeldruk bij gelijk doel evenmin (KL-LAN-008).
 
-## Natuurherstel en water
+## Natuurherstel
 
-De index van algemene vogels in Eurostat (sdg_15_60) geldt alleen voor het EU-totaal, niet per lidstaat (LAN-012). Malta zit niet in de onderliggende telling. Zonder Nederlandse waarde geen schaal en geen basislijn (KL-LAN-009). Een herstelplicht voor eigenaren is context zonder meting (KL-LAN-010).
+De index van algemene vogels in Eurostat (sdg_15_60) geldt alleen voor het EU-totaal, niet per lidstaat (LAN-012). Zonder Nederlandse waarde geen schaal en geen richting (KL-LAN-009). Het label D7 zegt wat de index zou meten. Zolang hij leeg is, meet hij D7 niet, en het label sluit neveneffecten niet uit (H11.6).
 
-Nitraat in grondwater (sdg_06_40) is geopend (LAN-013). In de geo-dimensie ontbreken Griekenland, Hongarije, Luxemburg en Malta. Kroatië heeft geen waarden. De nitraatrichtlijn is niet geopend, dus de richting is niet vastgelegd en er zijn geen percentielen berekend (KL-LAN-011). Bodem en ecologische toestand van oppervlaktewater zijn niet uitgewerkt. Gebruiksregels voor mest en water zijn context zonder waarde (KL-LAN-012).
+Een verdelingssubdoel staat leeg (KL-LAN-013). Een herstelplicht is context (H11.24).
+
+## Water en bodem
+
+Nitraat in grondwater, mg NO3 per liter (sdg_06_40). Nederland 2023: 8,34 (LAN-013, filter geo=NL, unit=MG_L, time=2023).
+
+De metadata (LAN-018, 1 juni 2026) zegt dat de vergelijkbaarheid tussen lidstaten beperkt is, door verschillende meetnetten. Daarom geen EU-schaal. De landwaarden van 2023 zijn wel geopend (LAN-022, filter unit=MG_L en time=2023): LV 1,82, SE 2,4, FI 4,88, LT 5,74, EE 7, NL 8,34, PL 8,59, IE 12,69, SI 15,48, RO 15,51, PT 15,7, SK 16,09, FR 17,49, IT 18,8, CY 19,31, CZ 19,6, AT 20,91, DE 22,19, DK 23,89, BG 29,18, BE 29,96, ES 31,74. Zonder waarde: EL, HR, HU, LU, MT. CH, RS en het aggregaat EU_V staan in het bestand en tellen niet als lidstaat. Deze lijst is geen schaal.
+
+Nederlandse reeks 2007-2023 (LAN-017), 17 meetjaren: 7,77, 7,68, 7,75, 8,0, 8,48, 9,24, 10,27, 11,44, 12,47, 13,03, 12,9, 12,11, 10,89, 9,55, 8,34, 8,34, 8,34. De metadata zegt dat de reeks na GAM-bewerking compleet is, met inter- en extrapolatie, en dat Nederland 15 grondwaterlichamen bijdraagt. 2021, 2022 en 2023 zijn alle drie 8,34. Er staat geen statusvlag op de JSON. De 17 jaren gelden als één gepubliceerde definitie. Het schaallabel noemt 17 jaar, niet 25 (H11.16). Basis `nl-25jaar`.
+
+P10 = 7,762. P25 = 8,34. P75 = 11,44. P90 = 12,642. n = 17.
+
+Richting lager is beter, soort consensus. De metadata noemt een maximum van 50 mg/l voor grondwater dat voor drinkwater wordt gebruikt. Het Drinkwaterbesluit noemt nitraat 50 mg/l als parameter van drinkwater (LAN-019), niet deze reeks van grondwaterlichamen. Daarom geen wet (H11.25) en geen politiek doel op het gemiddelde.
+
+**Basislijn.** Laatste 10 metingen, 2014-2023. Helling -0,554727 mg/l per jaar. Laagste waarde in dit venster: 8,34. Hoogste: 13,03 (2016). Het midden blijft 8,34 in 2030 en in 2035.
+
+- 2030, zeven jaar later: onbegrensde trend 4,46. Band tot helling x 1,5: 2,52. Midden 8,34, band 2,52 tot 8,34.
+- 2035, twaalf jaar later: onbegrensde trend 1,68. Helling x 1,5 komt op -1,65. Dat ligt onder 0 en wordt 0 (`bereik` 0 tot 100). Midden 8,34, band 0 tot 8,34.
+
+`bereik.max` 100 ligt boven de parameter van 50 en boven Spanje 2023 (31,74). Het is geen gemeten fysisch plafond.
+
+Een verdelingssubdoel staat leeg (KL-LAN-013). Gebruiksregels voor mest en water zijn context (H11.24). Bodem en ecologische toestand van oppervlaktewater zijn niet uitgewerkt.
 
 ## Groepen en inkomen
 
-Dimensie: huishoudenssituatie op 1 januari 2026. Bevolking 18.130.208 (LAN-007). Institutionele huishoudens: 335 in kolom PersonenInInstitutioneleHuishoudens_64. Dezelfde tabel telt 8.475 duizend particuliere huishoudens (kolom TotaalHuishoudens_60 = 8475), terwijl tabel 71486ned er 8.474.674 telt (LAN-006). Kolom 64 is daarom als duizendtallen gelezen: 335.000 personen. Particulier: 18.130.208 - 335.000 = 17.795.208. De som is de bevolking.
+Dimensie: stedelijkheid op 1 januari 2026 (70072ned, LAN-020, LAN-021). Bevolking in dezelfde rij: 18.130.208. De vijf klassen zijn afgerond op tientallen. Hun som is 18.130.210. Het verschil van 2 personen is de afronding die de tabel zelf noemt, geen zesde groep.
 
-Die twee groepen scheiden boeren niet van andere inwoners. Agrarische huishoudens zitten in de particuliere groep. Het armoede-aandeel van de twee groepen is niet gemeten. `kwetsbaar` = false is daar een keuze, geen uitkomst van H11.13 (KL-LAN-004).
+| Klasse | Personen | Aandeel |
+|---|---|---|
+| Zeer sterk stedelijk | 4.714.670 | 26,0% |
+| Sterk stedelijk | 4.470.290 | 24,7% |
+| Matig stedelijk | 3.026.300 | 16,7% |
+| Weinig stedelijk | 2.976.850 | 16,4% |
+| Niet stedelijk | 2.942.100 | 16,2% |
 
-Inkomen, naast de huishoudenssituatie (H11.18), verslagjaar 2024, besteedbaar huishoudinkomen (LAN-008, LAN-009, LAN-010). Elke 10%-groep telt 826,2 duizend huishoudens. Laag (1e en 2e): 1.652.400. Midden (3e tot en met 8e): 4.957.200. Hoog (9e en 10e): 1.652.400. Totaal in de tabel: 8.262.200. Dat is niet de bevolking en niet de 8.474.674 huishoudens van 1 januari 2026. De harde regel voor de laagste inkomensgroep geldt voor laag.
+Geen klasse is groter dan 80 procent (H11.29). De oude tweedeling particulier/institutioneel (98 procent in één groep) is vervangen. Institutionele bewoners zitten in deze klassen, want de klassen horen bij de totale bevolking.
 
-Noemer voor het kosten-subdoel: 8.474.674 particuliere huishoudens op 1 januari 2026.
+Het aandeel onder de CBS-armoedegrens is per klasse niet geopend. De klassen staan daarom als kwetsbaar, met KL-LAN-014 (H11.29, H9.12). Dat is geen vaststelling dat meer dan de helft arm is. Agrarische huishoudens zijn voor 0,7 procent arm, maar dat is een andere groep en ze zijn hier niet afgezonderd (KL-LAN-004). H11.29 noemt boeren als voorbeeld van een zichtbare groep. Die persoonsindeling is niet gemaakt, omdat 56 duizend is afgerond en er geen kruistabel is die iedereen precies één keer telt.
+
+Inkomen, naast stedelijkheid (H11.18), verslagjaar 2024, besteedbaar huishoudinkomen (LAN-008, LAN-009, LAN-010). Elke 10%-groep telt 826,2 duizend huishoudens. Laag (1e en 2e): 1.652.400. Midden (3e tot en met 8e): 4.957.200. Hoog (9e en 10e): 1.652.400. Totaal in de tabel: 8.262.200. De harde regel voor de laagste inkomensgroep geldt voor laag.
+
+Noemer voor het kosten-subdoel: 8.474.674 particuliere huishoudens op 1 januari 2026 (LAN-006).
 
 ## Kennislacunes
 
-De lijst staat in `kader.json` (KL-LAN-001 tot en met KL-LAN-012). De zwaarste voor een volgende ronde: de herrekende KDW-reeks met prognose, een verdeling van stikstoflasten naar inkomen, en een persoonsindeling die boeren afscheidt zonder afronding.
+De lijst staat in `kader.json` (KL-LAN-001 tot en met KL-LAN-014). Het zwaarste open punt voor stikstof en vergunningen: er is nog geen tweede subdoel dat meetelt naast ammoniak per hectare. De KDW-jaartabel en een verdeling van stikstoflasten ontbreken. Boeren zijn geen eigen bevolkingsgroep.

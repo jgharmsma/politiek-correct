@@ -1,7 +1,7 @@
 {
   "thema": "landbouw-natuur",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
     "aantal": 8474674,
@@ -13,42 +13,87 @@
     }
   },
   "groepsindeling": {
-    "dimensie": "huishoudenssituatie",
+    "dimensie": "stedelijkheid",
     "peiljaar": 2026,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Voor deze twee groepen is dat aandeel niet gemeten. kwetsbaar=false is dan een keuze bij ontbrekende data, geen uitkomst van het criterium. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep.",
-      "regel": "methodiek H11.13",
+      "omschrijving": "Methodiek H11.13 en H11.29: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of per definitie zonder buffer is. Ontbreekt dat aandeel, dan geldt de groep als kwetsbaar (H9.12) en is er een kennislacune. Deze vijf klassen hebben dat aandeel niet in de geopende tabellen. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep.",
+      "regel": "methodiek H11.13 en H11.29",
       "bron": {
         "id": "LAN-011",
-        "citaat": "0,7 procent van de agrarische huishoudens arm",
-        "vindplaats": "CBS-bericht 14 maart 2025, eerste alinea. Dit cijfer gaat over agrarische huishoudens in 2022, niet over de twee groepen hieronder."
+        "citaat": "een gemiddeld huishouden in Nederland (4,0 procent)",
+        "vindplaats": "CBS-bericht 14 maart 2025, eerste alinea. 4,0 procent is alle huishoudens in 2022, niet een stedelijkheidsklasse."
       }
     },
     "totaalPersonen": 18130208,
+    "afronding": {
+      "somKlassen": 18130210,
+      "verschil": 2,
+      "bron": {
+        "id": "LAN-021",
+        "citaat": "Inwoners naar stedelijkheid op 1 januari afgerond op tientallen. De som van de afgeronde getallen is hierdoor niet altijd gelijk aan de afgeronde som.",
+        "vindplaats": "70072ned, DataProperties, topicgroep Inwoners naar stedelijkheidsklasse"
+      }
+    },
     "groepen": [
       {
-        "id": "particulier-huishouden",
-        "naam": "Personen in particuliere huishoudens",
-        "aantalPersonen": 17795208,
+        "id": "zeer-sterk-stedelijk",
+        "naam": "Zeer sterk stedelijk",
+        "aantalPersonen": 4714670,
         "bron": {
-          "id": "LAN-007",
-          "citaat": "\"TotaleBevolking_1\":18130208",
-          "vindplaats": "Rest, berekend: TotaleBevolking_1 (85496NED, Perioden=2026JJ00) min 335.000 personen in institutionele huishoudens. 335.000 = PersonenInInstitutioneleHuishoudens_64 = 335, maal 1.000. De factor 1.000 volgt uit TotaalHuishoudens_60 = 8475 in dezelfde tabel tegenover 8.474.674 particuliere huishoudens in 71486ned (LAN-006)."
+          "id": "LAN-020",
+          "citaat": "\"ZeerSterkStedelijk_22\":4714670.0",
+          "vindplaats": "70072ned, RegioS=NL01, Perioden=2026JJ00, kolom ZeerSterkStedelijk_22. Definitie LAN-021: omgevingsadressendichtheid van 2500 of meer adressen per km2."
         },
-        "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Het aandeel onder de CBS-armoedegrens is voor deze restgroep niet gemeten. kwetsbaar=false is een keuze bij ontbrekende data (KL-LAN-004). Agrarische huishoudens vallen hierbinnen en zijn niet apart geteld."
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse in 70072ned of in LAN-011. H11.29: ontbrekende data betekent kwetsbaar, met KL-LAN-014. Niet per definitie zonder buffer."
       },
       {
-        "id": "institutioneel",
-        "naam": "Bewoners van institutionele huishoudens",
-        "aantalPersonen": 335000,
+        "id": "sterk-stedelijk",
+        "naam": "Sterk stedelijk",
+        "aantalPersonen": 4470290,
         "bron": {
-          "id": "LAN-007",
-          "citaat": "\"PersonenInInstitutioneleHuishoudens_64\":335",
-          "vindplaats": "85496NED, Perioden=2026JJ00, kolom PersonenInInstitutioneleHuishoudens_64 (x 1.000). Eenheid afgeleid: TotaalHuishoudens_60 = 8475 in dezelfde rij, terwijl 71486ned 8.474.674 huishoudens telt (LAN-006)."
+          "id": "LAN-020",
+          "citaat": "\"SterkStedelijk_23\":4470290.0",
+          "vindplaats": "70072ned, RegioS=NL01, Perioden=2026JJ00, kolom SterkStedelijk_23. Definitie LAN-021: 1500 tot 2500 adressen per km2."
         },
-        "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Geen armoedecijfer voor institutionele huishoudens. Het criterium H11.13 is niet toetsbaar, en de groep is niet per definitie zonder buffer. kwetsbaar=false is een keuze bij ontbrekende data (KL-LAN-004)."
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014."
+      },
+      {
+        "id": "matig-stedelijk",
+        "naam": "Matig stedelijk",
+        "aantalPersonen": 3026300,
+        "bron": {
+          "id": "LAN-020",
+          "citaat": "\"MatigStedelijk_24\":3026300.0",
+          "vindplaats": "70072ned, RegioS=NL01, Perioden=2026JJ00, kolom MatigStedelijk_24. Definitie LAN-021: 1000 tot 1500 adressen per km2."
+        },
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014."
+      },
+      {
+        "id": "weinig-stedelijk",
+        "naam": "Weinig stedelijk",
+        "aantalPersonen": 2976850,
+        "bron": {
+          "id": "LAN-020",
+          "citaat": "\"WeinigStedelijk_25\":2976850.0",
+          "vindplaats": "70072ned, RegioS=NL01, Perioden=2026JJ00, kolom WeinigStedelijk_25. Definitie LAN-021: 500 tot 1000 adressen per km2."
+        },
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014. Agrarische huishoudens zijn hier niet uit afgezonderd (KL-LAN-004)."
+      },
+      {
+        "id": "niet-stedelijk",
+        "naam": "Niet stedelijk",
+        "aantalPersonen": 2942100,
+        "bron": {
+          "id": "LAN-020",
+          "citaat": "\"NietStedelijk_26\":2942100.0",
+          "vindplaats": "70072ned, RegioS=NL01, Perioden=2026JJ00, kolom NietStedelijk_26. Definitie LAN-021: minder dan 500 adressen per km2."
+        },
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014. Agrarische huishoudens zijn hier niet uit afgezonderd (KL-LAN-004)."
       }
     ],
     "inkomensindeling": {
@@ -115,15 +160,15 @@
         "citaat": "\"ParticuliereHuishoudens_1\":8262.2",
         "vindplaats": "83932NED, Inkomensklassen=Totaal (T001226), verder hetzelfde filter als de 10%-groepen, kolom ParticuliereHuishoudens_1 (x 1.000)"
       },
-      "hardeRegel": "Harde regel 6.2.1 (methodiek H11.13) geldt voor de groep laag.",
-      "toelichting": "Een kwintiel is de som van twee opeenvolgende 10%-groepen. Dit is een tweede dimensie naast huishoudenssituatie. De tabel telt 8.262.200 particuliere huishoudens in 2024. Dat is niet de 8.474.674 huishoudens op 1 januari 2026 (LAN-006) en niet de bevolking van 18.130.208. Personen in institutionele huishoudens vallen erbuiten."
+      "hardeRegel": "Harde regel 6.2.1 (methodiek H11.13) geldt voor de groep laag. De laagste inkomensgroep is altijd kwetsbaar (H9.11).",
+      "toelichting": "Een kwintiel is de som van twee opeenvolgende 10%-groepen. Dit is een tweede dimensie naast stedelijkheid. De tabel telt 8.262.200 particuliere huishoudens in 2024. Dat is niet de 8.474.674 huishoudens op 1 januari 2026 (LAN-006) en niet de bevolking van 18.130.208. Personen in institutionele huishoudens vallen erbuiten."
     }
   },
   "subthemas": [
     {
       "id": "stikstof-vergunningen",
       "naam": "Stikstof en vergunningen",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "ammoniak-per-hectare",
@@ -131,15 +176,16 @@
           "omschrijving": "De landbouw stoot minder ammoniak uit per hectare cultuurgrond",
           "indicator": "Ammoniakemissie (NH3) uit de landbouw, in kilogram per hectare gebruikte cultuurgrond (utilised agricultural area). De noemer is de cultuurgrond van hetzelfde jaar. Dit is niet de totale emissie in tonnen en niet het aandeel natuur onder de kritische depositiewaarde.",
           "eenheid": "kg NH3 per hectare",
+          "bereik": { "min": 0, "max": 200 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
               "id": "LAN-002",
               "citaat": "The National Emission reduction Commitments Directive (NEC Directive) sets national emission reduction commitments for Member States and the EU for five important air pollutants, including ammonia.",
-              "vindplaats": "Eurostat-metadata sdg_02_60, alinea over de NEC-richtlijn"
+              "vindplaats": "Eurostat-metadata sdg_02_60, alinea Relevance. Metadata laatst bijgewerkt 10 maart 2026."
             },
-            "toelichting": "De richtlijn legt reductieverplichtingen vast, dus een lagere ammoniakemissie is de wettelijke richting. De verplichting is een percentage van de nationale totale emissie ten opzichte van 2005, niet een waarde in kg per hectare. Daarom blijft politiekDoel leeg (KL-LAN-002)."
+            "toelichting": "H11.25: soort wet alleen als de wet deze indicator of precies dezelfde grootheid noemt. De NEC-richtlijn noemt reductieverplichtingen voor de nationale totale ammoniakemissie, niet kilogram per hectare. Daarom geen wet. De zin draagt wel de richting voor de stof ammoniak (reductie). Lager op deze indicator volgt daaruit alleen indirect. Een kleiner areaal cultuurgrond verhoogt de indicator ook als de tonnen dalen (definitie-asymmetrie, les 7). politiekDoel blijft leeg (KL-LAN-002)."
           },
           "huidig": {
             "waarde": 53.6,
@@ -147,7 +193,7 @@
             "bron": {
               "id": "LAN-001",
               "citaat": "53.6",
-              "vindplaats": "sdg_02_60, unit=KG_HA, geo=NL, time=2024. Dataset bijgewerkt 2026-10-27. Geen statusvlag op deze waarneming."
+              "vindplaats": "sdg_02_60, filter A.KG_HA.NL, startPeriod=2005, endPeriod=2024. De waarde 53.6 staat één keer in dit bestand, in de kolom 2024. Geen statusvlag op de Nederlandse reeks."
             }
           },
           "schaal": {
@@ -155,10 +201,11 @@
             "p90": 45.92,
             "basis": "eu27",
             "jaar": 2024,
+            "label": "EU-27, 27 lidstaten, 2024, kg per hectare. CY voorlopig (p), EL geschat (e). Landwaarden en de gefilterde URL staan in kader.md.",
             "bron": {
-              "id": "LAN-001",
-              "citaat": "Ammonia emissions from agriculture",
-              "vindplaats": "P10/P25/P75/P90 over alle 27 lidstaten, unit=KG_HA, time=2024, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). Landwaarden in kader.md. CY is voorlopig (status p), EL is geschat (status e). Beide tellen mee."
+              "id": "LAN-015",
+              "citaat": "A,KG_HA,LV 6.3",
+              "vindplaats": "Zelfde dataset, filter unit=KG_HA en time=2024, alle geo. P10/P25/P75/P90 over de 27 lidstaten, lineaire interpolatie (positie = (n-1) x p). CH, IS, NO, TR en het EU-aggregaat tellen niet mee. CY (p) en EL (e) wel."
             }
           },
           "schaalAlternatief": {
@@ -168,24 +215,41 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 46.99,
+              "waarde": 53.6,
               "laag": 43.68,
               "hoog": 53.6
             },
             "2035": {
-              "waarde": 41.47,
+              "waarde": 53.6,
               "laag": 35.41,
               "hoog": 53.6
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "LAN-001",
-              "citaat": "62",
-              "vindplaats": "Reeks NL, unit=KG_HA, 2015-2024: 62, 64, 65.4, 63.4, 60.2, 60, 59.1, 58.1, 55.9, 53.6. Geen statusvlag in deze tien jaren. OLS-helling -1,102424 kg/ha per jaar. Start op 53.6 (2024). 2030 = 53.6 + helling x 6 = 46.99. 2035 = 53.6 + helling x 11 = 41.47. Band: geen verandering (53.6) tot helling x 1,5 (methodiek 4.3 en H11.11). Geen reeksbreuk, dus het midden is niet begrensd op het gemeten bereik."
+              "citaat": "62.0",
+              "vindplaats": "Reeks NL, KG_HA, 2015-2024: 62.0, 64.0, 65.4, 63.4, 60.2, 60.0, 59.1, 58.1, 55.9, 53.6. Tien meetjaren, geen statusvlag. OLS-helling -1,102424 kg/ha per jaar. Laagste waarde in dit venster is 53.6 (2024), de hoogste 65.4 (2017). H11.23 en H11.27: het midden stopt op 53.6. De onbegrensde trend is 46.99 (2030) en 41.47 (2035). De band loopt van geen verandering (53.6) tot helling x 1,5: 43.68 en 35.41. Beide liggen boven bereik.min 0. bereik.max 200 ligt boven Malta 2024 (115.5) en is geen wettelijk plafond."
             }
           },
           "uitkomstdoelen": ["D7"],
-          "toelichting": "NL 2024 (53,6) ligt boven P90 (45,92). De getoonde score is dan 0. Het midden 2030 (46,99) ligt ook nog boven P90. Het midden 2035 (41,47) ligt eronder. H11.15: de weergave is begrensd op 0 en 100; de pakketkeuze rekent onbegrensd door. Definitie: kg per hectare cultuurgrond. Een kleinere cultuurgrond verhoogt de indicator ook als de totale tonnen dalen. Malta (115,5) trekt P90 omhoog. De gevoeligheidsschaal P25-P75 is 13,05 tot 25,8; NL ligt ook daarboven. Dit subdoel meet niet het areaal onder de KDW."
+          "aanvullend": [
+            {
+              "id": "LAN-016",
+              "citaat": "136964",
+              "vindplaats": "sdg_02_60, filter A.T.NL, kolom 2005. Totale emissie in ton, niet per hectare."
+            },
+            {
+              "id": "LAN-016",
+              "citaat": "96274",
+              "vindplaats": "Zelfde bestand, kolom 2024."
+            },
+            {
+              "id": "LAN-001",
+              "citaat": "71.2",
+              "vindplaats": "sdg_02_60, A.KG_HA.NL, kolom 2005. Staat één keer in het bestand."
+            }
+          ],
+          "toelichting": "NL 2024 (53,6) ligt boven P90 (45,92). Het begrensde midden 53,6 ligt daar ook boven, in 2030 en in 2035. De getoonde score van het midden is dan 0 (H11.15). De onderkant van de band (43,68 en 35,41) ligt onder P90, dus de band bevat wel een verbetering. Definitie-asymmetrie: de totale emissie daalde van 136.964 ton (2005) naar 96.274 ton (2024), een verschil van 40.690 ton, 29,7 procent van 136.964. Per hectare daalde de reeks van 71,2 (2005) naar 53,6 (2024), 24,7 procent. De procenten staan niet als veld in de bron. Een kleiner areaal cultuurgrond verhoogt de kilogram per hectare ook als de tonnen dalen. De NEC-verplichting gaat over de tonnen, niet over deze indicator."
         },
         {
           "id": "areaal-onder-kdw",
@@ -193,13 +257,14 @@
           "omschrijving": "Een groter deel van de stikstofgevoelige natuur in Natura 2000-gebieden heeft een stikstofdepositie niet hoger dan de kritische depositiewaarde",
           "indicator": "Percentage van het areaal stikstofgevoelige habitats in Natura 2000-gebieden waarop de stikstofdepositie niet groter is dan de kritische depositiewaarde, zoals de omgevingswaarde in artikel 2.15a Omgevingswet dat omschrijft",
           "eenheid": "% van het stikstofgevoelige areaal",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "hoger-beter",
           "richtingOnderbouwing": {
             "soort": "wet",
             "bron": {
               "id": "LAN-003",
               "citaat": "in 2030: ten minste 50%",
-              "vindplaats": "Omgevingswet artikel 2.15a, eerste lid, onder b. Geldende tekst vanaf 1 juli 2026 (BWBR0037885)."
+              "vindplaats": "Omgevingswet artikel 2.15a, eerste lid, onder b. De wet noemt dit percentage van het areaal. Geldende tekst vanaf 1 juli 2026 (BWBR0037885)."
             },
             "aanvullend": [
               {
@@ -213,11 +278,11 @@
             "waarde": 31,
             "jaar": 2024,
             "bron": {
-              "id": "LAN-004",
-              "citaat": "In 2024 was de neerslag op 31 procent van het stikstofgevoelig oppervlak lager dan de KDW.",
-              "vindplaats": "RIVM-nieuwsbericht 2 oktober 2026 over de Monitor stikstofdepositie in Natura 2000-gebieden 2026"
+              "id": "LAN-014",
+              "citaat": "In 2024 was de neerslag op 31 procent van de oppervlakte lager dan de KDW.",
+              "vindplaats": "RIVM-rapport 2026-0018, samenvatting. Zelfde zin in het nieuwsbericht LAN-004 met de woorden stikstofgevoelig oppervlak. Het rapport zegt bij paragraaf 6.2 dat 31 procent de berekening met gemiddelde weersomstandigheden is."
             },
-            "toelichting": "CLO publiceert voor 2024 een voorlopig cijfer van 29% (LAN-005). Dat wijkt af van 31% in de Monitor 2026. De monitor zegt dat de reeks vanaf 2005 opnieuw is berekend. Huidig volgt de latere monitor. Het verschil staat in KL-LAN-001."
+            "toelichting": "CLO noemt voor 2024 een voorlopig cijfer van 29 procent en baseert de technische toelichting op de Monitor 2025 (LAN-005). De Monitor 2026 herberekent vanaf 2005 en noemt 31 procent. Huidig volgt het rapport. Het verschil staat in KL-LAN-001."
           },
           "schaal": null,
           "schaalAlternatief": null,
@@ -228,34 +293,51 @@
             "bron": {
               "id": "LAN-003",
               "citaat": "in 2030: ten minste 50%",
-              "vindplaats": "Omgevingswet artikel 2.15a, eerste lid, onder b. Voor 2025 geldt ten minste 40% en voor 2035 ten minste 74% (onder a en c). Het veld politiekDoel heeft één waarde; 50 is het doel op de eerste horizon."
+              "vindplaats": "Omgevingswet artikel 2.15a, eerste lid, onder b. Voor 2025 geldt ten minste 40 procent en voor 2035 ten minste 74 procent (onder a en c). Het veld politiekDoel heeft één waarde; 50 is het doel op de eerste horizon."
             }
           },
           "basislijn": {
             "2030": {
-              "waarde": 31,
-              "laag": null,
-              "hoog": null
+              "waarde": null,
+              "laag": 32,
+              "hoog": 34
             },
             "2035": {
-              "waarde": 31,
-              "laag": null,
-              "hoog": null
+              "waarde": null,
+              "laag": 33,
+              "hoog": 39
             },
-            "methode": "standaardtrend",
-            "reeksbreuk": {
-              "jaar": 2026,
-              "meetjarenNaBreuk": 1,
-              "regel": "methodiek H11.12 en H11.16"
-            },
+            "methode": "prognose",
             "bron": {
-              "id": "LAN-004",
-              "citaat": "In de Monitor stikstofdepositie in Natura 2000-gebieden 2026 zijn de stikstofcijfers vanaf 2005 opnieuw berekend aan de hand van de laatste gegevens en inzichten.",
-              "vindplaats": "RIVM-nieuwsbericht 2 oktober 2026. Herberekening telt als meetwijziging (H11.16). In de geopende tekst staat van de nieuwe reeks alleen 2024 = 31%. Minder dan vijf meetjaren: het midden is geen verandering. De band tot de trend sinds de breuk is niet ingevuld (KL-LAN-001)."
+              "id": "LAN-014",
+              "citaat": "tussen de 32 en 34 procent in 2030 en tussen 33 en 39 procent in 2035",
+              "vindplaats": "RIVM-rapport 2026-0018, samenvatting en paragraaf 6.3. Beleid dat concreet was op 1 mei 2024. Het rapport zegt ook: deze rapportage bevat geen nieuwe verwachtingen voor de toekomst. Er is geen puntwaarde, daarom is waarde leeg. H11.28 geldt niet: de band loopt tot en met 2035. Geen EU-schaal en geen tien uitgeschreven meetjaren, dus schaal null (H11.22, H11.26)."
             }
           },
           "uitkomstdoelen": ["D7"],
-          "toelichting": "Geen EU-27-reeks van dit percentage gevonden, en van de herrekende Nederlandse reeks staat hier één jaar. Daarom geen P10/P90. Zonder schaal telt dit subdoel niet mee in de score. Het wettelijke doel 50 (2030) en 74 (2035) ligt ver boven 31. Depositie is niet hetzelfde als ammoniak per hectare: buitenlandse bronnen en stikstofoxiden tellen mee in de depositie. D7 staat ook op ammoniak-per-hectare, dus een extra neveneffect op D7 in dit subthema telt niet nog eens (H11.6)."
+          "aanvullend": [
+            {
+              "id": "LAN-014",
+              "citaat": "van 21 procent in 2005 tot 31 procent in 2024",
+              "vindplaats": "Hoofdstuk 6. Twee uitgeschreven jaren van de herberekende reeks, niet een reeks van twintig meetpunten."
+            },
+            {
+              "id": "LAN-014",
+              "citaat": "Een jaar eerder was dat 30 procent.",
+              "vindplaats": "Samenvatting, direct na het cijfer voor 2024. Derde uitgeschreven jaar."
+            },
+            {
+              "id": "LAN-014",
+              "citaat": "Voor de jaren vanaf 2005 zijn de stikstofcijfers opnieuw berekend",
+              "vindplaats": "Samenvatting. De tekst zegt dat de volledige historische reeks van 2005 tot en met 2024 bestaat en in figuren staat. De jaarpunten staan niet als tabel in de tekst."
+            },
+            {
+              "id": "LAN-005",
+              "citaat": "Het voorlopige cijfer voor 2024 is 29%",
+              "vindplaats": "CLO-indicator 0626, archiefversie die verwijst naar de Monitor 2025. Niet dezelfde reeks als 31 procent in de Monitor 2026."
+            }
+          ],
+          "toelichting": "De wet noemt deze indicator, dus de richting is wet (H11.25). Drie uitgeschreven percentages (21 in 2005, 30 een jaar voor 2024, 31 in 2024) zijn te weinig voor een standaardtrend of een Nederlandse schaal (H11.26: 10 metingen, of 6 over minstens 15 jaar). De figuren zijn niet als jaartabel overgenomen. Zonder schaal telt het subdoel niet mee. De prognoseband is 32 tot 34 (2030) en 33 tot 39 (2035), zonder midden omdat het rapport geen puntwaarde geeft. Depositie is niet hetzelfde als ammoniak per hectare. H11.6 (v1.2): het label D7 sluit neveneffecten niet uit. H11.30: dit percentage en ammoniak per hectare zijn niet hetzelfde kenmerk."
         },
         {
           "id": "lasten-lage-inkomens",
@@ -263,6 +345,7 @@
           "omschrijving": "Huishoudens met een laag inkomen dragen de lasten van stikstofmaatregelen niet onevenredig",
           "indicator": "Nog niet vastgesteld. Nodig is een meting van inkomen of armoede van de huishoudens die de kosten van depositiemaatregelen dragen, afgezet tegen de andere huishoudens.",
           "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -279,7 +362,7 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D1", "D4"]
+          "uitkomstdoelen": ["D1"]
         },
         {
           "id": "netto-budgettaire-last",
@@ -287,6 +370,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema stikstof en vergunningen, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -302,10 +386,10 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Geen indicatorreeks en geen planbureauprognose. Het formaat kent alleen prognose en standaardtrend; daarom staat hier standaardtrend. De waarde vult het rekenmodel in. Methodiek H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder netto last per huishouden per jaar. Dit subdoel telt alleen mee in de pakketkeuze."
+            "toelichting": "Geen indicatorreeks en geen planbureauprognose. Het formaat kent alleen prognose, standaardtrend en prognose+trend; hier is geen reeks, dus standaardtrend. De waarde vult het rekenmodel in. Methodiek H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder netto last per huishouden per jaar. Dit subdoel telt alleen mee in de pakketkeuze."
           },
           "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Waarde en schaal komen uit de maatregelkosten. Noemer: kader.huishoudens. Uitkomstdoelen D1 en D8 tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten."
+          "toelichting": "Waarde en schaal komen uit de maatregelkosten. Noemer: kader.huishoudens. H11.6 (v1.2): labels sluiten neveneffecten niet uit. D1 en D8 op dit kosten-subdoel meten de budgettaire last, niet de hele bestaanszekerheid of de hele houdbaarheid."
         },
         {
           "id": "vergunningplicht-stikstof",
@@ -313,11 +397,12 @@
           "omschrijving": "Regels voor een activiteit met stikstofdepositie op Natura 2000",
           "indicator": "Nog niet vastgesteld. Bedoeld is een meting van vergunningplicht of administratieve lasten bij een gelijk depositiedoel.",
           "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Context volgens H11.14. Een vergunningplicht of een gebod heeft een politiek omstreden richting. D5 telt mee via de vrijheidscheck per maatregel. Dit subdoel heeft daarom geen uitkomstdoel D5 (H11.6). Een meting van administratieve lasten bij gelijk doelbereik is niet gevonden (KL-LAN-005)."
+            "toelichting": "Context volgens H11.14 en H11.24. Een vergunningplicht is een middel, en de richting van meer of minder plicht is omstreden. D5 telt mee via de vrijheidscheck per maatregel. Een meting van administratieve lasten bij gelijk doelbereik is niet gevonden (KL-LAN-005). Een telling van vergunde projecten is in deze ronde niet geopend."
           },
           "huidig": null,
           "schaal": null,
@@ -344,11 +429,12 @@
           "omschrijving": "Agrarische huishoudens vallen niet onder de armoedegrens",
           "indicator": "Aandeel agrarische huishoudens onder de CBS-armoedegrens (methode CBS/SCP/Nibud). Dit zijn huishoudens, niet personen, en niet het eerste inkomenskwintiel uit H11.18.",
           "eenheid": "% van de agrarische huishoudens",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": null,
-            "toelichting": "Een lagere armoede is de richting van de armoedestatistiek. Een aparte wettelijke norm voor agrarische huishoudens is in deze run niet geopend. Zonder schaal telt het subdoel niet mee (KL-LAN-006)."
+            "toelichting": "Een lagere armoede is de gebruikelijke lezing van de armoedestatistiek. Een wet die dit percentage van agrarische huishoudens noemt, is in deze run niet geopend. Zonder zo'n bron is soort niet wet (H11.25). Zonder schaal telt het subdoel niet mee (KL-LAN-006)."
           },
           "huidig": {
             "waarde": 0.7,
@@ -366,23 +452,28 @@
               },
               {
                 "id": "LAN-011",
+                "citaat": "agrarische huishoudens 0,7 0,7 0,8",
+                "vindplaats": "Tabel (Langdurige) armoede van Nederlandse huishoudens. Kop: 2022 (%), 2021 (%), 2020 (%). Dus 0,7 (2022), 0,7 (2021), 0,8 (2020). De tabel staat twee keer in de HTML; het citaat is geen kaal getal."
+              },
+              {
+                "id": "LAN-011",
+                "citaat": "de nieuwe armoedemethode die het CBS samen met het Nationaal Instituut voor Budgetvoorlichting (Nibud) en het Sociaal Cultureel Planbureau (SCP) heeft ontwikkeld",
+                "vindplaats": "Eerste alinea. Meetwijziging ten opzichte van oudere armoedecijfers (H11.16). De drie jaren in de tabel gebruiken deze methode."
+              },
+              {
+                "id": "LAN-011",
                 "citaat": "6 procent behoorde tot de 20 procent laagste inkomens",
-                "vindplaats": "Zelfde bericht, alinea 'Meerderheid agrarische huishoudens in hoogste inkomensgroep'"
+                "vindplaats": "Alinea 'Meerderheid agrarische huishoudens in hoogste inkomensgroep'. De tabel noemt 6,0 in de 1e 20%-groep."
               },
               {
                 "id": "LAN-011",
                 "citaat": "meer dan de helft (56 procent) van de agrarische huishoudens",
-                "vindplaats": "Zelfde alinea. De 20 procent hoogste inkomens is een andere grens dan de armoedegrens."
+                "vindplaats": "Zelfde alinea. De 20 procent hoogste inkomens is een andere grens dan de armoedegrens. De tabel noemt 55,7 procent in de 5e 20%-groep."
               },
               {
                 "id": "LAN-011",
                 "citaat": "gemiddeld 3,1 gezinsleden",
                 "vindplaats": "Zelfde bericht. Niet omgerekend naar een persoonsaantal in de groepsindeling."
-              },
-              {
-                "id": "LAN-011",
-                "citaat": "niet veel veranderd de laatste jaren",
-                "vindplaats": "Eerste alinea. Geen jaarreeks met waarden, daarom geen basislijn."
               }
             ]
           },
@@ -394,10 +485,10 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Het bericht zegt dat het percentage niet veel is veranderd, zonder een jaarreeks met waarden. Geen EU-27-reeks gevonden. Geen basislijn berekend (KL-LAN-006)."
+            "toelichting": "Drie meetjaren (2020, 2021, 2022) met de nieuwe armoedemethode. Dat is minder dan 10 metingen en minder dan 6 metingen over 15 jaar (H11.26). Geen standaardtrend en geen schaal (H11.22). Geen EU-27-reeks gevonden (KL-LAN-006)."
           },
-          "uitkomstdoelen": ["D1", "D4"],
-          "toelichting": "In 2022: 400 van de 56 duizend agrarische huishoudens arm (LAN-011). 56 duizend is afgerond; 400 gedeeld door 56.000 is 0,71%, het bericht noemt 0,7 procent. 6 procent viel in de laagste 20 procent besteedbare inkomens, 56 procent in de hoogste 20 procent. Die 20 procent is niet de armoedegrens en niet het kwintiel-schema uit H11.18 op de persoon. Gemiddeld 3,1 gezinsleden. Daaruit is geen persoonsaantal als CBS-telling afgeleid (KL-LAN-004). Meer dan de helft onder de armoedegrens is dit niet, dus de groep zou op H11.13 niet kwetsbaar zijn. Die toets is niet als aparte bevolkingsgroep uitgevoerd."
+          "uitkomstdoelen": ["D1"],
+          "toelichting": "In 2022: 400 van de 56 duizend agrarische huishoudens arm (LAN-011). 0,7 procent ligt ruim onder de helft, dus deze huishoudens zouden op H11.13 niet kwetsbaar zijn als ze een bevolkingsgroep waren. Ze zijn geen aparte groep in de indeling: 56 duizend is afgerond en 3,1 is een gemiddelde, geen CBS-telling van personen die met de rest exact de bevolking vormt (KL-LAN-004). H11.20: dit meet armoede (D1), niet toegang (D4). De reeks is 0,8 (2020), 0,7 (2021), 0,7 (2022)."
         },
         {
           "id": "netto-budgettaire-last",
@@ -405,6 +496,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema toekomst van boeren, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -423,19 +515,20 @@
             "toelichting": "Geen indicatorreeks. Het rekenmodel vult de waarde. H11.1."
           },
           "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Zelfde kostenregel als de andere subthema's. D1 en D8 sluiten neveneffecten niet uit (H11.19)."
+          "toelichting": "Zelfde kostenregel als de andere subthema's. H11.6: labels sluiten neveneffecten niet uit."
         },
         {
           "id": "aantal-landbouwbedrijven",
           "rol": "context",
           "omschrijving": "Het aantal landbouwbedrijven",
-          "indicator": "Aantal landbouwbedrijven. De gewenste richting (meer of minder bedrijven) is politiek omstreden.",
+          "indicator": "Aantal landbouwbedrijven. De gewenste richting (meer of minder bedrijven) is politiek omstreden. H11.24: een aantal bedrijven is een middel of een samenstelling, niet de uitkomst inkomen of armoede.",
           "eenheid": "bedrijven",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Context volgens methodiek 4.2. Of meer of minder bedrijven beter is, volgt niet uit een wet of brede consensus. Geen waarde ingevuld in deze run (KL-LAN-007)."
+            "toelichting": "Context volgens methodiek 4.2 en H11.24. Of meer of minder bedrijven beter is, volgt niet uit een wet of brede consensus. Geen waarde ingevuld in deze run (KL-LAN-007)."
           },
           "huidig": null,
           "schaal": null,
@@ -455,11 +548,12 @@
           "omschrijving": "Administratieve lasten van landbouwregels bij een gelijk doel",
           "indicator": "Nog niet vastgesteld. Bedoeld zijn administratieve lasten bij gelijk doelbereik (H11.14).",
           "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Context, niet een vrijheid-indicator die meetelt. Een breed gedragen richting bestaat voor lasten bij gelijk doel, maar de meting ontbreekt (KL-LAN-008). Geen uitkomstdoel D5, zodat de vrijheidscheck blijft tellen (H11.6)."
+            "toelichting": "Context, niet een vrijheid-indicator die meetelt. Een breed gedragen richting bestaat voor lasten bij gelijk doel, maar de meting ontbreekt (KL-LAN-008). Geen uitkomstdoel D5. H11.6: de vrijheidscheck blijft daardoor als neveneffect beschikbaar."
           },
           "huidig": null,
           "schaal": null,
@@ -484,8 +578,9 @@
           "id": "boerenlandvogels",
           "rol": "doel",
           "omschrijving": "De stand van algemene broedvogels van het boerenland",
-          "indicator": "Voorlopig: index van algemene boerenlandvogels. Eurostat publiceert die index alleen als EU-totaal, niet per lidstaat. Een Nederlandse reeks is in deze run niet geopend.",
+          "indicator": "Voorlopig: index van algemene boerenlandvogels. Eurostat publiceert die index alleen als EU-totaal, niet per lidstaat. Een Nederlandse reeks met tien meetjaren is in deze run niet als cijferbestand geopend.",
           "eenheid": "index",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -494,7 +589,7 @@
               "citaat": "The indices are presented for EU-aggregates only",
               "vindplaats": "sdg_15_60, extension.description. Bijgewerkt 2026-02-16. MT valt buiten de onderliggende telling."
             },
-            "toelichting": "Zonder lidstaatwaarden geen EU-27-schaal en geen Nederlandse huidige waarde. De richting is daarom niet ingevuld (KL-LAN-009)."
+            "toelichting": "Zonder lidstaatwaarden geen EU-27-schaal en geen Nederlandse huidige waarde. Een wet die deze index noemt is niet geopend, dus geen richting (H11.25, KL-LAN-009)."
           },
           "huidig": null,
           "schaal": null,
@@ -507,7 +602,32 @@
             "bron": null
           },
           "uitkomstdoelen": ["D7"],
-          "toelichting": "Definities voorlopig (H11.17). D7 staat hier zodat een latere invulling de natuuruitkomst dekt. Zolang de indicator leeg is, meet dit subdoel D7 feitelijk nog niet."
+          "toelichting": "Definities voorlopig (H11.17). Het label D7 zegt wat de index zou meten als hij is ingevuld. Zolang waarde en schaal leeg zijn, meet dit subdoel D7 feitelijk niet. H11.6: het label sluit neveneffecten niet uit."
+        },
+        {
+          "id": "lasten-natuur",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen dragen de lasten van natuurherstel niet onevenredig",
+          "indicator": "Nog niet vastgesteld. Nodig is een meting van wie de kosten of beperkingen van natuurherstel draagt.",
+          "eenheid": "nog vast te stellen",
+          "bereik": null,
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Verplicht verdelingssubdoel (methodiek 4.1). Geen bron geopend (KL-LAN-013). H11.20: alleen D1, niet D4, zolang de indicator lasten meet en niet toegang."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": ["D1"]
         },
         {
           "id": "netto-budgettaire-last",
@@ -515,6 +635,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema natuurherstel, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -533,7 +654,7 @@
             "toelichting": "Geen indicatorreeks. Het rekenmodel vult de waarde. H11.1."
           },
           "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Zelfde kostenregel als de andere subthema's. D1 en D8 sluiten neveneffecten niet uit (H11.19)."
+          "toelichting": "Zelfde kostenregel als de andere subthema's. H11.6: labels sluiten neveneffecten niet uit."
         },
         {
           "id": "herstelverplichting",
@@ -541,11 +662,12 @@
           "omschrijving": "Verplichtingen om natuur te herstellen op grond van een eigenaar of gebruiker",
           "indicator": "Nog niet vastgesteld. Bedoeld is de reikwijdte van herstelplichten of de administratieve last daarvan.",
           "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Context volgens H11.14: een herstelplicht is een gebod, de richting van meer of minder verplichting is omstreden. Geen meting geopend (KL-LAN-010). Geen uitkomstdoel D5."
+            "toelichting": "Context volgens H11.14 en H11.24: een herstelplicht is een gebod of een middel. De richting van meer of minder verplichting is omstreden. Geen meting geopend (KL-LAN-010). Geen uitkomstdoel D5."
           },
           "huidig": null,
           "schaal": null,
@@ -569,18 +691,103 @@
         {
           "id": "nitraat-grondwater",
           "rol": "doel",
-          "omschrijving": "De nitraatconcentratie in het grondwater",
-          "indicator": "Voorlopig: nitraat in grondwater, milligram per liter (Eurostat sdg_06_40). Niet als schaal uitgewerkt: de dataset bevat niet alle EU-27-lidstaten.",
+          "omschrijving": "De nitraatconcentratie in het grondwater is lager",
+          "indicator": "Nitraat (NO3) in grondwaterlichamen, milligram per liter, Eurostat sdg_06_40. Dit is de gepubliceerde reeks na GAM-bewerking, niet het aandeel meetpunten boven 50 mg/l en niet de drinkwaterkwaliteit aan de kraan.",
           "eenheid": "mg NO3 per liter",
+          "bereik": { "min": 0, "max": 100 },
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "LAN-018",
+              "citaat": "According to the Drinking Water Directive, a maximum concentration of 50 mg/L of nitrate in groundwater that is used for drinking water is allowed.",
+              "vindplaats": "Eurostat-metadata sdg_06_40, alinea Relevance. Metadata laatst bijgewerkt 1 juni 2026."
+            },
+            "aanvullend": [
+              {
+                "id": "LAN-019",
+                "citaat": "Nitraat 50 mg/l",
+                "vindplaats": "Drinkwaterbesluit, tabel II chemische parameters, geldende tekst 2024-01-01. Dit is een maximum voor drinkwater, niet het gemiddelde van grondwaterlichamen."
+              }
+            ],
+            "toelichting": "H11.25: de geopende Nederlandse tekst noemt nitraat 50 mg/l als parameter van drinkwater, niet deze Eurostat-reeks van grondwaterlichamen. Daarom geen wet. De metadatatekst draagt wel een maximum van 50 mg/l voor grondwater dat voor drinkwater wordt gebruikt, en daarmee de richting lager. 50 is niet het doel voor dit gemiddelde, dus politiekDoel blijft leeg."
+          },
+          "huidig": {
+            "waarde": 8.34,
+            "jaar": 2023,
+            "bron": {
+              "id": "LAN-013",
+              "citaat": "8.34",
+              "vindplaats": "sdg_06_40, filter geo=NL, unit=MG_L, time=2023. De waarde 8.34 staat één keer in dit bestand. Geen statusveld in de JSON."
+            }
+          },
+          "schaal": {
+            "p10": 7.762,
+            "p90": 12.642,
+            "basis": "nl-25jaar",
+            "jaar": 2023,
+            "label": "Alleen Nederlandse vergelijking, 17 meetjaren 2007-2023, niet 25. EU-percentielen zijn niet gebruikt: de metadata zegt dat de vergelijkbaarheid tussen lidstaten beperkt is.",
+            "bron": {
+              "id": "LAN-017",
+              "citaat": "13.03",
+              "vindplaats": "sdg_06_40, geo=NL, unit=MG_L, jaren 2007-2023. 13.03 is 2016 en staat één keer. P10 7,762 en P90 12,642 zijn percentielen van die 17 waarden (PERCENTILE.INC). Berekening in kader.md."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 8.34,
+            "p75": 11.44
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 8.34,
+              "laag": 2.52,
+              "hoog": 8.34
+            },
+            "2035": {
+              "waarde": 8.34,
+              "laag": 0,
+              "hoog": 8.34
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "LAN-017",
+              "citaat": "11.44",
+              "vindplaats": "Laatste 10 meetjaren 2014-2023: 11.44, 12.47, 13.03, 12.9, 12.11, 10.89, 9.55, 8.34, 8.34, 8.34. 11.44 is 2014 en staat één keer. OLS-helling -0,554727 mg/l per jaar. Laagste waarde in dit venster is 8.34, de hoogste 13.03. H11.23: het midden blijft 8.34. Onbegrensde trend: 4.46 (2030) en 1.68 (2035). Band tot helling x 1,5: 2.52 (2030) en -1.65 (2035). -1.65 valt onder bereik.min 0 en wordt 0 (H11.27). 2021, 2022 en 2023 zijn alle drie 8.34; de metadata noemt inter- en extrapolatie (LAN-018)."
+            }
+          },
+          "uitkomstdoelen": ["D7"],
+          "aanvullend": [
+            {
+              "id": "LAN-018",
+              "citaat": "Data comparability between EU Member States, respectively other presented countries, is limited due to monitoring programs, including methodology and spatio-temporal sampling density, varying from country to country.",
+              "vindplaats": "Metadata, comparability geographical. Daarom geen EU-27-schaal. De landwaarden van 2023 staan wel in kader.md (LAN-022)."
+            },
+            {
+              "id": "LAN-018",
+              "citaat": "Only complete series after GAMS processing including inter/extrapolation are used.",
+              "vindplaats": "Metadata, data description. De gepubliceerde reeks 2007-2023 is één bewerkte reeks. Nederland telt daarin 15 grondwaterlichamen."
+            },
+            {
+              "id": "LAN-022",
+              "citaat": "1.82",
+              "vindplaats": "sdg_06_40, unit=MG_L, time=2023. 1.82 is Letland en staat één keer. De overige landwaarden staan in kader.md. Niet gebruikt als schaal."
+            }
+          ],
+          "toelichting": "Zeventien Nederlandse meetjaren met dezelfde gepubliceerde definitie. Dat haalt de grens van 10 (H11.22). Het label noemt 17 jaar, niet 25 (H11.16). EU-data zijn geopend en niet als schaal gebruikt, omdat de metadata de vergelijkbaarheid beperkt noemt. NL 8,34 is gelijk aan P25 van de eigen reeks. Het midden 8,34 ligt daar ook. D7 is de waterkwaliteit die de indicator meet, niet gezondheid. Bodem en ecologische waterkwaliteit ontbreken nog (KL-LAN-011)."
+        },
+        {
+          "id": "lasten-water",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen dragen de lasten van water- en bodemregels niet onevenredig",
+          "indicator": "Nog niet vastgesteld. Nodig is een meting van wie de kosten of gebruiksbeperkingen draagt.",
+          "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
-            "bron": {
-              "id": "LAN-013",
-              "citaat": "Nitrate in groundwater",
-              "vindplaats": "sdg_06_40, label van de dataset. Bijgewerkt 2026-10-29. Laatste jaar in de set: 2023. Geo-dimensie zonder Griekenland, Hongarije, Luxemburg en Malta. Kroatië staat in de dimensie maar heeft geen waarden (positions-with-no-data)."
-            },
-            "toelichting": "Een lagere concentratie is aannemelijk de richting van de nitraatnorm, maar de richtlijntekst is in deze run niet geopend. Daarom geen richting en geen percentielen (KL-LAN-011)."
+            "bron": null,
+            "toelichting": "Verplicht verdelingssubdoel (methodiek 4.1). Geen bron geopend (KL-LAN-013). Alleen D1 (H11.20)."
           },
           "huidig": null,
           "schaal": null,
@@ -592,8 +799,7 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D7"],
-          "toelichting": "Definities voorlopig (H11.17). Bodemorganische stof en ecologische waterkwaliteit zijn niet uitgewerkt (KL-LAN-011)."
+          "uitkomstdoelen": ["D1"]
         },
         {
           "id": "netto-budgettaire-last",
@@ -601,6 +807,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema water en bodem, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -619,7 +826,7 @@
             "toelichting": "Geen indicatorreeks. Het rekenmodel vult de waarde. H11.1."
           },
           "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Zelfde kostenregel als de andere subthema's. D1 en D8 sluiten neveneffecten niet uit (H11.19)."
+          "toelichting": "Zelfde kostenregel als de andere subthema's. H11.6: labels sluiten neveneffecten niet uit."
         },
         {
           "id": "gebruiksregels-mest-water",
@@ -627,11 +834,12 @@
           "omschrijving": "Regels voor mest en watergebruik",
           "indicator": "Nog niet vastgesteld. Bedoeld zijn gebruiksregels (gebod of verbod) en de administratieve last daarvan bij gelijk milieudoel.",
           "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Context volgens H11.14. Geen meting geopend (KL-LAN-012). Geen uitkomstdoel D5."
+            "toelichting": "Context volgens H11.14 en H11.24. Een gebruiksregel is een middel. Geen meting geopend (KL-LAN-012). Geen uitkomstdoel D5."
           },
           "huidig": null,
           "schaal": null,
@@ -651,37 +859,37 @@
   "kennislacunes": [
     {
       "id": "KL-LAN-001",
-      "omschrijving": "Het percentage natuur onder de kritische depositiewaarde heeft geen EU-schaal en geen basislijnband. De Monitor 2026 herberekent de reeks vanaf 2005. In de geopende tekst staat alleen 2024 = 31%. CLO noemt voor 2024 voorlopig 29% en voor 2023 circa 30%. Die cijfers zijn niet tot één reeks gemaakt.",
-      "benodigdeData": "Jaarreeks van het percentage onder de KDW na de herberekening van de Monitor 2026, plus een planbureau- of RIVM-prognose voor 2030 en 2035 op diezelfde reeks."
+      "omschrijving": "Het percentage onder de KDW heeft geen schaal. De Monitor 2026 zegt dat de reeks vanaf 2005 opnieuw is berekend en tot en met 2024 loopt, maar de tekst schrijft alleen 21 procent (2005), 30 procent (het jaar voor 2024) en 31 procent (2024, gemiddelde weersomstandigheden) uit. De jaarpunten staan in figuren, niet in een tabel. CLO noemt voor 2024 voorlopig 29 procent op basis van de Monitor 2025. De prognose in het rapport is een band zonder puntwaarde: 32 tot 34 procent in 2030 en 33 tot 39 procent in 2035, en het rapport zegt dat deze editie geen nieuwe verwachtingen bevat.",
+      "benodigdeData": "De jaartabel van het percentage onder de KDW na de herberekening van de Monitor 2026, met één definitie (gemiddelde of jaarspecifieke weersomstandigheden), plus een puntprognose voor 2030 en 2035 op diezelfde reeks."
     },
     {
       "id": "KL-LAN-002",
-      "omschrijving": "De NEC-reductieverplichting voor ammoniak is niet in kg per hectare en is in deze run niet uit de bijlage van de richtlijn overgenomen. Daarom geen politiek doel op ammoniak-per-hectare.",
-      "benodigdeData": "Het Nederlandse reductiepercentage voor NH3 uit de geldende NEC-richtlijn, en een omrekening naar kg per hectare alleen als de cultuurgrond daarbij vastligt."
+      "omschrijving": "De NEC-reductieverplichting voor ammoniak noemt de nationale totale emissie, niet kilogram per hectare. Daarom is de richting van ammoniak-per-hectare consensus en niet wet, en is er geen politiek doel op deze indicator.",
+      "benodigdeData": "Het Nederlandse reductiepercentage voor NH3 uit de geldende NEC-richtlijn. Een omrekening naar kg per hectare alleen als de cultuurgrond daarbij vastligt."
     },
     {
       "id": "KL-LAN-003",
-      "omschrijving": "Geen verdelingsindicator voor de lasten van stikstofmaatregelen naar inkomen. Armoede van agrarische huishoudens is een ander subthema en meet niet wie de maatregel betaalt.",
-      "benodigdeData": "Inkomenseffect van depositiemaatregelen voor het eerste kwintiel tegenover de andere kwintielen, of een armoedecijfer van de huishoudens die de kosten dragen."
+      "omschrijving": "Geen verdelingsindicator die meetelt voor de lasten van stikstofmaatregelen naar inkomen. Armoede van agrarische huishoudens is een ander subthema. Het enige subdoel dat in stikstof-vergunningen meetelt, blijft ammoniak per hectare (D7). De andere kant (inkomen, vergunningen, woningbouw) telt daarmee alleen mee als neveneffect.",
+      "benodigdeData": "Inkomenseffect van depositiemaatregelen voor het eerste kwintiel tegenover de andere kwintielen, met een reeks die een schaal draagt, of een andere uitkomstindicator met breed gedragen richting (niet een vergunningplicht als middel)."
     },
     {
       "id": "KL-LAN-004",
-      "omschrijving": "Geen indeling waarin elke inwoner boer of niet-boer is. CBS noemt 56 duizend agrarische huishoudens in 2022 (afgerond) en gemiddeld 3,1 gezinsleden. Dat product is niet als persoonsaantal gebruikt. De groepen particulier en institutioneel tellen wel op tot de bevolking, maar scheiden boeren niet af. Armoede van die twee groepen is niet gemeten, dus kwetsbaar=false is een keuze.",
-      "benodigdeData": "Personen in agrarische huishoudens die samen met de overige inwoners exact de bevolking zijn, plus het aandeel onder de CBS-armoedegrens per groep."
+      "omschrijving": "De groepsindeling is stedelijkheid op 1 januari 2026. Geen klasse is groter dan 80 procent. Agrarische huishoudens (56 duizend, afgerond, 2022, gemiddeld 3,1 gezinsleden) zijn geen aparte persoonsgroep: het product is geen CBS-telling, en een kruistabel met stedelijkheid die iedereen precies één keer telt is niet geopend. Boeren zijn daardoor niet zichtbaar als eigen groep.",
+      "benodigdeData": "Personen in agrarische huishoudens die samen met de overige inwoners exact de bevolking zijn, zonder overlap met de stedelijkheidsklassen, plus het aandeel onder de CBS-armoedegrens per klasse."
     },
     {
       "id": "KL-LAN-005",
-      "omschrijving": "Geen meting van vergunningplicht of administratieve lasten voor stikstof bij een gelijk depositiedoel. Het subdoel vergunningplicht-stikstof is daarom context zonder waarde.",
-      "benodigdeData": "Aantal vergunningplichtige activiteiten of uren administratieve last, met een reeks, bij een vastgelegde depositienorm."
+      "omschrijving": "Geen meting van vergunningplicht of administratieve lasten voor stikstof bij een gelijk depositiedoel. Het subdoel vergunningplicht-stikstof is context zonder waarde. Een telling van vergunde bouwprojecten is niet geopend.",
+      "benodigdeData": "Aantal vergunningplichtige activiteiten of uren administratieve last, met een reeks, bij een vastgelegde depositienorm. Alleen als context als de richting omstreden blijft."
     },
     {
       "id": "KL-LAN-006",
-      "omschrijving": "Armoede van agrarische huishoudens is 0,7% in 2022. Geen jaarreeks met waarden en geen EU-27-vergelijking, dus geen schaal en geen basislijn.",
-      "benodigdeData": "Jaarreeks van het armoedepercentage van agrarische huishoudens, bij voorkeur vergelijkbaar in de EU-27, en een wettelijke of planbureaunorm als die bestaat."
+      "omschrijving": "Armoede van agrarische huishoudens is 0,8 procent (2020), 0,7 procent (2021) en 0,7 procent (2022), berekend met de nieuwe armoedemethode van CBS, Nibud en SCP. Drie meetjaren is te weinig voor een schaal of een standaardtrend. Geen EU-27-vergelijking.",
+      "benodigdeData": "Minstens 10 meetjaren met dezelfde armoededefinitie, of 6 metingen over minstens 15 jaar, bij voorkeur vergelijkbaar in de EU-27."
     },
     {
       "id": "KL-LAN-007",
-      "omschrijving": "Het aantal landbouwbedrijven is context omdat de richting omstreden is. De waarde is niet ingevuld.",
+      "omschrijving": "Het aantal landbouwbedrijven is context omdat de richting omstreden is en omdat een aantal bedrijven geen uitkomst is (H11.24). De waarde is niet ingevuld.",
       "benodigdeData": "Landbouwtelling, aantal bedrijven, recente jaren. Alleen als context, niet als doel."
     },
     {
@@ -692,7 +900,7 @@
     {
       "id": "KL-LAN-009",
       "omschrijving": "De broedvogelindex van Eurostat (sdg_15_60) is alleen een EU-totaal, geen lidstaten. Geen Nederlandse waarde, geen schaal, geen richtingbron geopend.",
-      "benodigdeData": "Nationale of Europese lidstaatreeks van de boerenlandvogelindex, en de wetsbepaling die de richting draagt als die wordt gebruikt."
+      "benodigdeData": "Nationale reeks van de boerenlandvogelindex met minstens 10 meetjaren, en de wetsbepaling die de index of dezelfde grootheid noemt als de richting wet wordt."
     },
     {
       "id": "KL-LAN-010",
@@ -701,13 +909,23 @@
     },
     {
       "id": "KL-LAN-011",
-      "omschrijving": "Nitraat in grondwater (sdg_06_40) is geopend maar niet als schaal gebruikt. Griekenland, Hongarije, Luxemburg en Malta ontbreken in de geo-dimensie. Kroatië heeft geen waarden. De nitraatrichtlijn is niet geopend, dus geen richting vastgelegd. Bodem en ecologische waterkwaliteit ontbreken.",
-      "benodigdeData": "Volledige EU-27-reeks of een gemotiveerde Nederlandse reeks van minstens de vergelijkbare jaren, plus de normtekst voor de richting."
+      "omschrijving": "Nitraat in grondwater heeft een Nederlandse schaal over 17 jaar. Een EU-schaal is niet gebruikt: de metadata noemt de vergelijkbaarheid tussen lidstaten beperkt. Griekenland, Kroatië, Luxemburg, Hongarije en Malta ontbreken als waarde. De 50 mg/l is een drinkwaterparameter en een maximum voor grondwater dat voor drinkwater wordt gebruikt, niet een doel voor dit gemiddelde. Bodem en ecologische waterkwaliteit zijn niet uitgewerkt. 2021, 2022 en 2023 zijn in de reeks alle drie 8,34 mg/l.",
+      "benodigdeData": "Een bron die de meetnetten vergelijkbaar noemt, als een EU-schaal alsnog wordt overwogen. Een reeks voor bodemorganische stof of ecologische waterkwaliteit. Een verklaring of de drie gelijke jaren 8,34 een extrapolatie zijn."
     },
     {
       "id": "KL-LAN-012",
       "omschrijving": "Geen meting van gebruiksregels voor mest en water als context-indicator met waarde.",
       "benodigdeData": "Indicator van regeldruk of van de reikwijdte van gebruiksregels, met bron."
+    },
+    {
+      "id": "KL-LAN-013",
+      "omschrijving": "Natuurherstel en water en bodem hebben een verdelingssubdoel zonder meting. Wie de lasten draagt, is niet gemeten.",
+      "benodigdeData": "Inkomenseffect van natuurherstel en van water- en bodemregels voor het eerste kwintiel."
+    },
+    {
+      "id": "KL-LAN-014",
+      "omschrijving": "Voor de vijf stedelijkheidsklassen is het aandeel onder de CBS-armoedegrens niet geopend. Ze staan daarom als kwetsbaar (H11.29, H9.12). Dat is geen meting dat meer dan de helft arm is. Agrarische huishoudens zijn in 2022 voor 0,7 procent arm, maar dat is een andere groep.",
+      "benodigdeData": "Aandeel personen of huishoudens onder de CBS-armoedegrens per stedelijkheidsklasse, zelfde peiljaar als de bevolkingsaantallen."
     }
   ]
 }

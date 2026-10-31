@@ -400,6 +400,9 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 38. **Aantal subdoelen:** het bereik van 2 tot 5 subdoelen per subthema (4.1) geldt voor subdoelen die meetellen in de score. Het kostensubdoel en context-indicatoren tellen daarvoor niet mee.
 39. **Kostensubdoel in kaders:** de omschrijving van het kostensubdoel volgt 4.4 (maatschappelijke kosten); de hoofdagent houdt die tekst in alle kaders gelijk. Het rekenmodel berekent de waarde.
 
+40. **Spiegelrun als onzekerheid (8.4):** de effecten uit de spiegelrun worden in de trekkingen meegenomen naast de normale runs. Reageert de beoordeling op politieke woordkeus, dan wordt de band breder en kiest het model voorzichtiger. Groepseffecten en harde regels gebruiken alleen de normale runs.
+41. **Volgorde van effectsoorten:** de scorer zoekt voor elke maatregel eerst een direct gemeten of afgeleid effect (bijvoorbeeld uit doorrekeningen van planbureaus of evaluaties) en valt pas terug op indicatief als zo'n bron er aantoonbaar niet is; dat staat dan in de toelichting.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer

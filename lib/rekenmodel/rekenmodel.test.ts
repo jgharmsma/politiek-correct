@@ -280,6 +280,20 @@ test("neveneffecten tellen ook mee als een subdoel hetzelfde uitkomstdoel als la
   assert.deepEqual(r.voorstel.toegevoegd, []);
 });
 
+test("een afwijkende spiegelrun telt mee als onzekerheid", () => {
+  const maatregelen: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const normaal = dossier(maatregelen, [maatregel("a", 0), maatregel("b", 10)]);
+  const metSpiegel: Dossier = {
+    ...normaal,
+    scoringen: [...normaal.scoringen, { run: { nummer: "S", soort: "spiegel" }, maatregelen: [maatregel("a", 0), maatregel("b", -10)] }],
+  };
+  assert.deepEqual(berekenSubthema(kader, normaal, opties).voorstel.toegevoegd, ["b"]);
+  assert.deepEqual(berekenSubthema(kader, metSpiegel, opties).voorstel.toegevoegd, []);
+});
+
 test("gevoeligheidsanalyse draait varianten en meldt robuustheid", () => {
   const d = dossier(
     [

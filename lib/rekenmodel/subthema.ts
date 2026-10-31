@@ -129,6 +129,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   if (!heeftKosten) waarschuwingen.push("Geen kosten-subdoel in kader; kosten tellen niet mee in de pakketkeuze.");
 
   const runs: ScoringRun[] = dossier.scoringen.filter((r) => r.run.soort === "normaal");
+  // H11.40: de spiegelrun telt mee als extra onzekerheid in de effecten (niet in groepseffecten of harde regels).
+  const effectRuns: ScoringRun[] = [...runs, ...dossier.scoringen.filter((r) => r.run.soort === "spiegel")];
   if (runs.length === 0) throw new Error("Dossier heeft geen normale scoringsrun");
 
   const ids = dossier.maatregelen.map((m) => m.id);
@@ -205,7 +207,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     basis.push(subdoelen.map((sd) => HORIZONNEN.map((h) => binnenBereik(trekBand(sd.basislijn![h], rng), sd))));
     eff.push(
       ids.map((id) => {
-        const run = runs[Math.floor(rng() * runs.length)];
+        const run = effectRuns[Math.floor(rng() * effectRuns.length)];
         const m = run.maatregelen.find((x) => x.id === id);
         return subdoelen.map((sd) => {
           const e = m?.effecten.find((x) => x.subdoel === sd.id);

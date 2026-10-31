@@ -33,7 +33,7 @@ Lees eerst, elke run:
 **scoren**: je krijgt `sjabloon.json` en een runnummer. Schrijf `<subthema>/scoring-<n>.json`.
 - Zoek niet op wie een maatregel voorstelt of of het huidig beleid is. Kijk niet in `inventaris.*` of andere scoringsruns.
 - Elk effect is ten opzichte van dezelfde situatie zonder deze maatregel, in de eenheid van de indicator, voor 2030 en 2035.
-- Kies eerlijk de soort: `direct-gemeten` alleen als de bron precies dit effect meet; `afgeleid` met volledige afleiding (bronparameter, aannames, formule); anders `indicatief` met klasse en richting. Liever indicatief dan schijnprecisie.
+- Zoek per maatregel eerst een gekwantificeerd effect (methodiek H11.41): doorrekeningen van planbureaus (bijv. CPB/PBL 'Kansrijk woonbeleid', CPB Keuzes in Kaart), IBO-rapporten met fiches, evaluaties en peer-reviewed studies met elasticiteiten. Gebruik `direct-gemeten` als de bron precies dit effect meet, en `afgeleid` met volledige afleiding (bronparameter met bandbreedte, aannames, formule) als je een effect moet omrekenen naar de indicator. Pas als er aantoonbaar geen bruikbare bron is: `indicatief` met klasse en richting, en noem in de toelichting welke bronnen je zocht. Geen schijnprecisie: een afleiding met brede band is beter dan een smal getal zonder onderbouwing.
 - Geef overlap en conflicten met andere maatregelen, groepseffecten voor elke groep (inclusief wie de dekking betaalt), inkomenseffecten, incidentie van organisatiekosten naar mensen, neveneffecten, de vier checks, toetsen en zekerheid.
 - `?` als bronnen geen richting geven, met een kennislacune.
 

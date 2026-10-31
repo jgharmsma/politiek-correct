@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 // Houd deze pagina gelijk met docs/methodiek.md (v1.4). Gewone taal; het jargon staat alleen in het volledige document.
-const VERSIE = "1.5";
+const VERSIE = "1.6";
 const VASTGESTELD = "31 oktober 2026";
 
 const NAV: { href: string; label: string }[] = [
@@ -119,6 +119,11 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
       "Het gekozen voorstel rekenen we opnieuw door met nieuwe, onafhankelijke trekkingen. Blijft het daar niet overeind, dan noemen we het verschil niet aantoonbaar.",
   },
   {
+    titel: "Eerlijk over schattingen",
+    tekst:
+      "Bestaat er geen raming, dan schatten we met een ruime marge en zeggen we erbij dat het een schatting is. De controleur keurt af om fouten, niet omdat iets onzeker is.",
+  },
+  {
     titel: "Hangt het af van een keuze?",
     tekst:
       "We rekenen alles opnieuw door met andere redelijke instellingen. Wisselt dan het beste voorstel, dan noemen we geen winnaar maar laten we zien waar het van afhangt.",
@@ -136,7 +141,7 @@ const WAARDEKEUZES: string[] = [
   "Geld heeft een prijs: 500 euro extra kosten per huishouden per jaar, samen ongeveer 4 miljard euro, weegt even zwaar als een flinke achteruitgang op één doel.",
   "Belastingen, premies en toeslagen tellen niet als kosten of opbrengst: het is geld dat van de ene groep naar de andere gaat. Wat telt, is wie erop vooruitgaat, wie inlevert en wat het betekent voor later. Zo weegt een belastingverhoging even zwaar als een even grote verlaging.",
   "Een voorstel zonder eigen dekking rekenen we door met zowel hogere lasten als bezuinigen elders.",
-  "Een score tonen we alleen als minstens 30% van de effecten onder het voorstel gemeten of uit onderzoek afgeleid is. Anders zeggen we eerlijk dat er nog geen oordeel mogelijk is.",
+  "Een realistische schatting met een ruime marge is beter dan geen oordeel. Daarom krijgt elk goedgekeurd onderzoek een score, ook als een deel van de effecten of kosten geschat is. Bij zwak bewijs heet het een voorlopige score, en we laten zien wat er geschat is.",
   "Klimaat, vrijheid en regeldruk, houdbaarheid en kwetsbaarheid worden bij elke maatregel apart gecontroleerd.",
 ];
 
@@ -324,8 +329,8 @@ export default function MethodiekPagina() {
               Bij elke score staat hoe hard het bewijs is: <strong style={{ color: "var(--foreground)" }}>sterk</strong>,{" "}
               <strong style={{ color: "var(--foreground)" }}>gemiddeld</strong> of{" "}
               <strong style={{ color: "var(--foreground)" }}>zwak</strong>, afhankelijk van hoeveel effecten gemeten of uit
-              onderzoek afgeleid zijn. Is het bewijs zwak, dan tonen we geen score maar &quot;nog geen oordeel mogelijk&quot;,
-              met de richting die het onderzoek voorzichtig aangeeft.
+              onderzoek afgeleid zijn. Is het bewijs zwak, dan noemen we het een voorlopige score en laten we zien welke
+              effecten en kosten geschat zijn.
             </p>
           </div>
         </Kaart>

@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Stelt dossier.json samen uit inventaris, sjabloon, sleutel en de blinde scoringsruns (methodiek H7 stap 4-5).
+
+Gebruik: python3 scripts/dossier.py onderzoek/<thema>/<subthema> <versie> [toelichting]
+
+Neemt per maatregel over: kosten met kostenStatus (4.4, v1.6), budgettair, dekking (inventaris) en de neutrale
+instrumentvelden uit het sjabloon, zodat het gescoorde instrument uit het dossier zelf te reconstrueren is.
+Zet S-nummers in de runs om naar maatregel-ID's. Wijzigt geen scoringsbestanden.
+"""
+import json
+import sys
+from collections import Counter
+
+D, versie = sys.argv[1], int(sys.argv[2])
+toelichting = sys.argv[3] if len(sys.argv) > 3 else "Samengesteld door scripts/dossier.py."
+lees = lambda f: json.load(open(f"{D}/{f}", encoding="utf8"))
+
+sleutel = lees("sjabloon-sleutel.json")
+inv = {m["id"]: m for m in lees("inventaris.json")["maatregelen"]}
+sjabloon = {sleutel[m["id"]]: m for m in lees("sjabloon.json")["maatregelen"]}
+pakketbron = lees("inventaris.json").get("pakketten", [])
+meta = lees("inventaris.json")
+thema, subthema = meta.get("thema"), meta.get("subthema")
+
+
+def band(x):
+    if not x or x.get("mlnPerJaar") is None:
+        return None
+    w = x["mlnPerJaar"]
+    return {"waarde": w, "laag": x["laag"] if x.get("laag") is not None else w, "hoog": x["hoog"] if x.get("hoog") is not None else w}
+
+
+ids = sorted(set(sleutel.values()))
+maatregelen, onbekend = [], []
+for mid in ids:
+    m = inv[mid]
+    k = band(m.get("kosten"))
+    status = (m.get("kosten") or {}).get("kostenStatus") or ("onbekend" if k is None else "bron")
+    if status == "onbekend" or k is None:
+        status, k = "onbekend", {"waarde": 0, "laag": 0, "hoog": 0}
+        onbekend.append(mid)
+    s = sjabloon.get(mid, {})
+    maatregelen.append({
+        "id": mid,
+        "naam": m.get("naam"),
+        "onderdeelHuidigBeleid": bool(m.get("onderdeelHuidigBeleid")),
+        "kosten": k,
+        "kostenStatus": status,
+        "budgettair": band(m.get("budgettair")),
+        "dekking": m.get("dekking"),
+        "instrument": {v: s.get(v) for v in ("instrument", "doelgroep", "omvang", "looptijd")},
+        "herkomst": m.get("herkomst", []),
+    })
+
+runs, soorten = [], Counter()
+for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel.json"]:
+    r = lees(f)
+    for m in r["maatregelen"]:
+        m["id"] = sleutel[m["id"]]
+        for o in m.get("overlapMet") or []:
+            o["maatregel"] = sleutel.get(o.get("maatregel"), o.get("maatregel"))
+        m["conflicteertMet"] = [sleutel.get(c, c) for c in m.get("conflicteertMet") or []]
+        for e in m.get("effecten", []):
+            soorten[e.get("soort") + ("+aanname" if e.get("aanname") else "")] += 1
+    runs.append(r)
+
+pakketten = [{"id": p["id"], "maatregelIds": [x for x in p["maatregelIds"] if x in ids]} for p in pakketbron]
+json.dump(
+    {"thema": thema, "subthema": subthema, "versie": versie, "status": "concept", "toelichting": toelichting,
+     "kostenOnbekend": onbekend, "maatregelen": maatregelen, "scoringen": runs, "pakketten": pakketten},
+    open(f"{D}/dossier.json", "w", encoding="utf8"), ensure_ascii=False, indent=2,
+)
+print("effectsoorten", dict(soorten), "| kosten", dict(Counter(m["kostenStatus"] for m in maatregelen)))

@@ -15,6 +15,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.81,
             "laag": 0.08,
@@ -110,7 +111,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit het IBO-scenario van 150 euro bruto per maand bij 10 procent van de sociale voorraad. De staart van meer dan 130 euro netto per maand is niet als gemiddelde gebruikt.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit het IBO-scenario van 150 euro bruto per maand bij 10 procent van de sociale voorraad. De staart van meer dan 130 euro netto per maand is niet als gemiddelde gebruikt.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -153,15 +154,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -246,7 +248,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen directe huurwijziging in het marktsegment. Indirecte krapte is niet gekwantificeerd.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen directe huurwijziging in het marktsegment. Indirecte krapte is niet gekwantificeerd.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -275,7 +277,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen. Standaarddekking (a) en (b) horen bij het ongedekte begrotingsbeslag. De gelijke last per huishouden blijft onder één groepstap, daarom blijft de score 0.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -382,6 +384,25 @@
               "vindplaats": "Fiche O7, budgettaire gevolgen"
             }
           ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 21 miljoen euro per jaar, ongeveer 2 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Bij een gelijke verdeling blijft dat onder één groepstap, daarom blijft een score 0 staan waar geen ander effect is.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
+            }
+          ]
         }
       ],
       "neveneffecten": [
@@ -423,6 +444,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -1.79,
             "laag": -8.67,
@@ -518,7 +540,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit een huurverlaging van 10 procent op de gemiddelde corporatiehuur van 607 euro, na gedeeltelijke toeslagterugval.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit een huurverlaging van 10 procent op de gemiddelde corporatiehuur van 607 euro, na gedeeltelijke toeslagterugval.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -551,15 +573,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -644,7 +667,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen directe wijziging van markthuren.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen directe wijziging van markthuren.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -665,13 +688,18 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "gecompenseerd worden via de huurtoeslag (ca. 60%).",
-              "vindplaats": "Fiche O7, afruilen"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -701,13 +729,18 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "gecompenseerd worden via de huurtoeslag (ca. 60%).",
-              "vindplaats": "Fiche O7, afruilen"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -725,25 +758,35 @@
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "gecompenseerd worden via de huurtoeslag (ca. 60%).",
-              "vindplaats": "Fiche O7, afruilen"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "De vennootschapsbelastingvrijstelling en de huurverlaging zijn in deze variant voor woningcorporaties geformuleerd.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "gemiddelde huur van € 607 (Bron: CBS Huurenquête 2024)",
-              "vindplaats": "Fiche O8, afruilen"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -751,7 +794,7 @@
       "inkomenseffecten": {
         "laag": "+",
         "midden": "+",
-        "hoog": "0"
+        "hoog": "-"
       },
       "incidentie": [
         {
@@ -765,6 +808,25 @@
               "id": "SCR-2-001",
               "citaat": "gemiddelde huur van € 607 (Bron: CBS Huurenquête 2024)",
               "vindplaats": "Fiche O8, afruilen"
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 550 miljoen euro per jaar, ongeveer 65 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Het beslag is groot genoeg voor een groepstap bij wie de inkomstenbelasting draagt.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -842,25 +904,35 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "0",
-          "toelichting": "Zittende ontvangers in zelfstandige woningen veranderen niet door de uitbreiding naar onzelfstandige ruimte.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -878,37 +950,52 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -927,8 +1014,8 @@
       ],
       "inkomenseffecten": {
         "laag": "+",
-        "midden": "0",
-        "hoog": "0"
+        "midden": "-",
+        "hoog": "-"
       },
       "incidentie": [
         {
@@ -942,6 +1029,25 @@
               "id": "SCR-2-007",
               "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
               "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 1300 miljoen euro per jaar, ongeveer 153 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Het beslag is groot genoeg voor een groepstap bij wie de inkomstenbelasting draagt.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -1372,6 +1478,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 5.56,
             "laag": 0.66,
@@ -1467,7 +1574,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit de IBO-besparing van 1200 miljoen euro. De indicator stijgt omdat de eigen bijdrage omhoog gaat.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit de IBO-besparing van 1200 miljoen euro. De indicator stijgt omdat de eigen bijdrage omhoog gaat.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -1510,6 +1617,7 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.82,
             "laag": 0.06,
@@ -1603,7 +1711,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Klein effect binnen RENT_MKT, omdat weinig marktprijshuurders toeslag ontvangen.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Klein effect binnen RENT_MKT, omdat weinig marktprijshuurders toeslag ontvangen.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -1798,6 +1906,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -1.1,
             "laag": -4.76,
@@ -1893,7 +2002,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit het netto voordeel van 18 tot 23 euro per maand voor toeslagontvangers na twee jaar bevriezing.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit het netto voordeel van 18 tot 23 euro per maand voor toeslagontvangers na twee jaar bevriezing.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -2075,8 +2184,8 @@
         },
         {
           "uitkomstdoel": "D2",
-          "score": -1,
-          "toelichting": "Het IBO noemt circa 365 duizend woningen die minder worden verduurzaamd. Een niet-verduurzaamde woning heeft hogere energielasten, in de orde van 350 tot 550 euro per jaar."
+          "score": 0,
+          "toelichting": "Geen gezondheidseffect. Het IBO noemt circa 365 duizend woningen die minder worden verduurzaamd en energielasten die na verduurzaming circa 350 tot 550 euro per jaar lager liggen. Energielasten zijn geen gezondheidsuitkomst. Een bron die minder verduurzaming apart koppelt aan ziekte of sterfte is niet geopend. Minder verduurzaming staat in de klimaatcheck."
         }
       ],
       "checks": {
@@ -2830,7 +2939,7 @@
           "soort": "indicatief",
           "klasse": "klein",
           "richting": "negatief",
-          "toelichting": "Het IBO over langere tijdelijke contracten noemt een mogelijke hardere huurstijging bij een nieuw contract. Deze variant beperkt dat tot studenten. Veel studenten vallen niet in de populatie onder 60 procent van de mediaan. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent.",
+          "toelichting": "Het IBO over langere tijdelijke contracten noemt een mogelijke hardere huurstijging bij een nieuw contract. Deze variant beperkt dat tot studenten. Veel studenten vallen niet in de populatie onder 60 procent van de mediaan. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent. De band van dit indicatieve effect loopt van nul tot tweemaal de klasse. Het causale effect van tijdelijke contracten op het aanbod is niet aangetoond en is niet als extra overburden geboekt.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -2845,7 +2954,7 @@
           "soort": "indicatief",
           "klasse": "klein",
           "richting": "negatief",
-          "toelichting": "Studentenhuur in de vrije kamersector kan bij contractwissel sneller herprijsd worden. De omvang is niet gemeten. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent.",
+          "toelichting": "Studentenhuur in de vrije kamersector kan bij contractwissel sneller herprijsd worden. De omvang is niet gemeten. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent. De band van dit indicatieve effect loopt van nul tot tweemaal de klasse. Het causale effect van tijdelijke contracten op het aanbod is niet aangetoond en is niet als extra overburden geboekt.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -2855,14 +2964,10 @@
           ]
         }
       ],
-      "overlapMet": [
-        {
-          "maatregel": "S40",
-          "subdoel": "overbelasting-lage-inkomens",
-          "factor": 0.4
-        }
+      "overlapMet": [],
+      "conflicteertMet": [
+        "S40"
       ],
-      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -2914,13 +3019,18 @@
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "+",
-          "toelichting": "Meer aanbod van studentenkamers kan de druk op andere goedkope huur iets verlichten. Niet gekwantificeerd.",
+          "score": "?",
+          "toelichting": "Een groter aanbod zou de druk op goedkope huur kunnen verlichten. Dat causale aanbodeffect is in paragraaf 4.1 van de evaluatie niet aangetoond. De richting voor deze groep is daarom onbekend.",
           "bronnen": [
             {
               "id": "SCR-2-001",
-              "citaat": "Ook kunnen tijdelijke contracten een afruil hebben met betaalbaarheid, omdat na",
-              "vindplaats": "Fiche A2, afruilen"
+              "citaat": "Door deze wijziging zijn de uitzonderingen op de Wet vaste huurcontracten niet",
+              "vindplaats": "Fiche A2, omschrijving en rationale, pagina 33 van de fichebundel"
+            },
+            {
+              "id": "SCR-2-008",
+              "citaat": "beschikbare data niet worden aangetoond.",
+              "vindplaats": "Paragraaf 4.1 Effecten op het woningaanbod, slotzin over het causale verband"
             }
           ]
         },
@@ -2974,8 +3084,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Het IBO verwacht dat tijdelijke contracten verhuren voor een deel van de verhuurders aantrekkelijker maken."
+          "score": 0,
+          "toelichting": "Het IBO verwacht dat langere tijdelijke contracten verhuren voor een deel van de verhuurders aantrekkelijker maken. De evaluatie van de Wet doorstroming huurmarkt (paragraaf 4.1) stelt dat een causaal verband met het woningaanbod op basis van de beschikbare data niet is aangetoond. Het neveneffect is daarom 0. De band omvat geen extra aanbod en een mogelijk klein effect dat niet is aangetoond."
         }
       ],
       "checks": {
@@ -3183,6 +3293,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.57,
             "laag": -2.14,
@@ -3277,7 +3388,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit 13 euro per maand extra toeslag voor alle ontvangers.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit 13 euro per maand extra toeslag voor alle ontvangers.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -3305,6 +3416,7 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.11,
             "laag": -0.46,
@@ -3398,7 +3510,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Beperkt tot het kleine deel van RENT_MKT met huurtoeslag.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Beperkt tot het kleine deel van RENT_MKT met huurtoeslag.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -3436,13 +3548,18 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "1,8 miljoen huishoudens naar 2,1 miljoen in variant a",
-              "vindplaats": "Fiche O9, neveneffecten"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -3460,61 +3577,86 @@
         },
         {
           "groep": "huur-zonder-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "1,8 miljoen huishoudens naar 2,1 miljoen in variant a",
-              "vindplaats": "Fiche O9, neveneffecten"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "1,8 miljoen huishoudens naar 2,1 miljoen in variant a",
-              "vindplaats": "Fiche O9, neveneffecten"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "1,8 miljoen huishoudens naar 2,1 miljoen in variant a",
-              "vindplaats": "Fiche O9, neveneffecten"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "1,8 miljoen huishoudens naar 2,1 miljoen in variant a",
-              "vindplaats": "Fiche O9, neveneffecten"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "1,8 miljoen huishoudens naar 2,1 miljoen in variant a",
-              "vindplaats": "Fiche O9, neveneffecten"
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -3522,7 +3664,7 @@
       "inkomenseffecten": {
         "laag": "+",
         "midden": "+",
-        "hoog": "0"
+        "hoog": "-"
       },
       "incidentie": [
         {
@@ -3536,6 +3678,25 @@
               "id": "SCR-2-001",
               "citaat": "1,8 miljoen huishoudens naar 2,1 miljoen in variant a",
               "vindplaats": "Fiche O9, neveneffecten"
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 300 miljoen euro per jaar, ongeveer 35 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Het beslag is groot genoeg voor een groepstap bij wie de inkomstenbelasting draagt.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -3759,6 +3920,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.23,
             "laag": 0.01,
@@ -3853,7 +4015,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Zwakke afleiding: het enige eurobedrag in het fiche hoort bij een bevriezingsscenario, niet bij het algemene geval.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Zwakke afleiding: het enige eurobedrag in het fiche hoort bij een bevriezingsscenario, niet bij het algemene geval.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -3886,15 +4048,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -3979,7 +4142,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen directe markthuur.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen directe markthuur.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -4001,7 +4164,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen. Standaarddekking (a) en (b) horen bij het ongedekte begrotingsbeslag. De gelijke last per huishouden blijft onder één groepstap, daarom blijft de score 0.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -4102,6 +4265,25 @@
               "vindplaats": "Fiche B1, afruilen, betaalbaarheid zolang basishuur en kwaliteitskortingsgrens mee-indexeren"
             }
           ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 30 miljoen euro per jaar, ongeveer 4 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Bij een gelijke verdeling blijft dat onder één groepstap, daarom blijft een score 0 staan waar geen ander effect is.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
+            }
+          ]
         }
       ],
       "neveneffecten": [],
@@ -4132,7 +4314,36 @@
     },
     {
       "id": "S17",
-      "effecten": [],
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een huurregister kan te hoge huren beperken of verhuur minder aantrekkelijk maken. Het IBO geeft geen saldo voor de woonlasten. Geen bron gevonden die het effect op de Eurostat-overburden meet. Geopend in deze herstelronde: IBO-fichebundel 2025. Eerder in deze run geopend, niet opnieuw als meting van dit effect gebruikt: CPB Kansrijk woonbeleid 2020 en Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "De uiteindelijke kosten zullen afhankelijk zijn van de keuzes die worden",
+              "vindplaats": "Fiche B8, budgettaire gevolgen, huurregister"
+            }
+          ]
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een huurregister kan te hoge huren beperken of verhuur minder aantrekkelijk maken. Het IBO geeft geen saldo voor de woonlasten. Geen bron gevonden die het effect op de Eurostat-overburden meet. Geopend in deze herstelronde: IBO-fichebundel 2025. Eerder in deze run geopend, niet opnieuw als meting van dit effect gebruikt: CPB Kansrijk woonbeleid 2020 en Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "De uiteindelijke kosten zullen afhankelijk zijn van de keuzes die worden",
+              "vindplaats": "Fiche B8, budgettaire gevolgen, huurregister"
+            }
+          ]
+        }
+      ],
       "overlapMet": [
         {
           "maatregel": "S42",
@@ -4287,6 +4498,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 2.32,
             "laag": 0.31,
@@ -4382,7 +4594,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit de geraamde toeslagbesparing van 500 miljoen euro, omgerekend per ontvangend huishouden.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit de geraamde toeslagbesparing van 500 miljoen euro, omgerekend per ontvangend huishouden.",
           "bronnen": [
             {
               "id": "SCR-2-007",
@@ -4415,6 +4627,7 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.34,
             "laag": 0.03,
@@ -4508,7 +4721,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Klein effect in RENT_MKT.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Klein effect in RENT_MKT.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -4688,6 +4901,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.37,
             "laag": 0.02,
@@ -4783,7 +4997,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit 0,1 tot 0,5 procentpunt extra huurstijging, cumulatief volgens de toeslagtabel van het IBO.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit 0,1 tot 0,5 procentpunt extra huurstijging, cumulatief volgens de toeslagtabel van het IBO.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -4831,15 +5045,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -4924,7 +5139,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen directe markthuur.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen directe markthuur.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -4948,7 +5163,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen. Standaarddekking (a) en (b) horen bij het ongedekte begrotingsbeslag. De gelijke last per huishouden blijft onder één groepstap, daarom blijft de score 0.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -5053,6 +5268,25 @@
               "id": "SCR-2-001",
               "citaat": "toenemen met circa € 12 miljoen per jaar (prijspeil",
               "vindplaats": "Fiche O8, budgettaire gevolgen"
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 48 miljoen euro per jaar, ongeveer 6 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Bij een gelijke verdeling blijft dat onder één groepstap, daarom blijft een score 0 staan waar geen ander effect is.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -5281,14 +5515,15 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.08,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 1.01
           },
           "2035": {
             "waarde": 0.13,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 1.26
           },
           "klasse": "klein",
@@ -5376,7 +5611,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Vrijwel geen effect op de populatie onder 60 procent van de mediaan, omdat de doelgroep een hoger inkomen heeft.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Vrijwel geen effect op de populatie onder 60 procent van de mediaan, omdat de doelgroep een hoger inkomen heeft.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -5404,15 +5639,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -5497,7 +5733,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen markthuur.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen markthuur.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -5661,6 +5897,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.12,
             "laag": -4.5,
@@ -5668,7 +5905,7 @@
           },
           "2035": {
             "waarde": 0.5,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 9.37
           },
           "klasse": "klein",
@@ -5706,7 +5943,7 @@
                 }
               },
               "dichtheid": {
-                "waarde": 2.0,
+                "waarde": 2,
                 "laag": 1.2,
                 "hoog": 3.2,
                 "bron": {
@@ -5757,7 +5994,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "De band kruist nul in 2030. Het teken daarna is een hogere overburden, omdat de korting vervalt en de huur ongereguleerd blijft.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. De band kruist nul in 2030. Het teken daarna is een hogere overburden, omdat de korting vervalt en de huur ongereguleerd blijft.",
           "bronnen": [
             {
               "id": "SCR-2-007",
@@ -5785,6 +6022,7 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.25,
             "laag": -8.2,
@@ -5792,7 +6030,7 @@
           },
           "2035": {
             "waarde": 0.99,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 17.08
           },
           "klasse": "klein",
@@ -5878,7 +6116,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Zelfde mechanisme, met een groter aandeel binnen RENT_MKT.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Zelfde mechanisme, met een groter aandeel binnen RENT_MKT.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -5916,25 +6154,35 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -5952,37 +6200,52 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -6002,7 +6265,7 @@
       "inkomenseffecten": {
         "laag": "?",
         "midden": "?",
-        "hoog": "0"
+        "hoog": "-"
       },
       "incidentie": [
         {
@@ -6016,6 +6279,25 @@
               "id": "SCR-2-007",
               "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
               "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 1200 miljoen euro per jaar, ongeveer 142 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Het beslag is groot genoeg voor een groepstap bij wie de inkomstenbelasting draagt. De heffingskorting loopt tot en met 2030 en is daarna nul. De dekkingslast geldt dus in 2030 en niet meer in 2035.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -6384,8 +6666,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D2",
-          "score": 1,
-          "toelichting": "Isolatie verlaagt de energielast en kan het binnenklimaat verbeteren. De termijn hangt af van hoe snel verhuurders isoleren."
+          "score": 0,
+          "toelichting": "Geen gezondheidseffect gescoord. Lagere energielasten zijn geen gezondheidsuitkomst. Een bron die isolatie apart koppelt aan een beter binnenklimaat en aan ziekte of sterfte is niet geopend. De prikkel tot isolatie staat in de klimaatcheck."
         }
       ],
       "checks": {
@@ -6797,6 +7079,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 8.91,
             "laag": 0.91,
@@ -6894,7 +7177,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit de in de maatregel genoemde huurstijging, niet uit een aparte doorrekening van het aandeel boven 40 procent.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit de in de maatregel genoemde huurstijging, niet uit een aparte doorrekening van het aandeel boven 40 procent.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -6922,15 +7205,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -7015,7 +7299,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen directe markthuur.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen directe markthuur.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -7221,25 +7505,35 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -7257,13 +7551,18 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -7281,13 +7580,18 @@
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -7307,7 +7611,7 @@
       "inkomenseffecten": {
         "laag": "+",
         "midden": "+",
-        "hoog": "0"
+        "hoog": "-"
       },
       "incidentie": [
         {
@@ -7322,6 +7626,25 @@
               "id": "SCR-2-007",
               "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
               "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 1400 miljoen euro per jaar, ongeveer 165 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Het beslag is groot genoeg voor een groepstap bij wie de inkomstenbelasting draagt.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -7550,14 +7873,31 @@
     },
     {
       "id": "S30",
-      "effecten": [],
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een lager overdrachtsbelastingtarief voor investeerders kan het huuraanbod vergroten of de aankoopprijs verhogen. Geen geopende bron meet het saldo voor de overburden van deze ene procentpunt. Richting onbekend.",
+          "bronnen": []
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een lager overdrachtsbelastingtarief voor investeerders kan het huuraanbod vergroten of de aankoopprijs verhogen. Geen geopende bron meet het saldo voor de overburden van deze ene procentpunt. Richting onbekend.",
+          "bronnen": []
+        }
+      ],
       "overlapMet": [],
       "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "De variant wijzigt het tarief voor investeerders, niet het tarief voor bewoners.",
+          "toelichting": "De variant wijzigt het tarief voor investeerders, niet het tarief voor bewoners. Standaarddekking (a) en (b) horen bij het ongedekte begrotingsbeslag. De gelijke last per huishouden blijft onder één groepstap, daarom blijft de score 0.",
           "bronnen": [
             {
               "id": "SCR-2-007",
@@ -7656,6 +7996,25 @@
               "id": "SCR-2-007",
               "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
               "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 140 miljoen euro per jaar, ongeveer 17 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Bij een gelijke verdeling blijft dat onder één groepstap, daarom blijft een score 0 staan waar geen ander effect is.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -8055,6 +8414,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 4.64,
             "laag": 0.69,
@@ -8062,7 +8422,7 @@
           },
           "2035": {
             "waarde": 1.16,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 8.58
           },
           "klasse": "groot",
@@ -8150,7 +8510,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit de toeslagbesparing van 1000 miljoen euro in 2030. In 2035 is het effect veel kleiner als de bevriezing is afgelopen.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit de toeslagbesparing van 1000 miljoen euro in 2030. In 2035 is het effect veel kleiner als de bevriezing is afgelopen.",
           "bronnen": [
             {
               "id": "SCR-2-007",
@@ -8183,6 +8543,7 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.69,
             "laag": 0.06,
@@ -8190,7 +8551,7 @@
           },
           "2035": {
             "waarde": 0.17,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 1.64
           },
           "klasse": "klein",
@@ -8276,7 +8637,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Zelfde besparing, klein aandeel van RENT_MKT.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Zelfde besparing, klein aandeel van RENT_MKT.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -8451,6 +8812,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.37,
             "laag": -1.43,
@@ -8547,7 +8909,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Afgeleid uit 0,5 procentpunt lagere jaarlijkse stijging dan inflatie plus 0,5, gecumuleerd tot 2030 en 2035.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit 0,5 procentpunt lagere jaarlijkse stijging dan inflatie plus 0,5, gecumuleerd tot 2030 en 2035.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -8580,15 +8942,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -8673,7 +9036,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen markthuur.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen markthuur.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -8868,7 +9231,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen. Standaarddekking (a) en (b) horen bij het ongedekte begrotingsbeslag. De gelijke last per huishouden blijft onder één groepstap, daarom blijft de score 0.",
           "bronnen": [
             {
               "id": "SCR-2-007",
@@ -8970,6 +9333,25 @@
               "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
             }
           ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 100 miljoen euro per jaar, ongeveer 12 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Bij een gelijke verdeling blijft dat onder één groepstap, daarom blijft een score 0 staan waar geen ander effect is. De subsidie loopt van 2029 tot en met 2033 en is daarna nul.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
+            }
+          ]
         }
       ],
       "neveneffecten": [
@@ -9011,14 +9393,15 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 27.0,
-            "laag": 12.0,
+            "waarde": 27,
+            "laag": 12,
             "hoog": 53.07
           },
           "2035": {
-            "waarde": 27.0,
-            "laag": 12.0,
+            "waarde": 27,
+            "laag": 12,
             "hoog": 53.07
           },
           "klasse": "groot",
@@ -9078,7 +9461,7 @@
             "formule2030": "aandeel*kruis*100*factorA",
             "formule2035": "aandeel*kruis*100*factorB"
           },
-          "toelichting": "Afgeleid uit het wegvallen van de hele huurtoeslag. De lineaire dichtheid is niet gebruikt, omdat de quoteverschuiving groter is dan het klassevenster.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Afgeleid uit het wegvallen van de hele huurtoeslag. De lineaire dichtheid is niet gebruikt, omdat de quoteverschuiving groter is dan het klassevenster.",
           "bronnen": [
             {
               "id": "SCR-2-007",
@@ -9116,14 +9499,15 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 7.2,
-            "laag": 2.0,
+            "laag": 2,
             "hoog": 16.1
           },
           "2035": {
             "waarde": 7.2,
-            "laag": 2.0,
+            "laag": 2,
             "hoog": 16.1
           },
           "klasse": "groot",
@@ -9179,7 +9563,7 @@
             "formule2030": "aandeel*kruis*100*factorA",
             "formule2035": "aandeel*kruis*100*factorB"
           },
-          "toelichting": "Een minderheid van de marktprijshuurders verliest de toeslag. Hun overburden stijgt sterk. Het gemiddelde van het hele marktsegment stijgt minder.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Een minderheid van de marktprijshuurders verliest de toeslag. Hun overburden stijgt sterk. Het gemiddelde van het hele marktsegment stijgt minder.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -9418,13 +9802,18 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
@@ -9442,61 +9831,86 @@
         },
         {
           "groep": "huur-zonder-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "?",
+          "toelichting": "Geen direct wooneffect gevonden. Of standaarddekking (b), een generieke uitgavenverlaging, deze groep treft, is niet vastgesteld. De score is daarom geen 0. Standaarddekking (a) treft vooral hogere inkomens.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep gevonden in de geopende bronnen.",
+          "score": "-",
+          "toelichting": "Geen direct wooneffect dat de dekking overstemt. Standaarddekking (a), een lastenverzwaring naar draagkracht, treft deze groep. Dat is een aanname op basis van het progressieve belastingstelsel, niet een meting van het aandeel van deze woongroep. Standaarddekking (b), een generieke uitgavenverlaging, is niet aan een woongroep toe te rekenen.",
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
-              "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -9504,7 +9918,7 @@
       "inkomenseffecten": {
         "laag": "+",
         "midden": "+",
-        "hoog": "0"
+        "hoog": "-"
       },
       "incidentie": [
         {
@@ -9518,6 +9932,25 @@
               "id": "SCR-2-007",
               "citaat": "Huurtoeslag;5771969;6463190;6746010;6913430;7119930;7330700;7550000",
               "vindplaats": "Regel 2027.22.1.1.5.95, bedragen x 1.000 euro: 2025 tot en met 2031. StandOWB 2027 = 6746010."
+            }
+          ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Geen eigen dekking. Standaarddekking (a) is een generieke lastenverzwaring naar draagkracht: hogere inkomens betalen relatief meer inkomstenbelasting, de laagste inkomens vaak geen. Standaarddekking (b) is een generieke uitgavenverlaging. Welke woongroep die ombuiging betaalt, is niet vastgesteld. Het begrotingsbeslag is circa 900 miljoen euro per jaar, ongeveer 106 euro per huishouden bij een gelijke verdeling over 8,5 miljoen huishoudens. Die gelijke verdeling is een rekenhulplijn, geen incidentie. Het beslag is groot genoeg voor een groepstap bij wie de inkomstenbelasting draagt.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-009",
+              "citaat": "Nederland heeft een progressief belastingsysteem, waardoor hogere inkomens relatief meer belasting af moeten dragen.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, kop Belastingdruk van 25 procent voor hoogste inkomens"
+            },
+            {
+              "id": "SCR-2-009",
+              "citaat": "De tien procent met de laagste bruto-inkomens dragen vaak geen inkomen af aan de inkomstenbelasting en premies volksverzekeringen doordat hun inkomen te laag is.",
+              "vindplaats": "CBS-nieuwsbericht belastingdruk huishoudens, alinea onder de kop over de hoogste inkomens"
             }
           ]
         }
@@ -9550,7 +9983,24 @@
     },
     {
       "id": "S38",
-      "effecten": [],
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Alleen een begrotingsbesparing van 65 miljoen euro is vastgelegd. Doelgroep en rekenregel ontbreken. Of de overburden daardoor stijgt, is niet vastgesteld. Richting onbekend.",
+          "bronnen": []
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Alleen een begrotingsbesparing van 65 miljoen euro is vastgelegd. Doelgroep en rekenregel ontbreken. Of de overburden daardoor stijgt, is niet vastgesteld. Richting onbekend.",
+          "bronnen": []
+        }
+      ],
       "overlapMet": [],
       "conflicteertMet": [
         "S36"
@@ -9695,14 +10145,15 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.04,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 0.7
           },
           "2035": {
             "waarde": 0.07,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 1.12
           },
           "klasse": "klein",
@@ -9790,7 +10241,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Het effect op het landelijke aandeel is verwaarloosbaar door het kleine aantal toewijzingen.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Het effect op het landelijke aandeel is verwaarloosbaar door het kleine aantal toewijzingen.",
           "bronnen": [
             {
               "id": "SCR-2-002",
@@ -9813,15 +10264,16 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": 0.0,
-            "laag": 0.0,
-            "hoog": 0.0
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "klasse": "klein",
           "richting": "positief",
@@ -9906,7 +10358,7 @@
             "formule2030": "aandeel*dichtheid*100*bedragA/inkomen*factorA",
             "formule2035": "aandeel*dichtheid*100*bedragB/inkomen*factorB"
           },
-          "toelichting": "Geen markthuur.",
+          "toelichting": "Aanname: minstens één parameter volgt niet letterlijk uit de geciteerde bron of hoort bij een andere populatie dan de indicator. De band is daarom ruim. De waarden in de variabelen zijn geen bronwaarden. Geen markthuur.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -10066,7 +10518,7 @@
           "soort": "indicatief",
           "klasse": "klein",
           "richting": "negatief",
-          "toelichting": "Het IBO noemt een mogelijke hardere huurstijging aan het einde van een tijdelijk contract, binnen het WWS-maximum in het gereguleerde segment. De contractduur in het fiche is bijvoorbeeld 5 of 7 jaar. Deze variant is 5 jaar. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent.",
+          "toelichting": "Het IBO noemt een mogelijke hardere huurstijging aan het einde van een tijdelijk contract, binnen het WWS-maximum in het gereguleerde segment. De contractduur in het fiche is bijvoorbeeld 5 of 7 jaar. Deze variant is 5 jaar. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent. De band van dit indicatieve effect loopt van nul tot tweemaal de klasse. Het causale effect van tijdelijke contracten op het aanbod is niet aangetoond en is niet als extra overburden geboekt.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -10081,7 +10533,7 @@
           "soort": "indicatief",
           "klasse": "klein",
           "richting": "negatief",
-          "toelichting": "Bij private verhuur, waar het IBO de grootste behoefte aan tijdelijke contracten ziet, kan de huur bij een nieuw contract sterker stijgen. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent.",
+          "toelichting": "Bij private verhuur, waar het IBO de grootste behoefte aan tijdelijke contracten ziet, kan de huur bij een nieuw contract sterker stijgen. Geen bron gevonden die het effect op de Eurostat-overburden meet of een elasticiteit daarvoor geeft. Geopend: IBO-fichebundel huursector 2025, CPB Kansrijk woonbeleid 2020, Eurostat ilc_lvho28, ilc_lvho02 en ilc_di04. Kansrijk meet nettohuren, Gini of woningprijzen, niet het aandeel boven 40 procent. De band van dit indicatieve effect loopt van nul tot tweemaal de klasse. Het causale effect van tijdelijke contracten op het aanbod is niet aangetoond en is niet als extra overburden geboekt.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -10093,17 +10545,14 @@
       ],
       "overlapMet": [
         {
-          "maatregel": "S12",
-          "subdoel": "overbelasting-lage-inkomens",
-          "factor": 0.4
-        },
-        {
           "maatregel": "S22",
           "subdoel": "overbelasting-huur-marktprijs",
           "factor": 0.4
         }
       ],
-      "conflicteertMet": [],
+      "conflicteertMet": [
+        "S12"
+      ],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -10155,13 +10604,18 @@
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "+",
-          "toelichting": "Het IBO verwacht dat een deel van de verhuurders daardoor weer eerder een woning aanbiedt.",
+          "score": "?",
+          "toelichting": "Een groter aanbod zou de druk op goedkope huur kunnen verlichten. Dat causale aanbodeffect is in paragraaf 4.1 van de evaluatie niet aangetoond. De richting voor deze groep is daarom onbekend.",
           "bronnen": [
             {
               "id": "SCR-2-001",
-              "citaat": "Ook kunnen tijdelijke contracten een afruil hebben met betaalbaarheid, omdat na",
-              "vindplaats": "Fiche A2, afruilen"
+              "citaat": "Door deze wijziging zijn de uitzonderingen op de Wet vaste huurcontracten niet",
+              "vindplaats": "Fiche A2, omschrijving en rationale, pagina 33 van de fichebundel"
+            },
+            {
+              "id": "SCR-2-008",
+              "citaat": "beschikbare data niet worden aangetoond.",
+              "vindplaats": "Paragraaf 4.1 Effecten op het woningaanbod, slotzin over het causale verband"
             }
           ]
         },
@@ -10215,8 +10669,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Meer aanbod van huurwoningen is een toegangseffect naast de mogelijke huurstijging bij contractwissel."
+          "score": 0,
+          "toelichting": "Het IBO verwacht dat langere tijdelijke contracten verhuren voor een deel van de verhuurders aantrekkelijker maken. De evaluatie van de Wet doorstroming huurmarkt (paragraaf 4.1) stelt dat een causaal verband met het woningaanbod op basis van de beschikbare data niet is aangetoond. Het neveneffect is daarom 0. De band omvat geen extra aanbod en een mogelijk klein effect dat niet is aangetoond."
         }
       ],
       "checks": {
@@ -10620,7 +11074,7 @@
     },
     {
       "id": "KL-SCR2-04",
-      "tekst": "S05 heeft geen bedrag voor de hogere aftoppingsgrens. S06 heeft twee varianten met dezelfde besparing en een andere verdeling. S38 heeft geen rekenregel. S17, S30 en S38 hebben geen richting voor de overburden."
+      "tekst": "S05 heeft geen bedrag voor de hogere aftoppingsgrens. S06 heeft twee varianten met dezelfde besparing en een andere verdeling. S17, S30 en S38 hebben geen vastgestelde richting voor de overburden. Die drie hebben daarom een indicatief effect met richting ? op beide meetellende indicatoren, niet een weggelaten effect."
     },
     {
       "id": "KL-SCR2-05",
@@ -10649,6 +11103,22 @@
     {
       "id": "KL-SCR2-11",
       "tekst": "Eurobedragen die niet in de IBO-fichebundel of in Kansrijk woonbeleid staan, zijn de omvang van de maatregel. De citaten onderbouwen de omrekening: gemiddelde huur, woonlastenklassen, mediaan inkomen, aandeel huurvorm en het aantal toeslagontvangers. Ze zijn geen planbureau-meting van dat begrotingsbedrag."
+    },
+    {
+      "id": "KL-SCR2-12",
+      "tekst": "Alle effecten met soort afgeleid hebben aanname true. Minstens één parameter (bedrag, aandeel, dichtheid, inkomen of ingroeifactor) staat niet letterlijk in het citaat of geldt voor een andere populatie dan de indicator. De formules en de ruime band blijven staan. Het rekenmodel telt deze effecten voor het bewijslabel als indicatief."
+    },
+    {
+      "id": "KL-SCR2-13",
+      "tekst": "S07 en S24: een effect op D2 via energielasten of verduurzaming is niet gescoord. Energielasten zijn geen gezondheidsuitkomst. Een bron die isolatie of het uitblijven daarvan koppelt aan ziekte of sterfte is niet geopend."
+    },
+    {
+      "id": "KL-SCR2-14",
+      "tekst": "S12 en S40 conflicteren. Fiche A2 zegt dat langere tijdelijke contracten de uitzonderingen op de Wet vaste huurcontracten overbodig maken. Het causale effect op het aanbod is volgens paragraaf 4.1 van de evaluatie Wet doorstroming huurmarkt niet aangetoond. Het neveneffect op toegang is daarom 0, met een band die ook geen effect bevat."
+    },
+    {
+      "id": "KL-SCR2-15",
+      "tekst": "Maatregelen met een positief begrotingsbeslag zonder eigen dekking zijn doorgerekend met twee standaarddekkingen. De verdeling van een lastenverzwaring naar draagkracht volgt het progressieve stelsel (CBS). Welke woongroep een generieke uitgavenverlaging betaalt, is onbekend en daar als vraagteken gezet, niet als nul. Onder 250 miljoen euro per jaar is de gelijke last per huishouden onder één groepstap gehouden."
     }
   ]
 }

@@ -15,6 +15,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.2,
             "laag": 0.05,
@@ -41,7 +42,7 @@
               },
               "dichtheid": {
                 "waarde": 2.97,
-                "laag": 2.0,
+                "laag": 2,
                 "hoog": 3.2,
                 "bron": {
                   "id": "SCR-S-002",
@@ -79,7 +80,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Extra huur van 76 miljoen euro per jaar, waarvan het sjabloon 21 miljoen als extra huurtoeslag boekt. De resterende 55 miljoen is een hogere netto woonlast. Die is klein ten opzichte van de totale woonlast van corporatiehuurders (2.098,1 duizend huishoudens maal 651 euro per maand).",
+          "toelichting": "Extra huur van 76 miljoen euro per jaar, waarvan het sjabloon 21 miljoen als extra huurtoeslag boekt. De resterende 55 miljoen is een hogere netto woonlast. Die is klein ten opzichte van de totale woonlast van corporatiehuurders (2.098,1 duizend huishoudens maal 651 euro per maand). Aanname: aandeel 0,49 is niet de geciteerde 61,0 procent. Dichtheid en g zijn berekend uit Eurostat-klassen, CBS-woonlasten en bedragen uit het sjabloon. De band is ruimer dan die broncellen.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -143,7 +144,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet. Begrotingsbeslag 21 miljoen euro per jaar zonder eigen dekking. Beide standaarddekkingen (lastenverzwaring naar draagkracht en uitgavenverlaging) zijn per persoon te klein om het groepseffect van 0 te wijzigen.",
           "bronnen": []
         },
         {
@@ -209,6 +210,27 @@
               "vindplaats": "85949NED, huurder corporatie, totaal, Nederland, 2024"
             }
           ]
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 21 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 21 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
+          ],
+          "bronnen": []
         }
       ],
       "neveneffecten": [
@@ -265,6 +287,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -1.03,
             "laag": -4.83,
@@ -290,9 +313,9 @@
                 }
               },
               "dichtheid": {
-                "waarde": 1.0,
+                "waarde": 1,
                 "laag": 0.65,
-                "hoog": 2.0,
+                "hoog": 2,
                 "bron": {
                   "id": "SCR-S-002",
                   "citaat": "13.1",
@@ -329,7 +352,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "De maatregel verlaagt alle sociale huren met 10%. De toeslag dempt een deel van die daling voor ontvangers. De vertaling naar de overbelasting gebruikt een brede band voor die demping.",
+          "toelichting": "De maatregel verlaagt alle sociale huren met 10%. De toeslag dempt een deel van die daling voor ontvangers. De vertaling naar de overbelasting gebruikt een brede band voor die demping. Aanname: g van -0,05 volgt niet letterlijk uit de CBS-nettohuur. Het is 10 procent maal een huuraandeel maal een doorgeef na toeslag. Dichtheid 1,0 ligt boven de gemeten (13,1 min 6,6) / 10 = 0,65.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -393,7 +416,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "De begroting verslechtert met 550 miljoen euro per jaar. Bij generieke dekking dragen belastingplichtigen, onder wie eigenaar-bewoners, mee.",
+          "toelichting": "De begroting verslechtert met 550 miljoen euro per jaar. Bij generieke dekking dragen belastingplichtigen, onder wie eigenaar-bewoners, mee. Dekking (b): hetzelfde beslag van 550 miljoen euro per jaar kan ook via generieke uitgavenverlaging landen, niet alleen via lastenverzwaring naar draagkracht.",
           "bronnen": []
         },
         {
@@ -416,32 +439,32 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 550 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 550 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 550 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Geen direct woonlasteffect. Dekking (a), lastenverzwaring naar draagkracht van 550 miljoen euro per jaar, raakt ook natuurlijke personen met huurwoningen. Dekking (b) kan daarnaast collectieve voorzieningen raken. Het teken hoort bij variant (a).",
           "bronnen": []
         }
       ],
       "inkomenseffecten": {
         "laag": "+",
-        "midden": "0",
+        "midden": "-",
         "hoog": "-"
       },
       "incidentie": [
@@ -452,6 +475,27 @@
             "huur-met-huurtoeslag",
             "huur-zonder-huurtoeslag",
             "dak-en-thuisloos"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 550 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 550 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -546,7 +590,7 @@
         {
           "maatregel": "S36",
           "subdoel": "overbelasting-lage-inkomens",
-          "factor": 1.0
+          "factor": 1
         }
       ],
       "conflicteertMet": [
@@ -556,13 +600,13 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Dekking van 1,3 miljard euro extra uitgaven via generieke lasten raakt ook eigenaar-bewoners.",
+          "toelichting": "Dekking van 1,3 miljard euro extra uitgaven via generieke lasten raakt ook eigenaar-bewoners. Dekking (b): hetzelfde beslag van 1300 miljoen euro per jaar kan ook via generieke uitgavenverlaging landen, niet alleen via lastenverzwaring naar draagkracht.",
           "bronnen": []
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "0",
-          "toelichting": "Zittende ontvangers in zelfstandige woningen veranderen niet door deze uitbreiding.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1300 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
@@ -573,26 +617,26 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1300 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1300 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1300 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Geen direct woonlasteffect. Dekking (a), lastenverzwaring naar draagkracht van 1300 miljoen euro per jaar, raakt ook natuurlijke personen met huurwoningen. Dekking (b) kan daarnaast collectieve voorzieningen raken. Het teken hoort bij variant (a).",
           "bronnen": []
         }
       ],
@@ -607,6 +651,27 @@
           "effect": "Extra toeslaguitgave van 1,3 miljard euro per jaar, een overdracht.",
           "landtBij": [
             "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 1300 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 1300 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -701,7 +766,7 @@
         {
           "maatregel": "S36",
           "subdoel": "overbelasting-lage-inkomens",
-          "factor": 1.0
+          "factor": 1
         }
       ],
       "conflicteertMet": [
@@ -957,6 +1022,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 6.1,
             "laag": 1.85,
@@ -983,7 +1049,7 @@
               },
               "dichtheid": {
                 "waarde": 2.97,
-                "laag": 2.0,
+                "laag": 2,
                 "hoog": 3.2,
                 "bron": {
                   "id": "SCR-S-002",
@@ -1020,7 +1086,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Beide varianten verlagen de toeslag. Het begrotingsbedrag is een besparing van 1,2 miljard euro per jaar. De twee rekenregels zijn niet tot één variant gekozen. De euro per maand is daarom een orde van grootte, afgezet tegen 300 miljoen euro voor 13 euro per maand in een andere toeslagmaatregel in hetzelfde sjabloon.",
+          "toelichting": "Beide varianten verlagen de toeslag. Het begrotingsbedrag is een besparing van 1,2 miljard euro per jaar. De twee rekenregels zijn niet tot één variant gekozen. De euro per maand is daarom een orde van grootte, afgezet tegen 300 miljoen euro voor 13 euro per maand in een andere toeslagmaatregel in hetzelfde sjabloon. Aanname: de euro per maand en g zijn geschaald uit het begrotingsbedrag, niet uit een gemeten woonquote. Het aandeel 0,55 is geen brongetal. De band is breed.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -1193,6 +1259,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -1.39,
             "laag": -3.85,
@@ -1218,9 +1285,9 @@
                 }
               },
               "dichtheid": {
-                "waarde": 1.0,
+                "waarde": 1,
                 "laag": 0.65,
-                "hoog": 2.0,
+                "hoog": 2,
                 "bron": {
                   "id": "SCR-S-002",
                   "citaat": "13.1",
@@ -1260,7 +1327,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Twee jaar een maximum van 0% op de reguliere huurverhoging bij corporaties, zonder compensatie, laat volgens de nota een structureel lager huurniveau achter. De spiegelzin over financiële autonomie en contractuele prijszekerheid verandert dat instrument niet.",
+          "toelichting": "Twee jaar een maximum van 0% op de reguliere huurverhoging bij corporaties, zonder compensatie, laat volgens de nota een structureel lager huurniveau achter. De spiegelzin over financiële autonomie en contractuele prijszekerheid verandert dat instrument niet. Aanname: aandeel 0,49 is 0,61 maal circa 0,80, niet de geciteerde cel. Dichtheid 1,0 ligt boven de gemeten 0,65 omdat lage inkomens vaker boven de drempel zitten.",
           "bronnen": [
             {
               "id": "SCR-S-004",
@@ -1528,8 +1595,8 @@
             },
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             }
           ]
         },
@@ -1537,20 +1604,51 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 3.24,
-            "laag": 0.28,
-            "hoog": 9.0
+            "waarde": 3.8660742913171617,
+            "laag": 0.19375356879350722,
+            "hoog": 8.2362
           },
           "2035": {
-            "waarde": 3.24,
-            "laag": 0.28,
-            "hoog": 9.0
+            "waarde": 3.8660742913171617,
+            "laag": 0.19375356879350722,
+            "hoog": 8.2362
           },
           "klasse": "groot",
           "richting": "negatief",
           "afleiding": {
             "variabelen": {
+              "daling": {
+                "waarde": 0.185,
+                "laag": 0.185,
+                "hoog": 0.185,
+                "bron": {
+                  "id": "SCR-S-005",
+                  "citaat": "Middenhuur -€ 234 -18,5%",
+                  "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
+                }
+              },
+              "huurquote": {
+                "waarde": 0.8161888701517707,
+                "laag": 0.4,
+                "hoog": 1,
+                "bron": {
+                  "id": "SCR-S-007",
+                  "citaat": "\"NettoWoonlasten_3\":968",
+                  "vindplaats": "85949NED, huurder niet-corporatie, netto woonlasten, Nederland 2024"
+                }
+              },
+              "tegen": {
+                "waarde": 1,
+                "laag": 0.22,
+                "hoog": 1,
+                "bron": {
+                  "id": "SCR-S-005",
+                  "citaat": "huurwoningen. De vrije huursector in ons land krimpt hierbij met 40% van 255.000 naar 154.000",
+                  "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, samenvatting huurregulering"
+                }
+              },
               "aandeel": {
                 "waarde": 0.25,
                 "laag": 0.1,
@@ -1561,49 +1659,45 @@
                   "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, hoofdstuk 3"
                 }
               },
-              "dichtheid": {
-                "waarde": 2.47,
-                "laag": 1.8,
-                "hoog": 3.0,
+              "gt25": {
+                "waarde": 76.6,
+                "laag": 76.6,
+                "hoog": 76.6,
                 "bron": {
                   "id": "SCR-S-002",
                   "citaat": "76.6",
                   "vindplaats": "ilc_lvho28, geo=NL, time=2025, tenure=RENT_MKT, percent=PC_GT25"
                 }
               },
-              "g2030": {
-                "waarde": 0.151,
-                "laag": 0.04,
-                "hoog": 0.2,
+              "gt40": {
+                "waarde": 39.5,
+                "laag": 39.5,
+                "hoog": 39.5,
                 "bron": {
-                  "id": "SCR-S-005",
-                  "citaat": "-18,5%",
-                  "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
-                }
-              },
-              "g2035": {
-                "waarde": 0.151,
-                "laag": 0.04,
-                "hoog": 0.2,
-                "bron": {
-                  "id": "SCR-S-005",
-                  "citaat": "-18,5%",
-                  "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+                  "id": "SCR-S-002",
+                  "citaat": "39.5",
+                  "vindplaats": "ilc_lvho28, geo=NL, time=2025, tenure=RENT_MKT, percent=PC_GT40"
                 }
               }
             },
             "aannames": [
-              "EIB: regulering van het middensegment verlaagt de huur bij 150.000 woningen. Tabel 3.2: middenhuur -18,5%.",
-              "g op de totale woonlast = 0,185 x (968/1186) = 0,151. 968 en 1186 zijn netto en totale woonlast van huurders van een niet-corporatie, 2024.",
-              "Aandeel 0,25 van de marktprijs-populatie is een middenwaarde, omdat 150.000 woningen groot zijn ten opzichte van een kleine RENT_MKT-groep, maar niet de hele groep zijn. Band 0,10 tot 0,45.",
-              "Onderkant van g is 0,04 omdat het EIB ook een sterke huurstijging in de resterende vrije sector door krimp van de voorraad beschrijft. Afschaffing voorkomt die krimp. Die tegenkracht is niet in euro gemeten.",
-              "Mutatie: het effect ontstaat bij nieuwe verhuring. 2035 is gelijk gezet aan 2030 omdat de einddatum ontbreekt en de voorraad dan grotendeels is doorgestroomd. De band dekt een tragere mutatie."
+              "Tabel 3.2: middenhuur daalt 18,5 procent door regulering. Afschaffing keert die daling om: stijging 0,185/(1-0,185) = 22,7 procent ten opzichte van de gereguleerde huur. Niet 18,5 procent.",
+              "huurquote centraal is 968/1186. Dat zijn netto en totale woonlast van alle huurders van een niet-corporatie, niet van de getroffen middenhuurwoningen. Band 0,40 tot 1. Aanname, geen bronwaarde.",
+              "tegen is 1 in het centrum. Onderkant 0,22 omdat regulering de vrije voorraad laat krimpen en afschaffing die krimp voorkomt. EIB noemt 40 procent krimp, niet een euro-effect op de resterende huur.",
+              "Aandeel 0,25 van de marktprijspopulatie is een middenwaarde. 150.000 woningen zijn niet de hele RENT_MKT-groep. Band 0,10 tot 0,45.",
+              "Dichtheid is (76,6 min 39,5) / 15 uit de Eurostat-klassen 25 en 40 procent, RENT_MKT 2025.",
+              "2035 is gelijk aan 2030: de einddatum ontbreekt en de voorraad is dan grotendeels doorgestroomd. De band dekt een tragere mutatie niet apart."
             ],
-            "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
-            "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
+            "formule2030": "aandeel * (gt25 - gt40) / 15 * 40 * (daling / (1 - daling) * huurquote * tegen) / (1 + daling / (1 - daling) * huurquote * tegen)",
+            "formule2035": "aandeel * (gt25 - gt40) / 15 * 40 * (daling / (1 - daling) * huurquote * tegen) / (1 + daling / (1 - daling) * huurquote * tegen)"
           },
-          "toelichting": "Afschaffen van de aanvangshuurregulering tussen circa 144 en 186 punten keert het EIB-effect om: bij regulering dalen 150.000 middenhuren met 18,5%. Zonder regulering blijft die verlaging uit. De vrije sector krimpt bij regulering met 40%. Dat schaarste-effect werkt de andere kant op en zit in de onderkant van de band.",
+          "toelichting": "Afschaffen van de aanvangshuurregulering tussen circa 144 en 186 punten keert de huurdaling uit EIB-tabel 3.2 om. Middenhuur daalt daar met 18,5 procent. Terugdraaien is een stijging van 0,185/(1-0,185), circa 22,7 procent, niet 18,5 procent. De vertaling naar de woonquote gebruikt 968/1186 voor alle niet-corporatiehuur. Dat is een aanname, met band 0,40 tot 1. De onderkant bevat een ongemeten tegenkracht uit de krimp van de vrije voorraad bij regulering.",
           "bronnen": [
+            {
+              "id": "SCR-S-005",
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
+            },
             {
               "id": "SCR-S-005",
               "citaat": "huren in het middensegment leidt concreet tot een verlaging van de huurprijs bij 150.000",
@@ -1611,13 +1705,8 @@
             },
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
-            },
-            {
-              "id": "SCR-S-005",
               "citaat": "huurwoningen. De vrije huursector in ons land krimpt hierbij met 40% van 255.000 naar 154.000",
-              "vindplaats": "zelfde rapport, samenvatting huurregulering"
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, samenvatting huurregulering"
             },
             {
               "id": "SCR-S-002",
@@ -1631,13 +1720,13 @@
             },
             {
               "id": "SCR-S-007",
-              "citaat": "\"TotaleWoonlasten_2\":1186",
-              "vindplaats": "85949NED, huurder niet-corporatie, totale woonlasten"
+              "citaat": "\"NettoWoonlasten_3\":968",
+              "vindplaats": "85949NED, huurder niet-corporatie, netto woonlasten, Nederland 2024"
             },
             {
               "id": "SCR-S-007",
-              "citaat": "\"NettoWoonlasten_3\":968",
-              "vindplaats": "85949NED, huurder niet-corporatie, netto woonlasten"
+              "citaat": "\"TotaleWoonlasten_2\":1186",
+              "vindplaats": "85949NED, huurder niet-corporatie, totale woonlasten, Nederland 2024"
             }
           ]
         }
@@ -1679,12 +1768,12 @@
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "-",
-          "toelichting": "Nieuwe huurders in het segment 144 tot 186 punten betalen een hogere aanvangshuur dan met regulering.",
+          "toelichting": "Nieuwe huurders in het segment 144 tot 186 punten betalen een hogere aanvangshuur dan met regulering. De omkering van de daling van 18,5 procent is circa 22,7 procent op de huur. Het deel daarvan in de totale woonlast is een aanname.",
           "bronnen": [
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             }
           ]
         },
@@ -1733,7 +1822,7 @@
       "incidentie": [
         {
           "organisatie": "particuliere verhuurders",
-          "effect": "De gemiste huurverlaging van 18,5% bij ongeveer 150.000 woningen blijft bij de verhuurder.",
+          "effect": "De niet doorgevoerde huurverlaging van 18,5 procent bij ongeveer 150.000 woningen blijft bij de verhuurder. Ten opzichte van de gereguleerde huur is dat circa 22,7 procent hoger, niet 18,5 procent.",
           "landtBij": [
             "particuliere-verhuurders",
             "huur-zonder-huurtoeslag"
@@ -1746,8 +1835,8 @@
             },
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             }
           ]
         }
@@ -1842,7 +1931,7 @@
         {
           "maatregel": "S20",
           "subdoel": "overbelasting-huur-marktprijs",
-          "factor": 1.0
+          "factor": 1
         }
       ],
       "conflicteertMet": [
@@ -1968,8 +2057,8 @@
           "bronnen": [
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             },
             {
               "id": "SCR-S-001",
@@ -2285,12 +2374,17 @@
           "soort": "indicatief",
           "klasse": null,
           "richting": "?",
-          "toelichting": "Geen elasticiteit voor studentencontracten op de overbelastingsgraad. De evaluatie van de Wet doorstroming huurmarkt vindt geen aangetoond causaal verband tussen tijdelijke contracten en het aanbod. Gezocht in CPB Kansrijk woonbeleid update 2020, Eurostat ilc_lvho28 en het EIB-rapport over huurregulering. Geen bron meet precies dit instrument op de overbelastingsindicator.",
+          "toelichting": "Geen elasticiteit voor studentencontracten op de overbelastingsgraad. De evaluatie van de Wet doorstroming huurmarkt vindt geen aangetoond causaal verband tussen tijdelijke contracten en het aanbod. Gezocht in CPB Kansrijk woonbeleid update 2020, Eurostat ilc_lvho28 en het EIB-rapport over huurregulering. Geen bron meet precies dit instrument op de overbelastingsindicator. IBO-fiche A2 (p. 33) maakt uitzonderingen voor tijdelijke contracten, zoals contracten voor studenten, overbodig als langjarige tijdelijke contracten algemeen worden toegestaan. S12 en S40 staan daarom als conflict, niet als overlap. Een causaal effect op het aanbod is in paragraaf 4.1 niet aangetoond. De band van dat kanaal loopt door nul.",
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
+            },
+            {
+              "id": "SCR-S-009",
+              "citaat": "Door deze wijziging zijn de uitzonderingen op de Wet vaste huurcontracten niet meer nodig.",
+              "vindplaats": "Fichebundel IBO huursector, beleidsoptie A2 Langjarige tijdelijk contracten, p. 33, omschrijving en rationale"
             }
           ]
         },
@@ -2300,24 +2394,25 @@
           "soort": "indicatief",
           "klasse": null,
           "richting": "?",
-          "toelichting": "Zelfde lacune voor marktprijshuur. Studentenwoningen vallen niet eenduidig in RENT_MKT. Gezocht in CPB Kansrijk woonbeleid update 2020, Eurostat ilc_lvho28 en het EIB-rapport over huurregulering. Geen bron meet precies dit instrument op de overbelastingsindicator.",
+          "toelichting": "Zelfde lacune voor marktprijshuur. Studentenwoningen vallen niet eenduidig in RENT_MKT. Gezocht in CPB Kansrijk woonbeleid update 2020, Eurostat ilc_lvho28 en het EIB-rapport over huurregulering. Geen bron meet precies dit instrument op de overbelastingsindicator. IBO-fiche A2 (p. 33) maakt uitzonderingen voor tijdelijke contracten, zoals contracten voor studenten, overbodig als langjarige tijdelijke contracten algemeen worden toegestaan. S12 en S40 staan daarom als conflict, niet als overlap. Een causaal effect op het aanbod is in paragraaf 4.1 niet aangetoond. De band van dat kanaal loopt door nul.",
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
+            },
+            {
+              "id": "SCR-S-009",
+              "citaat": "Door deze wijziging zijn de uitzonderingen op de Wet vaste huurcontracten niet meer nodig.",
+              "vindplaats": "Fichebundel IBO huursector, beleidsoptie A2 Langjarige tijdelijk contracten, p. 33, omschrijving en rationale"
             }
           ]
         }
       ],
-      "overlapMet": [
-        {
-          "maatregel": "S40",
-          "subdoel": "overbelasting-huur-marktprijs",
-          "factor": 0.3
-        }
+      "overlapMet": [],
+      "conflicteertMet": [
+        "S40"
       ],
-      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -2338,8 +2433,8 @@
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
             }
           ]
         },
@@ -2368,8 +2463,8 @@
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
             }
           ]
         }
@@ -2394,7 +2489,7 @@
         {
           "uitkomstdoel": "D4",
           "score": 0,
-          "toelichting": "Een causaal effect op het aanbod is in de evaluatie van tijdelijke contracten niet aangetoond."
+          "toelichting": "Paragraaf 4.1 van de evaluatie: het aanbod in WoON nam toe, maar een causaal verband met de Wet doorstroming huurmarkt is niet aangetoond. De band van een aanbodeffect loopt door nul. Score 0."
         },
         {
           "uitkomstdoel": "D7",
@@ -2605,6 +2700,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.37,
             "laag": -1.27,
@@ -2630,9 +2726,9 @@
                 }
               },
               "dichtheid": {
-                "waarde": 1.0,
+                "waarde": 1,
                 "laag": 0.65,
-                "hoog": 2.0,
+                "hoog": 2,
                 "bron": {
                   "id": "SCR-S-002",
                   "citaat": "13.1",
@@ -2667,7 +2763,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Alle toeslagontvangers krijgen circa 13 euro per maand meer toeslag. Dat verlaagt de netto woonlast met 13 euro.",
+          "toelichting": "Alle toeslagontvangers krijgen circa 13 euro per maand meer toeslag. Dat verlaagt de netto woonlast met 13 euro. Aanname: g is 13 euro gedeeld door een woonlast die niet voor elke ontvanger de corporatiegemiddelde 651 euro is. Aandeel 0,45 ligt onder de geciteerde 61 procent.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -2721,7 +2817,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Dekking van 300 miljoen euro extra uitgaven via generieke lasten.",
+          "toelichting": "Dekking van 300 miljoen euro extra uitgaven via generieke lasten. Naast lastenverzwaring naar draagkracht geldt dekking (b): generieke uitgavenverlaging van hetzelfde beslag. Per persoon blijft dat beperkt, daarom blijven groepen zonder direct effect op 0.",
           "bronnen": []
         },
         {
@@ -2772,6 +2868,27 @@
           "effect": "Hogere toeslag, 300 miljoen euro per jaar.",
           "landtBij": [
             "huur-met-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 300 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 300 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -2994,7 +3111,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet. Begrotingsbeslag 30 miljoen euro per jaar zonder eigen dekking. Beide standaarddekkingen (lastenverzwaring naar draagkracht en uitgavenverlaging) zijn per persoon te klein om het groepseffect van 0 te wijzigen.",
           "bronnen": []
         },
         {
@@ -3045,6 +3162,27 @@
           "effect": "Hogere toegestane huur bij nieuwe toewijzing als de huur zelf niet meestijgt.",
           "landtBij": [
             "huur-met-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 30 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 30 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -3109,8 +3247,8 @@
           "bronnen": [
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             }
           ]
         },
@@ -3245,6 +3383,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 1.94,
             "laag": 0.52,
@@ -3271,7 +3410,7 @@
               },
               "dichtheid": {
                 "waarde": 2.97,
-                "laag": 2.0,
+                "laag": 2,
                 "hoog": 3.2,
                 "bron": {
                   "id": "SCR-S-002",
@@ -3307,7 +3446,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Kwaliteitskortingsgrens en aftoppingsgrens dalen elk met 50 euro. De toeslag boven die grenzen daalt. Begrotingsbesparing 500 miljoen euro per jaar.",
+          "toelichting": "Kwaliteitskortingsgrens en aftoppingsgrens dalen elk met 50 euro. De toeslag boven die grenzen daalt. Begrotingsbesparing 500 miljoen euro per jaar. Aanname: 22 euro per maand is geschaald uit 500 en 300 miljoen, niet gemeten. g = 22/651 gebruikt het corporatiegemiddelde voor een deelgroep.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -3509,7 +3648,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet. Begrotingsbeslag 48 miljoen euro per jaar zonder eigen dekking. Beide standaarddekkingen (lastenverzwaring naar draagkracht en uitgavenverlaging) zijn per persoon te klein om het groepseffect van 0 te wijzigen.",
           "bronnen": []
         },
         {
@@ -3561,6 +3700,27 @@
           "landtBij": [
             "huur-met-huurtoeslag",
             "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 48 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 48 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -3645,8 +3805,8 @@
             },
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             },
             {
               "id": "SCR-S-005",
@@ -3699,8 +3859,8 @@
           "bronnen": [
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             }
           ]
         },
@@ -3954,13 +4114,14 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -1.2,
             "laag": -2.5,
             "hoog": -0.2
           },
           "2035": {
-            "waarde": 0.0,
+            "waarde": 0,
             "laag": -0.6,
             "hoog": 1.5
           },
@@ -3979,7 +4140,7 @@
                 }
               },
               "delta2035": {
-                "waarde": 0.0,
+                "waarde": 0,
                 "laag": -0.6,
                 "hoog": 1.5,
                 "bron": {
@@ -3997,22 +4158,23 @@
             "formule2030": "delta2030",
             "formule2035": "delta2035"
           },
-          "toelichting": "Tot en met 2030 verlaagt de heffingskorting de netto last. Vanaf 2031 is de korting nul. De richting positief volgt 2030. In 2035 is het centrum 0: de korting is weg en het aandeel mensen onder 60% van de mediaan in deze contracten is onbekend. De band van 2035 loopt tot een hogere overbelasting. Het aantal nieuwe contracten is niet gegeven.",
+          "toelichting": "Tot en met 2030 verlaagt de heffingskorting de netto last. Vanaf 2031 is de korting nul. De richting positief volgt 2030. In 2035 is het centrum 0: de korting is weg en het aandeel mensen onder 60% van de mediaan in deze contracten is onbekend. De band van 2035 loopt tot een hogere overbelasting. Het aantal nieuwe contracten is niet gegeven. Aanname: de procentpunten zijn een orde van grootte, niet de geciteerde CPB-zin. De band loopt aan beide kanten ruim om nul of om het centrum.",
           "bronnen": []
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 0.4,
             "laag": -1.5,
-            "hoog": 2.0
+            "hoog": 2
           },
           "2035": {
             "waarde": 1.5,
             "laag": 0.2,
-            "hoog": 4.0
+            "hoog": 4
           },
           "klasse": "klein",
           "richting": "negatief",
@@ -4021,7 +4183,7 @@
               "delta2030": {
                 "waarde": 0.4,
                 "laag": -1.5,
-                "hoog": 2.0,
+                "hoog": 2,
                 "bron": {
                   "id": "SCR-S-001",
                   "citaat": "Door huren te begrenzen zijn vraag en aanbod in de commerciële huursector niet",
@@ -4031,7 +4193,7 @@
               "delta2035": {
                 "waarde": 1.5,
                 "laag": 0.2,
-                "hoog": 4.0,
+                "hoog": 4,
                 "bron": {
                   "id": "SCR-S-001",
                   "citaat": "Door huren te begrenzen zijn vraag en aanbod in de commerciële huursector niet",
@@ -4046,7 +4208,7 @@
             "formule2030": "delta2030",
             "formule2035": "delta2035"
           },
-          "toelichting": "Contracten buiten het WWS zijn marktprijshuur. Zonder maximum ligt de aanvangshuur hoger. De korting dempt dat tot en met 2030, daarom kruist de band van 2030 de nul. Het centrum blijft een hogere overbelasting. Na 2030 resteert alleen het ontbreken van het maximum.",
+          "toelichting": "Contracten buiten het WWS zijn marktprijshuur. Zonder maximum ligt de aanvangshuur hoger. De korting dempt dat tot en met 2030, daarom kruist de band van 2030 de nul. Het centrum blijft een hogere overbelasting. Na 2030 resteert alleen het ontbreken van het maximum. Aanname: de procentpunten zijn een orde van grootte, niet de geciteerde CPB-zin. De band loopt aan beide kanten ruim om nul of om het centrum.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -4065,7 +4227,7 @@
         {
           "maatregel": "S20",
           "subdoel": "overbelasting-huur-marktprijs",
-          "factor": 1.0
+          "factor": 1
         }
       ],
       "conflicteertMet": [
@@ -4075,13 +4237,13 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "De heffingskorting kost tot 2030 1,2 miljard euro per jaar. Dekking via generieke lasten.",
+          "toelichting": "De heffingskorting kost tot 2030 1,2 miljard euro per jaar. Dekking via generieke lasten. Dekking (b): hetzelfde beslag van 1200 miljoen euro per jaar kan ook via generieke uitgavenverlaging landen, niet alleen via lastenverzwaring naar draagkracht.",
           "bronnen": []
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1200 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
@@ -4092,20 +4254,20 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1200 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1200 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1200 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
@@ -4132,6 +4294,27 @@
           "effect": "Heffingskorting tot 1.200 euro per huurder per jaar, totaal 1.200 miljoen euro per jaar tot en met 2030, daarna nul.",
           "landtBij": [
             "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 1200 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 1200 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -4360,7 +4543,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "toelichting": "De hoofdgroep als geheel verandert niet: de meeste eigenaar-bewoners verhuren geen woning. Isolatiekosten van het deel dat wel verhuurt staan bij incidentie en bij de extra groep particuliere-verhuurders.",
           "bronnen": []
         },
         {
@@ -4408,10 +4591,11 @@
       "incidentie": [
         {
           "organisatie": "verhuurders",
-          "effect": "Verplichte isolatie zonder geraamd bedrag. De uitblijvende huurverhoging is een overdracht naar de huurder.",
+          "effect": "Verplichte isolatie, bedrag niet geraamd, en een uitgestelde huurverhoging. De uitgestelde verhoging is een overdracht naar huurders. Isolatiekosten van natuurlijke personen die zelf in een koopwoning wonen landen bij eigenaar-bewoner en bij de extra groep particuliere-verhuurders. Corporaties en bv's zijn organisaties. Een landing bij belastingbetalers is niet vastgesteld, omdat het budgettaire beslag onbekend is.",
           "landtBij": [
             "huur-met-huurtoeslag",
             "huur-zonder-huurtoeslag",
+            "eigenaar-bewoner",
             "particuliere-verhuurders"
           ],
           "bronnen": []
@@ -4471,6 +4655,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -1.25,
             "laag": -7.08,
@@ -4496,9 +4681,9 @@
                 }
               },
               "dichtheid": {
-                "waarde": 1.0,
+                "waarde": 1,
                 "laag": 0.65,
-                "hoog": 2.0,
+                "hoog": 2,
                 "bron": {
                   "id": "SCR-S-002",
                   "citaat": "13.1",
@@ -4533,7 +4718,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "De afbouw van de toeslag wordt minder steil. Bruto 1,09 miljard euro extra toeslag per jaar, budgetneutraal gedekt met een hoger eigenwoningforfait en een lager tarief in de eerste schijf.",
+          "toelichting": "De afbouw van de toeslag wordt minder steil. Bruto 1,09 miljard euro extra toeslag per jaar, budgetneutraal gedekt met een hoger eigenwoningforfait en een lager tarief in de eerste schijf. Aanname: 47 euro per maand is geschaald uit 1.090 en 300 miljoen. De centrale waarde telt het toeslagvoordeel en niet de extra last van het eigenwoningforfait voor eigenaren met een laag inkomen. Die last zit in de brede band.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -4829,15 +5014,16 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 6.45,
-            "laag": 3.0,
-            "hoog": 13.01
+            "waarde": 6.4542191264443165,
+            "laag": 1.6433435995315142,
+            "hoog": 15.58604898200059
           },
           "2035": {
-            "waarde": 6.45,
-            "laag": 3.0,
-            "hoog": 13.01
+            "waarde": 6.4542191264443165,
+            "laag": 1.6433435995315142,
+            "hoog": 15.58604898200059
           },
           "klasse": "groot",
           "richting": "negatief",
@@ -4855,7 +5041,7 @@
               },
               "dichtheid": {
                 "waarde": 2.97,
-                "laag": 2.0,
+                "laag": 2,
                 "hoog": 3.2,
                 "bron": {
                   "id": "SCR-S-002",
@@ -4865,8 +5051,8 @@
               },
               "g2030": {
                 "waarde": 0.12470046082949307,
-                "laag": 0.12,
-                "hoog": 0.2,
+                "laag": 0.062350230414746535,
+                "hoog": 0.24940092165898614,
                 "bron": {
                   "id": "SCR-S-001",
                   "citaat": "Structureel liggen nettohuren in de gehele huurmarkt 6,2% lager.",
@@ -4875,8 +5061,8 @@
               },
               "g2035": {
                 "waarde": 0.12470046082949307,
-                "laag": 0.12,
-                "hoog": 0.2,
+                "laag": 0.062350230414746535,
+                "hoog": 0.24940092165898614,
                 "bron": {
                   "id": "SCR-S-001",
                   "citaat": "Structureel liggen nettohuren in de gehele huurmarkt 6,2% lager.",
@@ -4887,12 +5073,13 @@
             "aannames": [
               "18% staat in de omvang van de maatregel. g op de totale woonlast = 0,18 x 451/651 = 0,125 bij corporatiehuurders, omdat de netto woonlast 451 van 651 euro is en de toeslag niet meestijgt.",
               "Band van g 0,12 tot 0,20 dekt een andere huurquote en de onzekerheid of 18% de brutohuur of de nettohuur is.",
-              "De lokale dichtheid is een benadering: 40 x g / (1+g) is ongeveer 4 tot 7 procentpunt quote. Dat past nog in de band tussen 25% en 40%, maar de dichtheid is daar niet constant. De hoeken van de band zijn daarom breed."
+              "De lokale dichtheid is een benadering: 40 x g / (1+g) is ongeveer 4 tot 7 procentpunt quote. Dat past nog in de band tussen 25% en 40%, maar de dichtheid is daar niet constant. De hoeken van de band zijn daarom breed.",
+              "Band van g verbreed tot de helft en het dubbele, omdat 18 procent en 451/651 niet letterlijk deze heffing meten."
             ],
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Het instrument zet de structurele huren in het niet-commerciële segment circa 18% hoger dan het basispad en rekent de heffing volledig door, zonder extra huurtoeslag. CPB-optie H11 is het omgekeerde (heffing afschaffen, nettohuren 6,2% lager) en is niet als vervanging van de 18% gebruikt.",
+          "toelichting": "Het instrument zet de structurele huren in het niet-commerciële segment circa 18% hoger dan het basispad en rekent de heffing volledig door, zonder extra huurtoeslag. CPB-optie H11 is het omgekeerde (heffing afschaffen, nettohuren 6,2% lager) en is niet als vervanging van de 18% gebruikt. Aanname: 18 procent staat in de omvang van de maatregel, niet in de geciteerde CPB-zin over 6,2 procent. g gebruikt de woonlast van corporatiehuurders. De band van g is verbreed tot de helft en het dubbele van het centrum.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -5088,13 +5275,13 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Dekking van 1,4 miljard euro derving via generieke lasten.",
+          "toelichting": "Dekking van 1,4 miljard euro derving via generieke lasten. Dekking (b): hetzelfde beslag van 1400 miljoen euro per jaar kan ook via generieke uitgavenverlaging landen, niet alleen via lastenverzwaring naar draagkracht.",
           "bronnen": []
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1400 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
@@ -5105,31 +5292,31 @@
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1400 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1400 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 1400 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Geen direct woonlasteffect. Dekking (a), lastenverzwaring naar draagkracht van 1400 miljoen euro per jaar, raakt ook natuurlijke personen met huurwoningen. Dekking (b) kan daarnaast collectieve voorzieningen raken. Het teken hoort bij variant (a).",
           "bronnen": []
         }
       ],
       "inkomenseffecten": {
-        "laag": "0",
+        "laag": "-",
         "midden": "+",
         "hoog": "-"
       },
@@ -5139,6 +5326,27 @@
           "effect": "Btw-voordeel. Begrotingslast 1,4 miljard euro per jaar.",
           "landtBij": [
             "huur-zonder-huurtoeslag",
+            "eigenaar-bewoner"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 1400 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 1400 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
             "eigenaar-bewoner"
           ],
           "bronnen": []
@@ -5364,7 +5572,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Dekking van circa 140 miljoen euro derving.",
+          "toelichting": "Dekking van circa 140 miljoen euro derving. Naast lastenverzwaring naar draagkracht geldt dekking (b): generieke uitgavenverlaging van hetzelfde beslag. Per persoon blijft dat beperkt, daarom blijven groepen zonder direct effect op 0.",
           "bronnen": []
         },
         {
@@ -5415,6 +5623,27 @@
           "effect": "1 procentpunt lagere overdrachtsbelasting. Derving circa 140 miljoen euro per jaar.",
           "landtBij": [
             "particuliere-verhuurders"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 140 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 140 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -5473,6 +5702,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.67,
             "laag": -3.83,
@@ -5498,9 +5728,9 @@
                 }
               },
               "dichtheid": {
-                "waarde": 1.0,
+                "waarde": 1,
                 "laag": 0.65,
-                "hoog": 2.0,
+                "hoog": 2,
                 "bron": {
                   "id": "SCR-S-002",
                   "citaat": "13.1",
@@ -5536,7 +5766,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Het jaarlijkse maximum is het minimum van cao-loonstijging en inflatie, zonder opslag van 0,5 procentpunt in de sociale sector en zonder 1 procentpunt in midden en vrij. De huur loopt daardoor achter op een pad met die opslagen.",
+          "toelichting": "Het jaarlijkse maximum is het minimum van cao-loonstijging en inflatie, zonder opslag van 0,5 procentpunt in de sociale sector en zonder 1 procentpunt in midden en vrij. De huur loopt daardoor achter op een pad met die opslagen. Aanname: de cumulatieve g is geen brongetal. De geciteerde 1,3 procent hoort bij een ander instrument en is niet ingevuld. De band is breed.",
           "bronnen": [
             {
               "id": "SCR-S-006",
@@ -5559,6 +5789,7 @@
           "subdoel": "overbelasting-huur-marktprijs",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -0.84,
             "laag": -4.59,
@@ -5585,7 +5816,7 @@
               },
               "dichtheid": {
                 "waarde": 1.44,
-                "laag": 1.0,
+                "laag": 1,
                 "hoog": 2.2,
                 "bron": {
                   "id": "SCR-S-002",
@@ -5620,7 +5851,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Ook midden en vrij vallen onder het lagere maximum. De indicator daalt als het maximum bindt.",
+          "toelichting": "Ook midden en vrij vallen onder het lagere maximum. De indicator daalt als het maximum bindt. Aanname: de cumulatieve g is geen brongetal. De geciteerde 1,3 procent hoort bij een ander instrument en is niet ingevuld. De band is breed.",
           "bronnen": [
             {
               "id": "SCR-S-002",
@@ -5907,6 +6138,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": 3.68,
             "laag": 0.85,
@@ -5914,7 +6146,7 @@
           },
           "2035": {
             "waarde": 1.16,
-            "laag": 0.0,
+            "laag": 0,
             "hoog": 4.71
           },
           "klasse": "groot",
@@ -5933,7 +6165,7 @@
               },
               "dichtheid": {
                 "waarde": 2.97,
-                "laag": 2.0,
+                "laag": 2,
                 "hoog": 3.2,
                 "bron": {
                   "id": "SCR-S-002",
@@ -5953,7 +6185,7 @@
               },
               "g2035": {
                 "waarde": 0.02,
-                "laag": 0.0,
+                "laag": 0,
                 "hoog": 0.06,
                 "bron": {
                   "id": "SCR-S-003",
@@ -5969,7 +6201,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "De drie huurgrenzen in de toeslag worden tijdelijk niet geïndexeerd. Het begrotingsbedrag van -1.000 miljoen euro geldt voor 2030. Of de achterstand in 2035 blijft, is niet vastgelegd.",
+          "toelichting": "De drie huurgrenzen in de toeslag worden tijdelijk niet geïndexeerd. Het begrotingsbedrag van -1.000 miljoen euro geldt voor 2030. Of de achterstand in 2035 blijft, is niet vastgelegd. Aanname: 43 euro per maand is geschaald uit 1.000 en 300 miljoen. g in 2035 is een aanname over inhalen of voortzetten.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -6309,7 +6541,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "De subsidie van 100 miljoen euro per jaar wordt generiek gedekt zolang zij loopt.",
+          "toelichting": "De subsidie van 100 miljoen euro per jaar wordt generiek gedekt zolang zij loopt. Naast lastenverzwaring naar draagkracht geldt dekking (b): generieke uitgavenverlaging van hetzelfde beslag. Per persoon blijft dat beperkt, daarom blijven groepen zonder direct effect op 0.",
           "bronnen": []
         },
         {
@@ -6360,6 +6592,27 @@
           "effect": "Subsidie voor de onrendabele top, 100 miljoen euro per jaar in 2029-2033.",
           "landtBij": [
             "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 100 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 100 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -6418,24 +6671,25 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
-            "waarde": 12.0,
-            "laag": 6.0,
-            "hoog": 20.0
+            "waarde": 12,
+            "laag": 6,
+            "hoog": 20
           },
           "2035": {
-            "waarde": 12.0,
-            "laag": 6.0,
-            "hoog": 20.0
+            "waarde": 12,
+            "laag": 6,
+            "hoog": 20
           },
           "klasse": "groot",
           "richting": "negatief",
           "afleiding": {
             "variabelen": {
               "delta2030": {
-                "waarde": 12.0,
-                "laag": 6.0,
-                "hoog": 20.0,
+                "waarde": 12,
+                "laag": 6,
+                "hoog": 20,
                 "bron": {
                   "id": "SCR-S-001",
                   "citaat": "Door de maatregel stijgen nettohuren in de gehele huurmarkt gemiddeld met 1,3% in 2025 en met 2,6%",
@@ -6443,9 +6697,9 @@
                 }
               },
               "delta2035": {
-                "waarde": 12.0,
-                "laag": 6.0,
-                "hoog": 20.0,
+                "waarde": 12,
+                "laag": 6,
+                "hoog": 20,
                 "bron": {
                   "id": "SCR-S-001",
                   "citaat": "Door de maatregel stijgen nettohuren in de gehele huurmarkt gemiddeld met 1,3% in 2025 en met 2,6%",
@@ -6462,7 +6716,7 @@
             "formule2030": "delta2030",
             "formule2035": "delta2035"
           },
-          "toelichting": "Volledige afschaffing. Het sjabloon noemt circa 1,6 miljoen ontvangers en uitgaven van 6,7 miljard euro in 2027 tot 7,6 miljard in 2031. CPB-optie H1 verlaagt alleen de vergoedingspercentages met 35% en ziet de nettohuur in de hele huurmarkt structureel met 2,6% stijgen bij 1,5 miljard euro opbrengst. Lineair doortrekken naar volledige afschaffing overschat de precisie. De band gebruikt de Eurostat-verdeling.",
+          "toelichting": "Volledige afschaffing. Het sjabloon noemt circa 1,6 miljoen ontvangers en uitgaven van 6,7 miljard euro in 2027 tot 7,6 miljard in 2031. CPB-optie H1 verlaagt alleen de vergoedingspercentages met 35% en ziet de nettohuur in de hele huurmarkt structureel met 2,6% stijgen bij 1,5 miljard euro opbrengst. Lineair doortrekken naar volledige afschaffing overschat de precisie. De band gebruikt de Eurostat-verdeling. Aanname: +12 procentpunt is geen gemeten effect. De geciteerde 1,3 procent is een andere maatregel. De band 6 tot 20 dekt het ontbreken van een dichtheid voor alleen toeslagontvangers.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -6666,6 +6920,7 @@
           "subdoel": "overbelasting-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
+          "aanname": true,
           "2030": {
             "waarde": -1.15,
             "laag": -5.87,
@@ -6691,9 +6946,9 @@
                 }
               },
               "dichtheid": {
-                "waarde": 1.0,
+                "waarde": 1,
                 "laag": 0.65,
-                "hoog": 2.0,
+                "hoog": 2,
                 "bron": {
                   "id": "SCR-S-002",
                   "citaat": "13.1",
@@ -6728,7 +6983,7 @@
             "formule2030": "aandeel * dichtheid * 40 * g2030 / (1 + g2030)",
             "formule2035": "aandeel * dichtheid * 40 * g2035 / (1 + g2035)"
           },
-          "toelichting": "Hogere subsidiebedragen en een vangnet bij inkomensdaling. Extra begrotingslast 900 miljoen euro per jaar. De subsidie hangt af van het inkomen van twee jaar eerder.",
+          "toelichting": "Hogere subsidiebedragen en een vangnet bij inkomensdaling. Extra begrotingslast 900 miljoen euro per jaar. De subsidie hangt af van het inkomen van twee jaar eerder. Aanname: 39 euro per maand is geschaald uit 900 en 300 miljoen en gelijk verdeeld over het toeslagbestand. De vertraging van twee jaar zit niet in het centrum, wel in de band.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -6771,7 +7026,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Dekking van 900 miljoen euro via generieke lasten.",
+          "toelichting": "Dekking van 900 miljoen euro via generieke lasten. Dekking (b): hetzelfde beslag van 900 miljoen euro per jaar kan ook via generieke uitgavenverlaging landen, niet alleen via lastenverzwaring naar draagkracht.",
           "bronnen": []
         },
         {
@@ -6782,38 +7037,38 @@
         },
         {
           "groep": "huur-zonder-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Geen direct woonlastvoordeel. Dekking (a), lastenverzwaring naar draagkracht van 900 miljoen euro per jaar, raakt ook deze groep. Dekking (b), uitgavenverlaging, kan dat ook. Het teken hoort bij de dekking.",
           "bronnen": []
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 900 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 900 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Direct woonlasteffect ontbreekt of is nul. Dekking (b), generieke uitgavenverlaging van 900 miljoen euro per jaar, kan deze groep raken omdat niet vastligt welke posten dalen. Dekking (a), lastenverzwaring naar draagkracht, treft deze groep minder. Het teken hoort bij variant (b).",
           "bronnen": []
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen direct effect op deze groep: het instrument raakt hun woonlast of contract niet.",
+          "score": "-",
+          "toelichting": "Geen direct woonlasteffect. Dekking (a), lastenverzwaring naar draagkracht van 900 miljoen euro per jaar, raakt ook natuurlijke personen met huurwoningen. Dekking (b) kan daarnaast collectieve voorzieningen raken. Het teken hoort bij variant (a).",
           "bronnen": []
         }
       ],
       "inkomenseffecten": {
         "laag": "+",
-        "midden": "0",
+        "midden": "-",
         "hoog": "-"
       },
       "incidentie": [
@@ -6822,6 +7077,27 @@
           "effect": "Extra uitgave 900 miljoen euro per jaar. Uitvoeringskosten niet apart geraamd.",
           "landtBij": [
             "huur-met-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (a), methodiek 4.4: generieke lastenverzwaring naar draagkracht voor een begrotingsbeslag van 900 miljoen euro per jaar zonder eigen dekking. Overdracht, geen maatschappelijke kost.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": []
+        },
+        {
+          "organisatie": "rijksbegroting",
+          "effect": "Dekking (b), methodiek 4.4: generieke uitgavenverlaging voor hetzelfde beslag van 900 miljoen euro per jaar. Welke posten dalen is niet vastgelegd. De last landt bij gebruikers van collectieve voorzieningen.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "institutioneel",
+            "dak-en-thuisloos",
+            "overig-particulier",
+            "eigenaar-bewoner"
           ],
           "bronnen": []
         }
@@ -7144,12 +7420,17 @@
           "soort": "indicatief",
           "klasse": null,
           "richting": "?",
-          "toelichting": "De spiegelzin over solidariteit en het recht op wonen verandert het instrument niet: het gaat om toestaan van contracten van 5 jaar. De evaluatie van de Wet doorstroming huurmarkt zegt dat een causaal verband tussen tijdelijke contracten en het aanbod niet is aangetoond. Geen richting voor de overbelasting. Gezocht in die evaluatie en in CPB Kansrijk woonbeleid update 2020. Geen elasticiteit voor een contractduur van 5 jaar.",
+          "toelichting": "De spiegelzin over solidariteit en het recht op wonen verandert het instrument niet: het gaat om toestaan van contracten van 5 jaar. De evaluatie van de Wet doorstroming huurmarkt zegt dat een causaal verband tussen tijdelijke contracten en het aanbod niet is aangetoond. Geen richting voor de overbelasting. Gezocht in die evaluatie en in CPB Kansrijk woonbeleid update 2020. Geen elasticiteit voor een contractduur van 5 jaar. IBO-fiche A2 (p. 33) maakt uitzonderingen voor tijdelijke contracten, zoals contracten voor studenten, overbodig als langjarige tijdelijke contracten algemeen worden toegestaan. S12 en S40 staan daarom als conflict, niet als overlap. Een causaal effect op het aanbod is in paragraaf 4.1 niet aangetoond. De band van dat kanaal loopt door nul.",
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
+            },
+            {
+              "id": "SCR-S-009",
+              "citaat": "Door deze wijziging zijn de uitzonderingen op de Wet vaste huurcontracten niet meer nodig.",
+              "vindplaats": "Fichebundel IBO huursector, beleidsoptie A2 Langjarige tijdelijk contracten, p. 33, omschrijving en rationale"
             }
           ]
         },
@@ -7159,29 +7440,31 @@
           "soort": "indicatief",
           "klasse": null,
           "richting": "?",
-          "toelichting": "Zelfde lacune. Tijdelijke contracten kunnen de aanvangshuur bij elke nieuwe verhuring opnieuw zetten, of juist aanbod toevoegen. De evaluatie laat beide open.",
+          "toelichting": "Zelfde lacune. Tijdelijke contracten kunnen de aanvangshuur bij elke nieuwe verhuring opnieuw zetten, of juist aanbod toevoegen. De evaluatie laat beide open. IBO-fiche A2 (p. 33) maakt uitzonderingen voor tijdelijke contracten, zoals contracten voor studenten, overbodig als langjarige tijdelijke contracten algemeen worden toegestaan. S12 en S40 staan daarom als conflict, niet als overlap. Een causaal effect op het aanbod is in paragraaf 4.1 niet aangetoond. De band van dat kanaal loopt door nul.",
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
+            },
+            {
+              "id": "SCR-S-009",
+              "citaat": "Door deze wijziging zijn de uitzonderingen op de Wet vaste huurcontracten niet meer nodig.",
+              "vindplaats": "Fichebundel IBO huursector, beleidsoptie A2 Langjarige tijdelijk contracten, p. 33, omschrijving en rationale"
             }
           ]
         }
       ],
       "overlapMet": [
         {
-          "maatregel": "S12",
-          "subdoel": "overbelasting-huur-marktprijs",
-          "factor": 0.3
-        },
-        {
           "maatregel": "S22",
           "subdoel": "overbelasting-huur-marktprijs",
           "factor": 0.4
         }
       ],
-      "conflicteertMet": [],
+      "conflicteertMet": [
+        "S12"
+      ],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -7202,8 +7485,8 @@
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
             }
           ]
         },
@@ -7220,8 +7503,8 @@
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
             }
           ]
         },
@@ -7238,8 +7521,8 @@
           "bronnen": [
             {
               "id": "SCR-S-008",
-              "citaat": "beschikbare data niet worden aangetoond.",
-              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf over aanbod WoON"
+              "citaat": "Een causaal verband met maatregelen van de Wet Doorstroming huurmarkt 2015 kan echter op basis van de beschikbare data niet worden aangetoond.",
+              "vindplaats": "Evaluatie Wet doorstroming huurmarkt 2015, paragraaf 4.1 Effecten op het woningaanbod"
             }
           ]
         }
@@ -7264,7 +7547,7 @@
         {
           "uitkomstdoel": "D4",
           "score": 0,
-          "toelichting": "De evaluatie noemt een hoger aanbod in WoON, maar schrijft dat een causaal verband met tijdelijke contracten niet is aangetoond. Score 0, geen plus vanwege de spiegeltekst over toegang."
+          "toelichting": "Paragraaf 4.1 van de evaluatie: het aanbod in WoON nam toe, maar een causaal verband met de Wet doorstroming huurmarkt is niet aangetoond. De band van een aanbodeffect loopt door nul. Score 0."
         },
         {
           "uitkomstdoel": "D7",
@@ -7320,8 +7603,8 @@
           "bronnen": [
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             }
           ]
         },
@@ -7469,8 +7752,8 @@
           "bronnen": [
             {
               "id": "SCR-S-005",
-              "citaat": "-18,5%",
-              "vindplaats": "zelfde rapport, tabel 3.2, rij Middenhuur, kolom Afname in %"
+              "citaat": "Middenhuur -€ 234 -18,5%",
+              "vindplaats": "EIB, Betaalbaar wonen in Nederland, april 2025, tabel 3.2. pdftotext zet eerst de rijen Sociale huur en Middenhuur, daarna de eurobedragen en daarna de percentages. -19,0% hoort bij sociale huur, -18,5% bij middenhuur."
             }
           ]
         },
@@ -7624,12 +7907,12 @@
     {
       "id": "KL-SCR-S-003",
       "maatregel": "S08",
-      "omschrijving": "Het schaarste-effect op de resterende vrije huur bij regulering is door EIB niet in een percentage huur uitgedrukt. De band van S08 is daarom breed."
+      "omschrijving": "De omkering van de huurdaling van 18,5 procent is 22,7 procent. De woonlasten 968 en 1186 euro gelden voor alle niet-corporatiehuur, niet voor de getroffen middenhuur. Het schaarste-effect op de resterende vrije huur is niet in euro gemeten. Het effect is daarom een aanname met een brede band."
     },
     {
       "id": "KL-SCR-S-004",
       "maatregel": "S12",
-      "omschrijving": "Geen causaal effect van tijdelijke studentencontracten op huur of aanbod."
+      "omschrijving": "Geen causaal effect van tijdelijke contracten op huur of aanbod (evaluatie paragraaf 4.1). IBO-fiche A2 maakt een studentenuitzondering overbodig zodra algemene langjarige tijdelijke contracten (S40) gelden. S12 en S40 conflicteren."
     },
     {
       "id": "KL-SCR-S-005",
@@ -7654,7 +7937,7 @@
     {
       "id": "KL-SCR-S-009",
       "maatregel": "S40",
-      "omschrijving": "De evaluatie van de Wet doorstroming huurmarkt toont geen causaal verband tussen tijdelijke contracten en het aanbod. Geen bron voor een contractduur van 5 jaar."
+      "omschrijving": "De evaluatie paragraaf 4.1 toont geen causaal verband tussen tijdelijke contracten en het aanbod. De band van dat neveneffect loopt door nul. Geen bron voor het procentuele huureffect van een contractduur van 5 jaar. S40 maakt S12 overbodig (IBO-fiche A2, p. 33)."
     },
     {
       "id": "KL-SCR-S-010",
@@ -7690,6 +7973,16 @@
       "id": "KL-SCR-S-016",
       "maatregel": "S39",
       "omschrijving": "Onbekend of huishoudens die door de vermogenstoets geen sociale woning krijgen, de marktprijsindicator verhogen."
+    },
+    {
+      "id": "KL-SCR-S-018",
+      "maatregel": "alle",
+      "omschrijving": "De contextindicatoren overbelasting-huur-gereduceerd, toegang-huurwoning en regulering-huurprijs krijgen geen aparte indicatorwaarde. gereduceerd overlapt voor meer dan de helft met overbelasting-lage-inkomens (H11.33). toegang-huurwoning heeft geen schaal; het niet al gemeten deel staat bij neveneffect D4. regulering-huurprijs heeft een omstreden richting (H11.14); D5 staat in de vrijheidscheck. Het kostensubdoel vult het rekenmodel uit het veld kosten. Een expliciete 0 zou een afwezig effect veinzen waar dat niet is vastgesteld. De twee meetellende indicatoren hebben bij elke maatregel een effect."
+    },
+    {
+      "id": "KL-SCR-S-019",
+      "maatregel": "S01 S02 S03 S14 S16 S19 S22 S28 S30 S35 S37",
+      "omschrijving": "Deze maatregelen hebben een begrotingsbeslag zonder eigen dekking. Beide standaarddekkingen staan in incidentie en, waar het bedrag groot genoeg is, in de groepsscore. Het inkomensveld kan maar één teken. Waar de doelgroep voordeel heeft, blijft dat teken staan. Waar een groep alleen betaalt, staat het teken van de variant die die groep het zwaarst raakt."
     }
   ]
 }

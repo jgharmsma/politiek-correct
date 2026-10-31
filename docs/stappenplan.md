@@ -58,10 +58,10 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 |---|---|---|---|
 | Wonen | **pilot betaalbaarheid-huur goedgekeurd** (ronde 3); andere vier subthema's niet gepubliceerd in kaderversie 1 | kaderversie 2: task_73bbd0707b | kaderversie 2 voor de pilot loopt: toegangsindicator en groep particuliere verhuurders (zie Volgende stappen) |
 | Bestaanszekerheid | **goedgekeurd** (ronde 2): minimuminkomen-armoede, schulden, aow-ouderen; toeslagen en arbeidsongeschiktheid nog concept | task_594879d66d | score Nu: 92, 97, 77; volgende: inventaris per goedgekeurd subthema |
-| Economie | herstelronde 1 van 2 | task_66e112b19d | idem |
-| Zorg | herstelronde 1 van 2 | task_dc0b012de4 | idem |
-| Onderwijs | herstelronde 1 van 2 | task_208542b8da | idem |
-| Klimaat en energie | herstelronde 1 van 2 | task_be99804ec6 | idem |
+| Economie | herstelronde 1 klaar en samengevoegd, bronscript 70/70 | task_66e112b19d | toetsronde 2 loopt |
+| Zorg | herstelronde 1 klaar en samengevoegd, bronscript 76/76 | task_dc0b012de4 | toetsronde 2 loopt |
+| Onderwijs | herstelronde 1 klaar en samengevoegd, bronscript 98/98 | task_208542b8da | toetsronde 2 loopt |
+| Klimaat en energie | herstelronde 1 klaar en samengevoegd, bronscript 54/54 | task_be99804ec6 | toetsronde 2 loopt |
 | Landbouw en natuur | herstelronde 1 van 2 | task_de7559b144 | idem |
 
 Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doorstuur.log`). Moet je later een wachtrij opnieuw indienen: `scripts/runner.sh doorstuur <bestand>` op de achtergrond; die lus stopt als de sessie stopt.

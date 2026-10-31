@@ -993,14 +993,14 @@
     },
     {
       "id": "woningbouw-aanbod",
-      "naam": "Woningbouw, aanbod en ruimte",
-      "status": "niet-gepubliceerd",
+      "naam": "Woningbouw en aanbod",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "woningtekort",
           "rol": "doel",
-          "omschrijving": "Het aantal woningen sluit aan bij het aantal huishoudens dat een woning zoekt",
-          "indicator": "Statistisch woningtekort (ABF Primos) als % van de woningvoorraad",
+          "omschrijving": "Huishoudens die een zelfstandige woning zoeken, kunnen die vinden",
+          "indicator": "Statistisch woningtekort (ABF Primos) als percentage van de woningvoorraad",
           "eenheid": "% van de woningvoorraad",
           "bereik": {
             "min": 0,
@@ -1008,56 +1008,56 @@
           },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "parlement",
+            "soort": "consensus",
             "bron": {
-              "id": "WON-012",
-              "citaat": "Nederland kampt met een groot woningtekort.",
-              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1 Aanleiding en doel"
+              "id": "WON-602",
+              "citaat": "Momenteel hanteert de Rijksoverheid het streven om het tekort in te lopen tot 2%.",
+              "vindplaats": "Primos-prognose 2026, par. 3.5.2"
             },
             "aanvullend": [
               {
-                "id": "WON-014",
-                "citaat": "Hierbij houden we vast aan het doel van het realiseren van 100.000",
-                "vindplaats": "Kamerstuk 32847, nr. 1493, pdf-pagina 3"
+                "id": "WON-601",
+                "citaat": "Een woningtekort van 4,6 procent in 2026 betekent dat er nog veel werk te doen is om op een woningtekort van twee procent te komen.",
+                "vindplaats": "Kamerstuk 32847, nr. 1493"
               },
               {
-                "id": "WON-013",
+                "id": "WON-619",
+                "citaat": "Bevordering van voldoende woongelegenheid is voorwerp van zorg der overheid.",
+                "vindplaats": "Grondwet, artikel 22 lid 2"
+              },
+              {
+                "id": "WON-623",
+                "citaat": "beschikbaarheid (aanbod, volume) en kwaliteit van de woning",
+                "vindplaats": "CPB en PBL, Kansrijk woonbeleid, 2016. Beschrijft het staande doel, geen actueel tekortcijfer."
+              },
+              {
+                "id": "WON-602",
                 "citaat": "het een politieke afweging is welk tekortpercentage acceptabel wordt gevonden",
-                "vindplaats": "Primos-prognose 2026, paragraaf 3.5"
+                "vindplaats": "Primos-prognose 2026, par. 3.5.2"
               }
             ],
-            "toelichting": "ABF noemt welk tekortpercentage acceptabel is zelf een politieke afweging (WON-013). Het kabinetsdoel van 2% geldt in elke woondealregio, niet als landelijk gemiddelde (WON-014). Onder 2% noemt de kamerbrief risico's op leegstand (WON-014, voetnoot 2). 'Lager is beter' is daarmee niet onbeperkt. H11.22: na de laatste meetwijziging (2025) resteren twee meetjaren met dezelfde definitie. Dat is minder dan 10. De schaal is daarom null en dit subdoel telt niet mee. Het doel van 2% blijft als markering staan, zonder schaal om het op te zetten."
+            "toelichting": "Lager dan het huidige tekort, tot het door het kabinet genoemde niveau van 2%, wordt gedragen door de kamerbrief en door Primos als beschrijving van het rijksstreven. De Grondwet noemt voldoende woongelegenheid, niet dit percentage, dus soort is niet wet (H11.25). De brief is een kabinetsstuk, geen parlementsbesluit, dus soort is niet parlement. Onder 2% noemen Primos en de voetnoot bij de brief risico's op leegstand. Lager-beter is daarmee niet onbeperkt. Het rekenmodel scoort een lager getal toch als beter; de markering van 2% laat die grens zien."
           },
           "huidig": {
             "waarde": 4.6,
             "jaar": 2026,
             "bron": {
-              "id": "WON-013",
+              "id": "WON-602",
               "citaat": "4,6% van de woningvoorraad geraamd",
-              "vindplaats": "Primos-prognose 2026, Samenvatting, p. 5; ook tabel 3.2"
+              "vindplaats": "Primos-prognose 2026, samenvatting"
             }
           },
           "schaal": null,
           "schaalAlternatief": null,
-          "schaalToelichting": {
-            "id": "WON-013",
-            "citaat": "Woningtekort: % van de woningvoorraad",
-            "vindplaats": "Primos-prognose 2026, tabel 3.2. Hele reeks 2018-2026: 3,4 / 3,8 / 4,2 / 3,5 / 3,9 / 4,8 / 4,9 / 4,8 / 4,6. Voetnoot bij de leegstand: meetwijziging in 2023 en extra bron vanaf 2025. H11.22: een Nederlandse schaal vraagt minstens 10 meetjaren met dezelfde definitie. Na de laatste meetwijziging (2025) resteren 2025 (4,8) en 2026 (4,6). De langste homogene stukken ervoor zijn ook korter dan 10 jaar. Schaal null, geen percentielen. Het subdoel telt niet mee (KL-WON-006)."
-          },
-          "schaalBronAanvullend": {
-            "id": "WON-013",
-            "citaat": "In 2023 sterk verbeterd als gevolg van een betere koppeling tussen woningen en energieverbruiksmetingen. Sinds 2025 wordt de CBS Leegstandsmonitor als extra bron ingezet.",
-            "vindplaats": "Primos-prognose 2026, tabel 3.2, voetnoot bij beschikbare leegstand"
-          },
           "politiekDoel": {
-            "waarde": 2.0,
+            "waarde": 2,
             "soort": "kabinet",
             "bron": {
-              "id": "WON-014",
-              "citaat": "uitgangspunt het terugdringen van het woningtekort naar 2 procent in elke woondealregio",
-              "vindplaats": "Kamerstuk 32847, nr. 1493, pdf-pagina 3 (herijking woondeals 2027-2036). Het doel geldt per woondealregio, niet als landelijk gemiddelde."
+              "id": "WON-601",
+              "citaat": "2 procent in elke woondealregio",
+              "vindplaats": "Kamerstuk 32847, nr. 1493. Daarnaast noemt dezelfde brief een landelijk evenwichtig niveau van twee procent in de loop van 2034 bij 100.000 woningen per jaar."
             },
-            "toelichting": "2% in elke woondealregio. De indicator is het landelijke tekortpercentage. De populatie van het doel en die van de indicator vallen dus niet samen."
+            "toelichting": "Twee populaties. De herijking neemt 2% in elke woondealregio als uitgangspunt. De brief noemt daarnaast 2% als landelijk evenwichtig niveau, voorwaardelijk aan 100.000 woningen per jaar, in de loop van 2034. De indicator is het landelijke percentage. Die populaties vallen niet samen."
           },
           "basislijn": {
             "2030": {
@@ -1071,40 +1071,146 @@
               "hoog": 4.6
             },
             "methode": "prognose",
-            "reeksbreuk": {
-              "jaar": 2025,
-              "eerdereBreuk": 2023,
-              "meetjarenNaBreuk": 2,
-              "regel": "methodiek H11.12 en H11.16"
-            },
             "bron": {
-              "id": "WON-013",
-              "citaat": "Verwacht wordt dat het tekort in 2031 tot 315.000 is teruggelopen, hetgeen dan 3,6% van de",
-              "vindplaats": "Primos-prognose 2026, par. 3.5.4; samenvatting: 3,6% in 2031 en 1,9% in 2041. 2030 en 2035 lineair geïnterpoleerd tussen 2026 (4,6%), 2031 (3,6%) en 2041 (1,9%): 3,8 en 2,9. Dit midden is de officiële prognose (methodiek 4.3), niet een trend over de gebroken reeks. Na de meetwijziging van 2025 resteren twee meetjaren, minder dan vijf. H11.12 zou voor een trendbasislijn dan 'geen verandering' geven (4,6). Die waarde is de bovenkant van de band: Primos noemt de productieveronderstelling mogelijk te optimistisch, dus de band ligt eenzijdig naar een hoger tekort. Er is geen gepubliceerd scenario onder de prognose; laag is gelijk aan het midden."
+              "id": "WON-602",
+              "citaat": "3,6% van de",
+              "vindplaats": "Primos-prognose 2026, par. 3.5.4: 3,6% in 2031. 2041: 1,9% van de voorraad. 2030 en 2035 zijn lineair geïnterpoleerd: 3,8 en 2,9. Zie kader-subthema.md."
             },
             "aanvullend": [
               {
-                "id": "WON-013",
-                "citaat": "Mogelijk is deze veronderstelling te optimistisch.",
-                "vindplaats": "Primos-prognose 2026, Samenvatting"
+                "id": "WON-602",
+                "citaat": "1,9% van de voorraad",
+                "vindplaats": "Primos-prognose 2026, par. 3.5.4"
               },
               {
-                "id": "WON-013",
-                "citaat": "Mogelijk wordt er hierdoor een te optimistisch beeld geschetst.",
-                "vindplaats": "Primos-prognose 2026, par. 3.3 Nationale woningbouwprognose"
+                "id": "WON-602",
+                "citaat": "Mogelijk is deze veronderstelling te optimistisch.",
+                "vindplaats": "Primos-prognose 2026, samenvatting"
+              },
+              {
+                "id": "WON-602",
+                "citaat": "daalt het tekort in de loop van 2039 tot 2%",
+                "vindplaats": "Primos-prognose 2026, par. 3.6. De centrale prognose haalt 2% niet in 2034."
               }
             ]
           },
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "H11.20: alleen D4. Het tekortpercentage meet of er woningen genoeg zijn voor huishoudens die een woning zoeken, niet het inkomen of de lasten (D1). Twee meetwijzigingen in de leegstand die het tekortpercentage voedt (WON-013, tabel 3.2): in 2023 een betere koppeling tussen woningen en energieverbruiksmetingen (sprong van 3,9% in 2022 naar 4,8% in 2023, tegelijk daalt de beschikbare leegstand van 90.000 naar 47.000), en vanaf 2025 de CBS Leegstandsmonitor als extra bron. H11.16: een meetwijziging is een reeksbreuk. H11.22: minder dan 10 meetjaren met dezelfde definitie, dus schaal null. Dit subdoel telt niet mee in de score. De basislijn blijft de Primos-prognose (methodiek 4.3), niet een trend die op het gemeten bereik 4,6-4,8 wordt afgekapt. H11.23 begrenst trends. Een officiële prognose is geen doorgerekende trend. Het fysieke bereik 0-100 bindt de prognose 3,8 en 2,9 niet. Het kabinetsdoel van 2% geldt per woondealregio. H11.26: na 2025 resteren twee metingen. Ook 2018-2026 is geen 10 metingen met dezelfde definitie. H11.28: Primos publiceert 3,6% in 2031 en 1,9% in 2041. De prognose stopt niet voor 2035. 2030 en 2035 zijn lineair geïnterpoleerd tussen de gepubliceerde prognosejaren. methode blijft prognose, niet prognose+trend. H11.23 begrenst trends. Deze officiële prognose wordt niet afgekapt op het gemeten bereik 4,6-4,8. De waarden 3,8 en 2,9 liggen binnen het fysieke bereik 0-100."
+          "toelichting": "H11.20: alleen D4. Het percentage meet of er woningen genoeg zijn voor huishoudens die een zelfstandige woning zoeken, niet het inkomen. H11.21: dit is het toegangssubdoel. Het telt niet mee, want de schaal is null. H11.6: het toegangseffect is daardoor nog niet via een meetellend subdoel gemeten. Meetwijzigingen in de leegstand die het tekort voedt: 2023 en vanaf 2025 (WON-602, tabel 3.2). De methode zelf bestaat pas sinds 2018. Na 2025 resteren twee ramingsjaren, 2025 en 2026. H11.22 en H11.26: minder dan 10 metingen met dezelfde definitie, geen EU-27-reeks van dit percentage gevonden. Schaal null. KL-WON-601. De basislijn is de Primos-prognose, niet een trend (methodiek 4.3, H11.35). 2% in 2034 hoort bij een productiescenario van 100.000 per jaar, niet bij het middenpad. Dat middenpad komt volgens Primos in de loop van 2039 op 2% en in 2041 op 1,9%. Hoog in de band is 4,6: geen daling ten opzichte van 2026. Een gepubliceerde band onder of boven de puntraming ontbreekt (KL-WON-604). Primos schrijft dat de productieveronderstelling te optimistisch kan zijn en dat latente vraag onderschat kan zijn."
+        },
+        {
+          "id": "woningproductie",
+          "rol": "context",
+          "omschrijving": "Er worden voldoende woningen gerealiseerd om het tekort te kunnen verminderen",
+          "indicator": "Gerealiseerde woningen per jaar volgens de Primos-nieuwbouwdefinitie: nieuwbouw plus productie anderszins (transformatie, splitsing en andere toevoegingen uit de bestaande voorraad)",
+          "eenheid": "woningen per jaar",
+          "bereik": {
+            "min": 0,
+            "max": 8345000
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-602",
+              "citaat": "Het streven van de Rijksoverheid is om per jaar 100.000 woningen te realiseren, waarbij wordt uitgegaan van de nieuwbouwdefinitie volgens Primos",
+              "vindplaats": "Primos-prognose 2026, par. 3.1.1"
+            },
+            "toelichting": "Context volgens H11.24. Het aantal gerealiseerde woningen is het middel. De uitkomst is het woningtekort. Meer productie is niet onbeperkt beter: onder een tekort van 2% noemt de brief leegstandsrisico's. Daarom geen richting. De politieke markering van 100.000 blijft wel staan."
+          },
+          "huidig": {
+            "waarde": 79979,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-602",
+              "citaat": "De in 2025 gerealiseerde nieuwbouw bedraagt 79.979 woningen.",
+              "vindplaats": "Primos-prognose 2026, par. 3.3. Primos noemt dit nieuwbouw. Par. 3.1.1 zegt dat de Primos-definitie ook productie anderszins omvat."
+            },
+            "aanvullend": [
+              {
+                "id": "WON-604",
+                "citaat": "69189",
+                "vindplaats": "82235NED, Perioden=2025JJ00, Nieuwbouw_2. CBS-categorie nieuwbouw, smaller dan Primos."
+              },
+              {
+                "id": "WON-604",
+                "citaat": "79910",
+                "vindplaats": "82235NED, Perioden=2025JJ00, Woningbouw_5."
+              },
+              {
+                "id": "WON-604",
+                "citaat": "70428",
+                "vindplaats": "82235NED, Perioden=2025JJ00, SaldoVoorraad_8."
+              },
+              {
+                "id": "WON-605",
+                "citaat": "vanaf 2025 worden de cijfers gebaseerd op de statistiek",
+                "vindplaats": "TableInfos 82235NED. Nieuwe bron, H11.16."
+              },
+              {
+                "id": "WON-608",
+                "citaat": "7870",
+                "vindplaats": "86054NED, Nederland, 2024JJ00, Transformatie_6."
+              },
+              {
+                "id": "WON-609",
+                "citaat": "De cijfers van 2020 tot en met 2024 zijn nader voorlopig.",
+                "vindplaats": "TableInfos 86054NED."
+              }
+            ]
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": {
+            "waarde": 100000,
+            "soort": "kabinet",
+            "bron": {
+              "id": "WON-601",
+              "citaat": "Hierbij houden we vast aan het doel van het realiseren van 100.000 woningen per jaar",
+              "vindplaats": "Kamerstuk 32847, nr. 1493"
+            },
+            "toelichting": "De markering hoort bij de Primos-nieuwbouwdefinitie, niet bij de smallere CBS-categorie Nieuwbouw. CBS-nieuwbouw 2025 is 69.189 en CBS-woningbouw 79.910 (WON-604). Die drie getallen zijn niet gelijkgetrokken. KL-WON-602."
+          },
+          "basislijn": {
+            "2030": {
+              "waarde": 92400,
+              "laag": 92400,
+              "hoog": 92400
+            },
+            "2035": {
+              "waarde": 73900,
+              "laag": 73900,
+              "hoog": 73900
+            },
+            "methode": "prognose",
+            "bron": {
+              "id": "WON-602",
+              "citaat": "76.500 92.400 10.900",
+              "vindplaats": "Tabel 3.1, regel 2030. 92.400 is de kolom Nieuwbouw van Primos 2026. 2035: 73.900 in dezelfde kolom."
+            },
+            "aanvullend": [
+              {
+                "id": "WON-602",
+                "citaat": "73.900",
+                "vindplaats": "Tabel 3.1, regel 2035, kolom Nieuwbouw Primos 2026"
+              },
+              {
+                "id": "WON-602",
+                "citaat": "gemiddeld 89.400 woningen per jaar",
+                "vindplaats": "Primos-prognose 2026, par. 3.6. Het middenpad ligt onder 100.000."
+              }
+            ],
+            "toelichting": "Geen door ABF gepubliceerde band. Laag en hoog staan daarom gelijk aan het midden. Dat is geen claim van zekerheid (KL-WON-604). ABF schrijft dat het beeld te optimistisch kan zijn."
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "H11.24: context, telt niet mee. H11.20: een productieaantal meet niet direct de toegang, dus geen D4. H11.22: geen 10 jaarmetingen van precies deze Primos-definitie in een vergelijkbare reeks, en geen EU-27-schaal van dezelfde grootheid. CBS 82235NED heeft wel een lange reeks, maar vanaf 2025 is de bron de levensloopstatistiek (WON-605). Dat is een meetwijziging (H11.16). Na 2025 resteert een jaar. De schaal blijft null. De bovengrens van het bereik is de voorraad van 2026, 8.345 duizend woningen (tabel 3.2)."
         },
         {
           "id": "overbewoning-lage-inkomens",
           "rol": "verdeling",
-          "omschrijving": "Huishoudens met een laag inkomen wonen niet in een te kleine woning",
-          "indicator": "Overcrowding rate (te weinig kamers voor de huishoudenssamenstelling) van personen onder 60% van het mediane equivalente inkomen",
+          "omschrijving": "Mensen met een laag inkomen wonen niet in een te krappe woning",
+          "indicator": "Overcrowding rate van personen onder 60% van het mediane equivalente inkomen",
           "eenheid": "% van de personen onder 60% mediaan",
           "bereik": {
             "min": 0,
@@ -1114,23 +1220,24 @@
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": {
-              "id": "WON-004",
-              "citaat": "The Commission aims to promote policies that increase the supply of affordable housing, improve energy efficiency in buildings and support vulnerable populations such as low-income households and the homeless.",
-              "vindplaats": "Statistics Explained 'Living conditions in Europe - housing', sectie Context"
+              "id": "WON-621",
+              "citaat": "considers them as deprived if they live in a studio with bedroom not separated from the living room",
+              "vindplaats": "EU-SILC methodology, housing conditions, berekening overcrowding rate"
             },
             "aanvullend": [
               {
-                "id": "WON-018",
-                "citaat": "The overcrowding rate is defined as the percentage of the population living in an overcrowded household",
-                "vindplaats": "Glossary: Overcrowding rate"
+                "id": "WON-621",
+                "citaat": "The overcrowding rate describes the proportion of people living in an overcrowded dwelling",
+                "vindplaats": "EU-SILC methodology, housing conditions"
               }
-            ]
+            ],
+            "toelichting": "Eurostat behandelt overbewoning als deprivatie en als woningkwaliteit. Een wet of kabinetsnorm voor dit percentage is niet gevonden. Soort is consensus, niet wet (H11.25). De grens van 60% mediaan is niet het eerste kwintiel uit H11.18 (KL-WON-606)."
           },
           "huidig": {
             "waarde": 13.4,
             "jaar": 2025,
             "bron": {
-              "id": "WON-033",
+              "id": "WON-610",
               "citaat": "13.4",
               "vindplaats": "ilc_lvho05a, unit=PC, rskpovth=B_60, age=TOTAL, sex=T, geo=NL, time=2025"
             }
@@ -1141,9 +1248,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "WON-015",
+              "id": "WON-611",
               "citaat": "Overcrowding rate by age, sex and poverty status - total population",
-              "vindplaats": "P10/P25/P75/P90 berekend over de 27 lidstaten (EU-27), jaar 2025, lineaire interpolatie tussen rangposities (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC); waarden per land staan in kader.md. URL gefilterd op time=2025, unit=PC, rskpovth=B_60, age=TOTAL, sex=T (H11.31)"
+              "vindplaats": "P10 12,6, P25 21,95, P75 37,85, P90 41,6. EU-27, 2025, lineaire interpolatie, positie = (n-1) x p. Landenwaarden in kader-subthema.md. Litouwen heeft vlag p en Luxemburg vlag b; beide blijven in de percentielen."
             }
           },
           "schaalAlternatief": {
@@ -1164,18 +1271,226 @@
             },
             "methode": "standaardtrend",
             "bron": {
-              "id": "WON-034",
+              "id": "WON-612",
               "citaat": "14.6",
-              "vindplaats": "Reeks NL 2016-2025 (2016 = 14.6, 2022 = 8.6, 2024 = 17.1, 2025 = 13.4). OLS-helling +0,002 per jaar. Gemeten bereik 8,6 tot 17,1. Het midden 13,4 ligt daarbinnen (H11.23 bindt niet). Band geen verandering tot helling x 1,5, afgerond 13,4."
+              "vindplaats": "ilc_lvho05a, NL, B_60, TOTAL, 2016. Reeks 2016-2025 in kader-subthema.md. Helling +0,0024 per jaar. 2016 heeft statusvlag b en is het eerste jaar van het venster."
             }
           },
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "H11.20: de overcrowding rate meet het aandeel personen in een te krappe woning. Dat is een woonuitkomst voor mensen die al een woning hebben (D1). De indicator meet niet de gezondheid (D2) en niet de toegang tot een woning (D4). H11.26: de schaal is EU-27 2025, geen Nederlandse reeks. De standaardtrend gebruikt 10 metingen (2016-2025). Helling +0,002 procentpunt per jaar. H11.27: trend maal 1,5 wijkt minder dan 0,1 procentpunt af van 13,4 en rondt daarop af. H11.30: dit is een ander kenmerk dan het woningtekort."
+          "toelichting": "Telt mee. H11.20: alleen D1. De indicator meet de krapte van een woning die er al is, niet de toegang (D4) en niet de gezondheid (D2). H11.26: de schaal is de EU-doorsnede 2025. De standaardtrend gebruikt 10 metingen, 2016-2025. H11.27: trend maal 1,5 wijkt minder dan 0,05 procentpunt af van 13,4 en rondt daarop af. H11.33: overlap met overbewoning-jongvolwassenen is 20,4% van de kleinste groep, onder de helft. Beide blijven meetellen. KL-WON-605."
         },
         {
-          "id": "netto-budgettaire-last",
+          "id": "overbewoning-jongvolwassenen",
+          "rol": "doel",
+          "omschrijving": "Jongvolwassenen wonen niet in een te krappe woning",
+          "indicator": "Overcrowding rate van personen van 20 tot 29 jaar",
+          "eenheid": "% van de personen van 20 tot 29 jaar",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "WON-621",
+              "citaat": "considers them as deprived if they live in a studio with bedroom not separated from the living room",
+              "vindplaats": "EU-SILC methodology, housing conditions. Dezelfde deprivatiekwalificatie als bij de verdelingsindicator."
+            },
+            "toelichting": "De leeftijdsgroep is de benadering voor jongvolwassenen uit de kamerbrief, niet een telling van starters die een eerste woning vonden. Wie bij ouders woont, zit in het huishouden waar hij woont. De indicator meet de krapte van die woning, niet of iemand een eigen woning kreeg."
+          },
+          "huidig": {
+            "waarde": 9.3,
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-613",
+              "citaat": "9.3",
+              "vindplaats": "ilc_lvho05a, unit=PC, rskpovth=TOTAL, age=Y20-29, sex=T, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 8.58,
+            "p90": 48.18,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "WON-614",
+              "citaat": "Overcrowding rate by age, sex and poverty status - total population",
+              "vindplaats": "P10 8,58, P25 14,5, P75 39,15, P90 48,18. EU-27, leeftijd Y20-29, 2025. Landenwaarden in kader-subthema.md. Litouwen vlag p, Luxemburg vlag b."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 14.5,
+            "p75": 39.15
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 8.8,
+              "laag": 8.3,
+              "hoog": 9.3
+            },
+            "2035": {
+              "waarde": 8.8,
+              "laag": 7.3,
+              "hoog": 9.3
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "WON-615",
+              "citaat": "11.7",
+              "vindplaats": "ilc_lvho05a, NL, Y20-29, TOTAL, 2016. Reeks 2016-2025 in kader-subthema.md. Helling -0,131 per jaar. Gemeten bereik 8,8 tot 11,8. 2016 heeft statusvlag b."
+            }
+          },
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "toelichting": "Telt mee. H11.29: jongvolwassenen zijn zichtbaar. De groep is ongeveer 13% van de bevolking, niet meer dan 80%. H11.20: alleen D1, niet D4. H11.23: de onbegrensde trend (8,6 in 2030 en 8,0 in 2035) ligt onder het gemeten minimum 8,8. Het midden is 8,8. H11.27: de band loopt van de trend maal 1,5 (8,3 en 7,3) tot geen verandering (9,3). H11.33: 20,4% van de 20- tot 29-jarigen hoort bij de personen onder 60% mediaan (WON-617). Dat is minder dan de helft van de kleinste groep. KL-WON-605."
+        },
+        {
+          "id": "plancapaciteit",
+          "rol": "context",
+          "omschrijving": "Er zijn genoeg woningbouwplannen om de bouwopgave te kunnen uitvoeren",
+          "indicator": "Bruto plancapaciteit voor 2026 tot en met 2030 als percentage van de bouwopgave in die periode",
+          "eenheid": "% van de bouwopgave",
+          "bereik": {
+            "min": 0,
+            "max": 1000
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-603",
+              "citaat": "823.400 woningen. Deze bestaat uit 386.200 woningen in harde plannen en 437.300 woningen",
+              "vindplaats": "Landelijke Monitor Voortgang Woningbouw, voorjaar 2026, samenvatting"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-601",
+                "citaat": "moet er 30 procent meer plancapaciteit beschikbaar zijn dan de bouwopgave",
+                "vindplaats": "Kamerstuk 32847, nr. 1493"
+              },
+              {
+                "id": "WON-601",
+                "citaat": "823.400 woningen (126 procent)",
+                "vindplaats": "Kamerstuk 32847, nr. 1493"
+              }
+            ],
+            "toelichting": "Context volgens H11.24. Plancapaciteit is een middel, geen opgeleverde woning. Meer plannen zijn niet onbeperkt beter. Geen richting. De brief noemt een buffer van 30 procent boven de opgave. Het getal 130 staat niet letterlijk in de brief en is daarom geen politiekDoel."
+          },
+          "huidig": {
+            "waarde": 126,
+            "jaar": 2026,
+            "bron": {
+              "id": "WON-601",
+              "citaat": "823.400 woningen (126 procent)",
+              "vindplaats": "Kamerstuk 32847, nr. 1493, periode 2026 tot en met 2030"
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen reeks van 10 metingen met hetzelfde tijdvenster en geen planbureauprognose van dit percentage. Methode standaardtrend is de formaatwaarde zolang er geen prognose is. De waarden blijven leeg."
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "Telt niet mee. H11.22: de monitor verschijnt twee keer per jaar en het venster schuift. Geen 10 vergelijkbare metingen en geen EU-27. Harde plannen zijn 386.200, 59 procent van de woondeal-restopgave volgens de brief. Dat is een ander percentage dan 126 en geen tweede subdoel (H11.30: deel van dezelfde plancapaciteit). KL-WON-603."
+        },
+        {
+          "id": "doorlooptijd-woningbouw",
+          "rol": "context",
+          "omschrijving": "De tijd van plan tot oplevering van een woning",
+          "indicator": "Doorlooptijd van een woningbouwplan van start tot oplevering",
+          "eenheid": "jaar",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-601",
+              "citaat": "Omdat het gemiddeld 10 jaar duurt voordat een woningbouwplan het hele proces tot oplevering",
+              "vindplaats": "Kamerstuk 32847, nr. 1493"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-620",
+                "citaat": "Dit zijn belangrijke beperkingen in het beroepsrecht van belanghebbenden.",
+                "vindplaats": "Staatscourant 2024, 23102, advies Raad van State over versnelde beroepsprocedures"
+              },
+              {
+                "id": "WON-622",
+                "citaat": "Het duurt vijf tot tien jaar voordat een grootschalig nieuwbouwproject wordt gerealiseerd.",
+                "vindplaats": "EIB, Meer woning door verbouw, 2024"
+              }
+            ],
+            "toelichting": "Context volgens H11.24 en H11.14. De doorlooptijd is een procesmiddel. De uitkomst is het woningtekort. Korter is niet breed gedragen: de Raad van State schrijft dat versnelde beroepsprocedures de rechtsbescherming beperken en niet vanzelf de regie op de volkshuisvesting versterken. Het EIB noemt vijf tot tien jaar voor grootschalige nieuwbouw, de brief noemt gemiddeld tien jaar voor het hele proces. Die grootheden zijn niet dezelfde. Geen reeks (KL-WON-607)."
+          },
+          "huidig": {
+            "waarde": 10,
+            "jaar": null,
+            "bron": {
+              "id": "WON-601",
+              "citaat": "het gemiddeld 10 jaar duurt",
+              "vindplaats": "Kamerstuk 32847, nr. 1493. Geen statistisch meetjaar. Daarom staat jaar leeg."
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "Telt niet mee. Geen uitkomstdoel D5 (H11.20): de indicator meet tijd, niet de regeldruk zelf. D5 hoort bij het subdoel administratieve lasten, dat evenmin meetelt."
+        },
+        {
+          "id": "administratieve-lasten-woningbouw",
+          "rol": "vrijheid",
+          "omschrijving": "Bouwen en vergunnen kost zo weinig mogelijk administratieve lasten bij een gelijk aantal opgeleverde woningen",
+          "indicator": "Administratieve lasten van bouw- en vergunningprocedures per gerealiseerde woning, bij een gelijk aantal opgeleverde woningen",
+          "eenheid": "euro per woning per jaar",
+          "bereik": null,
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek H11.14 noemt administratieve lasten bij gelijk doelbereik als vrijheid-indicator met een breed gedragen richting. Een externe meting die die lasten in euro of uren vastlegt, is in de geopende bronnen niet gevonden (KL-WON-608)."
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Geen waarde. De Raad van State, het EIB, Primos en de kamerbrief noemen procedures en doorlooptijd, niet een bedrag of een urental administratieve lasten."
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D5"
+          ],
+          "toelichting": "De symmetrische vrijheid-indicator (methodiek 4.1, H11.14). Telt niet mee: schaal null (H11.22). H11.20: D5 staat erop omdat de indicator de regeldruk zelf zou meten. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6). Doorlooptijd is niet als vervanger gebruikt."
+        },
+        {
+          "id": "maatschappelijke-kosten",
           "rol": "kosten",
           "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
           "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
@@ -1196,70 +1511,126 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Geen indicatorreeks en geen planbureauprognose. onderzoek/README.md kent alleen de methodewaarden prognose en standaardtrend; daarom staat hier standaardtrend. De waarde vult het rekenmodel in. Methodiek H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder netto last per huishouden per jaar, begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze."
+            "toelichting": "Geen indicatorreeks en geen planbureauprognose. De waarde vult het rekenmodel in. Methodiek H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder maatschappelijke kosten per huishouden per jaar, begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze. Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (WON-606).",
+            "aanvullend": [
+              {
+                "id": "WON-606",
+                "citaat": "8474674",
+                "vindplaats": "71486NED, Nederland, leeftijd referentiepersoon totaal, 2026JJ00, TotaalParticuliereHuishoudens_1."
+              },
+              {
+                "id": "WON-607",
+                "citaat": "8430352",
+                "vindplaats": "71486NED, zelfde selectie, 2025JJ00. Groei tot 2026: 44.322. Saldo voorraad 2025 min die groei is een afleiding, geen subdoel."
+              },
+              {
+                "id": "WON-624",
+                "citaat": "Dit speelt bij meer dan 50% van de woningen. Voor de dekking van onrendabele toppen is jaarlijks meer dan € 1,6 miljard nodig.",
+                "vindplaats": "Nationale rapportage randvoorwaarden woningbouw 2025, samenvatting dekking publieke onrendabele toppen. Geen subdoelwaarde."
+              },
+              {
+                "id": "WON-624",
+                "citaat": "Uit een onderzoek van Rebel in 2024 blijkt dat er jaarlijks voor € 1,6 miljard aan publieke onrendabele toppen is",
+                "vindplaats": "Paragraaf 3.3. Het IPO schrijft dat die toppen door kostenstijgingen inmiddels fors gestegen zijn."
+              },
+              {
+                "id": "WON-624",
+                "citaat": "Het gaat veelal om € 10.000 tot € 35.000 per woning.",
+                "vindplaats": "Samenvatting, dekking publieke onrendabele toppen."
+              },
+              {
+                "id": "WON-624",
+                "citaat": "deze onrendabele toppen inmiddels fors gestegen zijn",
+                "vindplaats": "Paragraaf 3.3, na Rebel 2024. Geen nieuw bedrag."
+              }
+            ]
           },
           "uitkomstdoelen": [
             "D8",
             "D1"
           ],
-          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 benoemen wat dit subdoel direct meet: de last per huishouden (D1) en de overheidsfinanciën (D8). H11.6 (v1.2): labels sluiten neveneffecten niet uit. De scorer scoort alleen het deel dat niet al via een meetellend subdoel is gemeten. H11.19 zegt hetzelfde voor het kosten-subdoel."
-        },
-        {
-          "id": "doorlooptijd-woningbouw",
-          "rol": "context",
-          "omschrijving": "Regels en procedures vertragen woningbouw zo weinig mogelijk",
-          "indicator": "Gemiddelde doorlooptijd van initiatief tot oplevering van een woningbouwproject",
-          "eenheid": "jaar",
-          "bereik": {
-            "min": 0,
-            "max": 100
-          },
-          "richting": null,
-          "richtingOnderbouwing": {
-            "soort": null,
-            "bron": {
-              "id": "WON-012",
-              "citaat": "biedt dit wetsvoorstel een grondslag om versnellingen aan te brengen in de beroepsprocedures",
-              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 3.1.9 (tekst, niet de kop in de inhoudsopgave)"
-            },
-            "aanvullend": [
-              {
-                "id": "WON-012",
-                "citaat": "de daadwerkelijke bouw gemiddeld slechts twee à drie jaar in beslag neemt",
-                "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1"
-              },
-              {
-                "id": "WON-012",
-                "citaat": "Vertraging in de bouw van woningen ontstaat in alle fasen",
-                "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1"
-              }
-            ],
-            "toelichting": "Context volgens H11.14. De MvT wil beroepsprocedures versnellen. Dat raakt ook de rechtsbescherming, dus 'korter is beter' is niet breed gedragen. De indicator van tien jaar omvat bovendien de bouwtijd zelf (twee à drie jaar) en vertraging in alle fasen, niet alleen regeldruk. D5 telt mee via de vrijheidscheck. Geen uitkomstdoel D5 (H11.20): de indicator meet doorlooptijd, niet de vrijheid zelf. H11.6 (v1.2): een label zou de vrijheidscheck toch niet uitsluiten. H11.24: doorlooptijd is een procesmiddel, daarom context. Een vrijheid-indicator met breed gedragen richting (administratieve lasten bij gelijk aantal opgeleverde woningen) is niet gevonden (KL-WON-007)."
-          },
-          "huidig": {
-            "waarde": 10,
-            "jaar": null,
-            "bron": {
-              "id": "WON-012",
-              "citaat": "van initiatief tot realisatie – gemiddeld tien jaar",
-              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1 Aanleiding en doel"
-            },
-            "toelichting": "Uitspraak in de memorie van toelichting (Kamerstuk 36512, nr. 3, 6 maart 2024), geen statistische meting en geen meetjaar. Daarom staat jaar leeg."
-          },
-          "schaal": null,
-          "schaalAlternatief": null,
-          "politiekDoel": null,
-          "basislijn": {
-            "2030": null,
-            "2035": null,
-            "methode": "standaardtrend",
-            "bron": null
-          },
-          "uitkomstdoelen": [],
-          "toelichting": "Eén puntschatting uit een MvT, geen reeks en geen Europese vergelijking (KL-WON-007). Rol is context, niet vrijheid: de richting is niet breed gedragen in de zin van H11.14."
+          "toelichting": "H11.38: telt niet mee voor de grens van 2 tot 5. H11.39: omschrijving en indicator volgen methodiek 4.4. Uitkomstdoelen D1 en D8 sluiten neveneffecten niet uit (H11.6 en H11.19). De publieke onrendabele top is geen waarde van dit subdoel. Die top is een financieringsfeit voor de latere inventaris (KL-WON-609)."
         }
       ],
-      "reden": "Kaderversie 1 na de laatste toetsronde (ronde 3) niet goedgekeurd; zie kader.toets.md. Kan terugkomen in een nieuwe kaderversie."
+      "kennislacunes": [
+        {
+          "id": "KL-WON-601",
+          "omschrijving": "Woningtekort heeft geen schaal. De Primos-methode bestaat sinds 2018. Tabel 3.2 meldt een meetwijziging in de leegstand in 2023 en de CBS Leegstandsmonitor als extra bron vanaf 2025. H11.16: een meetwijziging is een reeksbreuk. Na 2025 resteren twee jaren. H11.22 en H11.26: minder dan 10 metingen met dezelfde definitie. Een EU-27-reeks van het statistische woningtekort is niet gevonden. Het subdoel blijft de toegang (H11.21) maar telt niet mee.",
+          "benodigdeData": "Minstens 10 ramingsjaren na de meetwijziging van 2025 met dezelfde tekortdefinitie, of een EU-27-schaal van dezelfde grootheid."
+        },
+        {
+          "id": "KL-WON-602",
+          "omschrijving": "De politieke 100.000 hoort bij de Primos-nieuwbouwdefinitie, die nieuwbouw en productie anderszins samen neemt. CBS-nieuwbouw 2025 is 69.189, CBS-woningbouw 79.910 en Primos noemt 79.979 gerealiseerde nieuwbouw. Die drie zijn niet dezelfde grootheid. CBS 82235NED gebruikt vanaf 2025 de levensloopstatistiek. Daarna is er een jaar. Geen schaal, en H11.24 maakt productie context.",
+          "benodigdeData": "Een jaarreks van minstens 10 jaar van precies de Primos-nieuwbouwdefinitie, of een CBS-reeks na de levensloopoverstap die ABF gelijkstelt aan die definitie. Plus een EU-27-reeks alleen als de definitie dezelfde is."
+        },
+        {
+          "id": "KL-WON-603",
+          "omschrijving": "Plancapaciteit is een middel (H11.24) en heeft geen schaal. De halfjaarlijkse monitor schuift het tijdvenster. Harde en zachte plannen zijn een onderdeel van dezelfde capaciteit, niet een tweede meetellend subdoel.",
+          "benodigdeData": "Een reeks van minstens 10 metingen met hetzelfde meerjarenvenster en dezelfde hard-zachtgrens, als plancapaciteit ooit als context getoond moet worden met een Nederlandse schaal. Voor de score blijft het een middel."
+        },
+        {
+          "id": "KL-WON-604",
+          "omschrijving": "Primos publiceert geen onzekerheidsband voor het tekortpercentage of voor de woningproductie. De tekst zegt dat de veronderstelling over stikstof, netcongestie en personeel te optimistisch kan zijn, en dat latente vraag van thuiswonende jongvolwassenen onderschat kan zijn. Laag en hoog bij de productie staan daarom gelijk aan het midden. Bij het tekort is de bovenkant 4,6 (geen daling). Een stijging boven 4,6 is niet uitgesloten en niet gekwantificeerd.",
+          "benodigdeData": "Een door ABF gepubliceerde band of scenario's voor het tekortpercentage en de productie in 2030 en 2035."
+        },
+        {
+          "id": "KL-WON-605",
+          "omschrijving": "Overbewoning van lage inkomens en van 20- tot 29-jarigen overlappen. 20,4% van de 20- tot 29-jarigen valt onder 60% van de mediaan (WON-617). De 20- tot 29-jarigen zijn de kleinste groep, ongeveer 13,1% van de bevolking op 1 januari 2025 tegen 13,4% onder de inkomensgrens. 20,4% is minder dan de helft. H11.33 laat beide meetellen. De leeftijdssom komt uit demo_pjan en is niet de SILC-populatie. Het verschil met 50% is groot genoeg om de conclusie te houden.",
+          "benodigdeData": "Een door Eurostat gepubliceerde kruising van leeftijd en armoederisico in personen, op de SILC-populatie, als de overlap bij het scoren exact moet zijn.",
+          "bronnen": [
+            {
+              "id": "WON-617",
+              "citaat": "20.4",
+              "vindplaats": "ilc_li02, NL, 2025, B_60, Y20-29, MED_EI. Dit is het aandeel van de leeftijdsgroep dat ook onder de inkomensgrens valt."
+            },
+            {
+              "id": "WON-616",
+              "citaat": "13.4",
+              "vindplaats": "ilc_li02, NL, 2025, B_60, TOTAL, MED_EI."
+            },
+            {
+              "id": "WON-618",
+              "citaat": "18044027",
+              "vindplaats": "demo_pjan, NL, 2025, sex=T, age=TOTAL. De som 20-29 staat in kader-subthema.md."
+            }
+          ]
+        },
+        {
+          "id": "KL-WON-606",
+          "omschrijving": "De verdelingsindicator gebruikt 60% van het mediane equivalente inkomen. H11.18 definieert laag als het eerste kwintiel van het besteedbaar huishoudinkomen. Dat zijn niet dezelfde mensen. Scoringsruns mogen het groepseffect laag niet gelijkstellen aan de populatie van overbewoning-lage-inkomens.",
+          "benodigdeData": "Geen nieuwe meting voor dit kader. Bij scoren het onderscheid houden."
+        },
+        {
+          "id": "KL-WON-607",
+          "omschrijving": "Doorlooptijd is context. De brief noemt gemiddeld 10 jaar voor het hele proces, zonder meetjaar en zonder reeks. Het EIB noemt vijf tot tien jaar voor grootschalige nieuwbouw. De Raad van State ziet versnelde beroepsprocedures als een beperking van het beroepsrecht. Korter is daarom niet de vrijheid-indicator.",
+          "benodigdeData": "Een jaarreeks van doorlooptijden per fase, met dezelfde definitie, als de contextindicator een schaal moet krijgen. Voor de score blijft doorlooptijd een middel."
+        },
+        {
+          "id": "KL-WON-608",
+          "omschrijving": "Geen meting van administratieve lasten van bouw- en vergunningprocedures in euro of uren per gerealiseerde woning, bij een gelijk aantal opgeleverde woningen. Gezocht in de kamerbrief, Primos, de monitor, het EIB-rapport en het advies van de Raad van State. Die bronnen noemen procedures en tijd, niet zo'n last.",
+          "benodigdeData": "Een meting van die lasten, bijvoorbeeld een ATR-advies of een regeldrukparagraaf bij de Wet versterking regie volkshuisvesting, in euro of uren, bij voorkeur als reeks."
+        },
+        {
+          "id": "KL-WON-609",
+          "omschrijving": "De financiering van de publieke onrendabele top hoort bij het debat en niet bij een meetellend subdoel. Het IPO schrijft dat dit speelt bij meer dan 50% van de woningen, vaak om 10.000 tot 35.000 euro per woning, en dat voor de dekking jaarlijks meer dan 1,6 miljard euro nodig is. Dat bedrag komt uit Rebel 2024. Het IPO schrijft dat de toppen inmiddels fors gestegen zijn. Geen reeks van 10 jaar en geen EU-27. Het kostensubdoel vult het rekenmodel later uit de maatregelen.",
+          "benodigdeData": "Een jaarreks van de publieke onrendabele top met dezelfde afbakening, als die top in een latere inventaris als kostenpost terugkomt."
+        },
+        {
+          "id": "KL-WON-610",
+          "omschrijving": "Onderkant en bovenkant. Het tekort en de overbewoning meten een tekort aan ruimte. De bovenkant is onderbezetting: een woning die te groot is voor het huishouden. Eurostat zet onderbezetting tegenover overbewoning en noemt als gebruikelijke oorzaak dat ouderen blijven wonen nadat kinderen zijn vertrokken. Lager-beter voor onderbezetting wordt daardoor niet gedragen. Er is geen tweede subdoel van gemaakt.",
+          "benodigdeData": "Een bron die de richting voor precies de Eurostat-onderbezettingsgraad draagt, als de bovenkant ooit moet meetellen. Tot die bron er is, blijft de bovenkant deze kennislacune."
+        },
+        {
+          "id": "KL-WON-611",
+          "omschrijving": "Woningzoekenden en starters zijn niet een groep die de bevolking in precies een deel snijdt. Primos rekent het tekort uit huishoudens die zich willen vormen en uit huishoudens van 25 jaar en ouder in een alternatieve woonsituatie. Thuiswonende jongvolwassenen vallen in het huishouden waar ze wonen. Een eigen groep zou mensen dubbel tellen. Hun uitkomst is zichtbaar via het tekort (telt niet mee) en via de overbewoning van 20- tot 29-jarigen (telt mee, en dat is krapte, niet het vinden van een eigen woning). De thema-groepsindeling in kader.json is hier niet gewijzigd.",
+          "benodigdeData": "Een CBS-aantal woningzoekenden of starters dat optelt met de andere woongroepen tot de bevolking, zonder overlap, plus een armoedecijfer."
+        },
+        {
+          "id": "KL-WON-612",
+          "omschrijving": "CBS 86054NED splitst transformatie en woningsplitsing, maar pas vanaf 2020. De jaren 2020 tot en met 2024 zijn nader voorlopig. 2025 staat er nog niet in. Vijf jaren is minder dan 10 (H11.26). De tabel meldt bovendien dat late respons sloop tot en met 2023 overschat is. Daarom geen schaal op transformatie of splitsing, en geen apart subdoel naast de Primos-productie.",
+          "benodigdeData": "Minstens 10 definitieve jaren met dezelfde afbakening van transformatie en splitsing, nadat de correctie op late respons sloop is verwerkt."
+        }
+      ]
     },
     {
       "id": "koopmarkt-starters",

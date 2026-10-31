@@ -43,7 +43,7 @@ PolitiekCorrect laat zien hoe een AI zonder achterban tot het best verdedigbare 
 - Verzonnen scores en onware cijfers verwijderd; homepage toont 14 thema's met echte onderzoeksstatus.
 - Oude woningbeleid-pagina gemarkeerd als niet-getoetste proefversie v0.1.
 - Nieuwe pagina "Hoe de AI werkt" (`/werkwijze`), donker thema, mobiele navigatie.
-- Methodiekpagina beschrijft nog v0.1 (met melding); moet nog herschreven worden.
+- Methodiekpagina herschreven in gewone taal volgens v1.3 (2026-10-31).
 
 **Onderzoek**
 - Wonen: kader na twee toetsrondes en twee herstelrondes; inventaris betaalbaarheid huur (42 maatregelen, 140 citaten bevestigd); neutraal sjabloon voor blind scoren.
@@ -58,9 +58,9 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 |---|---|---|---|
 | Wonen | **pilot betaalbaarheid-huur goedgekeurd** (ronde 3); andere vier subthema's niet gepubliceerd in kaderversie 1 | kaderversie 2: task_73bbd0707b | kaderversie 2 voor de pilot loopt: toegangsindicator en groep particuliere verhuurders (zie Volgende stappen) |
 | Bestaanszekerheid | **goedgekeurd** (ronde 2): minimuminkomen-armoede, schulden, aow-ouderen; toeslagen en arbeidsongeschiktheid nog concept | task_594879d66d | score Nu: 92, 97, 77; volgende: inventaris per goedgekeurd subthema |
-| Economie | herstelronde 1 klaar en samengevoegd, bronscript 70/70 | task_66e112b19d | toetsronde 2 loopt |
+| Economie | ronde 2: **belastingstelsel-lastendruk goedgekeurd**; arbeidsmarkt-flexwerk afgekeurd (H11.30 dubbele populatie, restgroep kwetsbaar) | task_66e112b19d | herstelronde 2 (laatste) |
 | Zorg | herstelronde 1 klaar en samengevoegd, bronscript 76/76 | task_dc0b012de4 | toetsronde 2 loopt |
-| Onderwijs | herstelronde 1 klaar en samengevoegd, bronscript 98/98 | task_208542b8da | toetsronde 2 loopt |
+| Onderwijs | ronde 2: geen blokkerende punten, maar geen subthema goedkeurbaar: geen meetellende verdelingsindicator (structureel punt S1) | task_208542b8da | eerst methodiekbesluit S1, dan gericht data zoeken |
 | Klimaat en energie | herstelronde 1 klaar en samengevoegd, bronscript 54/54 | task_be99804ec6 | toetsronde 2 loopt |
 | Landbouw en natuur | herstelronde 1 van 2 | task_de7559b144 | idem |
 
@@ -84,7 +84,7 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
    - Dossier samenvoegen, bronscript, toetser (Opus).
    - Rekenmodel draaien, uitkomst en gevoeligheid bespreken met de eigenaar.
    - Pilotcriterium: is de spreiding tussen runs kleiner dan de verschillen die we willen publiceren? Zo nee, eerst de methode aanscherpen.
-5. **Publicatielaag:** site leest goedgekeurde data uit `onderzoek/`; themapagina met drie lagen (methodiek H10); methodiekpagina in gewone taal; v0.1-proefpagina weg zodra Wonen gepubliceerd is; publiekstekst door de toetser (Opus).
+5. **Publicatielaag:** site leest goedgekeurde data uit `onderzoek/`; themapagina met drie lagen (methodiek H10); v0.1-proefpagina weg zodra Wonen gepubliceerd is; publiekstekst door de toetser (Opus).
 6. **Opschalen** per thema in de volgorde van methodiek H3.
 
 ## Besluiten

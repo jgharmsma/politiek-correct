@@ -1,101 +1,83 @@
-# Toetsrapport kader Onderwijs, cultuur en media, Ronde 1
+# Toetsrapport kader Onderwijs, cultuur en media, Ronde 2
 
-Ronde 1. Toetser: pc-toetser. Datum: 2026-10-31.
+Ronde 2 (na herstelronde 1 van maximaal 2). Toetser: pc-toetser. Datum: 2026-10-31.
 Getoetst: `onderzoek/onderwijs/kader.json`, `kader.md`, `bronnen.json`.
-Toetskader: `docs/methodiek.md` v1.1 met hoofdstuk 11 (v1.2-concept, punten 1-23), `docs/bronarchitectuur.md`, `onderzoek/README.md`, de lessen in `.claude/agents/pc-onderzoeker.md`.
-Uitkomst bronscript (aangeleverd): 44 bronverwijzingen, alle citaten letterlijk gevonden, geen URL-fouten.
+Toetskader: `docs/methodiek.md` v1.3 met hoofdstuk 11 (punten 1-31), `docs/bronarchitectuur.md`, `onderzoek/README.md`, de lessen in `.claude/agents/pc-onderzoeker.md`.
+Uitkomst bronscript (aangeleverd): 98 verwijzingen, alle citaten letterlijk gevonden, geen dubbelzinnige getallen, geen URL-fouten.
 
-## Oordeel: **afgekeurd**
+## Oordeel: **afgekeurd** (kader als geheel), zonder blokkerende fout van de maker
+
+Alle vijf blokkerende punten uit ronde 1 zijn opgelost. Er is geen nieuw punt dat de methodiek schendt of de uitkomst eenzijdig maakt. Toch kan geen enkel subthema worden goedgekeurd: de twee uitgewerkte subthema's missen een meetellende verdelingsindicator (methodiek 4.1, H11.17) en de andere vier zijn bewust afgebakend zonder cijfers. De maker heeft dat zelf zo gemarkeerd. Omdat geen subthema `goedgekeurd` is, blijft het kader als geheel `afgekeurd` (zoals in ronde 1) en gaat niets naar het rekenmodel of de website.
 
 | Subthema | Status | Reden |
 |---|---|---|
-| `kansengelijkheid` | **afgekeurd** | Blokkerend 1 (schaal van vijf jaar, H11.22) en 4 (D1-label, H11.20) |
-| `basisvaardigheden` | **afgekeurd** | Blokkerend 2 (midden niet begrensd, H11.23), 3 (trendvenster) en 4 (D1-label). Blijft na herstel `concept` zolang `laag-presteren-lage-ses` voorlopig is (H11.17) |
+| `kansengelijkheid` | concept (niet goedkeurbaar) | Het enige meetellende subdoel is `voortijdig-schoolverlaten`. De verdelingsindicator `schooluitval-buiten-eu` heeft terecht schaal `null` (H11.22), dus er is geen meetellende verdelingsindicator (4.1). Dit is de door ronde 1 toegestane uitweg. |
+| `basisvaardigheden` | concept (niet goedkeurbaar) | `laag-presteren-rekenen` en `-lezen` zijn in orde. `laag-presteren-lage-ses` is een voorlopige definitie zonder waarde (H11.17, KL-OND-001), dus geen meetellende verdelingsindicator. |
 | `lerarentekort` | concept | Alleen voorlopige definities, geen cijfers (H11.17) |
 | `onderwijsvrijheid-stelsel` | concept | Alleen voorlopige definities (H11.17) |
 | `mbo-hoger-onderwijs` | concept | Alleen voorlopige definities (H11.17) |
 | `cultuur-publieke-omroep` | concept | Alleen voorlopige definities (H11.17) |
-| Top-level | **afgekeurd** | Geen subthema goedgekeurd; blokkerend punt 5 geldt voor de hele groepsindeling |
+| Top-level | **afgekeurd** | Geen subthema goedgekeurd. Herstel is hier data zoeken, geen correctie van de maker. |
 
-De cijfers zelf kloppen. Ik heb de Eurostat-reeksen, de EU-27-waarden van 2025, de percentielen, de hellingen en de CBS-groepssommen opnieuw opgehaald en nagerekend (zie onderaan). De fouten zitten in de toepassing van de regels uit hoofdstuk 11.
+## Controle van de blokkerende punten uit ronde 1
+
+| # | Punt ronde 1 | Resultaat |
+|---|---|---|
+| 1 | Nederlandse schaal van vijf jaar (H11.22) | **Opgelost.** `schooluitval-buiten-eu`: `schaal` en `schaalAlternatief` zijn `null`, KL-OND-016 beschrijft de reden, het subdoel telt niet mee. De basislijn is bijgewerkt (midden 12,9, band 26,2 en 40,0; opnieuw uitgerekend). |
+| 2 | Midden rekenen boven het gemeten maximum (H11.23) | **Opgelost.** Midden 29,7 in 2030 en 2035 (maximum van de gebruikte periode). |
+| 3 | Trendvenster drie punten in plaats van de meetjaren (H11.11, H11.26) | **Opgelost.** Acht metingen 2003-2025 zonder vlag `b`, helling +0,846149 (opnieuw berekend), band 36,0 en 42,4. Voldoet aan H11.26 (minstens 6 metingen over minstens 15 jaar, hier 8 over 22 jaar). KL-OND-014 benoemt dat de metadata van april 2026 ouder is dan PISA 2025. |
+| 4 | D1-label op subdoelen die D1 niet meten (H11.20) | **Opgelost.** D1 staat nu alleen nog op het kosten-subdoel, waar het volgens H11.19 niet uitsluit. De zes uitkomstdoel-lijsten zijn nagelopen. |
+| 5 | Armoedepercentages zonder bronobject (H11.13) | **Opgelost.** Alle negen groepen hebben `armoede` met een bronobject OND-012 en een labelbron OND-029. Waarden opnieuw opgehaald, zie hieronder. |
 
 ## Blokkerende punten
 
-1. **`kader.json`, `kansengelijkheid` > `schooluitval-buiten-eu`, veld `schaal` (`nl-5jaar`, p10 6,38, p90 12,7): H11.22 vraagt minstens 10 meetjaren met dezelfde definitie.**
-   - De reeks heeft vijf jaar na de breuk van 2021 (6,5 / 6,3 / 9,0 / 12,9 / 12,4). Eurostat zet ook op 2014 en 2019 een breukvlag `b`, dus een langere reeks met dezelfde definitie bestaat niet. EU-27 kan niet: 12 lidstaten missen in 2025 (BG, EE, HR, HU, IE, LT, LU, LV, MT, PL, RO, SK, door mij bevestigd).
-   - Gevolg: de huidige waarde 12,4 en het gemeten maximum 12,9 liggen op of boven P90 (12,7). "Nu" toont 0 en de pakketkeuze rekent onbegrensd door (H11.15) met een schaalbreedte van 6,3 procentpunt. Dat is dezelfde situatie als `woningtekort` in Wonen.
-   - `basis: "nl-5jaar"` bestaat ook niet in het formaat (`eu27 | nl-25jaar`, README).
-   - Herstel: `schaal` en `schaalAlternatief` op `null` met een kennislacune (KL-OND-016 aanpassen). Het subdoel telt dan niet mee. Het subthema heeft dan geen verdelingsindicator die meetelt (4.1): kies een verdelingsindicator met een geldige schaal, of laat het subthema `concept` met die lacune.
-
-2. **`kader.json`, `basisvaardigheden` > `laag-presteren-rekenen`, veld `basislijn` (2030 midden 39,9; 2035 midden 50,1): het middenscenario overschrijdt het gemeten maximum.**
-   - H11.23 laat de begrenzing uit H11.16 gelden voor alle trends, met of zonder reeksbreuk. Het hoogste gemeten punt in de gebruikte periode is 29,7 (2025, tevens de laatste meting). Het midden moet dus 29,7 zijn in 2030 en 2035. `kader.md` paragraaf 3 noemt de begrenzing alleen voor de twee breukreeksen.
-   - Gevolg: het middenscenario van "huidig beleid" stijgt 20,4 procentpunt (29,7 naar 50,1) op een schaalbreedte van 23,56. Dat is circa 87 schaalpunten achteruitgang en bepaalt de pakketkeuze.
-   - Herstel: midden 29,7 (laag 29,7), band hoog zoals bij punt 3.
-
-3. **`kader.json`, `basisvaardigheden` > `laag-presteren-rekenen`, veld `basislijn.bron` en `kader.md` paragraaf 1: de helling gebruikt drie punten, niet "de laatste 10 meetjaren".**
-   - Methodiek 4.3 en H11.11 zeggen: lineair over de laatste 10 meetjaren. Het kader leest dat als kalenderjaren 2016-2025 en houdt zo drie PISA-punten over (15,8 / 27,4 / 29,7; helling +2,035).
-   - De wiskundereeks heeft zonder breukvlag acht punten: 2003 10,9; 2006 11,6; 2009 13,4; 2012 14,8; 2015 16,7; 2018 15,8; 2022 27,4; 2025 29,7 (opnieuw opgehaald). Eurostat noemt de wiskundereeks "more than 4 data points" zonder breuk, en ik heb de metadata gelezen. KL-OND-014 benoemt de keuze, maar benoemen maakt hem niet conform de regel.
-   - Over acht punten is de helling +0,846 per jaar (niet 2,035). Band hoog x 1,5: 36,0 (2030) en 42,4 (2035), niet 45,0 en 60,2. Het verschil bepaalt of de bovenkant boven P90 (50,52) uitkomt.
-   - Herstel: pas de regel letterlijk toe (alle meetjaren, maximaal 10, zonder breuk), of leg bij de eigenaar vast dat "meetjaren" kalenderjaren zijn. Zie ook structureel punt S2.
-
-4. **`kader.json`, `kansengelijkheid` > `voortijdig-schoolverlaten` en `basisvaardigheden` > `laag-presteren-rekenen`, `laag-presteren-lezen`, veld `uitkomstdoelen` (D1): H11.20 geeft een subdoel alleen de uitkomstdoelen die het direct meet.**
-   - D1 omvat inkomen, koopkracht, werk, vermogen, vaste lasten en belastingdruk. Een PISA-aandeel onder niveau 2 en het aandeel early leavers meten onderwijsuitkomsten, niet D1. Het kader zegt het zelf: "D1 wordt ook gemeten door voortijdig-schoolverlaten" (`netto-budgettaire-last.toelichting`).
-   - Gevolg via H11.6: in deze twee subthema's telt geen enkel neveneffect op D1 mee. Maatregelen die vooral inkomen of lasten van huishoudens raken (ouderbijdrage, studiekosten, dekking via lastenverzwaring) verliezen dan hun D1-effect in de pakketkeuze. Dat is de eenzijdigheid die in Wonen bij D4 is afgekeurd. Ook de dekkingskant van maatregelen verdwijnt zo gedeeltelijk uit beeld.
-   - Herstel: D1 weg bij die drie subdoelen. D4 houdt het kader bij `schooluitval-buiten-eu` terecht (meet de positie van een groep). Bij de totalen is D4 verdedigbaar maar ook ruim; zie verbeterpunt 2.
-
-5. **`kader.json`, `groepsindeling.groepen[].kwetsbaarOnderbouwing`: de armoedepercentages hebben geen bronverwijzing met citaat.**
-   - Alle negen kwetsbaarheidsbeslissingen (H11.13) rusten op `PersonenArmRelatief_22` uit OND-012. OND-012 staat in `bronnen.json` maar komt in `kader.json` niet als bronobject voor; de percentages staan alleen in lopende tekst. Het bronscript controleert ze dus niet (bronarchitectuur 1: elke feitelijke claim heeft een bronverwijzing met citaat).
-   - De cijfers zelf kloppen (2,9 / 4,6 / 4,4 / 3,5 / 3,1 / 3,1 / 1,7 / 1,4 / 1,5, opnieuw opgehaald bij CBS 86127NED).
-   - Herstel: per groep een bronobject `{id: "OND-012", citaat: "\"PersonenArmRelatief_22\":2.9", vindplaats: "..., Leeftijd ..."}`, of een veld `armoede` met bron.
+Geen. (Het ontbreken van een meetellende verdelingsindicator in `kansengelijkheid` en `basisvaardigheden` is geen fout in het kader, maar de reden dat die subthema's `concept` blijven. Zie structureel punt S2.)
 
 ## Verbeterpunten (niet blokkerend)
 
-1. **Schaalbronnen zonder waarde in het citaat.** Bij `voortijdig-schoolverlaten`, `laag-presteren-rekenen` en `-lezen` is het `citaat` een datasettitel ("Low achieving 15-year-olds in reading, mathematics or science"). Dat draagt de percentielen niet. Bij afgeleide waarden is dat gangbaar, maar de vindplaats moet dan alle 27 landwaarden of het kader.md-onderdeel noemen. Dat doet `kader.md` paragraaf 6, maar de JSON verwijst er niet naar.
-2. **Richtingonderbouwing draagt de richting niet overal.** `laag-presteren-lezen` citeert wat de indicator meet (OND-002, 4.1), niet dat lager beter is. De Raadsresolutie-zin die al bij rekenen staat dekt ook lezen. `laag-presteren-lage-ses` citeert alleen de titel van een prioriteit. Bij `voortijdig-schoolverlaten` is `soort: wet` een rekkelijke lezing: artikel 4b regelt de duur van de inschrijvingsplicht, niet het Eurostat-percentage (de toelichting zegt dat zelf). `consensus` ligt dichterbij.
-3. **Groepsbronnen.** Het citaat bij elke leeftijdsgroep is de eerste leeftijd (bijvoorbeeld leeftijd 0), niet het groepstotaal. De sommen kloppen (opnieuw berekend uit 03759ned: 2.683.698 / 2.203.633 / 2.418.436 / 2.281.240 / 2.204.152 / 2.505.541 / 2.018.441 / 1.375.320 / 439.747, totaal 18.130.208). Het totaalcitaat dekt de optelling al.
-4. **Politiek doel.** Of er een Nederlands kabinetsdoel voor voortijdig schoolverlaten bestaat (bijvoorbeeld in het regeerprogramma of in afspraken met scholen), is niet onderzocht. KL-OND-005 gaat alleen over de EU-doelen. Controleer dit voor de volgende ronde (les 6: reikwijdte van het politieke doel).
-5. **Groepsindeling.** Leeftijd is sluitend en eerlijk benoemd (KL-OND-010), maar de belangrijkste verdelingsindicator van dit thema gaat over geboorteland (buiten de EU). Er is geen groep op die dimensie en geen kennislacune dat het groepseffect voor migratieachtergrond hiermee niet apart zichtbaar wordt. Voeg die lacune toe.
-6. **Overlap rekenen en lezen.** Dezelfde leerlingen, sterk gecorreleerde uitkomsten. De overlap staat in de toelichting, maar de scoringsruns krijgen de factor pas in `overlapMet`. Zorg dat de inventaris dit meeneemt.
-7. **Placeholders met richting.** `administratieve-lasten-scholen` (rol `vrijheid`) heeft `richting: lager-beter` zonder definitie, eenheid of bron, en D5 in `uitkomstdoelen`. Bij `toegang-school-van-richting` staat ook D5. Voor concept-subthema's is dat toelaatbaar, maar bij uitwerking moet H11.20 opnieuw worden gewogen: de vrijheidscheck telt als neveneffect op D5 en D5 op een subdoel sluit dat uit.
-8. **Vier subthema's als lege schil.** Volgens les 4 liever twee volledig dan vijf half. Hier zijn er twee uitgewerkt en vier afgebakend zonder cijfers, eerlijk als zodanig gemarkeerd. Dat is toegestaan, maar voor de score "Nu" van het thema dragen vooralsnog maximaal twee subthema's bij (en na punt 1 en 4 nog minder). Zet in `kader.md` expliciet hoeveel subdoelen daadwerkelijk meetellen.
-9. **`kader.md`**: paragraaf 5 noemt de OND-bron voor de armoedepercentages "OND-013" (toelichting). De data staan in OND-012. Corrigeer samen met punt 5.
-10. **Bron-URL OND-001** is de ongefilterde dataset (alle velden en landen). Dat is exact genoeg voor de citaten, maar een filter per veld (`field=EF461`) past bij les 8.
+1. **Kandidaten voor een geldige verdelingsindicator** (dit is wat goedkeuring van de twee uitgewerkte subthema's nodig heeft). Kansengelijkheid: een Eurostat-uitsplitsing van early leavers die voor 2025 in (bijna) alle lidstaten gevuld is (bijvoorbeeld naar verstedelijkingsgraad of burgerschap), of een CBS-reeks naar herkomst met minstens 10 meetjaren zonder breuk. Basisvaardigheden: PISA-aandeel onder niveau 2 per ESCS-kwartiel (OECD) met EU-27-waarden. Ik heb niet gecontroleerd of die data bestaan.
+2. **Eenzijdigheid van de uitkomstmaat.** De meetellende subdoelen meten alleen de onderkant (early leavers, laag presteren). Maatregelen voor excellentie of talent (hoogpresteerders, doorstroom naar hogere niveaus) lopen alleen via neveneffecten (H11.6). Benoem dit als kennislacune of voeg een indicator toe zodra een kandidaatmaatregel dat vraagt. Overweeg ook de politieke tegenhanger: kosten-baten van maatregelen die op de bovenkant mikken.
+3. **PISA-vergelijkbaarheid Nederland 2022.** Eurostat zet geen vlag op wiskunde, maar de sprong 15,8 naar 27,4 is groot en de helling hangt er sterk van af (zonder 2022 en 2025 zou de helling veel lager zijn). Controleer of de OECD voor Nederland een responsvoorbehoud of vergelijkbaarheidsvoorbehoud maakt (door mij niet geverifieerd) en leg het vast in KL-OND-014.
+4. **D4-label op de twee meetellende doelen.** Het aandeel early leavers en laag presteren meten uitkomsten, niet "toegang ongeacht achtergrond" (D4). Er is geen beter passend uitkomstdoel. Omdat labels sinds H11.6 alleen informatief zijn, is dit niet blokkerend. Houd het toelichtend in de inventaris.
+5. **Groepsindeling en "groepen waar het thema over gaat" (H11.29).** Leeftijd maakt scholieren en studenten grof zichtbaar (0-14 en 15-24), maar leraren, ouders en geboorteland niet. Het kader noemt dat zelf (KL-OND-010 en KL-OND-019) en ronde 1 liet het passeren. Zie structureel punt S3.
+6. **Schaalbronnen zonder waarde in het citaat** (verbeterpunt 1 ronde 1, niet gewijzigd). Het citaat bij de schaal is een datasettitel. De vindplaats verwijst nu wel naar `kader.md` paragraaf 6, wat acceptabel is voor afgeleide percentielen.
+7. **Placeholders met richting.** `administratieve-lasten-scholen` heeft `richting: lager-beter` en D5 zonder definitie of bron. Weeg H11.20 opnieuw af bij uitwerking: D5 op een meetellend subdoel is toegestaan als het regeldruk direct meet.
+8. **Kleine ruis.** `kader.md` noemt methodiek v1.2 (nu v1.3, geen invloed op het kader). `eerdereBreuken` bij `schooluitval-buiten-eu` noemt 2014 en 2019, maar Eurostat zet ook vlaggen op 2006 en 2013. Dat raakt de gebruikte periode (vanaf 2021) niet. Overlap rekenen en lezen: zorg dat de inventaris de factor in `overlapMet` meekrijgt (KL-OND-020).
+9. **Vier subthema's als lege schil.** Toegestaan en eerlijk gemarkeerd (les 4). Voor de themascore "Nu" telt na herstel nog steeds geen enkel subthema.
 
 ## Gecontroleerde claims
 
-Opnieuw opgehaald op 2026-10-31: Eurostat `sdg_04_40`, `edat_lfse_14` (wstatus POP, 18-24), `edat_lfse_02` (alle geboortelanden, vanaf 2014), CBS `86127NED` (armoede), CBS `03759ned` (leeftijd 2026). De wettekst (OND-006) is via WebFetch gelezen; Statistics Explained (OND-005) en de metadata (OND-002) rechtstreeks.
+Opnieuw opgehaald op 2026-10-31: Eurostat `sdg_04_40` (wiskunde en lezen, NL-reeks met vlaggen), `edat_lfse_14` (POP, 18-24, NL vanaf 2014), `edat_lfse_02` (NEU27_2020_FOR, NL), CBS `86127NED` (armoede 2024, alle negen leeftijdsgroepen plus de variabeledefinitie), de Leerplichtwet (OND-006, artikel 4b) en de Stcrt 2025, 34596 (OND-028, artikel 2.3). De EU-27-landwaarden uit `kader.md` paragraaf 6 heb ik zelf doorgerekend.
 
 | # | Claim | Resultaat |
 |---|---|---|
-| 1 | Schaal wiskunde EU-27 2025: 26,96 / 28,85 / 35,9 / 50,52, 27 landen zonder vlag | Klopt |
-| 2 | Schaal lezen EU-27 2025: 24,2 / 27,85 / 38,45 / 47,78 | Klopt |
-| 3 | Schaal early leavers (POP) EU-27 2025: 3,84 / 6,0 / 9,85 / 11,24; vlaggen HR u, LU u, FR d, ES d, DK b | Klopt |
-| 4 | NL early leavers 2021-2025: 5,1 (b) / 5,6 / 6,2 / 7,0 / 7,4; helling +0,60; midden 7,4 begrensd; band 10,4 en 13,4 | Klopt, H11.16 juist toegepast |
-| 5 | NL buiten EU 2021-2025: 6,5 (b) / 6,3 / 9,0 / 12,9 / 12,4; helling +1,84; 21,6 en 30,8; midden 12,9 | Rekenkundig klaar; de schaal is blokkerend punt 1 |
-| 6 | NL geboren in Nederland 2025 6,7; totaal 7,4 gelijk aan edat_lfse_14 | Klopt |
-| 7 | Twaalf lidstaten zonder cijfer buiten de EU geboren (2025) | Klopt |
-| 8 | NL wiskunde 15,8 / 27,4 / 29,7; helling drie punten +2,035; basislijn 39,9 en 50,1 | Rekenkundig juist, regelmatig onjuist (punten 2 en 3). Acht punten 2003-2025: helling +0,846 |
-| 9 | NL lezen: breuk 2018 (b), 24,1 / 34,6 / 38,5; midden 38,5; band 48,9 en 59,4 | Klopt (helling +2,088), H11.12 juist toegepast |
-| 10 | OND-002: EU-doel minder dan 15% in 2030; wiskunde meer dan vier punten zonder breuk; lezen twee punten | Klopt, citaat draagt het doel (richting voor lezen: verbeterpunt 2) |
-| 11 | OND-005: 9,1% EU-gemiddelde 2025; EU-doel minder dan 9% in 2030 | Klopt; terecht niet als `politiekDoel` |
-| 12 | OND-006 artikel 4b: inschrijvingsplicht eindigt op 18 jaar of startkwalificatie; artikel 1 onder f: startkwalificatie | Klopt, draagt de claim voor de kwalificatieplicht (context) en voor de definitie |
-| 13 | Armoede per leeftijdsgroep (86127NED, 2024) | Klopt; bron ontbreekt als object (punt 5) |
-| 14 | Leeftijdsgroepen en totaal (03759ned, 2026) | Klopt, iedere inwoner in precies één groep, code 22000 terecht niet meegeteld |
-| 15 | Inkomensgroepen (83932NED): 10 x 831,9 duizend, 1.663.800 / 4.991.400 / 1.663.800, totaal 8.318.600 | Rekenkundig en volgens H11.18 correct; de 831,9 per 10%-groep volgt uit het ontwerp van de tabel |
-| 16 | Kosten-subdoel per subthema aanwezig, zonder waarde of schaal (H11.1) | Klopt in alle zes |
-| 17 | Context-subdoelen voor omstreden richting (kwalificatieplicht, voorschriften, bevoegdheidseisen, bijzonder onderwijs, tertiair, omroep, cultuuruitgaven) | Terecht `context`, zonder D5 (H11.14) |
+| 1 | Percentielen EU-27 2025: early leavers 3,84 / 6,0 / 9,85 / 11,24; wiskunde 26,96 / 28,85 / 35,9 / 50,52; lezen 24,2 / 27,85 / 38,45 / 47,78 (27 landen elk, PERCENTILE.INC) | Klopt |
+| 2 | NL wiskunde 2003-2025, acht waarden, geen vlag; helling +0,846149; trend 33,9 en 38,2; band 36,0 en 42,4; midden 29,7 | Klopt, H11.23 en H11.27 juist toegepast |
+| 3 | NL lezen: vlaggen `b` op 2009 en 2018 (live bevestigd); drie meetjaren na de breuk; midden 38,5; band 54,2 en 69,8 (helling +2,0878) | Klopt, H11.12 juist toegepast |
+| 4 | NL early leavers POP: vlaggen `b` op 2014, 2019, 2021; vijf meetjaren; helling +0,60; midden 7,4; band 11,9 en 16,4 | Klopt |
+| 5 | NL buiten de EU geboren 2021-2025 (6,5 b / 6,3 / 9,0 / 12,9 / 12,4); helling +1,84; midden 12,9; band 26,2 en 40,0; geen schaal | Klopt, H11.22 juist toegepast |
+| 6 | Armoedepercentages per leeftijdsgroep 2024 (2,9 / 4,6 / 4,4 / 3,5 / 3,1 / 3,1 / 1,7 / 1,4 / 1,5) uit `PersonenArmRelatief_22` ("Het percentage personen in arme huishoudens"), dezelfde maat als in de andere kaders | Klopt; geen groep haalt 50%, dus geen kwetsbare leeftijdsgroep (H11.13) |
+| 7 | Groepssommen en totaal 18.130.208; grootste groep 14,8%; midden 60,0% van de huishoudens (H11.29) | Klopt (ronde 1 en nu consistent met `kader.json`) |
+| 8 | OND-006 artikel 4b: inschrijvingsplicht tot 18 jaar of startkwalificatie; niet het Eurostat-percentage; soort `wet` terecht niet gebruikt (H11.25) | Klopt |
+| 9 | OND-028 artikel 2.3: streefcijfers 18.000 en 23.000 nieuwe voortijdig schoolverlaters; andere grootheid, daarom geen `politiekDoel` | Klopt, en lost verbeterpunt 4 uit ronde 1 op (les 6) |
+| 10 | OND-002: EU-doel minder dan 15% in 2030 voor laag presteren in lezen, wiskunde en natuurwetenschappen; draagt de richting voor rekenen, lezen en de voorlopige lage-SES-indicator | Klopt; richting `consensus` is gedragen |
+| 11 | OND-005: EU-doel minder dan 9% early leavers in 2030; draagt de richting voor `voortijdig-schoolverlaten` en (afgeleid) `schooluitval-buiten-eu` | Klopt |
+| 12 | Kosten-subdoel in alle zes subthema's, geen waarde, geen schaal, D8 en D1 sluiten niets uit (H11.1, H11.19) | Klopt |
+| 13 | Context-subdoelen (kwalificatieplicht, voorschriften, bevoegdheidseisen, bijzonder onderwijs, tertiair bereik, omroep, cultuuruitgaven), zonder D5 (H11.14, H11.24) | Klopt |
+| 14 | H11.30: rekenen en lezen elk meetellend (verschillend vak); `schooluitval-buiten-eu` niet meetellend naast het totaal | Verdedigbaar en transparant (KL-OND-003, KL-OND-020) |
+| 15 | H11.21: subdoelen meten alleen wie in het onderwijs zit; toegangslacune KL-OND-021 | Voldoet (kennislacune, punt 20 extra strikt) |
+| 16 | Alle bron-ID's in `kader.json` bestaan in `bronnen.json` (29 van 29, geen ongebruikte); alle KL-verwijzingen bestaan; geen em dash; geen sturende woorden | Klopt |
 
-Niet van toepassing in de kaderfase: kwadranten, steelman, spiegelrun, blind scoren en publiekstekst. Eenzijdigheid is getoetst op indicatoren en uitkomstdoel-labels (blokkerend punt 4, verbeterpunt 7).
+Niet van toepassing in de kaderfase: kwadranten, steelman, spiegelrun, blind scoren en publiekstekst.
 
 ## Structurele punten (waarschijnlijk ook in andere thema's)
 
-- **S1. Uitkomstdoel-labels te ruim (punt 4).** Wonen had hetzelfde bij D4. Het patroon: een resultaatindicator krijgt D1 of D4 "omdat het erbij past". Elk thema met onderwijs-, zorg- of gezondheidsuitkomsten loopt dit risico.
-- **S2. Trendvenster bij onregelmatige reeksen (punt 3).** "10 meetjaren" is voor jaarlijkse reeksen gelijk aan 10 kalenderjaren, maar niet voor driejaarlijkse (PISA, enquêtes met tussenpozen). De methodiek zegt het niet expliciet. De eigenaar moet kiezen; anders interpreteert elke onderzoeker het anders.
-- **S3. Begrenzing H11.23 niet toegepast zonder breuk (punt 2).** Wonen had dit al als aandachtspunt B. Hier is de impact groot omdat de trend uit drie punten komt. Het rekenmodel moet de begrenzing afdwingen in plaats van de onderzoeker.
-- **S4. Nederlandse schaal met te korte reeks (punt 1)** komt terug bij elke indicator waarvan de EU-27 onvolledig is of de reeks breuken heeft. De onderzoeker zou vooraf moeten tellen: zonder 10 meetjaren is de schaal `null`.
-- **S5. Bronobjecten voor kwetsbaarheidspercentages (punt 5).** Het criterium H11.13 is een rekenstap op getallen die in elk thema als tekst kunnen blijven staan. Eis het bronobject voor de percentages.
-- **S6. Schaalcitaat is een titel (verbeterpunt 1)** en **richtingcitaat dekt de richting niet (verbeterpunt 2)**: bij meer thema's te verwachten.
+- **S1. Subthema dat niet goedkeurbaar is door een ontbrekende verdelingsindicator.** Methodiek 4.1 vraagt per subthema een meetellende verdelingsindicator, H11.22 en H11.17 schakelen er bij dunne data een uit. Er is geen regel voor wat een kader moet doen als geen enkel subthema een geldige verdelingsindicator heeft. De eigenaar of hoofdagent moet vastleggen: (a) zoek een andere indicator, (b) publiceer het subthema zonder verdeling met een kennislacune, of (c) lees 4.1 als "verdelingsindicator aanwezig, ook als die tijdelijk niet meetelt". Nu beslist elke toetser dit zelf.
+- **S2. "Meetjaren" is afgeleid van het aantal metingen (H11.26) en dat werkt.** De ronde-1-lezing met kalenderjaren is hiermee verholpen. Het blijft nuttig dat het rekenmodel het aantal metingen afdwingt (zelfde opmerking als S3 in ronde 1 over begrenzing).
+- **S3. H11.29, "de groepen waar het thema over gaat zichtbaar".** Bij thema's waar de doelgroep geen CBS-dimensie is (leerlingen, leraren, kunstenaars, omroepen), is leeftijd een proxy. De regel zegt niet wat toelaatbaar is als een tweede dimensie dubbel zou tellen. Verwacht dit bij Zorg, Jeugd en Cultuur. Leg vast dat een kennislacune volstaat (zoals hier) of vraag om een tweede dimensie als aparte tabel.
+- **S4. Voorbehoud van de brononderhouder bij reeksen zonder vlag.** Eurostat en OECD kunnen een lagere vergelijkbaarheid of responsvoorbehoud melden zonder `b`-vlag. Voeg aan H11.16 toe dat de onderzoeker de methodologische noot van de uitgever leest en die als kennislacune vastlegt als er een voorbehoud staat.
+- **S5. Uitkomstmaten die alleen de onderkant meten.** Bij onderwijs (floor) en vergelijkbaar bij zorg (wachttijden) en bestaanszekerheid (armoede) zit de politieke afweging soms ook aan de bovenkant. H11.21 gaat over toegang; een symmetrieregel voor "onder- en bovenkant" ontbreekt.
 
 ## Verslag aan de hoofdagent
 
-Kader afgekeurd in ronde 1. Alle cijfers kloppen; vijf blokkerende punten gaan over het toepassen van H11.
+Kader als geheel afgekeurd (ronde 2): alle vijf blokkerende punten uit ronde 1 zijn opgelost en er zijn geen nieuwe blokkerende fouten, maar geen subthema is goedkeurbaar. Kansengelijkheid en basisvaardigheden missen een meetellende verdelingsindicator (4.1, H11.17), de andere vier zijn lege schillen. Herstelronde 2 vraagt geen correctie, maar nieuwe data of een besluit van de eigenaar (structureel punt S1).

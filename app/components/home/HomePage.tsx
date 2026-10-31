@@ -86,12 +86,13 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
           className="text-3xl sm:text-5xl font-bold leading-tight mb-3"
           style={{ color: "var(--foreground)" }}
         >
-          Wat doet de politiek
+          Stel: AI was een politieke partij
           <br />
-          echt voor jou?
+          die alleen uitkomsten telt
         </h1>
         <p className="text-base sm:text-lg max-w-2xl mb-8" style={{ color: "var(--muted)" }}>
-          AI rekent het door. Zonder agenda, zonder partijkleur.
+          AI rekent het best verdedigbare beleid uit, voor iedere bevolkingslaag. Hoe
+          scoort Nederland ten opzichte van het AI-beleid?
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <a
@@ -119,7 +120,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
       >
         <div className="pagina">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-10" style={{ color: "var(--foreground)" }}>
-            Van scorebord tot bronnenrapport
+            Wat je per thema te zien krijgt
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             <div className="text-center md:text-left">
@@ -130,10 +131,10 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
                 </svg>
               </div>
               <h3 className="text-lg font-semibold mb-2" style={{ color: "var(--foreground)" }}>
-                Één oogopslag
+                De score
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Zie per thema hoeveel het huidige beleid laat liggen ten opzichte van het best verdedigbare alternatief.
+                Per thema: hoe scoort Nederland ten opzichte van het AI-beleid?
               </p>
             </div>
             <div className="text-center md:text-left">
@@ -144,10 +145,10 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
                 </svg>
               </div>
               <h3 className="text-lg font-semibold mb-2" style={{ color: "var(--foreground)" }}>
-                Groepsimpact
+                Per bevolkingslaag
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Wie profiteert? Wie betaalt de prijs? Per maatregel inzichtelijk gemaakt.
+                Wie gaat erop vooruit, wie levert in? Inzichtelijk per maatregel.
               </p>
             </div>
             <div className="text-center md:text-left">
@@ -160,10 +161,10 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
                 </svg>
               </div>
               <h3 className="text-lg font-semibold mb-2" style={{ color: "var(--foreground)" }}>
-                Volledige onderbouwing
+                Open onderbouwing
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Alle bronnen, doorrekeningen en kennislacunes. Transparant en downloadbaar.
+                Bronnen, doorrekeningen en kennislacunes. Alles navolgbaar.
               </p>
             </div>
           </div>
@@ -214,60 +215,41 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
         className="border-t py-10 sm:py-14"
         style={{ background: "var(--band-bg)", borderColor: "var(--card-border)" }}
       >
-        <div className="pagina">
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>
+        <div className="pagina space-y-6">
+          <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
             Waarom PolitiekCorrect.com?
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-            <p className="text-base leading-relaxed" style={{ color: "var(--muted)" }}>
-              Politiek is zelden zwart-wit. Maar veel beleid is aantoonbaar suboptimaal, niet vanwege
-              slechte bedoelingen, maar door coalitielogica, kennisgebrek en gebrek aan transparantie
-              over wie de prijs betaalt. AI brengt dat in beeld. AI analyseert, jij beslist.
-            </p>
-            <ul className="text-base leading-relaxed space-y-4" style={{ color: "var(--muted)" }}>
-              <li className="flex gap-3">
-                <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
-                <span>Geen partijkleur, geen adverteerders</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
-                <span>Elke persoon telt even zwaar</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
-                <span>Onzekerheid wordt altijd benoemd</span>
-              </li>
-            </ul>
-          </div>
+          <p className="text-base leading-relaxed max-w-none" style={{ color: "var(--muted)" }}>
+            Politiek is zelden zwart-wit. Maar veel beleid is aantoonbaar suboptimaal, niet vanwege slechte
+            bedoelingen, maar door coalitielogica, kennisgebrek en gebrek aan transparantie over wie de prijs
+            betaalt. AI brengt dat in beeld. AI analyseert, jij beslist.
+          </p>
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-base leading-relaxed" style={{ color: "var(--muted)" }}>
+            <li
+              className="flex gap-3 rounded-xl p-4"
+              style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+            >
+              <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
+              <span>Geen partijkleur, geen adverteerders</span>
+            </li>
+            <li
+              className="flex gap-3 rounded-xl p-4"
+              style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+            >
+              <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
+              <span>Elke persoon telt even zwaar</span>
+            </li>
+            <li
+              className="flex gap-3 rounded-xl p-4"
+              style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+            >
+              <span className="text-[var(--ok)] font-bold shrink-0">✓</span>
+              <span>Onzekerheid wordt altijd benoemd</span>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t" style={{ borderColor: "var(--card-border)", background: "var(--card-bg)" }}>
-        <div className="pagina py-8 space-y-4">
-          <p className="text-sm max-w-3xl" style={{ color: "var(--subtle)" }}>
-            PolitiekCorrect.com is onafhankelijk en niet gelieerd aan politieke partijen of
-            belangenorganisaties. Analyses zijn gebaseerd op openbare data.
-          </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-            <Link href="/methodiek" className="text-link">
-              Methodiek
-            </Link>
-            <Link href="/werkwijze" className="text-link">
-              Hoe de AI werkt
-            </Link>
-            <Link href="/over" className="text-link">
-              Over
-            </Link>
-            <Link href="/contact" className="text-link">
-              Contact
-            </Link>
-          </div>
-          <p className="text-xs" style={{ color: "var(--subtle)" }}>
-            {new Date().getFullYear()} PolitiekCorrect.com. Concept: nog geen analyses gepubliceerd.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }

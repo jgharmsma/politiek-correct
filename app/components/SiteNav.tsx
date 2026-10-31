@@ -9,21 +9,27 @@ export default function SiteNav() {
       className="border-b"
       style={{ borderColor: "var(--card-border)", background: "var(--card-bg)" }}
     >
-      <div className="pagina h-24 sm:h-28 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center">
-          <Image
-            src={logo}
-            alt="Politiek Correct - AI Beleidsanalyse"
-            height={62}
-            priority
-            className="logo-thema h-11 w-auto sm:h-[62px]"
-          />
-        </Link>
+      <div className="pagina flex flex-col gap-3 py-3 sm:h-28 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-0">
+        <div className="flex items-center justify-between gap-3 sm:contents">
+          <Link href="/" className="shrink-0">
+            <Image
+              src={logo}
+              alt="Politiek Correct - AI Beleidsanalyse"
+              height={62}
+              width={238}
+              priority
+              className="logo-thema h-12 w-auto max-w-[min(100%,13.5rem)] sm:h-[62px] sm:max-w-none"
+            />
+          </Link>
+          <div className="sm:hidden">
+            <ThemaKnop />
+          </div>
+        </div>
 
         <div className="flex items-center gap-3 sm:gap-5">
           <Link
             href="/"
-            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
+            className="hidden whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)] sm:inline"
             style={{ color: "var(--muted)" }}
           >
             Home
@@ -33,8 +39,7 @@ export default function SiteNav() {
             className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
             style={{ color: "var(--muted)" }}
           >
-            <span className="sm:hidden">Werkwijze</span>
-            <span className="hidden sm:inline">Hoe de AI werkt</span>
+            Werkwijze
           </Link>
           <Link
             href="/methodiek"
@@ -43,7 +48,9 @@ export default function SiteNav() {
           >
             Methodiek
           </Link>
-          <ThemaKnop />
+          <div className="hidden sm:block">
+            <ThemaKnop />
+          </div>
         </div>
       </div>
     </nav>

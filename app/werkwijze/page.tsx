@@ -115,20 +115,25 @@ const BEPERKINGEN: string[] = [
 ];
 
 function Kaart({ rol }: { rol: Rol }) {
+  const badge = rol.model === "Geen" ? rol.wie : `${rol.wie} · ${rol.model}`;
+
   return (
-    <div className="rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-        <h3 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
+    <div
+      className="flex h-full flex-col rounded-xl p-5"
+      style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+    >
+      <div className="mb-3 space-y-1">
+        <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
           {rol.naam}
         </h3>
         <span
-          className="text-xs font-semibold px-2 py-0.5 rounded-full"
+          className="inline-flex max-w-full text-xs font-semibold px-2 py-0.5 rounded-full"
           style={{ color: "var(--muted)", background: "var(--background)", border: "1px solid var(--card-border)" }}
         >
-          {rol.model === "Geen" ? rol.wie : `${rol.wie} · ${rol.model}`}
+          {badge}
         </span>
       </div>
-      <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+      <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--muted)" }}>
         {rol.doet}
       </p>
       {rol.persoon ? (
@@ -162,12 +167,12 @@ function Kaart({ rol }: { rol: Rol }) {
 
 export default function WerkwijzePagina() {
   return (
-    <div className="pagina leestekst min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
+    <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Hoe de AI werkt
         </h1>
-        <p className="text-lg leading-relaxed max-w-3xl" style={{ color: "var(--muted)" }}>
+        <p className="text-lg leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
           Het onderzoek op deze site wordt gedaan door een team van AI-agents, elk met een eigen taak. Een mens zet het
           werk aan, maar beslist niet wat eruit komt. Op deze pagina staat wie wat doet, welke modellen we gebruiken en
           waar de grenzen liggen.
@@ -189,7 +194,7 @@ export default function WerkwijzePagina() {
         <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
           Van vraag tot uitkomst
         </h2>
-        <ol className="space-y-4">
+        <ol className="space-y-4" style={{ maxWidth: "none" }}>
           {STAPPEN.map((s, i) => (
             <li key={s.titel} className="flex gap-4">
               <span
@@ -198,11 +203,11 @@ export default function WerkwijzePagina() {
               >
                 {i + 1}
               </span>
-              <div>
+              <div className="min-w-0 flex-1">
                 <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
                   {s.titel}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
                   {s.tekst}
                 </p>
               </div>
@@ -215,7 +220,7 @@ export default function WerkwijzePagina() {
         <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
           Hoe de methodiek tot stand kwam
         </h2>
-        <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
+        <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
           De eerste opzet (versie 0.1, maart 2026) was een werkdocument. In oktober 2026 heeft de hoofdagent daarop een
           nieuwe methodiek gebaseerd. Die volgt waar mogelijk bestaande kaders, zoals de Brede Welvaart-monitor van het
           CBS. Een aparte reviewagent heeft hem kritisch beoordeeld, en de verbeteringen zijn overgenomen. Op 30
@@ -229,7 +234,7 @@ export default function WerkwijzePagina() {
         <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
           Grenzen van deze aanpak
         </h2>
-        <ul className="space-y-3">
+        <ul className="space-y-3" style={{ maxWidth: "none" }}>
           {BEPERKINGEN.map((b) => (
             <li key={b} className="flex gap-3 leading-relaxed" style={{ color: "var(--muted)" }}>
               <span aria-hidden className="shrink-0 font-bold" style={{ color: "var(--subtle)" }}>

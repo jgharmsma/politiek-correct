@@ -1,0 +1,966 @@
+{
+  "thema": "klimaat-energie",
+  "versie": 1,
+  "status": "concept",
+  "peildatum": "2026-10-31",
+  "huishoudens": {
+    "aantal": 8474674,
+    "jaar": 2026,
+    "bron": {
+      "id": "KLE-009",
+      "citaat": "\"TotaalParticuliereHuishoudens_1\":8474674",
+      "vindplaats": "71486ned, RegioS=NL01, LeeftijdReferentiepersoon=10000, Perioden=2026JJ00 (1 januari 2026), kolom TotaalParticuliereHuishoudens_1"
+    }
+  },
+  "groepsindeling": {
+    "dimensie": "huishoudenssituatie",
+    "peiljaar": 2026,
+    "kwetsbaarCriterium": {
+      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Het aandeel onder die grens is in deze run niet per groep uit 86127NED gehaald. kwetsbaar=false is daarom geen uitkomst van het criterium (KL-KLE-011). Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep.",
+      "regel": "methodiek H11.13",
+      "bron": {
+        "id": "KLE-015",
+        "citaat": "Voor de armoedekwalificatie wordt de nieuwe meetmethode van het CBS, SCP en Nibud gehanteerd.",
+        "vindplaats": "86127NED, tabeltoelichting (TableInfos, ShortDescription)"
+      }
+    },
+    "totaalPersonen": 18130208,
+    "groepen": [
+      {
+        "id": "particulier",
+        "naam": "Personen in particuliere huishoudens",
+        "aantalPersonen": 17795208,
+        "bron": {
+          "id": "KLE-010",
+          "citaat": "\"TotaleBevolking_1\":18130208",
+          "vindplaats": "Rest: totale bevolking 1 januari 2026 (85496NED, TotaleBevolking_1, eenheid aantal) min 335.000 personen in institutionele huishoudens (PersonenInInstitutioneleHuishoudens_64 = 335, eenheid x 1 000, KLE-011) = 17.795.208. De twee groepen sluiten elkaar uit volgens de CBS-indeling particulier versus institutioneel."
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens niet uit 86127NED gehaald. kwetsbaar=false is een keuze bij ontbrekende data, geen uitkomst van H11.13 (KL-KLE-011)."
+      },
+      {
+        "id": "institutioneel",
+        "naam": "Personen in institutionele huishoudens",
+        "aantalPersonen": 335000,
+        "bron": {
+          "id": "KLE-010",
+          "citaat": "\"PersonenInInstitutioneleHuishoudens_64\":335",
+          "vindplaats": "85496NED, Perioden=2026JJ00, kolom PersonenInInstitutioneleHuishoudens_64. Eenheid x 1 000 (KLE-011), dus 335.000 personen, peildatum 1 januari 2026."
+        },
+        "bronEenheid": {
+          "id": "KLE-011",
+          "citaat": "x 1 000",
+          "vindplaats": "85496NED DataProperties, Key PersonenInInstitutioneleHuishoudens_64, veld Unit"
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Geen armoedecijfer voor deze groep in deze run. Het criterium H11.13 is niet getoetst. De groep is niet per definitie zonder buffer. kwetsbaar=false is een keuze bij ontbrekende data (KL-KLE-011)."
+      }
+    ],
+    "nietIngedeeld": {
+      "omschrijving": "Dakloze mensen van 18 tot 65 jaar staan niet in de som. Hun overlap met particulier en institutioneel is niet geverifieerd, en het peiljaar wijkt af (KL-KLE-010).",
+      "aantalPersonen": 33000,
+      "jaar": 2024,
+      "bron": {
+        "id": "KLE-016",
+        "citaat": "\"DaklozeMensen_1\":33.0",
+        "vindplaats": "85616NED, Persoonskenmerken=T009002, Perioden=2024JJ00. Eenheid x 1 000 (KLE-017), dus 33.000. Voor 2025 en 2026 gaf hetzelfde filter geen rij."
+      },
+      "bronEenheid": {
+        "id": "KLE-017",
+        "citaat": "x 1 000",
+        "vindplaats": "85616NED DataProperties, Key DaklozeMensen_1, veld Unit"
+      }
+    },
+    "inkomensindeling": {
+      "regel": "methodiek H11.18",
+      "peiljaar": 2024,
+      "inkomensbegrip": "besteedbaar huishoudinkomen",
+      "eenheid": "particuliere huishoudens",
+      "bronBegrip": {
+        "id": "KLE-014",
+        "citaat": "Besteedbaar inkomen",
+        "vindplaats": "83932NED, dimensie Inkomensbegrippen, code A043966, veld Title"
+      },
+      "groepen": [
+        {
+          "id": "laag",
+          "naam": "Laag",
+          "omschrijving": "Eerste kwintiel van het besteedbaar huishoudinkomen: de 1e en 2e 10%-groep van CBS.",
+          "aantalHuishoudens": 1652400,
+          "afleiding": "2 x 826,2 duizend = 1.652.400 huishoudens",
+          "bron": {
+            "id": "KLE-012",
+            "citaat": "\"ParticuliereHuishoudens_1\":826.2",
+            "vindplaats": "83932NED, Inkomensbegrippen=Besteedbaar inkomen (A043966), KenmerkenVanHuishoudens=1050010, Perioden=2024JJ00, kolom ParticuliereHuishoudens_1 (x 1 000). Elke 10%-groep telt 826,2 duizend huishoudens."
+          },
+          "bronLabel": {
+            "id": "KLE-013",
+            "citaat": "Inkomen: 1e 10%-groep (laag inkomen)",
+            "vindplaats": "83932NED, Inkomensklassen, codes A028702 (1e 10%-groep) en A028703 (2e 10%-groep)"
+          }
+        },
+        {
+          "id": "midden",
+          "naam": "Midden",
+          "omschrijving": "Tweede tot en met vierde kwintiel: de 3e tot en met 8e 10%-groep.",
+          "aantalHuishoudens": 4957200,
+          "afleiding": "6 x 826,2 duizend = 4.957.200 huishoudens",
+          "bron": {
+            "id": "KLE-012",
+            "citaat": "\"ParticuliereHuishoudens_1\":826.2",
+            "vindplaats": "83932NED, Inkomensbegrippen=A043966, KenmerkenVanHuishoudens=1050010, Perioden=2024JJ00, kolom ParticuliereHuishoudens_1 (x 1 000)"
+          }
+        },
+        {
+          "id": "hoog",
+          "naam": "Hoog",
+          "omschrijving": "Vijfde kwintiel: de 9e en 10e 10%-groep.",
+          "aantalHuishoudens": 1652400,
+          "afleiding": "2 x 826,2 duizend = 1.652.400 huishoudens",
+          "bron": {
+            "id": "KLE-012",
+            "citaat": "\"ParticuliereHuishoudens_1\":826.2",
+            "vindplaats": "83932NED, Inkomensbegrippen=A043966, KenmerkenVanHuishoudens=1050010, Perioden=2024JJ00, kolom ParticuliereHuishoudens_1 (x 1 000)"
+          },
+          "bronLabel": {
+            "id": "KLE-013",
+            "citaat": "Inkomen: 10e 10%-groep (hoog inkomen)",
+            "vindplaats": "83932NED, Inkomensklassen, codes A028710 en A028711"
+          }
+        }
+      ],
+      "totaalHuishoudens": 8262200,
+      "totaalBron": {
+        "id": "KLE-012",
+        "citaat": "\"ParticuliereHuishoudens_1\":8262.2",
+        "vindplaats": "83932NED, Inkomensklassen=T001226, verder hetzelfde filter, kolom ParticuliereHuishoudens_1 (x 1 000)"
+      },
+      "hardeRegel": "Harde regel 6.2.1 (methodiek H11.13) geldt voor de groep laag.",
+      "toelichting": "CBS publiceert 10%-groepen van gelijke omvang. Een kwintiel is de som van twee opeenvolgende 10%-groepen. Dit is een tweede dimensie naast huishoudenssituatie. De tabel telt 8.262.200 particuliere huishoudens in 2024. Dat is niet de 8.474.674 huishoudens op 1 januari 2026 en niet de bevolking van 18.130.208. De Eurostat-grens van 60% van de mediaan is een andere afbakening dan het eerste kwintiel."
+    }
+  },
+  "subthemas": [
+    {
+      "id": "co2-reductie",
+      "naam": "CO2-reductie",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "broeikasgas-index",
+          "rol": "doel",
+          "omschrijving": "De netto-uitstoot van broeikasgassen in Nederland daalt ten opzichte van 1990",
+          "indicator": "Index van de binnenlandse netto broeikasgasuitstoot, 1990=100, inclusief landgebruik (LULUCF) en exclusief memo-items (internationale bunkers)",
+          "eenheid": "index, 1990=100",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-003",
+              "citaat": "de netto-uitstoot van broeikasgassen uiterlijk in 2050 tot nul reduceert",
+              "vindplaats": "Klimaatwet, artikel 2 lid 1 onder a, geldend 1 januari 2026"
+            },
+            "aanvullend": [
+              {
+                "id": "KLE-003",
+                "citaat": "een reductie van de emissies van broeikasgassen van 55% ten opzichte van 1990",
+                "vindplaats": "Klimaatwet, artikel 2 lid 2. Het lid zegt 'streven naar'. De KEV noemt dit een streefdoel (KLE-002)."
+              }
+            ],
+            "toelichting": "Artikel 2 lid 3 definieert emissies als de nationale inventaris inclusief verwijdering per put. Dat sluit aan op Eurostat src_crf=TOTXMEMO (inclusief LULUCF, exclusief memo-items). Lager op deze index is de wettelijke richting. De EU-rangorde is gevoelig voor de LULUCF-boekhouding: Zweden staat op -57,7 (KL-KLE-013)."
+          },
+          "huidig": {
+            "waarde": 63.7,
+            "jaar": 2024,
+            "bron": {
+              "id": "KLE-001",
+              "citaat": "63.7",
+              "vindplaats": "sdg_13_10, freq=A, src_crf=TOTXMEMO, unit=I90, geo=NL, time=2024. Dataset bijgewerkt 2026-04-22. KEV 2026 noemt voor 2024 144 megaton en 36 procent reductie (index afgerond 64); Eurostat heeft 144,4 megaton en index 63,7."
+            }
+          },
+          "schaal": {
+            "p10": 31.18,
+            "p90": 97.02,
+            "basis": "eu27",
+            "jaar": 2024,
+            "bron": {
+              "id": "KLE-001",
+              "citaat": "Domestic net greenhouse gas emissions",
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2024, TOTXMEMO, I90. Lineaire interpolatie, positie = (n-1) x p (PERCENTILE.INC): 31,18 / 48,15 / 83,2 / 97,02. Landen in kader.md. n=27, geen ontbrekende landen."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 48.15,
+            "p75": 83.2
+          },
+          "politiekDoel": {
+            "waarde": 45,
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-003",
+              "citaat": "een reductie van de emissies van broeikasgassen van 55% ten opzichte van 1990",
+              "vindplaats": "Klimaatwet, artikel 2 lid 2. Op een index 1990=100 is 55 procent reductie index 45. KEV vertaalt hetzelfde streefdoel naar 102 megaton, gegeven 1990=227 megaton (102/227 x 100 = 44,9)."
+            }
+          },
+          "basislijn": {
+            "2030": {
+              "waarde": 50.7,
+              "laag": 46.7,
+              "hoog": 53.7
+            },
+            "2035": {
+              "waarde": 43.9,
+              "laag": 39.1,
+              "hoog": 48.2
+            },
+            "methode": "prognose",
+            "bron": {
+              "id": "KLE-002",
+              "citaat": "227     144     145        115",
+              "vindplaats": "Kerntabel 1, rij Totaal (megaton): 1990=227, 2024=144, 2025 voorlopig=145, rekenwaarde basispad 2030=115, daarna de band 106-122. Index 2030 = 115/227 x 100 = 50,7. Band index = 106/227 x 100 = 46,7 tot 122/227 x 100 = 53,7. 2035 is geen gepubliceerde rekenwaarde (KL-KLE-001): lineair tussen index 50,7 en het midden van de 2040-band 71,4-96,9 megaton (index 31,5 tot 42,7, midden 37,1). Index 2035 = 43,9, band 39,1 tot 48,2. PBL schrijft dat een rekenwaarde voor 2040 niet verantwoord is."
+            },
+            "aanvullend": [
+              {
+                "id": "KLE-002",
+                "citaat": "niet verantwoord om uit te gaan van rekenwaarden",
+                "vindplaats": "Paragraaf 1.4, over de raming voor 2040"
+              },
+              {
+                "id": "KLE-002",
+                "citaat": "106 tot 122 megaton CO2-equivalenten in 2030",
+                "vindplaats": "Paragraaf 2.1"
+              }
+            ]
+          },
+          "uitkomstdoelen": ["D7", "D8"],
+          "toelichting": "Het basispad is vastgesteld en voorgenomen beleid met peildatum 1 januari, niet het aanvullende beleid. De getoonde score loopt tegen 0 of 100 aan als een waarde buiten P10-P90 valt; de pakketkeuze rekent onbegrensd (H11.15). Index 50,7 in 2030 ligt binnen de schaal. Index 43,9 in 2035 ook."
+        },
+        {
+          "id": "uitstoot-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "De klimaat- en energielast en de uitstoot die samenhangt met het laagste inkomenskwintiel zijn zichtbaar",
+          "indicator": "Broeikasgasuitstoot of energiegerelateerde klimaatlast van het eerste kwintiel, als aandeel of in ton per huishouden",
+          "eenheid": "niet vastgesteld",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-003",
+              "citaat": "de netto-uitstoot van broeikasgassen uiterlijk in 2050 tot nul reduceert",
+              "vindplaats": "Klimaatwet, artikel 2 lid 1 onder a. De richting geldt voor uitstoot. Een aparte verdelingsreeks naar inkomen is niet gevonden (KL-KLE-004)."
+            }
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen reeks. Zie KL-KLE-004."
+          },
+          "uitkomstdoelen": ["D1", "D7"]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema CO2-reductie, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Vastgelegd in methodiek 4.1, 4.4 en H11.1. Geen externe bron nodig."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. Het formaat kent alleen prognose en standaardtrend. De waarde vult het rekenmodel in. H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder netto last per huishouden per jaar. Telt alleen mee in de pakketkeuze."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: kader.huishoudens (8.474.674). H11.19: D1 en D8 op dit subdoel sluiten neveneffecten op die doelen niet uit."
+        },
+        {
+          "id": "ets-dekking",
+          "rol": "context",
+          "omschrijving": "Deel van de nationale broeikasgasuitstoot dat onder het Europese emissiehandelssysteem ETS1 valt",
+          "indicator": "Aandeel van de nationale broeikasgasuitstoot dat onder ETS1 valt",
+          "eenheid": "% van de nationale uitstoot",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context volgens H11.14. Of een groter aandeel onder emissiehandel beter is, is politiek omstreden. D5 telt mee via de vrijheidscheck per maatregel. Geen uitkomstdoel D5, anders zou die check wegvallen (H11.6). Een vrijheid-indicator met breed gedragen richting (administratieve lasten bij gelijk doelbereik) is niet gevonden (KL-KLE-012)."
+          },
+          "huidig": {
+            "waarde": 43,
+            "jaar": 2025,
+            "bron": {
+              "id": "KLE-002",
+              "citaat": "van 41 procent in 2024 naar 43 procent in 2025",
+              "vindplaats": "Paragraaf 2.2. ETS1-aandeel in de nationale uitstoot. ETS2 geldt volgens de KEV pas vanaf 2028, dus dit aandeel is geen stabiele reeks (KL-KLE-014)."
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": []
+        }
+      ]
+    },
+    {
+      "id": "energietransitie",
+      "naam": "Energietransitie",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "aandeel-hernieuwbaar",
+          "rol": "doel",
+          "omschrijving": "Het aandeel hernieuwbare energie in het bruto-eindverbruik stijgt",
+          "indicator": "Aandeel hernieuwbare energie in het bruto-eindverbruik van energie",
+          "eenheid": "% van het bruto-eindverbruik",
+          "richting": "hoger-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-005",
+              "citaat": "42.5% of energy from renewable sources in the EU's gross final consumption by 2030",
+              "vindplaats": "Europese Commissie, pagina Renewable Energy Directive. De pagina noemt een bindend EU-doel van ten minste 42,5 procent in 2030, met een streven van 45 procent. De richtlijntekst op EUR-Lex is in deze run niet geopend (KL-KLE-003)."
+            },
+            "aanvullend": [
+              {
+                "id": "KLE-003",
+                "citaat": "aandeel hernieuwbare energie, berekend in overeenstemming met de artikelen 5 tot en met 11 van de Richtlijn hernieuwbare energie, in het brutoeindverbruik van energie",
+                "vindplaats": "Klimaatwet, artikel 1, begrip aandeel hernieuwbare energie. De wet noemt het begrip. Het percentage 39 staat niet in dit artikel."
+              }
+            ]
+          },
+          "huidig": {
+            "waarde": 20.18,
+            "jaar": 2024,
+            "bron": {
+              "id": "KLE-004",
+              "citaat": "20.18",
+              "vindplaats": "nrg_ind_ren, nrg_bal=REN, unit=PC, geo=NL, time=2024. Geen voorlopige vlag. 2025 is 22,7 met vlag p. De schaal gebruikt 2024 omdat 2025 voor alle lidstaten voorlopig is."
+            }
+          },
+          "schaal": {
+            "p10": 16.75,
+            "p90": 45.91,
+            "basis": "eu27",
+            "jaar": 2024,
+            "bron": {
+              "id": "KLE-004",
+              "citaat": "Main indicators - share of renewable energy",
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2024, REN, PC. PERCENTILE.INC, afgerond op 2 decimalen: 16,75 / 18,74 / 35,86 / 45,91. Onbegrensd: 16,7516 / 18,7375 / 35,8635 / 45,9054. Landen in kader.md."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 18.74,
+            "p75": 35.86
+          },
+          "politiekDoel": {
+            "waarde": 39,
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-002",
+              "citaat": "39 procent van het bruto eindverbruik",
+              "vindplaats": "Bijlage 2, tabel 2, rij Bijdrage aan EU-doel hernieuwbare energie 2030 (bindend), kolom Doel. PBL noemt als bron RED (artikel 3). De richtlijntekst is niet geopend (KL-KLE-003)."
+            }
+          },
+          "basislijn": {
+            "2030": {
+              "waarde": 34,
+              "laag": 31,
+              "hoog": 37
+            },
+            "2035": {
+              "waarde": 41.3,
+              "laag": 36.5,
+              "hoog": 46
+            },
+            "methode": "prognose",
+            "bron": {
+              "id": "KLE-002",
+              "citaat": "9        23        34            31 - 37                   32 - 38                   42 - 55",
+              "vindplaats": "Kerntabel 2, rij aandeel hernieuwbare energie (procent): 2019=9, 2025 voorlopig=23, rekenwaarde basispad 2030=34, band basispad 2030=31-37, band inclusief aanvullend beleid 2030=32-38, band basispad 2040=42-55. De basislijn gebruikt het basispad, niet het aanvullende beleid. 2035 is interpolatie (KL-KLE-001): midden (34 + 48,5) / 2 = 41,25, afgerond 41,3. Band (31+42)/2 = 36,5 tot (37+55)/2 = 46. 48,5 is het midden van 42-55 en geen door PBL gepubliceerde rekenwaarde."
+            }
+          },
+          "uitkomstdoelen": ["D7"],
+          "toelichting": "Definitieverschil: de KEV-voetnoot zegt dat 2019 conform REDI is, 2020-2024 conform REDII en vanaf 2025 conform REDIII, inclusief hernieuwbare scheepvaartbunkers. De schaal en de huidige waarde zijn Eurostat 2024. De raming 2030 is REDIII. Ze staan niet volledig op dezelfde definitie (KL-KLE-002). Eurostat 2025 (22,7, vlag p) ligt dicht bij de KEV-waarde 23 voor 2025."
+        },
+        {
+          "id": "hernieuwbaar-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen delen mee in hernieuwbare warmte en elektriciteit",
+          "indicator": "Aandeel huishoudens in het eerste inkomenskwintiel met hernieuwbare hoofdverwarming of eigen hernieuwbare opwek",
+          "eenheid": "% van de huishoudens in het eerste kwintiel",
+          "richting": "hoger-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-005",
+              "citaat": "42.5% of energy from renewable sources in the EU's gross final consumption by 2030",
+              "vindplaats": "Europese Commissie, Renewable Energy Directive. De richting van het aandeel is dezelfde als het hoofddoel. Een reeks naar inkomen is niet gevonden (KL-KLE-005)."
+            }
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen reeks. Zie KL-KLE-005."
+          },
+          "uitkomstdoelen": ["D1", "D7"]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema energietransitie, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, H11.1."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: 8.474.674 huishoudens. H11.19."
+        },
+        {
+          "id": "verplicht-aandeel",
+          "rol": "context",
+          "omschrijving": "Deel van het energieverbruik waarvoor een verplicht aandeel hernieuwbare energie of een bijmengverplichting geldt",
+          "indicator": "Aandeel van het finale energieverbruik dat onder een wettelijke hernieuwbare-energieverplichting valt",
+          "eenheid": "% van het finale energieverbruik",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context volgens H11.14. De verplichting zelf is een gebod. Of meer verplichting beter is, is omstreden. D5 via de vrijheidscheck. Geen meetreeks gevonden (KL-KLE-012)."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": []
+        }
+      ]
+    },
+    {
+      "id": "energierekening",
+      "naam": "Energierekening",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "achterstand-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen hebben geen betalingsachterstand op nutsvoorzieningen",
+          "indicator": "Aandeel personen onder 60% van het mediane equivalente inkomen in een huishouden met een betalingsachterstand op nutsvoorzieningen",
+          "eenheid": "% van de personen onder 60% mediaan",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-008",
+              "citaat": "must submit a national objective to reduce energy poverty",
+              "vindplaats": "Europese Commissie, Energy poverty, alinea over de Governance Regulation. De pagina zegt dat een lidstaat een nationaal doel moet indienen om energiearmoede te verminderen als een significant aantal huishoudens in energiearmoede is vastgesteld. De verordeningstekst is niet geopend."
+            },
+            "aanvullend": [
+              {
+                "id": "KLE-008",
+                "citaat": "The EU is committed to tackling energy poverty and ensuring that vulnerable consumers have affordable access to essential energy services.",
+                "vindplaats": "Europese Commissie, Energy poverty, paginakop"
+              }
+            ],
+            "toelichting": "De indicator is Eurostat 'Arrears on utility bills', niet de volledige wettelijke definitie van energiearmoede. De Commissiepagina noemt niet-betaalbaarheid als oorzaak. Of nutsvoorzieningen ook water omvatten, is in deze run niet in een definitiepagina bevestigd (KL-KLE-006). De grens van 60% van de mediaan is niet het eerste kwintiel uit H11.18."
+          },
+          "huidig": {
+            "waarde": 7.6,
+            "jaar": 2025,
+            "bron": {
+              "id": "KLE-006",
+              "citaat": "7.6",
+              "vindplaats": "ilc_mdes07, hhcomp=TOTAL, rskpovth=B_60, unit=PC, geo=NL, time=2025. Geen statusvlag op NL 2025."
+            }
+          },
+          "schaal": {
+            "p10": 7.78,
+            "p90": 27.2,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "KLE-006",
+              "citaat": "Arrears on utility bills",
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, B_60: 7,78 / 9,30 / 18,70 / 27,20. PERCENTILE.INC. NL 7,6 ligt onder P10. Landen in kader.md. Griekenland 66,5 trekt P90 omhoog."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 9.3,
+            "p75": 18.7
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 7.9,
+              "laag": 7.6,
+              "hoog": 8
+            },
+            "2035": {
+              "waarde": 8.2,
+              "laag": 7.6,
+              "hoog": 8.5
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "KLE-006",
+              "citaat": "7.6",
+              "vindplaats": "Reeks NL B_60 2016-2025: 6,1 (vlag b) / 6,6 / 5,0 / 5,6 / 5,8 / 4,6 / 5,0 / 4,5 / 6,8 / 7,6. De vlag b staat op 2016, het eerste jaar van het venster. Daarna 10 meetjaren. OLS-helling +0,057 procentpunt per jaar. Zelfde lezing als het Wonen-kader: geen H11.16-plafond omdat de breuk op de start van het venster valt. Waarde = 7,6 + helling x (jaar-2025). Band: geen verandering tot helling x 1,5. Geen planbureauprognose van deze indicator gevonden."
+            }
+          },
+          "uitkomstdoelen": ["D1"],
+          "toelichting": "NL 7,6 ligt onder P10 (7,78). De getoonde score is daardoor 100. De pakketkeuze rekent onbegrensd (H11.15). De basislijn blijft rond 8 en dus ook onder of vlak bij P10."
+        },
+        {
+          "id": "achterstand-totaal",
+          "rol": "doel",
+          "omschrijving": "Huishoudens hebben geen betalingsachterstand op nutsvoorzieningen",
+          "indicator": "Aandeel personen in een huishouden met een betalingsachterstand op nutsvoorzieningen",
+          "eenheid": "% van de personen",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "wet",
+            "bron": {
+              "id": "KLE-008",
+              "citaat": "The EU is committed to tackling energy poverty and ensuring that vulnerable consumers have affordable access to essential energy services.",
+              "vindplaats": "Europese Commissie, Energy poverty, paginakop"
+            },
+            "toelichting": "Zelfde richting als de verdelingsindicator. De totale reeks telt ook huishoudens boven 60% van de mediaan. Overlap: personen onder 60% mediaan zitten in beide indicatoren."
+          },
+          "huidig": {
+            "waarde": 2.2,
+            "jaar": 2025,
+            "bron": {
+              "id": "KLE-007",
+              "citaat": "2.2",
+              "vindplaats": "ilc_mdes07, hhcomp=TOTAL, rskpovth=TOTAL, unit=PC, geo=NL, time=2025"
+            }
+          },
+          "schaal": {
+            "p10": 2.72,
+            "p90": 12.4,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "KLE-007",
+              "citaat": "Arrears on utility bills",
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, totale bevolking: 2,72 / 4,25 / 7,80 / 12,40. NL 2,2 ligt onder P10. Landen in kader.md."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 4.25,
+            "p75": 7.8
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 2.2,
+              "laag": 2.1,
+              "hoog": 2.2
+            },
+            "2035": {
+              "waarde": 2.1,
+              "laag": 2.1,
+              "hoog": 2.2
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "KLE-007",
+              "citaat": "2.2",
+              "vindplaats": "Reeks NL totaal 2016-2025: 2,0 (vlag b) / 2,1 / 1,5 / 1,5 / 1,5 / 1,2 / 1,5 / 1,2 / 1,9 / 2,2. OLS-helling -0,008 procentpunt per jaar. Zelfde breuklezing als achterstand-lage-inkomens. Afgerond op 1 decimaal blijft het midden 2,2 in 2030 en 2,1 in 2035. Band van geen verandering (2,2) tot helling x 1,5."
+            }
+          },
+          "uitkomstdoelen": ["D1"],
+          "toelichting": "Onder P10, dus getoonde score 100 (H11.15). Een effect op achterstand-lage-inkomens valt deels samen met een effect op deze indicator, omdat de lage-inkomensgroep in het totaal zit."
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema energierekening, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, H11.1."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: 8.474.674 huishoudens. H11.19."
+        },
+        {
+          "id": "prijsregulering-energie",
+          "rol": "context",
+          "omschrijving": "Deel van de huishoudelijke energieafname met een wettelijk gemaximeerde prijs",
+          "indicator": "Aandeel van het huishoudelijke elektriciteits- en gasverbruik waarvoor een wettelijk prijsmaximum geldt",
+          "eenheid": "% van het huishoudelijke verbruik",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context volgens H11.14. Een prijsmaximum is prijsregulering. De richting is omstreden. D5 via de vrijheidscheck. Geen landelijke reeks gevonden (KL-KLE-012)."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": []
+        }
+      ]
+    },
+    {
+      "id": "netcongestie",
+      "naam": "Netcongestie",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "transportschaarste",
+          "rol": "doel",
+          "omschrijving": "Er is genoeg transportcapaciteit op het elektriciteitsnet voor afname en invoeding",
+          "indicator": "Nog niet vastgesteld. KEV onderscheidt fysieke netcongestie en transportschaarste. Een landelijk aandeel of een EU-27-reeks is in deze run niet gevonden.",
+          "eenheid": "niet vastgesteld",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "KLE-002",
+              "citaat": "tijdens piekmomenten groter is dan het elektriciteitsnet aankan",
+              "vindplaats": "Tekstkader 1.1. De zin beschrijft fysieke netcongestie als een toestand die netbeheerders voorkomen. Dat draagt 'minder congestie is beter' alleen voor de fysieke overbelasting. Of elke vorm van schaarstebeleid beter of slechter is, is niet apart vastgesteld."
+            },
+            "toelichting": "Voorlopige definitie (H11.17). Geen waarde, geen schaal (KL-KLE-007)."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": ["D7"]
+        },
+        {
+          "id": "wachtrij-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen worden niet onevenredig geraakt door een wachtrij voor een aansluiting of verzwaring",
+          "indicator": "Aandeel huishoudens in het eerste kwintiel met een geweigerde of vertraagde netaansluiting",
+          "eenheid": "niet vastgesteld",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Geen reeks (KL-KLE-007). Richting niet ingevuld zolang de indicator niet bestaat."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": ["D1"]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema netcongestie, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, H11.1."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: 8.474.674 huishoudens. H11.19."
+        },
+        {
+          "id": "congestiemanagement",
+          "rol": "context",
+          "omschrijving": "Gebruik van congestiemanagement en andere verplichtingen om fysieke overbelasting te voorkomen",
+          "indicator": "Omvang van verplicht congestiemanagement of aansluitvoorwaarden",
+          "eenheid": "niet vastgesteld",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context volgens H11.14. Congestiemanagement is een gebod of een beperking van afname en invoeding. De richting is omstreden. Geen reeks (KL-KLE-012)."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": []
+        }
+      ]
+    },
+    {
+      "id": "klimaatadaptatie",
+      "naam": "Klimaatadaptatie",
+      "status": "concept",
+      "subdoelen": [
+        {
+          "id": "klimaatschade",
+          "rol": "doel",
+          "omschrijving": "Schade en blootstelling door weer- en klimaatextremen nemen af",
+          "indicator": "Nog niet vastgesteld. Bedoeld is een EU-27-vergelijkbare maat voor schade of blootstelling, bijvoorbeeld economische schade per inwoner of het aandeel personen in een overstromingsgevoelig gebied.",
+          "eenheid": "niet vastgesteld",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Voorlopig (H11.17). Geen geopende reeks en dus geen richtingscitaat (KL-KLE-008). Lager-beter is de werkhypothese voor schade, niet een vastgestelde richting."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": ["D7"]
+        },
+        {
+          "id": "blootstelling-lage-inkomens",
+          "rol": "verdeling",
+          "omschrijving": "Huishoudens met een laag inkomen zijn niet onevenredig blootgesteld aan hitte, wateroverlast of droogte",
+          "indicator": "Aandeel personen in het eerste kwintiel in een gebied met een verhoogd klimaatrisico",
+          "eenheid": "niet vastgesteld",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Geen reeks (KL-KLE-008)."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": ["D1", "D7"]
+        },
+        {
+          "id": "netto-budgettaire-last",
+          "rol": "kosten",
+          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
+          "indicator": "Netto budgettaire last van maatregelen in subthema klimaatadaptatie, gedeeld door het aantal particuliere huishoudens",
+          "eenheid": "euro per huishouden per jaar",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": null,
+            "toelichting": "Methodiek 4.1, 4.4 en H11.1."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, H11.1."
+          },
+          "uitkomstdoelen": ["D8", "D1"],
+          "toelichting": "Noemer: 8.474.674 huishoudens. H11.19."
+        },
+        {
+          "id": "adaptatieplicht",
+          "rol": "context",
+          "omschrijving": "Wettelijke verplichtingen voor gebouwen, ruimtelijke ordening of verzekering in verband met klimaatrisico",
+          "indicator": "Omvang van adaptatiegeboden of -verboden",
+          "eenheid": "niet vastgesteld",
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": null,
+            "toelichting": "Context volgens H11.14 zodra een maatregel een gebod of verbod is. Geen reeks (KL-KLE-012)."
+          },
+          "huidig": null,
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": []
+        }
+      ]
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-KLE-001",
+      "omschrijving": "De KEV 2026 publiceert een rekenwaarde voor 2030 en alleen een bandbreedte voor 2040. Een rekenwaarde voor 2035 of 2040 ontbreekt. PBL schrijft dat een rekenwaarde voor 2040 niet verantwoord is. De basislijn 2035 voor broeikasgas-index en aandeel-hernieuwbaar is een lineaire interpolatie tussen de rekenwaarde 2030 en het midden van de 2040-band. Dat midden is niet door het PBL gepubliceerd.",
+      "benodigdeData": "Een door het PBL gepubliceerde nationale reeks of rekenwaarde voor 2035, in megaton en in procent hernieuwbare energie, met bandbreedte."
+    },
+    {
+      "id": "KL-KLE-002",
+      "omschrijving": "Eurostat 2024 (20,18 procent hernieuwbaar, geen voorlopige vlag) en de KEV-raming 2030 (34 procent, REDIII) staan niet op dezelfde definitie. De KEV-voetnoot zegt: tot en met 2019 REDI, 2020-2024 REDII, vanaf 2025 REDIII, inclusief hernieuwbare scheepvaartbunkers.",
+      "benodigdeData": "Een Eurostat- of CBS-reeks waarin alle jaren en de raming op dezelfde RED-definitie staan, bij voorkeur REDIII, zonder voorlopige vlag."
+    },
+    {
+      "id": "KL-KLE-003",
+      "omschrijving": "EUR-Lex gaf in deze run een toegangscontrole in plaats van de richtlijn- of verordeningstekst. Het bindende EU-doel van 42,5 procent komt van de Commissiepagina. Het Nederlandse doel van 39 procent komt uit de KEV, die RED artikel 3 noemt. De artikelen zelf zijn niet geopend.",
+      "benodigdeData": "De geldende tekst van Richtlijn (EU) 2023/2413 en de rechtshandeling die de Nederlandse bijdrage van 39 procent vastlegt."
+    },
+    {
+      "id": "KL-KLE-004",
+      "omschrijving": "Geen EU-27-reeks gevonden van broeikasgasuitstoot of van de klimaatlast naar inkomenskwintiel. Het verdelingsdoel van CO2-reductie heeft daarom geen waarde.",
+      "benodigdeData": "CBS- of Eurostatreeks van de consumptievoetafdruk of de energie-uitgave van het eerste kwintiel, meerjarig, en bij voorkeur voor de EU-27."
+    },
+    {
+      "id": "KL-KLE-005",
+      "omschrijving": "Geen reeks van hernieuwbare hoofdverwarming of eigen opwek naar inkomenskwintiel. CBS-tabel 84948NED (hoofdverwarmingsinstallaties, 2017-2022) gaf in deze run geen bruikbare landelijke woningaantallen en telt woningen, geen personen.",
+      "benodigdeData": "Actuele CBS-telling van personen of huishoudens naar hoofdverwarming en inkomenskwintiel, die optelt tot de bevolking."
+    },
+    {
+      "id": "KL-KLE-006",
+      "omschrijving": "ilc_mdes07 heet 'Arrears on utility bills'. Of dat alleen energie is of ook water en andere nutsvoorzieningen, is niet bevestigd in een geopende definitiepagina. De indicator is een betaalbaarheidssignaal, niet de volledige definitie van energiearmoede.",
+      "benodigdeData": "De EU-SILC-variabelebeschrijving van HS021 of de opvolger, met de lijst van rekeningsoorten."
+    },
+    {
+      "id": "KL-KLE-007",
+      "omschrijving": "Netcongestie heeft geen EU-27-percentiel en geen Nederlandse reeks van 10 of 25 vergelijkbare jaren. De KEV definieert fysieke netcongestie en transportschaarste, zonder een landelijk percentage.",
+      "benodigdeData": "Een landelijke tijdreeks van transportschaarste of wachtrijvolume van ACM of Netbeheer Nederland, plus een vergelijkbare reeks voor andere EU-landen als die bestaat."
+    },
+    {
+      "id": "KL-KLE-008",
+      "omschrijving": "Klimaatadaptatie heeft geen geopende EU-27-reeks voor schade of blootstelling. Het subthema blijft voorlopig.",
+      "benodigdeData": "Een Eurostat- of EEA-reeks van klimaatafhankelijke economische schade per inwoner, of van het aandeel inwoners in overstromings- of hittegebied, voor de EU-27 in hetzelfde jaar, plus een planbureauprognose voor 2030 en 2035."
+    },
+    {
+      "id": "KL-KLE-009",
+      "omschrijving": "De groepsindeling is particulier versus institutioneel. Dat is geen indeling naar energievoorziening. Iedereen in de bevolking van 1 januari 2026 valt in precies een van die twee groepen. De indeling zegt weinig over wie een maatregel op het net, de rekening of de uitstoot raakt.",
+      "benodigdeData": "Een CBS-indeling van personen naar hoofdverwarming of aansluiting die optelt tot 18.130.208."
+    },
+    {
+      "id": "KL-KLE-010",
+      "omschrijving": "33.000 dakloze mensen op 1 januari 2024 zijn niet in de som van de groepen opgenomen. Overlap met particuliere en institutionele huishoudens is niet geverifieerd. Voor 2025 en 2026 gaf tabel 85616NED geen rij.",
+      "benodigdeData": "Een daklozenschatting op dezelfde peildatum als de bevolking, met een uitspraak of die personen al in 85496NED zitten."
+    },
+    {
+      "id": "KL-KLE-011",
+      "omschrijving": "Het aandeel onder de CBS-armoedegrens is niet per groep berekend. kwetsbaar=false is een keuze bij ontbrekende data.",
+      "benodigdeData": "86127NED of een opvolger, uitgesplitst naar de gekozen groepen, peiljaar zo dicht mogelijk bij 2026."
+    },
+    {
+      "id": "KL-KLE-012",
+      "omschrijving": "Geen vrijheid-indicator met een breed gedragen richting, zoals administratieve lasten bij gelijk doelbereik. ETS-dekking, een hernieuwbare-energieverplichting, prijsmaxima, congestiemanagement en adaptatieplichten zijn context (H11.14).",
+      "benodigdeData": "Een meting van administratieve lasten of regeldruk voor huishoudens en bedrijven bij hetzelfde doelbereik."
+    },
+    {
+      "id": "KL-KLE-013",
+      "omschrijving": "De EU-schaal van de broeikasgasindex inclusief LULUCF zet Zweden op -57,7 en Finland op 114,0. De rangorde meet mede de bos- en landgebruikboekhouding, niet alleen de fossiele uitstoot. De Klimaatwet definieert emissies inclusief verwijdering per put, daarom is TOTXMEMO gebruikt en niet de reeks exclusief LULUCF.",
+      "benodigdeData": "Een besluit of de schaal exclusief LULUCF (TOTX4_MEMO) naast de wettelijke netto-index getoond moet worden. Die reeks is wel opgehaald: NL 2024 index 63,2, P10 38,10, P90 90,08. Ze is niet het subdoel."
+    },
+    {
+      "id": "KL-KLE-014",
+      "omschrijving": "Het ETS1-aandeel (43 procent in 2025) verandert van betekenis zodra ETS2 ingaat. De KEV zegt dat ETS2 vanaf 2028 geldt. Er is geen schaal en geen basislijn.",
+      "benodigdeData": "Een reeks van het aandeel nationale uitstoot onder ETS1 en ETS2 samen, historisch en in de KEV, op een vaste definitie."
+    },
+    {
+      "id": "KL-KLE-015",
+      "omschrijving": "Het 'niet warm kunnen houden van de woning' (ilc_mdes01) is de indicator die de Commissie op haar energiearmoedepagina noemt. Die reeks staat al in het Wonen-kader (verduurzaming). Hij is hier niet herhaald, om dezelfde Eurostat-indicator niet in twee thema's als doel te zetten. Daardoor meet energierekening de betalingsachterstand en niet het warmte-tekort.",
+      "benodigdeData": "Een keuze van de toetser of de warmte-indicator in klimaat-energie hoort, in wonen, of in beide met een expliciete overlap."
+    }
+  ]
+}

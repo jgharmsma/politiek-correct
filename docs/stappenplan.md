@@ -1,6 +1,6 @@
 # Stappenplan PolitiekCorrect
 
-Stand: 2026-10-31. Werkverdeling: Harvey (Grok 4.7, Specialist Runner) doet onderzoek, de toetser (Claude) controleert, de hoofdagent (Claude) regisseert, rekent en bouwt de site. De eigenaar stelt waardekeuzes vast en kiest geen uitkomsten.
+Stand: 2026-10-31 (middag). Werkverdeling: Harvey (Grok 4.7, Specialist Runner) doet onderzoek, de toetser (Claude) controleert, de hoofdagent (Claude) regisseert, rekent en bouwt de site. De eigenaar stelt waardekeuzes vast en kiest geen uitkomsten.
 
 ## Fase 1: kaders voor alle thema's (loopt)
 
@@ -8,14 +8,14 @@ Per thema: subthema's, meetbare subdoelen, Europese schaal, basislijn 2030/2035,
 
 | Thema | Kader | Runner-taak | Toets |
 |---|---|---|---|
-| Wonen | laatste herstelronde loopt | task_8b4ba0beab | ronde 2 afgekeurd |
-| Bestaanszekerheid | loopt | task_b75428a488 | |
-| Economie | loopt | task_38c5c4350e | |
-| Zorg | loopt | task_ff4fc3c387 | |
-| Onderwijs | loopt | task_71136ad463 | |
+| Wonen | aanpassing aan v1.2 loopt | via doorstuurlus | ronde 2 afgekeurd; ronde 3 na aanpassing |
+| Bestaanszekerheid | herstelronde 1 loopt | via doorstuurlus | ronde 1 afgekeurd |
+| Economie | herstelronde 1 loopt | via doorstuurlus | ronde 1 afgekeurd |
+| Zorg | herstelronde 1 loopt | via doorstuurlus | ronde 1 afgekeurd |
+| Onderwijs | herstelronde 1 loopt | via doorstuurlus | ronde 1 afgekeurd |
 | Jeugd en gezin | gepauzeerd tot de eerste zes getoetst zijn | | |
-| Klimaat en energie | loopt | task_2ff7da52c5 | |
-| Landbouw en natuur | loopt | task_9b1c4e546c | |
+| Klimaat en energie | herstelronde 1 loopt | via doorstuurlus | ronde 1 afgekeurd |
+| Landbouw en natuur | herstelronde 1 loopt | via doorstuurlus | ronde 1 afgekeurd |
 | Mobiliteit | gepauzeerd tot de eerste zes getoetst zijn | | |
 | Veiligheid | gepauzeerd tot de eerste zes getoetst zijn | | |
 | Migratie | gepauzeerd tot de eerste zes getoetst zijn | | |
@@ -49,6 +49,8 @@ Per thema, in de volgorde uit methodiek H3: inventaris en blind scoren per subth
 
 ## Besloten
 
+- 2026-10-31: methodiek v1.2 vastgesteld (H11.1-31, waardekeuzes H9.10-12). Aanleiding: zes kadertoetsen, alle afgekeurd op regeltoepassing, geen enkele reken- of bronfout.
+- 2026-10-31: zeven kaders pas starten na hertoets van de eerste zes.
 - 2026-10-31: toetser op Sonnet voor kaders; Opus voor inventarissen, dossiers en publiekstekst.
 
 ## Later

@@ -1,7 +1,7 @@
 {
   "thema": "economie",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
     "aantal": 8474674,
@@ -16,7 +16,7 @@
     "dimensie": "arbeidspositie",
     "peiljaar": 2025,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13 en H11.29: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. De EBB-groepen vallen niet samen met de sociaaleconomische categorieën van 86127NED. De geopende aandelen (2024) liggen allemaal onder 50 procent: werknemer 1,7, zelfstandige 3,9, werkloosheidsuitkering 9,5, sociale voorziening 21,6, arbeidsongeschikt 5,4, pensioen 1,4, student 3,0, 0 tot 15 jaar 2,9, 75 tot 85 jaar 1,4, 85 of ouder 1,5. Daarom blijft kwetsbaar false, met de afbakeningslacune KL-ECO-004. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep.",
+      "omschrijving": "Methodiek H11.13 en H11.29: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Ontbreken de CBS-armoededata, dan geldt de groep als kwetsbaar (H9.12, H11.32). De EBB-groepen vallen niet samen met de sociaaleconomische categorieën van 86127NED. De geopende aandelen (2024) liggen allemaal onder 50 procent: werknemer 1,7, zelfstandige 3,9, werkloosheidsuitkering 9,5, sociale voorziening 21,6, arbeidsongeschikt 5,4, pensioen 1,4, student 3,0, 0 tot 15 jaar 2,9, 75 tot 85 jaar 1,4, 85 of ouder 1,5. Die groepen blijven kwetsbaar false, met de afbakeningslacune KL-ECO-004. De restgroep rest-15-74 heeft geen armoedecijfer en is kwetsbaar true (KL-ECO-005). Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep.",
       "regel": "methodiek H11.13",
       "bron": {
         "id": "ECO-022",
@@ -161,8 +161,8 @@
           "citaat": "\"TotaleBevolking_1\":18130208",
           "vindplaats": "Rest, berekend: bevolking 1 januari 2026 (85496NED, TotaleBevolking_1 = 18130208) min kinderen 0-14 (2.683.698) min 75-plus (1.815.067) min EBB 15 tot 75 jaar 2025 (13.426.000) = 205.443. Dat is gelijk aan de bevolking 15-74 jaar (13.631.443) min het EBB-totaal. Geen eigen sociale groep (KL-ECO-005)."
         },
-        "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Rekenverschil, geen sociale groep. Geen armoedecijfer. De restpost is geen groep om als kwetsbaar te beschermen. kwetsbaar blijft false. In de scoringsfase hoort hier geen inhoudelijk groepseffect (KL-ECO-005)."
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "Geen armoedecijfer. Zonder CBS-armoededata geldt de groep als kwetsbaar (H11.29, H11.32, H9.12). De rest is 205.443 personen, 1,1 procent van 18.130.208, onder de grens van 5 procent, dus de restgroep mag blijven (H11.32). Hij mengt mensen in instellingen van 15 tot 74 jaar, het verschil tussen 1 januari 2026 en het jaargemiddelde 2025, en afronding op duizendtallen. Het groepseffect is onbekend (KL-ECO-005). De groep telt wel als kwetsbaar voor de harde regel."
       }
     ],
     "inkomensindeling": {
@@ -238,11 +238,11 @@
     {
       "id": "arbeidsmarkt-flexwerk",
       "naam": "Arbeidsmarkt en flexwerk",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "werkgelegenheid-20-64",
-          "rol": "doel",
+          "rol": "context",
           "omschrijving": "Mensen van 20 tot 64 jaar hebben betaald werk",
           "indicator": "Werkgelegenheidsgraad: werkzame personen van 20 tot 64 jaar als percentage van de bevolking van dezelfde leeftijd (EU-arbeidskrachtenenquête)",
           "eenheid": "% van de bevolking 20-64 jaar",
@@ -331,9 +331,7 @@
               "vindplaats": "Reeks NL 2016-2025: 77.9, 78.9, 80.0, 81.0, 80.8, 81.7, 82.9, 83.5, 83.5, 83.4. Geen statusvlag b. OLS-helling 0,641212 procentpunt per jaar. Start op 83,4 (2025). Onbegrensde trend 86,61 (2030) en 89,81 (2035). H11.23: midden begrensd op de hoogste gemeten waarde 83,5. H11.27: band van geen verandering (83,4) tot helling x 1,5 (88,21 en 93,02). Geen planbureau-prognose van deze graad geopend (KL-ECO-012)."
             }
           },
-          "uitkomstdoelen": [
-            "D1"
-          ],
+          "uitkomstdoelen": [],
           "controlereeks": {
             "omschrijving": "CBS nettoarbeidsparticipatie, 15 tot 75 jaar, 2025. Geen subdoel: andere leeftijd dan 20-64.",
             "waarde": 73.2,
@@ -352,7 +350,7 @@
               "vindplaats": "85264NED TableInfos, Description. Voorafgaande zin: de cijfers over 2021 zijn niet zonder meer vergelijkbaar met de cijfers tot en met 2020 door een wijziging van de EBB. De kerncijfers over 2013-2020 zijn herberekend. Bij detaillering naar baan- en persoonskenmerken kunnen verschillen blijven."
             }
           },
-          "toelichting": "NL 2025 (83,4) ligt boven P90 (82,24). H11.23 begrenst het midden op 83,5, de hoogste waarde in 2016-2025. De band is geen verandering tot de onbegrensde trend maal 1,5 (H11.27). De getoonde score van de meting en van het begrensde midden is 100. H11.15 houdt de pakketkeuze onbegrensd. Uitkomstdoel alleen D1: de totale graad meet niet gelijke kansen (H11.20). D4 blijft op de laagopgeleide graad. Definitie-asymmetrie: de graad telt personen, niet uren. 4.782 van 9.833 duizend werkzamen werken in deeltijd (ECO-012). Een urenmaat zou Nederland lager plaatsen. H11.30: laagopgeleiden zijn een deelgroep. De noemers verschillen (alle 20-64-jarigen tegen alleen ISCED 0-2). Beide blijven meetellen, omdat anders of het doel of de verplichte verdeling wegvalt. De overlap staat in KL-ECO-016. Eurostat zet op deze NL-reeks geen breukvlag. CBS heeft de kerncijfers herberekend. Daarom is de reeks niet ingekort.",
+          "toelichting": "Rol context vanwege H11.30: de graad van ISCED 0-2 (20-64 jaar) is een deelgroep en meet hetzelfde kenmerk (werk). De deelgroep blijft de scorende verdeling (methodiek 4.1). Dit totaal telt niet mee. De richting hoger is beter blijft staan (consensus, ECO-003). De markering 82,5 blijft staan. Uitkomstdoelen zijn leeg, zodat werk buiten ISCED 0-2 als neveneffect kan meetellen (H11.6, KL-ECO-016). NL 2025 (83,4) ligt boven P90 (82,24). H11.23 begrenst het midden op 83,5, de hoogste waarde in 2016-2025. De band is geen verandering tot de onbegrensde trend maal 1,5 (H11.27). Waarden, schaal en basislijn blijven staan. Definitie-asymmetrie: de graad telt personen, niet uren. 4.782 van 9.833 duizend werkzamen werken in deeltijd (ECO-012). Een urenmaat zou Nederland lager plaatsen. Eurostat zet op deze NL-reeks geen breukvlag. CBS heeft de kerncijfers herberekend. Daarom is de reeks niet ingekort.",
           "bereik": {
             "min": 0,
             "max": 100
@@ -450,7 +448,7 @@
               "vindplaats": "85264NED TableInfos, Description. Dit past bij de Eurostat-vlag b op de onderwijsreeks in 2021, terwijl de totale werkgelegenheidsgraad geen vlag b heeft."
             }
           },
-          "toelichting": "Waarschuwing samenstelling: als meer mensen een diploma boven ISCED 0-2 halen, verandert de groep die overblijft. De graad kan dan stijgen of dalen zonder dat de kans op werk van dezelfde personen verandert (KL-ECO-010). NL 2025 (68,5) ligt onder P90 (69,66). Het begrensde midden 69,7 ligt er net boven. De getoonde score loopt dan tegen 100 aan. H11.15 houdt de pakketkeuze onbegrensd. H11.30: ISCED 0-2 is een deel van de 20-64-jarigen, maar de indicator deelt door een andere bevolking. Het subdoel blijft de scorende verdeling (methodiek 4.1). Een effect dat alleen deze groep raakt, telt in de scoring niet nog eens volledig mee op de totaalgraad (KL-ECO-016). D1 en D4: de graad meet of mensen met een laag onderwijsniveau werk hebben. Dat is toegang tot werk voor die achtergrond (H11.20).",
+          "toelichting": "Waarschuwing samenstelling: als meer mensen een diploma boven ISCED 0-2 halen, verandert de groep die overblijft. De graad kan dan stijgen of dalen zonder dat de kans op werk van dezelfde personen verandert (KL-ECO-010). NL 2025 (68,5) ligt onder P90 (69,66). Het begrensde midden 69,7 ligt er net boven. De getoonde score loopt dan tegen 100 aan. H11.15 houdt de pakketkeuze onbegrensd. H11.30: de totale graad 20-64 bevat deze groep en is context. Dit subdoel blijft de scorende verdeling (methodiek 4.1). Werk buiten ISCED 0-2 zit niet in dit percentage. Dat deel kan als neveneffect meetellen, omdat de totaalgraad geen uitkomstdoel heeft (H11.6, KL-ECO-016). D1 en D4: de graad meet of mensen met een laag onderwijsniveau werk hebben. Dat is toegang tot werk voor die achtergrond (H11.20).",
           "bereik": {
             "min": 0,
             "max": 100
@@ -727,7 +725,7 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "H11.21: het armoederisico van werkenden meet alleen mensen die al werken. Dit subdoel meet mensen van 18 jaar of ouder wier meest frequente activiteit geen werk was (NEMP: werkloos, gepensioneerd of anders inactief). Het is geen deelverzameling van de werkenden, en de werkenden zijn geen deel van NEMP (H11.30). Uitkomstdoel alleen D1. Het percentage meet het inkomen van wie buiten het werk staat, niet de toegang tot werk zelf (H11.20). D4 blijft daardoor als neveneffect meetellen (H11.6). De participatiegraad is niet als tweede score gebruikt: het EU-doel van 78% noemt de werkgelegenheidsgraad, en die graad scoort al in arbeidsmarkt-flexwerk. NL 2025 is 26,3, tussen P25 (21,40) en P75 (28,95). Samenstelling: de groep mengt gepensioneerden, werklozen en andere inactieven. Het percentage kan bewegen doordat de mix verandert (KL-ECO-014). EU-SILC 2025 gaat over inkomen 2024."
+          "toelichting": "H11.21: het armoederisico van werkenden meet alleen mensen die al werken. Dit subdoel meet mensen van 18 jaar of ouder wier meest frequente activiteit geen werk was (NEMP: werkloos, gepensioneerd of anders inactief). Het is geen deelverzameling van de werkenden, en de werkenden zijn geen deel van NEMP (H11.30). Uitkomstdoel alleen D1. Het percentage meet het inkomen van wie buiten het werk staat, niet de toegang tot werk zelf (H11.20). D4 blijft daardoor als neveneffect meetellen (H11.6). De participatiegraad is hier niet als tweede score gebruikt. Het EU-doel van 78% noemt de werkgelegenheidsgraad 20-64. Die graad staat bij arbeidsmarkt als context (H11.30). Een tweede score van dezelfde graad zou het thema alsnog op dat ene kenmerk laten leunen. De scorende verdeling daar is de graad van laagopgeleiden. NL 2025 is 26,3, tussen P25 (21,40) en P75 (28,95). Samenstelling: de groep mengt gepensioneerden, werklozen en andere inactieven. Het percentage kan bewegen doordat de mix verandert (KL-ECO-014). EU-SILC 2025 gaat over inkomen 2024."
         },
         {
           "id": "lastendruk-bbp",
@@ -1175,7 +1173,7 @@
     },
     {
       "id": "KL-ECO-002",
-      "omschrijving": "Geen vrijheid-indicator met breed gedragen richting voor arbeidsmarkt en flexwerk. Het aandeel tijdelijke contracten is context, omdat de richting omstreden is.",
+      "omschrijving": "Geen vrijheid-indicator met breed gedragen richting voor arbeidsmarkt en flexwerk. Het aandeel tijdelijke contracten is context, omdat de richting omstreden is. De zekerheidskant (flexwerk en de inkomenszekerheid van een tijdelijk contract) scoort daardoor niet. Een maatregel over vast of flex telt via de vrijheidscheck en via neveneffecten.",
       "benodigdeData": "EU-27- of Nederlandse reeks van administratieve lasten van werkgevers en werknemers bij aannemen, vastleggen en beëindigen van werk, bij gelijk doelbereik."
     },
     {
@@ -1185,12 +1183,12 @@
     },
     {
       "id": "KL-ECO-004",
-      "omschrijving": "De arbeidsgroepen in dit kader zijn EBB-categorieën. De armoedepercentages komen uit 86127NED (SEC en leeftijd, 2024) en vallen niet precies samen met die groepen. Alle geopende aandelen liggen onder 50 procent, daarom is kwetsbaar false geen keuze meer bij een lege tabel. Wel blijft de afbakening onzuiver: EBB-werklozen zijn niet de ontvangers van een werkloosheidsuitkering, en 0 tot 15 jaar is niet 0 tot en met 14 jaar.",
+      "omschrijving": "De arbeidsgroepen in dit kader zijn EBB-categorieën. De armoedepercentages komen uit 86127NED (SEC en leeftijd, 2024) en vallen niet precies samen met die groepen. Alle geopende aandelen liggen onder 50 procent, daarom is kwetsbaar false voor die groepen geen keuze meer bij een lege tabel. Wel blijft de afbakening onzuiver: EBB-werklozen zijn niet de ontvangers van een werkloosheidsuitkering, en 0 tot 15 jaar is niet 0 tot en met 14 jaar. rest-15-74 heeft geen geopend aandeel en is kwetsbaar true (KL-ECO-005).",
       "benodigdeData": "Armoedepercentage op dezelfde peildatum en dezelfde afbakening als de EBB-groepen en de leeftijdsgroepen 0-14 en 75-plus."
     },
     {
       "id": "KL-ECO-005",
-      "omschrijving": "Niet aangetoond dat iedere inwoner op één peildatum in precies één groep valt. De arbeidsgroepen zijn het jaargemiddelde 2025 van de EBB. De leeftijdsgroepen zijn de stand op 1 januari 2026. De rest van 205.443 personen is een rekenverschil, geen sociale groep, en hoort in de scoring geen inhoudelijk groepseffect te krijgen.",
+      "omschrijving": "Niet aangetoond dat iedere inwoner op één peildatum in precies één groep valt. De arbeidsgroepen zijn het jaargemiddelde 2025 van de EBB (13.426.000). De leeftijdsgroepen zijn de stand op 1 januari 2026. De rest is 205.443 personen: de bevolking van 15 tot en met 74 jaar (13.631.443) min het EBB-totaal. Dat is 1,1 procent van 18.130.208. Vijf procent daarvan is 906.510, dus de restgroep blijft (H11.32). Er is geen armoedecijfer. Daarom is kwetsbaar true (H11.29, H11.32, H9.12). De rest mengt institutioneel verblijf, peildatum en afronding. Het groepseffect is onbekend.",
       "benodigdeData": "Eén populatiekader op één peildatum waarin arbeidspositie, leeftijd en institutioneel verblijf elkaar uitsluiten en optellen tot de bevolking."
     },
     {
@@ -1250,8 +1248,8 @@
     },
     {
       "id": "KL-ECO-016",
-      "omschrijving": "H11.30: de werkgelegenheidsgraad 20-64 en de graad van ISCED 0-2 meten allebei werk, en de tweede groep zit in de eerste. De noemers verschillen, dus de percentages zijn niet optelbaar. Beide blijven meetellen: de totaalgraad als doel, de deelgroep als verplichte verdeling (methodiek 4.1). Scoringsruns moeten een effect op de deelgroep niet nog eens volledig op de totaalgraad zetten.",
-      "benodigdeData": "Geen extra reeks. Wel een overlapfactor in de scoringsfase."
+      "omschrijving": "H11.30: de werkgelegenheidsgraad 20-64 bevat de graad van ISCED 0-2. Beide meten of mensen werk hebben. De totaalgraad is daarom context en telt niet mee. De deelgroep blijft de scorende verdeling (methodiek 4.1). Uitkomstdoelen van de totaalgraad zijn leeg (H11.6), zodat werk buiten ISCED 0-2 als neveneffect kan meetellen. De noemers verschillen (alle 20-64-jarigen tegen alleen ISCED 0-2), dus de percentages zijn niet optelbaar.",
+      "benodigdeData": "Geen extra reeks. De dubbeltelling in de score is opgelost door de totaalgraad op context te zetten."
     }
   ]
 }

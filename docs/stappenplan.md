@@ -46,7 +46,10 @@ Per thema, in de volgorde uit methodiek H3: inventaris en blind scoren per subth
 ## Besluiten van de eigenaar (open)
 
 - Vaststellen v1.2-concept: H9.10 (prijs van geld) en H9.11 (laagste inkomensgroep altijd kwetsbaar), plus de uitwerking in H11.
-- Model van de toetser bij kaders: Opus (huidig) of Sonnet om kosten te sparen. Dossiers en publiekstekst blijven Opus.
+
+## Besloten
+
+- 2026-10-31: toetser op Sonnet voor kaders; Opus voor inventarissen, dossiers en publiekstekst.
 
 ## Later
 

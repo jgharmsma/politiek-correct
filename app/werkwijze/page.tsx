@@ -35,7 +35,7 @@ const ROLLEN: Rol[] = [
   {
     naam: "Toetser",
     wie: "AI",
-    model: "Claude Opus (Anthropic)",
+    model: "Claude Sonnet en Opus (Anthropic)",
     doet:
       "Controleert het werk van de onderzoeker en de teksten op deze site: kloppen de bronnen, ontbreken er opties of groepen, en wordt elke politieke kant even streng beoordeeld? Keurt goed of af.",
   },

@@ -81,7 +81,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
   return (
     <div className="min-h-full" style={{ background: "var(--background)" }}>
       {/* Hero */}
-      <section className="max-w-5xl mx-auto px-4 pt-10 sm:pt-14 pb-10">
+      <section className="pagina pt-10 sm:pt-14 pb-10">
         <h1
           className="text-3xl sm:text-5xl font-bold leading-tight mb-3"
           style={{ color: "var(--foreground)" }}
@@ -124,7 +124,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
         className="border-y py-10 sm:py-12"
         style={{ background: "var(--band-bg)", borderColor: "var(--card-border)" }}
       >
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="pagina">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-10" style={{ color: "var(--foreground)" }}>
             Van scorebord tot bronnenrapport
           </h2>
@@ -182,7 +182,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
         className="py-8 sm:py-10"
         style={{ background: "var(--stat-bg)", color: "#f8fafc" }}
       >
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="pagina">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             <div>
               <p className="text-3xl sm:text-4xl font-bold tabular-nums">14</p>
@@ -205,7 +205,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
       </section>
 
       {/* Kaarten */}
-      <main id="thema-kaarten" className="max-w-5xl mx-auto px-4 pt-12 pb-8 scroll-mt-24">
+      <main id="thema-kaarten" className="pagina pt-12 pb-8 scroll-mt-24">
         <h2 className="text-xl font-semibold mb-6" style={{ color: "var(--foreground)" }}>
           Thema&apos;s
         </h2>
@@ -221,7 +221,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
         className="border-t py-10 sm:py-14"
         style={{ background: "var(--band-bg)", borderColor: "var(--card-border)" }}
       >
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="pagina">
           <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--foreground)" }}>
             Waarom PolitiekCorrect.com?
           </h2>
@@ -251,7 +251,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
 
       {/* Footer */}
       <footer className="border-t" style={{ borderColor: "var(--card-border)", background: "var(--card-bg)" }}>
-        <div className="max-w-5xl mx-auto px-4 py-8 space-y-4">
+        <div className="pagina py-8 space-y-4">
           <p className="text-sm max-w-3xl" style={{ color: "var(--subtle)" }}>
             PolitiekCorrect.com is onafhankelijk en niet gelieerd aan politieke partijen of
             belangenorganisaties. Analyses zijn gebaseerd op openbare data.

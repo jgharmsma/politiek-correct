@@ -132,7 +132,7 @@ function Kaart({ rol }: { rol: Rol }) {
 
 export default function WerkwijzePagina() {
   return (
-    <div className="min-h-full max-w-4xl mx-auto px-4 py-12 space-y-12" style={{ background: "var(--background)" }}>
+    <div className="pagina leestekst min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Hoe de AI werkt
@@ -148,7 +148,7 @@ export default function WerkwijzePagina() {
         <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
           Wie doet wat
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {ROLLEN.map((r) => (
             <Kaart key={r.naam} rol={r} />
           ))}

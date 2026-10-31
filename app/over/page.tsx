@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function OverPage() {
   return (
-    <div className="min-h-full max-w-3xl mx-auto px-4 py-12" style={{ background: "var(--background)" }}>
+    <div className="pagina leestekst min-h-full py-12" style={{ background: "var(--background)" }}>
       <h1 className="text-3xl font-bold mb-6" style={{ color: "var(--foreground)" }}>
         Over PolitiekCorrect.com
       </h1>

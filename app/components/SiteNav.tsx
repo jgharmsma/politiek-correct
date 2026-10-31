@@ -9,7 +9,7 @@ export default function SiteNav() {
       className="border-b"
       style={{ borderColor: "var(--card-border)", background: "var(--card-bg)" }}
     >
-      <div className="max-w-5xl mx-auto px-4 h-22 sm:h-24 flex items-center justify-between gap-4">
+      <div className="pagina h-22 sm:h-24 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center">
           <Image
             src={logo}

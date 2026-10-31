@@ -219,7 +219,7 @@ export default async function ThemaPagina({
 
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+      <div className="pagina leestekst py-8 space-y-8">
         <ThemaHeader thema={thema} />
         <AiAdviesBlok advies={thema.aiAdvies} />
 
@@ -244,7 +244,7 @@ export default async function ThemaPagina({
         className="border-t mt-4"
         style={{ borderColor: "var(--card-border)" }}
       >
-        <div className="max-w-4xl mx-auto px-4 py-5">
+        <div className="pagina leestekst py-5">
           <p className="text-sm" style={{ color: "var(--subtle)" }}>
             {new Date().getFullYear()} PolitiekCorrect.com -- Proefversie v0.1, niet getoetst. Geen partijpolitieke affiliatie.
           </p>

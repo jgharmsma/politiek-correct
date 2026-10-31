@@ -147,7 +147,7 @@ function Lijst({ items }: { items: string[] }) {
 
 export default function MethodiekPagina() {
   return (
-    <div className="min-h-full max-w-4xl mx-auto px-4 py-12 space-y-12" style={{ background: "var(--background)" }}>
+    <div className="pagina leestekst min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Hoe we beleid beoordelen
@@ -213,7 +213,7 @@ export default function MethodiekPagina() {
           volgen de Brede Welvaart-monitor van het CBS, aangevuld met vrijheid en rechtsstaat, omdat een afweging
           zonder die waarden vanzelf richting meer overheidsingrijpen schuift.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
           {DOELEN.map((d) => (
             <Kaart key={d.code}>
               <p className="font-semibold mb-1" style={{ color: "var(--foreground)" }}>
@@ -272,7 +272,7 @@ export default function MethodiekPagina() {
           Ook een AI kan een voorkeur hebben, bijvoorbeeld uit de teksten waarmee hij is getraind. Daarom vertrouwen we
           niet op één oordeel:
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
           {WAARBORGEN.map((w) => (
             <Kaart key={w.titel}>
               <p className="font-semibold mb-1" style={{ color: "var(--foreground)" }}>

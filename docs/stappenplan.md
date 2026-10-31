@@ -19,7 +19,7 @@ PolitiekCorrect laat zien hoe een AI zonder achterban tot het best verdedigbare 
 | Wat | Waar |
 |---|---|
 | Regels voor de hoofdagent | `AGENTS.md` |
-| Methodiek (leidend, v1.2 vastgesteld) | `docs/methodiek.md`; uitwerking in hoofdstuk 11, waardekeuzes in hoofdstuk 9 |
+| Methodiek (leidend, v1.3 vastgesteld) | `docs/methodiek.md`; uitwerking in hoofdstuk 11, waardekeuzes in hoofdstuk 9 |
 | Bronregels | `docs/bronarchitectuur.md` |
 | Onderzoeksdata en formaten | `onderzoek/README.md`, `onderzoek/<thema>/` |
 | Toetsrapporten | `onderzoek/<thema>/kader.toets.md` |
@@ -87,10 +87,6 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 5. **Publicatielaag:** site leest goedgekeurde data uit `onderzoek/`; themapagina met drie lagen (methodiek H10); methodiekpagina in gewone taal; v0.1-proefpagina weg zodra Wonen gepubliceerd is; publiekstekst door de toetser (Opus).
 6. **Opschalen** per thema in de volgorde van methodiek H3.
 
-## Open vraag aan de eigenaar
-
-- **Vaststellen methodiek v1.3-concept** (uitgewerkt in `docs/methodiek.md` H4.3, H9.13, H10; rekenmodel berekent hem al): het hoofdgetal wordt de afstand van het huidige beleid tot het AI-voorstel (100 = huidig beleid is al het best verdedigbare pakket), en niet meer de positie op de Europese schaal. Die positie blijft zichtbaar als context. Aanleiding: Bestaanszekerheid scoort "Nu" 77 tot 97 omdat Nederland dicht bij de Europese top staat; dat zegt iets over de toestand, niet over de kwaliteit van het beleid.
-
 ## Besluiten
 
 | Datum | Besluit |
@@ -100,6 +96,7 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 | 2026-10-31 | Toetser: Sonnet voor kaders, Opus voor inventarissen, dossiers en publiekstekst |
 | 2026-10-31 | Methodiek v1.2 vastgesteld (H11.1-31, waardekeuzes H9.10-12) |
 | 2026-10-31 | Nieuwe kaders pas starten na hertoets van de eerste zes |
+| 2026-10-31 | Methodiek v1.3 vastgesteld: hoofdgetal is de beleidsscore (afstand van huidig beleid tot het AI-voorstel); positie in Europa is context |
 
 ## Aandachtspunten
 

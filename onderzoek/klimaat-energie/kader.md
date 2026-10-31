@@ -1,16 +1,18 @@
-# Kader Klimaat en energie (versie 2, herstelronde 1)
+# Kader Klimaat en energie (versie 3, herstelronde 2)
 
 Peildatum: 2026-10-31. Bronnen gecontroleerd: 2026-10-31. Status: concept.
-Methode: `docs/methodiek.md` v1.2, hoofdstuk 4, 5.4 en H11 punten 1 tot en met 31. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (KLE-001 t/m KLE-035).
+Methode: `docs/methodiek.md` v1.4, hoofdstuk 4, 5.4 en H11 punten 1 tot en met 37. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (KLE-001 t/m KLE-043).
 
-Deze versie verwerkt toetsronde 1. Alle statussen staan op concept. Het rekenmodel keurt niets goed.
+Deze versie verwerkt toetsronde 2. `co2-reductie` en `energietransitie` staan op concept. `energierekening` blijft op de status uit de toets (goedgekeurd) en is inhoudelijk niet gewijzigd. Het rekenmodel keurt niets goed.
+
+Deze ronde past v1.4 toe op de terugvalregel voor de verdeling (4.1) en op prognoses buiten het gemeten bereik (H11.35). Het kosten-subdoel houdt de formulering uit versie 2 (netto budgettaire last). Methode 4.4, maatschappelijke kosten en overdrachten apart, is niet in deze ronde doorgevoerd.
 
 ## 0. Wat er telt
 
 | Subthema | Wat meetelt | Wat niet |
 |---|---|---|
-| `co2-reductie` | Broeikasgasindex (D7), kosten | Verdeling zonder reeks. ETS-aandeel is context. |
-| `energietransitie` | Energie-invoarafhankelijkheid, kosten | Hernieuwbaar aandeel is context (H11.24). Verdeling zonder reeks. |
+| `co2-reductie` | Broeikasgasindex (D7), kosten | Verdeling naar inkomen niet gemeten (terugvalregel 4.1). ETS-aandeel is context. |
+| `energietransitie` | Energie-invoerafhankelijkheid, kosten | Hernieuwbaar aandeel is context (H11.24). Verdeling naar inkomen niet gemeten (terugvalregel 4.1). |
 | `energierekening` | Achterstand onder 60% van de mediaan (D1), kosten | Het totaal is context (H11.30). Prijsregulering is context. |
 | `netcongestie` | Niets naast het kosten-subdoel | Voorlopige definitie (H11.17). |
 | `klimaatadaptatie` | Niets naast het kosten-subdoel | Voorlopige definitie (H11.17). |
@@ -23,7 +25,9 @@ P10, P25, P75 en P90 zijn percentielen van de ruwe landwaarden: positie = (n-1) 
 
 Standaardtrend: kleinste kwadraten over de laatste 10 metingen, start op de laatste meting. Midden begrensd op het laagste en hoogste gemeten punt (H11.23, H11.27). Band: geen verandering tot de helling maal 1,5, binnen `bereik`.
 
-Stopt een planbureau voor 2035, dan is 2035 de prognose van het laatste jaar plus de helling van die trend (H11.28, methode `prognose+trend`). De band is minstens even breed als de prognoseband. Liggen de prognose al buiten het gemeten bereik, dan wordt het midden niet teruggezet op dat bereik. Dat zou de planbureauwaarde ongedaan maken. Alleen het fysieke `bereik` begrenst dan (KL-KLE-018).
+Stopt een planbureau voor 2035, dan is 2035 de prognose van het laatste jaar plus de helling van die trend (H11.28, methode `prognose+trend`). De band is minstens even breed als de prognoseband.
+
+H11.35: de begrenzing van H11.23 en H11.27 geldt voor de standaardtrend. Een officiële prognose mag buiten het gemeten bereik liggen. Wijkt de definitie van de prognose af van de indicator, dan telt alleen de voorspelde verandering, gezet op de laatste meting (methode `prognose-verandering`). Een `prognose+trend` die op zo'n prognose steunt, wordt niet teruggezet op het historische minimum of maximum. Dat zou de prognose ongedaan maken. Alleen het fysieke `bereik` begrenst dan (KL-KLE-018).
 
 Kosten-subdoelen hebben geen waarde en geen `bereik`. H11.1: score 50 bij het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (KLE-009).
 
@@ -41,9 +45,9 @@ Basislijn 2030, KEV-basispad, Kerntabel 1: 115 megaton op 227 in 1990, index 50,
 
 Helling 2015-2024 (KLE-028, tien metingen, geen vlag): -3,058 per jaar. Reeks: 87,9 / 88 / 86,5 / 84,2 / 81,5 / 74,1 / 75,4 / 68,8 / 64,5 / 63,7.
 
-Basislijn 2035: 50,7 + 5 x helling = 35,4. Band 27,8 tot 50,7 (geen verandering ten opzichte van de prognose 2030, tot helling x 1,5). Het gemeten minimum is 63,7. De prognose 2030 ligt daar al onder. Het midden is niet op 63,7 gezet (KL-KLE-018). `bereik`: -100 tot 200.
+Basislijn 2035: 50,7 + 5 x helling = 35,4. Band 27,8 tot 50,7 (geen verandering ten opzichte van de prognose 2030, tot helling x 1,5). Het gemeten minimum is 63,7. De prognose 2030 en het punt 2035 liggen daar onder. H11.35 laat dat toe (KL-KLE-018). De KEV-index voor 2024 is 144/227 x 100 = 63,4. Eurostat is 63,7, ongeveer 0,6 megaton hoger. De KEV-voetnoot wijt kleine verschillen tussen totalen aan afronding, en de kerntabel bevat een rij Landgebruik. Dat is dezelfde grootheid, geen reden voor `prognose-verandering`. `bereik`: -100 tot 200.
 
-De verdeling naar inkomen heeft geen reeks die aan H11.26 voldoet (KL-KLE-004). ETS1-aandeel 43% in 2025 is context.
+De verdeling naar inkomen is niet gemeten. De terugvalregel van 4.1 geldt (KL-KLE-004). De site hoort te vermelden dat de verdeling naar inkomen niet is gemeten. ETS1-aandeel 43% in 2025 is context.
 
 LULUCF: Zweden -57,7, Cyprus 157,5. Litouwen, Roemenië, Estland, Bulgarije en Slowakije staan onder Nederland. De rangorde meet mede de boekhouding van landgebruik en de daling na 1990 (KL-KLE-013).
 
@@ -57,13 +61,15 @@ Richting lager-beter, soort consensus. Energiewet artikel 6.4 lid 2 onder b noem
 
 EU-27 2024: P10 29,92, P25 40,50, P75 72,22, P90 82,80. Onbegrensd 29,9176 / 40,496 / 72,224 / 82,8022. URL per jaar: `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_id?format=JSON&lang=EN&siec=TOTAL&unit=PC&time=2024` (KLE-019). NL zit tussen P25 en P75, dichter bij P75. `bereik`: -50 tot 150, omdat het cijfer negatief kan zijn of boven 100.
 
-Helling 2015-2024: +3,120 per jaar. Maximum 80,242 (2022). De trend wijst omhoog. Midden 2030 en 2035 is begrensd op 80,242. Band 2030: 70,564 tot 98,64. Band 2035: 70,564 tot 122,036.
+Helling 2015-2024: +3,1195 per jaar. Maximum 80,242 (2022).
 
-De KEV noemt 70 procent in 2015, 77 procent in 2025 en een rekenwaarde van 67 procent in 2030. Eurostat heeft 48,372 in 2015. Dat is een andere reeks. De KEV-raming is niet de basislijn (KL-KLE-016).
+De KEV-reeks is een andere grootheid: 70 procent in 2015, 77 procent in 2025, rekenwaarde 67 procent in 2030 (band 65 tot 70). Eurostat heeft 48,372 in 2015. De KEV laat uranium en waterstof buiten de invoer, en heeft 2024 niet gelijkgetrokken aan Eurostat vanwege waterstof in de energiebalans (KL-KLE-016). H11.35: alleen de verandering, op de laatste Eurostat-meting. Van 77 naar 67 is -10 procentpunt (tekst: circa 10). Band van de verandering: -12 tot -7.
 
-`aandeel-hernieuwbaar` blijft zichtbaar als context. NL 2024: 20,18. EU-27: P10 16,75, P90 45,91. KEV-basispad 2030: 34 (31 tot 37). 2035 is leeg: de helling en de raming zijn niet dezelfde RED-definitie (KL-KLE-002). Het doel van 39 procent heeft `soort: null` zolang de richtlijn niet is geopend (KL-KLE-003). De Klimaatwet kiest CO2-neutrale elektriciteitsproductie in 2050, inclusief productie zonder broeikasgassen en biomassa (artikel 1). Kernenergie valt daaronder.
+Basislijn 2030: 70,564 - 10 = 60,564 (58,564 tot 63,564). Het KEV-basisjaar is 2025, de Eurostat-meting is 2024. Basislijn 2035: 60,564 + 5 x helling = 76,162 (60,564 tot 83,961). De helling is positief, dus 2035 ligt boven 2030. De KEV beschrijft daarna een verdere daling, maar zonder rekenwaarde voor 2035. Methode: `prognose-verandering`.
 
-De verdeling naar inkomen telt niet mee (KL-KLE-004).
+`aandeel-hernieuwbaar` blijft zichtbaar als context. NL 2024: 20,18. EU-27: P10 16,75, P90 45,91. De KEV rekent 2019 volgens REDI, 2020-2024 volgens REDII en vanaf 2025 volgens REDIII. Het niveau 34 (31 tot 37) gaat daarom niet de basislijn in. De verandering van 23 in 2025 naar 34 in 2030 is +11 procentpunt (band +8 tot +14), gezet op 20,18. Basislijn 2030: 31,18 (28,18 tot 34,18). Helling 2015-2024: +1,688 per jaar. Basislijn 2035: 39,622 (31,18 tot 43,843). Niet teruggezet op het gemeten maximum 20,18 (H11.35, KL-KLE-002). Het doel van 39 procent heeft `soort: null` zolang de richtlijn niet is geopend (KL-KLE-003). De Klimaatwet kiest CO2-neutrale elektriciteitsproductie in 2050, inclusief productie zonder broeikasgassen en biomassa (artikel 1). Kernenergie valt daaronder.
+
+De verdeling naar inkomen is niet gemeten. De terugvalregel van 4.1 geldt (KL-KLE-004).
 
 ## 4. Energierekening
 
@@ -118,12 +124,25 @@ Geraadpleegd 2026-10-31. Percentielen: PERCENTILE.INC. Gefilterde URL per jaar s
 - **ilc_mdes07, B_60, PC, 2025:** DK 6,6, NL 7,6, PL 7,6, LT 7,9, DE 8,0, LV 9,1, MT 9,2, SE 9,4, PT 9,6, SI 11,2, BE 11,4, LU 11,7, EE 12,0, IT 12,0, AT 12,1, CZ 13,5, HR 14,2, FI 16,0, CY 17,1, SK 18,1, HU 19,3, ES 20,0, IE 21,0, FR 21,8, BG 35,3, RO 39,3, EL 66,5.
 - **ilc_mdes07, TOTAL, PC, 2025:** NL 2,2, CZ 2,4, PL 2,6, DK 2,8, PT 3,6, BE 4,0, LT 4,1, SE 4,4, MT 4,5, DE 4,6, AT 4,7, LU 4,7, SI 5,4, LV 5,6, EE 5,7, SK 5,8, IT 5,9, HU 6,3, HR 7,3, FI 7,6, FR 8,0, CY 8,2, IE 8,8, ES 9,2, BG 17,2, RO 17,7, EL 31,9.
 
-## 8. Kennislacunes
+## 8. Verdeling naar inkomen (terugvalregel)
+
+Gezocht op 2026-10-31, na toetsronde 2. Geen kandidaat telt mee voor `co2-reductie` of `energietransitie`. De terugvalregel van methodiek 4.1 geldt. Bij beide subthema's staat `verdelingNaarInkomen: "niet-gemeten"`. De site vermeldt dat de verdeling naar inkomen niet is gemeten. De laagste inkomensgroep blijft beschermd via de inkomenseffecten en H11.13 (KL-KLE-004).
+
+| Kandidaat | Wat er staat | Waarom niet bruikbaar |
+|---|---|---|
+| CBS-longread voetafdruk, 14 januari 2026 (KLE-040, KLE-041, KLE-042) | Consumptievoetafdruk van Nederlandse huishoudens in 2020, naar tien inkomensdecielen. Het hoogste deciel ligt 116 procent boven de laagste 10 procent. | Eén jaar. Geen EU-27. Het CBS schrijft dat de opzet zich leent voor uitbreiding naar meerdere jaren. Die reeks is er niet. De voetafdruk is consumptie, niet de territoriale index van de Klimaatwet. |
+| CBS Monitor Energiearmoede 2019-2024 (KLE-043) | Indicatoren uitgesplitst naar achtergrondkenmerken. De jaren 2019-2023 zijn opnieuw berekend. | Zes jaren, alleen Nederland. Dat haalt H11.26 niet (zes metingen moeten minstens 15 jaar beslaan). Meet energiearmoede, niet uitstoot en niet invoerafhankelijkheid. |
+| Eurostat `hbs_str_t223`, CP045, eerste kwintiel (KLE-037, KLE-038) | Aandeel elektriciteit, gas en andere brandstoffen in de consumptie, in promille. Nederland: 53,5 (1988), 51,7 (1994), 46,4 (1999), 52 (2005), 76 (2010), 58 (2015), 50 (2020). | In 1996-2020 vallen vijf golven, minder dan de zes van H11.26. In 2020 ontbreken CZ, IT, PT, RO en SE. 22 van de 27 landen hebben een waarde. MT, CY en FR hebben vlag e. Het cijfer is een energiequote. Die hoort bij de rekening, niet bij de broeikasgasindex of de invoerafhankelijkheid. |
+| Eurostat `ilc_mdes01` (KLE-039) | Aandeel dat de woning niet warm kan houden, onder 60 procent van de mediaan. Nederland 2025 is geopend. | Meet warmte, niet uitstoot en niet invoerafhankelijkheid. De indicator staat in het Wonen-kader (KL-KLE-015). De 60-procentgrens is niet het eerste kwintiel (H11.18). |
+| Eurostat `ilc_mdes07` (KLE-034) | Achterstand op nutsrekeningen, onder 60 procent van de mediaan. | Al de meetellende verdeling van `energierekening`. Nog een keer gebruiken zet dezelfde achterstand in een tweede subthema. |
+| KEV 2026 (KLE-002) | Nationale totalen voor uitstoot, afhankelijkheid en hernieuwbaar aandeel. | Geen splitsing naar inkomen. |
+
+## 9. Kennislacunes
 
 De lijst staat in `kader.json` (KL-KLE-001 t/m KL-KLE-018). Zwaarste open punten:
 
-- Geen verdelingsreeks naar inkomen die meetelt voor uitstoot of afhankelijkheid (KL-KLE-004).
-- KEV-afhankelijkheid en Eurostat `nrg_ind_id` zijn verschillende reeksen (KL-KLE-016).
+- Verdeling naar inkomen niet gemeten voor uitstoot of afhankelijkheid (KL-KLE-004, terugvalregel 4.1).
+- KEV-afhankelijkheid en Eurostat `nrg_ind_id` blijven verschillende reeksen. De basislijn is nu de KEV-verandering op de Eurostat-meting (KL-KLE-016).
 - Prijs per kWh niet gebruikt vanwege een onverklaarde waarde in 2022-S1 (KL-KLE-017).
 - Netcongestie en klimaatadaptatie zonder meetellend subdoel.
 - Overlap dakloze mensen met de andere groepen niet geverifieerd (KL-KLE-010).

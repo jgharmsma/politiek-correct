@@ -96,6 +96,24 @@ test("zonder maatregelen met effect blijft huidig beleid staan en is er geen aan
   assert.deepEqual(r.voorstel.maatregelIds, ["a"]);
   assert.equal(r.verschilAantoonbaar, false);
   assert.equal(r.verschil.p50, 0);
+  assert.equal(r.beleidsscore.p50, 100);
+});
+
+test("beleidsscore hangt af van de achterstand op het AI-voorstel, niet van de positie in Europa", () => {
+  const maatregelen: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const scoring = [maatregel("a", 0), maatregel("b", 10)];
+  const top: Kader = JSON.parse(JSON.stringify(kader));
+  top.subthemas[0].subdoelen[0].basislijn = { "2030": { waarde: 90 }, "2035": { waarde: 90 } };
+  const laag: Kader = JSON.parse(JSON.stringify(kader));
+  laag.subthemas[0].subdoelen[0].basislijn = { "2030": { waarde: 10 }, "2035": { waarde: 10 } };
+  const rTop = berekenSubthema(top, dossier(maatregelen, scoring), opties);
+  const rLaag = berekenSubthema(laag, dossier(maatregelen, scoring), opties);
+  assert.ok(rTop.huidigBeleid.p50 > rLaag.huidigBeleid.p50 + 30);
+  assert.ok(Math.abs(rTop.beleidsscore.p50 - rLaag.beleidsscore.p50) < 1);
+  assert.ok(rTop.beleidsscore.p50 < 100);
 });
 
 test("een gratis maatregel met duidelijk effect wordt gekozen en is reproduceerbaar", () => {

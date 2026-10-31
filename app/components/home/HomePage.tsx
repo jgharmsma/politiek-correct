@@ -140,7 +140,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
                 Één oogopslag
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Zie per thema hoe ver Nederland van de Europese top zit, met huidig beleid en met het AI-voorstel.
+                Zie per thema hoeveel het huidige beleid laat liggen ten opzichte van het best verdedigbare alternatief.
               </p>
             </div>
             <div className="text-center md:text-left">
@@ -197,7 +197,7 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
               <p className="text-sm mt-1 opacity-90">gepubliceerd</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">v1.1</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">v1.2</p>
               <p className="text-sm mt-1 opacity-90">methodiek</p>
             </div>
           </div>

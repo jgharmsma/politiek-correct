@@ -190,7 +190,8 @@ export default function WerkwijzePagina() {
           nieuwe methodiek gebaseerd. Die volgt waar mogelijk bestaande kaders, zoals de Brede Welvaart-monitor van het
           CBS. Een aparte reviewagent heeft hem kritisch beoordeeld, en de verbeteringen zijn overgenomen. Op 30
           oktober 2026 heeft de eigenaar versie 1.1 vastgesteld, inclusief de waardekeuzes die niet neutraal te maken
-          zijn. Daarna verandert de methodiek alleen nog met een nieuw versienummer.
+          zijn. Na de eerste toetsrondes zijn de regels aangescherpt tot versie 1.2. Elke wijziging krijgt een nieuw
+          versienummer en wordt door de eigenaar vastgesteld.
         </p>
       </section>
 

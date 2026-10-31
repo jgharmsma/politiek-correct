@@ -53,6 +53,10 @@ export interface SubthemaResultaat {
   aiVoorstel: Verdeling;
   verschil: Verdeling;
   verschilAantoonbaar: boolean;
+  /** Hoofdgetal (H4.3, v1.3): 100 min de achterstand van huidig beleid op het AI-voorstel in pakketwaarde. */
+  beleidsscore: Verdeling;
+  /** Achterstand in punten pakketwaarde (subdoelen, kosten, neveneffecten). */
+  achterstand: Verdeling;
   voorstel: Pakket;
   kostenPerHuishouden: Verdeling;
   breedte: { positief: number; negatief: number; neutraal: number; perGroep: { groep: string; netto: number }[] };
@@ -310,6 +314,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   }
 
   const gemiddeld = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const achterstand = Array.from({ length: N }, (_, i) => pakketwaarde(i, beste) - waardeHuidig[i]);
   const scoreHuidig = Array.from({ length: N }, (_, i) => subdoelScores(i, huidigLijst));
   const scoreAi = Array.from({ length: N }, (_, i) => subdoelScores(i, beste));
   const thHuidig = scoreHuidig.map(gemiddeld);
@@ -338,6 +343,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     aiVoorstel: verdeling(thAi),
     verschil,
     verschilAantoonbaar: verschil.p10 > 0 || verschil.p90 < 0,
+    beleidsscore: verdeling(achterstand.map((a) => Math.max(0, Math.min(100, 100 - a)))),
+    achterstand: verdeling(achterstand),
     voorstel: {
       maatregelIds: beste,
       toegevoegd: beste.filter((id) => !huidig.has(id)),

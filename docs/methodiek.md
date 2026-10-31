@@ -1,6 +1,6 @@
-# Methodiek PolitiekCorrect (v1.2)
+# Methodiek PolitiekCorrect (v1.3-concept)
 
-Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3-concept (beleidsscore als hoofdgetal, H4.3, H9.13, H10) nog vast te stellen. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -117,7 +117,7 @@ subthemascore    = gemiddelde van de subdoelen (gelijke gewichten)
 themascore       = gemiddelde van de subthema's (gelijke gewichten)
 ```
 
-Elke score bestaat in drie varianten, en het rekenmodel berekent ze alle drie op dezelfde manier:
+Deze scores beschrijven **hoe Nederland ervoor staat** ten opzichte van Europa. Ze zijn context, niet het oordeel over het beleid; dat oordeel is de beleidsscore hieronder. Elke positie bestaat in drie varianten, en het rekenmodel berekent ze alle drie op dezelfde manier:
 
 | Score | Betekenis |
 |---|---|
@@ -134,6 +134,19 @@ Elke score bestaat in drie varianten, en het rekenmodel berekent ze alle drie op
 **Onzekerheid:** het rekenmodel trekt per effect waarden uit zijn bandbreedte (seeded Monte Carlo) en publiceert per score het midden en een 80%-band, bijvoorbeeld "42 (36-49)". Overlappen de banden van huidig beleid en AI-voorstel, dan is de uitkomst **"verschil niet aantoonbaar"**.
 
 Er wordt geen score gepubliceerd zonder goedgekeurd kader. Een thema zonder kader toont "Nog niet geanalyseerd".
+
+**Beleidsscore (hoofdgetal, v1.3).** Het oordeel over het huidige beleid is de afstand tot het best verdedigbare pakket dat het rekenmodel vindt:
+
+```
+achterstand   = pakketwaarde(AI-voorstel) - pakketwaarde(huidig beleid)    per trekking, onbegrensd (H11.15)
+beleidsscore  = 100 - achterstand, begrensd op 0 en 100                    per subthema
+thema         = gemiddelde van de subthema's (gelijke gewichten)
+```
+
+- De pakketwaarde is dezelfde maat waarop het pakket wordt gekozen (6.1): subdoelen, kostensubdoel en neveneffecten. Een punt achterstand is dus een punt op de Europese meetlat dat het huidige beleid laat liggen, met kosten en neveneffecten meegerekend.
+- **100** betekent: het rekenmodel vindt geen pakket dat met voldoende zekerheid beter is (6.1). Dat is iets anders dan "perfect beleid", en de site zegt dat ook zo.
+- Gepubliceerd met 80%-band, bijvoorbeeld "beleidsscore 88 (83-94): het huidige beleid laat ongeveer 12 punten liggen".
+- Waar Nederland in Europa staat, verandert de beleidsscore niet. Een land dicht bij de Europese top kan een lage beleidsscore hebben, en andersom.
 
 ### 4.4 Kosten
 
@@ -312,12 +325,13 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 10. De prijs van geld: € 500 extra netto last per huishouden per jaar kost 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
 11. De laagste inkomensgroep geldt altijd als kwetsbaar voor de harde regel dat een kwetsbare groep er niet sterk op achteruit mag gaan.
 12. Is van een groep niet bekend of die kwetsbaar is, dan wordt hij als kwetsbaar behandeld (voorzichtigheid).
+13. Het hoofdoordeel is de afstand van het huidige beleid tot het best verdedigbare alternatief (beleidsscore, 4.3), niet de positie van Nederland in Europa. De meetlat waarop die afstand wordt uitgedrukt, is wel de Europese schaal, omdat verschillende doelen anders niet tegen elkaar af te wegen zijn.
 
 ## 10. Presentatie
 
 | Laag | Toont |
 |---|---|
-| 1. Eén oogopslag | Per thema een woordlabel en kleur ("ver onder Europese top", "rond het midden", "bij de Europese top"), met het getal en de band. Daarnaast: "AI-voorstel waarschijnlijk beter", "verschil onzeker" of "keuze hangt af van ...", plus in één regel wie er het meest op vooruitgaat en wie inlevert. |
+| 1. Eén oogopslag | Per thema de **beleidsscore** met band en een korte uitleg ("het huidige beleid laat ongeveer 12 punten liggen", of "geen aantoonbaar beter alternatief gevonden"), plus "keuze hangt af van ..." als de gevoeligheidsanalyse geen vaste winnaar geeft, en in één regel wie er het meest op vooruitgaat en wie inlevert. Daaronder als context in woorden waar Nederland in Europa staat ("dicht bij de Europese top", "rond het midden", "ver onder de Europese top"). |
 | 2. Vertel me meer | Per subthema in gewone taal: de echte cijfers in hun eigen eenheid ("x% van de huurders met een laag inkomen betaalt meer dan 40% aan huur"), het politieke doel, wat het kabinet doet, wat de AI voorstelt, wie wint en wie inlevert, en de kosten. |
 | 3. Volledige onderbouwing | Dossier, bronnen met citaten, berekening, gevoeligheidsanalyse, toetsrapporten, kennislacunes, waardekeuzes, begrotingsoverzicht en peildatum. Te downloaden. |
 
@@ -372,3 +386,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 1.0-concept | 2026-10-30 | Doelen en thema's herzien, doelbereikscore, groepen als mensen, dekking verplicht, pakketkeuze in code, biaswaarborgen |
 | 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
 | 1.2 | 2026-10-31 | Uitwerking rekenmodel (H11.1-31), waardekeuzes H9.10-12, neveneffecten tellen altijd (H11.6 herzien na zes kadertoetsen); vastgesteld door de eigenaar |
+| 1.3-concept | 2026-10-31 | Beleidsscore als hoofdgetal: afstand van het huidige beleid tot het AI-voorstel; positie in Europa wordt context (H4.3, H9.13, H10). Aanleiding: vraag van de eigenaar na de eerste goedgekeurde kaders |

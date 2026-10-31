@@ -31,7 +31,7 @@ for (const st of kader.subthemas) {
   fs.writeFileSync(path.join(map, st.id, "resultaat.json"), JSON.stringify(uit, null, 2) + "\n");
   const f = (v: { p10: number; p50: number; p90: number }) => `${v.p50.toFixed(0)} (${v.p10.toFixed(0)}-${v.p90.toFixed(0)})`;
   console.log(
-    `${st.id}: nu ${r.nu?.toFixed(0) ?? "?"} | huidig beleid ${f(r.huidigBeleid)} | AI-voorstel ${f(r.aiVoorstel)} | ` +
+    `${st.id}: beleidsscore ${f(r.beleidsscore)} | Europa nu ${r.nu?.toFixed(0) ?? "?"} | huidig beleid ${f(r.huidigBeleid)} | AI-voorstel ${f(r.aiVoorstel)} | ` +
       `verschil ${r.verschilAantoonbaar ? "aantoonbaar" : "niet aantoonbaar"} | robuust ${r.robuust} | ` +
       `toegevoegd [${r.voorstel.toegevoegd.join(", ")}] geschrapt [${r.voorstel.geschrapt.join(", ")}]`
   );

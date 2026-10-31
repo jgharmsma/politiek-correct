@@ -56,7 +56,7 @@ Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `o
 
 | Thema | Stand | Lopende taak | Daarna |
 |---|---|---|---|
-| Wonen (pilot betaalbaarheid-huur) | **kader v2 en inventaris goedgekeurd**; neutraal sjabloon (40 scorebare maatregelen, S-nummers) en spiegel klaar | blind scoren: 3 runs + spiegel door Harvey in de blinde repo `/data/jgharmsma/projects/politiek-correct-blind` (`onderzoek/runner/2026-10-31-pilot-blind-scoren.jsonl`) | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
+| Wonen (pilot betaalbaarheid-huur) | **pilot eerste keer doorgerekend** (dossier.json, resultaat.json, concept): beleidsscore 100, verschil niet aantoonbaar, niet robuust. Oorzaken: alle effecten indicatief, toegangssubdoel zonder schaal of waarde, 12 van 40 maatregelen zonder kosten, spiegelrun wijkt af in 3 van 8 cellen. Zie 'Pilotevaluatie' hieronder | blind scoren: 3 runs + spiegel door Harvey in de blinde repo `/data/jgharmsma/projects/politiek-correct-blind` (`onderzoek/runner/2026-10-31-pilot-blind-scoren.jsonl`) | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
 | Bestaanszekerheid | **goedgekeurd**: minimuminkomen-armoede, schulden, aow-ouderen | geen | inventaris per goedgekeurd subthema |
 | Zorg | **goedgekeurd**: toegankelijkheid-wachttijden, kosten-eigen-risico | geen | inventaris per goedgekeurd subthema |
 | Economie | belastingstelsel-lastendruk goedgekeurd; herstelronde 2 klaar | toets ronde 3, laatste (GPT) | |
@@ -71,6 +71,16 @@ Wachtrij van deze toetsronde: `onderzoek/runner/2026-10-31-toetsen-2.jsonl`.
 **Let op bij samenvoegen:** de kostensubdoel-tekst is in alle kaders door de hoofdagent naar v1.4 gezet (H11.39). Taken die eerder startten, kunnen die tekst terugzetten; draai na het samenvoegen het stukje uit commit "Kostensubdoel in alle kaders volgens v1.4" opnieuw.
 
 **Na elke taak:** branch samenvoegen (alleen `onderzoek/<thema>/`), bronscript, en bij een onderzoekstaak de toets als runner-taak met GPT (zie de toets-regels in de wachtrij hierboven als voorbeeld). Toetsrapporten van GPT komen als commit op de taakbranch mee.
+
+## Pilotevaluatie (2026-10-31)
+
+De keten werkt van begin tot eind: blinde repo, drie runs, spiegelrun, dossier, bronscript (104/105), rekenmodel. De uitkomst is nog niet publiceerbaar:
+
+1. **Alle effecten zijn indicatief** (geen enkele kwantitatieve of afgeleide schatting). Met de voorzichtige keuze (20e percentiel) wint dan niets van het huidige beleid. Volgende ronde: scorer eerst afgeleide effecten laten zoeken voor de belangrijkste maatregelen (o.a. CPB/PBL Kansrijk woonbeleid, IBO Huursector).
+2. **Toegangssubdoel is leeg** (geen schaal, geen waarde), dus telt niet mee; de scheefheid naar regulering bestaat dus nog. Opnieuw data zoeken of als kennislacune op de site melden.
+3. **12 van 40 maatregelen zonder maatschappelijke kosten** (op 0 gezet).
+4. **Overeenstemming tussen runs:** richting gelijk in 56 van 80 cellen, tegengesteld in 1.
+5. **Spiegelrun:** de politieke woordkeus veranderde de beoordeling in 3 van 8 cellen (o.a. uitbreiding huurregulering naar 250 punten: +2/+2/0 neutraal, -1 in rechtse woordkeus). Het rekenmodel neemt de spiegel nog niet mee als onzekerheid (methodiek 8.4 vraagt dat wel).
 
 ## Werkwijze per stap
 

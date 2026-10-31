@@ -56,15 +56,17 @@ Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `o
 
 | Thema | Stand | Lopende taak | Daarna |
 |---|---|---|---|
-| Wonen (pilot betaalbaarheid-huur) | kaderversie 2 klaar (toegangssubdoel `toegang-huurwoning` gevonden), bronscript 104/104; kosten in inventaris herzien volgens v1.4, bronscript 142/142 | toets kader v2 en toets inventaris (GPT) | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
+| Wonen (pilot betaalbaarheid-huur) | kader v2 en inventaris door GPT afgekeurd (overlap H11.33, particuliere verhuurders; inventaris: kosten-nullen, pakketten, omvang) | herstel kader v2 en herstel inventaris (Harvey), `2026-10-31-herstel-pilot-landbouw.jsonl` | toets door GPT, dan sjabloon bijwerken en blind scoren |
 | Bestaanszekerheid | **goedgekeurd**: minimuminkomen-armoede, schulden, aow-ouderen | geen | inventaris per goedgekeurd subthema |
 | Zorg | **goedgekeurd**: toegankelijkheid-wachttijden, kosten-eigen-risico | geen | inventaris per goedgekeurd subthema |
 | Economie | **goedgekeurd**: belastingstelsel-lastendruk; arbeidsmarkt afgekeurd | herstelronde 2 (laatste, Harvey) | toets ronde 3 |
 | Klimaat en energie | **goedgekeurd**: energierekening; co2 en energietransitie afgekeurd | herstelronde 2 met terugvalregel (Harvey) | toets ronde 3 |
 | Onderwijs | geen blokkerende punten, nog niets goedkeurbaar | herstelronde 2 met terugvalregel (Harvey) | toets ronde 3 |
-| Landbouw en natuur | herstelronde 1 klaar, bronscript 47/47 | toets ronde 2 (GPT) | |
+| Landbouw en natuur | ronde 2 door GPT afgekeurd (eenzijdig op D7, boeren niet zichtbaar) | herstelronde 2, laatste (Harvey) | toets ronde 3 |
 | Jeugd en gezin | kader v1.1 samengevoegd | aanpassing aan v1.4 (Harvey, telt niet als herstelronde) | toets ronde 1 |
 | Overige zes thema's | nog niet gestart | | starten zodra de hertoetsen goed zijn; opdrachten in `onderzoek/runner/later-zeven-kaders-v1.1.jsonl` eerst bijwerken naar v1.4 en Jeugd eruit |
+
+**Let op bij samenvoegen:** de kostensubdoel-tekst is in alle kaders door de hoofdagent naar v1.4 gezet (H11.39). Taken die eerder startten, kunnen die tekst terugzetten; draai na het samenvoegen het stukje uit commit "Kostensubdoel in alle kaders volgens v1.4" opnieuw.
 
 **Na elke taak:** branch samenvoegen (alleen `onderzoek/<thema>/`), bronscript, en bij een onderzoekstaak de toets als runner-taak met GPT (zie de toets-regels in de wachtrij hierboven als voorbeeld). Toetsrapporten van GPT komen als commit op de taakbranch mee.
 

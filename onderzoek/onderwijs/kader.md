@@ -1,9 +1,9 @@
-# Kader Onderwijs, cultuur en media (versie 1, herstelronde 1)
+# Kader Onderwijs, cultuur en media (versie 1, herstelronde 2)
 
 Peildatum: 2026-10-31. Bronnen gecontroleerd: 2026-10-31. Status: concept.
-Methode: `docs/methodiek.md` v1.2, hoofdstuk 4, 5.4 en H11 punten 1 tot en met 31. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (OND-001 tot en met OND-029).
+Methode: `docs/methodiek.md` v1.4, hoofdstuk 4, 5.4 en H11 punten 1 tot en met 37. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (OND-001 tot en met OND-037).
 
-Herstelronde 1 verwerkt de blokkades uit `kader.toets.md` en de v1.2-regels die die toets nog niet als blokkade had (H11.6, H11.24 tot en met H11.31). Alle statussen staan op concept. Alleen de toetser zet goedgekeurd.
+Herstelronde 2 vult de twee uitgewerkte subthema's aan. Kansengelijkheid krijgt een meetellende verdelingsindicator (CBS, geboren buiten Nederland). Basisvaardigheden krijgt een waarde voor het laagste ESCS-kwartiel (PISA 2022, gemiddelde score). PISA 2022 Nederland heeft een OESO-voorbehoud en telt als reeksbreuk (H11.36). De bovenkant is een kennislacune, geen zesde subdoel. Alle statussen staan op concept. Alleen de toetser zet goedgekeurd.
 
 De startlijst uit methodiek 3 is niet samengevoegd. Zes subthema's blijven staan. Twee hebben ingevulde indicatoren. Vier zijn afgebakend en niet half ingevuld. Een subthema met een voorlopige definitie of zonder meetellende verdelingsindicator blijft concept (H11.17, methodiek 4.1).
 
@@ -13,14 +13,14 @@ Een subdoel telt mee in de score als de rol niet `context` is, de definitie niet
 
 | Subthema | Status | Subdoelen met geldige schaal |
 |---|---|---|
-| `kansengelijkheid` | concept | 1: `voortijdig-schoolverlaten`. `schooluitval-buiten-eu` heeft schaal null en telt niet mee. Geen meetellende verdelingsindicator, daarom concept (4.1, KL-OND-016). |
-| `basisvaardigheden` | concept | 2: `laag-presteren-rekenen` en `laag-presteren-lezen`. De verdeling naar sociaal-economische status is voorlopig, daarom concept (H11.17, KL-OND-001). |
+| `kansengelijkheid` | concept | 2: `voortijdig-schoolverlaten` en `vsv-geboren-buiten-nl` (verdeling). `schooluitval-buiten-eu` heeft schaal null en telt niet mee. |
+| `basisvaardigheden` | concept | 3: `laag-presteren-rekenen`, `laag-presteren-lezen` en `laag-presteren-lage-ses` (verdeling, PISA-score). |
 | `lerarentekort` | concept | 0 |
 | `onderwijsvrijheid-stelsel` | concept | 0 |
 | `mbo-hoger-onderwijs` | concept | 0 |
 | `cultuur-publieke-omroep` | concept | 0 |
 
-Drie subdoelen hebben een geldige schaal. Geen subthema is goedgekeurd, dus een gepubliceerde themascore gebruikt er nog geen. Kosten: zes subdoelen, leeg, alleen voor de pakketkeuze zodra de inventaris bedragen levert (KL-OND-013).
+Vijf subdoelen hebben een geldige schaal. Geen subthema is goedgekeurd, dus een gepubliceerde themascore gebruikt er nog geen. Kosten: zes subdoelen, leeg, alleen voor de pakketkeuze zodra de inventaris bedragen levert (KL-OND-013). De status blijft concept tot de toetser goedkeurt.
 
 ## 1. Schaal en basislijn
 
@@ -38,18 +38,26 @@ Kosten: H11.1, 50 punten per 500 euro netto last per huishouden per jaar. Noemer
 
 ## 2. Kansengelijkheid
 
-De definities van de twee schooluitval-indicatoren zijn niet voorlopig. Het subthema blijft concept omdat de verdelingsindicator niet meetelt.
+De definities zijn niet voorlopig. Het subthema heeft een meetellende verdelingsindicator. De status blijft concept omdat alleen de toetser goedkeurt.
+
+Gezocht en niet gebruikt, naast de al bekende Eurostat-reeks naar geboorteland (12 lidstaten leeg in 2025, KL-OND-016):
+
+- Eurostat `edat_lfse_30`, early leavers naar verstedelijkingsgraad, 2025 (`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_30?format=JSON&lang=EN&sex=T&age=Y18-24&unit=PC&wstatus=POP&time=2025`). Luxemburg ontbreekt helemaal. Estland, Ierland, Malta en Slowakije missen minstens een categorie. Welke categorie de kwetsbare groep is, wisselt: in Nederland is steden het laagst (6,7) en kleinere plaatsen het hoogst (8,4), in Bulgarije is het platteland veel hoger (18,6 tegen 5,2 in steden). Dat is geen stabiele groep lage inkomens.
+- CBS 71298ned, voortijdig schoolverlaten naar inkomstenniveau van het huishouden, stopt bij 2008/09. Te kort en te oud voor tien meetjaren.
 
 ### Indicatoren
 
 Eurostat telt iemand van 18 tot 24 jaar als early leaver als die ten hoogste lager secundair onderwijs heeft afgerond en geen onderwijs of training volgt (OND-005). De gebruikte cel is `wstatus=POP` (de bevolking), niet de verdeling naar werk.
 
 1. **schooluitval-buiten-eu** (verdeling, telt niet mee): geboren buiten de EU-27. NL 2025: 12,4% (OND-025). Onder in Nederland geboren jongeren: 6,7% (OND-026, geen apart subdoel). Schaal null (H11.22, KL-OND-016).
-2. **voortijdig-schoolverlaten** (doel, telt mee): alle 18- tot 24-jarigen. NL 2025: 7,4% (OND-023). EU-27: P10 3,84, P25 6,00, P75 9,85, P90 11,24 (OND-024, paragraaf 6). NL zit tussen P25 en P75. Statistics Explained noemt een EU-gemiddelde van 9,1% (OND-005).
-3. **netto-budgettaire-last** (kosten): rekenmodel, H11.1. D1 en D8 op dit subdoel sluiten neveneffecten niet uit (H11.19).
-4. **kwalificatieplicht** (context): artikel 4b van de Leerplichtwet is een gebod. De richting van een ruimere of smallere plicht telt niet mee (H11.14, H11.24). Geen D5, zodat de vrijheidscheck een neveneffect blijft (H11.6).
+2. **vsv-geboren-buiten-nl** (verdeling, telt mee): percentage leerlingen geboren buiten Nederland dat een jaar later zonder startkwalificatie weg is. Schooljaar 2023/24, peil 1 oktober 2024: 6% (OND-030). Onder leerlingen geboren in Nederland: 2% (OND-037, geen apart subdoel). Nederlandse schaal over 12 definitieve jaren: P10 5, P25 5, P75 6, P90 6 (OND-031). Dit is niet de Eurostat-voorraad (OND-032).
+3. **voortijdig-schoolverlaten** (doel, telt mee): alle 18- tot 24-jarigen. NL 2025: 7,4% (OND-023). EU-27: P10 3,84, P25 6,00, P75 9,85, P90 11,24 (OND-024, paragraaf 6). NL zit tussen P25 en P75. Statistics Explained noemt een EU-gemiddelde van 9,1% (OND-005).
+4. **netto-budgettaire-last** (kosten): rekenmodel, H11.1. D1 en D8 op dit subdoel sluiten neveneffecten niet uit (H11.19).
+5. **kwalificatieplicht** (context): artikel 4b van de Leerplichtwet is een gebod. De richting van een ruimere of smallere plicht telt niet mee (H11.14, H11.24). Geen D5, zodat de vrijheidscheck een neveneffect blijft (H11.6).
 
-D1 staat niet op de twee schooluitval-subdoelen. Het percentage meet geen inkomen, koopkracht, werk of lasten (H11.20). D4 blijft als label voor de onderwijsuitkomst. Labels sluiten neveneffecten niet uit (H11.6).
+D1 staat niet op de schooluitval-subdoelen. Het percentage meet geen inkomen, koopkracht, werk of lasten (H11.20). D4 blijft als label voor de onderwijsuitkomst. Labels sluiten neveneffecten niet uit (H11.6).
+
+De bovenkant, wie wel een startkwalificatie of meer haalt, is geen zesde subdoel (KL-OND-023).
 
 ### Richting
 
@@ -81,9 +89,23 @@ De basislijn is wel doorgerekend, zodat de oude band niet blijft staan. Helling 
 
 De reeks is volatiel. Een sprong van 6,3 naar 12,9 kan de enquête zijn, of een andere samenstelling van wie er buiten de EU geboren is. Het percentage kan veranderen zonder dat dezelfde jongeren een andere schoolloopbaan hebben.
 
+### Geboren buiten Nederland, CBS
+
+`vsv-geboren-buiten-nl` is de jaarlijkse aanwas onder leerlingen geboren buiten Nederland (OND-032, OND-033). Schooljaar 2023/24: 6 van de 108.960 leerlingen (OND-030). Onder leerlingen geboren in Nederland: 2 van de 1.162.550 (OND-037).
+
+Twaalf definitieve jaren, percentages alleen 5 of 6, omdat de kolom nul decimalen heeft (KL-OND-025). Gesorteerd: zes keer 5 en zes keer 6. P10 en P25 zijn 5. P75 en P90 zijn 6. Positie = 11 x p.
+
+De helling gebruikt de laatste tien definitieve jaren, eindjaar 2015 tot en met 2024: 5, 5, 6, 6, 6, 5, 5, 5, 6, 6. Helling 7/165 = 0,042424 procentpunt per jaar. Vanaf 6 op 1 oktober 2024 is de onbegrensde trend 6,2545 in 2030 en 6,4667 in 2035. Het midden stopt op het gemeten maximum 6 (H11.23). De band loopt tot de helling maal 1,5: 6,4 en 6,7 (H11.27).
+
+2024/25 is voorlopig en ook 6 (OND-034). Die cel zit niet in de schaal of de helling. De groep groeide van 68.480 naar 108.960 leerlingen. Het percentage kan veranderen doordat de samenstelling verandert.
+
+Lager is beter volgt uit de beperking van het aantal nieuwe voortijdig schoolverlaters in de regeling (OND-028). Die noemt het aantal, niet dit percentage. Daarom geen soort wet en geen politiekDoel. Het EU-doel van 9% gaat over de Eurostat-voorraad en is hier niet de richtingsbron.
+
+H11.30: de noemer is een andere populatie en een andere grootheid dan de Eurostat-voorraad. CBS zegt dat zelf (OND-032). Beide Eurostat-subdoelen blijven zoals ze waren. Alleen de CBS-indicator telt mee als verdeling.
+
 ## 3. Basisvaardigheden
 
-Rekenen en lezen zijn uitgewerkt. De verdeling naar sociaal-economische status is voorlopig. Het subthema blijft daarom concept (H11.17).
+Rekenen, lezen en het laagste ESCS-kwartiel zijn ingevuld. De status blijft concept omdat alleen de toetser goedkeurt.
 
 De indicator is het aandeel 15-jarigen dat PISA-niveau 2 niet haalt. Eurostat noemt niveau 2 het minimumniveau (OND-002). Dit is niet het Nederlandse referentieniveau 1F of 2F. Die koppeling is niet gemaakt. PISA meet leerlingen in de steekproef, niet 15-jarigen die het onderwijs al verlaten hebben (H11.21, KL-OND-021).
 
@@ -97,13 +119,13 @@ NL 2025: 29,7% (OND-018). EU-27: P10 26,96, P25 28,85, P75 35,9, P90 50,52 (OND-
 
 De Nederlandse wiskundereeks 2003-2025 heeft acht waarden en geen vlag `b` (OND-001): 10,9, 11,6, 13,4, 14,8, 16,7, 15,8, 27,4, 29,7. Het jaar 2000 staat in de tijdsdimensie zonder waarde en telt niet als meting. Acht metingen over 22 jaar voldoen aan H11.26 (minstens zes over minstens vijftien jaar, minder dan tien, dus alle acht). De metadata van 20 april 2026 noemt voor wiskunde meer dan vier vergelijkbare punten zonder breuk (OND-002). Die tekst is ouder dan de datasetupdate van 8 oktober 2026 en noemt de acht punten niet met zoveel woorden (KL-OND-014).
 
-Helling +0,846149 procentpunt per jaar. Onbegrensde trend: 33,9 in 2030 en 38,2 in 2035, boven het gemeten maximum 29,7. Het midden is daarom 29,7 in beide horizonjaren (H11.23). De band loopt van 29,7 tot 36,0 (2030) en 42,4 (2035), de helling maal 1,5, binnen 0 tot 100 (H11.27).
+H11.36: PISA 2022 heeft een OESO-voorbehoud en geen Eurostat-vlag `b` (KL-OND-014, OND-035). De uitsluiting was 8,4%, tegen 6,2% in 2018, en kan de scores naar boven vertekenen. De schoolrespons was 66% voor vervanging en 90% erna. Die analyse wijst niet op een grote vertekening door non-respons. Nederland staat in de groep waarvan een meer dan minimale bias niet is uit te sluiten, en niet in de categorie zonder sterke schaalvergelijkbaarheid. De vergelijkbaarheid met eerdere cycli is wel geraakt. Daarom is 2022 de laatste breuk. Daarna tellen 27,4 (2022) en 29,7 (2025). Twee meetjaren: het midden is geen verandering, 29,7 (H11.12). Helling (29,7 - 27,4) / 3 = 0,766667 procentpunt per jaar. Onbegrensd 33,5333 in 2030 en 37,3667 in 2035. De band loopt tot die helling maal 1,5: 35,5 en 41,2 (H11.27). De oude helling over acht punten geldt niet meer.
 
 ### Lezen
 
 NL 2025: 38,5% (OND-020). EU-27: P10 24,2, P25 27,85, P75 38,45, P90 47,78 (OND-022). NL ligt net boven P75.
 
-Vlag `b` op 2009 (14,3) en op 2018 (24,1) (OND-019). De laatste breuk is 2018. Daarna 34,6 (2022) en 38,5 (2025). Drie meetjaren, minder dan vijf: het midden is geen verandering, 38,5 (H11.12). Helling over die drie punten +2,087838 procentpunt per jaar. De onbegrensde trend is 48,9 in 2030 en 59,4 in 2035. De band loopt tot die trend maal 1,5: 54,2 en 69,8 (H11.27), binnen 0 tot 100. Beide liggen boven P90.
+Vlag `b` op 2009 (14,3) en op 2018 (24,1) (OND-019). De laatste breuk is niet 2018 maar 2022, hetzelfde OESO-voorbehoud als bij rekenen (H11.36). De steekproef geldt voor beide vakken. Daarna 34,6 (2022) en 38,5 (2025). Twee meetjaren: het midden is geen verandering, 38,5 (H11.12). Helling (38,5 - 34,6) / 3 = 1,3 procentpunt per jaar. Onbegrensd 45,0 in 2030 en 51,5 in 2035. De band loopt tot die trend maal 1,5: 48,3 en 58,0 (H11.27). 48,3 ligt boven P90. De oude band 54,2 en 69,8 geldt niet meer.
 
 De metadata van 20 april 2026 zegt dat de vergelijkbare leesreeks zonder breuk twee punten lang is (OND-002). Die tekst is ouder dan de datasetupdate van 8 oktober 2026, die 2025 toevoegt zonder nieuwe breukvlag (KL-OND-015).
 
@@ -111,11 +133,21 @@ H11.30: rekenen en lezen zijn hetzelfde cohort, een ander vak. Niet een van beid
 
 ### Richting
 
-Lager is beter, soort consensus. De Raadresolutie van 26 februari 2021, zoals Eurostat die weergeeft, zet het aandeel laag presterenden in lezen, wiskunde en natuurwetenschappen op minder dan 15% in 2030 (OND-002). Die zin dekt rekenen, lezen en de voorlopige verdeling. Het percentage is geen `politiekDoel` (KL-OND-005). 15% ligt onder de P10 van beide vakken in 2025. EUR-Lex gaf op de resolutie zelf geen bruikbare tekst (KL-OND-018).
+Lager is beter, soort consensus. De Raadresolutie van 26 februari 2021, zoals Eurostat die weergeeft, zet het aandeel laag presterenden in lezen, wiskunde en natuurwetenschappen op minder dan 15% in 2030 (OND-002). Die zin dekt rekenen en lezen. Het kwartielgemiddelde heeft de omgekeerde richting (hoger is beter) en een eigen bron (OND-035). Het percentage is geen `politiekDoel` (KL-OND-005). 15% ligt onder de P10 van beide vakken in 2025. EUR-Lex gaf op de resolutie zelf geen bruikbare tekst (KL-OND-018).
 
-### Verdeling en voorschriften
+### Laagste ESCS-kwartiel
 
-`laag-presteren-lage-ses` heeft geen cijfer. `sdg_04_40` heeft in deze download geen uitsplitsing naar sociaal-economische status (KL-OND-001).
+`laag-presteren-lage-ses` telt mee. De indicator is het gemiddelde van de PISA-2022-wiskundescore in het laagste nationale ESCS-kwartiel, niet het aandeel onder niveau 2. Tabel I.B1.4.14 (dat aandeel) staat niet in de geopende pdf. De HTML van oecd.org gaf deze run een Cloudflare-blokkade, dus die URL is geen bron (KL-OND-001).
+
+Nederland 2022: 446 (OND-035, tabel I.B1.4.3). Het hoogste kwartiel in dezelfde rij is 552. Dat is de bovenkant van dezelfde tabel en geen apart subdoel (KL-OND-024). De factsheet noemt daarnaast 15% leerlingen op niveau 5 of 6 (OESO-gemiddelde 9%, OND-036). Ook dat telt niet mee: het subthema heeft al vijf subdoelen.
+
+De schaal is 26 lidstaten. Luxemburg deed niet mee (OND-035). `basis` blijft `eu27`, met dat label. Gesorteerde scores van het laagste kwartiel: BG 366, RO 368, CY 379, SK 394, EL 398, HU 414, FR 422, HR 427, MT 427, CZ 429, PT 429, DE 430, IT 430, LT 432, BE 434, ES 434, AT 435, SE 436, SI 440, PL 444, FI 446, NL 446, LV 448, DK 451, IE 457, EE 472. n = 26, positie = 25 x p. P10 = 386,5 (positie 2,5, tussen 379 en 394). P25 = 423,25 (positie 6,25, tussen 422 en 427). P75 = 443 (positie 18,75, tussen 440 en 444). P90 = 449,5 (positie 22,5, tussen 448 en 451). Nederland 446 ligt tussen P75 en P90.
+
+Hoger is beter, soort consensus, uit de niveaubeschrijving in Volume I (OND-035). Het EU-doel van minder dan 15% onder niveau 2 noemt dit gemiddelde niet. Geen politiekDoel (KL-OND-005). Een meting, dus geen helling: 2030 en 2035 blijven 446, band gelijk aan die waarde.
+
+Het voorbehoud van 2022 (uitsluiting 8,4%) kan deze score naar boven vertekenen (H11.36). Er is geen eerder jaar van dit kwartielgemiddelde in deze run, dus het is geen tijdreeksbreuk en de schaal blijft staan. Er is theoretisch geen minimum of maximum PISA-score, dus `bereik` is null (OND-035).
+
+H11.30: de noemer is het laagste kwartiel, niet alle 15-jarigen. Dat is een andere groep dan het aandeel onder niveau 2. D4 blijft het label. H11.6: het label sluit neveneffecten niet uit. Dit is ESCS, niet het CBS-inkomenskwintiel (H11.18).
 
 `voorschriften-basisvaardigheden` is context (H11.14 en H11.24: een voorschrift is een middel). Een meting van administratieve lasten bij gelijk doelbereik is niet gevonden (KL-OND-002). Er is in deze run geen wettekst over referentieniveaus geopend.
 
@@ -175,10 +207,15 @@ IE 16,5, EE 17,0, PL 23,9, IT 24,4, FI 25,8, CZ 27,0, LT 27,7, AT 28,0, PT 28,4,
 
 PT 8,6 u, NL 12,4, FR 12,7 d, SE 13,3 u, DK 13,4 bu, SI 14,0 u, FI 14,4 u, BE 14,8, EL 16,4 u, CZ 19,9, AT 21,5, DE 26,8, IT 27,1, ES 27,6 d, CY 27,7. Ontbreken: BG, EE, IE, HR, LV, LT, LU, HU, MT, PL, RO, SK.
 
+### Nederlandse reeks, geen EU-27
+
+**85367NED, geboren buiten Nederland, percentage, definitief (OND-031).** Eindjaar is 1 oktober van het volgende kalenderjaar. 2013: 5, 2014: 6, 2015: 5, 2016: 5, 2017: 6, 2018: 6, 2019: 6, 2020: 5, 2021: 5, 2022: 5, 2023: 6, 2024: 6. Zes keer 5 en zes keer 6. Positie = 11 x p. P10 = 5, P25 = 5, P75 = 6, P90 = 6. 2024/25 is voorlopig en telt niet mee (OND-034).
+
 ## 7. Twijfels
 
-- De metadata van april 2026 is ouder dan PISA 2025 in de dataset. Voor wiskunde is er geen vlag `b` op 2003-2025. De metadata zegt "meer dan vier punten", niet expliciet deze acht (KL-OND-014).
-- De leesbreuk is een vlag op 2018, met een eerdere vlag op 2009. Of 2025 met 2018 vergelijkbaar is, zegt de metadata van april 2026 nog niet (KL-OND-015).
-- Het cijfer voor buiten de EU geboren jongeren beweegt hard. De basislijn is doorgerekend maar telt niet mee, omdat de schaal null is.
-- De Leerplichtwet en de regeling van oktober 2025 dragen een richting voor kwalificeren of voor het aantal nieuwe voortijdig schoolverlaters, niet voor het Eurostat-percentage.
-- Leeftijd is een sluitende indeling onder 80% per groep. Ze maakt geboorteland en onderwijsdeelname niet zichtbaar (KL-OND-019).
+- PISA 2022 Nederland heeft een OESO-voorbehoud zonder Eurostat-vlag `b`: uitsluiting 8,4%, en de OESO sluit een meer dan minimale bias niet uit (KL-OND-014, H11.36). De schoolrespons na vervanging was 90% en die analyse wijst niet op een grote vertekening door non-respons. Het voorbehoud is toch als reeksbreuk gebruikt, omdat de vergelijkbaarheid met eerdere cycli is geraakt. Daarna zijn er twee meetjaren. De metadata van april 2026 noemt dit voorbehoud niet en is ouder dan PISA 2025.
+- Het kwartielgemiddelde is een dwarsdoorsnede van 2022. De band heeft breedte nul. Of PISA 2025 hetzelfde kwartiel publiceert, is niet geopend (KL-OND-001).
+- Het CBS-percentage heeft nul decimalen. De Nederlandse schaal is daardoor 5 tegen 6 (KL-OND-025).
+- Het cijfer voor buiten de EU geboren jongeren beweegt hard. Die basislijn is doorgerekend maar telt niet mee, omdat de schaal null is.
+- De Leerplichtwet en de regeling van oktober 2025 dragen een richting voor kwalificeren of voor het aantal nieuwe voortijdig schoolverlaters, niet voor het Eurostat-percentage en niet voor het CBS-percentage zelf.
+- Leeftijd is een sluitende indeling onder 80% per groep. Ze maakt geboorteland en onderwijsdeelname niet zichtbaar (KL-OND-019). De verdeling loopt via de indicator, niet via een tweede groepstabel.

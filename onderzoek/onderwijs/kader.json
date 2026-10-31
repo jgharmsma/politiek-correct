@@ -1,7 +1,7 @@
 {
   "thema": "onderwijs",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
     "aantal": 8474674,
@@ -513,7 +513,7 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "Schaal en schaalAlternatief zijn null. Na de breuk van 2021 zijn er vijf meetjaren met dezelfde vlagstructuur, minder dan de tien die H11.22 voor een Nederlandse schaal vraagt. EU-27 kan niet: in 2025 ontbreekt het cijfer voor 12 lidstaten (KL-OND-016, OND-027). Het subdoel telt niet mee. Het subthema heeft daardoor geen meetellende verdelingsindicator (methodiek 4.1) en blijft concept. H11.30: zolang dit subdoel niet meetelt, is er geen dubbele populatie met voortijdig-schoolverlaten. Wordt de schaal later wel geldig, dan wordt het totaal of deze deelgroep context. De basislijn is toch bijgewerkt (midden 12,9, band tot 26,2 en 40,0) zodat een lezer niet de oude onbegrensde band gebruikt. Het subdoel telt desondanks niet mee. Het percentage kan veranderen door samenstelling van de groep, zonder dat dezelfde jongeren een andere schoolloopbaan hebben. Onder in Nederland geboren jongeren was het percentage in 2025 6,7 (OND-026). Het gewicht van de groep in het totaal is niet vastgesteld (KL-OND-003).",
+          "toelichting": "Schaal en schaalAlternatief zijn null. Na de breuk van 2021 zijn er vijf meetjaren met dezelfde vlagstructuur, minder dan de tien die H11.22 voor een Nederlandse schaal vraagt. EU-27 kan niet: in 2025 ontbreekt het cijfer voor 12 lidstaten (KL-OND-016, OND-027). Het subdoel telt niet mee. De meetellende verdelingsindicator van dit subthema is vsv-geboren-buiten-nl. Dat is de jaarlijkse aanwas volgens CBS, niet deze Eurostat-voorraad (OND-032). H11.30: zolang dit subdoel niet meetelt, is er geen dubbele populatie met voortijdig-schoolverlaten. Wordt de schaal later wel geldig, dan wordt het totaal of deze deelgroep context. De basislijn is toch bijgewerkt (midden 12,9, band tot 26,2 en 40,0) zodat een lezer niet de oude onbegrensde band gebruikt. Het subdoel telt desondanks niet mee. Het percentage kan veranderen door samenstelling van de groep, zonder dat dezelfde jongeren een andere schoolloopbaan hebben. Onder in Nederland geboren jongeren was het percentage in 2025 6,7 (OND-026). Het gewicht van de groep in het totaal is niet vastgesteld (KL-OND-003).",
           "bereik": {
             "min": 0,
             "max": 100
@@ -527,6 +527,119 @@
               "citaat": "Early leavers from education and training by country of birth",
               "vindplaats": "Gefilterd op time=2025, unit=PC, wstatus=POP, c_birth=NEU27_2020_FOR. De 15 landwaarden en de 12 ontbrekende lidstaten staan in kader.md paragraaf 6. Geen percentiel: de schaal is null."
             }
+          }
+        },
+        {
+          "id": "vsv-geboren-buiten-nl",
+          "rol": "verdeling",
+          "omschrijving": "Leerlingen die buiten Nederland zijn geboren verlaten het onderwijs minder vaak zonder startkwalificatie",
+          "indicator": "Percentage leerlingen in vo, mbo en vavo, jonger dan 23 jaar, geboren buiten Nederland, dat een jaar later het onderwijs heeft verlaten zonder startkwalificatie (havo, vwo of mbo-2 of hoger). Dit is de jaarlijkse aanwas, niet de Eurostat-voorraad van 18- tot 24-jarigen. CBS publiceert het percentage als geheel getal. Een verandering van wie er in de groep zit, bijvoorbeeld door migratie, kan het percentage veranderen zonder dat dezelfde leerlingen een andere schoolloopbaan hebben.",
+          "eenheid": "% van de leerlingen geboren buiten Nederland",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "OND-028",
+              "citaat": "een streefcijfer voor studiejaar 2025/2026 gericht op beperking van het landelijke aantal nieuwe voortijdig schoolverlaters per studiejaar tot 18.000",
+              "vindplaats": "Stcrt. 2025, 34596, artikel 2.3 onder a. De regeling noemt het aantal nieuwe voortijdig schoolverlaters, niet dit percentage. Daarom geen soort wet en geen politiekDoel (H11.25)."
+            },
+            "toelichting": "Beperking van de jaarlijkse aanwas draagt lager-beter voor het percentage van diezelfde aanwas, ook voor de deelgroep geboren buiten Nederland. Het EU-doel van 9% gaat over de Eurostat-voorraad en is hier niet gebruikt (OND-032)."
+          },
+          "huidig": {
+            "waarde": 6,
+            "jaar": 2024,
+            "bron": {
+              "id": "OND-030",
+              "citaat": "\"Perioden\":\"2023SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":108960,\"VoortijdigSchoolverlaters_2\":6390,\"VoortijdigSchoolverlatersPercentage_4\":6",
+              "vindplaats": "85367NED, totaal geslacht, totaal leeftijd onder 23, totaal onderwijs, totaal herkomstland, geboorteland ouders A051736. Periode 2023/'24: stand op 1 oktober 2024. Een cel. Het percentage is een geheel getal (OND-032)."
+            }
+          },
+          "geborenInNederland": {
+            "waarde": 2,
+            "jaar": 2024,
+            "eenheid": "% van de leerlingen geboren in Nederland",
+            "bron": {
+              "id": "OND-037",
+              "citaat": "\"Perioden\":\"2023SJ00\",\"GeboortelandOuders\":\"A051735\",\"Leerlingen_1\":1162550,\"VoortijdigSchoolverlaters_2\":27900,\"VoortijdigSchoolverlatersPercentage_4\":2",
+              "vindplaats": "Zelfde filters, geboorteland ouders A051735. Ter vergelijking, geen apart subdoel."
+            }
+          },
+          "schaal": {
+            "p10": 5,
+            "p90": 6,
+            "basis": "nl-25jaar",
+            "jaar": 2024,
+            "label": "Alleen Nederlandse vergelijking, 12 definitieve meetjaren 2012/'13 tot en met 2023/'24, niet 25. Geen EU-27: dit is de Nederlandse aanwas, niet de Eurostat-indicator.",
+            "bron": {
+              "id": "OND-031",
+              "citaat": "\"Perioden\":\"2012SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":68480,\"VoortijdigSchoolverlaters_2\":3710,\"VoortijdigSchoolverlatersPercentage_4\":5",
+              "vindplaats": "Twaalf definitieve perioden 2012SJ00 tot en met 2023SJ00. Percentages 5, 6, 5, 5, 6, 6, 6, 5, 5, 5, 6, 6. P10 en P25 zijn 5, P75 en P90 zijn 6 (PERCENTILE.INC, kader.md paragraaf 6). 2024SJ00 is 6 en voorlopig, en telt niet mee in de schaal (OND-034)."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 5,
+            "p75": 6
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 6,
+              "laag": 6,
+              "hoog": 6.4
+            },
+            "2035": {
+              "waarde": 6,
+              "laag": 6,
+              "hoog": 6.7
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "OND-031",
+              "citaat": "\"Perioden\":\"2023SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":108960,\"VoortijdigSchoolverlaters_2\":6390,\"VoortijdigSchoolverlatersPercentage_4\":6",
+              "vindplaats": "Laatste 10 definitieve meetjaren, eindjaar 2015 tot en met 2024: 5, 5, 6, 6, 6, 5, 5, 5, 6, 6. OLS-helling 7/165 = 0,042424 procentpunt per jaar. Laatste meting 6 op 1 oktober 2024. Onbegrensd: 6,2545 in 2030 (6 jaar later) en 6,4667 in 2035 (11 jaar later). Gemeten bereik in deze tien jaren: 5 tot 6. Midden begrensd op 6 (H11.23). Band: geen verandering (6) tot helling maal 1,5: 6,3818 afgerond 6,4 in 2030 en 6,7 in 2035 (H11.27), binnen bereik 0 tot 100. Geen planbureauprognose van dit percentage (KL-OND-022)."
+            },
+            "reeks": [
+              {"jaar": 2013, "waarde": 5, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2012SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":68480,\"VoortijdigSchoolverlaters_2\":3710,\"VoortijdigSchoolverlatersPercentage_4\":5", "vindplaats": "2012/'13, peil 1 oktober 2013"}},
+              {"jaar": 2014, "waarde": 6, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2013SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":67020,\"VoortijdigSchoolverlaters_2\":3730,\"VoortijdigSchoolverlatersPercentage_4\":6", "vindplaats": "2013/'14"}},
+              {"jaar": 2015, "waarde": 5, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2014SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":65850,\"VoortijdigSchoolverlaters_2\":3610,\"VoortijdigSchoolverlatersPercentage_4\":5", "vindplaats": "2014/'15. Eerste jaar van de helling."}},
+              {"jaar": 2016, "waarde": 5, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2015SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":66280,\"VoortijdigSchoolverlaters_2\":3590,\"VoortijdigSchoolverlatersPercentage_4\":5", "vindplaats": "2015/'16"}},
+              {"jaar": 2017, "waarde": 6, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2016SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":70070,\"VoortijdigSchoolverlaters_2\":4040,\"VoortijdigSchoolverlatersPercentage_4\":6", "vindplaats": "2016/'17"}},
+              {"jaar": 2018, "waarde": 6, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2017SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":74080,\"VoortijdigSchoolverlaters_2\":4210,\"VoortijdigSchoolverlatersPercentage_4\":6", "vindplaats": "2017/'18"}},
+              {"jaar": 2019, "waarde": 6, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2018SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":77140,\"VoortijdigSchoolverlaters_2\":4440,\"VoortijdigSchoolverlatersPercentage_4\":6", "vindplaats": "2018/'19"}},
+              {"jaar": 2020, "waarde": 5, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2019SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":80680,\"VoortijdigSchoolverlaters_2\":3730,\"VoortijdigSchoolverlatersPercentage_4\":5", "vindplaats": "2019/'20"}},
+              {"jaar": 2021, "waarde": 5, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2020SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":83980,\"VoortijdigSchoolverlaters_2\":3950,\"VoortijdigSchoolverlatersPercentage_4\":5", "vindplaats": "2020/'21"}},
+              {"jaar": 2022, "waarde": 5, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2021SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":88950,\"VoortijdigSchoolverlaters_2\":4580,\"VoortijdigSchoolverlatersPercentage_4\":5", "vindplaats": "2021/'22"}},
+              {"jaar": 2023, "waarde": 6, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2022SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":100580,\"VoortijdigSchoolverlaters_2\":5810,\"VoortijdigSchoolverlatersPercentage_4\":6", "vindplaats": "2022/'23"}},
+              {"jaar": 2024, "waarde": 6, "bron": {"id": "OND-031", "citaat": "\"Perioden\":\"2023SJ00\",\"GeboortelandOuders\":\"A051736\",\"Leerlingen_1\":108960,\"VoortijdigSchoolverlaters_2\":6390,\"VoortijdigSchoolverlatersPercentage_4\":6", "vindplaats": "2023/'24, definitief. Laatste punt van de helling."}}
+            ]
+          },
+          "uitkomstdoelen": ["D4"],
+          "toelichting": "Dit is de meetellende verdelingsindicator. Twaalf definitieve meetjaren, meer dan de tien die H11.22 vraagt. De schaal is smal (5 tot 6) omdat CBS het percentage als geheel getal publiceert (KL-OND-025). NL 6 ligt op P90. Bij lager-beter hoort daar score 0. H11.30: de noemer is leerlingen geboren buiten Nederland, niet alle 18- tot 24-jarigen. Het is dus niet dezelfde grootheid als voortijdig-schoolverlaten. CBS zegt zelf dat de Europese definitie een voorraad is en deze tabel de jaarlijkse aanwas (OND-032). D4 blijft het label voor de onderwijsuitkomst. H11.6: het label sluit neveneffecten niet uit. De groep leerlingen geboren buiten Nederland groeide van 68.480 naar 108.960. Het percentage kan daardoor veranderen door samenstelling (les 3). Onder leerlingen geboren in Nederland was het percentage 2 (OND-037). De bovenkant van dit subthema, wie wel een startkwalificatie of meer haalt, is geen zesde subdoel (KL-OND-023). 2024/'25 is voorlopig en ook 6, en zit niet in de schaal of de helling (OND-034).",
+          "bereik": {"min": 0, "max": 100},
+          "definitieBron": {
+            "id": "OND-032",
+            "citaat": "Percentage leerlingen dat op 1 oktober van het volgend schooljaar het onderwijs heeft verlaten zonder startkwalificatie (een havo- of vwo-diploma, of een diploma op mbo niveau 2 of hoger).",
+            "vindplaats": "DataProperties, topic VoortijdigSchoolverlatersPercentage_4."
+          },
+          "groepBron": {
+            "id": "OND-033",
+            "citaat": "\"Key\":\"A051736\",\"Title\":\"Geboren buiten Nederland\"",
+            "vindplaats": "Dimensie GeboortelandOuders. Filter daarnaast op totaal geslacht, totaal leeftijd, totaal onderwijs en totaal herkomstland, zodat de cel niet een kruising van herkomstlanden is."
+          },
+          "geheelGetal": {
+            "id": "OND-032",
+            "citaat": "\"Unit\":\"%\",\"Decimals\":0",
+            "vindplaats": "Topic VoortijdigSchoolverlatersPercentage_4. Het percentage heeft geen decimalen."
+          },
+          "andersDanEurostat": {
+            "id": "OND-032",
+            "citaat": "De Europese definitie van voortijdig schoolverlaters gaat uit van het totale volume in plaats van de jaarlijkse aanwas.",
+            "vindplaats": "DataProperties, topic VoortijdigSchoolverlaters_2. Daarom geen dubbele populatie met de Eurostat-subdoelen zolang die een andere grootheid meten."
+          },
+          "voorlopigNietInSchaal": {
+            "id": "OND-034",
+            "citaat": "\"Key\":\"2024SJ00\",\"Title\":\"2024/'25\",\"Description\":\"Voorlopige cijfers\",\"Status\":\"Voorlopig\"",
+            "vindplaats": "Perioden. De bijbehorende cel in OND-031 is ook 6 en telt niet mee."
           }
         },
         {
@@ -816,18 +929,23 @@
             "2030": {
               "waarde": 29.7,
               "laag": 29.7,
-              "hoog": 36.0
+              "hoog": 35.5
             },
             "2035": {
               "waarde": 29.7,
               "laag": 29.7,
-              "hoog": 42.4
+              "hoog": 41.2
             },
             "methode": "standaardtrend",
+            "reeksbreuk": {
+              "jaar": 2022,
+              "meetjarenNaBreuk": 2,
+              "regel": "H11.36. Geen Eurostat-vlag b. Het OESO-voorbehoud bij PISA 2022 raakt de vergelijkbaarheid met eerdere cycli. Minder dan vijf meetjaren na de breuk: midden is geen verandering."
+            },
             "bron": {
               "id": "OND-001",
               "citaat": "\"8\":29.7",
-              "vindplaats": "Acht meetpunten zonder vlag b, 2003-2025 (H11.26: minder dan 10 metingen, meer dan 6 over meer dan 15 jaar, dus alle acht). OLS-helling +0,846149 procentpunt per jaar. Onbegrensde trend vanaf 29,7: 33,9307 in 2030 en 38,1615 in 2035. Gemeten bereik 10,9 tot 29,7. Midden begrensd op 29,7 (H11.23). Band: geen verandering (29,7) tot helling maal 1,5: 36,046 afgerond 36,0 in 2030 en 42,392 afgerond 42,4 in 2035 (H11.27), binnen bereik 0 tot 100. Geen planbureauprognose (KL-OND-022)."
+              "vindplaats": "Na de breuk van 2022 (H11.36, OND-035) tellen 2022 = 27,4 (index 7) en 2025 = 29,7 (index 8). Twee meetjaren, minder dan vijf: midden is geen verandering, 29,7 (H11.12). Helling (29,7-27,4)/3 = 0,766667 procentpunt per jaar. Onbegrensd: 33,5333 in 2030 en 37,3667 in 2035. Gemeten bereik in deze twee jaren: 27,4 tot 29,7. Midden begrensd op 29,7 (H11.23). Band tot helling maal 1,5 (H11.27): 35,45 afgerond 35,5 in 2030 en 41,2 in 2035, binnen bereik 0 tot 100. De eerdere helling over acht punten (0,846149) geldt niet meer. Geen planbureauprognose (KL-OND-022)."
             },
             "vergelijkbaarheid": {
               "id": "OND-002",
@@ -892,10 +1010,26 @@
               {
                 "jaar": 2022,
                 "waarde": 27.4,
+                "voorbehoud": "OESO, geen Eurostat-vlag b",
                 "bron": {
                   "id": "OND-001",
                   "citaat": "\"7\":27.4",
-                  "vindplaats": "time-index 7 = 2022"
+                  "vindplaats": "time-index 7 = 2022. Geen vlag b in Eurostat."
+                },
+                "voorbehoudBron": {
+                  "id": "OND-035",
+                  "citaat": "Overall exclusion rate: 8.4%. Exclusions exceeded the acceptable rate by a large margin and showed a marked increase, with respect to 2018 (6.2%). Most of these students were excluded because they had a physical or intellectual disability and no adaptation was available for them. The Adjudication Group noted that high levels of student exclusions may bias performance results upwards.",
+                  "vindplaats": "PISA 2022 Results Volume I, Reader's Guide, The Netherlands. H11.36: reeksbreuk omdat de vergelijkbaarheid met eerdere cycli geraakt is."
+                },
+                "schoolrespons": {
+                  "id": "OND-035",
+                  "citaat": "School response rates: 66% before replacement, 90% after replacement.",
+                  "vindplaats": "Zelfde passage. De biasanalyse daarna ondersteunt dat non-respons geen grote vertekening gaf. De breuk steunt op de uitsluiting en op de indeling in de groep waarvan een meer dan minimale bias niet is uit te sluiten."
+                },
+                "classificatie": {
+                  "id": "OND-035",
+                  "citaat": "Entities that did not meet one or more PISA sampling standards and it is not possible to exclude the possibility of more than minimal bias based on the information available at the time of data adjudication: Australia, Denmark, Hong Kong (China), Jamaica, Latvia, the Netherlands, Panama and the United States.",
+                  "vindplaats": "Reader's Guide, groep (ii). Nederland staat niet in de aparte categorie zonder sterke schaalvergelijkbaarheid. Die categorie noemt Viet Nam voor lezen."
                 }
               },
               {
@@ -904,7 +1038,7 @@
                 "bron": {
                   "id": "OND-001",
                   "citaat": "\"8\":29.7",
-                  "vindplaats": "time-index 8 = 2025"
+                  "vindplaats": "time-index 8 = 2025. Geen OESO-voorbehoud voor PISA 2025 in deze run gevonden."
                 }
               }
             ]
@@ -912,7 +1046,7 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "NL 29,7 ligt tussen P25 (28,85) en P75 (35,9). D1 is verwijderd (H11.20): een PISA-aandeel onder niveau 2 meet geen inkomen of lasten. D4 blijft als label voor de onderwijsuitkomst. H11.6: het label sluit neveneffecten niet uit. De helling gebruikt acht meetjaren, niet drie kalenderpunten in 2016-2025 (H11.26, herstel van de afgekeurde lezing). Het midden is 29,7 in 2030 en 2035, het gemeten maximum (H11.23). Dezelfde leerlingen zitten ook in de leesindicator. Het kenmerk verschilt (vak), dus H11.30 maakt niet een van beide context. De overlapfactor hoort in de inventaris (KL-OND-020). PISA meet leerlingen in de steekproef, niet 15-jarigen die al van school zijn (KL-OND-021).",
+          "toelichting": "NL 29,7 ligt tussen P25 (28,85) en P75 (35,9). D1 is verwijderd (H11.20): een PISA-aandeel onder niveau 2 meet geen inkomen of lasten. D4 blijft als label voor de onderwijsuitkomst. H11.6: het label sluit neveneffecten niet uit. H11.36: PISA 2022 heeft een OESO-voorbehoud zonder Eurostat-vlag b. Dat is de laatste breuk. Daarna zijn er twee meetjaren, dus het midden is geen verandering, 29,7 (H11.12 en H11.23). De bandhoogte is 35,5 in 2030 en 41,2 in 2035 (H11.27). Dezelfde leerlingen zitten ook in de leesindicator. Het kenmerk verschilt (vak), dus H11.30 maakt niet een van beide context. De overlapfactor hoort in de inventaris (KL-OND-020). PISA meet leerlingen in de steekproef, niet 15-jarigen die al van school zijn (KL-OND-021).",
           "bereik": {
             "min": 0,
             "max": 100
@@ -963,24 +1097,25 @@
             "2030": {
               "waarde": 38.5,
               "laag": 38.5,
-              "hoog": 54.2
+              "hoog": 48.3
             },
             "2035": {
               "waarde": 38.5,
               "laag": 38.5,
-              "hoog": 69.8
+              "hoog": 58
             },
             "methode": "standaardtrend",
             "reeksbreuk": {
-              "jaar": 2018,
+              "jaar": 2022,
+              "eerdereBreukEurostat": 2018,
               "eerdereBreuk": 2009,
-              "meetjarenNaBreuk": 3,
-              "regel": "methodiek H11.12 en H11.27. Minder dan vijf meetjaren na de laatste breuk: midden is geen verandering."
+              "meetjarenNaBreuk": 2,
+              "regel": "H11.36 is de laatste breuk, later dan de Eurostat-vlag b van 2018. Minder dan vijf meetjaren: midden is geen verandering."
             },
             "bron": {
               "id": "OND-019",
-              "citaat": "\"6\":\"b\"",
-              "vindplaats": "time-index 6 = 2018, waarde 24,1 met vlag b. Daarna 2022 = 34,6 (index 7) en 2025 = 38,5 (index 8). Drie meetjaren, minder dan vijf: midden is geen verandering, 38,5 (H11.12). OLS over die drie punten +2,087838 procentpunt per jaar. Onbegrensde trend: 48,939 in 2030 en 59,378 in 2035. Band tot die trend maal 1,5 (H11.27): 54,159 afgerond 54,2 en 69,818 afgerond 69,8, binnen bereik 0 tot 100. Een eerdere vlag b staat op 2009 (index 3). Die periode telt niet mee na de breuk van 2018."
+              "citaat": "\"8\":38.5",
+              "vindplaats": "Laatste breuk is 2022 (H11.36, OND-035), niet de Eurostat-vlag b van 2018. Daarna 2022 = 34,6 (index 7) en 2025 = 38,5 (index 8). Twee meetjaren, minder dan vijf: midden is geen verandering, 38,5 (H11.12). Helling (38,5-34,6)/3 = 1,3 procentpunt per jaar. Onbegrensd: 45,0 in 2030 en 51,5 in 2035. Band tot die trend maal 1,5 (H11.27): 48,25 afgerond 48,3 en 58,0, binnen bereik 0 tot 100. De eerdere helling over drie punten sinds 2018 (+2,087838, band 54,2 en 69,8) geldt niet meer."
             },
             "vergelijkbaarheid": {
               "id": "OND-002",
@@ -1021,10 +1156,16 @@
               {
                 "jaar": 2022,
                 "waarde": 34.6,
+                "voorbehoud": "OESO, geen Eurostat-vlag b",
                 "bron": {
                   "id": "OND-019",
                   "citaat": "\"7\":34.6",
-                  "vindplaats": "time-index 7 = 2022"
+                  "vindplaats": "time-index 7 = 2022. Geen vlag b in Eurostat. Dit is de laatste breuk (H11.36), later dan de vlag b van 2018."
+                },
+                "voorbehoudBron": {
+                  "id": "OND-035",
+                  "citaat": "Overall exclusion rate: 8.4%. Exclusions exceeded the acceptable rate by a large margin and showed a marked increase, with respect to 2018 (6.2%). Most of these students were excluded because they had a physical or intellectual disability and no adaptation was available for them. The Adjudication Group noted that high levels of student exclusions may bias performance results upwards.",
+                  "vindplaats": "Zelfde passage als bij rekenen. Het voorbehoud gaat over de steekproef en geldt dus ook voor lezen."
                 }
               },
               {
@@ -1041,7 +1182,7 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "NL 38,5 ligt net boven P75 (38,45) en onder P90 (47,78). D1 is verwijderd (H11.20). D4 blijft als label voor de onderwijsuitkomst. H11.6: het label sluit neveneffecten niet uit. Drie meetjaren na de breuk van 2018: het midden is geen verandering (H11.12). De band loopt tot de onbegrensde trend maal 1,5, niet tot de trend zelf (H11.27). 54,2 en 69,8 liggen boven P90. H11.15: de getoonde score loopt dan tegen 0 aan; de pakketkeuze niet. Overlap met rekenen: dezelfde leerlingen, een ander vak (KL-OND-020). PISA dekt niet wie buiten de steekproef valt (KL-OND-021).",
+          "toelichting": "NL 38,5 ligt net boven P75 (38,45) en onder P90 (47,78). D1 is verwijderd (H11.20). D4 blijft als label voor de onderwijsuitkomst. H11.6: het label sluit neveneffecten niet uit. De laatste breuk is 2022 (H11.36), later dan de Eurostat-vlag b van 2018. Twee meetjaren: het midden is geen verandering, 38,5 (H11.12). De bandhoogte is 48,3 in 2030 en 58 in 2035 (H11.27). 48,3 ligt boven P90. H11.15: de getoonde score loopt dan tegen 0 aan; de pakketkeuze niet. Overlap met rekenen: dezelfde leerlingen, een ander vak (KL-OND-020). PISA dekt niet wie buiten de steekproef valt (KL-OND-021).",
           "bereik": {
             "min": 0,
             "max": 100
@@ -1050,42 +1191,93 @@
         {
           "id": "laag-presteren-lage-ses",
           "rol": "verdeling",
-          "omschrijving": "15-jarigen uit een laag sociaal-economisch milieu halen vaker het minimumniveau voor lezen en rekenen",
-          "indicator": "Voorlopig: aandeel 15-jarigen in het laagste kwartiel van de PISA-index voor economische, sociale en culturele status dat niveau 2 voor wiskunde niet haalt. Definitie en EU-27-reeks nog niet vastgesteld.",
-          "eenheid": "% van de 15-jarigen in het laagste ESCS-kwartiel",
-          "richting": "lager-beter",
+          "omschrijving": "15-jarigen in het laagste sociaal-economische kwartiel hebben een hogere gemiddelde wiskundescore",
+          "indicator": "Gemiddelde PISA-2022-score voor wiskunde van leerlingen in het laagste nationale kwartiel van de index voor economische, sociale en culturele status (ESCS). Dit is niet het aandeel onder niveau 2. Dat aandeel per kwartiel staat niet in de geopende band van Volume I (KL-OND-001). Het kwartiel is nationaal: in elk land de 25% leerlingen met de laagste ESCS.",
+          "eenheid": "PISA-scorepunten wiskunde",
+          "richting": "hoger-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": {
-              "id": "OND-002",
-              "citaat": "The Council Resolution sets the EU target for the share of low-achieving 15-year-olds in reading, mathematics and science as measured by this SDG indicator to be less than 15% by 2030.",
-              "vindplaats": "sdg_04_40 reference metadata, sectie 3 Relevance. De zin draagt lager-beter voor laag presteren. Ze noemt het ESCS-kwartiel niet."
+              "id": "OND-035",
+              "citaat": "Levels 1b, 1a, 2, 3, 4, 5 and 6 correspond to increasingly difficult items.",
+              "vindplaats": "Volume I, Box 1. Een hogere score hoort bij een hoger vaardigheidsniveau."
             },
-            "toelichting": "Voorlopige definitie, geen waarde (KL-OND-001). De eerdere citaatzin was alleen een prioriteitstitel."
+            "aanvullend": [
+              {
+                "id": "OND-002",
+                "citaat": "The Council Resolution sets the EU target for the share of low-achieving 15-year-olds in reading, mathematics and science as measured by this SDG indicator to be less than 15% by 2030.",
+                "vindplaats": "sdg_04_40 reference metadata. Het doel noemt dit gemiddelde niet. Het draagt wel dat minder leerlingen onder het minimumniveau, en dus een hogere score, de beleidsrichting is."
+              }
+            ],
+            "toelichting": "Hoger is beter, soort consensus. Geen politiekDoel: geen Nederlandse norm voor dit gemiddelde (KL-OND-005)."
           },
           "huidig": {
-            "waarde": null,
-            "jaar": null,
-            "bron": null,
-            "toelichting": "sdg_04_40 in deze download heeft geen uitsplitsing naar sociaal-economische status of migratieachtergrond (KL-OND-001)."
+            "waarde": 446,
+            "jaar": 2022,
+            "bron": {
+              "id": "OND-035",
+              "citaat": "Netherlands* 15.1 (1.3) 47 (2.2) 446 (4.9) 470 (5.6) 515 (4.8) 552 (3.8) 106 (6.3) 10.6 (1.3)",
+              "vindplaats": "Tabel I.B1.4.3, national quarter of ESCS, bottom quarter mean score 446. Het sterretje is het steekproefvoorbehoud. Standaardfout 4,9 hoort niet bij de indicator."
+            }
           },
-          "schaal": null,
-          "schaalAlternatief": null,
+          "hoogsteKwartiel": {
+            "waarde": 552,
+            "jaar": 2022,
+            "eenheid": "PISA-scorepunten wiskunde, hoogste nationale ESCS-kwartiel",
+            "bron": {
+              "id": "OND-035",
+              "citaat": "Netherlands* 15.1 (1.3) 47 (2.2) 446 (4.9) 470 (5.6) 515 (4.8) 552 (3.8) 106 (6.3) 10.6 (1.3)",
+              "vindplaats": "Zelfde rij, top quarter mean score 552. Geen apart subdoel: het subthema heeft al vijf subdoelen. De bovenkant staat hier en in KL-OND-024."
+            }
+          },
+          "schaal": {
+            "p10": 386.5,
+            "p90": 449.5,
+            "basis": "eu27",
+            "jaar": 2022,
+            "label": "26 EU-lidstaten, niet 27. Luxemburg deed niet mee aan PISA 2022. Percentielen over die 26.",
+            "bron": {
+              "id": "OND-035",
+              "citaat": "This publication features data from 81 countries and economies, including all OECD Member countries except Luxembourg",
+              "vindplaats": "Reader's Guide, Coverage. Landwaarden van het laagste kwartiel en de percentielen: kader.md paragraaf 6. Denemarken, Ierland en Letland hebben hetzelfde steekproefsterretje als Nederland en blijven in de schaal."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 423.25,
+            "p75": 443
+          },
           "politiekDoel": null,
           "basislijn": {
-            "2030": null,
-            "2035": null,
+            "2030": {
+              "waarde": 446,
+              "laag": 446,
+              "hoog": 446
+            },
+            "2035": {
+              "waarde": 446,
+              "laag": 446,
+              "hoog": 446
+            },
             "methode": "standaardtrend",
-            "bron": null
+            "bron": {
+              "id": "OND-035",
+              "citaat": "Netherlands* 15.1 (1.3) 47 (2.2) 446 (4.9) 470 (5.6) 515 (4.8) 552 (3.8) 106 (6.3) 10.6 (1.3)",
+              "vindplaats": "Een meting, 2022. Geen helling. Midden is geen verandering, 446, in 2030 en 2035. De band is gelijk aan die waarde, omdat een trend maal 1,5 niet te schatten is (KL-OND-001). Geen planbureauprognose (KL-OND-022)."
+            }
           },
-          "uitkomstdoelen": [
-            "D4"
-          ],
-          "toelichting": "Voorlopige definitie. Het subthema blijft daarom concept (H11.17), ook al zijn rekenen en lezen ingevuld.",
-          "bereik": {
-            "min": 0,
-            "max": 100
-          }
+          "voorbehoud": {
+            "id": "OND-035",
+            "citaat": "Overall exclusion rate: 8.4%. Exclusions exceeded the acceptable rate by a large margin and showed a marked increase, with respect to 2018 (6.2%). Most of these students were excluded because they had a physical or intellectual disability and no adaptation was available for them. The Adjudication Group noted that high levels of student exclusions may bias performance results upwards.",
+            "vindplaats": "Reader's Guide, The Netherlands. Een opwaartse vertekening van de score is mogelijk. Er is geen eerdere meting van dit kwartielgemiddelde in deze run, dus het voorbehoud is geen tijdreeksbreuk. Het sterretje bij Nederland in de tabel verwijst hiernaar."
+          },
+          "geenTheoretischBereik": {
+            "id": "OND-035",
+            "citaat": "There is, theoretically, no minimum or maximum score in PISA",
+            "vindplaats": "Box 1. Daarom bereik null. De schaal is gezet op ongeveer gemiddelde 500 en standaardafwijking 100, zonder harde grens."
+          },
+          "uitkomstdoelen": ["D4"],
+          "toelichting": "Meetellende verdelingsindicator. NL 446 ligt tussen P75 (443) en P90 (449,5). Hoger is beter, dus dat is de hoge kant van de Europese verdeling van het laagste kwartiel. De noemer is het laagste kwartiel, niet alle 15-jarigen. H11.30: dat is een andere groep dan laag-presteren-rekenen. D4 is het label voor de positie van deze groep, niet een meting van toegang. H11.6: het label sluit neveneffecten niet uit. Het aandeel onder niveau 2 in dit kwartiel is niet ingevuld (KL-OND-001). De bovenkant van dezelfde tabel is 552 en telt niet apart mee (KL-OND-024). PISA 2022 heeft het steekproefvoorbehoud (H11.36).",
+          "bereik": null
         },
         {
           "id": "netto-budgettaire-last",
@@ -1676,8 +1868,8 @@
   "kennislacunes": [
     {
       "id": "KL-OND-001",
-      "omschrijving": "Geen EU-27-reeks voor laag presteren op PISA naar sociaal-economische status of migratieachtergrond. sdg_04_40 in deze download heeft alleen het totaal per vak.",
-      "benodigdeData": "PISA-aandeel onder niveau 2 in het laagste ESCS-kwartiel, per EU-lidstaat, laatste cyclus."
+      "omschrijving": "Het aandeel onder PISA-niveau 2 in het laagste ESCS-kwartiel is niet ingevuld. Tabel I.B1.4.14 staat niet in de geopende pdf van Volume I, en de HTML-pagina's van oecd.org gaven deze run een Cloudflare-blokkade. sdg_04_40 heeft die uitsplitsing niet. Het subdoel gebruikt daarom het gemiddelde van het laagste kwartiel uit tabel I.B1.4.3 (2022, 26 lidstaten, Luxemburg deed niet mee). Van dat gemiddelde is maar een jaar geopend, dus de basislijn heeft geen helling en een band van breedte nul.",
+      "benodigdeData": "Het aandeel onder niveau 2 per ESCS-kwartiel voor de EU-lidstaten, bij voorkeur PISA 2025, plus een tweede meetjaar van het kwartielgemiddelde als de band een helling moet krijgen."
     },
     {
       "id": "KL-OND-002",
@@ -1741,18 +1933,18 @@
     },
     {
       "id": "KL-OND-014",
-      "omschrijving": "De helling voor rekenen gebruikt de acht meetpunten 2003-2025 zonder vlag b (H11.26). De metadata van 20 april 2026 zegt dat de vergelijkbare wiskundereeks langer is dan vier punten, en is ouder dan de publicatie van PISA 2025 (8 oktober 2026). De metadata noemt de acht punten niet met zoveel woorden.",
-      "benodigdeData": "Een geactualiseerde Eurostat-toelichting die de vergelijkbaarheid van de wiskundereeks 2003-2025, inclusief 2025, expliciet bevestigt of een breuk aanwijst."
+      "omschrijving": "H11.36: PISA 2022 Nederland heeft een OESO-voorbehoud zonder Eurostat-vlag b. De uitsluiting was 8,4 procent, tegen 6,2 in 2018, en kan de scores naar boven vertekenen. De schoolrespons was 66 procent voor vervanging en 90 procent erna; die analyse wijst niet op een grote vertekening door non-respons. OESO plaatst Nederland in de groep waarvan een meer dan minimale bias niet is uit te sluiten, en niet in de categorie zonder sterke schaalvergelijkbaarheid (die gold voor lezen in Viet Nam). Het voorbehoud raakt de vergelijkbaarheid met eerdere cycli, dus 2022 is een reeksbreuk voor rekenen. Daarna zijn er twee meetjaren. De metadata van april 2026 is ouder dan PISA 2025 en noemt dit voorbehoud niet.",
+      "benodigdeData": "Een OESO- of Eurostat-noot over de vergelijkbaarheid van PISA 2025 met 2022 voor Nederland, en of de uitsluiting in 2025 weer onder de norm zit."
     },
     {
       "id": "KL-OND-015",
-      "omschrijving": "Lezen heeft een Eurostat-breukvlag in 2018. Daarna zijn er drie meetpunten (2018, 2022, 2025), minder dan vijf. De basislijn is daarom geen verandering. De metadata van april 2026 noemt nog twee vergelijkbare leespunten en is ouder dan de publicatie van PISA 2025 in de dataset (8 oktober 2026).",
-      "benodigdeData": "Een geactualiseerde Eurostat-toelichting of de vergelijkbaarheid van PISA 2025 met 2018 en 2022 voor lezen."
+      "omschrijving": "Lezen heeft een Eurostat-vlag b in 2009 en 2018. De laatste breuk is toch 2022, omdat het OESO-voorbehoud van PISA 2022 de steekproef raakt en dus ook lezen (H11.36, KL-OND-014). Daarna zijn er twee meetjaren. Het midden is geen verandering. De metadata van april 2026 noemt nog twee vergelijkbare leespunten en is ouder dan PISA 2025.",
+      "benodigdeData": "Een geactualiseerde Eurostat-toelichting over de vergelijkbaarheid van PISA 2025-lezen met 2022, en of Eurostat het OESO-voorbehoud als breuk overneemt."
     },
     {
       "id": "KL-OND-016",
-      "omschrijving": "schooluitval-buiten-eu heeft schaal null en telt niet mee (H11.22). Na de breuk van 2021 zijn er vijf meetjaren, minder dan tien met dezelfde definitie. In 2025 ontbreekt het cijfer voor 12 van de 27 lidstaten, dus ook geen EU-27-schaal. Zonder meetellende verdelingsindicator blijft het subthema concept (methodiek 4.1).",
-      "benodigdeData": "Het percentage voor de ontbrekende lidstaten, of een Nederlandse reeks van minstens tien meetjaren zonder breuk."
+      "omschrijving": "schooluitval-buiten-eu heeft schaal null en telt niet mee (H11.22). Na de breuk van 2021 zijn er vijf meetjaren. In 2025 ontbreekt het cijfer voor 12 van de 27 lidstaten. De meetellende verdelingsindicator is vsv-geboren-buiten-nl, een andere grootheid.",
+      "benodigdeData": "Het Eurostat-percentage voor de ontbrekende lidstaten, of een Nederlandse reeks van minstens tien meetjaren zonder breuk, als deze deelgroep later wel moet meetellen."
     },
     {
       "id": "KL-OND-017",
@@ -1781,8 +1973,28 @@
     },
     {
       "id": "KL-OND-022",
-      "omschrijving": "Geen planbureauprognose gevonden voor het Eurostat-percentage early leavers of voor het PISA-aandeel onder niveau 2 tot 2030 of 2035. De CPB-pagina van de actualisatie van de middellangetermijnraming tot en met 2030 (juli 2025) noemt deze indicatoren niet. Daarom is de basislijn de standaardtrend, niet prognose+trend (H11.28).",
+      "omschrijving": "Geen planbureauprognose gevonden voor het Eurostat-percentage early leavers, voor het PISA-aandeel onder niveau 2, voor het ESCS-kwartielgemiddelde of voor het CBS-percentage voortijdig schoolverlaten tot 2030 of 2035. De CPB-pagina van de actualisatie van de middellangetermijnraming tot en met 2030 (juli 2025) noemt deze indicatoren niet. Daarom is de basislijn de standaardtrend, niet prognose+trend (H11.28).",
       "benodigdeData": "Een prognose van een planbureau of van het ministerie voor precies deze indicatoren, met een waarde voor 2030 of 2035."
+    },
+    {
+      "id": "KL-OND-023",
+      "omschrijving": "Kansengelijkheid meet de onderkant (voortijdig schoolverlaten). De bovenkant, het aandeel jongeren met een startkwalificatie of een hoger diploma, is geen subdoel. Het subthema heeft al vijf subdoelen. Het aandeel hoogopgeleiden staat als context bij mbo-hoger-onderwijs en is niet ingevuld.",
+      "benodigdeData": "Een indicator van de bovenkant met een EU-27-schaal of een Nederlandse reeks van minstens tien meetjaren, als er een subdoel vrijkomt of het maximum van vijf wordt herzien."
+    },
+    {
+      "id": "KL-OND-024",
+      "omschrijving": "Basisvaardigheden meet vooral de onderkant (aandeel onder niveau 2). De bovenkant is wel gezien en telt niet als eigen subdoel, omdat het subthema al vijf subdoelen heeft. In tabel I.B1.4.3 is het gemiddelde van het hoogste ESCS-kwartiel in Nederland 552 (2022). De factsheet noemt 15 procent leerlingen op niveau 5 of 6 voor wiskunde (OESO-gemiddelde 9 procent). Van dat aandeel is geen EU-27-percentielreeks in deze run samengesteld.",
+      "bron": {
+        "id": "OND-036",
+        "citaat": "Some 15% of students in the Netherlands were top performers in mathematics, meaning that they attained Level 5 or 6 in the PISA mathematics test (OECD average: 9%).",
+        "vindplaats": "Factsheet Netherlands, PISA 2022. Geen subdoel: het subthema heeft al vijf subdoelen en van dit aandeel is geen percentielreeks over de lidstaten samengesteld."
+      },
+      "benodigdeData": "Het aandeel op niveau 5 of 6 per EU-lidstaat, als excellentie een meetellend subdoel moet worden."
+    },
+    {
+      "id": "KL-OND-025",
+      "omschrijving": "Het CBS-percentage voortijdig schoolverlaten heeft nul decimalen. De twaalf definitieve jaren voor leerlingen geboren buiten Nederland zijn alleen 5 of 6. De schaal van 5 tot 6 is daardoor grof: een kleine verandering kan onzichtbaar blijven of de hele schaal overslaan.",
+      "benodigdeData": "Hetzelfde percentage met een decimaal, uit CBS of DUO, over minstens tien jaren zonder breuk."
     }
   ]
 }

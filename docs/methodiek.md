@@ -1,6 +1,6 @@
-# Methodiek PolitiekCorrect (v1.1)
+# Methodiek PolitiekCorrect (v1.2)
 
-Status: vastgesteld door de eigenaar op 2026-10-30, inclusief de waardekeuzes in hoofdstuk 9. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -309,9 +309,9 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 7. Horizon 2030 en 2035, gelijk gewogen.
 8. Het pakket wordt gekozen op een voorzichtige schatting (20e percentiel), wat bewezen maatregelen voortrekt boven veelbelovende maar onbewezen maatregelen.
 9. Kwetsbaarheid, klimaat, vrijheid en regeldruk, en houdbaarheid zijn verplichte checks met gelijk gewicht.
-10. *(v1.2-concept, nog vast te stellen)* De prijs van geld: € 500 extra netto last per huishouden per jaar kost 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
-11. *(v1.2-concept, nog vast te stellen)* De laagste inkomensgroep geldt altijd als kwetsbaar voor de harde regel dat een kwetsbare groep er niet sterk op achteruit mag gaan.
-12. *(v1.2-concept, nog vast te stellen)* Is van een groep niet bekend of die kwetsbaar is, dan wordt hij als kwetsbaar behandeld (voorzichtigheid).
+10. De prijs van geld: € 500 extra netto last per huishouden per jaar kost 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
+11. De laagste inkomensgroep geldt altijd als kwetsbaar voor de harde regel dat een kwetsbare groep er niet sterk op achteruit mag gaan.
+12. Is van een groep niet bekend of die kwetsbaar is, dan wordt hij als kwetsbaar behandeld (voorzichtigheid).
 
 ## 10. Presentatie
 
@@ -323,7 +323,7 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 
 Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger gepresenteerd.
 
-## 11. Uitwerking in het rekenmodel (v1.2-concept)
+## 11. Uitwerking in het rekenmodel (v1.2)
 
 Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volgen uit H4 en H6; nieuwe waardekeuzes zijn punt 1 (H9.10) en punt 13 (H9.11).
 
@@ -371,4 +371,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 0.1 | 2026-03 | Werkdocument `project-plan.txt` |
 | 1.0-concept | 2026-10-30 | Doelen en thema's herzien, doelbereikscore, groepen als mensen, dekking verplicht, pakketkeuze in code, biaswaarborgen |
 | 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
-| 1.2-concept | 2026-10-31 | Uitwerking rekenmodel (H11.1-31), waardekeuzes H9.10-12, neveneffecten tellen altijd (H11.6 herzien na zes kadertoetsen); nog vast te stellen door de eigenaar |
+| 1.2 | 2026-10-31 | Uitwerking rekenmodel (H11.1-31), waardekeuzes H9.10-12, neveneffecten tellen altijd (H11.6 herzien na zes kadertoetsen); vastgesteld door de eigenaar |

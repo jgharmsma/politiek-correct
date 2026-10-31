@@ -397,6 +397,9 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 36. **Voorbehoud van de brononderhouder:** meldt de bron een voorbehoud bij een meting (bijvoorbeeld een PISA-ronde met lage respons) zonder breukvlag, dan noemt het kader dat, en telt het als reeksbreuk als het voorbehoud de vergelijkbaarheid raakt.
 37. **Kosten (v1.4):** in dossiers heeft elke maatregel twee kostenvelden: `kosten` (maatschappelijke kosten volgens 4.4, gebruikt door het kostensubdoel) en `budgettair` (effect op de overheidsbegroting, voor dekking en begrotingsoverzicht).
 
+38. **Aantal subdoelen:** het bereik van 2 tot 5 subdoelen per subthema (4.1) geldt voor subdoelen die meetellen in de score. Het kostensubdoel en context-indicatoren tellen daarvoor niet mee.
+39. **Kostensubdoel in kaders:** de omschrijving van het kostensubdoel volgt 4.4 (maatschappelijke kosten); de hoofdagent houdt die tekst in alle kaders gelijk. Het rekenmodel berekent de waarde.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer

@@ -230,7 +230,10 @@
           "omschrijving": "De netto-uitstoot van broeikasgassen in Nederland daalt ten opzichte van 1990",
           "indicator": "Index van de binnenlandse netto broeikasgasuitstoot, 1990=100, inclusief landgebruik (LULUCF) en exclusief memo-items (internationale bunkers)",
           "eenheid": "index, 1990=100",
-          "bereik": { "min": -100, "max": 200 },
+          "bereik": {
+            "min": -100,
+            "max": 200
+          },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "wet",
@@ -268,7 +271,10 @@
               "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2024, TOTXMEMO, I90. PERCENTILE.INC: 31,18 / 48,15 / 83,2 / 97,02. Landwaarden en de jaargefilterde URL staan in kader.md. n=27."
             }
           },
-          "schaalAlternatief": { "p25": 48.15, "p75": 83.2 },
+          "schaalAlternatief": {
+            "p25": 48.15,
+            "p75": 83.2
+          },
           "politiekDoel": {
             "waarde": 45,
             "soort": "wet",
@@ -279,8 +285,16 @@
             }
           },
           "basislijn": {
-            "2030": { "waarde": 50.7, "laag": 46.7, "hoog": 53.7 },
-            "2035": { "waarde": 35.4, "laag": 27.8, "hoog": 50.7 },
+            "2030": {
+              "waarde": 50.7,
+              "laag": 46.7,
+              "hoog": 53.7
+            },
+            "2035": {
+              "waarde": 35.4,
+              "laag": 27.8,
+              "hoog": 50.7
+            },
             "methode": "prognose+trend",
             "bron": {
               "id": "KLE-002",
@@ -300,7 +314,9 @@
               }
             ]
           },
-          "uitkomstdoelen": ["D7"],
+          "uitkomstdoelen": [
+            "D7"
+          ],
           "toelichting": "D8 is verwijderd (H11.20, les 11). De index meet uitstoot. Houdbaarheid telt via het neveneffect D8 (H11.6). Het basispad is vastgesteld en voorgenomen beleid. Definitie-asymmetrie LULUCF: KL-KLE-013."
         },
         {
@@ -332,8 +348,8 @@
         {
           "id": "netto-budgettaire-last",
           "rol": "kosten",
-          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
-          "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema CO2-reductie, gedeeld door het aantal particuliere huishoudens",
+          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
+          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
           "eenheid": "euro per huishouden per jaar",
           "bereik": null,
           "richting": "lager-beter",
@@ -353,7 +369,10 @@
             "bron": null,
             "toelichting": "De waarde vult het rekenmodel in. H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder netto last per huishouden per jaar. Telt alleen mee in de pakketkeuze."
           },
-          "uitkomstdoelen": ["D8", "D1"],
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
           "toelichting": "Noemer: 8.474.674 huishoudens. Het kosten-subdoel meet de budgettaire last (D8) en de lastendruk (D1). H11.6 en H11.19: dit label sluit andere neveneffecten op D1 en D8 niet uit."
         },
         {
@@ -362,7 +381,10 @@
           "omschrijving": "Deel van de nationale broeikasgasuitstoot dat onder het Europese emissiehandelssysteem ETS1 valt",
           "indicator": "Aandeel van de nationale broeikasgasuitstoot dat onder ETS1 valt",
           "eenheid": "% van de nationale uitstoot",
-          "bereik": { "min": 0, "max": 100 },
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -402,7 +424,10 @@
           "omschrijving": "Een kleiner deel van de bruto beschikbare energie komt uit netto-invoer",
           "indicator": "Energie-invoarafhankelijkheid: (invoer minus uitvoer) gedeeld door de bruto beschikbare energie, alle producten samen",
           "eenheid": "% van de bruto beschikbare energie",
-          "bereik": { "min": -50, "max": 150 },
+          "bereik": {
+            "min": -50,
+            "max": 150
+          },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -433,11 +458,22 @@
               "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2024, TOTAL, PC. Onbegrensd 29,9176 / 40,496 / 72,224 / 82,8022. Afgerond 29,92 / 40,50 / 72,22 / 82,80. Landwaarden in kader.md. n=27, geen ontbrekende landen. NL 70,564 zit tussen P25 en P75, dichter bij P75."
             }
           },
-          "schaalAlternatief": { "p25": 40.5, "p75": 72.22 },
+          "schaalAlternatief": {
+            "p25": 40.5,
+            "p75": 72.22
+          },
           "politiekDoel": null,
           "basislijn": {
-            "2030": { "waarde": 80.242, "laag": 70.564, "hoog": 98.64 },
-            "2035": { "waarde": 80.242, "laag": 70.564, "hoog": 122.036 },
+            "2030": {
+              "waarde": 80.242,
+              "laag": 70.564,
+              "hoog": 98.64
+            },
+            "2035": {
+              "waarde": 80.242,
+              "laag": 70.564,
+              "hoog": 122.036
+            },
             "methode": "standaardtrend",
             "bron": {
               "id": "KLE-029",
@@ -488,8 +524,8 @@
         {
           "id": "netto-budgettaire-last",
           "rol": "kosten",
-          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
-          "indicator": "Netto budgettaire last van maatregelen in subthema energietransitie, gedeeld door het aantal particuliere huishoudens",
+          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
+          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
           "eenheid": "euro per huishouden per jaar",
           "bereik": null,
           "richting": "lager-beter",
@@ -509,7 +545,10 @@
             "bron": null,
             "toelichting": "Waarde via het rekenmodel, H11.1."
           },
-          "uitkomstdoelen": ["D8", "D1"],
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
           "toelichting": "Noemer: 8.474.674 huishoudens. H11.19."
         },
         {
@@ -518,7 +557,10 @@
           "omschrijving": "Het aandeel hernieuwbare energie in het bruto-eindverbruik",
           "indicator": "Aandeel hernieuwbare energie in het bruto-eindverbruik van energie",
           "eenheid": "% van het bruto-eindverbruik",
-          "bereik": { "min": 0, "max": 100 },
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
           "richting": "hoger-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -556,7 +598,10 @@
               "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2024, REN, PC. PERCENTILE.INC, afgerond: 16,75 / 18,74 / 35,86 / 45,91. Onbegrensd 16,7516 / 18,7375 / 35,8635 / 45,9054. Landen in kader.md. Context: de schaal telt niet mee."
             }
           },
-          "schaalAlternatief": { "p25": 18.74, "p75": 35.86 },
+          "schaalAlternatief": {
+            "p25": 18.74,
+            "p75": 35.86
+          },
           "politiekDoel": {
             "waarde": 39,
             "soort": null,
@@ -567,7 +612,11 @@
             }
           },
           "basislijn": {
-            "2030": { "waarde": 34, "laag": 31, "hoog": 37 },
+            "2030": {
+              "waarde": 34,
+              "laag": 31,
+              "hoog": 37
+            },
             "2035": null,
             "methode": "prognose",
             "bron": {
@@ -585,7 +634,10 @@
           "omschrijving": "Deel van het energieverbruik waarvoor een verplicht aandeel hernieuwbare energie of een bijmengverplichting geldt",
           "indicator": "Aandeel van het finale energieverbruik dat onder een wettelijke hernieuwbare-energieverplichting valt",
           "eenheid": "% van het finale energieverbruik",
-          "bereik": { "min": 0, "max": 100 },
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -617,7 +669,10 @@
           "omschrijving": "Personen met een laag inkomen hebben geen betalingsachterstand op nutsvoorzieningen",
           "indicator": "Aandeel personen onder 60% van het mediane equivalente inkomen in een huishouden met een betalingsachterstand op nutsvoorzieningen",
           "eenheid": "% van de personen onder 60% mediaan",
-          "bereik": { "min": 0, "max": 100 },
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -655,11 +710,22 @@
               "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, B_60: 7,78 / 9,30 / 18,70 / 27,20. PERCENTILE.INC. NL 7,6 ligt onder P10. Landen in kader.md."
             }
           },
-          "schaalAlternatief": { "p25": 9.3, "p75": 18.7 },
+          "schaalAlternatief": {
+            "p25": 9.3,
+            "p75": 18.7
+          },
           "politiekDoel": null,
           "basislijn": {
-            "2030": { "waarde": 7.6, "laag": 7.6, "hoog": 8 },
-            "2035": { "waarde": 7.6, "laag": 7.6, "hoog": 8.5 },
+            "2030": {
+              "waarde": 7.6,
+              "laag": 7.6,
+              "hoog": 8
+            },
+            "2035": {
+              "waarde": 7.6,
+              "laag": 7.6,
+              "hoog": 8.5
+            },
             "methode": "standaardtrend",
             "bron": {
               "id": "KLE-030",
@@ -667,7 +733,9 @@
               "vindplaats": "NL B_60 2016-2025: 6,1 (vlag b) / 6,6 / 5,0 / 5,6 / 5,8 / 4,6 / 5,0 / 4,5 / 6,8 / 7,6. Tien metingen, de breukvlag staat op het eerste jaar. OLS-helling +0,057 procentpunt per jaar. Maximum in het venster is 7,6 (2025). H11.23 en H11.27: midden 2030 en 2035 begrensd op 7,6. Band: geen verandering (7,6) tot helling x 1,5, afgerond 8,0 in 2030 en 8,5 in 2035. Geen planbureauprognose van deze indicator."
             }
           },
-          "uitkomstdoelen": ["D1"],
+          "uitkomstdoelen": [
+            "D1"
+          ],
           "toelichting": "D1 blijft: de indicator meet een betalingsprobleem op nutsvoorzieningen, een vaste last. H11.6: de scorer laat bij neveneffect D1 alleen het al gemeten deel (de achterstand) weg en scoort de prijs of koopkracht van huishoudens zonder achterstand apart. NL 7,6 ligt onder P10. De getoonde score is 100 (H11.15). De reeks steeg van 4,5 in 2023 naar 7,6 in 2025. Een laag-2-tekst hoort die stijging te noemen. Een prijsreeks per kWh is niet als meetellend subdoel opgenomen (KL-KLE-017)."
         },
         {
@@ -676,7 +744,10 @@
           "omschrijving": "Personen hebben geen betalingsachterstand op nutsvoorzieningen",
           "indicator": "Aandeel personen in een huishouden met een betalingsachterstand op nutsvoorzieningen",
           "eenheid": "% van de personen",
-          "bereik": { "min": 0, "max": 100 },
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -706,11 +777,22 @@
               "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, totale bevolking: 2,72 / 4,25 / 7,80 / 12,40. NL 2,2 ligt onder P10. Landen in kader.md. Context, telt niet mee."
             }
           },
-          "schaalAlternatief": { "p25": 4.25, "p75": 7.8 },
+          "schaalAlternatief": {
+            "p25": 4.25,
+            "p75": 7.8
+          },
           "politiekDoel": null,
           "basislijn": {
-            "2030": { "waarde": 2.2, "laag": 2.1, "hoog": 2.2 },
-            "2035": { "waarde": 2.1, "laag": 2.1, "hoog": 2.2 },
+            "2030": {
+              "waarde": 2.2,
+              "laag": 2.1,
+              "hoog": 2.2
+            },
+            "2035": {
+              "waarde": 2.1,
+              "laag": 2.1,
+              "hoog": 2.2
+            },
             "methode": "standaardtrend",
             "bron": {
               "id": "KLE-031",
@@ -718,14 +800,16 @@
               "vindplaats": "NL totaal 2016-2025: 2,0 (vlag b) / 2,1 / 1,5 / 1,5 / 1,5 / 1,2 / 1,5 / 1,2 / 1,9 / 2,2. OLS-helling -0,008 procentpunt per jaar. Gemeten bereik 1,2 tot 2,2. Het midden 2,2 (2030) en 2,1 (2035) ligt daarbinnen. Band van geen verandering (2,2) tot helling x 1,5."
             }
           },
-          "uitkomstdoelen": ["D1"],
+          "uitkomstdoelen": [
+            "D1"
+          ],
           "toelichting": "H11.30: het totaal bevat de lage-inkomensgroep. Eén van de twee is context. De verdeling telt mee, dit totaal niet. D1 beschrijft wat de indicator meet. Omdat het subdoel niet meetelt, sluit het label niets uit."
         },
         {
           "id": "netto-budgettaire-last",
           "rol": "kosten",
-          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
-          "indicator": "Netto budgettaire last van maatregelen in subthema energierekening, gedeeld door het aantal particuliere huishoudens",
+          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
+          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
           "eenheid": "euro per huishouden per jaar",
           "bereik": null,
           "richting": "lager-beter",
@@ -745,7 +829,10 @@
             "bron": null,
             "toelichting": "Waarde via het rekenmodel, H11.1."
           },
-          "uitkomstdoelen": ["D8", "D1"],
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
           "toelichting": "Noemer: 8.474.674 huishoudens. H11.19."
         },
         {
@@ -754,7 +841,10 @@
           "omschrijving": "Deel van de huishoudelijke energieafname met een wettelijk gemaximeerde prijs",
           "indicator": "Aandeel van het huishoudelijke elektriciteits- en gasverbruik waarvoor een wettelijk prijsmaximum geldt",
           "eenheid": "% van het huishoudelijke verbruik",
-          "bereik": { "min": 0, "max": 100 },
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -801,7 +891,12 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": { "2030": null, "2035": null, "methode": null, "bron": null },
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
           "uitkomstdoelen": []
         },
         {
@@ -821,14 +916,19 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": { "2030": null, "2035": null, "methode": null, "bron": null },
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
           "uitkomstdoelen": []
         },
         {
           "id": "netto-budgettaire-last",
           "rol": "kosten",
-          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
-          "indicator": "Netto budgettaire last van maatregelen in subthema netcongestie, gedeeld door het aantal particuliere huishoudens",
+          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
+          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
           "eenheid": "euro per huishouden per jaar",
           "bereik": null,
           "richting": "lager-beter",
@@ -848,7 +948,10 @@
             "bron": null,
             "toelichting": "Waarde via het rekenmodel, H11.1. Zonder ander meetellend subdoel kan het rekenmodel dit subthema nog niet scoren."
           },
-          "uitkomstdoelen": ["D8", "D1"],
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
           "toelichting": "Noemer: 8.474.674 huishoudens."
         },
         {
@@ -868,7 +971,12 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": { "2030": null, "2035": null, "methode": null, "bron": null },
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
           "uitkomstdoelen": []
         }
       ]
@@ -895,7 +1003,12 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": { "2030": null, "2035": null, "methode": null, "bron": null },
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
           "uitkomstdoelen": []
         },
         {
@@ -915,14 +1028,19 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": { "2030": null, "2035": null, "methode": null, "bron": null },
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
           "uitkomstdoelen": []
         },
         {
           "id": "netto-budgettaire-last",
           "rol": "kosten",
-          "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
-          "indicator": "Netto budgettaire last van maatregelen in subthema klimaatadaptatie, gedeeld door het aantal particuliere huishoudens",
+          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
+          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
           "eenheid": "euro per huishouden per jaar",
           "bereik": null,
           "richting": "lager-beter",
@@ -942,7 +1060,10 @@
             "bron": null,
             "toelichting": "Waarde via het rekenmodel, H11.1."
           },
-          "uitkomstdoelen": ["D8", "D1"],
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
           "toelichting": "Noemer: 8.474.674 huishoudens."
         },
         {
@@ -962,7 +1083,12 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": { "2030": null, "2035": null, "methode": null, "bron": null },
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": null,
+            "bron": null
+          },
           "uitkomstdoelen": []
         }
       ]

@@ -146,6 +146,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const idx = new Map(ids.map((id, i) => [id, i]));
   const huidig = new Set(dossier.maatregelen.filter((m) => m.onderdeelHuidigBeleid).map((m) => m.id));
   const groepen = kader.groepsindeling.groepen;
+  // H11.34: groepen uit de extra indeling tellen mee voor de harde regel (6.2.1), niet voor de breedte.
+  const extra = kader.groepsindeling.extraIndeling;
+  const beschermd = [...groepen, ...(extra && extra.teltMeeVoorHardeRegel !== false ? extra.groepen : [])];
 
   // Samenvatten over runs: groepseffecten (mediaan), juridische strijdigheid (meerderheid, gelijk = strijdig),
   // conflicten (vereniging), overlap (hoogste factor), neveneffecten (mediaan per doel).
@@ -154,12 +157,12 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const strijdig = new Set<string>();
   const conflicten = new Set<string>();
   const overlap = new Map<string, number>();
-  const neven = new Map<string, number>();
+  const neven = new Map<string, Map<string, number>>();
   const sleutel = (a: string, b: string) => [a, b].sort().join("|");
 
   for (const id of ids) {
     const perGroep = new Map<string, number>();
-    for (const g of groepen) {
+    for (const g of beschermd) {
       const vals = runs.map((r) => {
         const s = r.maatregelen.find((m) => m.id === id)?.groepseffecten.find((x) => x.groep === g.id)?.score;
         return s ? SCORE_WAARDE[s] : 0;
@@ -195,13 +198,13 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       }
       for (const [doel, score] of doelen) perDoel.set(doel, [...(perDoel.get(doel) ?? []), score]);
     }
-    let som = 0;
+    const perUitkomst = new Map<string, number>();
     for (const [doel, scores] of perDoel) {
       // H11.6 (v1.2): neveneffecten tellen altijd; de scorer scoort alleen het deel dat geen subdoel al meet.
       while (scores.length < runs.length) scores.push(0);
-      som += mediaan(scores);
+      perUitkomst.set(doel, mediaan(scores));
     }
-    neven.set(id, som);
+    neven.set(id, perUitkomst);
   }
 
   // Trekkingen (gemeenschappelijk voor alle pakketten, zodat verschillen zuiver zijn).
@@ -259,20 +262,27 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const kostenPerHh = (i: number, set: string[]) =>
     ((totaalKosten(i, set) - totaalKosten(i, huidigLijst)) * 1e6) / kader.huishoudens.aantal;
 
-  // H11.45 (v1.6): overlap geldt ook voor neveneffecten. Per paar de hoogste overlapfactor over de subdoelen;
-  // bij gelijk teken telt het kleinste neveneffect voor die factor niet mee.
+  // H11.45 (v1.6): overlap geldt ook voor neveneffecten. Per paar de hoogste overlapfactor over de subdoelen,
+  // toegepast per uitkomstdoel dat beide maatregelen raken: bij gelijk teken telt het kleinste effect voor die factor niet mee.
   const paarOverlap = new Map<string, number>();
   for (const [k, f] of overlap) {
     const paar = k.slice(0, k.lastIndexOf("|"));
     paarOverlap.set(paar, Math.max(paarOverlap.get(paar) ?? 0, f));
   }
   function nevenSom(i: number, set: string[]): number {
-    const w = set.map((id) => neven.get(id)! * nevenU[i][idx.get(id)!]);
-    let som = w.reduce((a, b) => a + b, 0);
+    const w = set.map((id) => {
+      const u = nevenU[i][idx.get(id)!];
+      return new Map([...neven.get(id)!].map(([doel, score]) => [doel, score * u]));
+    });
+    let som = w.reduce((a, m) => a + [...m.values()].reduce((x, y) => x + y, 0), 0);
     for (let a = 0; a < set.length; a++)
       for (let b = a + 1; b < set.length; b++) {
         const f = paarOverlap.get(sleutel(set[a], set[b]));
-        if (f && w[a] * w[b] > 0) som -= f * (Math.abs(w[a]) < Math.abs(w[b]) ? w[a] : w[b]);
+        if (!f) continue;
+        for (const [doel, wa] of w[a]) {
+          const wb = w[b].get(doel);
+          if (wb !== undefined && wa * wb > 0) som -= f * (Math.abs(wa) < Math.abs(wb) ? wa : wb);
+        }
       }
     return som;
   }
@@ -285,8 +295,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     return gem + nevenSom(i, set) - nevenHuidig[i];
   }
 
-  function groepsVerschil(set: string[]): { groep: string; netto: number }[] {
-    return groepen.map((g) => {
+  function groepsVerschil(set: string[], lijst = groepen): { groep: string; netto: number }[] {
+    return lijst.map((g) => {
       let n = 0;
       for (const id of set) if (!huidig.has(id)) n += groepNetto.get(id)!.get(g.id)!;
       for (const id of huidigLijst) if (!set.includes(id)) n -= groepNetto.get(id)!.get(g.id)!;
@@ -322,7 +332,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     for (let a = 0; a < set.length; a++)
       for (let b = a + 1; b < set.length; b++)
         if (conflicten.has(sleutel(set[a], set[b]))) return `conflict: ${set[a]} en ${set[b]}`;
-    const kwetsbaar = groepsVerschil(set).find((g) => g.netto <= -2 && groepen.find((x) => x.id === g.groep)?.kwetsbaar);
+    const kwetsbaar = groepsVerschil(set, beschermd).find((g) => g.netto <= -2 && beschermd.find((x) => x.id === g.groep)?.kwetsbaar);
     if (kwetsbaar) return `kwetsbare groep ${kwetsbaar.groep} gaat er sterk op achteruit`;
     // Methodiek H11.13: de laagste inkomensgroep geldt altijd als kwetsbaar.
     let laag = 0;

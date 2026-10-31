@@ -348,3 +348,32 @@ test("v1.6: overlap geldt ook voor neveneffecten", () => {
   };
   assert.ok(extra(r2) < extra(r1) / 2);
 });
+
+test("H11.34: een kwetsbare groep uit de extra indeling wordt beschermd, maar telt niet voor de breedte", () => {
+  const metExtra: Kader = structuredClone(kader);
+  metExtra.groepsindeling.extraIndeling = {
+    teltMeeVoorHardeRegel: true,
+    groepen: [{ id: "extra", naam: "Extra", aantalPersonen: 1000, kwetsbaar: true } as Kader["groepsindeling"]["groepen"][number]],
+  };
+  const maatregelen: DossierMaatregel[] = [{ id: "b", onderdeelHuidigBeleid: false, kosten: gratis }];
+  const b = maatregel("b", 10);
+  b.groepseffecten = [...b.groepseffecten, { groep: "extra", score: "--" }];
+  assert.deepEqual(berekenSubthema(kader, dossier(maatregelen, [b]), opties).voorstel.toegevoegd, ["b"]);
+  const r = berekenSubthema(metExtra, dossier(maatregelen, [b]), opties);
+  assert.deepEqual(r.voorstel.toegevoegd, []);
+  const zonderSchade = maatregel("b", 10);
+  const r2 = berekenSubthema(metExtra, dossier(maatregelen, [zonderSchade]), opties);
+  assert.ok(r2.breedte.perGroep.every((g) => g.groep !== "extra"));
+});
+
+test("H11.45: overlap kort alleen neveneffecten op hetzelfde uitkomstdoel", () => {
+  const maatregelen: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: false, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const overlap = { overlapMet: [{ maatregel: "b", subdoel: "aanbod", factor: 1 }] };
+  const los = [maatregel("a", 0, { neveneffecten: [{ uitkomstdoel: "D4", score: 1 }] }), maatregel("b", 0, { neveneffecten: [{ uitkomstdoel: "D7", score: 1 }] })];
+  const met = [maatregel("a", 0, { ...overlap, neveneffecten: [{ uitkomstdoel: "D4", score: 1 }] }), maatregel("b", 0, { neveneffecten: [{ uitkomstdoel: "D7", score: 1 }] })];
+  const waarde = (r: ReturnType<typeof berekenSubthema>) => r.kandidaten.find((k) => k.maatregelIds.join() === "a,b")!.verwacht;
+  assert.equal(waarde(berekenSubthema(kader, dossier(maatregelen, met), opties)), waarde(berekenSubthema(kader, dossier(maatregelen, los), opties)));
+});

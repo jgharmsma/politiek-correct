@@ -57,7 +57,8 @@ export interface Kader {
   status: string;
   peildatum?: string;
   huishoudens: { aantal: number };
-  groepsindeling: { dimensie?: string; groepen: Groep[] };
+  // extraIndeling (H11.34): telt mee voor de harde regel over kwetsbare groepen, niet voor de breedte.
+  groepsindeling: { dimensie?: string; groepen: Groep[]; extraIndeling?: { teltMeeVoorHardeRegel?: boolean; groepen: Groep[] } };
   subthemas: { id: string; naam: string; subdoelen: Subdoel[] }[];
 }
 

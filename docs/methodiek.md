@@ -1,4 +1,4 @@
-# Methodiek PolitiekCorrect (v1.5)
+# Methodiek PolitiekCorrect (v1.6)
 
 Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. v1.5 (geloofwaardigheid: bewijsdrempel, bewijslabel, ijkpunt planbureaus, controle op toevalstreffer, robuustheid op richting) vastgesteld op 2026-10-31. v1.6 (werkbaarheid) vastgesteld op 2026-10-31. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 

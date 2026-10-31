@@ -87,6 +87,10 @@ De keten werkt van begin tot eind: blinde repo, drie runs, spiegelrun, dossier, 
 2. Loopt (Harvey, `onderzoek/runner/2026-10-31-pilot-ronde2-voorbereiding.jsonl`): toegangsdata voor kaderversie 3, en ontbrekende kosten van twaalf maatregelen.
 3. Daarna: toets kader v3 en inventaris (Codex); sjabloon opnieuw genereren (Codex, zoals `2026-10-31-pilot-sjabloon.jsonl`) en controleren op lekken; blinde repo bijwerken (sjabloon, kader-subthema, methodiek, OPDRACHT.md uit de nieuwe `pc-onderzoeker.md`); drie runs plus spiegel opnieuw; dossier samenstellen (script zoals in commit "Pilot betaalbaarheid-huur: drie blinde runs"); `npm run reken -- wonen --concept`.
 
+**Woningbouw en aanbod (nieuwe kaderversie, loopt):** de kern van het woondebat ontbrak in de pilot. Harvey maakt een nieuwe versie in `onderzoek/wonen/woningbouw-aanbod/` (`kader-subthema.json`, `.md`, `bronnen-kader.json`), apart van `kader.json` om botsingen met de pilottaak te voorkomen. Daarna voegt de hoofdagent het subthema-object in `onderzoek/wonen/kader.json` in, en volgen bronscript en toets (Codex). Zonder woningbouw geen themascore voor Wonen.
+
+**Les (2026-10-31):** een kader begint voortaan met een verkenning van het debat (planbureaus, monitors, Kamerbrieven), zodat de kern van het debat gemeten wordt en niet alleen wat makkelijk meetbaar is (`pc-onderzoeker.md`). Aanleiding: een vergelijking met een Perplexity-antwoord liet zien dat woningbouw, de kern van het woondebat, in de pilot ontbrak.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

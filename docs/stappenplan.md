@@ -56,7 +56,7 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 
 | Thema | Wat | Runner-taak | Daarna |
 |---|---|---|---|
-| Wonen | **pilot betaalbaarheid-huur goedgekeurd** (ronde 3); andere vier subthema's niet gepubliceerd in kaderversie 1 | task_2114cb7c1c | kaderversie 2 voor de pilot loopt: toegangsindicator en groep particuliere verhuurders (zie Volgende stappen) |
+| Wonen | **pilot betaalbaarheid-huur goedgekeurd** (ronde 3); andere vier subthema's niet gepubliceerd in kaderversie 1 | kaderversie 2: task_73bbd0707b | kaderversie 2 voor de pilot loopt: toegangsindicator en groep particuliere verhuurders (zie Volgende stappen) |
 | Bestaanszekerheid | **goedgekeurd** (ronde 2): minimuminkomen-armoede, schulden, aow-ouderen; toeslagen en arbeidsongeschiktheid nog concept | task_594879d66d | score Nu: 92, 97, 77; volgende: inventaris per goedgekeurd subthema |
 | Economie | herstelronde 1 van 2 | task_66e112b19d | idem |
 | Zorg | herstelronde 1 van 2 | task_dc0b012de4 | idem |
@@ -89,7 +89,7 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 
 ## Open vraag aan de eigenaar
 
-- **Beleidsscore (v1.3-voorstel):** het hoofdgetal wordt de afstand van het huidige beleid tot het AI-voorstel (100 = huidig beleid is al het best verdedigbare pakket), en niet meer de positie op de Europese schaal. Die positie blijft zichtbaar als context. Aanleiding: Bestaanszekerheid scoort "Nu" 77 tot 97 omdat Nederland dicht bij de Europese top staat; dat zegt iets over de toestand, niet over de kwaliteit van het beleid.
+- **Vaststellen methodiek v1.3-concept** (uitgewerkt in `docs/methodiek.md` H4.3, H9.13, H10; rekenmodel berekent hem al): het hoofdgetal wordt de afstand van het huidige beleid tot het AI-voorstel (100 = huidig beleid is al het best verdedigbare pakket), en niet meer de positie op de Europese schaal. Die positie blijft zichtbaar als context. Aanleiding: Bestaanszekerheid scoort "Nu" 77 tot 97 omdat Nederland dicht bij de Europese top staat; dat zegt iets over de toestand, niet over de kwaliteit van het beleid.
 
 ## Besluiten
 

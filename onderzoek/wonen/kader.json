@@ -1,7 +1,7 @@
 {
   "thema": "wonen",
-  "versie": 1,
-  "status": "goedgekeurd",
+  "versie": 2,
+  "status": "concept",
   "peildatum": "2026-10-30",
   "huishoudens": {
     "aantal": 8474674,
@@ -16,7 +16,7 @@
     "dimensie": "woonsituatie",
     "peiljaar": 2024,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt (methode CBS/SCP/Nibud, vervangt niet-veel-maar-toereikend), of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep (inkomenseffect 'laag'); dat regelt het rekenmodel, niet deze indeling. Uitkomst: dak-en-thuisloos is kwetsbaar per definitie. institutioneel en overig-particulier zijn kwetsbaar omdat het armoedecijfer ontbreekt (H11.29, H9.12; KL-WON-004, KL-WON-014). Geen groep omvat meer dan 80% van de bevolking. Het grootst is eigenaar-bewoner met 63,2% (11.341.200 van 17.942.942).",
+      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt (methode CBS/SCP/Nibud, vervangt niet-veel-maar-toereikend), of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep (inkomenseffect 'laag'); dat regelt het rekenmodel, niet deze indeling. Uitkomst: dak-en-thuisloos is kwetsbaar per definitie. institutioneel en overig-particulier zijn kwetsbaar omdat het armoedecijfer ontbreekt (H11.29, H9.12; KL-WON-004, KL-WON-014). Geen groep omvat meer dan 80% van de bevolking. Het grootst is eigenaar-bewoner met 63,2% (11.341.200 van 17.942.942). Particuliere verhuurders zijn in kaderversie 2 niet als eigen groep opgenomen (KL-WON-021): CBS telt eigenaren van huurwoningen, niet inwoners naar woonsituatie.",
       "regel": "methodiek H11.13 en H11.29",
       "bron": {
         "id": "WON-007",
@@ -25,6 +25,49 @@
       }
     },
     "totaalPersonen": 17942942,
+    "particuliereVerhuurders": {
+      "opgenomenAlsGroep": false,
+      "peilmoment": "2024-01-01",
+      "aantalNatuurlijkePersonen": 375890,
+      "bronAantal": {
+        "id": "WON-044",
+        "citaat": "\"EigenarenHuurwoningen_1\":375890",
+        "vindplaats": "86288NED, EigenarenVanHuurwoningen=Totaal natuurlijke personen (A069685), Perioden=2024JJ00 (1 januari 2024), kolom EigenarenHuurwoningen_1"
+      },
+      "bronDefinitie": [
+        {
+          "id": "WON-045",
+          "citaat": "Het betreft hier particuliere eigenaren.",
+          "vindplaats": "86288NED, tabeltoelichting, definitie Natuurlijke personen"
+        },
+        {
+          "id": "WON-045",
+          "citaat": "Woningen die niet bewoond worden door de eigenaar van de woning of niet in gebruik zijn als tweede woning.",
+          "vindplaats": "86288NED, tabeltoelichting, definitie Huurwoning"
+        },
+        {
+          "id": "WON-045",
+          "citaat": "De cijfers zijn afgerond op vijftallen.",
+          "vindplaats": "86288NED, tabeltoelichting, verklaring van symbolen"
+        },
+        {
+          "id": "WON-045",
+          "citaat": "Basisregistratie Kadaster (BRK)",
+          "vindplaats": "86288NED, tabeltoelichting, paragraaf 4 Bronnen en methoden"
+        },
+        {
+          "id": "WON-045",
+          "citaat": "Om inzicht te krijgen in de eigenaren van huurwoningen is eigenareninformatie uit de Basisregistratie Kadaster (BRK), de Landelijke voorziening WOZ (LVWOZ) en de WOZ-bezitstabel van de Verantwoordingsinformatie (dVi) gekoppeld aan de verblijfsobjecten met een woonfunctie uit de Basisregistratie Adressen en Gebouwen (BAG).",
+          "vindplaats": "86288NED, tabeltoelichting, paragraaf 4 Bronnen en methoden"
+        },
+        {
+          "id": "WON-045",
+          "citaat": "Hierbij gaat het om woningen waarvan het aannemelijk is dat de woning bestemd is voor de huurmarkt.",
+          "vindplaats": "86288NED, tabeltoelichting, definitie Huurwoning"
+        }
+      ],
+      "reden": "Geen eigen groep. De telling is het aantal natuurlijke personen met huurwoningen in eigendom, niet een indeling van inwoners. De tabel zegt niet of zij in Nederland wonen en niet in welke bestaande woongroep zij vallen. Aftrekken van eigenaar-bewoner zou mensen dubbel of verkeerd indelen. BV's, NV's en corporaties zijn organisaties en dus geen groep (methodiek 5.4). Een armoedecijfer voor deze eigenaren ontbreekt. Zie KL-WON-021."
+    },
     "groepen": [
       {
         "id": "eigenaar-bewoner",
@@ -171,7 +214,7 @@
     {
       "id": "betaalbaarheid-huur",
       "naam": "Betaalbaarheid huur",
-      "status": "goedgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "overbelasting-lage-inkomens",
@@ -524,7 +567,139 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "H11.21: de overbelastingsindicatoren meten zittende huurders. Dit subdoel is de toegang voor wie nog een huurwoning zoekt. Geschikte schaal ontbreekt (KL-WON-018). Het subdoel telt niet mee (geen schaal, H11.22 en H11.26: een meting, geen 10 metingen). H11.6 (v1.2): neveneffecten tellen altijd. De scorer neemt het nog niet gemeten deel van het toegangseffect mee op D4. De WoON-cijfers zijn de zoektijd van huishoudens die al verhuisd zijn. Wie geen woning vond, zit niet in het gemiddelde. Corporatie (28 maanden) en private huur (9 maanden) zijn niet opgeteld: er is geen gepubliceerd totaal en een gewogen gemiddelde zou een eigen berekening zijn. Bereik 0 tot 1200 maanden is 0 tot 100 jaar, de fysieke vloer en een bovengrens gelijk aan de 100 jaar bij indicatoren in jaren."
+          "toelichting": "H11.21: de overbelastingsindicatoren meten zittende huurders. Dit subdoel is de toegang voor wie nog een huurwoning zoekt. Geschikte schaal ontbreekt (KL-WON-018). Het subdoel telt niet mee (geen schaal, H11.22 en H11.26: een meting, geen 10 metingen). H11.6 (v1.2): neveneffecten tellen altijd. De scorer neemt het nog niet gemeten deel van het toegangseffect mee op D4. De WoON-cijfers zijn de zoektijd van huishoudens die al verhuisd zijn. Wie geen woning vond, zit niet in het gemiddelde. Corporatie (28 maanden) en private huur (9 maanden) zijn niet opgeteld: er is geen gepubliceerd totaal en een gewogen gemiddelde zou een eigen berekening zijn. Bereik 0 tot 1200 maanden is 0 tot 100 jaar, de fysieke vloer en een bovengrens gelijk aan de 100 jaar bij indicatoren in jaren. Kaderversie 2 heeft aanvullende kandidaten getoetst (kandidatenOnderzoek). Geen daarvan haalt schaal en richting samen. De schaal blijft null.",
+          "kandidatenOnderzoek": {
+            "datum": "2026-10-31",
+            "conclusie": "Geen kandidaat voldoet tegelijk aan een schaal volgens 4.2 en H11.22/26, een richting die de bron zelf draagt (H11.25) en een gefilterde cijferbron (H11.31). Daarom geen nieuw meetellend subdoel. De landenwaarden en de afwijzing per kandidaat staan in kader.md.",
+            "kandidaten": [
+              {
+                "id": "woon-zoektijd",
+                "naam": "Actieve zoektijd WoON, corporatie en private huur",
+                "voldoet": false,
+                "reden": "Een meting (2024), alleen geslaagde verhuizers, geen totaal voor alle huur, geen EU-27. H11.22 en H11.26: schaal null. Blijft de waarneming van dit subdoel."
+              },
+              {
+                "id": "wachttijd-slaagkans",
+                "naam": "Wachttijd, inschrijfduur of slaagkans sociale huur",
+                "voldoet": false,
+                "reden": "Geen landelijke reeks van minstens 10 metingen met dezelfde definitie en geen EU-27-duur of slaagkans. OESO PH4.3 meet of wachttijd een toewijzingscriterium is, niet een duur per land en jaar.",
+                "bronnen": [
+                  {
+                    "id": "WON-051",
+                    "citaat": "In 12 countries, the length of time a household has been registered on a waiting list is driving key means to prioritise the allocation of social housing (Table PH4.3.5).",
+                    "vindplaats": "PH4.3, Priority criteria"
+                  },
+                  {
+                    "id": "WON-051",
+                    "citaat": "About 80% is a waiting list system, and 20% is lottery or a combination of systems.",
+                    "vindplaats": "PH4.3, tabel PH4.3.5, rij The Netherlands, kolom Other"
+                  }
+                ]
+              },
+              {
+                "id": "nieuwe-verhuringen",
+                "naam": "Aanbod of aantal nieuwe verhuringen in vrije sector en middenhuur",
+                "voldoet": false,
+                "reden": "CBS 86287NED telt de voorraad huurwoningen op 1 januari vanaf 2021 (zes peiljaren), niet het aantal nieuwe huurcontracten. Minder dan 10 metingen (H11.26). H11.24: een voorraad is een middel. Een EU-27-reeks van nieuwe verhuringen is niet gevonden.",
+                "bronnen": [
+                  {
+                    "id": "WON-050",
+                    "citaat": "Deze tabel bevat cijfers over de voorraad huurwoningen op 1 januari van de verslagperiode.",
+                    "vindplaats": "86287NED, tabeltoelichting, ShortDescription"
+                  },
+                  {
+                    "id": "WON-050",
+                    "citaat": "2021-2026",
+                    "vindplaats": "86287NED, TableInfos, veld Period"
+                  }
+                ]
+              },
+              {
+                "id": "jongeren-ouderlijk-huishouden",
+                "naam": "Aandeel 18-34-jarigen in het ouderlijk huishouden (ilc_lvps08)",
+                "voldoet": false,
+                "reden": "EU-27-doorsnede 2025 is volledig (27 landen, NL 34,9%). De schaal zou dus kunnen. De definitie telt ook studenten die elders wonen maar meeprofiteren van het huishoudinkomen. Dat is niet noodgedwongen inwonen en niet de toegang tot een huurwoning (H11.20). Lager-beter wordt niet gedragen: Eurostat noemt culturele normen en schrijft dat eerder uit huis gaan samenvalt met hogere woonlastenoverbelasting (H11.25).",
+                "bronnen": [
+                  {
+                    "id": "WON-046",
+                    "citaat": "34.9",
+                    "vindplaats": "ilc_lvps08, age=Y18-34, sex=T, unit=PC, geo=NL, time=2025"
+                  },
+                  {
+                    "id": "WON-046",
+                    "citaat": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+                    "vindplaats": "ilc_lvps08, veld label, filter age=Y18-34, sex=T, unit=PC, geo=NL, time=2025"
+                  },
+                  {
+                    "id": "WON-048",
+                    "citaat": "a higher education student living away from the family home while at college or university, but benefiting from the household income and not usually resident in another private household",
+                    "vindplaats": "Statistics Explained, Young people - housing conditions, Data sources"
+                  },
+                  {
+                    "id": "WON-048",
+                    "citaat": "Several factors can influence the decision to leave home, including being in a relationship, labour market conditions, cultural norms, and financial aspects linked to housing costs and the overall cost of living.",
+                    "vindplaats": "Statistics Explained, Young people - housing conditions, Highlights"
+                  },
+                  {
+                    "id": "WON-048",
+                    "citaat": "The situation in countries at both ends of this range tends to remain stable over time, reflecting different practices regarding co-residence of generations in EU countries.",
+                    "vindplaats": "Statistics Explained, Young people - housing conditions, When do young people leave home?"
+                  },
+                  {
+                    "id": "WON-048",
+                    "citaat": "In countries where young people tend to leave the parental home earlier, such as Denmark, the Netherlands, Sweden, Germany and Finland (see Map 1), housing cost overburden among young people is higher.",
+                    "vindplaats": "Statistics Explained, Young people - housing conditions, Different countries, different housing pressures"
+                  },
+                  {
+                    "id": "WON-052",
+                    "citaat": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+                    "vindplaats": "ilc_lvps08, reeks 2015-2025, age=Y18-34, sex=T, unit=PC, zonder geo-filter. NL 2016 heeft statusvlag b. Landenwaarden 2025 staan in kader.md."
+                  }
+                ]
+              },
+              {
+                "id": "leeftijd-uit-huis",
+                "naam": "Gemiddelde leeftijd bij het verlaten van het ouderlijk huis (yth_demo_030)",
+                "voldoet": false,
+                "reden": "EU-27-doorsnede 2025 is volledig, NL 23,4 jaar. De indicator is de leeftijd waarop 50% niet meer bij de ouders woont (EU-LFS), niet de toegang tot een huurwoning. Na de laatste Nederlandse breukvlag (2021) resteren vier metingen, te weinig voor een nl-schaal (H11.22). De EU-doorsnede zou een schaal kunnen zijn. Dezelfde richtingsblokkade als bij ilc_lvps08 (H11.25).",
+                "bronnen": [
+                  {
+                    "id": "WON-047",
+                    "citaat": "23.4",
+                    "vindplaats": "yth_demo_030, sex=T, unit=AVG, geo=NL, time=2025"
+                  },
+                  {
+                    "id": "WON-047",
+                    "citaat": "The indicator represents the age at which 50 % of the population no longer live in a household with their parent(s) (Source: EU-LFS).",
+                    "vindplaats": "yth_demo_030, extension.description"
+                  },
+                  {
+                    "id": "WON-053",
+                    "citaat": "Estimated average age of young persons leaving the parental household",
+                    "vindplaats": "yth_demo_030, Nederland 2005-2025. Statusvlag b in 2010, 2013 en 2021. Landenwaarden 2025: WON-054, kader.md."
+                  },
+                  {
+                    "id": "WON-054",
+                    "citaat": "Estimated average age of young persons leaving the parental household",
+                    "vindplaats": "yth_demo_030, sex=T, time=2025, alle landen. De respons heeft geen statusveld."
+                  }
+                ]
+              },
+              {
+                "id": "verhuismobiliteit",
+                "naam": "Verhuismobiliteit van huurders",
+                "voldoet": false,
+                "reden": "CBS 84547NED telt alle binnen Nederland verhuisde personen naar geslacht, leeftijd en regio, niet naar huur. Dat is de gevraagde grootheid niet. Een hogere verhuismobiliteit is geen gedragen richting: de reeks omvat ook gedwongen verhuizingen (H11.25).",
+                "bronnen": [
+                  {
+                    "id": "WON-049",
+                    "citaat": "uitgesplitst naar geslacht, leeftijd (op 31 december) en regio",
+                    "vindplaats": "84547NED, tabeltoelichting, ShortDescription"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "netto-budgettaire-last",
@@ -1597,8 +1772,8 @@
     },
     {
       "id": "KL-WON-018",
-      "omschrijving": "Toegang tot een huurwoning (betaalbaarheid-huur, H11.21). WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar verhuisden: 28 maanden naar een corporatiewoning en 9 maanden naar een private huurwoning (WON-023). Er is geen totaal voor alle huur, geen reeks van 10 meetjaren en geen EU-27-vergelijking. H11.22: schaal null, het subdoel telt niet mee. De meting sluit woningzoekenden uit die geen woning vonden. Een kop in dezelfde publicatie noemt 29 maanden voor corporatie; tekst en tabel noemen 28. H11.6 (v1.2): neveneffecten op D4 tellen altijd. Omdat dit subdoel niet meetelt, is het toegangseffect nog niet via een subdoel gemeten.",
-      "benodigdeData": "Landelijke reeks van minstens 10 meetjaren met dezelfde definitie van zoektijd of slaagkans voor woningzoekenden naar een huurwoning, inclusief wie niet slaagt, of een EU-27-indicator. Een gepubliceerd totaal voor alle huur, niet alleen corporatie en private huur apart."
+      "omschrijving": "Toegang tot een huurwoning (betaalbaarheid-huur, H11.21, kaderversie 2). Geen kandidaat voldoet tegelijk aan schaal (4.2, H11.22, H11.26), richting (H11.25) en een gefilterde cijferbron (H11.31). WoON 2024 blijft een meting van geslaagde verhuizers (28 en 9 maanden, WON-023), zonder reeks en zonder EU-27. Wachttijd en slaagkans hebben geen landelijke reeks van 10 metingen; OESO PH4.3 (WON-051) beschrijft wachttijd als toewijzingscriterium, niet als duur. De voorraad huurwoningen (WON-050) is een middel en telt pas vanaf 2021. ilc_lvps08 (WON-046, NL 2025: 34,9%) en yth_demo_030 (WON-047, NL 2025: 23,4 jaar) hebben een volledige EU-27-doorsnede, maar meten niet de toegang tot een huurwoning en hebben geen bron die lager-beter draagt (WON-048). Verhuismobiliteit in 84547NED (WON-049) is niet naar huur uitgesplitst. Het subdoel toegang-huurwoning telt niet mee. H11.6 (v1.2): neveneffecten op D4 tellen altijd. Omdat dit subdoel niet meetelt, is het toegangseffect nog niet via een subdoel gemeten.",
+      "benodigdeData": "Landelijke reeks van minstens 10 meetjaren met dezelfde definitie van zoektijd of slaagkans voor woningzoekenden naar een huurwoning, inclusief wie niet slaagt, of een EU-27-indicator van diezelfde grootheid, plus een bron die de richting van precies die indicator draagt (H11.25)."
     },
     {
       "id": "KL-WON-019",
@@ -1609,6 +1784,11 @@
       "id": "KL-WON-020",
       "omschrijving": "overbelasting-lage-inkomens, overbewoning-lage-inkomens en warm-wonen-lage-inkomens gebruiken de Eurostat-grens van 60% van de mediaan. De inkomensgroepen in dit kader volgen H11.18: laag is het eerste kwintiel. Dat zijn niet dezelfde mensen. Scoringsruns moeten het groepseffect 'laag' niet invullen alsof het de populatie van deze indicatoren is.",
       "benodigdeData": "Geen nieuwe meting nodig voor het kader. Bij scoren het onderscheid expliciet houden, of een Eurostat- of CBS-reeks op het eerste kwintiel als die de indicator een-op-een dekt."
+    },
+    {
+      "id": "KL-WON-021",
+      "omschrijving": "Particuliere verhuurders zijn geen eigen groep (H11.29, kaderversie 2). CBS telt op 1 januari 2024 375.890 natuurlijke personen met huurwoningen in eigendom (WON-044). Dat zijn particuliere eigenaren (WON-045), geen indeling van inwoners. De tabeltoelichting noemt huurwoningen die niet door de eigenaar worden bewoond of niet als tweede woning in gebruik zijn. Of de eigenaar in Nederland woont en in welke woongroep hij nu valt, staat er niet in. Aftrekken van eigenaar-bewoner zou de eis schenden dat iedereen in precies een groep valt. BV's, NV's en corporaties zijn organisaties en dus geen groep (methodiek 5.4). De cijfers zijn afgerond op vijftallen. Een armoedecijfer ontbreekt; bij een toekomstige splitsing geldt dan kwetsbaar als voorzorg (H11.29, H9.12). De bestaande groepen en hun som (17.942.942) zijn ongewijzigd.",
+      "benodigdeData": "CBS- of Kadasterbestand dat natuurlijke personen met huurwoningen in eigendom koppelt aan woonland en aan precies een woonsituatie uit deze indeling, zodat zij uit die groep kunnen worden gehaald zonder de som te breken, plus het aandeel onder de CBS-armoedegrens."
     }
   ]
 }

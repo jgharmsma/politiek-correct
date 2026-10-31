@@ -1,9 +1,9 @@
 {
   "thema": "klimaat-energie",
-  "versie": 2,
-  "status": "goedgekeurd",
+  "versie": 3,
+  "status": "concept",
   "peildatum": "2026-10-31",
-  "herstelronde": 1,
+  "herstelronde": 2,
   "huishoudens": {
     "aantal": 8474674,
     "jaar": 2026,
@@ -222,7 +222,8 @@
     {
       "id": "co2-reductie",
       "naam": "CO2-reductie",
-      "status": "afgekeurd",
+      "status": "concept",
+      "verdelingNaarInkomen": "niet-gemeten",
       "subdoelen": [
         {
           "id": "broeikasgas-index",
@@ -291,30 +292,40 @@
               {
                 "id": "KLE-028",
                 "citaat": "Domestic net greenhouse gas emissions",
-                "vindplaats": "NL, TOTXMEMO, I90, 2015-2024, geen statusvlag: 87,9 / 88 / 86,5 / 84,2 / 81,5 / 74,1 / 75,4 / 68,8 / 64,5 / 63,7. Tien metingen. OLS-helling -3,058181818 per jaar. Minimum 63,7, maximum 88. H11.28: 2035 = 50,7 + 5 x helling = 35,409, afgerond 35,4. Band: geen verandering ten opzichte van de prognose 2030 (50,7) tot helling x 1,5 (27,764, afgerond 27,8). De prognose 2030 ligt al onder het gemeten minimum. Het midden wordt daarom niet teruggezet op 63,7. Fysiek bereik -100 tot 200 (KL-KLE-018)."
+                "vindplaats": "NL, TOTXMEMO, I90, 2015-2024, geen statusvlag: 87,9 / 88 / 86,5 / 84,2 / 81,5 / 74,1 / 75,4 / 68,8 / 64,5 / 63,7. Tien metingen. OLS-helling -3,058181818 per jaar. Minimum 63,7, maximum 88. H11.28: 2035 = 50,7 + 5 x helling = 35,409, afgerond 35,4. Band: geen verandering ten opzichte van de prognose 2030 (50,7) tot helling x 1,5 (27,764, afgerond 27,8). H11.35: de begrenzing van H11.23 en H11.27 geldt voor de standaardtrend. Een officiële prognose mag buiten het gemeten bereik liggen. 50,7 en 35,4 blijven staan, onder het gemeten minimum 63,7. Terugzetten op 63,7 zou de prognose ongedaan maken. Alleen het fysieke bereik -100 tot 200 begrenst (KL-KLE-018)."
               },
               {
                 "id": "KLE-002",
                 "citaat": "niet verantwoord om uit te gaan van rekenwaarden",
                 "vindplaats": "Paragraaf 1.4, over de raming voor 2040. Daarom geen interpolatie naar 2040."
+              },
+              {
+                "id": "KLE-002",
+                "citaat": "Door afrondingen kunnen kleine verschillen ontstaan tussen totalen en onderliggende cijfers.",
+                "vindplaats": "Kerntabel 1, voetnoot 2. KEV 2024 is 144 megaton op 227 in 1990, index 63,4. Eurostat 2024 is 63,7, ongeveer 0,6 megaton hoger (63,7 procent van 227). Zelfde grootheid: het totaal in deze tabel bevat de rij Landgebruik. Daarom geen prognose-verandering, wel de KEV-index 50,7 (H11.35)."
+              },
+              {
+                "id": "KLE-002",
+                "citaat": "Landgebruik 3,8 3,7 3,6 4,1",
+                "vindplaats": "Kerntabel 1, rij Landgebruik, kolommen 1990, 2024, 2025 en raming 2030. De rij zit in hetzelfde totaal als 227 en 144."
               }
             ]
           },
           "uitkomstdoelen": ["D7"],
-          "toelichting": "D8 is verwijderd (H11.20, les 11). De index meet uitstoot. Houdbaarheid telt via het neveneffect D8 (H11.6). Het basispad is vastgesteld en voorgenomen beleid. Definitie-asymmetrie LULUCF: KL-KLE-013."
+          "toelichting": "D8 is verwijderd (H11.20, les 11). De index meet uitstoot. Houdbaarheid telt via het neveneffect D8 (H11.6). Het basispad is vastgesteld en voorgenomen beleid. Definitie-asymmetrie LULUCF: KL-KLE-013. H11.35: de KEV-prognose blijft buiten het gemeten bereik (KL-KLE-018)."
         },
         {
           "id": "uitstoot-lage-inkomens",
           "rol": "verdeling",
-          "omschrijving": "De uitstoot of klimaatlast die samenhangt met het laagste inkomenskwintiel is zichtbaar",
-          "indicator": "Nog niet vastgesteld. Bedoeld is een reeks van broeikasgasuitstoot of energiegerelateerde klimaatlast van het eerste kwintiel.",
+          "omschrijving": "De uitstoot die samenhangt met het laagste inkomenskwintiel is niet gemeten",
+          "indicator": "Geen bruikbare reeks. Bedoeld was broeikasgasuitstoot of klimaatlast van het eerste kwintiel. Terugvalregel methodiek 4.1 (v1.4): de site vermeldt dat de verdeling naar inkomen niet is gemeten.",
           "eenheid": "niet vastgesteld",
           "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "De Klimaatwet noemt de totale uitstoot, niet de verdeling naar inkomen (H11.25). Lager voor het laagste kwintiel is bovendien niet vanzelfsprekend: minder uitstoot kan ook minder warmte zijn. Zonder reeks geen richting. Telt niet mee (geen schaal, geen basislijn). Zie KL-KLE-004."
+            "toelichting": "De Klimaatwet noemt de totale uitstoot, niet de verdeling naar inkomen (H11.25). Lager voor het laagste kwintiel is bovendien niet vanzelfsprekend: minder uitstoot kan ook minder warmte zijn. Na de zoektocht in KL-KLE-004 telt dit subdoel niet mee (geen schaal, geen basislijn). Bescherming van de laagste inkomensgroep loopt via de inkomenseffecten en H11.13."
           },
           "huidig": null,
           "schaal": null,
@@ -327,7 +338,64 @@
             "bron": null
           },
           "uitkomstdoelen": [],
-          "toelichting": "De CBS Monitor Energiearmoede 2019-2024 heeft zes jaren en alleen Nederland. Dat haalt H11.26 niet (10 metingen, of 6 over minstens 15 jaar) en levert geen EU-27-schaal. De monitor meet energielasten, niet uitstoot."
+          "toelichting": "Terugvalregel 4.1. Kandidaatbronnen en de reden dat ze niet meetellen staan in KL-KLE-004 en in kader.md. Dit subdoel blijft zichtbaar zodat de ontbrekende verdeling niet stil wegvalt.",
+          "kandidaatbronnen": [
+            {
+              "id": "KLE-040",
+              "citaat": "broeikasgasvoetafdruk van Nederlandse huishoudens in 2020",
+              "vindplaats": "CBS-longread, openingspagina. Eén jaar, alleen Nederlandse huishoudens, consumptievoetafdruk. Geen tien metingen en geen EU-27 (H11.22, H11.26)."
+            },
+            {
+              "id": "KLE-041",
+              "citaat": "De opzet leent zich goed voor uitbreiding naar meerdere jaren",
+              "vindplaats": "Samenvatting. Het CBS schrijft dat de opzet zich leent voor meer jaren. Die reeks is er in deze publicatie niet."
+            },
+            {
+              "id": "KLE-041",
+              "citaat": "het hoogste besteedbaar inkomen heeft zelfs 116 procent hogere emissies",
+              "vindplaats": "Samenvatting. Vergelijking van het hoogste inkomen met de laagste 10 procent, peiljaar 2020. Eén doorsnede, geen reeks."
+            },
+            {
+              "id": "KLE-042",
+              "citaat": "verdeeld over 10 inkomensgroepen (decielen)",
+              "vindplaats": "Hoofdstuk 4, resultaten, peiljaar 2020. De inkomenssplit bestaat, maar alleen voor dat ene jaar. De voetafdruk is consumptie, niet de territoriale index van de Klimaatwet."
+            },
+            {
+              "id": "KLE-043",
+              "citaat": "uitgesplitst naar achtergrondkenmerken, 2019-2024",
+              "vindplaats": "Monitor Energiearmoede. Zes jaren, alleen Nederland, korter dan 15 jaar (H11.26). Meet energiearmoede, niet uitstoot."
+            },
+            {
+              "id": "KLE-043",
+              "citaat": "methodologische vernieuwingen hebben plaatsgevonden zijn alle indicatoren voor de jaren 2019-2023 opnieuw berekend",
+              "vindplaats": "Zelfde pagina. De jaren 2019-2023 zijn opnieuw berekend. Ook daarom geen schaal op de oude edities."
+            },
+            {
+              "id": "KLE-037",
+              "citaat": "Electricity, gas and other fuels",
+              "vindplaats": "hbs_str_t223, CP045, eerste kwintiel, eenheid promille, geo=NL. Golven 1988, 1994, 1999, 2005, 2010, 2015, 2020: 53,5 / 51,7 / 46,4 / 52 / 76 / 58 / 50. In 1996-2020 vallen vijf golven, minder dan zes (H11.26). Dit is het budgetaandeel van huishoudelijke energie, niet de broeikasgasindex."
+            },
+            {
+              "id": "KLE-038",
+              "citaat": "First quintile",
+              "vindplaats": "Zelfde dataset, time=2020, zonder landfilter. Van de EU-27 ontbreken CZ, IT, PT, RO en SE. 22 landen hebben een waarde. MT, CY en FR hebben vlag e. Geen EU-27-schaal."
+            },
+            {
+              "id": "KLE-039",
+              "citaat": "Inability to keep home adequately warm",
+              "vindplaats": "ilc_mdes01, NL, 2025, onder 60 procent van de mediaan. Meet het niet warm kunnen houden van de woning, niet de uitstoot. Die indicator staat in Wonen (KL-KLE-015)."
+            },
+            {
+              "id": "KLE-039",
+              "citaat": "Below 60%",
+              "vindplaats": "Zelfde gefilterde URL, dimensie rskpovth. Dat is niet het eerste kwintiel (H11.18)."
+            },
+            {
+              "id": "KLE-034",
+              "citaat": "Arrears on utility bills",
+              "vindplaats": "ilc_mdes07 is de meetellende verdeling van energierekening. Achterstand op nutsrekeningen is geen uitstoot naar inkomen."
+            }
+          ]
         },
         {
           "id": "netto-budgettaire-last",
@@ -394,7 +462,8 @@
     {
       "id": "energietransitie",
       "naam": "Energietransitie",
-      "status": "afgekeurd",
+      "status": "concept",
+      "verdelingNaarInkomen": "niet-gemeten",
       "subdoelen": [
         {
           "id": "energieafhankelijkheid",
@@ -436,19 +505,39 @@
           "schaalAlternatief": { "p25": 40.5, "p75": 72.22 },
           "politiekDoel": null,
           "basislijn": {
-            "2030": { "waarde": 80.242, "laag": 70.564, "hoog": 98.64 },
-            "2035": { "waarde": 80.242, "laag": 70.564, "hoog": 122.036 },
-            "methode": "standaardtrend",
+            "2030": { "waarde": 60.564, "laag": 58.564, "hoog": 63.564 },
+            "2035": { "waarde": 76.162, "laag": 60.564, "hoog": 83.961 },
+            "methode": "prognose-verandering",
             "bron": {
               "id": "KLE-029",
               "citaat": "Energy imports dependency",
-              "vindplaats": "NL, TOTAL, PC, 2015-2024, geen statusvlag: 48,372 / 45,874 / 51,699 / 59,517 / 64,304 / 68,023 / 58,451 / 80,242 / 70,411 / 70,564. Tien metingen. OLS-helling +3,119533333 per jaar. Minimum 45,874 (2016), maximum 80,242 (2022). Onbegrensd 2030 = 70,564 + 6 x helling = 89,281, begrensd op 80,242 (H11.23, H11.27). Onbegrensd 2035 = 70,564 + 11 x helling = 104,879, eveneens begrensd op 80,242. Band: geen verandering (70,564) tot helling x 1,5. 2030 hoog = 98,640. 2035 hoog = 122,036. Binnen bereik -50 tot 150."
+              "vindplaats": "NL, TOTAL, PC, 2015-2024, geen statusvlag: 48,372 / 45,874 / 51,699 / 59,517 / 64,304 / 68,023 / 58,451 / 80,242 / 70,411 / 70,564. Tien metingen. OLS-helling +3,119533333 per jaar. Minimum 45,874 (2016), maximum 80,242 (2022). Laatste meting 70,564. H11.35: de KEV-definitie wijkt af, dus alleen de voorspelde verandering, toegepast op die meting. KEV 2025 = 77, 2030 = 67, band 65 tot 70. Verandering -10, band -12 tot -7. Midden 2030 = 70,564 - 10 = 60,564. Laag 58,564. Hoog 63,564. Het KEV-basisjaar is 2025, de Eurostatmeting is 2024. H11.28: 2035 = 60,564 + 5 x helling = 76,1617, afgerond 76,162. Band: geen verandering ten opzichte van 2030 (60,564) tot helling x 1,5 = 83,9605, afgerond 83,961. Breder dan de KEV-band van 5 procentpunt. 76,162 ligt binnen het gemeten bereik. Fysiek bereik -50 tot 150. De oude standaardtrend (midden 80,242) is vervangen (KL-KLE-016)."
             },
             "aanvullend": [
               {
                 "id": "KLE-002",
+                "citaat": "In 2030 neemt de energie-importafhankelijkheid naar verwachting af naar 67 [65-70] procent",
+                "vindplaats": "Samenvatting. Kerntabel 2: 2025 voorlopig 77, rekenwaarde basispad 2030 is 67, band 65-70. Geen rekenwaarde voor 2040."
+              },
+              {
+                "id": "KLE-002",
+                "citaat": "een daling van circa 10 procentpunt ten opzichte van 2025",
+                "vindplaats": "Paragraaf 2.1 en de paragraaf bij figuur 3.7. Het tabelverschil 77 naar 67 is 10 procentpunt. De tekst zegt circa."
+              },
+              {
+                "id": "KLE-002",
                 "citaat": "Kwam in 2015 70 procent van de energie uit het buitenland, in 2025 is dat 77 procent.",
-                "vindplaats": "Paragraaf over energieafhankelijkheid. De KEV-reeks (2015: 70, 2025: 77, rekenwaarde 2030: 67, band 65-70) is niet dezelfde grootheid als nrg_ind_id (Eurostat 2015: 48,372, 2024: 70,564). De KEV-raming is daarom niet de basislijn (KL-KLE-016)."
+                "vindplaats": "Eurostat 2015 is 48,372. De niveaus zijn niet dezelfde grootheid. Alleen de verandering van de KEV gaat naar de Eurostat-meting (H11.35, KL-KLE-016)."
+              },
+              {
+                "id": "KLE-002",
+                "citaat": "2024 zijn de cijfers niet gelijkgetrokken aan die van Eurostat, vanwege complicaties bij het opstellen van een energiebalans door Eurostat als gevolg van de introductie van waterstof",
+                "vindplaats": "Bijlage, voetnoot bij de energiebalans. Extra reden dat het KEV-niveau niet op de Eurostat-indicator wordt gezet."
+              },
+              {
+                "id": "KLE-002",
+                "citaat": "Import van uranium en waterstof zijn niet meegenomen in de import van energie",
+                "vindplaats": "Paragraaf bij figuur 3.7. De KEV-afhankelijkheid laat uranium en waterstof buiten de invoer. Eurostat telt kernenergie als binnenlands (KLE-020)."
               },
               {
                 "id": "KLE-020",
@@ -463,15 +552,15 @@
         {
           "id": "verdeling-inkomen",
           "rol": "verdeling",
-          "omschrijving": "De positie van het laagste inkomenskwintiel op leveringszekerheid of de energielast van de transitie is zichtbaar",
-          "indicator": "Nog niet vastgesteld. Een invoerafhankelijkheidscijfer naar inkomen bestaat niet. Een hernieuwbaar aandeel naar inkomen zou een middel meten (H11.24).",
+          "omschrijving": "De positie van het laagste inkomenskwintiel op invoerafhankelijkheid is niet gemeten",
+          "indicator": "Geen bruikbare reeks. Een invoerafhankelijkheidscijfer naar inkomen bestaat niet. Een hernieuwbaar aandeel naar inkomen zou een middel meten (H11.24). Terugvalregel methodiek 4.1 (v1.4): de site vermeldt dat de verdeling naar inkomen niet is gemeten.",
           "eenheid": "niet vastgesteld",
           "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Geen reeks die meetelt (KL-KLE-004, KL-KLE-005). Het EU-doel voor hernieuwbare energie zegt niets over inkomen."
+            "toelichting": "Na de zoektocht in KL-KLE-004 en KL-KLE-005 telt dit subdoel niet mee. Bescherming van de laagste inkomensgroep loopt via de inkomenseffecten en H11.13."
           },
           "huidig": null,
           "schaal": null,
@@ -483,7 +572,30 @@
             "methode": null,
             "bron": null
           },
-          "uitkomstdoelen": []
+          "uitkomstdoelen": [],
+          "toelichting": "De kandidaatbronnen staan bij uitstoot-lage-inkomens en in kader.md. Hier telt extra: een energiequote of een warmte-indicator meet niet de invoerafhankelijkheid.",
+          "kandidaatbronnen": [
+            {
+              "id": "KLE-037",
+              "citaat": "Electricity, gas and other fuels",
+              "vindplaats": "Budgetaandeel van het eerste kwintiel. Vijf golven in de laatste 25 jaar, EU-27 in 2020 incompleet, en het meet de rekening, niet de invoerafhankelijkheid. De rekening heeft een eigen subthema."
+            },
+            {
+              "id": "KLE-039",
+              "citaat": "Inability to keep home adequately warm",
+              "vindplaats": "Meet warmte, niet invoerafhankelijkheid. Staat in Wonen (KL-KLE-015). De 60-procentgrens is niet het eerste kwintiel."
+            },
+            {
+              "id": "KLE-034",
+              "citaat": "Arrears on utility bills",
+              "vindplaats": "Al de meetellende verdeling van energierekening. Nog een keer gebruiken zou dezelfde nutsachterstand in de themascore zetten."
+            },
+            {
+              "id": "KLE-005",
+              "citaat": "42.5% of energy from renewable sources in the EU's gross final consumption by 2030",
+              "vindplaats": "Het EU-doel voor hernieuwbare energie noemt geen inkomen. Een techniekaandeel naar inkomen zou context blijven (H11.24, KL-KLE-005)."
+            }
+          ]
         },
         {
           "id": "netto-budgettaire-last",
@@ -567,14 +679,31 @@
             }
           },
           "basislijn": {
-            "2030": { "waarde": 34, "laag": 31, "hoog": 37 },
-            "2035": null,
-            "methode": "prognose",
+            "2030": { "waarde": 31.18, "laag": 28.18, "hoog": 34.18 },
+            "2035": { "waarde": 39.622, "laag": 31.18, "hoog": 43.843 },
+            "methode": "prognose-verandering",
             "bron": {
               "id": "KLE-002",
               "citaat": "9        23        34            31 - 37                   32 - 38                   42 - 55",
-              "vindplaats": "Kerntabel 2, rij aandeel hernieuwbare energie (procent): 2019=9, 2025 voorlopig=23, rekenwaarde basispad 2030=34, band 31-37, band 2040=42-55. 2035 is leeg: de Eurostat-helling (REDII) en de KEV-raming (REDIII) zijn niet dezelfde definitie (KL-KLE-002). H11.28 is daarom niet toegepast."
-            }
+              "vindplaats": "Kerntabel 2: 2025 voorlopig=23, rekenwaarde 2030=34, band 31-37. H11.35: definitie wijkt af, dus niet het niveau 34. Verandering +11, band +8 tot +14, op Eurostat 2024 = 20,18 (KLE-004). Midden 2030 = 31,18, laag 28,18, hoog 34,18. KEV-basisjaar 2025, Eurostatmeting 2024. Helling 2015-2024 = +1,688424242 (KLE-036). 2035 = 31,18 + 5 x helling = 39,622. Band tot helling x 1,5 = 43,843. Niet teruggezet op het gemeten maximum 20,18 (H11.35). Bereik 0 tot 100. Context, telt niet mee (KL-KLE-002)."
+            },
+            "aanvullend": [
+              {
+                "id": "KLE-004",
+                "citaat": "20.18",
+                "vindplaats": "nrg_ind_ren, NL, 2024, REN, PC. Anker voor de prognose-verandering."
+              },
+              {
+                "id": "KLE-036",
+                "citaat": "Main indicators - share of renewable energy",
+                "vindplaats": "NL, REN, PC, 2015-2024, geen statusvlag: 5,714 / 5,846 / 6,507 / 7,394 / 8,886 / 13,999 / 13,117 / 15,291 / 17,588 / 20,18. OLS-helling +1,688424242 per jaar. 2025 is 22,7 met vlag p en telt niet mee in de helling."
+              },
+              {
+                "id": "KLE-002",
+                "citaat": "Voor de jaren tot en met 2019 berekend conform de REDI, voor de jaren 2020 t/m 2024 conform de REDII en vanaf 2025 conform de REDIII.",
+                "vindplaats": "Bijlage, voetnoot bij de hernieuwbare-energiereeks. De verandering 23 naar 34 ligt binnen REDIII. De Eurostatmeting 2024 niet."
+              }
+            ]
           },
           "uitkomstdoelen": [],
           "toelichting": "Geen D7: het aandeel meet geen uitstoot (H11.20). Definitievoorbehoud KL-KLE-002. Telt niet mee."
@@ -971,13 +1100,13 @@
   "kennislacunes": [
     {
       "id": "KL-KLE-001",
-      "omschrijving": "De KEV 2026 publiceert een rekenwaarde voor 2030 en alleen een bandbreedte voor 2040. Voor de broeikasgasindex is 2035 daarom prognose plus de Eurostat-helling (H11.28), niet een interpolatie naar 2040. Voor het hernieuwbare aandeel is 2035 leeg gelaten, omdat de helling en de raming niet dezelfde RED-definitie hebben.",
-      "benodigdeData": "Een door het PBL gepubliceerde rekenwaarde voor 2035, in megaton en in procent hernieuwbare energie, op dezelfde definitie als de schaal."
+      "omschrijving": "De KEV 2026 publiceert een rekenwaarde voor 2030 en alleen een bandbreedte voor 2040. Voor de broeikasgasindex is 2035 daarom prognose plus de Eurostat-helling (H11.28), niet een interpolatie naar 2040. Voor het hernieuwbare aandeel is 2035 de prognose-verandering van 2030 plus dezelfde soort helling (H11.35). Er is geen KEV-rekenwaarde voor 2035.",
+      "benodigdeData": "Een door het PBL gepubliceerde rekenwaarde voor 2035, in megaton en in procent hernieuwbare energie, op dezelfde definitie als de indicator."
     },
     {
       "id": "KL-KLE-002",
-      "omschrijving": "Eurostat 2024 (20,18 procent hernieuwbaar) en de KEV-raming 2030 (34 procent, REDIII) staan niet op dezelfde definitie. De KEV-voetnoot zegt: 2019 conform REDI, vanaf 2025 conform REDIII, inclusief hernieuwbare scheepvaartbunkers. H11.28 is op dit aandeel niet toegepast. Het aandeel is context (H11.24).",
-      "benodigdeData": "Een reeks waarin alle jaren en de raming op dezelfde RED-definitie staan."
+      "omschrijving": "Eurostat 2024 (20,18 procent) en de KEV staan niet op dezelfde RED-definitie. De bijlage: tot en met 2019 REDI, 2020-2024 REDII, vanaf 2025 REDIII. H11.35: daarom niet het KEV-niveau 34, maar de verandering 23 naar 34 (+11, band +8 tot +14) op 20,18. Dat geeft 31,18 (28,18 tot 34,18) in 2030 en 39,622 (31,18 tot 43,843) in 2035. Het aandeel blijft context (H11.24).",
+      "benodigdeData": "Een reeks waarin de historische jaren en de raming op dezelfde RED-definitie staan."
     },
     {
       "id": "KL-KLE-003",
@@ -986,8 +1115,8 @@
     },
     {
       "id": "KL-KLE-004",
-      "omschrijving": "Geen EU-27-reeks en geen Nederlandse reeks van tien metingen gevonden van broeikasgasuitstoot of invoerafhankelijkheid naar inkomenskwintiel. De verdelingsindicatoren van CO2-reductie en energietransitie tellen daarom niet mee. De CBS Monitor Energiearmoede 2019-2024 heeft zes jaren en alleen Nederland, en meet energielasten, niet uitstoot.",
-      "benodigdeData": "Een CBS- of Eurostatreeks van de klimaatlast of de energielast van het eerste kwintiel, met tien metingen of een EU-27-jaar, plus een basislijn."
+      "omschrijving": "Terugvalregel methodiek 4.1 (v1.4) voor co2-reductie en energietransitie. Na een nieuwe zoektocht is er geen verdelingsindicator die meetelt. De site vermeldt dat de verdeling naar inkomen niet is gemeten. De laagste inkomensgroep blijft beschermd via de inkomenseffecten en H11.13. Per bron, kort: CBS-voetafdruk 2020 is één jaar en consumptie, niet de territoriale index (KLE-040, KLE-041, KLE-042). Monitor Energiearmoede 2019-2024 is zes jaar, alleen Nederland, en meet energiearmoede, niet uitstoot of invoer (KLE-043). hbs_str_t223 CP045 heeft zeven golven, maar slechts vijf in de laatste 25 jaar, en in 2020 ontbreken vijf EU-landen. Het is een energiequote, niet de indicator van deze subthema's (KLE-037, KLE-038). ilc_mdes01 meet warmte en staat in Wonen (KLE-039, KL-KLE-015). ilc_mdes07 is al de verdeling van energierekening (KLE-034). De KEV splitst het nationale totaal niet naar inkomen.",
+      "benodigdeData": "Een CBS- of Eurostatreeks van de territoriale uitstoot of de invoerafhankelijkheid naar het eerste kwintiel, met een EU-27-jaar of minstens zes metingen over minstens 15 jaar, plus een basislijn."
     },
     {
       "id": "KL-KLE-005",
@@ -1046,8 +1175,8 @@
     },
     {
       "id": "KL-KLE-016",
-      "omschrijving": "Eurostat nrg_ind_id en de KEV-energieafhankelijkheid zijn niet dezelfde reeks. Eurostat 2015 is 48,372 en 2024 is 70,564. De KEV schrijft 70 procent in 2015 en 77 procent in 2025, en een rekenwaarde van 67 procent in 2030. De KEV neemt invoer van uranium en waterstof niet mee. Eurostat telt kernenergie als binnenlands, ongeacht de herkomst van de splijtstof, en biobrandstoffen als binnenlands, ongeacht de herkomst van de grondstof. Nationale cijfers bevatten handel binnen de EU. De basislijn gebruikt alleen Eurostat.",
-      "benodigdeData": "Een KEV-tabel met de jaarreeks op de Eurostat-definitie, of een uitspraak welk cijfer het wettelijke begrip strategische onafhankelijkheid dekt."
+      "omschrijving": "Eurostat nrg_ind_id en de KEV-energieafhankelijkheid zijn niet dezelfde reeks. Eurostat 2015 is 48,372 en 2024 is 70,564. De KEV schrijft 70 procent in 2015 en 77 procent in 2025, en een rekenwaarde van 67 procent in 2030 (band 65-70). De KEV neemt invoer van uranium en waterstof niet mee. Eurostat telt kernenergie als binnenlands, ongeacht de herkomst van de splijtstof. De KEV heeft de cijfers van 2024 niet gelijkgetrokken aan Eurostat, vanwege waterstof in de energiebalans. H11.35: daarom prognose-verandering, niet het KEV-niveau en niet de begrensde standaardtrend. Verandering -10 procentpunt op 70,564 geeft 60,564 in 2030 (58,564 tot 63,564). 2035 is 76,162 (60,564 tot 83,961) door de positieve Eurostat-helling. De KEV beschrijft daarna een verdere daling, maar zonder rekenwaarde voor 2035 of 2040.",
+      "benodigdeData": "Een KEV-tabel met de jaarreeks op de Eurostat-definitie, inclusief een rekenwaarde voor 2035."
     },
     {
       "id": "KL-KLE-017",
@@ -1056,8 +1185,8 @@
     },
     {
       "id": "KL-KLE-018",
-      "omschrijving": "H11.28 voor de broeikasgasindex: 2035 is de KEV-index 2030 plus vijf jaar Eurostat-helling (35,4), met band 27,8 tot 50,7. De prognose 2030 (50,7) ligt onder het laagste gemeten punt van 2015-2024 (63,7). Het midden is niet op 63,7 gezet, omdat dat de planbureauwaarde ongedaan zou maken. Het fysieke bereik van de index is -100 tot 200, ruimer dan de EU-27 van 2024 (-57,7 tot 157,5).",
-      "benodigdeData": "Als de eigenaar de begrenzing anders leest: een uitspraak of 2035 alsnog op het gemeten minimum wordt gezet wanneer de prognose daar al onder ligt."
+      "omschrijving": "H11.35 toegepast op de broeikasgasindex. De KEV-index 2030 is 50,7 (46,7 tot 53,7) en ligt onder het gemeten minimum 63,7. Dat mag: de begrenzing van H11.23 en H11.27 geldt voor de standaardtrend, een officiële prognose mag erbuiten liggen. 2035 blijft 35,4 (27,8 tot 50,7), prognose plus helling (H11.28), niet teruggezet op 63,7. De KEV-index 2024 (144/227) is 63,4 tegen Eurostat 63,7. De voetnoot wijt kleine verschillen aan afronding, en Landgebruik zit in het totaal. Daarom is dit niet als afwijkende definitie behandeld en is prognose-verandering hier niet gebruikt. Hetzelfde beginsel houdt de vertaalde hernieuwbare raming boven het gemeten Eurostat-maximum.",
+      "benodigdeData": "Geen. De regel is toegepast. Een PBL-reeks op exact de Eurostat-definitie zou het afrondingsverschil van ongeveer 0,6 megaton kunnen sluiten."
     }
   ]
 }

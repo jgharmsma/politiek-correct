@@ -1,6 +1,6 @@
-# Methodiek PolitiekCorrect (v1.3)
+# Methodiek PolitiekCorrect (v1.4-concept)
 
-Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4-concept (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) nog vast te stellen. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -91,8 +91,11 @@ Elk subthema heeft 2 tot 5 subdoelen. Een subdoel is altijd meetbaar:
 Elk subthema heeft verplicht deze **symmetrische set**, zodat geen soort effect structureel buiten beeld blijft:
 
 - minstens één **verdelingsindicator** (positie van lage inkomens of een kwetsbare groep);
-- een **kostenindicator**: netto budgettaire last per huishouden, die voor ieder subthema hetzelfde wordt berekend (4.4);
-- een **vrijheid- en regeldrukindicator** zodra een kandidaatmaatregel gebod, verbod, vergunningplicht of prijsregulering bevat.
+- een **kostenindicator**: maatschappelijke kosten per huishouden, die voor ieder subthema hetzelfde wordt berekend (4.4);
+- een **vrijheid- en regeldrukindicator** zodra een kandidaatmaatregel gebod, verbod, vergunningplicht of prijsregulering bevat;
+- **onderkant en bovenkant** waar een uitkomst beide heeft: meet een subthema alleen de onderkant (bijvoorbeeld laag presteren), dan ook de bovenkant (excellentie) of een kennislacune (v1.4).
+
+**Terugvalregel verdeling (v1.4):** bestaat er na een aantoonbare zoektocht geen bruikbare verdelingsindicator, dan kan een subthema toch worden goedgekeurd. Voorwaarden: `kader.md` noemt per onderzochte kandidaatbron waarom die niet bruikbaar is; er staat een kennislacune; en de site vermeldt bij het subthema dat de verdeling naar inkomen niet gemeten is. De bescherming van de laagste inkomensgroep loopt dan via de inkomenseffecten en de harde regel (H11.13).
 
 ### 4.2 Schaal
 
@@ -148,16 +151,26 @@ thema         = gemiddelde van de subthema's (gelijke gewichten)
 - Gepubliceerd met 80%-band, bijvoorbeeld "beleidsscore 88 (83-94): het huidige beleid laat ongeveer 12 punten liggen".
 - Waar Nederland in Europa staat, verandert de beleidsscore niet. Een land dicht bij de Europese top kan een lage beleidsscore hebben, en andersom.
 
-### 4.4 Kosten
+### 4.4 Kosten (v1.4)
 
-Elke maatregel heeft kosten met bandbreedte (miljoen euro per jaar, structureel) en een dekking. Kosten tellen op twee manieren mee:
+Het kostensubdoel meet **maatschappelijke kosten**: wat een maatregel de samenleving werkelijk kost, ongeacht wie het betaalt.
 
-1. via de kostenindicator van het subthema (netto budgettaire last per huishouden);
-2. via de groeps- en inkomenseffecten van de dekking (wie betaalt).
+```
+maatschappelijke kosten = extra overheidsuitgaven (inclusief collectieve zorguitgaven)
+                        + extra kosten die de maatregel bij huishoudens of bedrijven verplicht oplegt
+                          (eigen bijdragen, nalevingskosten, administratieve lasten)
+                        - besparingen die er het gevolg van zijn
+```
 
-Een maatregel zonder eigen dekking wordt doorgerekend met **twee standaarddekkingen**: (a) generieke lastenverzwaring naar draagkracht en (b) generieke uitgavenverlaging. Verandert de pakketkeuze tussen die twee, dan meldt het rekenmodel dat de keuze afhangt van de dekking.
+Belastingen, premies en toeslagen zijn **overdrachten**: geld dat van de ene groep naar de andere gaat. Ze tellen niet als kosten en niet als opbrengst. Wie erop vooruitgaat of inlevert, telt via de groeps- en inkomenseffecten en het neveneffect op D1. Wat een tekort of overschot voor later betekent, telt via de houdbaarheidscheck (D8). Zo weegt een belastingverhoging even zwaar als een belastingverlaging van hetzelfde bedrag, en kost regulering ook iets als de overheid er zelf niets aan uitgeeft.
 
-Het rekenmodel maakt een **begrotingsoverzicht over alle thema's heen**: de som van kosten en dekkingen van alle AI-voorstellen. Dat overzicht staat op de site.
+*(v1.1-v1.3 telden de netto budgettaire last. Een belastingverhoging telde daardoor als opbrengst en scoorde gunstig, terwijl de last bij de betalers alleen als zwak neveneffect meetelde.)*
+
+Elke maatregel heeft daarnaast een **budgettair effect** (miljoen euro per jaar, positief = kost de overheid geld). Dat bepaalt de dekking en het begrotingsoverzicht, maar telt niet in het kostensubdoel.
+
+Een maatregel zonder eigen dekking wordt doorgerekend met **twee standaarddekkingen**: (a) generieke lastenverzwaring naar draagkracht en (b) generieke uitgavenverlaging. Beide zijn overdrachten en verschillen in wie betaalt; dat staat in de groeps- en inkomenseffecten.
+
+Het rekenmodel maakt een **begrotingsoverzicht over alle thema's heen**: de som van de budgettaire effecten en dekkingen van alle AI-voorstellen. Dat overzicht staat op de site.
 
 ## 5. Maatregelen beoordelen
 
@@ -322,10 +335,11 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 7. Horizon 2030 en 2035, gelijk gewogen.
 8. Het pakket wordt gekozen op een voorzichtige schatting (20e percentiel), wat bewezen maatregelen voortrekt boven veelbelovende maar onbewezen maatregelen.
 9. Kwetsbaarheid, klimaat, vrijheid en regeldruk, en houdbaarheid zijn verplichte checks met gelijk gewicht.
-10. De prijs van geld: € 500 extra netto last per huishouden per jaar kost 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
+10. De prijs van geld: € 500 extra maatschappelijke kosten per huishouden per jaar kosten 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
 11. De laagste inkomensgroep geldt altijd als kwetsbaar voor de harde regel dat een kwetsbare groep er niet sterk op achteruit mag gaan.
 12. Is van een groep niet bekend of die kwetsbaar is, dan wordt hij als kwetsbaar behandeld (voorzichtigheid).
 13. Het hoofdoordeel is de afstand van het huidige beleid tot het best verdedigbare alternatief (beleidsscore, 4.3), niet de positie van Nederland in Europa. De meetlat waarop die afstand wordt uitgedrukt, is wel de Europese schaal, omdat verschillende doelen anders niet tegen elkaar af te wegen zijn.
+14. Belastingen, premies en toeslagen zijn overdrachten: ze tellen niet als kosten of opbrengst, maar via wie erop vooruitgaat en wie inlevert, en via de gevolgen voor later (4.4).
 
 ## 10. Presentatie
 
@@ -341,7 +355,7 @@ Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger ge
 
 Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volgen uit H4 en H6; nieuwe waardekeuzes zijn punt 1 (H9.10) en punt 13 (H9.11).
 
-1. **Kosten-subdoel:** de score is 50 bij de kosten van het huidige beleid en daalt (of stijgt) met 50 punten per € 500 extra (of minder) netto last per huishouden per jaar, begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze, niet in de getoonde themascore; de kosten worden naast de score getoond ("kost € x per huishouden per jaar").
+1. **Kosten-subdoel:** de score is 50 bij de kosten van het huidige beleid en daalt (of stijgt) met 50 punten per € 500 extra (of minder) maatschappelijke kosten per huishouden per jaar (4.4), begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze, niet in de getoonde themascore; de kosten worden naast de score getoond ("kost € x per huishouden per jaar").
 2. **Voorzichtige keuze:** het model kiest het pakket met het hoogste 20e percentiel van de *verbetering ten opzichte van huidig beleid* (dezelfde trekkingen voor beide). Huidig beleid heeft per definitie verbetering 0, dus het AI-voorstel wijkt alleen af als het met 80% zekerheid beter is.
 3. **Verschil aantoonbaar:** als de 80%-band van het verschil tussen AI-voorstel en huidig beleid de nul niet bevat. Dat is strenger en zuiverder dan het vergelijken van twee losse banden.
 4. **Meerdere scoringsruns:** per trekking wordt per maatregel een willekeurige run gekozen. De spreiding tussen runs telt zo vanzelf mee in de band. Groepseffecten zijn de mediaan over runs; "strijdig met hoger recht" geldt bij een meerderheid of gelijke stand van de runs. De spiegelrun telt niet mee in de score; het verschil staat in het toetsrapport.
@@ -376,6 +390,13 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 30. **Geen dubbele populatie:** binnen een subthema meet hooguit één meetellend subdoel hetzelfde kenmerk van dezelfde groep. Bevat het ene subdoel het andere (totaal en deelgroep), dan wordt één van beide `context`.
 31. **Eenduidige cijferbronnen:** een citaat dat alleen uit een getal bestaat, moet uit een bron komen die op land, jaar en eenheid is gefilterd, zodat het getal er maar één keer in staat. Het bronscript keurt een getal af dat vaker voorkomt.
 
+32. **Restgroep:** een groep die alleen bestaat als rekenverschil tussen tabellen mag, als hij kleiner is dan 5% van de bevolking. Zonder armoededata geldt hij als kwetsbaar (H9.12).
+33. **Gedeeltelijke overlap:** overlappen twee meetellende subdoelen voor meer dan de helft van de kleinste populatie (bijvoorbeeld "laagste inkomens" en "wachtlijst" binnen dezelfde groep), dan wordt één `context`. Bij minder overlap blijven beide staan, en zet de hoofdagent de overlap als aanwijzing in het sjabloon voor de scorer.
+34. **Tweede groepsindeling:** naast de hoofdindeling (iedereen in precies één groep, voor de breedte) en de inkomensindeling (H11.18) mag een thema één extra indeling tonen die voor het thema wezenlijk is, zoals gezondheidstoestand bij Zorg. Die telt mee voor de harde regel over kwetsbare groepen, niet voor de breedte.
+35. **Prognose buiten het gemeten bereik:** de begrenzing van H11.23 en H11.27 geldt voor de standaardtrend. Een officiële prognose van een planbureau mag buiten het gemeten bereik liggen. Wijkt de definitie van de prognose af van de indicator, gebruik dan alleen de verandering die de prognose voorspelt, toegepast op de laatste meting van de indicator (methode `prognose-verandering`).
+36. **Voorbehoud van de brononderhouder:** meldt de bron een voorbehoud bij een meting (bijvoorbeeld een PISA-ronde met lage respons) zonder breukvlag, dan noemt het kader dat, en telt het als reeksbreuk als het voorbehoud de vergelijkbaarheid raakt.
+37. **Kosten (v1.4):** in dossiers heeft elke maatregel twee kostenvelden: `kosten` (maatschappelijke kosten volgens 4.4, gebruikt door het kostensubdoel) en `budgettair` (effect op de overheidsbegroting, voor dekking en begrotingsoverzicht).
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer
@@ -387,3 +408,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
 | 1.2 | 2026-10-31 | Uitwerking rekenmodel (H11.1-31), waardekeuzes H9.10-12, neveneffecten tellen altijd (H11.6 herzien na zes kadertoetsen); vastgesteld door de eigenaar |
 | 1.3 | 2026-10-31 | Beleidsscore als hoofdgetal: afstand van het huidige beleid tot het AI-voorstel; positie in Europa wordt context (H4.3, H9.13, H10). Aanleiding: vraag van de eigenaar na de eerste goedgekeurde kaders; vastgesteld door de eigenaar |
+| 1.4-concept | 2026-10-31 | Kostensubdoel meet maatschappelijke kosten; belastingen en toeslagen zijn overdrachten (4.4, H9.14). Terugvalregel verdeling, onder- en bovenkant (4.1). H11.32-37. Aanleiding: toetsronde 2 van zes kaders |

@@ -102,8 +102,11 @@ export interface DossierMaatregel {
   id: string;
   naam?: string;
   onderdeelHuidigBeleid: boolean;
-  // Netto budgettaire last in miljoen euro per jaar, inclusief eigen dekking. Positief = kost geld.
+  // Maatschappelijke kosten (methodiek 4.4) in miljoen euro per jaar: uitgaven plus verplichte private kosten,
+  // min besparingen. Belastingen, premies en toeslagen tellen niet (overdrachten). Positief = kost geld.
   kosten: Band;
+  // Effect op de overheidsbegroting, alleen voor dekking en begrotingsoverzicht; telt niet in de score.
+  budgettair?: Band;
   dekking?: { eigen: boolean; omschrijving?: string };
 }
 

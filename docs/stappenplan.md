@@ -87,6 +87,10 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 5. **Publicatielaag:** site leest goedgekeurde data uit `onderzoek/`; themapagina met drie lagen (methodiek H10); v0.1-proefpagina weg zodra Wonen gepubliceerd is; publiekstekst door de toetser (Opus).
 6. **Opschalen** per thema in de volgorde van methodiek H3.
 
+## Open vraag aan de eigenaar
+
+- **Vaststellen methodiek v1.4-concept:** kostensubdoel meet maatschappelijke kosten (belastingen, premies en toeslagen zijn overdrachten), terugvalregel bij ontbrekende verdelingsdata, onder- en bovenkant, H11.32-37. Na vaststelling: methodiekpagina bijwerken, en de kosten in `onderzoek/wonen/betaalbaarheid-huur/inventaris.json` opnieuw laten bepalen volgens 4.4 (twee velden: `kosten` en `budgettair`) vóór het blind scoren.
+
 ## Besluiten
 
 | Datum | Besluit |

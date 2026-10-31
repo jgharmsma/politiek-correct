@@ -59,7 +59,11 @@ Lees eerst, elke run:
 16. **Groepsindeling** (H11.29): geen groep boven 80%, de groepen waar het thema over gaat zichtbaar, kwetsbaarheid uit CBS-data; geen data betekent kwetsbaar plus kennislacune. Geen dubbele populatie binnen een subthema (H11.30).
 17. **Gefilterde cijferbronnen** (H11.31): een getal als citaat moet uit een URL komen die op land, jaar en eenheid filtert (Eurostat: `&geo=NL&time=2025&unit=...`). Het bronscript keurt anders af.
 18. **Toegang en symmetrie** (H11.21): meten de subdoelen alleen wie al gebruikmaakt, voeg een toegangssubdoel toe of een kennislacune. Zorg dat elke kant van de gebruikelijke politieke afweging in het subthema meetbaar is of als kennislacune benoemd.
-19. **Horizon voorbij de prognose** (H11.28): methode `prognose+trend`.
+19. **Horizon voorbij de prognose** (H11.28): methode `prognose+trend`. Wijkt de definitie van een prognose af, gebruik dan alleen de voorspelde verandering (H11.35, `prognose-verandering`); een officiële prognose mag buiten het gemeten bereik liggen.
+20. **Kosten zijn maatschappelijke kosten** (methodiek 4.4): uitgaven plus verplichte private kosten (eigen bijdragen, nalevingskosten), min besparingen. Belastingen, premies en toeslagen zijn overdrachten en tellen niet in `kosten`, wel in `budgettair` en in de groeps- en inkomenseffecten. Geef beide velden.
+21. **Geen verdelingsdata?** Zoek aantoonbaar (CBS, Eurostat, OESO, planbureaus) en noem in `kader.md` per kandidaatbron waarom die niet bruikbaar is. Dan geldt de terugvalregel (methodiek 4.1) met een kennislacune.
+22. **Onder- en bovenkant:** meet je alleen de onderkant van een uitkomst, voeg de bovenkant toe of een kennislacune.
+23. **Restgroep en overlap:** een restgroep alleen onder 5% (H11.32); overlappen twee meetellende subdoelen voor meer dan de helft, maak er één `context` (H11.33). Voorbehouden van de brononderhouder noem je en behandel je zo nodig als reeksbreuk (H11.36).
 
 ## Praktisch
 

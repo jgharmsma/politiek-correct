@@ -148,7 +148,8 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
       "herkomst": [{ "soort": "kabinet | partij | adviesorgaan | buitenland", "naam": "", "bron": {} }],
       "onderdeelHuidigBeleid": false,
       "kwadrant": { "markt-overheid": "markt | overheid | midden", "behoudend-vernieuwend": "behoudend | vernieuwend | midden" },
-      "kosten": { "mlnPerJaar": 0, "laag": 0, "hoog": 0, "bronnen": [{}] },
+      "kosten": { "mlnPerJaar": 0, "laag": 0, "hoog": 0, "toelichting": "", "bronnen": [{}] },
+      "budgettair": { "mlnPerJaar": 0, "laag": 0, "hoog": 0, "bronnen": [{}] },
       "dekking": { "omschrijving": "", "eigen": true }
     }
   ],
@@ -157,6 +158,8 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
   "betrokkenPartijen": [{ "naam": "", "positie": "" }]
 }
 ```
+
+`kosten` = maatschappelijke kosten (methodiek 4.4): extra overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). `budgettair` = effect op de overheidsbegroting (positief = kost de overheid geld), inclusief belastingopbrengsten; alleen voor dekking en begrotingsoverzicht.
 
 `pakketten` alleen als er meer dan 20 maatregelen zijn (methodiek 6.1).
 

@@ -14,7 +14,7 @@ import {
   Verdeling,
 } from "./types";
 
-/** Extra netto last per huishouden per jaar (euro) die 50 punten kost op het kosten-subdoel. */
+/** Extra maatschappelijke kosten per huishouden per jaar (euro) die 50 punten kosten op het kosten-subdoel (methodiek 4.4). */
 export const KOSTEN_EURO_PER_50_PUNTEN = 500;
 /** Grootteklassen voor indicatieve effecten, als deel van de schaal (P90 - P10). */
 export const INDICATIEF_KLASSE = { klein: 0.02, middel: 0.05, groot: 0.1 } as const;

@@ -1,67 +1,58 @@
 # Toetsrapport inventaris Wonen: betaalbaarheid huur
 
-Ronde: **2**. Toetser: pc-toetser. Datum: 2026-10-31.
+Ronde: **3**. Toetser: pc-toetser. Datum: 2026-10-31.
 Getoetst: `inventaris.json`, `inventaris.md` en `bronnen-inventaris.json`.
 Toetskader: `docs/methodiek.md` v1.4, inclusief hoofdstuk 11 punten 1 tot en met 39, `docs/bronarchitectuur.md`, `onderzoek/README.md` en de lessen in `.claude/agents/pc-onderzoeker.md`.
-Uitkomst bronscript (aangeleverd): 152 van 153 controles ok; URL-fout bij WON-525 (`bundesverfassungsgericht.de`, fetch failed).
+Uitkomst laatste bronscriptcontrole: 187 van 188 controles ok; alleen WON-525 gaf de bekende tijdelijke URL-fout. Een eerdere controle in dezelfde toetsrun gaf 188 van 188 ok. WON-525 is daarnaast rechtstreeks geopend en handmatig gecontroleerd.
 
-## Oordeel: **afgekeurd**
+## Oordeel: **goedgekeurd**
 
 | Subthema | Status | Reden |
 |---|---|---|
-| `betaalbaarheid-huur` | **afgekeurd** | Twee scorebare beleidslijnen mengen varianten en ramingen die niet bij dezelfde maatregel horen. Daarnaast is een onderdeel van het huidige beleid zonder omvang in het scorebare kabinetspakket opgenomen. |
+| `betaalbaarheid-huur` | **goedgekeurd** | De drie blokkerende punten uit ronde 2 zijn opgelost. De inventaris is breed, brongetrouw en voldoende concreet voor het neutrale sjabloon en de blinde scoring. |
 
-De herstelpunten uit ronde 1 zijn voor het grootste deel opgelost. De maatschappelijke kosten zijn nu consequent als overdracht, bekende resourcekosten of `null` behandeld, de drie conflicterende pakketten zijn hersteld en de toen genoemde onbepaalde maatregelen zijn geconcretiseerd of buiten de score geplaatst. De dekking blijft breed: 42 maatregelen, alle vier hoekkwadranten, tien pakketten, zes steelmans en alle 17 Kamerfracties.
+De dekking omvat 42 maatregelen, alle vier hoekkwadranten, tien samenhangende pakketten, zes steelmans en alle 17 Kamerfracties. Tegengestelde beleidslijnen zijn met dezelfde strengheid op instrument, omvang, budgettair effect en maatschappelijke kosten beschreven.
 
 ## Blokkerende punten
 
-1. **`inventaris.json`, `m-huurtoeslag-normhuur.omschrijving`, `kosten`, `budgettair` en pakket `p-marktconform-normhuur`: de maatregel en raming komen uit verschillende varianten.**
-   - WON-511, maatregel H12 van CPB/PBL, gebruikt geen lokale gemiddelde huur per woningtype en regio. H12 bepaalt een standaardhuur en inkomensafhankelijke eigen bijdrage op basis van huishoudenssamenstelling en inkomen. De vorm lijkt volgens de bron op de zorgtoeslag.
-   - Het lokale gemiddelde komt uit de buitenlandse beschrijving van Duitsland en Finland in dezelfde bron. Dat is een andere vormgeving.
-   - De budgetneutraliteit van 0 miljoen euro hoort bij de Nederlandse H12-variant, niet bij de samengestelde lokale variant in de inventaris. Ook de maatschappelijke kosten kunnen daarom niet zonder verdere bron op exact nul worden gezet.
-   - Dit schendt de bronregels en maakt de blinde scoring niet reproduceerbaar. Kies één concrete variant en gebruik alleen de bijbehorende raming, of zet de financiële velden op `null`.
+Geen.
 
-2. **`inventaris.json`, `m-marktconforme-huren.omschrijving`, `budgettair` en pakket `p-marktconform-normhuur`: de centrale raming hoort niet bij de vastgelegde uitvoering.**
-   - WON-511, maatregel H1, rekent met maximaal 3% reële huurstijging per jaar, een overgang van dertig jaar en een verhoogde verhuurderheffing die volledig wordt doorberekend. Daaruit komt de saldoverbetering van 0,8 miljard euro.
-   - De inventaris legt die uitvoering niet vast en combineert de maatregel in hetzelfde pakket met `m-huurverhoging-systematiek-gelijk`, maximaal driejaarsinflatie plus 0,5 procentpunt. Dat is een wezenlijk ander transitiepad. Bovendien bestaat de verhuurderheffing niet meer, zoals de inventaris zelf vermeldt.
-   - De centrale waarde van -800 miljoen euro kan daardoor niet aan het beschreven pakket worden toegerekend. Dit kan de marktgerichte beleidslijn ten onrechte budgettair gunstig laten lijken. Leg een concrete, samenhangende variant vast en raam die variant, of gebruik `null`.
+## Controle herstelpunten ronde 2
 
-3. **`inventaris.json`, `m-vermogenstoets-sociale-huur.omschrijving` en pakket `p-huidig-kabinet`: de omvang van scorebaar huidig beleid ontbreekt.**
-   - WON-504 bevestigt alleen dat vermogen bij toewijzing wordt getoetst en dat toewijzing kan worden geweigerd of tegen een hogere huur kan plaatsvinden. Vermogensgrenzen, huurverhoging en getroffen aantallen zijn nog niet vastgesteld.
-   - De maatregel staat toch in het scorebare kabinetspakket. Zonder grens of omvang kunnen scoringsruns verschillende maatregelen beoordelen, in strijd met methodiek 5.2.
-   - Laat het voornemen zichtbaar in de beschrijving van huidig beleid, maar buiten het scorebare pakket totdat een concrete variant bestaat, of leg met een bron één concrete variant vast.
-
-Dit is toetsronde 2 na herstelronde 1 en nog niet de laatste toegestane herstelronde. Daarom is de status `afgekeurd`, niet `niet-gepubliceerd`.
+1. **H12 normhuur: opgelost.** `m-huurtoeslag-normhuur` bevat nu uitsluitend de Nederlandse CPB/PBL-variant met standaardhuur, inkomensafhankelijke eigen bijdrage en de bijbehorende budgetneutrale raming. De buitenlandse lokale-huurvariant is expliciet uitgesloten.
+2. **H1 marktconforme huren: opgelost.** `m-marktconforme-huren` legt nu het doorgerekende pad vast: maximaal 3% reële huurstijging per jaar, uiterlijk na dertig jaar marktconform en uitvoering via een hogere verhuurderheffing die volledig wordt doorberekend. De raming van 0,8 miljard euro hoort bij deze variant. De afwijkende formule van driejaarsinflatie plus 0,5 procentpunt is uit het pakket verwijderd.
+3. **Vermogenstoets: opgelost.** `m-vermogenstoets-sociale-huur` bevat de twee grenzen van 118.714 en 237.428 euro, de hogere aanvangshuur tot het WWS-plafond en de sociale huurgrens van 932,93 euro, het bereik van circa 5.000 toewijzingen en de beoogde invoering. De nog niet vastgestelde jaarlijkse vermogenstoets en eigenwoningtoets zijn uitgesloten.
 
 ## Verbeterpunten, niet blokkerend
 
-1. **`m-woontoeslag` concreter afbakenen.** De beschrijving combineert de budgetneutrale IBO-variant met een optionele WOZ-grondslag uit CPB/PBL H15. Kies vóór het sjabloon één variant en de daarbij horende omvang.
-2. **Kabinetdatum onderbouwen.** De aantreeddatum 23 februari 2026 staat als feit in `inventaris.md`, terwijl de tekst zelf meldt dat hiervoor geen geopende primaire bron is gevonden. Voeg een bron toe of laat de datum weg.
-3. **Huurregister opnieuw peilen.** WON-503 noemt een besluit uiterlijk november 2026. Controleer vóór de scoringsruns of de kwalificatie als kandidaatbeleid op de dossierpeildatum nog klopt.
+1. Benoem vóór de scoring bij `m-vermogenstoets-sociale-huur` ook dat WON-528 voor uitzonderlijke gevallen boven 237.428 euro nog beperkte afwijkingsruimte overweegt. De centrale variant is scorebaar, maar deze onzekerheid hoort in de band en de kwetsbaarheidscheck.
+2. Controleer vóór de scoringsruns opnieuw of het aangekondigde besluit over het huurregister inmiddels is genomen. De peildatum van deze inventaris blijft 30 oktober 2026.
+3. Houd in het sjabloon zichtbaar dat de H1- en H12-ramingen uit 2016 parameters voor 2021 gebruiken en geen actuele gezamenlijke doorrekening voor 2030 vormen.
 
 ## Gecontroleerde claims
 
-Zelf opnieuw opgehaald op 2026-10-31: Rijksoverheid, CBS, Rijksfinanciën, Parlement.com, Tweede Kamer, Bundesverfassungsgericht, CPB/PBL en de American Economic Review.
+Zelf opnieuw opgehaald op 2026-10-31: Rijksoverheid, CBS, Rijksfinanciën, Parlement.com, Officiële bekendmakingen, Bundesverfassungsgericht, CPB/PBL en de American Economic Review.
 
 | # | Claim | Resultaat |
 |---|---|---|
-| 1 | Maximale huurverhoging 2026: sociaal 4,1%, middenhuur 6,1%, vrije sector 4,4% | Klopt in WON-506. Narekening klopt: 3,6 + 0,5 = 4,1; 5,1 + 1 = 6,1; min(3,4, 5,1) + 1 = 4,4. |
-| 2 | Gerealiseerde huurstijging juli 2026: totaal 4,4%, sociaal 4,3%, vrije sector 4,5% | Klopt in WON-507. |
-| 3 | Inkomensafhankelijke verhoging: 50 of 100 euro per maand, circa 8% en 177.000 huishoudens | Klopt in WON-504, met 2024 als populatiejaar. |
-| 4 | Vermogenstoets bij toewijzing, met mogelijke weigering of hogere huur | Klopt in WON-504, maar grenzen, bedragen en aantallen ontbreken. |
-| 5 | Objectsubsidie middenhuur: 100 miljoen euro per jaar in 2029-2033 | Klopt in WON-503 en is terecht ook als maatschappelijke kosten opgenomen. |
-| 6 | Overdrachtsbelasting investeerders van 8% naar 7% per 2027 | Klopt in WON-503. De afgeleide 140 miljoen euro is rekenkundig plausibel: 302 / 2,4 = 126 en 490 / 3,4 = 144 miljoen per procentpunt, maar blijft onzeker door verschillende jaren en grondslagen. |
-| 7 | Aftrek specifieke zorgkosten huurtoeslag: 65 miljoen euro besparing per jaar vanaf 2028 | Klopt in tabel 2 van WON-503. De instrumentvorm blijft ongespecificeerd en staat terecht buiten de score. |
-| 8 | Circa 1,6 miljoen huishoudens ontvangen huurtoeslag | Klopt in WON-503. |
-| 9 | Huurregister: besluit uiterlijk november 2026, implementatie 2027-2030 | Klopt in WON-503. |
-| 10 | Borging middenhuur voor corporaties mogelijk vanaf 2028 | Klopt in WON-503. |
-| 11 | De Tweede Kamer heeft 17 fracties en de vermelde zetelaantallen | Klopt in WON-512. |
-| 12 | San Francisco: 15% minder huuraanbod bij getroffen verhuurders en 20% minder mobiliteit | Klopt in WON-524. De bron noemt ook minder verdringing van zittende huurders. |
-| 13 | WON-525: Berlijn kende een huurstop op de huur van 18 juni 2019 | Klopt. De opgegeven URL opende bij de handmatige controle en bevat het citaat letterlijk. De bron meldt ook dat het Bundesverfassungsgericht de regeling wegens ontbrekende deelstaatbevoegdheid nietig verklaarde. De bronscriptfout lijkt daarom een tijdelijke fetchfout. |
-| 14 | CPB/PBL H12 is budgetneutraal | Klopt voor de in WON-511 beschreven standaardhuurvariant, niet voor de lokale variant in de inventaris. |
-| 15 | CPB/PBL H1 levert 0,8 miljard euro saldoverbetering op | Klopt voor de doorrekening uit 2016 met 3% reële huurstijging, dertig jaar en verhuurderheffing, niet voor het huidige beschreven pakket. |
-| 16 | SEO noemt middenhuurregulering de overheidsmaatregel met de sterkste negatieve invloed op het investeringsklimaat | Klopt in WON-526. De bron vermeldt tegelijk dat minder regulering de betaalbaarheid voor gereguleerde huurders verslechtert. |
+| 1 | Kabinet-Jetten trad aan op 23 februari 2026 | Klopt in WON-529. Het benoemingsbesluit geldt met ingang van die datum. |
+| 2 | Maximale huurverhoging 2026: sociaal 4,1%, middenhuur 6,1%, vrije sector 4,4% | Klopt in WON-506. De berekeningen 3,6 + 0,5, 5,1 + 1 en min(3,4, 5,1) + 1 kloppen. |
+| 3 | Gerealiseerde huurstijging juli 2026: totaal 4,4%, sociaal 4,3%, vrije sector 4,5% | Klopt in WON-507. |
+| 4 | Inkomensafhankelijke verhoging: 50 of 100 euro per maand, circa 8% en 177.000 huishoudens | Klopt in WON-504, met 2024 als populatiejaar. |
+| 5 | Lage en hoge grens vermogenstoets: 118.714 en 237.428 euro | Klopt in WON-528. De hoge grens is tweemaal de lage grens. |
+| 6 | Tussen de grenzen geldt een hogere aanvangshuur tot het WWS-maximum en maximaal 932,93 euro | Klopt in WON-528. |
+| 7 | Circa 5.000 toewijzingen lagen in 2023 boven de lage grens, waarvan minder dan 2.000 boven de hoge grens | Klopt in WON-528. |
+| 8 | Objectsubsidie middenhuur: 100 miljoen euro per jaar in 2029-2033 | Klopt in WON-503 en is terecht als maatschappelijke kosten opgenomen. |
+| 9 | Overdrachtsbelasting voor investeerders daalt van 8% naar 7% per 2027 | Klopt in WON-503. |
+| 10 | Huurregister: besluit uiterlijk november 2026, implementatie 2027-2030 | Klopt in WON-503. |
+| 11 | Borging middenhuur voor corporaties wordt mogelijk vanaf 2028 | Klopt in WON-503. |
+| 12 | De Tweede Kamer heeft 17 fracties met de vermelde zetelaantallen | Klopt in WON-512. |
+| 13 | San Francisco: 15% minder huuraanbod bij getroffen verhuurders en 20% minder mobiliteit | Klopt in WON-524. De bron noemt ook minder verdringing van zittende huurders. |
+| 14 | Berlijn kende een huurstop op de huur van 18 juni 2019 | Klopt in WON-525. De URL opende rechtstreeks; de regeling werd wegens ontbrekende deelstaatbevoegdheid nietig verklaard. |
+| 15 | De verhuurderheffing is per 1 januari 2023 afgeschaft | Klopt in WON-527. |
+| 16 | CPB/PBL H12 gebruikt standaardhuren van 5.600 en 7.000 euro per jaar en is budgetneutraal | Klopt in WON-511. Ook de normhuurformules met factor 0,375 zijn bevestigd. |
+| 17 | CPB/PBL H1 gebruikt 3% reële huurstijging, dertig jaar en een volledig doorberekende verhuurderheffing | Klopt in WON-511. De ex-ante opbrengst in 2021 is 0,8 miljard euro. |
 
 ## Verslag aan de hoofdagent
 
-`betaalbaarheid-huur`: afgekeurd in ronde 2. De ronde-1-herstelpunten zijn grotendeels opgelost en WON-525 is handmatig bevestigd, maar de normhuur- en marktconforme-hurenvarianten gebruiken ramingen van anders vormgegeven maatregelen. Ook is de onbepaalde vermogenstoets nog scorebaar huidig beleid; deze drie punten kunnen de pakketvergelijking materieel beïnvloeden.
+`betaalbaarheid-huur`: goedgekeurd in ronde 3. Alle blokkers uit ronde 2 zijn opgelost; er zijn geen resterende punten die de methodiek schenden of de pakketvergelijking eenzijdig maken.

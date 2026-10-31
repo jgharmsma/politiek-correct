@@ -75,6 +75,9 @@ export interface Effect {
   klasse?: "klein" | "middel" | "groot";
   richting?: "positief" | "negatief";
   afleiding?: Afleiding;
+  // v1.6 (5.3): een parameter volgt niet letterlijk uit de bron maar is een benoemde aanname.
+  // De berekening telt mee; voor het bewijslabel geldt het effect als indicatief.
+  aanname?: boolean;
 }
 
 export interface ScoringMaatregel {
@@ -107,6 +110,8 @@ export interface DossierMaatregel {
   kosten: Band;
   // Effect op de overheidsbegroting, alleen voor dekking en begrotingsoverzicht; telt niet in de score.
   budgettair?: Band;
+  // v1.6 (4.4): herkomst van de kostenband. Bij "onbekend" blijft de maatregel in de stand van het huidige beleid (H11.46).
+  kostenStatus?: "bron" | "geschat" | "onbekend";
   dekking?: { eigen: boolean; omschrijving?: string };
 }
 

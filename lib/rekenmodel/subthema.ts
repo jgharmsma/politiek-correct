@@ -259,14 +259,30 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const kostenPerHh = (i: number, set: string[]) =>
     ((totaalKosten(i, set) - totaalKosten(i, huidigLijst)) * 1e6) / kader.huishoudens.aantal;
 
+  // H11.45 (v1.6): overlap geldt ook voor neveneffecten. Per paar de hoogste overlapfactor over de subdoelen;
+  // bij gelijk teken telt het kleinste neveneffect voor die factor niet mee.
+  const paarOverlap = new Map<string, number>();
+  for (const [k, f] of overlap) {
+    const paar = k.slice(0, k.lastIndexOf("|"));
+    paarOverlap.set(paar, Math.max(paarOverlap.get(paar) ?? 0, f));
+  }
+  function nevenSom(i: number, set: string[]): number {
+    const w = set.map((id) => neven.get(id)! * nevenU[i][idx.get(id)!]);
+    let som = w.reduce((a, b) => a + b, 0);
+    for (let a = 0; a < set.length; a++)
+      for (let b = a + 1; b < set.length; b++) {
+        const f = paarOverlap.get(sleutel(set[a], set[b]));
+        if (f && w[a] * w[b] > 0) som -= f * (Math.abs(w[a]) < Math.abs(w[b]) ? w[a] : w[b]);
+      }
+    return som;
+  }
+  const nevenHuidig = Array.from({ length: N }, (_, i) => nevenSom(i, huidigLijst));
+
   function pakketwaarde(i: number, set: string[]): number {
     const scores = subdoelScores(i, set, false);
     if (heeftKosten) scores.push(50 - (kostenPerHh(i, set) / KOSTEN_EURO_PER_50_PUNTEN) * 50);
     const gem = scores.reduce((a, b) => a + b, 0) / scores.length;
-    let nevenTerm = 0;
-    for (const id of set) if (!huidig.has(id)) nevenTerm += neven.get(id)! * nevenU[i][idx.get(id)!];
-    for (const id of huidigLijst) if (!set.includes(id)) nevenTerm -= neven.get(id)! * nevenU[i][idx.get(id)!];
-    return gem + nevenTerm;
+    return gem + nevenSom(i, set) - nevenHuidig[i];
   }
 
   function groepsVerschil(set: string[]): { groep: string; netto: number }[] {
@@ -285,6 +301,17 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   else {
     if (!dossier.pakketten?.length) throw new Error(`Meer dan ${VOLLEDIG_ZOEKEN_MAX} maatregelen zonder vooraf samengestelde pakketten`);
     kandidaten = [huidigLijst, ...dossier.pakketten.map((p) => p.maatregelIds)];
+  }
+  // H11.46 (v1.6): maatregelen met onbekende kosten blijven in elk pakket in de stand van het huidige beleid.
+  const kostenOnbekend = new Set(dossier.maatregelen.filter((m) => m.kostenStatus === "onbekend").map((m) => m.id));
+  if (kostenOnbekend.size) {
+    const vast = (set: string[]) => [
+      ...set.filter((id) => !kostenOnbekend.has(id)),
+      ...huidigLijst.filter((id) => kostenOnbekend.has(id)),
+    ];
+    const uniek = new Map(kandidaten.map(vast).map((k) => [[...k].sort().join("|"), k]));
+    kandidaten = [...uniek.values()];
+    waarschuwingen.push(`Kosten onbekend, stand vast op huidig beleid: ${[...kostenOnbekend].join(", ")}.`);
   }
   const uitgesloten: { maatregelIds: string[]; reden: string }[] = [];
   function redenVan(set: string[]): string | null {
@@ -339,6 +366,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       let verbeterd = false;
       const vertrek = beste;
       for (const id of ids) {
+        if (kostenOnbekend.has(id)) continue;
         const set = vertrek.includes(id) ? vertrek.filter((x) => x !== id) : [...vertrek, id];
         const k = [...set].sort().join("|");
         if (gezien.has(k)) continue;
@@ -380,7 +408,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       if (bekeken.has(m.id))
         for (const e of m.effecten) {
           effectenTotaal++;
-          if (e.soort !== "indicatief") gekwantificeerd++;
+          if (e.soort !== "indicatief" && !e.aanname) gekwantificeerd++;
         }
   const aandeelBewijs = effectenTotaal ? gekwantificeerd / effectenTotaal : 0;
 

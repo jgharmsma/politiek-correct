@@ -148,7 +148,7 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
       "herkomst": [{ "soort": "kabinet | partij | adviesorgaan | buitenland", "naam": "", "bron": {} }],
       "onderdeelHuidigBeleid": false,
       "kwadrant": { "markt-overheid": "markt | overheid | midden", "behoudend-vernieuwend": "behoudend | vernieuwend | midden" },
-      "kosten": { "mlnPerJaar": 0, "laag": 0, "hoog": 0, "toelichting": "", "bronnen": [{}] },
+      "kosten": { "mlnPerJaar": 0, "laag": 0, "hoog": 0, "kostenStatus": "bron | geschat | onbekend", "toelichting": "", "bronnen": [{}] },
       "budgettair": { "mlnPerJaar": 0, "laag": 0, "hoog": 0, "bronnen": [{}] },
       "dekking": { "omschrijving": "", "eigen": true }
     }
@@ -220,7 +220,7 @@ Geen herkomst, geen `onderdeelHuidigBeleid`, geen partijtaal.
 }
 ```
 
-Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid van de indicator; bij `afgeleid` ook `afleiding`. Formules mogen alleen getallen, namen uit `variabelen`, `+ - * /` en haakjes bevatten; het rekenmodel rekent ze uit en gebruikt `laag`/`hoog` van de variabelen voor de bandbreedte. De ingevulde `2030`/`2035`-waarden zijn dan alleen ter controle. Bij `indicatief` alleen `klasse` en `richting`. Checks en neveneffecten gebruiken de schaal -2 tot +2.
+Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid van de indicator; bij `afgeleid` ook `afleiding`. Formules mogen alleen getallen, namen uit `variabelen`, `+ - * /` en haakjes bevatten; het rekenmodel rekent ze uit en gebruikt `laag`/`hoog` van de variabelen voor de bandbreedte. De ingevulde `2030`/`2035`-waarden zijn dan alleen ter controle. Bij `indicatief` alleen `klasse` en `richting`. Checks en neveneffecten gebruiken de schaal -2 tot +2. Volgt een parameter niet letterlijk uit de bron, zet dan `"aanname": true` op het effect (methodiek 5.3, v1.6). Kosten: `kostenStatus` volgens methodiek 4.4 (v1.6); bij `geschat` een redenering en een band van hoogstens de helft tot minstens het dubbele.
 
 ## dossier.json (hoofdagent)
 

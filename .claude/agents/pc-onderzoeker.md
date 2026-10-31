@@ -65,6 +65,10 @@ Lees eerst, elke run:
 21. **Geen verdelingsdata?** Zoek aantoonbaar (CBS, Eurostat, OESO, planbureaus) en noem in `kader.md` per kandidaatbron waarom die niet bruikbaar is. Dan geldt de terugvalregel (methodiek 4.1) met een kennislacune.
 22. **Onder- en bovenkant:** meet je alleen de onderkant van een uitkomst, voeg de bovenkant toe of een kennislacune.
 23. **Restgroep en overlap:** een restgroep alleen onder 5% (H11.32); overlappen twee meetellende subdoelen voor meer dan de helft, maak er één `context` (H11.33). Voorbehouden van de brononderhouder noem je en behandel je zo nodig als reeksbreuk (H11.36).
+24. **Kosten zoeken, dan schatten (v1.6, 4.4):** nul alleen als de maatregel aantoonbaar niets kost. Geen raming gevonden na gericht zoeken (planbureau, IBO, uitvoeringstoets, evaluatie, vergelijkbare maatregel)? Maak een realistische schatting met redenering en ruime band (laag hoogstens de helft, hoog minstens het dubbele) en zet `kostenStatus: "geschat"`. Alleen als zelfs de orde van grootte niet te schatten is: `kostenStatus: "onbekend"`. Met bron: `kostenStatus: "bron"`.
+25. **Aanname benoemen (v1.6, 5.3):** volgt een parameter in een afleiding niet letterlijk uit de bron, zet dan `aanname: true` op het effect en leg in de toelichting uit waarom deze waarde redelijk is, met ruime band. Presenteer een aanname nooit als bronwaarde. Een eerlijke aanname is beter dan een effect weglaten.
+26. **Percentages omkeren:** een daling van p% terugdraaien is een stijging van p/(1-p), niet p.
+27. **Maatregelen die elkaar overbodig maken** (de ene maakt de andere overbodig): leg ze vast als `conflicteertMet`; anders `overlapMet` met factor, ook voor gedeelde neveneffecten (H11.45).
 
 ## Praktisch
 

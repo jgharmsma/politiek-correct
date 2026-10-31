@@ -308,3 +308,43 @@ test("gevoeligheidsanalyse draait varianten en meldt robuustheid", () => {
   assert.ok(r.controle && r.controle.voorzichtig > 0);
   assert.equal(r.bewijs.label, "sterk");
 });
+
+test("v1.6: een maatregel met onbekende kosten blijft in de stand van het huidige beleid", () => {
+  const maatregelen: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis, kostenStatus: "onbekend" },
+  ];
+  const r = berekenSubthema(kader, dossier(maatregelen, [maatregel("a", 0), maatregel("b", 10)]), opties);
+  assert.deepEqual(r.voorstel.toegevoegd, []);
+  const geschat = maatregelen.map((m) => (m.id === "b" ? { ...m, kostenStatus: "geschat" as const } : m));
+  assert.deepEqual(berekenSubthema(kader, dossier(geschat, [maatregel("a", 0), maatregel("b", 10)]), opties).voorstel.toegevoegd, ["b"]);
+});
+
+test("v1.6: een afgeleid effect op een aanname telt voor het bewijslabel als indicatief", () => {
+  const b = maatregel("b", 10);
+  b.effecten = b.effecten.map((e) => ({ ...e, aanname: true }));
+  const r = berekenSubthema(kader, dossier([{ id: "b", onderdeelHuidigBeleid: false, kosten: gratis }], [b]), opties);
+  assert.deepEqual(r.voorstel.toegevoegd, ["b"]);
+  assert.equal(r.bewijs.label, "zwak");
+});
+
+test("v1.6: overlap geldt ook voor neveneffecten", () => {
+  const maatregelen: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: false, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const neven = { neveneffecten: [{ uitkomstdoel: "D5", score: 2 }] };
+  const los = [maatregel("a", 0, neven), maatregel("b", 0, neven)];
+  const metOverlap = [
+    maatregel("a", 0, { ...neven, overlapMet: [{ maatregel: "b", subdoel: "aanbod", factor: 1 }] }),
+    maatregel("b", 0, neven),
+  ];
+  const r1 = berekenSubthema(kader, dossier(maatregelen, los), opties);
+  const r2 = berekenSubthema(kader, dossier(maatregelen, metOverlap), opties);
+  // Wat b toevoegt bovenop a, moet met volledige overlap veel kleiner zijn dan zonder overlap.
+  const extra = (r: typeof r1) => {
+    const v = (ids: string[]) => r.kandidaten.find((k) => k.maatregelIds.join() === ids.join())!.verwacht;
+    return v(["a", "b"]) - v(["a"]);
+  };
+  assert.ok(extra(r2) < extra(r1) / 2);
+});

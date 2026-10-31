@@ -61,7 +61,7 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
   {
     titel: "Verschillende makers",
     tekst:
-      "Het onderzoek wordt gedaan door een AI van xAI, de controle door een AI van Anthropic. Zo is de kans kleiner dat ze dezelfde fouten maken.",
+      "Het onderzoek wordt gedaan door een AI van xAI, de controle door een AI van OpenAI, en de regie door een AI van Anthropic. Zo is de kans kleiner dat ze dezelfde fouten maken.",
   },
   {
     titel: "Bronnen worden in code nagelopen",

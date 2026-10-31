@@ -39,7 +39,7 @@ const ROLLEN: Rol[] = [
   {
     naam: "Toetser",
     wie: "AI",
-    model: "Claude Sonnet en Opus (Anthropic)",
+    model: "GPT-5.6 Sol (OpenAI)",
     doet:
       "Controleert het werk van de onderzoeker en de teksten op deze site: kloppen de bronnen, ontbreken er opties of groepen, en wordt elke politieke kant even streng beoordeeld? Keurt goed of af.",
   },
@@ -106,7 +106,7 @@ const STAPPEN: { titel: string; tekst: string }[] = [
 
 const BEPERKINGEN: string[] = [
   "Een AI-model kan een voorkeur hebben die het uit zijn trainingsdata heeft overgenomen. Blind beoordelen, meerdere rondes, de omgekeerde-bewoordingstoets en controles in code verkleinen dat risico, maar nemen het niet volledig weg.",
-  "Onderzoeker (xAI) en toetser (Anthropic) komen van verschillende makers, zodat ze minder snel dezelfde fouten maken. De hoofdagent en de toetser komen wel van dezelfde maker. Daarom wegen de controles in code zwaarder dan het oordeel van de toetser.",
+  "Hoofdagent (Anthropic), onderzoeker (xAI) en toetser (OpenAI) komen van drie verschillende makers, zodat ze minder snel dezelfde fouten maken. De eerste toetsrondes zijn nog door Claude gedaan; welk model elke toets deed, staat in het dossier. De controles in code wegen het zwaarst.",
   "Valt het onderzoeksmodel tijdelijk uit, dan neemt een ander model het werk over. Welk model elk stuk onderzoek heeft gedaan, staat in het dossier.",
   "Effecten van beleid in de toekomst zijn schattingen. Elke score heeft daarom een marge. Is het verschil kleiner dan de marge, dan staat er dat het verschil niet aantoonbaar is.",
   "Sommige keuzes zijn niet neutraal te maken, bijvoorbeeld dat elke persoon even zwaar telt. Die keuzes staan allemaal benoemd in de methodiek.",

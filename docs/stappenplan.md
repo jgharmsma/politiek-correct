@@ -1,6 +1,6 @@
 # Stappenplan en overdracht
 
-Laatst bijgewerkt: 2026-10-31 (middag). Dit document is het startpunt voor elke nieuwe sessie: wat het project is, wat er gedaan is, wat er loopt en wat de volgende stap is. Werk het bij aan het eind van elke sessie.
+Laatst bijgewerkt: 2026-10-31 (eind middag). Dit document is het startpunt voor elke nieuwe sessie: wat het project is, wat er gedaan is, wat er loopt en wat de volgende stap is. Werk het bij aan het eind van elke sessie.
 
 ## In het kort
 
@@ -10,7 +10,7 @@ PolitiekCorrect laat zien hoe een AI zonder achterban tot het best verdedigbare 
 |---|---|---|
 | Hoofdagent | Claude (Opus) in een sessie in deze map | regie, rekenmodel, site, samenvoegen |
 | Onderzoeker | Harvey, Grok 4.7, via de Specialist Runner | `.claude/agents/pc-onderzoeker.md` |
-| Toetser | Claude-subagent: Sonnet voor kaders, Opus voor inventarissen, dossiers en publiekstekst | `.claude/agents/pc-toetser.md` |
+| Toetser | GPT-5.6 Sol (OpenAI) via Cursor als runner-taak (zie `AGENTS.md`); Claude-subagent alleen als reserve | `.claude/agents/pc-toetser.md` |
 | Bronscript | code | `npm run bronnencheck -- <thema> [bestand]` |
 | Rekenmodel | code | `lib/rekenmodel/`, `npm test`, `npm run reken -- <thema>` |
 
@@ -52,19 +52,21 @@ PolitiekCorrect laat zien hoe een AI zonder achterban tot het best verdedigbare 
 
 ## Wat er nu loopt
 
-Controleer altijd eerst: `scripts/runner.sh status`.
+Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `onderzoek/runner/2026-10-31-ronde.jsonl` (log: `onderzoek/runner/doorstuur.log`).
 
-| Thema | Wat | Runner-taak | Daarna |
+| Thema | Stand | Lopende taak | Daarna |
 |---|---|---|---|
-| Wonen | **pilot betaalbaarheid-huur goedgekeurd** (ronde 3); andere vier subthema's niet gepubliceerd in kaderversie 1 | kaderversie 2: task_73bbd0707b | kaderversie 2 voor de pilot loopt: toegangsindicator en groep particuliere verhuurders (zie Volgende stappen) |
-| Bestaanszekerheid | **goedgekeurd** (ronde 2): minimuminkomen-armoede, schulden, aow-ouderen; toeslagen en arbeidsongeschiktheid nog concept | task_594879d66d | score Nu: 92, 97, 77; volgende: inventaris per goedgekeurd subthema |
-| Economie | ronde 2: **belastingstelsel-lastendruk goedgekeurd**; arbeidsmarkt-flexwerk afgekeurd (H11.30 dubbele populatie, restgroep kwetsbaar) | task_66e112b19d | herstelronde 2 (laatste) |
-| Zorg | ronde 2: **toegankelijkheid-wachttijden en kosten-eigen-risico goedgekeurd**; ggz, ouderenzorg, preventie concept | task_dc0b012de4 | volgende: inventaris per goedgekeurd subthema |
-| Onderwijs | ronde 2: geen blokkerende punten, maar geen subthema goedkeurbaar: geen meetellende verdelingsindicator (structureel punt S1) | task_208542b8da | eerst methodiekbesluit S1, dan gericht data zoeken |
-| Klimaat en energie | ronde 2: **energierekening goedgekeurd**; co2-reductie en energietransitie afgekeurd (geen verdelingsdata) | task_be99804ec6 | eerst methodiekbesluit (terugvalregel verdeling), dan herstelronde 2 |
-| Landbouw en natuur | herstelronde 1 van 2 | task_de7559b144 | idem |
+| Wonen (pilot betaalbaarheid-huur) | kaderversie 2 klaar (toegangssubdoel `toegang-huurwoning` gevonden), bronscript 104/104; kosten in inventaris herzien volgens v1.4, bronscript 142/142 | toets kader v2 en toets inventaris (GPT) | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
+| Bestaanszekerheid | **goedgekeurd**: minimuminkomen-armoede, schulden, aow-ouderen | geen | inventaris per goedgekeurd subthema |
+| Zorg | **goedgekeurd**: toegankelijkheid-wachttijden, kosten-eigen-risico | geen | inventaris per goedgekeurd subthema |
+| Economie | **goedgekeurd**: belastingstelsel-lastendruk; arbeidsmarkt afgekeurd | herstelronde 2 (laatste, Harvey) | toets ronde 3 |
+| Klimaat en energie | **goedgekeurd**: energierekening; co2 en energietransitie afgekeurd | herstelronde 2 met terugvalregel (Harvey) | toets ronde 3 |
+| Onderwijs | geen blokkerende punten, nog niets goedkeurbaar | herstelronde 2 met terugvalregel (Harvey) | toets ronde 3 |
+| Landbouw en natuur | herstelronde 1 klaar, bronscript 47/47 | toets ronde 2 (GPT) | |
+| Jeugd en gezin | kader v1.1 samengevoegd | aanpassing aan v1.4 (Harvey, telt niet als herstelronde) | toets ronde 1 |
+| Overige zes thema's | nog niet gestart | | starten zodra de hertoetsen goed zijn; opdrachten in `onderzoek/runner/later-zeven-kaders-v1.1.jsonl` eerst bijwerken naar v1.4 en Jeugd eruit |
 
-Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doorstuur.log`). Moet je later een wachtrij opnieuw indienen: `scripts/runner.sh doorstuur <bestand>` op de achtergrond; die lus stopt als de sessie stopt.
+**Na elke taak:** branch samenvoegen (alleen `onderzoek/<thema>/`), bronscript, en bij een onderzoekstaak de toets als runner-taak met GPT (zie de toets-regels in de wachtrij hierboven als voorbeeld). Toetsrapporten van GPT komen als commit op de taakbranch mee.
 
 ## Werkwijze per stap
 
@@ -96,6 +98,7 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 | 2026-10-31 | Toetser: Sonnet voor kaders, Opus voor inventarissen, dossiers en publiekstekst |
 | 2026-10-31 | Methodiek v1.2 vastgesteld (H11.1-31, waardekeuzes H9.10-12) |
 | 2026-10-31 | Nieuwe kaders pas starten na hertoets van de eerste zes |
+| 2026-10-31 | Toetser wordt GPT-5.6 Sol via Cursor (runner), wegens weinig Claude-tokens; levert een derde modelfamilie |
 | 2026-10-31 | Methodiek v1.4 vastgesteld: kostensubdoel meet maatschappelijke kosten (belastingen, premies en toeslagen zijn overdrachten), terugvalregel bij ontbrekende verdelingsdata, H11.32-37 |
 | 2026-10-31 | Methodiek v1.3 vastgesteld: hoofdgetal is de beleidsscore (afstand van huidig beleid tot het AI-voorstel); positie in Europa is context |
 

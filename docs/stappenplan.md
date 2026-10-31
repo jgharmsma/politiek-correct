@@ -56,7 +56,7 @@ Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `o
 
 | Thema | Stand | Lopende taak | Daarna |
 |---|---|---|---|
-| Wonen (pilot betaalbaarheid-huur) | **pilot eerste keer doorgerekend** (dossier.json, resultaat.json, concept): beleidsscore 100, verschil niet aantoonbaar, niet robuust. Oorzaken: alle effecten indicatief, toegangssubdoel zonder schaal of waarde, 12 van 40 maatregelen zonder kosten, spiegelrun wijkt af in 3 van 8 cellen. Zie 'Pilotevaluatie' hieronder | blind scoren: 3 runs + spiegel door Harvey in de blinde repo `/data/jgharmsma/projects/politiek-correct-blind` (`onderzoek/runner/2026-10-31-pilot-blind-scoren.jsonl`) | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
+| Wonen | **kaderversie 3 goedgekeurd**: betaalbaarheid-huur (pilot; toegang = kennislacune) en woningbouw-aanbod (nieuwe versie); drie andere subthema's niet gepubliceerd | toets inventaris pilot v2 ronde 2 (Codex) | bij goedkeuring: sjabloon opnieuw (Codex), blinde repo bijwerken, 3 runs + spiegel; daarna inventaris voor woningbouw-aanbod |
 | Bestaanszekerheid | **goedgekeurd**: minimuminkomen-armoede, schulden, aow-ouderen | geen | inventaris per goedgekeurd subthema |
 | Zorg | **goedgekeurd**: toegankelijkheid-wachttijden, kosten-eigen-risico | geen | inventaris per goedgekeurd subthema |
 | Economie | belastingstelsel-lastendruk goedgekeurd; herstelronde 2 klaar | toets ronde 3, laatste (GPT) | |

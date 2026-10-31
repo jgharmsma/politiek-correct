@@ -59,9 +59,9 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 | Wonen | **pilot betaalbaarheid-huur goedgekeurd** (ronde 3); andere vier subthema's niet gepubliceerd in kaderversie 1 | kaderversie 2: task_73bbd0707b | kaderversie 2 voor de pilot loopt: toegangsindicator en groep particuliere verhuurders (zie Volgende stappen) |
 | Bestaanszekerheid | **goedgekeurd** (ronde 2): minimuminkomen-armoede, schulden, aow-ouderen; toeslagen en arbeidsongeschiktheid nog concept | task_594879d66d | score Nu: 92, 97, 77; volgende: inventaris per goedgekeurd subthema |
 | Economie | ronde 2: **belastingstelsel-lastendruk goedgekeurd**; arbeidsmarkt-flexwerk afgekeurd (H11.30 dubbele populatie, restgroep kwetsbaar) | task_66e112b19d | herstelronde 2 (laatste) |
-| Zorg | herstelronde 1 klaar en samengevoegd, bronscript 76/76 | task_dc0b012de4 | toetsronde 2 loopt |
+| Zorg | ronde 2: **toegankelijkheid-wachttijden en kosten-eigen-risico goedgekeurd**; ggz, ouderenzorg, preventie concept | task_dc0b012de4 | volgende: inventaris per goedgekeurd subthema |
 | Onderwijs | ronde 2: geen blokkerende punten, maar geen subthema goedkeurbaar: geen meetellende verdelingsindicator (structureel punt S1) | task_208542b8da | eerst methodiekbesluit S1, dan gericht data zoeken |
-| Klimaat en energie | herstelronde 1 klaar en samengevoegd, bronscript 54/54 | task_be99804ec6 | toetsronde 2 loopt |
+| Klimaat en energie | ronde 2: **energierekening goedgekeurd**; co2-reductie en energietransitie afgekeurd (geen verdelingsdata) | task_be99804ec6 | eerst methodiekbesluit (terugvalregel verdeling), dan herstelronde 2 |
 | Landbouw en natuur | herstelronde 1 van 2 | task_de7559b144 | idem |
 
 Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doorstuur.log`). Moet je later een wachtrij opnieuw indienen: `scripts/runner.sh doorstuur <bestand>` op de achtergrond; die lus stopt als de sessie stopt.

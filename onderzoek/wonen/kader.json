@@ -1,7 +1,7 @@
 {
   "thema": "wonen",
-  "versie": 2,
-  "status": "goedgekeurd",
+  "versie": 3,
+  "status": "concept",
   "peildatum": "2026-10-30",
   "huishoudens": {
     "aantal": 8474674,
@@ -245,7 +245,7 @@
     {
       "id": "betaalbaarheid-huur",
       "naam": "Betaalbaarheid huur",
-      "status": "goedgekeurd",
+      "status": "concept",
       "tellingMeetellend": {
         "regel": "methodiek 4.1 en H11.38",
         "meetellend": [
@@ -259,7 +259,7 @@
           },
           {
             "id": "toegang-huurwoning",
-            "reden": "schaal null, telt niet mee (H11.22)"
+            "reden": "rol context en schaal null (kaderversie 3). Geen indicator die toegang tot een huurwoning meet en aan H11.22 en H11.26 voldoet."
           },
           {
             "id": "netto-budgettaire-last",
@@ -270,7 +270,7 @@
             "reden": "context, telt niet mee voor de grens van 2 tot 5 (H11.14 en H11.38)"
           }
         ],
-        "toelichting": "Zes subdoelen in de lijst. Twee tellen mee in de score. Dat ligt binnen 2 tot 5. H11.38 heft het eerdere punt over het aantal subdoelen op: het kostensubdoel en context-indicatoren tellen daarvoor niet mee. toegang-huurwoning telt niet mee omdat de schaal null is."
+        "toelichting": "Zes subdoelen in de lijst. Twee tellen mee in de score. Dat ligt binnen 2 tot 5. H11.38: het kostensubdoel en context-indicatoren tellen daarvoor niet mee. toegang-huurwoning is in kaderversie 3 context en heeft geen schaal, dus telt niet mee."
       },
       "subdoelen": [
         {
@@ -350,7 +350,7 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Omvat ook eigenaren met een laag inkomen. 68,6% van de personen onder 60% van de mediaan in NL is huurder (WON-037, tenure=RENT, rskpovth=B_60, 2025). Die grens van 60% mediaan is niet het eerste inkomenskwintiel uit H11.18 (KL-WON-020). Scoringsruns mogen het groepseffect 'laag' niet gelijkstellen aan de populatie van deze indicator. Geen politiek doel voor deze indicator gevonden. H11.20: dit subdoel meet woonlasten van mensen die al een woning hebben, niet de toegang van woningzoekenden. Daarom staat D4 hier niet op. H11.6 (v1.2): dat label sluit toegang niet uit. De scorer scoort op D4 alleen het deel dat niet al via een meetellend subdoel is gemeten. toegang-huurwoning heeft geen schaal en telt niet mee, dus dat deel is nog niet via een subdoel gemeten. H11.23: de onbegrensde trend (22,8 in 2030 en 15,8 in 2035) ligt onder de laagste gemeten waarde 27,9 (2024). Het midden is 27,9. De band blijft de onbegrensde trend maal 1,5 tot geen verandering, binnen 0-100. Het midden 27,9 ligt tussen P10 (16,30) en P90 (44,76). De onderkant van de band (8,7 in 2035) ligt onder P10. H11.15: de getoonde score is begrensd, de pakketkeuze niet. H11.33: dit subdoel blijft meetellen. De overlap met overbelasting-huur-gereduceerd is groter dan de helft van de kleinste populatie; dat subdoel is daarom context. Deze indicator blijft de verdelingsindicator (methodiek 4.1).",
+          "toelichting": "Omvat ook eigenaren met een laag inkomen. 68,6% van de personen onder 60% van de mediaan in NL is huurder (WON-037, tenure=RENT, rskpovth=B_60, 2025). Die grens van 60% mediaan is niet het eerste inkomenskwintiel uit H11.18 (KL-WON-020). Scoringsruns mogen het groepseffect 'laag' niet gelijkstellen aan de populatie van deze indicator. Geen politiek doel voor deze indicator gevonden. H11.20: dit subdoel meet woonlasten van mensen die al een woning hebben, niet de toegang van woningzoekenden. Daarom staat D4 hier niet op. H11.6 (v1.2): dat label sluit toegang niet uit. De scorer scoort op D4 alleen het deel dat niet al via een meetellend subdoel is gemeten. toegang-huurwoning is in kaderversie 3 context en heeft geen schaal, dus dat deel is nog niet via een subdoel gemeten. H11.23: de onbegrensde trend (22,8 in 2030 en 15,8 in 2035) ligt onder de laagste gemeten waarde 27,9 (2024). Het midden is 27,9. De band blijft de onbegrensde trend maal 1,5 tot geen verandering, binnen 0-100. Het midden 27,9 ligt tussen P10 (16,30) en P90 (44,76). De onderkant van de band (8,7 in 2035) ligt onder P10. H11.15: de getoonde score is begrensd, de pakketkeuze niet. H11.33: dit subdoel blijft meetellen. De overlap met overbelasting-huur-gereduceerd is groter dan de helft van de kleinste populatie; dat subdoel is daarom context. Deze indicator blijft de verdelingsindicator (methodiek 4.1).",
           "aandeelHuurders": {
             "waarde": 68.6,
             "jaar": 2025,
@@ -587,7 +587,7 @@
         },
         {
           "id": "toegang-huurwoning",
-          "rol": "doel",
+          "rol": "context",
           "omschrijving": "Woningzoekenden vinden binnen redelijke tijd een huurwoning",
           "indicator": "Actieve zoektijd in maanden van huishoudens die in de afgelopen twee jaar naar een huurwoning zijn verhuisd (WoON). WoON publiceert geen totaal voor alle huur, alleen corporatie en private huur apart. De meting gaat over huishoudens die een woning hebben gevonden, niet over woningzoekenden die nog zoeken.",
           "eenheid": "maanden",
@@ -610,13 +610,13 @@
                 "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1"
               }
             ],
-            "toelichting": "De memorie noemt een kortere weg naar een woning als doel van de wet, en beschrijft een stijgende wachttijd voor een sociale huurwoning als probleem. Dat draagt lager-beter voor zoektijd. De memorie meet die zoektijd niet."
+            "toelichting": "De memorie noemt een kortere weg naar een woning als doel van de wet, en beschrijft een stijgende wachttijd voor een sociale huurwoning als probleem. Dat draagt lager-beter voor zoektijd. De memorie meet die zoektijd niet. Soort is parlement omdat het citaat in Kamerstuk 36512, nr. 3 staat. Het is de memorie van toelichting, niet een wetsartikel, dus niet soort wet (H11.25). De rol van het subdoel is in kaderversie 3 toch context, omdat geen indicator tegelijk de grootheid toegang tot een huurwoning, een schaal en een gefilterde cijferbron haalt."
           },
           "huidig": {
             "waarde": null,
             "jaar": 2024,
             "bron": null,
-            "toelichting": "Geen enkel landelijk totaal voor alle huur. Twee deelmetingen staan in waarnemingen. Zolang die niet tot een reeks van minstens 10 meetjaren of een EU-27-schaal zijn te brengen, blijft de schaal leeg (H11.22) en telt dit subdoel niet mee. H11.6 (v1.2): het label D4 sluit neveneffecten niet uit. Omdat de schaal leeg is, telt het subdoel niet mee en is toegang nog niet via een subdoel gemeten."
+            "toelichting": "Geen enkel landelijk totaal voor alle huur. Twee deelmetingen staan in waarnemingen. Kaderversie 3 vond geen reeks van minstens 10 meetjaren, en geen 6 metingen over minstens 15 jaar, en geen EU-27-indicator van toegang tot een huurwoning (H11.22 en H11.26). De schaal blijft leeg. De rol is context. H11.6 (v1.2): neveneffecten tellen altijd. Omdat het subdoel niet meetelt, is toegang nog niet via een subdoel gemeten."
           },
           "waarnemingen": [
             {
@@ -655,27 +655,45 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Een meting (WoON 2024). Geen reeks van 10 meetjaren met dezelfde definitie en geen EU-27-vergelijking. H11.22: schaal null. methode standaardtrend is de formaatwaarde zolang er geen prognose is."
+            "toelichting": "Geen reeks waarop een standaardtrend of een prognose kan steunen. WoON-zoektijd corporatie: 27 maanden in 2021 (WON-059) en 28 maanden in 2024 (WON-023), twee metingen. H11.22 en H11.26: schaal null. methode standaardtrend is de formaatwaarde zolang er geen prognose is. 2030 en 2035 blijven leeg."
           },
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "H11.21: de overbelastingsindicatoren meten zittende huurders. Dit subdoel is de toegang voor wie nog een huurwoning zoekt. Geschikte schaal ontbreekt (KL-WON-018). Het subdoel telt niet mee (geen schaal, H11.22 en H11.26: een meting, geen 10 metingen). H11.6 (v1.2): neveneffecten tellen altijd. De scorer neemt het nog niet gemeten deel van het toegangseffect mee op D4. De WoON-cijfers zijn de zoektijd van huishoudens die al verhuisd zijn. Wie geen woning vond, zit niet in het gemiddelde. Corporatie (28 maanden) en private huur (9 maanden) zijn niet opgeteld: er is geen gepubliceerd totaal en een gewogen gemiddelde zou een eigen berekening zijn. Bereik 0 tot 1200 maanden is 0 tot 100 jaar, de fysieke vloer en een bovengrens gelijk aan de 100 jaar bij indicatoren in jaren. Kaderversie 2 heeft aanvullende kandidaten getoetst (kandidatenOnderzoek). Geen daarvan haalt schaal en richting samen. De schaal blijft null.",
+          "toelichting": "H11.21: de overbelastingsindicatoren meten zittende huurders. Dit subdoel is de toegang voor wie nog een huurwoning zoekt. Kaderversie 3 zet de rol op context (KL-WON-018). Geen kandidaat meet toegang tot een huurwoning en haalt tegelijk een schaal (EU-27, of minstens 10 metingen, of 6 metingen over minstens 15 jaar: H11.22 en H11.26), een richting die de bron zelf draagt (H11.25) en een gefilterde cijferbron (H11.31). Het subdoel telt niet mee. H11.6 (v1.2): neveneffecten tellen altijd. De scorer neemt het nog niet gemeten deel van het toegangseffect mee op D4. De WoON-cijfers zijn de zoektijd van huishoudens die al verhuisd zijn. Wie geen woning vond, zit niet in het gemiddelde. Corporatie (28 maanden in 2024, 27 maanden in 2021) en private huur (9 maanden in 2024) zijn niet opgeteld: er is geen gepubliceerd totaal en een gewogen gemiddelde zou een eigen berekening zijn. Twee metingen zijn geen schaal. Bereik 0 tot 1200 maanden is 0 tot 100 jaar, de fysieke vloer en een bovengrens gelijk aan de 100 jaar bij indicatoren in jaren. De afwijzing per bron staat in kandidatenOnderzoek en in kader.md.",
           "kandidatenOnderzoek": {
             "datum": "2026-10-31",
-            "conclusie": "Geen kandidaat voldoet tegelijk aan een schaal volgens 4.2 en H11.22/26, een richting die de bron zelf draagt (H11.25) en een gefilterde cijferbron (H11.31). Daarom geen nieuw meetellend subdoel. De landenwaarden en de afwijzing per kandidaat staan in kader.md.",
+            "kaderversie": 3,
+            "conclusie": "Kaderversie 3 heropende de kandidaten van versie 2 en onderzocht aanvullende bronnen (WoON 2021, RIGO 2019 en 2025, Aw 2026, CBS 82900NED, CBS-artikel thuiswonende jongeren, OESO HC1.4 en HM1.4, Eurostat-cellen ilc_lvps08 en yth_demo_030). Geen kandidaat meet toegang tot een huurwoning en voldoet tegelijk aan een schaal volgens 4.2 en H11.22/26, een richting die de bron zelf draagt (H11.25) en een gefilterde cijferbron (H11.31). Daarom geen meetellend subdoel. De rol is context. De afwijzing per bron staat in kader.md.",
             "kandidaten": [
               {
                 "id": "woon-zoektijd",
                 "naam": "Actieve zoektijd WoON, corporatie en private huur",
                 "voldoet": false,
-                "reden": "Een meting (2024), alleen geslaagde verhuizers, geen totaal voor alle huur, geen EU-27. H11.22 en H11.26: schaal null. Blijft de waarneming van dit subdoel."
+                "reden": "WoON 2024 is een meting van geslaagde verhuizers (corporatie 28 maanden, private huur 9 maanden), geen totaal voor alle huur, geen EU-27. WoON 2021 noemt 27 maanden voor corporatie (WON-059). Dat zijn twee metingen, geen 6 over minstens 15 jaar (H11.26). De actief-zoekendenreeks in WoON 2024 loopt 2018-2024 en telt ook wie een koopwoning zoekt. H11.22: schaal null. Blijft de waarneming van dit subdoel.",
+                "bronnen": [
+                  {
+                    "id": "WON-023",
+                    "citaat": "corporatiewoning 28 maanden actief op zoek naar hun huidige woning.",
+                    "vindplaats": "WoON 2024, hoofdstuk 4, tekst bij figuur 4.6"
+                  },
+                  {
+                    "id": "WON-059",
+                    "citaat": "gemiddeld 27 maanden actief op zoek naar hun huidige woning.",
+                    "vindplaats": "Kernpublicatie WoON 2021, hoofdstuk 4, rechterkolom bij figuur 4.6. De zin begint op de vorige regel met huurders die naar een corporatiewoning verhuisden; pdftotext zet de linkerkolom daartussen."
+                  },
+                  {
+                    "id": "WON-023",
+                    "citaat": "Actief op zoek naar woning 1.437.200 1.660.400 1.788.600",
+                    "vindplaats": "WoON 2024, tabel bij figuur 4.8, rij Actief op zoek naar woning, kolommen 2018, 2021 en 2024. De reeks telt alle gewenste woningen, niet alleen huur."
+                  }
+                ]
               },
               {
                 "id": "wachttijd-slaagkans",
                 "naam": "Wachttijd, inschrijfduur of slaagkans sociale huur",
                 "voldoet": false,
-                "reden": "Geen landelijke reeks van minstens 10 metingen met dezelfde definitie en geen EU-27-duur of slaagkans. OESO PH4.3 meet of wachttijd een toewijzingscriterium is, niet een duur per land en jaar.",
+                "reden": "RIGO 2025 (WON-062) schrijft dat een landelijk cijfer voor gemiddelde inschrijftijd of zoekduur onderzoeksmatig onjuist en onmogelijk is: 35 van 47 systemen, andere regels en andere meetsystematiek. Vijf casussen lopen 2010-2024, geen landelijke reeks. RIGO 2019 (WON-065) volgt vijf regio's over 2014-2018. OESO PH4.3 meet of wachttijd een toewijzingscriterium is, niet een duur. De Aw (WON-063) noemt een stijging in procenten en circa 180.000 toewijzingen, met alleen 2023 en 2024 als jaartal. Geen 10 landelijke metingen en geen EU-27.",
                 "bronnen": [
                   {
                     "id": "WON-051",
@@ -686,6 +704,41 @@
                     "id": "WON-051",
                     "citaat": "About 80% is a waiting list system, and 20% is lottery or a combination of systems.",
                     "vindplaats": "PH4.3, tabel PH4.3.5, rij The Netherlands, kolom Other"
+                  },
+                  {
+                    "id": "WON-062",
+                    "citaat": "Het is onderzoeksmatig onjuist en daarmee onmogelijk om een landelijk cijfer te berekenen dat bijvoorbeeld de gemiddelde inschrijftijd of zoekduur uitdrukt.",
+                    "vindplaats": "Stand van de woonruimteverdeling, 26 mei 2025, paragraaf Methode"
+                  },
+                  {
+                    "id": "WON-062",
+                    "citaat": "Van vijf woonruimteverdeelsystemen zijn gegevens verzameld over de periode 2010 tot 2024.",
+                    "vindplaats": "Stand van de woonruimteverdeling, concluderende samenvatting, Casussen"
+                  },
+                  {
+                    "id": "WON-065",
+                    "citaat": "van minder dan vier jaar in de Achterhoek en Limburg tot bijna negen jaar",
+                    "vindplaats": "RIGO, Wachttijden voor sociale huurwoningen nemen toe, 4 april 2019, alinea Toename wachttijden"
+                  },
+                  {
+                    "id": "WON-065",
+                    "citaat": "is de ontwikkeling van de wachttijden over een langere periode (2014-2018) gevolgd",
+                    "vindplaats": "RIGO, 4 april 2019, vijf regio's Drechtsteden, Groningen, Hengelo, Utrecht en Zuid-Kennemerland"
+                  },
+                  {
+                    "id": "WON-063",
+                    "citaat": "systemen het aanbod en daarmee de slaagkans af. De gemiddelde inschrijftijd nam over",
+                    "vindplaats": "Staat van de corporatiesector 2026, linker kolom. Vervolg op de volgende linker regel: het algemeen toe met 10 tot 20%."
+                  },
+                  {
+                    "id": "WON-063",
+                    "citaat": "het algemeen toe met 10 tot 20% en de gemiddelde zoektijd met 20%.",
+                    "vindplaats": "Staat van de corporatiesector 2026, linker kolom. De zin begint op de vorige regel met de gemiddelde inschrijftijd; de rechterkolom staat in de tekstextractie daartussen."
+                  },
+                  {
+                    "id": "WON-063",
+                    "citaat": "rond de 180.000 per jaar (186.000 in 2023 en 2024).",
+                    "vindplaats": "Staat van de corporatiesector 2026, zelfde paragraaf, aantal toewijzingen door corporaties"
                   }
                 ]
               },
@@ -693,7 +746,7 @@
                 "id": "nieuwe-verhuringen",
                 "naam": "Aanbod of aantal nieuwe verhuringen in vrije sector en middenhuur",
                 "voldoet": false,
-                "reden": "CBS 86287NED telt de voorraad huurwoningen op 1 januari vanaf 2021 (zes peiljaren), niet het aantal nieuwe huurcontracten. Minder dan 10 metingen (H11.26). H11.24: een voorraad is een middel. Een EU-27-reeks van nieuwe verhuringen is niet gevonden.",
+                "reden": "CBS 86287NED telt de voorraad huurwoningen op 1 januari vanaf 2021 (zes peiljaren), niet het aantal nieuwe huurcontracten. CBS 82900NED (WON-064) telt dezelfde soort voorraad van 2012 tot en met 2025 en zegt dat het niet het aantal sociale huurwoningen is. H11.24: een voorraad is een middel. De Aw noemt circa 180.000 toewijzingen per jaar, met alleen 2023 en 2024 als jaartal (WON-063), niet per woningzoekende en niet 10 metingen. Een EU-27-reeks van nieuwe verhuringen is niet gevonden.",
                 "bronnen": [
                   {
                     "id": "WON-050",
@@ -704,6 +757,16 @@
                     "id": "WON-050",
                     "citaat": "2021-2026",
                     "vindplaats": "86287NED, TableInfos, veld Period"
+                  },
+                  {
+                    "id": "WON-064",
+                    "citaat": "Deze tabel bevat gegevens over het eigendom van de voorraad woningen op 1 januari",
+                    "vindplaats": "82900NED, TableInfos, ShortDescription. Periode in dezelfde toelichting: peildatum 1 januari van 2012 tot en met 2025."
+                  },
+                  {
+                    "id": "WON-064",
+                    "citaat": "Het betreft niet het aantal sociale huurwoningen, omdat er alleen is vastgesteld wie de eigenaar is en er niet is gekeken naar de hoogte van de huurprijs.",
+                    "vindplaats": "82900NED, TableInfos, Description, definitie Eigendom woningcorporaties"
                   }
                 ]
               },
@@ -788,6 +851,75 @@
                     "id": "WON-049",
                     "citaat": "uitgesplitst naar geslacht, leeftijd (op 31 december) en regio",
                     "vindplaats": "84547NED, tabeltoelichting, ShortDescription"
+                  }
+                ]
+              },
+              {
+                "id": "jongeren-willen-uit-huis",
+                "naam": "Thuiswonende jongeren die graag uit huis willen en dat binnen twee jaar doen (CBS, WoON)",
+                "voldoet": false,
+                "reden": "Dit is de kandidaat die het dichtst bij noodgedwongen thuiswonen komt: jongeren van 18 tot 35 die willen verhuizen en niet bij de ouders willen blijven. Drie WoON-golven (2015, 2018, 2021), slaagpercentages 51, 47 en 45. Dat is minder dan 6 metingen over minstens 15 jaar (H11.26) en geen EU-27. Het percentage telt koop en huur samen. CBS schrijft dat het aandeel dat naar een huurwoning verhuisde gelijk bleef. Geen schaal voor toegang tot een huurwoning.",
+                "bronnen": [
+                  {
+                    "id": "WON-066",
+                    "citaat": "Van de thuiswonende jongeren die hebben aangegeven graag het huis uit te willen, verhuisde van 2021 tot 2023 45 procent daadwerkelijk. Tussen 2015 en 2017 was dit nog 51 procent.",
+                    "vindplaats": "CBS-nieuwsbericht 19 juni 2024, eerste alinea"
+                  },
+                  {
+                    "id": "WON-066",
+                    "citaat": "Van 2018 tot 2020 verhuisde 47 procent, van 2015 tot 2017 was dat nog 51 procent.",
+                    "vindplaats": "CBS-nieuwsbericht 19 juni 2024, alinea onder de eerste grafiek"
+                  },
+                  {
+                    "id": "WON-066",
+                    "citaat": "Steeds meer thuiswonende jongeren willen meteen een koopwoning, maar het aandeel dat naar een huurwoning verhuisde bleef gelijk.",
+                    "vindplaats": "CBS-nieuwsbericht 19 juni 2024, eerste alinea"
+                  },
+                  {
+                    "id": "WON-067",
+                    "citaat": "De populatie voor dit onderzoek bestaat uit respondenten van het WoON 2015, 2018 en 2021 die aan de volgende voorwaarden voldoen:",
+                    "vindplaats": "CBS, toelichting Populatie bij hetzelfde nieuwsbericht"
+                  }
+                ]
+              },
+              {
+                "id": "oeso-zorg-woning-vinden",
+                "naam": "Aandeel dat zich zorgen maakt een passende woning te vinden of te houden (OESO HC1.4)",
+                "voldoet": false,
+                "reden": "Een enquête in 2024 onder 27 OESO-landen, niet de EU-27: de lijst bevat Canada en Chili en mist meerdere EU-lidstaten. Een meting, geen Nederlandse reeks van 10 jaar. De vraag gaat over vinden of houden, alle woonvormen, niet over toegang tot een huurwoning (H11.20). Geen schaal volgens 4.2.",
+                "bronnen": [
+                  {
+                    "id": "WON-060",
+                    "citaat": "Not being able to find/maintain adequate housing",
+                    "vindplaats": "HC1.4, Data and comparability issues, eerste vraag van de Risks that Matter Survey 2024"
+                  },
+                  {
+                    "id": "WON-060",
+                    "citaat": "in the 27 OECD countries that agreed to participate",
+                    "vindplaats": "HC1.4, Data and comparability issues"
+                  },
+                  {
+                    "id": "WON-060",
+                    "citaat": "Canada, Chile, Denmark, Estonia, Finland, France, Germany",
+                    "vindplaats": "HC1.4, lijst deelnemende landen. Canada en Chili zijn geen EU-lidstaat."
+                  }
+                ]
+              },
+              {
+                "id": "oeso-leefvorm-jongeren",
+                "naam": "Leefvorm van jongeren, aandeel bij de ouders (OESO HM1.4)",
+                "voldoet": false,
+                "reden": "HM1.4 beschrijft leefvormen naar leeftijd op basis van EU-SILC, niet of jongeren noodgedwongen bij hun ouders wonen en niet de toegang tot een huurwoning (H11.20). Dezelfde richtingsblokkade als bij ilc_lvps08 (H11.25, WON-048). De grafieken in de pdf geven geen op land gefilterde cel die als enige bron voor een percentielreeks kan dienen.",
+                "bronnen": [
+                  {
+                    "id": "WON-061",
+                    "citaat": "This indicator shows how living arrangements vary across age groups, with a particular focus on young people (aged 15 to 29; for some indicators, aged 20 to 29) and seniors (65 and older).",
+                    "vindplaats": "HM1.4, Definitions and methodology"
+                  },
+                  {
+                    "id": "WON-061",
+                    "citaat": "around half of young people live with their parents",
+                    "vindplaats": "HM1.4, tekst bij figuur HM1.4.2, OESO-gemiddelde, niet een Nederlandse cel"
                   }
                 ]
               }
@@ -1865,7 +1997,7 @@
     },
     {
       "id": "KL-WON-018",
-      "omschrijving": "Toegang tot een huurwoning (betaalbaarheid-huur, H11.21, kaderversie 2). Geen kandidaat voldoet tegelijk aan schaal (4.2, H11.22, H11.26), richting (H11.25) en een gefilterde cijferbron (H11.31). WoON 2024 blijft een meting van geslaagde verhuizers (28 en 9 maanden, WON-023), zonder reeks en zonder EU-27. Wachttijd en slaagkans hebben geen landelijke reeks van 10 metingen; OESO PH4.3 (WON-051) beschrijft wachttijd als toewijzingscriterium, niet als duur. De voorraad huurwoningen (WON-050) is een middel en telt pas vanaf 2021. ilc_lvps08 (WON-046, NL 2025: 34,9%) en yth_demo_030 (WON-047, NL 2025: 23,4 jaar) hebben een volledige EU-27-doorsnede, maar meten niet de toegang tot een huurwoning en hebben geen bron die lager-beter draagt (WON-048). Verhuismobiliteit in 84547NED (WON-049) is niet naar huur uitgesplitst. Het subdoel toegang-huurwoning telt niet mee. H11.6 (v1.2): neveneffecten op D4 tellen altijd. Omdat dit subdoel niet meetelt, is het toegangseffect nog niet via een subdoel gemeten.",
+      "omschrijving": "Toegang tot een huurwoning (betaalbaarheid-huur, H11.21, kaderversie 3). De rol is context. Geen kandidaat meet toegang tot een huurwoning en voldoet tegelijk aan schaal (4.2, H11.22, H11.26), richting (H11.25) en een gefilterde cijferbron (H11.31). WoON-zoektijd blijft twee metingen van geslaagde verhuizers (27 maanden in 2021, WON-059; 28 en 9 maanden in 2024, WON-023). RIGO (WON-062) noemt een landelijk cijfer voor inschrijftijd of zoekduur onderzoeksmatig onmogelijk. CBS telt bij jongeren die uit huis willen drie WoON-golven en geen huurreeks (WON-066, WON-067). De voorraad (WON-050, WON-064) is een middel. ilc_lvps08 (WON-046, NL 2025: 34,9%, heropend 2026-10-31) en yth_demo_030 (WON-047, NL 2025: 23,4 jaar, heropend 2026-10-31) hebben een EU-27-doorsnede, maar meten niet de toegang tot een huurwoning en hebben geen bron die lager-beter draagt (WON-048). OESO HC1.4 (WON-060) is geen EU-27 en mengt vinden en houden. OESO HM1.4 (WON-061) meet leefvorm. Verhuismobiliteit in 84547NED (WON-049) is niet naar huur uitgesplitst. Het subdoel telt niet mee. H11.6 (v1.2): neveneffecten op D4 tellen altijd. Omdat dit subdoel niet meetelt, is het toegangseffect nog niet via een subdoel gemeten.",
       "benodigdeData": "Landelijke reeks van minstens 10 meetjaren met dezelfde definitie van zoektijd of slaagkans voor woningzoekenden naar een huurwoning, inclusief wie niet slaagt, of een EU-27-indicator van diezelfde grootheid, plus een bron die de richting van precies die indicator draagt (H11.25)."
     },
     {

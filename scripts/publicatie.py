@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Zet een goedgekeurd subthema om naar sitedata (methodiek H10, laag 1-3).
+
+Gebruik: python3 scripts/publicatie.py <thema> <subthema>
+Leest onderzoek/<thema>/kader.json en onderzoek/<thema>/<subthema>/{dossier,resultaat,ijkpunt}.json en schrijft
+lib/data/publicatie/<thema>-<subthema>.json. Rekent niets opnieuw: alle getallen komen uit resultaat.json of zijn
+medianen van de drie normale scoringsruns (zoals het rekenmodel ze gebruikt, H11.40).
+"""
+import json
+import statistics
+import sys
+from pathlib import Path
+
+thema, subthema = sys.argv[1], sys.argv[2]
+R = Path(__file__).resolve().parent.parent
+D = R / "onderzoek" / thema / subthema
+lees = lambda p: json.load(open(p, encoding="utf8"))
+kader, dossier, res = lees(R / "onderzoek" / thema / "kader.json"), lees(D / "dossier.json"), lees(D / "resultaat.json")
+if dossier.get("status") != "goedgekeurd" or res.get("concept"):
+    sys.exit("Alleen een goedgekeurd dossier met definitieve berekening wordt gepubliceerd.")
+ijkpunt = {m["id"]: m for m in lees(D / "ijkpunt.json")["maatregelen"]} if (D / "ijkpunt.json").exists() else {}
+
+st = next(s for s in kader["subthemas"] if s["id"] == subthema)
+gi = kader["groepsindeling"]
+groepen = gi["groepen"] + (gi.get("extraIndeling") or {}).get("groepen", [])
+WAARDE = {"++": 2, "+": 1, "0": 0, "-": -1, "--": -2, "?": 0}
+normaal = [r for r in dossier["scoringen"] if r["run"]["soort"] == "normaal"]
+maatregelen = {m["id"]: m for m in dossier["maatregelen"]}
+
+
+def per_run(mid):
+    return [next(x for x in r["maatregelen"] if x["id"] == mid) for r in normaal]
+
+
+def maatregel(mid, actie):
+    m, runs = maatregelen[mid], per_run(mid)
+    effecten = []
+    for sd in st["subdoelen"]:
+        waarden, soorten = [], []
+        for r in runs:
+            e = next((x for x in r["effecten"] if x["subdoel"] == sd["id"]), None)
+            if not e:
+                continue
+            soorten.append("aanname" if e.get("aanname") else e["soort"])
+            if e["soort"] == "indicatief":
+                k = {"klein": 0.02, "middel": 0.05, "groot": 0.1}.get(e.get("klasse"), 0)
+                waarden.append(None if not k else (k if e.get("richting") == "positief" else -k))
+            else:
+                waarden.append((e.get("2030") or {}).get("waarde"))
+        if soorten:
+            effecten.append({"subdoel": sd["id"], "soorten": soorten,
+                             "mediaan2030": statistics.median([w for w in waarden if w is not None]) if any(w is not None for w in waarden) else None})
+    groep = [{"groep": g["id"], "netto": statistics.median([WAARDE[next((x["score"] for x in r["groepseffecten"] if x["groep"] == g["id"]), "0")] for r in runs])} for g in groepen]
+    ij = ijkpunt.get(mid)
+    return {
+        "id": mid, "actie": actie, "naam": m.get("naam"), "instrument": m.get("instrument"),
+        "kosten": m["kosten"], "kostenStatus": m.get("kostenStatus"), "budgettair": m.get("budgettair"),
+        "effecten": effecten, "groepen": groep,
+        "laagsteInkomens": statistics.median([WAARDE[(r.get("inkomenseffecten") or {}).get("laag", "0")] for r in runs]),
+        "ijkpunt": {"overeenstemming": ij["overeenstemming"], "toelichting": ij.get("toelichting")} if ij else None,
+    }
+
+
+uit = {
+    "thema": thema, "subthema": subthema, "naam": st.get("naam"), "peildatum": res.get("berekend"),
+    "kaderVersie": res.get("kaderVersie"), "methodiek": "1.6",
+    "beleidsscore": res["beleidsscore"], "bewijs": res["bewijs"], "nuEuropa": res["nu"],
+    "huidigBeleid": res["huidigBeleid"], "aiVoorstel": res["aiVoorstel"], "verschilAantoonbaar": res["verschilAantoonbaar"],
+    "robuust": res["robuust"], "gevoeligheid": res["gevoeligheid"], "controle": res["controle"],
+    "kostenPerHuishouden": res["kostenPerHuishouden"], "breedte": res["breedte"],
+    "subdoelen": [{**{k: sd.get(k) for k in ("id", "naam", "rol", "eenheid", "indicator")}, **next((x for x in res["subdoelen"] if x["id"] == sd["id"]), {})} for sd in st["subdoelen"]],
+    "groepen": [{k: g.get(k) for k in ("id", "naam", "aantalPersonen", "kwetsbaar")} for g in groepen],
+    "extraGroepen": [g["id"] for g in (gi.get("extraIndeling") or {}).get("groepen", [])],
+    "wijzigingen": [maatregel(i, "toevoegen") for i in res["voorstel"]["toegevoegd"]] + [maatregel(i, "schrappen") for i in res["voorstel"]["geschrapt"]],
+    "aantalMaatregelen": len(maatregelen), "aantalPakketten": res.get("aantalPakkettenBekeken"),
+    "uitgesloten": len(res.get("uitgesloten", [])),
+}
+doel = R / "lib" / "data" / "publicatie" / f"{thema}-{subthema}.json"
+doel.parent.mkdir(parents=True, exist_ok=True)
+json.dump(uit, open(doel, "w", encoding="utf8"), ensure_ascii=False, indent=2)
+print(doel.relative_to(R), len(uit["wijzigingen"]), "wijzigingen")

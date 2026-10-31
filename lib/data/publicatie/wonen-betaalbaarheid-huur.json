@@ -1,0 +1,1306 @@
+{
+  "thema": "wonen",
+  "subthema": "betaalbaarheid-huur",
+  "naam": "Betaalbaarheid huur",
+  "peildatum": "2026-10-31T22:16:14.186Z",
+  "kaderVersie": 3,
+  "methodiek": "1.6",
+  "beleidsscore": {
+    "p10": 74.3060434250291,
+    "p50": 80.44457164187105,
+    "p90": 87.66306875155662
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0.1919191919191919,
+    "label": "zwak"
+  },
+  "nuEuropa": 26.106816584680253,
+  "huidigBeleid": {
+    "p10": 31.048139673588828,
+    "p50": 35.844893102922434,
+    "p90": 41.588336152705175
+  },
+  "aiVoorstel": {
+    "p10": 35.01837030207639,
+    "p50": 41.446635876905205,
+    "p90": 47.45384227670615
+  },
+  "verschilAantoonbaar": true,
+  "robuust": true,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-borging-middenhuur-corporaties",
+        "m-nieuwbouwopslag-verlengen",
+        "m-objectsubsidie-middenhuur",
+        "m-ovb-investeerders-7",
+        "m-tijdelijk-contract-studenten",
+        "m-huurtoeslag-normhuur",
+        "m-huurtoeslag-onzelfstandig",
+        "m-huurverhoging-loon-inflatie",
+        "m-passend-toewijzen-grens-verhogen",
+        "m-huurtoeslag-eigen-bijdrage-omlaag",
+        "m-inkomensgrens-sociale-huur-hoger",
+        "m-huurtoeslag-uitbreiden-ewf"
+      ],
+      "overlap": 0.5,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel overbelasting-lage-inkomens",
+      "voorstel": [
+        "m-borging-middenhuur-corporaties",
+        "m-nieuwbouwopslag-verlengen",
+        "m-objectsubsidie-middenhuur",
+        "m-ovb-investeerders-7",
+        "m-tijdelijk-contract-studenten",
+        "m-huurtoeslag-normhuur",
+        "m-passend-toewijzen-grens-verhogen",
+        "m-huurtoeslag-grenzen-verlagen",
+        "m-sociale-huur-inflatievolgend",
+        "m-inkomensgrens-sociale-huur-hoger"
+      ],
+      "overlap": 0.5833333333333334,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel overbelasting-huur-marktprijs",
+      "voorstel": [
+        "m-borging-middenhuur-corporaties",
+        "m-nieuwbouwopslag-verlengen",
+        "m-objectsubsidie-middenhuur",
+        "m-huurtoeslag-normhuur",
+        "m-passend-toewijzen-grens-verhogen",
+        "m-sociale-huur-inflatievolgend",
+        "m-woz-cap-loslaten",
+        "m-huurtoeslag-onzelfstandig",
+        "m-huurverlaging-slecht-label",
+        "m-tijdelijk-buiten-wws-heffingskorting"
+      ],
+      "overlap": 0.7692307692307693,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 14.837763650921342,
+    "verwacht": 19.1197108940505
+  },
+  "kostenPerHuishouden": {
+    "p10": 6.952061254382171,
+    "p50": 14.460632666316583,
+    "p90": 24.05027856636253
+  },
+  "breedte": {
+    "positief": 0.3436504448378644,
+    "negatief": 0,
+    "neutraal": 0.6563495551621357,
+    "perGroep": [
+      {
+        "groep": "eigenaar-bewoner",
+        "netto": 0
+      },
+      {
+        "groep": "huur-met-huurtoeslag",
+        "netto": 1
+      },
+      {
+        "groep": "huur-zonder-huurtoeslag",
+        "netto": 2
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "dak-en-thuisloos",
+        "netto": 0
+      },
+      {
+        "groep": "overig-particulier",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "overbelasting-lage-inkomens",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de personen onder 60% mediaan",
+      "indicator": "Housing cost overburden rate (woonlasten inclusief energie, na aftrek huurtoeslag, boven 40% van het besteedbaar inkomen) van personen met een inkomen onder 60% van het mediane equivalente inkomen, alle woonvormen",
+      "nu": 52.213633169360506,
+      "huidigBeleid": {
+        "p10": 62.096279347177656,
+        "p50": 71.68978620584487,
+        "p90": 83.17667230541035
+      },
+      "aiVoorstel": {
+        "p10": 68.67487400398844,
+        "p50": 81.30654279211359,
+        "p90": 92.01347614115886
+      }
+    },
+    {
+      "id": "overbelasting-huur-marktprijs",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "% van de huurders tegen marktprijs",
+      "indicator": "Housing cost overburden rate van huurders met een huur tegen marktprijs (Eurostat tenure RENT_MKT). Welk Nederlands huursegment in RENT_MKT valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen.",
+      "nu": 0,
+      "huidigBeleid": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      },
+      "aiVoorstel": {
+        "p10": 0,
+        "p50": 0.3900875380518886,
+        "p90": 5.17181097274475
+      }
+    },
+    {
+      "id": "overbelasting-huur-gereduceerd",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de huurders met gereduceerde huur",
+      "indicator": "Housing cost overburden rate van huurders met een huur onder marktprijs of zonder huur (Eurostat tenure RENT_FR). Welk Nederlands huursegment in RENT_FR valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen."
+    },
+    {
+      "id": "toegang-huurwoning",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "maanden",
+      "indicator": "Actieve zoektijd in maanden van huishoudens die in de afgelopen twee jaar naar een huurwoning zijn verhuisd (WoON). WoON publiceert geen totaal voor alle huur, alleen corporatie en private huur apart. De meting gaat over huishoudens die een woning hebben gevonden, niet over woningzoekenden die nog zoeken."
+    },
+    {
+      "id": "netto-budgettaire-last",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen."
+    },
+    {
+      "id": "regulering-huurprijs",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de huurvoorraad",
+      "indicator": "Aandeel huurwoningen met een wettelijke maximale huurprijs (puntenstelsel sociale huur en middenhuur tot en met 186 punten)"
+    }
+  ],
+  "groepen": [
+    {
+      "id": "eigenaar-bewoner",
+      "naam": "Eigenaar-bewoners (inclusief inwonenden en particuliere verhuurders die zelf in een koopwoning wonen)",
+      "aantalPersonen": 11341200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-met-huurtoeslag",
+      "naam": "Huurders met huurtoeslag (corporatie en particulier)",
+      "aantalPersonen": 2443800,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-zonder-huurtoeslag",
+      "naam": "Huurders zonder huurtoeslag (corporatie, gereguleerd particulier, middenhuur en vrije sector)",
+      "aantalPersonen": 3722300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens (zorginstellingen, opvang, detentie e.d.)",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "dak-en-thuisloos",
+      "naam": "Dakloze mensen (CBS-schatting, 18 tot 65 jaar)",
+      "aantalPersonen": 33000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-particulier",
+      "naam": "Overige inwoners in particuliere huishoudens zonder waargenomen inkomen of buiten de armoedestatistiek",
+      "aantalPersonen": 113642,
+      "kwetsbaar": true
+    },
+    {
+      "id": "particuliere-verhuurders",
+      "naam": "Natuurlijke personen met huurwoningen in eigendom",
+      "aantalPersonen": 375890,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [
+    "particuliere-verhuurders"
+  ],
+  "wijzigingen": [
+    {
+      "id": "m-huurtoeslag-normhuur",
+      "actie": "toevoegen",
+      "naam": "Huurtoeslag gelijk aan standaardhuur min inkomensafhankelijke eigen bijdrage (H12)",
+      "instrument": {
+        "instrument": "Huurtoeslag vaststellen als standaardhuur minus een inkomensafhankelijke eigen bijdrage (normhuur), onafhankelijk van de feitelijke huur.",
+        "doelgroep": "Huurders, ook met een huur boven de liberalisatiegrens; parameters verschillen tussen eenpersoonshuishoudens, eenoudergezinnen en overige meerpersoonshuishoudens.",
+        "omvang": "Rekenparameters voor 2021, niet geïndexeerd naar 2026: standaardhuur 5.600 euro per jaar voor eenpersoonshuishoudens en 7.000 euro voor eenoudergezinnen en overige meerpersoonshuishoudens. Drempelinkomen respectievelijk 13.000, 13.000 en 18.200 euro. Normhuur 2.200 of 3.300 euro per jaar plus 0,375 maal het toetsingsinkomen boven de drempel. De toeslag hangt niet af van de feitelijke huur en is budgetneutraal opgezet. Geen lokale referentiehuur.",
+        "looptijd": "Parameters en begrotingssaldo gelden voor rekenjaar 2021; ingang en einddatum van de regeling niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.05
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": 0.05
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": 0.05
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "ja",
+        "toelichting": "Het voorstel voegt H12 toe: toeslag gelijk aan standaardhuur min inkomensafhankelijke eigen bijdrage, los van de feitelijke huur. CPB/PBL (2016) ramen dat budgetneutraal, met over de hele linie lagere betaalrisico's en een doelmatigheidswinst van 0,2% bbp. Huishoudens in een dure woning ten opzichte van hun standaardhuur gaan erop achteruit. De update van 2020 (geleidelijke ontkoppeling, normhuur 507 en 564 euro per maand) ziet eveneens een doelmatigheidswinst (0,1% bbp) en zegt dat de vangnetfunctie beter via generieke sociale zekerheid kan. Het aandeel huur in de woningvoorraad daalt structureel met 0,6 procentpunt. De richting van het voorstel sluit aan bij die hervorming. De parameters van 2016 en 2020 zijn niet de parameters van 2026."
+      }
+    },
+    {
+      "id": "m-passend-toewijzen-grens-verhogen",
+      "actie": "toevoegen",
+      "naam": "Huurgrens passend toewijzen verhogen",
+      "instrument": {
+        "instrument": "Huurgrens voor passend toewijzen bij nieuwe verhuring verhogen; de toewijzingsregel blijft bestaan.",
+        "doelgroep": "Woningcorporaties en de doelgroep van passend toewijzen bij nieuwe verhuring.",
+        "omvang": "Hogere huur dan de aftoppingsgrens toestaan; bedrag of percentage van de verhoging ontbreekt. Afschaffen van passend toewijzen valt buiten deze variant. Niet scorebaar zonder gekwantificeerde verhoging.",
+        "looptijd": "Ingang en einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "bron",
+      "budgettair": null,
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "afgeleid"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel verhoogt de huurgrens van passend toewijzen (IBO-optie 1) en schaft het instrument niet af. Het IBO zet optie 1 in het aanvullende pakket: hogere huren bij nieuwe verhuring, slechtere betaalbaarheid voor lagere inkomens, deels gecompenseerd via de huurtoeslag, en meer huurinkomsten voor nieuwbouw en verbetering als corporaties die ruimte daarvoor gebruiken. Het fiche zegt dat huishoudens met huurtoeslag er netto op achteruitgaan omdat maar een deel van de hogere huur wordt vergoed, en dat huishoudens zonder huurtoeslag ook slechter uitkomen. Afschaffen raadt het IBO af. Het fiche noemt geen eurobedrag of percentage voor de verhoging. Het voorstel volgt dus de investeringskant en niet de betaalbaarheidskant van dezelfde bron."
+      }
+    },
+    {
+      "id": "m-sociale-huur-inflatievolgend",
+      "actie": "toevoegen",
+      "naam": "Inflatievolgend huurbeleid sociale huur",
+      "instrument": {
+        "instrument": "De maximale jaarlijkse huurverhoging voor sociale huur gelijkstellen aan de inflatie.",
+        "doelgroep": "Huurders en verhuurders in de sociale huursector.",
+        "omvang": "Maximale jaarlijkse huurverhoging gelijk aan de inflatie, zonder opslag. De variant specificeert geen andere middelingsperiode.",
+        "looptijd": "Jaarlijkse toepassing; ingang en einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": -20,
+        "laag": -50,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ],
+          "mediaan2030": -0.15
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": 0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null
+    },
+    {
+      "id": "m-huurtoeslag-onzelfstandig",
+      "actie": "toevoegen",
+      "naam": "Huurtoeslag voor onzelfstandige woonruimte (kamers)",
+      "instrument": {
+        "instrument": "Recht op huurtoeslag uitbreiden tot bewoners van onzelfstandige woonruimte.",
+        "doelgroep": "Bewoners van kamers en andere onzelfstandige woonruimte.",
+        "omvang": "Uitbreiding van het recht op huurtoeslag naar kamers en andere onzelfstandige woonruimte; geen apart aantal ontvangers gespecificeerd.",
+        "looptijd": "Ingang en einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 1300,
+        "laag": 1000,
+        "hoog": 1600
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ],
+          "mediaan2030": 0.05
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": 0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": 0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": 0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": -1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 1
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 1
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "ja",
+        "toelichting": "Het voorstel geeft bewoners van kamers en andere onzelfstandige woonruimte recht op huurtoeslag. Het CPB concludeert dat hun woonlasten daardoor afnemen en raamt een intensivering van 1,3 miljard euro. Dat bedrag is een overdracht. Kansrijk woonbeleid en het IBO rekenen deze uitbreiding niet apart door op aanbod of op de marginale druk. De richting voor de betaalbaarheid van deze groep komt overeen met het voorstel."
+      }
+    },
+    {
+      "id": "m-woz-cap-loslaten",
+      "actie": "toevoegen",
+      "naam": "WOZ-cap in het WWS loslaten",
+      "instrument": {
+        "instrument": "De begrenzing van het aandeel WOZ-punten in het WWS laten vervallen.",
+        "doelgroep": "Huurders en verhuurders van woningen waarvoor de WOZ-cap de maximale huur begrenst.",
+        "omvang": "De grens van maximaal 33% WOZ-punten vervalt; de WOZ-waarde telt volledig mee in de maximale huur.",
+        "looptijd": "Ingang en einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 20
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 1
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "nee",
+        "toelichting": "Het voorstel laat de begrenzing van het aandeel WOZ-punten in het WWS vervallen. Het CPB schrijft bij het CDA-pakket dat het niet meer begrenzen van de WOZ-waarde in de punten slechts een klein aantal woningen raakt, en dat de gemiddelde huurstijging de huurtoeslag beperkt verhoogt. Geen geopende bron concludeert dat de betaalbaarheid of het aanbod daardoor verbetert. Kansrijk 2016 maatregel H3 (hoger aandeel WOZ in het WWS) is niet apart doorgerekend en is niet dezelfde cap. Het IBO beschrijft de cap als middel tegen liberalisatie door een hoge WOZ-waarde, zonder oordeel over afschaffing. Dit is een andere maatregel dan de WOZ-prijsopslag in de optimalisatie van de Wet betaalbare huur, die de woning gereguleerd laat."
+      }
+    },
+    {
+      "id": "m-huurverlaging-slecht-label",
+      "actie": "toevoegen",
+      "naam": "Geen huurverhoging tot de woning is geïsoleerd",
+      "instrument": {
+        "instrument": "Huurverhogingen pas toestaan nadat de huurwoning verplicht is geïsoleerd.",
+        "doelgroep": "Huurders en verhuurders van nog niet geïsoleerde woningen.",
+        "omvang": "Maximale huurverhoging 0% tot de isolatie is uitgevoerd. Verplichte isolatie, zonder gespecificeerd label, termijn of bedrag. Geen automatische huurverlaging voor een specifiek energielabel.",
+        "looptijd": "Tot de isolatie is uitgevoerd; ingangsdatum en uiterste isolatietermijn niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 120,
+        "laag": 40,
+        "hoog": 300
+      },
+      "kostenStatus": "geschat",
+      "budgettair": null,
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": 0.05
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": 0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": 0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": -1
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "De variant is: geen huurverhoging tot de woning is geïsoleerd. Geen geopende bron (Kansrijk woonbeleid 2016 en 2020, IBO Thuisgeven en fiches, Keuzes in Kaart, Raad van State, Rli) concludeert over die variant. Het dichtstbijzijnde CPB-instrument is beleidsoptie E5 in de update van 2020: meer ruimte in het WWS om de huur te verhogen nadat de energieprestatie is verbeterd, zodat investeringen die voor huurder en verhuurder rendabel zijn worden gestimuleerd. Dat is een ander instrument dan een bevriezing tot de isolatie is uitgevoerd. In Keuzes in Kaart staat een huurkorting bij slechte labels (GL-PvdA_197) onder normeringen, zonder doorrekening van het effect op betaalbaarheid of aanbod."
+      }
+    },
+    {
+      "id": "m-inkomensgrens-sociale-huur-hoger",
+      "actie": "toevoegen",
+      "naam": "Inkomensgrens sociale huur tot het 75e percentiel",
+      "instrument": {
+        "instrument": "De inkomensgrens voor toewijzing van sociale huur verhogen tot het 75e inkomenspercentiel.",
+        "doelgroep": "Huishoudens tot en met het 75e inkomenspercentiel.",
+        "omvang": "Iedereen komt op grond van inkomen in aanmerking behalve de hoogste 25% van de inkomens; grens op het 75e percentiel.",
+        "looptijd": "Structureel; ingangsdatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": -1
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel verhoogt de toewijzingsgrens tot het 75e percentiel. Geen bron rekent dat percentiel door. CPB/PBL (2016) analyseren het omgekeerde, H8, alleen kwalitatief: een lagere grens maakt een woning in de niet-commerciële huur makkelijker bereikbaar voor lage inkomens en verslechtert de toegang van andere inkomens, met een risico op sterkere ruimtelijke concentratie. Op die werking verslechtert een hogere grens de toegang voor lage inkomens. De Rli (2011) stelt vast dat lagere middeninkomens buiten de sociale huur weinig alternatieven hebben en beveelt aan de toen bevroren 90%-norm te indexeren en regionaal te differentiëren. Dat is een kleinere stap dan het 75e percentiel, en de bedragen zijn die van 2011. De SP-variant zit niet in Keuzes in Kaart 2027-2030."
+      }
+    },
+    {
+      "id": "m-iah-verplicht",
+      "actie": "schrappen",
+      "naam": "Verplichte inkomensafhankelijke huurverhoging sociale huur",
+      "instrument": {
+        "instrument": "Woningcorporaties verplichten jaarlijks een inkomensafhankelijke huurverhoging toe te passen tot de maximale WWS-huur.",
+        "doelgroep": "Huurders van sociale corporatiewoningen met een hoger inkomen en hun woningcorporaties.",
+        "omvang": "Jaarlijks een verhoging van de maandhuur met 50 of 100 euro, afhankelijk van het inkomen, tot de maximale WWS-huur. De doelgroep omvatte circa 177.000 huishoudens, ongeveer 8% van de sociale huurders, in 2024.",
+        "looptijd": "Beoogde ingang 2028; jaarlijkse toepassing, einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 2,
+        "hoog": 12
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": -20,
+        "hoog": 10
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ],
+          "mediaan2030": 0.08
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel schrapt de verplichte inkomensafhankelijke huurverhoging van 50 of 100 euro per maand tot de maximale WWS-huur. Het IBO geeft de evaluaties weer: de vorm inflatie plus 4 procentpunt (evaluatie 2015) had geen significant effect op verhuisgedrag. Bij de vorm van 50 en 100 euro kon het effect op doorstroming niet worden vastgesteld. Wel lagen de verhuisgeneigdheid hoger naarmate de huur dichter bij het WWS-maximum lag, en corporaties hadden in 2023 30 miljoen euro extra huurinkomsten. Het IBO beveelt niet aan de regeling af te schaffen of verplicht te maken. Kansrijk 2016 H4 is een andere vormgeving (ook lagere stijgingen voor huurtoeslaggerechtigden) en is niet als oordeel over deze verplichting gebruikt. Schrappen sluit aan bij het ontbreken van een aangetoond doorstromingseffect en haalt de extra huurinkomsten voor corporaties weg."
+      }
+    },
+    {
+      "id": "m-ovb-investeerders-7",
+      "actie": "schrappen",
+      "naam": "Overdrachtsbelasting investeerders in huurwoningen van 8% naar 7%",
+      "instrument": {
+        "instrument": "Verlagen van het overdrachtsbelastingtarief voor investeerders in woningen.",
+        "doelgroep": "Investeerders die woningen kopen.",
+        "omvang": "Tarief van 8% naar 7%, een verlaging van 1 procentpunt.",
+        "looptijd": "Vanaf 1 januari 2027; einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 140,
+        "laag": 120,
+        "hoog": 190
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.01
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.01
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": -1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 1
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "nee",
+        "toelichting": "Het voorstel schrapt de verlaging van het tarief voor investeerders in huurwoningen van 8 naar 7 procent. Het IBO stelt dat de verhoging tot 10,4 procent in 2023 beleggen in huurwoningen minder aantrekkelijk maakte, en beschrijft de verlaging naar 8 procent in 2026 als verbetering van het investeringsklimaat. Een lagere overdrachtsbelasting voor eigenaar-bewoners dan voor verhuurders verschuift volgens het IBO van huur naar koop. Het verschil tussen 8 en 7 procent is niet apart doorgerekend. Kansrijk 2016 K14 schaft de toenmalige overdrachtsbelasting van 2 procent op bestaande woningen af en gaat niet over het beleggerstarief. NSC in Keuzes in Kaart verlaagt het algemene tarief naar 6 procent (0,2 miljard euro lastenverlichting voor bedrijven), zonder apart woningmarkteffect van die stap. De richting van het voorstel (de verlaging niet doen) wijkt af van de richting die het IBO aan een lager beleggerstarief koppelt. De omvang van één procentpunt is onbekend."
+      }
+    },
+    {
+      "id": "m-vermogenstoets-sociale-huur",
+      "actie": "schrappen",
+      "naam": "Vermogenstoets bij toewijzing van sociale corporatiewoningen, met twee grenzen",
+      "instrument": {
+        "instrument": "Vermogenstoets uitsluitend bij toewijzing van een sociale corporatiewoning: tussen twee vermogensgrenzen een hogere aanvangshuur en boven de hoge grens geen toewijzing.",
+        "doelgroep": "Huishoudens met een inkomen onder de sociale huurgrens bij toewijzing door een woningcorporatie. Geen onderscheid tussen een- en meerpersoonshuishoudens. Bijzonder vermogen volgt de toeslagendefinitie.",
+        "omvang": "Lage grens: het heffingsvrij vermogen met fiscale partner, 118.714 euro in 2026. Daaronder blijft toewijzing mogelijk. Hoge grens: tweemaal de lage grens, 237.428 euro in 2026. Tussen beide grenzen geldt een hogere aanvangshuur met als plafond zowel de WWS-huur als de sociale huurprijsgrens, in de vastgelegde parameters 932,93 euro per maand. Boven de hoge grens geen toewijzing. De bedragen zijn ankers van 2026; verdere uitwerking houdt rekening met wijziging van box 3. Circa 5.000 toewijzingen in 2023 lagen boven de lage grens (3,4%), waarvan minder dan 2.000 boven de hoge grens. Jaarlijkse vermogensafhankelijke huurverhogingen voor zittende huurders en een toets op eigenwoningbezit vallen buiten deze variant.",
+        "looptijd": "Beoogde ingang 2028; toepassing bij toewijzing, einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 12,
+        "laag": 5,
+        "hoog": 30
+      },
+      "kostenStatus": "geschat",
+      "budgettair": null,
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ],
+          "mediaan2030": 0.04
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "afgeleid"
+          ],
+          "mediaan2030": 0
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "De maatregel is een vermogenstoets bij toewijzing van sociale corporatiewoningen, met een lage en een hoge grens. Geen geopende bron concludeert over die toets. Het IBO noemt de vermogensgrens in de huurtoeslag en dat sommige institutionele beleggers vermogen meenemen bij hun eigen toewijzing. Dat zijn andere instrumenten. Kansrijk woonbeleid, Keuzes in Kaart, de Raad van State en de Rli bevatten geen oordeel over deze toets."
+      }
+    },
+    {
+      "id": "m-wbh-optimalisatie",
+      "actie": "schrappen",
+      "naam": "Optimalisatie Wet betaalbare huur (WWS-aanpassingen)",
+      "instrument": {
+        "instrument": "Aanpassen van het woningwaarderingsstelsel (WWS): een WOZ-prijsopslag bij begrenzing door de WOZ-cap, vervallen van minpunten voor ontbrekende buitenruimte en zwaardere WOZ-weging voor kleine rijksmonumenten.",
+        "doelgroep": "Huurders en verhuurders van woningen met begrensde WOZ-punten, zonder buitenruimte of in kleine rijksmonumenten.",
+        "omvang": "Drie WWS-aanpassingen. Bij de WOZ-prijsopslag blijft de woning gereguleerd; voorbeeld: circa 95 euro per maand extra maximale huur bij 200 in plaats van 186 punten. De aftrek van 5 punten voor ontbrekende buitenruimte vervalt. De omvang van de zwaardere WOZ-weging voor kleine rijksmonumenten is niet gespecificeerd.",
+        "looptijd": "Beoogde ingang 1 januari 2027 of eerder; einddatum niet gespecificeerd."
+      },
+      "kosten": {
+        "waarde": 2,
+        "laag": 1,
+        "hoog": 6
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 25
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-marktprijs",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "overbelasting-huur-gereduceerd",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "toegang-huurwoning",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        },
+        {
+          "subdoel": "regulering-huurprijs",
+          "soorten": [
+            "indicatief"
+          ],
+          "mediaan2030": -0.02
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 1
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "nee",
+        "toelichting": "Het voorstel schrapt de drie WWS-aanpassingen: WOZ-prijsopslag terwijl de woning gereguleerd blijft, geen minpunten meer bij het ontbreken van buitenruimte, en zwaardere weging van kleine rijksmonumenten. De Afdeling advisering adviseerde op 12 augustus 2026 het ontwerpbesluit te nemen en had geen opmerkingen. Dat is geen effectstudie. In 2023 adviseerde zij de Wet betaalbare huur niet in te dienen tenzij aangepast: reële risico's voor aanbod en investeringsbereidheid, uitponden en minder nieuwbouw, waardoor een kleine sector mogelijk verder krimpt. Dat advies gaat over de wet, niet over deze drie aanpassingen. Het IBO doet geen aanbeveling over de wet omdat die pas sinds juli 2024 geldt en de evaluatie in 2027 volgt. Schrappen van de optimalisatie wijkt af van het advies van 2026 en laat de aanbodrisico's uit 2023 ongemoeid."
+      }
+    }
+  ],
+  "aantalMaatregelen": 42,
+  "aantalPakketten": 267,
+  "uitgesloten": 9
+}

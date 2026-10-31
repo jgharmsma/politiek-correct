@@ -1,6 +1,6 @@
 # Stappenplan en overdracht
 
-Laatst bijgewerkt: 2026-10-31, 10:30. Dit document is het startpunt voor elke nieuwe sessie: wat het project is, wat er gedaan is, wat er loopt en wat de volgende stap is. Werk het bij aan het eind van elke sessie.
+Laatst bijgewerkt: 2026-10-31 (middag). Dit document is het startpunt voor elke nieuwe sessie: wat het project is, wat er gedaan is, wat er loopt en wat de volgende stap is. Werk het bij aan het eind van elke sessie.
 
 ## In het kort
 
@@ -79,7 +79,7 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 1. **Herstelrondes afronden** (hierboven) en hertoetsen.
 2. **Jeugd en gezin** samenvoegen, toetsen en een herstelronde geven.
 3. **Zes resterende kaders** starten zodra de hertoetsen laten zien dat de v1.2-instructie werkt: mobiliteit, veiligheid, migratie, Europa en defensie, digitalisering, democratie. De opdrachten in `onderzoek/runner/later-zeven-kaders-v1.1.jsonl` zijn van vóór v1.2: verwijs ze eerst naar H11 punten 1 tot en met 31 en lessen 1 tot en met 19, en haal Jeugd en gezin eruit.
-4. **Pilot Wonen, betaalbaarheid huur.** Kader goedgekeurd, maar toegang voor woningzoekenden wordt nog niet gemeten, waardoor regulerende maatregelen structureel voordeel krijgen (toetsronde 3). Daarom eerst kaderversie 2: Harvey zoekt een toegangsindicator en voegt de groep particuliere verhuurders toe (`onderzoek/runner/2026-10-31-wonen-toegang.jsonl`), daarna bronscript en toets. Vindt hij geen bruikbare indicator, dan wordt er gescoord met de verplichte melding op de site dat toegang niet is gemeten. Daarna:
+4. **Pilot Wonen, betaalbaarheid huur.** Kader goedgekeurd, maar toegang voor woningzoekenden wordt nog niet gemeten, waardoor regulerende maatregelen structureel voordeel krijgen (toetsronde 3). Daarom eerst kaderversie 2: Harvey zoekt een toegangsindicator en voegt de groep particuliere verhuurders toe (`onderzoek/runner/2026-10-31-wonen-toegang.jsonl`, task_73bbd0707b), daarna bronscript en toets. Tegelijk herziet Harvey de kosten in de inventaris volgens methodiek v1.4 (velden `kosten` en `budgettair`, `onderzoek/runner/2026-10-31-pilot-kosten.jsonl`); daarna bronscript en toets van de inventaris (Opus). Vindt hij geen bruikbare indicator, dan wordt er gescoord met de verplichte melding op de site dat toegang niet is gemeten. Daarna:
    - Blind scoren: drie runs plus een spiegelrun door Harvey, **zonder repo** (research-taak zonder `repo`; sjabloon met neutrale ID's en de subdoelen in de opdracht, want de repo bevat de herkomst).
    - Dossier samenvoegen, bronscript, toetser (Opus).
    - Rekenmodel draaien, uitkomst en gevoeligheid bespreken met de eigenaar.

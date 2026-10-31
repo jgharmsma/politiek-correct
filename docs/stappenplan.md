@@ -56,8 +56,8 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 
 | Thema | Wat | Runner-taak | Daarna |
 |---|---|---|---|
-| Wonen | aanpassing aan v1.2 (telt niet als herstelronde) | task_2114cb7c1c | samenvoegen, bronscript, toetsronde 3 (Sonnet) |
-| Bestaanszekerheid | herstelronde 1 van 2 | task_594879d66d | samenvoegen, bronscript, toetsronde 2 |
+| Wonen | aanpassing aan v1.2 klaar en samengevoegd, bronscript 81/81 | task_2114cb7c1c | toetsronde 3 (laatste) loopt |
+| Bestaanszekerheid | herstelronde 1 klaar en samengevoegd, bronscript 76/76 | task_594879d66d | toetsronde 2 loopt |
 | Economie | herstelronde 1 van 2 | task_66e112b19d | idem |
 | Zorg | herstelronde 1 van 2 | task_dc0b012de4 | idem |
 | Onderwijs | herstelronde 1 van 2 | task_208542b8da | idem |

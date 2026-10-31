@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image, { type StaticImageData } from "next/image";
+import fotoJaap from "../images/jaap-harmsma.jpg";
 
 export const metadata: Metadata = {
   title: "Hoe de AI werkt | PolitiekCorrect.com",
@@ -7,7 +9,8 @@ export const metadata: Metadata = {
     "Welke AI-agents het onderzoek doen, welke modellen ze gebruiken, wat de mens wel en niet beslist, en welke controles er zijn.",
 };
 
-type Rol = { naam: string; wie: string; model: string; doet: string };
+type Persoon = { naam: string; foto: StaticImageData; linkedin: string };
+type Rol = { naam: string; wie: string; model: string; doet: string; persoon?: Persoon };
 
 // Houd deze lijst gelijk met docs/methodiek.md hoofdstuk 7 en de agentbestanden in .claude/agents/.
 const ROLLEN: Rol[] = [
@@ -17,6 +20,7 @@ const ROLLEN: Rol[] = [
     model: "Geen",
     doet:
       "Heeft de methodiek en de waardekeuzes één keer vastgesteld en zet het onderzoek aan. Kiest geen scores, maatregelen of uitkomsten.",
+    persoon: { naam: "Jaap Harmsma", foto: fotoJaap, linkedin: "https://www.linkedin.com/in/jaapharmsma/" },
   },
   {
     naam: "Hoofdagent",
@@ -120,12 +124,37 @@ function Kaart({ rol }: { rol: Rol }) {
           className="text-xs font-semibold px-2 py-0.5 rounded-full"
           style={{ color: "var(--muted)", background: "var(--background)", border: "1px solid var(--card-border)" }}
         >
-          {rol.wie} · {rol.model}
+          {rol.model === "Geen" ? rol.wie : `${rol.wie} · ${rol.model}`}
         </span>
       </div>
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
         {rol.doet}
       </p>
+      {rol.persoon ? (
+        <div className="mt-4 flex items-center gap-3">
+          <Image
+            src={rol.persoon.foto}
+            alt={`Foto van ${rol.persoon.naam}`}
+            width={44}
+            height={44}
+            className="h-11 w-11 rounded-full object-cover"
+            style={{ border: "1px solid var(--card-border)" }}
+          />
+          <div className="leading-tight">
+            <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
+              {rol.persoon.naam}
+            </p>
+            <a
+              href={rol.persoon.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link text-sm"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

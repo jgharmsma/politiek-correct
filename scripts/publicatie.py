@@ -34,22 +34,13 @@ def per_run(mid):
 
 def maatregel(mid, actie):
     m, runs = maatregelen[mid], per_run(mid)
+    # Alleen de soort bewijs per subdoel; effectgroottes staan in verschillende eenheden (indicatief = deel van de schaal)
+    # en worden niet samengevat. De berekening zelf staat in resultaat.json.
     effecten = []
     for sd in st["subdoelen"]:
-        waarden, soorten = [], []
-        for r in runs:
-            e = next((x for x in r["effecten"] if x["subdoel"] == sd["id"]), None)
-            if not e:
-                continue
-            soorten.append("aanname" if e.get("aanname") else e["soort"])
-            if e["soort"] == "indicatief":
-                k = {"klein": 0.02, "middel": 0.05, "groot": 0.1}.get(e.get("klasse"), 0)
-                waarden.append(None if not k else (k if e.get("richting") == "positief" else -k))
-            else:
-                waarden.append((e.get("2030") or {}).get("waarde"))
+        soorten = [("aanname" if e.get("aanname") else e["soort"]) for r in runs for e in r["effecten"] if e["subdoel"] == sd["id"]]
         if soorten:
-            effecten.append({"subdoel": sd["id"], "soorten": soorten,
-                             "mediaan2030": statistics.median([w for w in waarden if w is not None]) if any(w is not None for w in waarden) else None})
+            effecten.append({"subdoel": sd["id"], "soorten": soorten})
     groep = [{"groep": g["id"], "netto": statistics.median([WAARDE[next((x["score"] for x in r["groepseffecten"] if x["groep"] == g["id"]), "0")] for r in runs])} for g in groepen]
     ij = ijkpunt.get(mid)
     return {
@@ -68,7 +59,7 @@ uit = {
     "huidigBeleid": res["huidigBeleid"], "aiVoorstel": res["aiVoorstel"], "verschilAantoonbaar": res["verschilAantoonbaar"],
     "robuust": res["robuust"], "gevoeligheid": res["gevoeligheid"], "controle": res["controle"],
     "kostenPerHuishouden": res["kostenPerHuishouden"], "breedte": res["breedte"],
-    "subdoelen": [{**{k: sd.get(k) for k in ("id", "naam", "rol", "eenheid", "indicator")}, **next((x for x in res["subdoelen"] if x["id"] == sd["id"]), {})} for sd in st["subdoelen"]],
+    "subdoelen": [{**{k: sd.get(k) for k in ("id", "naam", "rol", "eenheid", "indicator", "huidig")}, **next((x for x in res["subdoelen"] if x["id"] == sd["id"]), {})} for sd in st["subdoelen"]],
     "groepen": [{k: g.get(k) for k in ("id", "naam", "aantalPersonen", "kwetsbaar")} for g in groepen],
     "extraGroepen": [g["id"] for g in (gi.get("extraIndeling") or {}).get("groepen", [])],
     "wijzigingen": [maatregel(i, "toevoegen") for i in res["voorstel"]["toegevoegd"]] + [maatregel(i, "schrappen") for i in res["voorstel"]["geschrapt"]],

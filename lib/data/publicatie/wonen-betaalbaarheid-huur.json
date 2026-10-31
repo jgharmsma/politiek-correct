@@ -129,6 +129,15 @@
       "rol": "verdeling",
       "eenheid": "% van de personen onder 60% mediaan",
       "indicator": "Housing cost overburden rate (woonlasten inclusief energie, na aftrek huurtoeslag, boven 40% van het besteedbaar inkomen) van personen met een inkomen onder 60% van het mediane equivalente inkomen, alle woonvormen",
+      "huidig": {
+        "waarde": 29.9,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-031",
+          "citaat": "29.9",
+          "vindplaats": "ilc_lvho07a, unit=PC, rskpovth=B_60 (Below 60%), age=TOTAL, sex=T, geo=NL, time=2025"
+        }
+      },
       "nu": 52.213633169360506,
       "huidigBeleid": {
         "p10": 62.096279347177656,
@@ -147,6 +156,15 @@
       "rol": "doel",
       "eenheid": "% van de huurders tegen marktprijs",
       "indicator": "Housing cost overburden rate van huurders met een huur tegen marktprijs (Eurostat tenure RENT_MKT). Welk Nederlands huursegment in RENT_MKT valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen.",
+      "huidig": {
+        "waarde": 39.5,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-025",
+          "citaat": "39.5",
+          "vindplaats": "ilc_lvho07c, unit=PC, tenure=RENT_MKT (Tenant, rent at market price), geo=NL, time=2025"
+        }
+      },
       "nu": 0,
       "huidigBeleid": {
         "p10": 0,
@@ -164,28 +182,50 @@
       "naam": null,
       "rol": "context",
       "eenheid": "% van de huurders met gereduceerde huur",
-      "indicator": "Housing cost overburden rate van huurders met een huur onder marktprijs of zonder huur (Eurostat tenure RENT_FR). Welk Nederlands huursegment in RENT_FR valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen."
+      "indicator": "Housing cost overburden rate van huurders met een huur onder marktprijs of zonder huur (Eurostat tenure RENT_FR). Welk Nederlands huursegment in RENT_FR valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen.",
+      "huidig": {
+        "waarde": 12.9,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-027",
+          "citaat": "12.9",
+          "vindplaats": "ilc_lvho07c, unit=PC, tenure=RENT_FR (Tenant, rent at reduced price or free), geo=NL, time=2025"
+        }
+      }
     },
     {
       "id": "toegang-huurwoning",
       "naam": null,
       "rol": "context",
       "eenheid": "maanden",
-      "indicator": "Actieve zoektijd in maanden van huishoudens die in de afgelopen twee jaar naar een huurwoning zijn verhuisd (WoON). WoON publiceert geen totaal voor alle huur, alleen corporatie en private huur apart. De meting gaat over huishoudens die een woning hebben gevonden, niet over woningzoekenden die nog zoeken."
+      "indicator": "Actieve zoektijd in maanden van huishoudens die in de afgelopen twee jaar naar een huurwoning zijn verhuisd (WoON). WoON publiceert geen totaal voor alle huur, alleen corporatie en private huur apart. De meting gaat over huishoudens die een woning hebben gevonden, niet over woningzoekenden die nog zoeken.",
+      "huidig": {
+        "waarde": null,
+        "jaar": 2024,
+        "bron": null,
+        "toelichting": "Geen enkel landelijk totaal voor alle huur. Twee deelmetingen staan in waarnemingen. Kaderversie 3 vond geen reeks van minstens 10 meetjaren, en geen 6 metingen over minstens 15 jaar, en geen EU-27-indicator van toegang tot een huurwoning (H11.22 en H11.26). De schaal blijft leeg. De rol is context. H11.6 (v1.2): neveneffecten tellen altijd. Omdat het subdoel niet meetelt, is toegang nog niet via een subdoel gemeten."
+      }
     },
     {
       "id": "netto-budgettaire-last",
       "naam": null,
       "rol": "kosten",
       "eenheid": "euro per huishouden per jaar",
-      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen."
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null
     },
     {
       "id": "regulering-huurprijs",
       "naam": null,
       "rol": "context",
       "eenheid": "% van de huurvoorraad",
-      "indicator": "Aandeel huurwoningen met een wettelijke maximale huurprijs (puntenstelsel sociale huur en middenhuur tot en met 186 punten)"
+      "indicator": "Aandeel huurwoningen met een wettelijke maximale huurprijs (puntenstelsel sociale huur en middenhuur tot en met 186 punten)",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null,
+        "toelichting": "Geen landelijke reeks gevonden van het aantal of aandeel gereguleerde huurwoningen na invoering van de Wet betaalbare huur (1 juli 2024). Zie KL-WON-001."
+      }
     }
   ],
   "groepen": [
@@ -264,8 +304,7 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.05
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -273,29 +312,25 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": 0.05
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": 0.05
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -358,8 +393,7 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -367,29 +401,25 @@
             "indicatief",
             "indicatief",
             "afgeleid"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -456,8 +486,7 @@
             "indicatief",
             "aanname",
             "aanname"
-          ],
-          "mediaan2030": -0.15
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -465,29 +494,25 @@
             "indicatief",
             "aanname",
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": 0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -551,8 +576,7 @@
             "indicatief",
             "indicatief",
             "aanname"
-          ],
-          "mediaan2030": 0.05
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -560,29 +584,25 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": 0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": 0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": 0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -649,8 +669,7 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -658,29 +677,25 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         }
       ],
       "groepen": [
@@ -743,8 +758,7 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": 0.05
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -752,29 +766,25 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": 0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": 0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -841,8 +851,7 @@
             "aanname",
             "indicatief",
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -850,29 +859,25 @@
             "aanname",
             "indicatief",
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -939,8 +944,7 @@
             "aanname",
             "aanname",
             "afgeleid"
-          ],
-          "mediaan2030": 0.08
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -948,29 +952,25 @@
             "aanname",
             "aanname",
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -1037,8 +1037,7 @@
             "aanname",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.01
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -1046,29 +1045,25 @@
             "aanname",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.01
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -1131,8 +1126,7 @@
             "aanname",
             "aanname",
             "afgeleid"
-          ],
-          "mediaan2030": 0.04
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -1140,29 +1134,25 @@
             "aanname",
             "aanname",
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "afgeleid"
-          ],
-          "mediaan2030": 0
+          ]
         }
       ],
       "groepen": [
@@ -1229,8 +1219,7 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-marktprijs",
@@ -1238,29 +1227,25 @@
             "indicatief",
             "indicatief",
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "overbelasting-huur-gereduceerd",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "toegang-huurwoning",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         },
         {
           "subdoel": "regulering-huurprijs",
           "soorten": [
             "indicatief"
-          ],
-          "mediaan2030": -0.02
+          ]
         }
       ],
       "groepen": [

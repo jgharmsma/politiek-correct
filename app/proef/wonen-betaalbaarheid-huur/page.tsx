@@ -22,15 +22,63 @@ const GROEP: Record<string, string> = {
   "particuliere-verhuurders": "Particuliere verhuurders",
 };
 
+// Publiekstaal (methodiek 8.6): korte naam en beschrijving zonder jargon. Het volledige instrument staat in het dossier.
+const PUBLIEK: Record<string, { naam: string; tekst: string }> = {
+  "m-huurtoeslag-normhuur": {
+    naam: "Huurtoeslag op basis van een vaste standaardhuur",
+    tekst: "De huurtoeslag hangt niet meer af van de huur die je echt betaalt, maar van een vaste standaardhuur min een eigen bijdrage die meegroeit met je inkomen. Wie goedkoper woont, houdt het verschil; wie duurder woont, betaalt het verschil zelf.",
+  },
+  "m-passend-toewijzen-grens-verhogen": {
+    naam: "Hogere huurgrens bij toewijzen aan lage inkomens",
+    tekst: "Huishoudens met huurtoeslag krijgen nu alleen een sociale huurwoning onder een bepaalde huur. Die grens gaat omhoog, zodat corporaties hun woningen voor iets meer kunnen verhuren. Hoeveel hoger is in het voorstel niet vastgelegd.",
+  },
+  "m-sociale-huur-inflatievolgend": {
+    naam: "Sociale huur stijgt hoogstens met de inflatie",
+    tekst: "De maximale jaarlijkse huurverhoging in de sociale huur wordt gelijk aan de inflatie, zonder extra opslag.",
+  },
+  "m-huurtoeslag-onzelfstandig": {
+    naam: "Huurtoeslag ook voor kamers",
+    tekst: "Wie een kamer of andere woonruimte met gedeelde voorzieningen huurt, krijgt ook recht op huurtoeslag.",
+  },
+  "m-woz-cap-loslaten": {
+    naam: "Woningwaarde telt weer volledig mee in de maximale huur",
+    tekst: "De maximale huur hangt af van een puntenstelsel. Nu telt de waarde van de woning voor hoogstens een derde van de punten mee. Die grens vervalt, zodat dure woningen een hogere maximale huur krijgen.",
+  },
+  "m-huurverlaging-slecht-label": {
+    naam: "Geen huurverhoging tot de woning geïsoleerd is",
+    tekst: "Verhuurders moeten hun woningen isoleren. Tot dat gebeurd is, mag de huur niet omhoog.",
+  },
+  "m-inkomensgrens-sociale-huur-hoger": {
+    naam: "Sociale huur open voor alle inkomens behalve de hoogste 25%",
+    tekst: "De inkomensgrens gaat omhoog, zodat iedereen behalve de hoogste 25% van de inkomens op grond van inkomen in aanmerking komt voor een sociale huurwoning.",
+  },
+  "m-iah-verplicht": {
+    naam: "Verplichte extra huurverhoging voor hogere inkomens in de sociale huur",
+    tekst: "Corporaties moeten huurders met een hoger inkomen elk jaar 50 of 100 euro per maand meer laten betalen, tot de maximale huur. Het gaat om ongeveer 177.000 huishoudens.",
+  },
+  "m-ovb-investeerders-7": {
+    naam: "Lagere belasting bij aankoop van huurwoningen door beleggers",
+    tekst: "De belasting die beleggers betalen als ze een woning kopen, gaat van 8% naar 7%.",
+  },
+  "m-vermogenstoets-sociale-huur": {
+    naam: "Vermogenstoets bij toewijzen van sociale huur",
+    tekst: "Wie meer spaargeld of vermogen heeft dan ongeveer 119.000 euro (de grens voor stellen in 2026), betaalt een hogere aanvangshuur. Boven het dubbele, ongeveer 237.000 euro, krijg je geen sociale huurwoning meer.",
+  },
+  "m-wbh-optimalisatie": {
+    naam: "Aanpassingen in het puntenstelsel voor de maximale huur",
+    tekst: "Drie aanpassingen: een opslag op de maximale huur van dure woningen, geen aftrek meer voor een woning zonder buitenruimte, en meer punten voor kleine monumenten. Een voorbeeld: ongeveer 95 euro per maand meer maximale huur.",
+  },
+};
+
 // Uitlegplicht ijkpunt (methodiek 4.3, v1.5): waarom het voorstel afwijkt van planbureaus en adviesraden.
 // Gebaseerd op de mediane neveneffecten in de drie normale scoringsruns (dossier.json).
 const AFWIJKING: Record<string, string> = {
   "m-woz-cap-loslaten":
-    "De beoordelaars zien weinig effect op de woonlasten, maar wel minder regels voor verhuurders (vrijheid en regeldruk +1). Dat geeft hier de doorslag. Het CPB ziet geen verbetering van betaalbaarheid of aanbod. Wie regeldruk minder zwaar laat wegen, komt hier anders uit.",
+    "De beoordelaars zien weinig effect op de woonlasten, maar wel minder regels voor verhuurders. Dat geeft hier de doorslag. Het CPB beschrijft dat maar een klein aantal woningen wordt geraakt en dat hogere huren tot iets meer huurtoeslag leiden. In de geraadpleegde bronnen is geen berekende verbetering van betaalbaarheid of aanbod gevonden. De uitkomst kan dus afhangen van hoe zwaar minder regels weegt tegenover een klein effect op de woonlasten.",
   "m-ovb-investeerders-7":
-    "De verlaging kost de overheid ongeveer 140 miljoen euro per jaar. De beoordelaars zien daar weinig effect op huurders tegenover (overheidsfinanciën -1). Het IBO ziet de verlaging als verbetering van het investeringsklimaat, maar heeft het verschil tussen 8 en 7 procent niet apart doorgerekend.",
+    "De verlaging kost de overheid ongeveer 140 miljoen euro per jaar. De beoordelaars zien daar weinig effect op huurders tegenover. Het IBO ziet de verlaging als verbetering van het investeringsklimaat, maar heeft het verschil tussen 8 en 7 procent niet apart doorgerekend.",
   "m-wbh-optimalisatie":
-    "De beoordelaars zien weinig effect op de woonlasten en tellen de extra regels zwaarder (vrijheid en regeldruk -1). De Raad van State had geen bezwaar tegen de aanpassing. Het is geen effectstudie: daarom weegt dit oordeel niet zwaar in de berekening.",
+    "De Raad van State had geen opmerkingen over de aanpassing en adviseerde haar in te voeren. Dat advies is geen effectstudie en wordt niet in het rekenmodel gebruikt. De beoordelaars schatten kleine nadelige effecten op de woonlasten en extra regels door de aangepaste puntentelling. Daarom komt de berekening uit op schrappen.",
 };
 
 const fmt = (n: number, d = 0) => n.toLocaleString("nl-NL", { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -70,16 +118,17 @@ function Label({ children, toon = "neutraal" }: { children: React.ReactNode; too
 function WijzigingKaart({ w }: { w: Wijziging }) {
   const geraakt = w.groepen.filter((g) => g.netto !== 0);
   const kosten = w.kosten.waarde;
+  const publiek = PUBLIEK[w.id];
   return (
     <div className="flex h-full flex-col gap-3 rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
       <div className="space-y-1">
         <Label>{w.actie === "toevoegen" ? "Toevoegen" : "Schrappen"}</Label>
         <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
-          {w.naam}
+          {publiek?.naam ?? w.naam}
         </h3>
       </div>
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-        {w.instrument?.instrument} {w.instrument?.omvang}
+        {publiek?.tekst ?? `${w.instrument?.instrument} ${w.instrument?.omvang}`}
       </p>
       <div className="flex flex-wrap gap-1.5">
         {geraakt.length === 0 ? <Label>Geen groep merkbaar anders</Label> : null}
@@ -92,10 +141,10 @@ function WijzigingKaart({ w }: { w: Wijziging }) {
       <dl className="mt-auto grid grid-cols-2 gap-2 text-sm" style={{ color: "var(--muted)" }}>
         <div>
           <dt className="font-semibold" style={{ color: "var(--foreground)" }}>
-            Kosten voor de samenleving
+            {w.actie === "schrappen" && kosten !== 0 ? "Besparing door schrappen" : "Kosten voor de samenleving"}
           </dt>
           <dd>
-            {kosten === 0 ? "geen" : `${fmt(kosten)} mln per jaar`}
+            {kosten === 0 ? "geen" : `ongeveer ${fmt(kosten)} miljoen euro per jaar`}
             {w.kostenStatus === "geschat" ? " (geschat)" : ""}
           </dd>
         </div>
@@ -164,8 +213,8 @@ export default function ProefPagina() {
         </div>
         <div className="space-y-3 md:col-span-2">
           <Tekst>
-            Het huidige beleid zit ongeveer {fmt(100 - bs.p50)} punten onder het beste pakket dat de AI vond. Een score van 100
-            zou betekenen dat het huidige beleid al het beste is wat we konden vinden.
+            Het huidige beleid zit ongeveer {fmt(100 - bs.p50)} punten onder het beste pakket dat de AI vond. Bij 100 hadden we
+            geen alternatief gevonden dat met voldoende zekerheid beter is.
           </Tekst>
           <Tekst>
             Het is een <strong style={{ color: "var(--foreground)" }}>voorlopige</strong> score. Van de effecten van de maatregelen
@@ -178,11 +227,12 @@ export default function ProefPagina() {
 
       <Blok titel="Wat we meten">
         <Tekst>
-          Twee cijfers van Eurostat, de Europese statistiekdienst: het aandeel mensen met een laag inkomen dat meer dan 40% van
-          het inkomen kwijt is aan wonen, en hetzelfde voor huurders met een huur tegen marktprijs. Op de Europese meetlat haalt
-          Nederland nu {fmt(lage?.nu ?? 0)} van 100 voor lage inkomens en {fmt(markt?.nu ?? 0)} voor huurders tegen marktprijs:
-          bij die laatste groep hoort Nederland bij de slechtste landen van Europa. Met het huidige beleid verwachten we rond
-          2030-2035 voor lage inkomens {fmt(lage?.huidigBeleid?.p50 ?? 0)}, met het voorstel {fmt(lage?.aiVoorstel?.p50 ?? 0)}.
+          Twee cijfers van Eurostat, de Europese statistiekdienst. In {lage?.huidig?.jaar} besteedde{" "}
+          {fmt(lage?.huidig?.waarde ?? 0, 1)}% van de mensen met een laag inkomen meer dan 40% van het inkomen aan wonen. Onder
+          huurders met een huur tegen marktprijs was dat {fmt(markt?.huidig?.waarde ?? 0, 1)}%. Op de Europese meetlat is dat
+          respectievelijk {fmt(lage?.nu ?? 0)} en {fmt(markt?.nu ?? 0)} van 100 punten. Voor huurders tegen marktprijs hoort
+          Nederland daarmee bij de slechtst presterende landen van de EU. Met het huidige beleid verwachten we rond 2030-2035
+          op de meetlat voor lage inkomens {fmt(lage?.huidigBeleid?.p50 ?? 0)}, met het voorstel {fmt(lage?.aiVoorstel?.p50 ?? 0)}.
           Voor huurders tegen marktprijs verandert het beeld met geen van beide veel.
         </Tekst>
         <Tekst>
@@ -206,15 +256,15 @@ export default function ProefPagina() {
 
       <Blok titel="Wie merkt er wat van">
         <Tekst>
-          Van alle inwoners gaat {fmt(data.breedte.positief * 100)}% er per saldo op vooruit en {fmt(data.breedte.negatief * 100)}%
-          achteruit; de rest merkt weinig verschil. Huurders zonder huurtoeslag gaan er het meest op vooruit. De laagste
+          In de indeling naar woonsituatie vallen groepen met samen {fmt(data.breedte.positief * 100)}% van de inwoners positief
+          uit en {fmt(data.breedte.negatief * 100)}% negatief; voor de overige groepen is het effect per saldo neutraal. Dat
+          betekent niet dat ieder individu niets merkt. Huurders zonder huurtoeslag gaan er het meest op vooruit. De laagste
           inkomens gaan er licht op vooruit.{" "}
           {extraGeraakt
             .filter((g) => g.netto < 0)
-            .map((g) => `${GROEP[g.id]} gaan er licht op achteruit.`)
+            .map((g) => `Daarnaast gaan ${GROEP[g.id].toLowerCase()}, apart bekeken, er licht op achteruit.`)
             .join(" ")}{" "}
-          {data.uitgesloten} pakketten die op papier beter scoorden, vielen af omdat een kwetsbare groep er sterk op achteruit
-          zou gaan.
+          {data.uitgesloten} vooraf samengestelde pakketten vielen af omdat een kwetsbare groep er sterk op achteruit zou gaan.
         </Tekst>
         <Tekst>
           Maatschappelijke kosten: ongeveer {fmt(data.kostenPerHuishouden.p50)} euro per huishouden per jaar (
@@ -235,7 +285,7 @@ export default function ProefPagina() {
             {afwijkend.map((w) => (
               <li key={w.id} className="rounded-xl p-4" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
                 <p className="font-semibold" style={{ color: "var(--foreground)" }}>
-                  {w.actie === "toevoegen" ? "Toevoegen" : "Schrappen"}: {w.naam}
+                  {w.actie === "toevoegen" ? "Toevoegen" : "Schrappen"}: {PUBLIEK[w.id]?.naam ?? w.naam}
                 </p>
                 <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                   {AFWIJKING[w.id] ?? "Uitleg volgt."}
@@ -259,8 +309,8 @@ export default function ProefPagina() {
           </li>
           <li>
             · <strong style={{ color: "var(--foreground)" }}>{data.robuust ? "Robuust." : "Gevoelig voor keuzes."}</strong> Met
-            een andere meetlat of zonder een van de twee cijfers blijft het voorstel beter dan het huidige beleid en grotendeels
-            hetzelfde.
+            een andere meetlat of zonder een van de twee cijfers blijft het voorstel beter dan het huidige beleid, en minstens de
+            helft van de wijzigingen blijft gelijk.
           </li>
           <li>
             · <strong style={{ color: "var(--foreground)" }}>Toegang niet gemeten.</strong> Zie hierboven.

@@ -1,6 +1,6 @@
 # Methodiek PolitiekCorrect (v1.5)
 
-Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. v1.5 (geloofwaardigheid: bewijsdrempel, bewijslabel, ijkpunt planbureaus, controle op toevalstreffer, robuustheid op richting) vastgesteld op 2026-10-31. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. v1.5 (geloofwaardigheid: bewijsdrempel, bewijslabel, ijkpunt planbureaus, controle op toevalstreffer, robuustheid op richting) vastgesteld op 2026-10-31. v1.6-concept (werkbaarheid) ter vaststelling. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -151,7 +151,7 @@ thema         = gemiddelde van de subthema's (gelijke gewichten)
 - Gepubliceerd met 80%-band, bijvoorbeeld "beleidsscore 88 (83-94): het huidige beleid laat ongeveer 12 punten liggen".
 - Waar Nederland in Europa staat, verandert de beleidsscore niet. Een land dicht bij de Europese top kan een lage beleidsscore hebben, en andersom.
 
-**Bewijskwaliteit en publicatiedrempel (v1.5).** Bij elke beleidsscore hoort een label voor de bewijskwaliteit: het aandeel effecten bij de maatregelen die het AI-voorstel verandert, dat direct gemeten of uit bronnen afgeleid is (niet indicatief). **Sterk** vanaf 60%, **gemiddeld** vanaf 30%, anders **zwak**. Is het bewijs zwak, dan toont de site geen beleidsscore maar "nog geen oordeel mogelijk", met de richting van het voorstel als voorlopige aanwijzing en een uitleg over wat er ontbreekt.
+**Bewijskwaliteit (v1.5, herzien in v1.6).** Bij elke beleidsscore hoort een label voor de bewijskwaliteit: het aandeel effecten bij de maatregelen die het AI-voorstel verandert, dat direct gemeten of uit bronnen afgeleid is (niet indicatief en niet op een aanname gebaseerd, 5.3). **Sterk** vanaf 60%, **gemiddeld** vanaf 30%, anders **zwak**. Een goedgekeurd dossier krijgt altijd een beleidsscore. Het label staat er direct naast. Bij zwak bewijs heet het een **voorlopige score**, met uitleg over wat er ontbreekt en welke effecten geschat zijn. *(v1.5 toonde bij zwak bewijs geen score. Dat bleek in de pilot zo streng dat vrijwel geen thema een score zou krijgen, terwijl ook planbureaus veel met onderbouwde schattingen werken.)*
 
 **Ijkpunt planbureaus (v1.5).** Per subthema zoekt de onderzoeker wat planbureaus, IBO's en adviesraden concluderen over de maatregelen in het AI-voorstel (`ijkpunt.json`). Wijkt het voorstel daarvan af, dan verandert de uitkomst niet, maar legt de publicatie uit waarom: welke aanname, bron of waardekeuze het verschil maakt.
 
@@ -173,6 +173,12 @@ Belastingen, premies en toeslagen zijn **overdrachten**: geld dat van de ene gro
 Elke maatregel heeft daarnaast een **budgettair effect** (miljoen euro per jaar, positief = kost de overheid geld). Dat bepaalt de dekking en het begrotingsoverzicht, maar telt niet in het kostensubdoel.
 
 Een maatregel zonder eigen dekking wordt doorgerekend met **twee standaarddekkingen**: (a) generieke lastenverzwaring naar draagkracht en (b) generieke uitgavenverlaging. Beide zijn overdrachten en verschillen in wie betaalt; dat staat in de groeps- en inkomenseffecten.
+
+**Ontbrekende ramingen (v1.6).** Een nul is alleen toegestaan als de maatregel aantoonbaar niets kost. Ontbreekt een raming, dan geldt deze volgorde:
+1. **Zoeken:** de onderzoeker zoekt gericht naar een raming (planbureau, IBO, uitvoeringstoets, evaluatie, vergelijkbare maatregel in binnen- of buitenland).
+2. **Schatten:** is er geen raming, dan maakt de onderzoeker een realistische schatting met de redenering erbij en een ruime band (laag hoogstens de helft, hoog minstens het dubbele van de centrale waarde). De schatting heet `geschat` en telt gewoon mee in het rekenmodel.
+3. **Onbekend:** alleen als zelfs de orde van grootte niet te schatten is. Zo'n maatregel kan het voorstel niet veranderen: het rekenmodel voegt hem niet toe en schrapt hem niet.
+De site vermeldt bij elk voorstel welke kosten geschat en welke onbekend zijn.
 
 Het rekenmodel maakt een **begrotingsoverzicht over alle thema's heen**: de som van de budgettaire effecten en dekkingen van alle AI-voorstellen. Dat overzicht staat op de site.
 
@@ -199,7 +205,7 @@ Elk effect geldt ten opzichte van **dezelfde situatie zonder deze maatregel**. P
 
 1. **Effect op elke subdoel-indicator**, in de eenheid van de indicator (niet in scorepunten), voor 2030 en 2035, van een van drie soorten:
    - `direct-gemeten`: de bron meet dit effect op deze indicator;
-   - `afgeleid`: berekend uit een bronparameter (bijv. een elasticiteit) met een vastgelegde afleiding (parameter, aannames, formule). Het rekenmodel voert de formule uit;
+   - `afgeleid`: berekend uit een bronparameter (bijv. een elasticiteit) met een vastgelegde afleiding (parameter, aannames, formule). Het rekenmodel voert de formule uit. Een parameter die niet letterlijk uit de bron volgt, mag als **aanname** (v1.6): benoemd als aanname, met redenering en een ruime band. De berekening blijft gelden, maar het effect telt voor het bewijslabel (4.3) als indicatief. Een aanname mag nooit als bronwaarde gepresenteerd worden;
    - `indicatief`: alleen richting en grootteklasse. De klassen zijn klein, middel en groot, uitgedrukt als 2, 5 en 10% van de schaal (P90 - P10). De band is altijd 0 tot 2x de klasse.
 2. **Overlap** met andere maatregelen op dezelfde indicator: welk deel van het effect verdwijnt als beide worden ingevoerd (factor 0-1). Daarnaast **conflicten**: maatregelen die niet samen kunnen.
 3. **Groepseffecten** (5.4) op de schaal ++ / + / 0 / - / -- / ?, inclusief de lasten van de dekking.
@@ -293,7 +299,7 @@ Stappen per thema:
 2. **Inventaris per subthema**: huidig beleid, kandidaatmaatregelen, feiten, kosten, steelman.
 3. **Neutraal sjabloon**: hoofdagent herschrijft de maatregelen zonder herkomst en partijtaal.
 4. **Blind scoren**: drie onafhankelijke scoringsruns plus één spiegelrun (8.4). De spreiding tussen runs telt mee als extra onzekerheid.
-5. **Toetsen**: bronscript, daarna toetser. Maximaal twee herstelrondes. Na twee afgekeurde rondes wordt het subthema **niet gepubliceerd**, met de reden op de site.
+5. **Toetsen**: bronscript, daarna toetser. Maximaal twee herstelrondes. Na twee afgekeurde rondes wordt het subthema **niet gepubliceerd**, met de reden op de site. De toetser keurt alleen af om **fouten** (v1.6): een rekenfout, een bron die iets anders zegt dan beweerd, een aanname gepresenteerd als bronwaarde, een dubbele telling, een ontbrekende maatregel, groep, dekking of kostenpost, of een overtreden harde regel of methodiekregel. Onzekerheid die eerlijk benoemd is en in de band zit, is een verbeterpunt en geen reden om af te keuren.
 6. **Rekenen**: rekenmodel.
 7. **Publiekstekst**: hoofdagent schrijft laag 1 en 2; toetser controleert die op taal en op trouw aan de data.
 8. **Publicatie**: laag 3 met dossier, bronnen, toetsrapporten, berekening, gevoeligheid en peildatum.
@@ -344,7 +350,7 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 12. Is van een groep niet bekend of die kwetsbaar is, dan wordt hij als kwetsbaar behandeld (voorzichtigheid).
 13. Het hoofdoordeel is de afstand van het huidige beleid tot het best verdedigbare alternatief (beleidsscore, 4.3), niet de positie van Nederland in Europa. De meetlat waarop die afstand wordt uitgedrukt, is wel de Europese schaal, omdat verschillende doelen anders niet tegen elkaar af te wegen zijn.
 14. Belastingen, premies en toeslagen zijn overdrachten: ze tellen niet als kosten of opbrengst, maar via wie erop vooruitgaat en wie inlevert, en via de gevolgen voor later (4.4).
-15. Een beleidsscore wordt alleen getoond als het bewijs onder het voorstel minstens gemiddeld is (30% gemeten of afgeleid); anders "nog geen oordeel mogelijk" (v1.5).
+15. Een goedgekeurd dossier krijgt altijd een beleidsscore, met het bewijslabel ernaast; bij zwak bewijs heet het een voorlopige score (v1.6, vervangt de publicatiedrempel van v1.5). Een realistische schatting met ruime band is beter dan geen oordeel, mits de lezer ziet wat geschat is.
 
 ## 10. Presentatie
 
@@ -413,9 +419,14 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 43. **Robuust (v1.5):** het voorstel heet robuust als het in elke variant van de gevoeligheidsanalyse beter blijft dan het huidige beleid en voor minstens de helft overlapt met het hoofdvoorstel (gemeten op toegevoegde en geschrapte maatregelen). Een exact gelijk pakket is bij lokaal zoeken (H11.42) te streng.
 44. **Controle op toevalstreffer (v1.5):** het gekozen pakket wordt opnieuw doorgerekend met onafhankelijke trekkingen. Is het daar niet met de voorzichtige schatting beter, dan is het verschil niet aantoonbaar. Dit dempt het risico dat bij het vergelijken van veel pakketten een toevallig gunstige trekking wint.
 
+45. **Overlap op alle effecten (v1.6):** een overlapfactor tussen twee maatregelen geldt voor alle gedeelde effecten, ook neveneffecten. Doen twee maatregelen grotendeels hetzelfde (de een maakt de ander overbodig), dan worden ze als conflict vastgelegd: het voorstel kiest er hoogstens één.
+46. **Onbekende kosten (v1.6):** een maatregel met kosten `onbekend` (4.4) blijft in elk pakket in de stand van het huidige beleid. Geschatte kosten tellen mee als gewone band.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer
+
+**Haalbaarheidseis (v1.6):** een nieuwe of strengere regel wordt alleen voorgesteld als de pilot er daarna nog een score mee kan halen. Wie een regel voorstelt, laat zien wat die met de pilot doet.
 
 | Versie | Datum | Wijziging |
 |---|---|---|
@@ -426,3 +437,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 1.3 | 2026-10-31 | Beleidsscore als hoofdgetal: afstand van het huidige beleid tot het AI-voorstel; positie in Europa wordt context (H4.3, H9.13, H10). Aanleiding: vraag van de eigenaar na de eerste goedgekeurde kaders; vastgesteld door de eigenaar |
 | 1.4 | 2026-10-31 | Kostensubdoel meet maatschappelijke kosten; belastingen en toeslagen zijn overdrachten (4.4, H9.14). Terugvalregel verdeling, onder- en bovenkant (4.1). H11.32-37. Aanleiding: toetsronde 2 van zes kaders; vastgesteld door de eigenaar |
 | 1.5 | 2026-10-31 | Geloofwaardigheid: bewijslabel en publicatiedrempel (H4.3, H9.15), ijkpunt planbureaus met uitlegplicht, robuustheid op richting (H11.43), controle op toevalstreffer (H11.44). Aanleiding: pilot ronde 2 en vraag van de eigenaar; vastgesteld door de eigenaar |
+| 1.6-concept | 2026-10-31 | Werkbaarheid: score altijd met bewijslabel, voorlopige score bij zwak bewijs (4.3, H9.15); volgorde zoeken, schatten, onbekend voor kosten (4.4, H11.46); aannames toegestaan mits benoemd (5.3); toetser keurt alleen af om fouten (H7); overlap op alle effecten (H11.45); haalbaarheidseis voor nieuwe regels. Aanleiding: dossiertoets pilot en zorg van de eigenaar dat de methodiek te streng wordt om ooit tot een score te komen |

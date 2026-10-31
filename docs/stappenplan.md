@@ -108,6 +108,8 @@ Stand avond 31-10: **ijkpunt planbureaus** klaar (`ijkpunt.md`, bronscript 38/38
 7. Bronscript: opgelost. Herkent nu ID's als SCR-1-002 en slaat archiefmappen `ronde-N/` over. Over de vier scoringsbestanden: 1.889 verwijzingen, 1.877 ok, 12 niet eenduidig (allemaal EIB -18,5%, zie punt 3).
 Daarna: herberekenen, dossiertoets ronde 2.
 
+**Besluit eigenaar 31-10 (avond):** keuze C voor onbekende kosten (eerst zoeken, dan realistisch schatten met ruime band, pas onbekend als zelfs de orde van grootte ontbreekt), en een eerste thema mét score uitwerken. Zorg: methodiek niet zo streng dat er nooit een score komt. Daarom **v1.6-concept (werkbaarheid)** in `docs/methodiek.md`, wacht op vaststelling. Na vaststelling: rekenmodel H11.45-46 en bewijslabel (aanname telt als indicatief), pc-onderzoeker en pc-toetser bijwerken, herstel pilot via Harvey (kosten zoeken/schatten, afleidingen, spiegel S08, dekking/incidentie), herberekenen, dossiertoets ronde 2, proefpagina met score. Daarna woningbouw-aanbod voor de themascore Wonen.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

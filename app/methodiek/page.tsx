@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Methodiek",
   description:
-    "Hoe PolitiekCorrect het huidige beleid vergelijkt met het best verdedigbare alternatief: doelen, meetlat, beoordeling van maatregelen, harde regels, waarborgen en waardekeuzes.",
+    "Hoe PolitiekCorrect het huidige beleid scoort ten opzichte van het AI-beleid: doelen, meetlat, beoordeling van maatregelen, harde regels, waarborgen en waardekeuzes.",
   alternates: { canonical: "/methodiek" },
 };
 
@@ -12,11 +12,21 @@ export const metadata: Metadata = {
 const VERSIE = "1.4";
 const VASTGESTELD = "31 oktober 2026";
 
+const NAV: { href: string; label: string }[] = [
+  { href: "#stappen", label: "Stappen" },
+  { href: "#beleidsscore", label: "Score" },
+  { href: "#kaders", label: "Kaders" },
+  { href: "#harde-regels", label: "Harde regels" },
+  { href: "#doelen", label: "Doelen" },
+  { href: "#waarborgen", label: "Waarborgen" },
+  { href: "#verdieping", label: "Verdieping" },
+];
+
 const STAPPEN: { titel: string; tekst: string }[] = [
   {
     titel: "Meten hoe Nederland ervoor staat",
     tekst:
-      "Per onderwerp kiezen we een paar meetbare doelen, bijvoorbeeld hoeveel huishoudens met een laag inkomen te veel aan huur kwijt zijn. We vergelijken Nederland met de rest van Europa en schatten waar we in 2030 en 2035 uitkomen als het huidige beleid doorloopt.",
+      "Per onderwerp kiezen we een paar meetbare doelen, bijvoorbeeld hoeveel huishoudens met een laag inkomen te veel aan huur kwijt zijn. We schatten waar we in 2030 en 2035 uitkomen als het huidige beleid doorloopt. Europa gebruiken we als meetlat om doelen vergelijkbaar te maken, niet als hoofdoordeel.",
   },
   {
     titel: "Alle opties verzamelen",
@@ -31,12 +41,12 @@ const STAPPEN: { titel: string; tekst: string }[] = [
   {
     titel: "Rekenen",
     tekst:
-      "Een rekenmodel, geen mens en geen AI, vergelijkt het huidige beleid met alle combinaties van maatregelen, inclusief wat ze kosten en wie dat betaalt. Het best verdedigbare pakket is het AI-voorstel.",
+      "Een rekenmodel, geen mens en geen AI, vergelijkt het huidige beleid met alle combinaties van maatregelen, inclusief wat ze kosten en wie dat betaalt. Het best verdedigbare pakket is het AI-beleid.",
   },
   {
     titel: "De beleidsscore",
     tekst:
-      "De beleidsscore laat zien hoeveel het huidige beleid laat liggen ten opzichte van dat AI-voorstel. Daarbij staat altijd wie erop vooruitgaat, wie inlevert en wat het kost.",
+      "De beleidsscore laat zien hoe Nederland scoort ten opzichte van dat AI-beleid. Daarbij staat altijd wie erop vooruitgaat, wie inlevert en wat het kost, per bevolkingslaag.",
   },
 ];
 
@@ -51,11 +61,25 @@ const DOELEN: { code: string; titel: string; zin: string }[] = [
   { code: "D8", titel: "Houdbaar voor later", zin: "Gezonde overheidsfinanciën en geen rekening doorschuiven naar volgende generaties." },
 ];
 
-const HARDE_REGELS: string[] = [
-  "Een groep met weinig financiële buffer mag er niet sterk op achteruitgaan, tenzij het voorstel dat zelf compenseert. De 20% huishoudens met de laagste inkomens valt daar altijd onder.",
-  "Een voorstel mag niet in strijd zijn met de Grondwet, Europees recht of verdragen. Vraagt het een wetswijziging, dan staat dat erbij.",
-  "Elk voorstel is betaald. Wie zegt wat het kost, zegt ook wie dat betaalt.",
-  "Maatregelen in één voorstel mogen elkaar niet tegenspreken.",
+const HARDE_REGELS: { titel: string; tekst: string }[] = [
+  {
+    titel: "Kwetsbare groepen",
+    tekst:
+      "Een groep met weinig financiële buffer mag er niet sterk op achteruitgaan, tenzij het voorstel dat zelf compenseert. De 20% huishoudens met de laagste inkomens valt daar altijd onder.",
+  },
+  {
+    titel: "Wet en verdragen",
+    tekst:
+      "Een voorstel mag niet in strijd zijn met de Grondwet, Europees recht of verdragen. Vraagt het een wetswijziging, dan staat dat erbij.",
+  },
+  {
+    titel: "Alles is betaald",
+    tekst: "Elk voorstel is betaald. Wie zegt wat het kost, zegt ook wie dat betaalt.",
+  },
+  {
+    titel: "Geen tegenstrijdigheden",
+    tekst: "Maatregelen in één voorstel mogen elkaar niet tegenspreken.",
+  },
 ];
 
 const WAARBORGEN: { titel: string; tekst: string }[] = [
@@ -82,7 +106,7 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
   {
     titel: "Voorzichtig kiezen",
     tekst:
-      "Het AI-voorstel wijkt alleen af van het huidige beleid als het met ruime marge beter uitkomt. Bewezen maatregelen gaan voor veelbelovende maar onbewezen ideeën.",
+      "Het AI-beleid wijkt alleen af van het huidige beleid als het met ruime marge beter uitkomt. Bewezen maatregelen gaan voor veelbelovende maar onbewezen ideeën.",
   },
   {
     titel: "Hangt het af van een keuze?",
@@ -93,7 +117,7 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
 
 const WAARDEKEUZES: string[] = [
   "De doelen volgen de Brede Welvaart-monitor van het CBS, aangevuld met vrijheid en rechtsstaat.",
-  "Het hoofdoordeel is hoeveel het huidige beleid laat liggen ten opzichte van het best verdedigbare alternatief, niet hoe Nederland in Europa scoort. Europa dient wel als meetlat, omdat je verschillende doelen anders niet tegen elkaar kunt afwegen.",
+  "Het hoofdoordeel is hoe Nederland scoort ten opzichte van het AI-beleid, niet hoe Nederland in Europa scoort. Europa dient wel als meetlat, omdat je verschillende doelen anders niet tegen elkaar kunt afwegen.",
   "De meetlat loopt van het zwakste tiende tot het beste tiende van de EU-landen. Het doel dat de politiek zelf stelt, tonen we ernaast.",
   "Alle doelen binnen een onderwerp wegen even zwaar, en elke persoon telt even zwaar.",
   "Bescherming van kwetsbare groepen loopt via een harde regel, niet via een extra gewicht. Is niet bekend of een groep kwetsbaar is, dan gaan we ervan uit van wel.",
@@ -105,12 +129,27 @@ const WAARDEKEUZES: string[] = [
   "Klimaat, vrijheid en regeldruk, houdbaarheid en kwetsbaarheid worden bij elke maatregel apart gecontroleerd.",
 ];
 
-const NIET: string[] = [
-  "Geen stemadvies. We vergelijken met het beleid van het kabinet, niet met individuele partijen.",
-  "Geen perfect beleid. Het AI-voorstel is het beste pakket uit de onderzochte opties. Een beleidsscore van 100 betekent dat we geen aantoonbaar beter alternatief vonden.",
-  "Geen voorspelling met zekerheid. Effecten zijn schattingen; elke score heeft een marge, en is het verschil kleiner dan die marge, dan zeggen we dat.",
-  "Niet alles is meetbaar. Wat we niet kunnen meten, staat erbij als kennislacune.",
+const NIET: { titel: string; tekst: string }[] = [
+  {
+    titel: "Geen stemadvies",
+    tekst: "We vergelijken met het beleid van het kabinet, niet met individuele partijen.",
+  },
+  {
+    titel: "Geen perfect beleid",
+    tekst:
+      "Het AI-beleid is het beste pakket uit de onderzochte opties. Score 100 betekent dat we geen aantoonbaar beter alternatief vonden.",
+  },
+  {
+    titel: "Geen zekerheid",
+    tekst: "Effecten zijn schattingen; elke score heeft een marge. Is het verschil kleiner dan die marge, dan zeggen we dat.",
+  },
+  {
+    titel: "Niet alles meetbaar",
+    tekst: "Wat we niet kunnen meten, staat erbij als kennislacune.",
+  },
 ];
+
+const LAGEN = ["Jong", "Oud", "Laag inkomen", "Hoog inkomen", "Huurders", "Kopers"];
 
 function Sectie({ titel, children, id }: { titel: string; children: React.ReactNode; id?: string }) {
   return (
@@ -123,9 +162,12 @@ function Sectie({ titel, children, id }: { titel: string; children: React.ReactN
   );
 }
 
-function Kaart({ children }: { children: React.ReactNode }) {
+function Kaart({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+    <div
+      className={`rounded-xl p-5 ${className}`}
+      style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+    >
       {children}
     </div>
   );
@@ -148,40 +190,60 @@ function Lijst({ items }: { items: string[] }) {
 
 export default function MethodiekPagina() {
   return (
-    <div className="pagina leestekst min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
+    <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Hoe we beleid beoordelen
         </h1>
-        <p className="text-lg leading-relaxed max-w-3xl" style={{ color: "var(--muted)" }}>
-          PolitiekCorrect vergelijkt per onderwerp het huidige beleid met het best verdedigbare alternatief dat een AI
-          kan onderbouwen met openbare cijfers en onderzoek. Hieronder staat hoe dat gaat, welke regels gelden en welke
-          keuzes we daarbij hebben gemaakt.
+        <p className="text-lg leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+          AI rekent het best verdedigbare beleid uit, voor iedere bevolkingslaag. De beleidsscore laat zien hoe
+          Nederland daarop scoort ten opzichte van dat AI-beleid. Hieronder: hoe dat werkt, welke harde regels gelden,
+          en welke keuzes vastliggen.
         </p>
-        <p className="text-sm" style={{ color: "var(--subtle)" }}>
+        <p className="text-sm" style={{ color: "var(--subtle)", maxWidth: "none" }}>
           Methodiek versie {VERSIE}, vastgesteld op {VASTGESTELD}. Wie wat doet staat op{" "}
           <Link href="/werkwijze" className="text-link">
             Hoe de AI werkt
           </Link>
           .
         </p>
+        <nav aria-label="Op deze pagina" className="flex flex-wrap gap-2 pt-1">
+          {NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3 py-1 text-sm font-semibold transition hover:opacity-90"
+              style={{
+                color: "var(--foreground)",
+                background: "var(--card-bg)",
+                border: "1px solid var(--card-border)",
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
       </header>
 
-      <Sectie titel="In vijf stappen">
-        <ol className="space-y-4">
+      <Sectie titel="In vijf stappen" id="stappen">
+        <ol className="space-y-4" style={{ maxWidth: "none" }}>
           {STAPPEN.map((s, i) => (
             <li key={s.titel} className="flex gap-4">
               <span
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-                style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)", color: "var(--foreground)" }}
+                style={{
+                  background: "var(--card-bg)",
+                  border: "1px solid var(--card-border)",
+                  color: "var(--foreground)",
+                }}
               >
                 {i + 1}
               </span>
-              <div>
+              <div className="min-w-0 flex-1">
                 <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
                   {s.titel}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
                   {s.tekst}
                 </p>
               </div>
@@ -190,29 +252,174 @@ export default function MethodiekPagina() {
         </ol>
       </Sectie>
 
-      <Sectie titel="De beleidsscore" id="beleidsscore">
-        <Kaart>
-          <p className="leading-relaxed mb-3" style={{ color: "var(--muted)" }}>
-            De beleidsscore loopt van 0 tot 100. <strong style={{ color: "var(--foreground)" }}>100</strong> betekent dat
-            we geen alternatief vonden dat met voldoende zekerheid beter is dan het huidige beleid. Elke punt eronder is
-            een punt die het huidige beleid laat liggen, met kosten en bijeffecten meegerekend.
-          </p>
-          <p className="leading-relaxed mb-3" style={{ color: "var(--muted)" }}>
-            Een voorbeeld: <em>beleidsscore 88 (tussen 83 en 94)</em>. Het huidige beleid laat ongeveer 12 punten liggen.
-            De getallen tussen haakjes geven de onzekerheid aan.
-          </p>
-          <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
-            Hoe Nederland in Europa scoort, verandert de beleidsscore niet. Een land dat er goed voor staat, kan nog
-            steeds veel laten liggen, en andersom. Waar Nederland in Europa staat, laten we apart zien, als achtergrond.
-          </p>
+      <Sectie titel="Wat de score betekent" id="beleidsscore">
+        <Kaart className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: "var(--subtle)" }}>
+                Voorbeeld Nederland
+              </p>
+              <p className="text-4xl sm:text-5xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
+                88
+              </p>
+              <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
+                Beleidsscore (band 83–94)
+              </p>
+            </div>
+            <div className="sm:text-center">
+              <p className="text-sm font-semibold mb-2" style={{ color: "var(--foreground)" }}>
+                Afstand tot AI-beleid
+              </p>
+              <p className="text-3xl font-bold tabular-nums" style={{ color: "#d97706" }}>
+                12
+              </p>
+              <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
+                punten die huidig beleid laat liggen
+              </p>
+            </div>
+            <div className="sm:text-right">
+              <p className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: "var(--subtle)" }}>
+                AI-beleid
+              </p>
+              <p className="text-4xl sm:text-5xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
+                100
+              </p>
+              <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
+                Best verdedigbare pakket
+              </p>
+            </div>
+          </div>
+          <div
+            className="h-3 w-full rounded-full overflow-hidden"
+            style={{ background: "var(--band-bg)", border: "1px solid var(--card-border)" }}
+            aria-hidden
+          >
+            <div
+              className="h-full rounded-full"
+              style={{ width: "88%", background: "linear-gradient(90deg, #f59e0b 0%, #d97706 100%)" }}
+            />
+          </div>
+          <div className="space-y-3">
+            <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+              De beleidsscore loopt van 0 tot 100. <strong style={{ color: "var(--foreground)" }}>100</strong> betekent
+              dat we geen alternatief vonden dat met voldoende zekerheid beter is dan het huidige beleid. Elke punt
+              eronder is afstand tot het AI-beleid, met kosten en bijeffecten meegerekend.
+            </p>
+            <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+              Hoe Nederland in Europa scoort, verandert de beleidsscore niet. Europa tonen we apart, als achtergrond en
+              meetlat.
+            </p>
+          </div>
         </Kaart>
       </Sectie>
 
-      <Sectie titel="Acht doelen">
+      <section id="kaders" className="space-y-4 scroll-mt-24">
+        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Kaders in één oogopslag
+        </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div
+            className="rounded-xl p-5 space-y-3"
+            style={{ background: "var(--notice-bg)", border: "1px solid var(--notice-border)" }}
+          >
+            <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+              Wat dit niet is
+            </p>
+            <ul className="space-y-3">
+              {NIET.map((item) => (
+                <li key={item.titel}>
+                  <p className="font-semibold text-sm" style={{ color: "var(--foreground)" }}>
+                    {item.titel}
+                  </p>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                    {item.tekst}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Kaart>
+              <p
+                className="text-xs font-semibold uppercase tracking-wide mb-2 leading-snug min-h-[2.5rem]"
+                style={{ color: "var(--subtle)" }}
+              >
+                Vastgelegd door de eigenaar
+              </p>
+              <p className="font-semibold mb-2" style={{ color: "var(--foreground)" }}>
+                Methodiek en waardekeuzes
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                Doelen, gewichten, harde regels en meetlat. Eenmaal vastgesteld kiest de eigenaar geen uitkomsten,
+                scores of maatregelen meer.
+              </p>
+            </Kaart>
+            <Kaart>
+              <p
+                className="text-xs font-semibold uppercase tracking-wide mb-2 leading-snug min-h-[2.5rem]"
+                style={{ color: "var(--subtle)" }}
+              >
+                Uitgevoerd door AI en rekenmodel
+              </p>
+              <p className="font-semibold mb-2" style={{ color: "var(--foreground)" }}>
+                Onderzoek en score
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                AI verzamelt en beoordeelt blind. Het rekenmodel, geen mens, bepaalt welk pakket het AI-beleid is en hoe
+                Nederland scoort.
+              </p>
+            </Kaart>
+            <Kaart className="sm:col-span-2">
+              <p className="font-semibold mb-2" style={{ color: "var(--foreground)" }}>
+                Iedere bevolkingslaag telt mee
+              </p>
+              <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--muted)" }}>
+                Elke persoon telt even zwaar. Per maatregel laten we zien wie erop vooruitgaat en wie inlevert. Dat is
+                geen belofte dat iedereen wint; wel dat niemand onzichtbaar blijft.
+              </p>
+              <div className="flex flex-nowrap gap-1.5 overflow-x-auto">
+                {LAGEN.map((label) => (
+                  <span
+                    key={label}
+                    className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap"
+                    style={{
+                      color: "var(--foreground)",
+                      background: "var(--background)",
+                      border: "1px solid var(--card-border)",
+                    }}
+                  >
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </Kaart>
+          </div>
+        </div>
+      </section>
+
+      <Sectie titel="Harde regels" id="harde-regels">
+        <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
+          Een voorstel dat een van deze regels schendt, kan nooit het AI-beleid worden, hoe goed het verder ook scoort:
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {HARDE_REGELS.map((regel) => (
+            <Kaart key={regel.titel}>
+              <p className="font-semibold mb-1" style={{ color: "var(--foreground)" }}>
+                {regel.titel}
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                {regel.tekst}
+              </p>
+            </Kaart>
+          ))}
+        </div>
+      </Sectie>
+
+      <Sectie titel="Acht doelen" id="doelen">
         <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
           Beleid moet uiteindelijk iets opleveren voor mensen. Deze acht doelen zijn de basis voor elk onderwerp. Ze
-          volgen de Brede Welvaart-monitor van het CBS, aangevuld met vrijheid en rechtsstaat, omdat een afweging
-          zonder die waarden vanzelf richting meer overheidsingrijpen schuift.
+          volgen de Brede Welvaart-monitor van het CBS, aangevuld met vrijheid en rechtsstaat, omdat een afweging zonder
+          die waarden vanzelf richting meer overheidsingrijpen schuift.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
           {DOELEN.map((d) => (
@@ -235,40 +442,7 @@ export default function MethodiekPagina() {
         </p>
       </Sectie>
 
-      <Sectie titel="Hoe we meten">
-        <Lijst
-          items={[
-            "Elk onderwerp heeft een paar meetbare doelen, met een officiële bron, bijvoorbeeld van het CBS of Eurostat.",
-            "Er is altijd een doel dat laat zien hoe het mensen met een laag inkomen vergaat, en een doel voor de kosten. Gaat een maatregel over geboden of verboden, dan meten we ook de regeldruk. Bestaan er na grondig zoeken geen cijfers per inkomen, dan zeggen we dat erbij, en blijven de laagste inkomens beschermd door de harde regels.",
-            "Meten we alleen de onderkant, bijvoorbeeld hoeveel leerlingen laag presteren, dan kijken we ook naar de bovenkant, of zeggen we dat die ontbreekt.",
-            "Meten de doelen alleen hoe het gaat met mensen die ergens al gebruik van maken, zoals zittende huurders, dan kijken we ook naar wie er nog buiten staat, zoals woningzoekenden.",
-            "Zijn er geen Europese cijfers, dan vergelijken we Nederland met zichzelf over de afgelopen jaren. Dat telt alleen mee als er minstens tien vergelijkbare metingen zijn; anders staat het erbij als kennislacune.",
-            "We tellen de uitkomst, niet het middel. Niet hoeveel zonnepanelen er zijn, maar hoeveel uitstoot er overblijft. Zo krijgt elke route naar hetzelfde resultaat een eerlijke kans.",
-          ]}
-        />
-      </Sectie>
-
-      <Sectie titel="Hoe we maatregelen beoordelen">
-        <Lijst
-          items={[
-            "We kijken naar alle serieuze opties, van marktgericht tot overheidsgericht en van behoudend tot vernieuwend. Ontbreekt een kant, dan wordt het onderzoek afgekeurd.",
-            "Per maatregel schatten we het effect op elk doel, met een marge. Is er geen goed onderzoek, dan geven we alleen de richting en een grove grootte aan, met een brede marge.",
-            "Kosten zijn verplicht, en ook wie ze betaalt. We tellen wat een maatregel de samenleving werkelijk kost: uitgaven van de overheid, maar ook kosten die bij huishoudens en bedrijven terechtkomen, zoals eigen bijdragen en regeldruk. Kosten voor bedrijven, corporaties of gemeenten rekenen we door naar de mensen bij wie ze uiteindelijk terechtkomen.",
-            "We kijken per groep mensen wie erop vooruitgaat en wie inlevert. Iedereen valt in precies één groep, en elke persoon telt even zwaar.",
-            "Elke maatregel wordt ook gecontroleerd op gevolgen voor klimaat, vrijheid en regeldruk, de staatsschuld en mensen met weinig buffer.",
-          ]}
-        />
-      </Sectie>
-
-      <Sectie titel="Harde regels">
-        <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
-          Een voorstel dat een van deze regels schendt, kan nooit het AI-voorstel worden, hoe goed het verder ook
-          scoort:
-        </p>
-        <Lijst items={HARDE_REGELS} />
-      </Sectie>
-
-      <Sectie titel="Waarborgen tegen vooringenomenheid">
+      <Sectie titel="Waarborgen tegen vooringenomenheid" id="waarborgen">
         <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
           Ook een AI kan een voorkeur hebben, bijvoorbeeld uit de teksten waarmee hij is getraind. Daarom vertrouwen we
           niet op één oordeel:
@@ -287,27 +461,79 @@ export default function MethodiekPagina() {
         </div>
       </Sectie>
 
-      <Sectie titel="Keuzes die niet neutraal te maken zijn">
+      <Sectie titel="Verdieping" id="verdieping">
         <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
-          Wie doelen kiest of afwegingen maakt, maakt keuzes. We doen niet alsof die er niet zijn, maar zetten ze hier
-          neer, zodat iedereen kan zien waar de uitkomst van afhangt. De eigenaar van het platform heeft ze vastgesteld;
-          daarna kiest hij geen uitkomsten meer.
+          De details hieronder zijn voor wie dieper wil lezen. Ze veranderen niets aan het hoofdordeel: de score van
+          Nederland ten opzichte van het AI-beleid.
         </p>
-        <Lijst items={WAARDEKEUZES} />
+
+        <details
+          className="rounded-xl p-5 group"
+          style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+        >
+          <summary className="cursor-pointer font-semibold list-none flex items-center justify-between gap-3" style={{ color: "var(--foreground)" }}>
+            Hoe we meten
+            <span className="text-sm font-normal" style={{ color: "var(--subtle)" }}>
+              open
+            </span>
+          </summary>
+          <div className="mt-4">
+            <Lijst
+              items={[
+                "Elk onderwerp heeft een paar meetbare doelen, met een officiële bron, bijvoorbeeld van het CBS of Eurostat.",
+                "Er is altijd een doel dat laat zien hoe het mensen met een laag inkomen vergaat, en een doel voor de kosten. Gaat een maatregel over geboden of verboden, dan meten we ook de regeldruk. Bestaan er na grondig zoeken geen cijfers per inkomen, dan zeggen we dat erbij, en blijven de laagste inkomens beschermd door de harde regels.",
+                "Meten we alleen de onderkant, bijvoorbeeld hoeveel leerlingen laag presteren, dan kijken we ook naar de bovenkant, of zeggen we dat die ontbreekt.",
+                "Meten de doelen alleen hoe het gaat met mensen die ergens al gebruik van maken, zoals zittende huurders, dan kijken we ook naar wie er nog buiten staat, zoals woningzoekenden.",
+                "Zijn er geen Europese cijfers, dan vergelijken we Nederland met zichzelf over de afgelopen jaren. Dat telt alleen mee als er minstens tien vergelijkbare metingen zijn; anders staat het erbij als kennislacune.",
+                "We tellen de uitkomst, niet het middel. Niet hoeveel zonnepanelen er zijn, maar hoeveel uitstoot er overblijft. Zo krijgt elke route naar hetzelfde resultaat een eerlijke kans.",
+              ]}
+            />
+          </div>
+        </details>
+
+        <details
+          className="rounded-xl p-5"
+          style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+        >
+          <summary className="cursor-pointer font-semibold list-none flex items-center justify-between gap-3" style={{ color: "var(--foreground)" }}>
+            Hoe we maatregelen beoordelen
+            <span className="text-sm font-normal" style={{ color: "var(--subtle)" }}>
+              open
+            </span>
+          </summary>
+          <div className="mt-4">
+            <Lijst
+              items={[
+                "We kijken naar alle serieuze opties, van marktgericht tot overheidsgericht en van behoudend tot vernieuwend. Ontbreekt een kant, dan wordt het onderzoek afgekeurd.",
+                "Per maatregel schatten we het effect op elk doel, met een marge. Is er geen goed onderzoek, dan geven we alleen de richting en een grove grootte aan, met een brede marge.",
+                "Kosten zijn verplicht, en ook wie ze betaalt. We tellen wat een maatregel de samenleving werkelijk kost: uitgaven van de overheid, maar ook kosten die bij huishoudens en bedrijven terechtkomen, zoals eigen bijdragen en regeldruk. Kosten voor bedrijven, corporaties of gemeenten rekenen we door naar de mensen bij wie ze uiteindelijk terechtkomen.",
+                "We kijken per groep mensen wie erop vooruitgaat en wie inlevert. Iedereen valt in precies één groep, en elke persoon telt even zwaar.",
+                "Elke maatregel wordt ook gecontroleerd op gevolgen voor klimaat, vrijheid en regeldruk, de staatsschuld en mensen met weinig buffer.",
+              ]}
+            />
+          </div>
+        </details>
+
+        <details
+          className="rounded-xl p-5"
+          style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+        >
+          <summary className="cursor-pointer font-semibold list-none flex items-center justify-between gap-3" style={{ color: "var(--foreground)" }}>
+            Keuzes die niet neutraal te maken zijn
+            <span className="text-sm font-normal" style={{ color: "var(--subtle)" }}>
+              open
+            </span>
+          </summary>
+          <div className="mt-4 space-y-4">
+            <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
+              Wie doelen kiest of afwegingen maakt, maakt keuzes. We doen niet alsof die er niet zijn. De eigenaar van
+              het platform heeft ze vastgesteld; daarna kiest hij geen uitkomsten meer.
+            </p>
+            <Lijst items={WAARDEKEUZES} />
+          </div>
+        </details>
       </Sectie>
 
-      <Sectie titel="Wat dit niet is">
-        <Lijst items={NIET} />
-      </Sectie>
-
-      <div className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
-        <Link href="/werkwijze" className="text-link">
-          Hoe de AI werkt
-        </Link>
-        <Link href="/" className="text-link">
-          ← Terug naar home
-        </Link>
-      </div>
     </div>
   );
 }

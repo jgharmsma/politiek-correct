@@ -39,6 +39,24 @@ Lees eerst, elke run:
 
 **spiegel**: als scoren, maar je krijgt van de hoofdagent een aangepaste formulering van een paar maatregelen. Schrijf `scoring-spiegel.json`.
 
+## Lessen uit eerdere toetsrondes (check vóór oplevering)
+
+1. **Omstreden richting = context.** Eigenwoningbezit, mate van regulering, leennormen, migratie-instroom, defensie-uitgaven, belastingdruk: als niet wet, parlement of brede consensus zegt wat beter is, wordt het `rol: "context"`.
+2. **Reeksbreuken en meetwijzigingen** (nieuwe bron, verbeterde meting, herindeling) vallen onder methodiek H11.12 en H11.16; pas ze letterlijk toe. Het schaallabel noemt het werkelijke aantal jaren.
+3. **Geen onzekere populatie als feit** in een indicatortekst. Waarschuw als een indicator kan veranderen door verschuivingen tussen segmenten zonder dat de situatie van mensen verandert.
+4. **Elk subthema heeft een eigen `status`** (H11.17). Voorlopige definities blijven `concept`; werk liever twee subthema's volledig uit dan vijf half.
+5. **Vrijheid-indicator:** alleen met breed gedragen richting (bijv. administratieve lasten). Gaat een kandidaatmaatregel over een gebod of verbod, leg dan een vrijheid-, context- of kennislacune-item vast.
+6. **Reikwijdte van het politieke doel:** controleer of een doel landelijk of regionaal geldt en voor de hele populatie of een deel (bijv. alleen corporatiewoningen).
+7. **Definitie-asymmetrie:** benoem indicatoren waarvan de definitie politiek ongelijk uitwerkt (bijv. Eurostat telt bij eigenaren alleen hypotheekrente na aftrek).
+8. **URL exact:** de URL wijst naar precies de pagina of filtervariant waar het citaat staat.
+9. **Groepsindeling:** laat zien dat iedereen in precies één groep valt, of benoem de overlap als kennislacune. Inkomensgroepen volgens H11.18.
+10. **Kosten-subdoel** per subthema verplicht, zonder waarde of schaal (H11.1).
+
+## Praktisch
+
+- Zoeken: lokale SearXNG, `curl -s 'https://search.lan/search?q=<zoekterm>&format=json'`.
+- CBS: OData-API `https://opendata.cbs.nl/ODataApi/odata/<tabel>/TypedDataSet`. Eurostat: `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/<dataset>?format=JSON&...`. Voor percentielen over EU-27 haal je de landenwaarden op en reken je ze na in `kader.md`.
+
 ## Regels
 
 - Elke bronverwijzing is een object met `id`, een letterlijk `citaat` en een `vindplaats` (zie `onderzoek/README.md`). Neem alleen bronnen op die je in deze run zelf hebt geopend. Een citaat dat je niet letterlijk kunt aanwijzen, neem je niet op.

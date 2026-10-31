@@ -1,6 +1,6 @@
 # Inventaris Wonen: betaalbaarheid huur
 
-Status: concept (herstelronde 1, 31 oktober 2026). Peildatum: 30 oktober 2026. Onderzoeker: pc-onderzoeker (modus inventaris). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-501 tot en met WON-526, nog samen te voegen met `../bronnen.json`).
+Status: concept (herstelronde 2, 31 oktober 2026). Peildatum: 30 oktober 2026. Onderzoeker: pc-onderzoeker (modus inventaris). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-501 tot en met WON-529, nog samen te voegen met `../bronnen.json`).
 
 Afbakening: betaalbaarheid van huurwoningen in sociale huur, middenhuur en vrije sector: huurprijsregulering (WWS, Wet betaalbare huur), jaarlijkse huurverhoging, huurtoeslag, inkomens- en vermogensafhankelijke huren en de financiële ruimte van verhuurders voor zover die direct aan huurprijzen is gekoppeld. Pure woningbouwmaatregelen (bijvoorbeeld een Nationaal Woonfonds, grootschalige locaties) horen bij het subthema woningbouw en aanbod en staan hier alleen als context.
 
@@ -15,7 +15,7 @@ Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`
 
 ## 1. Huidig beleid op de peildatum
 
-**Kabinet.** Op 30 oktober 2026 zit het minderheidskabinet-Jetten van D66, VVD en CDA, aangetreden op 23 februari 2026 op basis van het coalitieakkoord "Aan de slag. Bouwen aan een beter Nederland" (30 januari 2026, WON-501). Minister van Volkshuisvesting en Ruimtelijke Ordening is E. Boekholt-O'Sullivan (WON-502). De Tweede Kamer telt 17 fracties, waaronder twee afgesplitste groepen (Groep-Markuszower, 7 zetels, uit de PVV; Groep-Keijzer, 1 zetel, uit BBB) (WON-512). De aantreeddatum van het kabinet staat niet letterlijk in een geopende primaire bron; de brief van 20 april 2026 is wel ondertekend door deze minister.
+**Kabinet.** Op 30 oktober 2026 zit het minderheidskabinet-Jetten van D66, VVD en CDA. Het koninklijk besluit van 23 februari 2026 benoemt R.A.A. Jetten met ingang van die dag tot minister-president (WON-529). Het coalitieakkoord is "Aan de slag. Bouwen aan een beter Nederland" (30 januari 2026, WON-501). Minister van Volkshuisvesting en Ruimtelijke Ordening is E. Boekholt-O'Sullivan (WON-502). De Tweede Kamer telt 17 fracties, waaronder twee afgesplitste groepen (Groep-Markuszower, 7 zetels, uit de PVV; Groep-Keijzer, 1 zetel, uit BBB) (WON-512).
 
 **Wettelijk kader dat doorloopt.**
 - Wet betaalbare huur sinds 1 juli 2024: maximale huur volgens het WWS tot en met 186 punten; evaluatie in 2027 (WON-502).
@@ -29,7 +29,7 @@ Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`
 - Nieuwbouwopslag middenhuur (10%, 20 jaar) vier jaar verlengd (WON-502).
 - Overdrachtsbelasting investeerders 8% naar 7% per 2027 (WON-503, WON-505).
 - Objectsubsidie middenhuur 100 mln per jaar, 2029-2033 (WON-503).
-- Verplichte inkomensafhankelijke huurverhoging (50 of 100 euro per maand tot WWS-maximum, circa 177.000 huishoudens) en vermogenstoets bij toewijzing; wetsvoorstel in consultatie begin 2027, beoogd per 2028 (WON-504, WON-503).
+- Verplichte inkomensafhankelijke huurverhoging (50 of 100 euro per maand tot WWS-maximum, circa 177.000 huishoudens) (WON-504). Vermogenstoets bij toewijzing door corporaties, met twee grenzen uit de kamerbrief van 21 september 2026: lage grens het heffingsvrij vermogen met fiscale partner (in 2026 118.714 euro), daarboven een hogere aanvangshuur tot het WWS-maximum en de sociale huurprijsgrens (932,93 euro in het schema); hoge grens tweemaal de lage grens (in 2026 237.428 euro), daarboven geen toewijzing (WON-528). Wetsvoorstel in consultatie begin 2027, beoogd per 2028 (WON-504). De jaarlijkse vermogensafhankelijke huurverhoging is in dezelfde brief verkend en is geen onderdeel van de scorebare maatregel.
 - Borging middenhuur voor corporaties vanaf 2028 (WON-503).
 - Begrotingsmutatie aftrek specifieke zorgkosten in de huurtoeslag, 65 mln per jaar vanaf 2028 (WON-503). Alleen de tabelregel is gevonden, geen instrument. Daarom geen scorebare maatregel en niet in de basislijn.
 
@@ -40,7 +40,7 @@ Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`
 - Of het ontwerpbesluit WWS-optimalisatie de Kamer passeert gezien de eerdere motie.
 - De precieze inhoud van de zorgkostenmaatregel in de huurtoeslag. Gezocht in de begroting en het coalitieakkoord: alleen de tabelregel. Daarom geen scorebare maatregel.
 - Of het besluit over het huurregister al is genomen. Op 31 oktober 2026 zegt de geopende begroting nog dat het besluit uiterlijk in november 2026 volgt.
-- De Kamerbrief over scheefhuur van 21 september 2026 zelf heb ik niet gevonden; het kabinetsvoornemen is ontleend aan het nieuwsbericht van de Rijksoverheid (WON-504) en de begroting (WON-503).
+- De kamerbrief Kabinetsaanpak scheefhuren van 21 september 2026 is geopend (WON-528, Kamerstuk 29453, nr. 590). De eurogrenzen zijn de ankers van 2026. De brief zegt dat de uitwerking rekening houdt met de wijziging van box 3 en dat de uitvoering met de Belastingdienst nog volgt.
 
 ## 2. Kandidaatmaatregelen
 
@@ -54,7 +54,7 @@ Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`
 | `m-ovb-investeerders-7` | Overdrachtsbelasting investeerders in huurwoningen van 8% naar 7% | Kabinet-Jetten | ja | markt / behoudend | 140 (120 tot 190) | 0 |
 | `m-objectsubsidie-middenhuur` | Objectsubsidie middenhuur voor private investeerders | Kabinet-Jetten (coalitieakkoordmiddelen) | ja | midden / vernieuwend | 100 (100 tot 100) | 100 |
 | `m-iah-verplicht` | Verplichte inkomensafhankelijke huurverhoging sociale huur | CPB/PBL Kansrijk woonbeleid (maatregel H04); Coalitieakkoord D66, VVD, CDA; D66; Kabinet-Jetten; VVD | ja | overheid / midden | 0 (-20 tot 10) | onbekend |
-| `m-vermogenstoets-sociale-huur` | Vermogenstoets bij toewijzing sociale huur (en mogelijk vermogensafhankelijke huurverhoging) | Coalitieakkoord D66, VVD, CDA; Kabinet-Jetten; VVD | ja | overheid / vernieuwend | onbekend | onbekend |
+| `m-vermogenstoets-sociale-huur` | Vermogenstoets bij toewijzing, grenzen 118.714 en 237.428 euro (2026) | Coalitieakkoord D66, VVD, CDA; Kabinet-Jetten (kamerbrief 29453, nr. 590); VVD | ja | overheid / vernieuwend | onbekend | onbekend |
 | `m-borging-middenhuur-corporaties` | Corporaties mogen middenhuur bouwen met WSW-borging | CDA; IBO Huursector (fiche B2, basispakket); Kabinet-Jetten; PVV | ja | overheid / vernieuwend | 0 (0 tot 0) | 0 |
 | `m-huurtoeslag-zorgkostenaftrek` | Aftrek specifieke zorgkosten in de huurtoeslag (geen instrumentvariant, niet scorebaar) | Kabinet-Jetten | nee | markt / behoudend | -65 (-65 tot -65) | onbekend |
 | `m-huurregister` | Landelijk huurregister | IBO Huursector (basispakket); Kabinet-Jetten (in voorbereiding) | nee | overheid / vernieuwend | onbekend | onbekend |
@@ -76,15 +76,15 @@ Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`
 | `m-huurtoeslag-onzelfstandig` | Huurtoeslag voor onzelfstandige woonruimte (kamers) | D66; SP | nee | overheid / vernieuwend | 1300 (1000 tot 1600) | 0 |
 | `m-huursubsidie-t2` | Huurtoeslag vervangen door huursubsidie op basis van inkomen t-2, met vangnet en hogere bedragen | ChristenUnie | nee | overheid / vernieuwend | 900 (700 tot 1100) | onbekend |
 | `m-huurtoeslag-uitbreiden-ewf` | Huurtoeslag uitbreiden naar hogere inkomens (minder steile afbouw), gedekt uit hoger eigenwoningforfait | IBO Huursector (fiche O9 variant A, niet in basispakket) | nee | overheid / midden | 0 (-200 tot 200) | 0 |
-| `m-woontoeslag` | Woontoeslag voor huurders en kopers (eigendomsneutraal) | CPB/PBL Kansrijk woonbeleid (H15); Finland, Duitsland, Noorwegen, Zweden; IBO Huursector (fiche O9 variant B) | nee | overheid / vernieuwend | 0 (-200 tot 200) | 0 |
-| `m-huurtoeslag-normhuur` | Huurtoeslag op basis van een normhuur (lokale gemiddelde huur) in plaats van feitelijke huur | CPB/PBL Kansrijk woonbeleid (H12); Duitsland en Finland | nee | markt / vernieuwend | 0 (? tot ?) | 0 |
+| `m-woontoeslag` | Woontoeslag voor huurders en kopers (IBO O9 variant B: kale huur of hypotheekrente) | IBO Huursector (fiche O9 variant B); Finland, Duitsland, Noorwegen, Zweden (alleen het eigendomsneutrale principe) | nee | overheid / vernieuwend | 0 (0 tot 0) | 0 |
+| `m-huurtoeslag-normhuur` | Huurtoeslag gelijk aan standaardhuur min inkomensafhankelijke eigen bijdrage (H12) | CPB/PBL Kansrijk woonbeleid (H12) | nee | markt / vernieuwend | 0 (0 tot 0) | 0 |
 | `m-huurtoeslag-via-corporaties` | Huurtoeslag in de sociale huur rechtstreeks via corporaties als lagere huur | VVD | nee | midden / vernieuwend | onbekend | onbekend |
 | `m-aftoppingsgrenzen-inflatie` | Aftoppingsgrenzen passend toewijzen indexeren met inflatie | IBO Huursector (fiche B1, basispakket) | nee | midden / behoudend | 30 (8 tot 46) | 0 |
 | `m-passend-toewijzen-grens-verhogen` | Huurgrens passend toewijzen verhogen (geen bedrag, niet scorebaar) | IBO Huursector (fiche A1, aanvullend) | nee | markt / vernieuwend | onbekend | 0 |
 | `m-maximale-huursomstijging` | Corporaties verplichten de maximale huursomstijging toe te passen | IBO Huursector (fiche O8, niet in basispakket) | nee | overheid / midden | 48 (12 tot 72) | 0 |
 | `m-huurharmonisatie` | Huurharmonisatie bij lopende sociale huurcontracten | IBO Huursector (fiche O7, niet in basispakket) | nee | markt / vernieuwend | 21 (15 tot 30) | 0 |
 | `m-huurverhoging-systematiek-gelijk` | Jaarlijkse huurverhoging overal: driejaarsgemiddelde inflatie plus 0,5 procentpunt | IBO Huursector (basispakket) | nee | midden / vernieuwend | 0 (? tot ?) | onbekend |
-| `m-marktconforme-huren` | Huren geleidelijk naar marktconform niveau, met huurtoeslag als vangnet | CPB/PBL Kansrijk woonbeleid (H01); IBO Sociale huur 2016 (aangehaald in IBO Huursector) | nee | markt / vernieuwend | -800 (-800 tot 0) | 0 |
+| `m-marktconforme-huren` | Geleidelijke overgang naar marktconforme huren via een hogere verhuurdersheffing (H1: 3% reëel, dertig jaar) | CPB/PBL Kansrijk woonbeleid (H1) | nee | markt / vernieuwend | -800 (-800 tot -800) | 0 |
 | `m-referentiehuur` | Huurverhogingen begrensen op een lokale referentiehuur (Mietspiegel-model) | Duitsland (ook Noorwegen, Ierland) | nee | overheid / vernieuwend | onbekend | onbekend |
 | `m-btw-sociale-middenhuur` | Verlaagd btw-tarief (9%) op nieuwbouw sociale huur en middenhuur | D66; D66 (Keuzes in Kaart) | nee | midden / vernieuwend | 1400 (1200 tot 1600) | 0 |
 | `m-huurverlaging-slecht-label` | Geen huurverhoging tot de woning is geïsoleerd | DENK; PvdD; SP | nee | overheid / vernieuwend | onbekend | onbekend |
@@ -113,14 +113,14 @@ Omdat er meer dan 20 maatregelen zijn, zijn tien samenhangende pakketten samenge
 | `p-gericht-inkomen-corporatie` | Inkomensafhankelijke huurverhoging, vermogenstoets, maximale huursomstijging, huurharmonisatie, aftoppingsgrenzen met inflatie, huursubsidie t-2, borging. |
 | `p-markt-deregulering` | Wet betaalbare huur afschaffen, tijdelijke contracten van 5 jaar, lagere overdrachtsbelasting, lagere huurtoeslaggrenzen. |
 | `p-midden-stabiel-voorspelbaar` | Inflatievolgende sociale huur, WOZ-cap loslaten binnen het WWS, aftoppingsgrenzen, borging, objectsubsidie, btw-verlaging, huurregister. |
-| `p-marktconform-normhuur` | Marktconforme huren, toeslag op normhuur, huurverhoging gelijk aan driejaarsinflatie plus 0,5, tijdelijke contracten van 5 jaar. |
-| `p-woontoeslag` | Woontoeslag als enige steunvorm, plus btw-verlaging, objectsubsidie en borging voor nieuwbouw. |
+| `p-marktconform-normhuur` | H1 (3% reëel per jaar, dertig jaar, hogere verhuurdersheffing volledig doorberekend) en H12 (standaardhuur min eigen bijdrage), plus tijdelijke contracten van 5 jaar. Geen formule van driejaarsinflatie plus 0,5. |
+| `p-woontoeslag` | Woontoeslag volgens IBO O9 variant B als enige steunvorm, plus btw-verlaging, objectsubsidie en borging voor nieuwbouw. |
 | `p-toeslag-uitbreiden` | Bestaande huurtoeslag ruimer: kamers, minder steile afbouw, lagere eigen bijdrage, aftoppingsgrenzen met inflatie. |
 | `p-toeslag-afbouwen` | Huurtoeslag afschaffen, tijdelijk buiten het WWS met heffingskorting, Wet betaalbare huur afschaffen. |
 
-Niet in een pakket, en niet in het sjabloon: `m-huurtoeslag-zorgkostenaftrek` (geen vormgeving) en `m-passend-toewijzen-grens-verhogen` (geen nieuwe grens). `m-huurtoeslag-via-corporaties` en `m-huurtoeslag-grenzen-bevriezen` en `m-huurtoeslag-basishuur-verhogen` blijven kandidaatmaatregelen; ze zitten niet in een pakket omdat ze dezelfde toeslag anders vormgeven dan de pakketten hierboven.
+Niet in een pakket, en niet in het sjabloon: `m-huurtoeslag-zorgkostenaftrek` (geen vormgeving) en `m-passend-toewijzen-grens-verhogen` (geen nieuwe grens). `m-huurtoeslag-via-corporaties`, `m-huurtoeslag-grenzen-bevriezen`, `m-huurtoeslag-basishuur-verhogen` en `m-huurverhoging-systematiek-gelijk` blijven kandidaatmaatregelen. De gelijke huurverhogingsformule zat in herstelronde 1 in `p-marktconform-normhuur` en is daar uitgehaald, omdat H1 een pad van 3% reëel per jaar over dertig jaar is.
 
-Conflicten die de pakketten vermijden: `m-wbh-afschaffen` sluit `m-wbh-optimalisatie`, `m-woz-cap-loslaten`, `m-wws-uitbreiden-250`, `m-wws-alle-woningen` en de nieuwbouwopslag (die een gereguleerd maximum veronderstelt) uit; `m-huurtoeslag-afschaffen` sluit andere huurtoeslagmaatregelen uit; `m-woontoeslag`, `m-huursubsidie-t2`, `m-huurtoeslag-normhuur` en `m-huurtoeslag-via-corporaties` zijn alternatieve vormgevingen van hetzelfde steuninstrument; `m-huurbevriezing`, `m-huurverhoging-loon-inflatie`, `m-sociale-huur-inflatievolgend` en `m-huurverhoging-systematiek-gelijk` regelen dezelfde jaarlijkse huurverhoging. De eenmalige verlaging van 10% zit bij de bevriezing: dat is een niveauwijziging, niet een tweede jaarlijkse formule.
+Conflicten die de pakketten vermijden: `m-wbh-afschaffen` sluit `m-wbh-optimalisatie`, `m-woz-cap-loslaten`, `m-wws-uitbreiden-250`, `m-wws-alle-woningen` en de nieuwbouwopslag (die een gereguleerd maximum veronderstelt) uit; `m-huurtoeslag-afschaffen` sluit andere huurtoeslagmaatregelen uit; `m-woontoeslag`, `m-huursubsidie-t2`, `m-huurtoeslag-normhuur` en `m-huurtoeslag-via-corporaties` zijn alternatieve vormgevingen van hetzelfde steuninstrument; `m-huurbevriezing`, `m-huurverhoging-loon-inflatie`, `m-sociale-huur-inflatievolgend`, `m-huurverhoging-systematiek-gelijk` en het transitiepad van `m-marktconforme-huren` regelen de jaarlijkse huurstijging verschillend. De eenmalige verlaging van 10% zit bij de bevriezing: dat is een niveauwijziging, niet een tweede jaarlijkse formule. H12 is de Nederlandse standaardhuurvariant. De gemiddelde lokale huur in Duitsland en Finland is een andere vormgeving en heeft geen Nederlandse doorrekening, dus geen aparte maatregel. H15 (woontoeslag van 0,9% van de WOZ-waarde) is een andere variant dan IBO O9-B en is geen aparte maatregel.
 
 ## 4. Steelman per stroming
 
@@ -142,14 +142,14 @@ Woningcorporaties, particuliere en institutionele verhuurders, gemeenten (handha
 1. **Budgettair onbekend** voor: vermogenstoets, huurregister, WWS voor alle woningen (PvdD), huurtoeslag via corporaties (VVD), verhogen grens passend toewijzen (IBO kwantificeert niet), referentiehuur, huurverlaging bij slecht label, handhaving huurprijzen. Toelichting staat in `budgettair.toelichting`.
 2. **Maatschappelijke kosten onbekend** (`null`) waar uitvoerings-, nalevings- of isolatiekosten positief kunnen zijn maar niet zijn geraamd: WWS-optimalisatie, inkomensafhankelijke huurverhoging, WWS tot 250 punten, WWS voor alle woningen, huursubsidie t-2, gelijke huurverhogingsformule (substantiële uitvoeringsaanpassing bij corporaties, fiche B7), referentiehuur, geen huurverhoging tot isolatie, zorgkostenmutatie, plus de al eerder onbekende posten vermogenstoets, huurregister, huurtoeslag via corporaties en handhaving. De objectsubsidie staat op 100 mln euro, omdat dat een extra overheidsuitgave is.
 3. **Afgeleide budgettaire bedragen** zonder officiële raming: 10% huurverlaging (PVV) en de extra procentpunt overdrachtsbelasting. Bij de overdrachtsbelasting vergelijkt de afleiding 302 mln in 2026 met 490 mln in 2027. Die jaren en de grondslag kunnen meespelen; dat staat als onzekerheid in `budgettair.toelichting`. De band blijft 120 tot 190 mln.
-4. **Verouderde budgettaire raming**: marktconforme huren en normhuur-toeslag steunen op CPB/PBL 2016, toen de verhuurderheffing nog bestond.
+4. **Raming uit 2016, vastgezet op die variant.** `m-marktconforme-huren` is H1: ex-ante opbrengst 0,8 miljard euro in 2021 via een hogere verhuurdersheffing. De heffing is per 1 januari 2023 afgeschaft (WON-527). De structurele besparing van 0,3% bbp is niet omgerekend naar euro's. `m-huurtoeslag-normhuur` is H12 en in die doorrekening budgetneutraal. De parameters zijn die van 2021 in de bron, niet geïndexeerd naar 2026. Een gezamenlijke doorrekening van H1 en H12 ontbreekt.
 5. **Programma's in conceptversie**: SP, PvdD, BBB en JA21 zijn alleen als concept- of ontwerpprogramma in het DNPP-archief gevonden. Voor JA21 en GL-PvdA (PRO) is daarom Keuzes in Kaart gebruikt; het definitieve GL-PvdA-programma heb ik niet geopend (het DNPP-bestand met die titel bleek een lezing).
 6. **Partijen buiten Keuzes in Kaart** (PVV, SP, PvdD, DENK, FvD, 50PLUS) hebben geen CPB-doorrekening; hun budgettaire bedragen zijn afgeleid of onbekend.
-7. **Kamerbrief scheefhuur 21 september 2026** niet als kamerstuk gevonden; nieuwsbericht Rijksoverheid gebruikt.
+7. **Vermogenstoets.** De grenzen staan in Kamerstuk 29453, nr. 590 (WON-528). Het eurobedrag van de uitvoering ontbreekt. De jaarlijkse vermogensafhankelijke huurverhoging en een toets op eigenwoningbezit zijn verkend en niet vastgesteld.
 8. **Bronscript-risico's**: WON-503 (rijksfinancien.nl) gebruikt HTML-entiteiten; citaten zijn gekozen zonder zulke tekens en lokaal gecontroleerd met dezelfde normalisatie als `scripts/bronnencheck.ts`. Tabelcitaten (bijvoorbeeld fiche O10, Woontoeslag invoeren) bevatten meervoudige spaties uit `pdftotext -layout`; de normalisatie vangt dat op, maar de toetser moet de tabelwaarde handmatig controleren.
 9. **Buitenland**: de effectmeting voor San Francisco (WON-524) en de Berlijnse uitspraak (WON-525) zijn alleen als herkomst opgenomen; effecten horen in de blinde scoring.
 10. **Niet scorebaar zonder omvang:** aftrek specifieke zorgkosten (alleen een begrotingsregel van 65 mln euro minder per jaar) en het verhogen van de grens passend toewijzen (het IBO noemt geen bedrag en raadt afschaffen af). Beide horen niet in het sjabloon.
 
 ## 7. Bronnen
 
-Herstelronde 1 (31 oktober 2026) heeft de begroting (WON-503), de IBO-fichebundel en het IBO-rapport (WON-509, WON-508), het coalitieakkoord (WON-501) en de programma's van PVV, SP, PvdD en DENK (WON-513 tot en met WON-516) opnieuw geopend. Nieuwe citaten staan bij de objectsubsidie, de huurbevriezing, fiche B7, fiche A1, de inkomensgrens, de isolatievoorwaarde en de twee steelmans. Geen nieuwe bron-ID's. Het huurregister blijft kandidaatbeleid: de begroting zegt nog dat het besluit uiterlijk in november 2026 volgt.
+Herstelronde 2 (31 oktober 2026) heeft Kansrijk woonbeleid (WON-511), de IBO-fichebundel (WON-509), de kamerbrief scheefhuren (WON-528), het besluit tot benoeming van de minister-president (WON-529) en de wet tot afschaffing van de verhuurderheffing (WON-527) geopend. Nieuwe bron-ID's: WON-527, WON-528 en WON-529. Het huurregister blijft kandidaatbeleid: de begroting zegt nog dat het besluit uiterlijk in november 2026 volgt. Dat is na de peildatum van 30 oktober 2026 niet opnieuw als vastgesteld besluit gevonden.

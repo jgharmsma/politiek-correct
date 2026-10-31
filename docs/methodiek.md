@@ -1,6 +1,6 @@
-# Methodiek PolitiekCorrect (v1.4)
+# Methodiek PolitiekCorrect (v1.5-concept)
 
-Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. v1.5-concept (geloofwaardigheid: bewijsdrempel, bewijslabel, ijkpunt planbureaus, controle op toevalstreffer, robuustheid op richting) nog vast te stellen. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -150,6 +150,10 @@ thema         = gemiddelde van de subthema's (gelijke gewichten)
 - **100** betekent: het rekenmodel vindt geen pakket dat met voldoende zekerheid beter is (6.1). Dat is iets anders dan "perfect beleid", en de site zegt dat ook zo.
 - Gepubliceerd met 80%-band, bijvoorbeeld "beleidsscore 88 (83-94): het huidige beleid laat ongeveer 12 punten liggen".
 - Waar Nederland in Europa staat, verandert de beleidsscore niet. Een land dicht bij de Europese top kan een lage beleidsscore hebben, en andersom.
+
+**Bewijskwaliteit en publicatiedrempel (v1.5).** Bij elke beleidsscore hoort een label voor de bewijskwaliteit: het aandeel effecten bij de maatregelen die het AI-voorstel verandert, dat direct gemeten of uit bronnen afgeleid is (niet indicatief). **Sterk** vanaf 60%, **gemiddeld** vanaf 30%, anders **zwak**. Is het bewijs zwak, dan toont de site geen beleidsscore maar "nog geen oordeel mogelijk", met de richting van het voorstel als voorlopige aanwijzing en een uitleg over wat er ontbreekt.
+
+**Ijkpunt planbureaus (v1.5).** Per subthema zoekt de onderzoeker wat planbureaus, IBO's en adviesraden concluderen over de maatregelen in het AI-voorstel (`ijkpunt.json`). Wijkt het voorstel daarvan af, dan verandert de uitkomst niet, maar legt de publicatie uit waarom: welke aanname, bron of waardekeuze het verschil maakt.
 
 ### 4.4 Kosten (v1.4)
 
@@ -340,6 +344,7 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 12. Is van een groep niet bekend of die kwetsbaar is, dan wordt hij als kwetsbaar behandeld (voorzichtigheid).
 13. Het hoofdoordeel is de afstand van het huidige beleid tot het best verdedigbare alternatief (beleidsscore, 4.3), niet de positie van Nederland in Europa. De meetlat waarop die afstand wordt uitgedrukt, is wel de Europese schaal, omdat verschillende doelen anders niet tegen elkaar af te wegen zijn.
 14. Belastingen, premies en toeslagen zijn overdrachten: ze tellen niet als kosten of opbrengst, maar via wie erop vooruitgaat en wie inlevert, en via de gevolgen voor later (4.4).
+15. Een beleidsscore wordt alleen getoond als het bewijs onder het voorstel minstens gemiddeld is (30% gemeten of afgeleid); anders "nog geen oordeel mogelijk" (v1.5-concept).
 
 ## 10. Presentatie
 
@@ -405,6 +410,9 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 
 42. **Lokaal zoeken:** zijn er meer dan 10 maatregelen, dan bekijkt het rekenmodel naast de vooraf samengestelde pakketten ook alle varianten met één maatregel erbij of eraf, vanuit het beste pakket tot dan toe, en herhaalt dat zolang de voorzichtige verbetering stijgt. Zo wordt "huidig beleid plus of min één maatregel" altijd bekeken.
 
+43. **Robuust (v1.5):** het voorstel heet robuust als het in elke variant van de gevoeligheidsanalyse beter blijft dan het huidige beleid en voor minstens de helft overlapt met het hoofdvoorstel (gemeten op toegevoegde en geschrapte maatregelen). Een exact gelijk pakket is bij lokaal zoeken (H11.42) te streng.
+44. **Controle op toevalstreffer (v1.5):** het gekozen pakket wordt opnieuw doorgerekend met onafhankelijke trekkingen. Is het daar niet met de voorzichtige schatting beter, dan is het verschil niet aantoonbaar. Dit dempt het risico dat bij het vergelijken van veel pakketten een toevallig gunstige trekking wint.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer
@@ -417,3 +425,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 1.2 | 2026-10-31 | Uitwerking rekenmodel (H11.1-31), waardekeuzes H9.10-12, neveneffecten tellen altijd (H11.6 herzien na zes kadertoetsen); vastgesteld door de eigenaar |
 | 1.3 | 2026-10-31 | Beleidsscore als hoofdgetal: afstand van het huidige beleid tot het AI-voorstel; positie in Europa wordt context (H4.3, H9.13, H10). Aanleiding: vraag van de eigenaar na de eerste goedgekeurde kaders; vastgesteld door de eigenaar |
 | 1.4 | 2026-10-31 | Kostensubdoel meet maatschappelijke kosten; belastingen en toeslagen zijn overdrachten (4.4, H9.14). Terugvalregel verdeling, onder- en bovenkant (4.1). H11.32-37. Aanleiding: toetsronde 2 van zes kaders; vastgesteld door de eigenaar |
+| 1.5-concept | 2026-10-31 | Geloofwaardigheid: bewijslabel en publicatiedrempel (H4.3, H9.15), ijkpunt planbureaus met uitlegplicht, robuustheid op richting (H11.43), controle op toevalstreffer (H11.44). Aanleiding: pilot ronde 2 en vraag van de eigenaar |

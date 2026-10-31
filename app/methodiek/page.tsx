@@ -7,8 +7,8 @@ export const metadata: Metadata = {
     "Hoe PolitiekCorrect het huidige beleid vergelijkt met het best verdedigbare alternatief: doelen, meetlat, beoordeling van maatregelen, harde regels, waarborgen en waardekeuzes.",
 };
 
-// Houd deze pagina gelijk met docs/methodiek.md (v1.3). Gewone taal; het jargon staat alleen in het volledige document.
-const VERSIE = "1.3";
+// Houd deze pagina gelijk met docs/methodiek.md (v1.4). Gewone taal; het jargon staat alleen in het volledige document.
+const VERSIE = "1.4";
 const VASTGESTELD = "31 oktober 2026";
 
 const STAPPEN: { titel: string; tekst: string }[] = [
@@ -98,7 +98,8 @@ const WAARDEKEUZES: string[] = [
   "Bescherming van kwetsbare groepen loopt via een harde regel, niet via een extra gewicht. Is niet bekend of een groep kwetsbaar is, dan gaan we ervan uit van wel.",
   "Een cijfer waarvan politiek omstreden is of meer of minder beter is (bijvoorbeeld hoeveel mensen een eigen huis hebben), tonen we wel maar telt niet mee.",
   "We kijken naar 2030 en 2035, en die wegen even zwaar.",
-  "Geld heeft een prijs: 500 euro extra lasten per huishouden per jaar, samen ongeveer 4 miljard euro, weegt even zwaar als een flinke achteruitgang op één doel.",
+  "Geld heeft een prijs: 500 euro extra kosten per huishouden per jaar, samen ongeveer 4 miljard euro, weegt even zwaar als een flinke achteruitgang op één doel.",
+  "Belastingen, premies en toeslagen tellen niet als kosten of opbrengst: het is geld dat van de ene groep naar de andere gaat. Wat telt, is wie erop vooruitgaat, wie inlevert en wat het betekent voor later. Zo weegt een belastingverhoging even zwaar als een even grote verlaging.",
   "Een voorstel zonder eigen dekking rekenen we door met zowel hogere lasten als bezuinigen elders.",
   "Klimaat, vrijheid en regeldruk, houdbaarheid en kwetsbaarheid worden bij elke maatregel apart gecontroleerd.",
 ];
@@ -237,7 +238,8 @@ export default function MethodiekPagina() {
         <Lijst
           items={[
             "Elk onderwerp heeft een paar meetbare doelen, met een officiële bron, bijvoorbeeld van het CBS of Eurostat.",
-            "Er is altijd een doel dat laat zien hoe het mensen met een laag inkomen vergaat, en een doel voor de kosten. Gaat een maatregel over geboden of verboden, dan meten we ook de regeldruk.",
+            "Er is altijd een doel dat laat zien hoe het mensen met een laag inkomen vergaat, en een doel voor de kosten. Gaat een maatregel over geboden of verboden, dan meten we ook de regeldruk. Bestaan er na grondig zoeken geen cijfers per inkomen, dan zeggen we dat erbij, en blijven de laagste inkomens beschermd door de harde regels.",
+            "Meten we alleen de onderkant, bijvoorbeeld hoeveel leerlingen laag presteren, dan kijken we ook naar de bovenkant, of zeggen we dat die ontbreekt.",
             "Meten de doelen alleen hoe het gaat met mensen die ergens al gebruik van maken, zoals zittende huurders, dan kijken we ook naar wie er nog buiten staat, zoals woningzoekenden.",
             "Zijn er geen Europese cijfers, dan vergelijken we Nederland met zichzelf over de afgelopen jaren. Dat telt alleen mee als er minstens tien vergelijkbare metingen zijn; anders staat het erbij als kennislacune.",
             "We tellen de uitkomst, niet het middel. Niet hoeveel zonnepanelen er zijn, maar hoeveel uitstoot er overblijft. Zo krijgt elke route naar hetzelfde resultaat een eerlijke kans.",
@@ -250,7 +252,7 @@ export default function MethodiekPagina() {
           items={[
             "We kijken naar alle serieuze opties, van marktgericht tot overheidsgericht en van behoudend tot vernieuwend. Ontbreekt een kant, dan wordt het onderzoek afgekeurd.",
             "Per maatregel schatten we het effect op elk doel, met een marge. Is er geen goed onderzoek, dan geven we alleen de richting en een grove grootte aan, met een brede marge.",
-            "Kosten zijn verplicht, en ook wie ze betaalt. Kosten voor bedrijven, corporaties of gemeenten rekenen we door naar de mensen bij wie ze uiteindelijk terechtkomen.",
+            "Kosten zijn verplicht, en ook wie ze betaalt. We tellen wat een maatregel de samenleving werkelijk kost: uitgaven van de overheid, maar ook kosten die bij huishoudens en bedrijven terechtkomen, zoals eigen bijdragen en regeldruk. Kosten voor bedrijven, corporaties of gemeenten rekenen we door naar de mensen bij wie ze uiteindelijk terechtkomen.",
             "We kijken per groep mensen wie erop vooruitgaat en wie inlevert. Iedereen valt in precies één groep, en elke persoon telt even zwaar.",
             "Elke maatregel wordt ook gecontroleerd op gevolgen voor klimaat, vrijheid en regeldruk, de staatsschuld en mensen met weinig buffer.",
           ]}

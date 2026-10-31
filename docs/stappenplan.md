@@ -19,7 +19,7 @@ PolitiekCorrect laat zien hoe een AI zonder achterban tot het best verdedigbare 
 | Wat | Waar |
 |---|---|
 | Regels voor de hoofdagent | `AGENTS.md` |
-| Methodiek (leidend, v1.3 vastgesteld) | `docs/methodiek.md`; uitwerking in hoofdstuk 11, waardekeuzes in hoofdstuk 9 |
+| Methodiek (leidend, v1.4 vastgesteld) | `docs/methodiek.md`; uitwerking in hoofdstuk 11, waardekeuzes in hoofdstuk 9 |
 | Bronregels | `docs/bronarchitectuur.md` |
 | Onderzoeksdata en formaten | `onderzoek/README.md`, `onderzoek/<thema>/` |
 | Toetsrapporten | `onderzoek/<thema>/kader.toets.md` |
@@ -87,10 +87,6 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 5. **Publicatielaag:** site leest goedgekeurde data uit `onderzoek/`; themapagina met drie lagen (methodiek H10); v0.1-proefpagina weg zodra Wonen gepubliceerd is; publiekstekst door de toetser (Opus).
 6. **Opschalen** per thema in de volgorde van methodiek H3.
 
-## Open vraag aan de eigenaar
-
-- **Vaststellen methodiek v1.4-concept:** kostensubdoel meet maatschappelijke kosten (belastingen, premies en toeslagen zijn overdrachten), terugvalregel bij ontbrekende verdelingsdata, onder- en bovenkant, H11.32-37. Na vaststelling: methodiekpagina bijwerken, en de kosten in `onderzoek/wonen/betaalbaarheid-huur/inventaris.json` opnieuw laten bepalen volgens 4.4 (twee velden: `kosten` en `budgettair`) vóór het blind scoren.
-
 ## Besluiten
 
 | Datum | Besluit |
@@ -100,6 +96,7 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 | 2026-10-31 | Toetser: Sonnet voor kaders, Opus voor inventarissen, dossiers en publiekstekst |
 | 2026-10-31 | Methodiek v1.2 vastgesteld (H11.1-31, waardekeuzes H9.10-12) |
 | 2026-10-31 | Nieuwe kaders pas starten na hertoets van de eerste zes |
+| 2026-10-31 | Methodiek v1.4 vastgesteld: kostensubdoel meet maatschappelijke kosten (belastingen, premies en toeslagen zijn overdrachten), terugvalregel bij ontbrekende verdelingsdata, H11.32-37 |
 | 2026-10-31 | Methodiek v1.3 vastgesteld: hoofdgetal is de beleidsscore (afstand van huidig beleid tot het AI-voorstel); positie in Europa is context |
 
 ## Aandachtspunten

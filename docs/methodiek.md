@@ -1,6 +1,6 @@
-# Methodiek PolitiekCorrect (v1.4-concept)
+# Methodiek PolitiekCorrect (v1.4)
 
-Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4-concept (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) nog vast te stellen. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -408,4 +408,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
 | 1.2 | 2026-10-31 | Uitwerking rekenmodel (H11.1-31), waardekeuzes H9.10-12, neveneffecten tellen altijd (H11.6 herzien na zes kadertoetsen); vastgesteld door de eigenaar |
 | 1.3 | 2026-10-31 | Beleidsscore als hoofdgetal: afstand van het huidige beleid tot het AI-voorstel; positie in Europa wordt context (H4.3, H9.13, H10). Aanleiding: vraag van de eigenaar na de eerste goedgekeurde kaders; vastgesteld door de eigenaar |
-| 1.4-concept | 2026-10-31 | Kostensubdoel meet maatschappelijke kosten; belastingen en toeslagen zijn overdrachten (4.4, H9.14). Terugvalregel verdeling, onder- en bovenkant (4.1). H11.32-37. Aanleiding: toetsronde 2 van zes kaders |
+| 1.4 | 2026-10-31 | Kostensubdoel meet maatschappelijke kosten; belastingen en toeslagen zijn overdrachten (4.4, H9.14). Terugvalregel verdeling, onder- en bovenkant (4.1). H11.32-37. Aanleiding: toetsronde 2 van zes kaders; vastgesteld door de eigenaar |

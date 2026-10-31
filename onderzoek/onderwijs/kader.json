@@ -1,7 +1,7 @@
 {
   "thema": "onderwijs",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
     "aantal": 8474674,
@@ -21,7 +21,7 @@
     "dimensie": "leeftijd",
     "peiljaar": 2026,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Uitkomst: geen leeftijdsgroep haalt de drempel van 50%. Het hoogste aandeel op persoonsleeftijd is 4,6% (15 tot 25 jaar).",
+      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Uitkomst: geen leeftijdsgroep haalt de drempel van 50%. De aandelen staan per groep in het veld armoede.",
       "regel": "methodiek H11.13",
       "bron": {
         "id": "OND-013",
@@ -48,10 +48,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"10010\",\"BevolkingOp1Januari_1\":166395",
-          "vindplaats": "Som eenjarige leeftijden 0 t/m 14 = 2.683.698. Citaat is leeftijd 0 (code 10010), niet het groepstotaal. Optelling van alle negen groepen = 18.130.208 (OND-009). Code 22000 (95 jaar of ouder) is niet meegeteld: die overlapt met de eenjarige leeftijden 95-99."
+          "vindplaats": "Som eenjarige leeftijden 0 t/m 14 = 2.683.698. Citaat is leeftijd 0 (code 10010), niet het groepstotaal. Optelling van alle negen groepen = 18.130.208 (OND-009). Code 22000 (95 jaar of ouder) is niet meegeteld: die overlapt met de eenjarige leeftijden 95-99. De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 2,9% (OND-012, Leeftijd 0 tot 15 jaar, PersonenArmRelatief_22 = 2.9), onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen in 2024, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011)."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 2.9,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":2684.3,\"PersonenArmRelatief_22\":2.9",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=10680. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 0 tot 15 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 10680. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-15-24",
@@ -60,10 +75,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"11500\",\"BevolkingOp1Januari_1\":198585",
-          "vindplaats": "Som eenjarige leeftijden 15 t/m 24 = 2.203.633. Citaat is leeftijd 15 (code 11500)."
+          "vindplaats": "Som eenjarige leeftijden 15 t/m 24 = 2.203.633. Citaat is leeftijd 15 (code 11500). De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 4,6% (OND-012, Leeftijd 15 tot 25 jaar, PersonenArmRelatief_22 = 4.6), onder 50%. Hoogste persoonsleeftijd in deze indeling. Niet kwetsbaar volgens H11.13."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 4.6,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":2123.4,\"PersonenArmRelatief_22\":4.6",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=53050. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 15 tot 25 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 53050. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-25-34",
@@ -72,10 +102,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"12500\",\"BevolkingOp1Januari_1\":247187",
-          "vindplaats": "Som eenjarige leeftijden 25 t/m 34 = 2.418.436. Citaat is leeftijd 25 (code 12500)."
+          "vindplaats": "Som eenjarige leeftijden 25 t/m 34 = 2.418.436. Citaat is leeftijd 25 (code 12500). De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 4,4% (OND-012, PersonenArmRelatief_22 = 4.4), onder 50%."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 4.4,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":2308.7,\"PersonenArmRelatief_22\":4.4",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=53500. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 25 tot 35 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 53500. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-35-44",
@@ -84,10 +129,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"13500\",\"BevolkingOp1Januari_1\":246343",
-          "vindplaats": "Som eenjarige leeftijden 35 t/m 44 = 2.281.240. Citaat is leeftijd 35 (code 13500)."
+          "vindplaats": "Som eenjarige leeftijden 35 t/m 44 = 2.281.240. Citaat is leeftijd 35 (code 13500). De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 3,5% (OND-012, PersonenArmRelatief_22 = 3.5), onder 50%."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 3.5,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":2165.2,\"PersonenArmRelatief_22\":3.5",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=53700. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 35 tot 45 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 53700. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-45-54",
@@ -96,10 +156,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"14500\",\"BevolkingOp1Januari_1\":220234",
-          "vindplaats": "Som eenjarige leeftijden 45 t/m 54 = 2.204.152. Citaat is leeftijd 45 (code 14500)."
+          "vindplaats": "Som eenjarige leeftijden 45 t/m 54 = 2.204.152. Citaat is leeftijd 45 (code 14500). De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 3,1% (OND-012, Leeftijd 45 tot 55 jaar, PersonenArmRelatief_22 = 3.1), onder 50%."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 3.1,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":2260.8,\"PersonenArmRelatief_22\":3.1",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=53800. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 45 tot 55 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 53800. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-55-64",
@@ -108,10 +183,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"15500\",\"BevolkingOp1Januari_1\":260116",
-          "vindplaats": "Som eenjarige leeftijden 55 t/m 64 = 2.505.541. Citaat is leeftijd 55 (code 15500)."
+          "vindplaats": "Som eenjarige leeftijden 55 t/m 64 = 2.505.541. Citaat is leeftijd 55 (code 15500). De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 3,1% (OND-012, Leeftijd 55 tot 65 jaar, PersonenArmRelatief_22 = 3.1), onder 50%."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 3.1,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":2433.3,\"PersonenArmRelatief_22\":3.1",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=53900. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 55 tot 65 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 53900. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-65-74",
@@ -120,10 +210,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"16500\",\"BevolkingOp1Januari_1\":229744",
-          "vindplaats": "Som eenjarige leeftijden 65 t/m 74 = 2.018.441. Citaat is leeftijd 65 (code 16500)."
+          "vindplaats": "Som eenjarige leeftijden 65 t/m 74 = 2.018.441. Citaat is leeftijd 65 (code 16500). De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 1,7% (OND-012, PersonenArmRelatief_22 = 1.7), onder 50%."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 1.7,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":1942.5,\"PersonenArmRelatief_22\":1.7",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=53925. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 65 tot 75 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 53925. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-75-84",
@@ -132,10 +237,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"17500\",\"BevolkingOp1Januari_1\":171614",
-          "vindplaats": "Som eenjarige leeftijden 75 t/m 84 = 1.375.320. Citaat is leeftijd 75 (code 17500)."
+          "vindplaats": "Som eenjarige leeftijden 75 t/m 84 = 1.375.320. Citaat is leeftijd 75 (code 17500). De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 1,4% (OND-012, Leeftijd 75 tot 85 jaar, PersonenArmRelatief_22 = 1.4), onder 50%."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 1.4,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":1248.0,\"PersonenArmRelatief_22\":1.4",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=53975. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 75 tot 85 jaar",
+            "vindplaats": "86127NED/Leeftijd, Key 53975. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       },
       {
         "id": "leeftijd-85-plus",
@@ -144,10 +264,25 @@
         "bron": {
           "id": "OND-010",
           "citaat": "\"Leeftijd\":\"18500\",\"BevolkingOp1Januari_1\":77475",
-          "vindplaats": "Som eenjarige leeftijden 85 t/m 104 plus code 22300 (105 jaar of ouder, 100 personen) = 439.747. Citaat is leeftijd 85 (code 18500). Code 22000 is niet meegeteld."
+          "vindplaats": "Som eenjarige leeftijden 85 t/m 104 plus code 22300 (105 jaar of ouder, 100 personen) = 439.747. Citaat is leeftijd 85 (code 18500). Code 22000 is niet meegeteld. De groepssom staat in kader.md paragraaf 5. Het citaat is een eenjarige leeftijd, niet het groepstotaal."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: 1,5% (OND-012, Leeftijd 85 jaar of ouder, PersonenArmRelatief_22 = 1.5), onder 50%."
+        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens: veld armoede (OND-012, 2024). Dat aandeel ligt onder 50% (H11.13). Het percentage geldt voor particuliere huishoudens met waargenomen inkomen, de groepsgrootte voor de totale bevolking op 1 januari 2026 (KL-OND-011).",
+        "armoede": {
+          "waarde": 1.5,
+          "jaar": 2024,
+          "eenheid": "% van personen in particuliere huishoudens met waargenomen inkomen",
+          "bron": {
+            "id": "OND-012",
+            "citaat": "\"PersonenTotaal_1\":341.1,\"PersonenArmRelatief_22\":1.5",
+            "vindplaats": "86127NED, Geslacht=T001038, PersoonsEnHuishoudenskenmerken=T009002, Perioden=2024JJ00, Leeftijd=21800. PersonenTotaal_1 is x 1 000 in de armoedetabel, niet de bevolkingsomvang."
+          },
+          "labelBron": {
+            "id": "OND-029",
+            "citaat": "Leeftijd: 85 jaar of ouder",
+            "vindplaats": "86127NED/Leeftijd, Key 21800. Titel van de leeftijdsklasse bij het armoedecijfer."
+          }
+        }
       }
     ],
     "populatieArmoede": {
@@ -223,13 +358,13 @@
       "hardeRegel": "Harde regel 6.2.1 (methodiek H11.13) geldt voor de groep laag.",
       "toelichting": "CBS publiceert 10%-groepen van gelijke omvang, geen kant-en-klare kwintielen. Een kwintiel is de som van twee opeenvolgende 10%-groepen. Dit is een tweede dimensie naast leeftijd. De afgeronde 10%-groepen van 831,9 duizend sommeren tot 8.319,0 duizend, het tabeltotaal is 8.318,6 duizend. Het verschil van 0,4 duizend (400 huishoudens) is afronding (KL-OND-012). 8.318.600 is niet de 8.474.674 huishoudens op 1 januari 2026 (OND-007) en niet de bevolking van 18.130.208. De cijfers over 2025 zijn voorlopig."
     },
-    "toelichting": "Dimensie leeftijd, omdat inschrijving in een onderwijssoort mensen dubbel kan tellen of juist mist (KL-OND-010). Iedere inwoner valt op 1 januari 2026 in precies een van deze negen groepen. De som is gelijk aan het officiële totaal. De groepen volgen de leeftijdsgrenzen van de armoedetabel, niet de grenzen van leerplicht of een onderwijssector. Een 16-jarige die niet op school zit, valt toch in 15 tot 25 jaar."
+    "toelichting": "Dimensie leeftijd, omdat inschrijving in een onderwijssoort mensen dubbel kan tellen of juist mist (KL-OND-010). Iedere inwoner valt op 1 januari 2026 in precies een van deze negen groepen. De som is gelijk aan het officiële totaal. De grootste groep is 0 tot 15 jaar: 2.683.698 van 18.130.208, afgerond 14,8%, onder 80% (H11.29). Het middeninkomen is 4.991.400 van 8.318.600 huishoudens, afgerond 60,0%, ook onder 80%. Geboorteland en inschrijving zijn geen groepen (KL-OND-019). De groepen volgen de leeftijdsgrenzen van de armoedetabel. Een 16-jarige die niet op school zit, valt toch in 15 tot 25 jaar."
   },
   "subthemas": [
     {
       "id": "kansengelijkheid",
       "naam": "Kansengelijkheid",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "schooluitval-buiten-eu",
@@ -239,28 +374,33 @@
           "eenheid": "% van de 18- tot 24-jarigen geboren buiten de EU-27",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "OND-006",
-              "citaat": "eindigt zodra de jongere de leeftijd van 18 jaar bereikt of een startkwalificatie heeft behaald",
-              "vindplaats": "Leerplichtwet 1969, artikel 4b, geldend van 1 augustus 2026"
+              "id": "OND-005",
+              "citaat": "The EU has set an EU-level target stipulating that the share of early leavers from education and training should be less than 9% by 2030.",
+              "vindplaats": "Statistics Explained, Early leavers from education and training, alinea bij het EU-doel"
             },
             "aanvullend": [
               {
-                "id": "OND-005",
-                "citaat": "the share of early leavers from education and training should be less than 9% by 2030",
-                "vindplaats": "Statistics Explained, Early leavers from education and training, alinea bij het EU-doel"
+                "id": "OND-006",
+                "citaat": "eindigt zodra de jongere de leeftijd van 18 jaar bereikt of een startkwalificatie heeft behaald",
+                "vindplaats": "Leerplichtwet 1969, artikel 4b. De wet noemt het Eurostat-percentage niet. Daarom geen soort wet (H11.25)."
+              },
+              {
+                "id": "OND-028",
+                "citaat": "een streefcijfer voor studiejaar 2025/2026 gericht op beperking van het landelijke aantal nieuwe voortijdig schoolverlaters per studiejaar tot 18.000",
+                "vindplaats": "Stcrt. 2025, 34596, artikel 2.3 onder a. Andere grootheid: aantal nieuwe voortijdig schoolverlaters, niet het Eurostat-percentage (KL-OND-005)."
               }
             ],
-            "toelichting": "Artikel 4b legt een inschrijvingsplicht op tot een startkwalificatie of het 18e jaar. Die plicht geldt niet alleen voor in Nederland geboren jongeren. De Eurostat-indicator is niet dezelfde afbakening als de Nederlandse startkwalificatie (OND-006, artikel 1) en niet het Nederlandse instroomcijfer van nieuwe voortijdig schoolverlaters (KL-OND-004)."
+            "toelichting": "Het EU-doel noemt het aandeel early leavers en zet dat onder 9%. Dat draagt lager-beter voor dezelfde indicator, ook voor de deelgroep geboren buiten de EU. De wet en de ministeriële regeling noemen dit percentage niet."
           },
           "huidig": {
             "waarde": 12.4,
             "jaar": 2025,
             "bron": {
-              "id": "OND-004",
-              "citaat": "\"707\":12.4",
-              "vindplaats": "edat_lfse_02, wstatus=POP, c_birth=NEU27_2020_FOR, age=Y18-24, unit=PC, geo=NL, time=2025. Geen vlag u of b op deze cel."
+              "id": "OND-025",
+              "citaat": "\"0\":12.4",
+              "vindplaats": "edat_lfse_02, wstatus=POP, c_birth=NEU27_2020_FOR, age=Y18-24, unit=PC, geo=NL, time=2025. Een cel. Geen vlag."
             }
           },
           "geborenInNederland": {
@@ -268,52 +408,126 @@
             "jaar": 2025,
             "eenheid": "% van de 18- tot 24-jarigen geboren in Nederland",
             "bron": {
-              "id": "OND-004",
-              "citaat": "\"1619\":6.7",
+              "id": "OND-026",
+              "citaat": "\"0\":6.7",
               "vindplaats": "edat_lfse_02, wstatus=POP, c_birth=NAT, geo=NL, time=2025. Ter vergelijking, geen apart subdoel."
             }
           },
-          "schaal": {
-            "p10": 6.38,
-            "p90": 12.7,
-            "basis": "nl-5jaar",
-            "jaar": 2025,
-            "bron": {
-              "id": "OND-004",
-              "citaat": "\"703\":6.5",
-              "vindplaats": "Percentielen over de Nederlandse reeks 2021-2025 (6.5, 6.3, 9.0, 12.9, 12.4), niet over EU-27. 2021 heeft vlag b (index 703). Lineaire interpolatie, positie = (n-1) x p. EU-27 is onvolledig: 12 lidstaten hebben in 2025 geen cijfer (KL-OND-016)."
-            }
-          },
-          "schaalAlternatief": {
-            "p25": 6.5,
-            "p75": 12.4
-          },
+          "schaal": null,
+          "schaalAlternatief": null,
           "politiekDoel": null,
           "basislijn": {
             "2030": {
               "waarde": 12.9,
               "laag": 12.4,
-              "hoog": 21.6
+              "hoog": 26.2
             },
             "2035": {
               "waarde": 12.9,
               "laag": 12.4,
-              "hoog": 30.8
+              "hoog": 40.0
             },
             "methode": "standaardtrend",
             "reeksbreuk": {
               "jaar": 2021,
               "meetjarenNaBreuk": 5,
-              "regel": "methodiek H11.12 en H11.16"
+              "regel": "methodiek H11.12, H11.23 en H11.27. Schaal is null door H11.22."
             },
             "bron": {
               "id": "OND-004",
-              "citaat": "\"707\":12.4",
-              "vindplaats": "Reeks NL NEU27_2020_FOR 2021-2025: 6.5 (vlag b), 6.3, 9.0, 12.9, 12.4. OLS-helling +1,84 procentpunt per jaar. Onbegrensde trend vanaf 12.4: 21.6 in 2030 en 30.8 in 2035. Bereik van de reeks 6.3 tot 12.9. Midden begrensd op 12.9 (H11.16). Band: geen verandering (12.4) tot de onbegrensde trend."
-            }
+              "citaat": "\"11\":12.4",
+              "vindplaats": "Tijdindex 11 = 2025. OLS over 2021-2025 (index 7 tot 11) helling +1,84 procentpunt per jaar. Onbegrensde trend vanaf 12,4: 21,6 in 2030 en 30,8 in 2035. Gemeten bereik 6,3 tot 12,9. Midden begrensd op 12,9 (H11.23). Band: geen verandering (12,4) tot onbegrensde trend maal 1,5: 26,2 en 40,0 (H11.27), binnen bereik 0 tot 100."
+            },
+            "reeks": [
+              {
+                "jaar": 2021,
+                "waarde": 6.5,
+                "vlag": "b",
+                "bron": {
+                  "id": "OND-004",
+                  "citaat": "\"7\":6.5",
+                  "vindplaats": "time-index 7 = 2021"
+                },
+                "vlagBron": {
+                  "id": "OND-004",
+                  "citaat": "\"7\":\"b\"",
+                  "vindplaats": "status, time-index 7 = 2021, vlag b"
+                }
+              },
+              {
+                "jaar": 2022,
+                "waarde": 6.3,
+                "bron": {
+                  "id": "OND-004",
+                  "citaat": "\"8\":6.3",
+                  "vindplaats": "time-index 8 = 2022"
+                }
+              },
+              {
+                "jaar": 2023,
+                "waarde": 9.0,
+                "bron": {
+                  "id": "OND-004",
+                  "citaat": "\"9\":9.0",
+                  "vindplaats": "time-index 9 = 2023"
+                }
+              },
+              {
+                "jaar": 2024,
+                "waarde": 12.9,
+                "bron": {
+                  "id": "OND-004",
+                  "citaat": "\"10\":12.9",
+                  "vindplaats": "time-index 10 = 2024"
+                }
+              },
+              {
+                "jaar": 2025,
+                "waarde": 12.4,
+                "bron": {
+                  "id": "OND-004",
+                  "citaat": "\"11\":12.4",
+                  "vindplaats": "time-index 11 = 2025"
+                }
+              }
+            ],
+            "eerdereBreuken": [
+              {
+                "jaar": 2014,
+                "bron": {
+                  "id": "OND-004",
+                  "citaat": "\"0\":\"b\"",
+                  "vindplaats": "status, time-index 0 = 2014. Er is een latere breuk in 2021."
+                }
+              },
+              {
+                "jaar": 2019,
+                "bron": {
+                  "id": "OND-004",
+                  "citaat": "\"5\":\"b\"",
+                  "vindplaats": "status, time-index 5 = 2019. De gebruikte periode begint bij de laatste breuk, 2021."
+                }
+              }
+            ]
           },
-          "uitkomstdoelen": ["D4"],
-          "toelichting": "Geen EU-27-schaal: in 2025 ontbreekt het cijfer voor BG, EE, IE, HR, LV, LT, LU, HU, MT, PL, RO en SK. Daarom nl-5jaar (KL-OND-016). De reeks springt van 6,3 (2022) naar 12,9 (2024). Dat kan steekproef van de enquête beroepsbevolking zijn, of samenstelling van de groep. Het midden 12,9 ligt boven P90 (12,7). H11.15: de getoonde score loopt daar tegen 0 aan; de pakketkeuze niet. Het aandeel van deze groep in het totale percentage is niet vastgesteld (KL-OND-003). Onder in Nederland geboren jongeren was het percentage in 2025 6,7."
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "Schaal en schaalAlternatief zijn null. Na de breuk van 2021 zijn er vijf meetjaren met dezelfde vlagstructuur, minder dan de tien die H11.22 voor een Nederlandse schaal vraagt. EU-27 kan niet: in 2025 ontbreekt het cijfer voor 12 lidstaten (KL-OND-016, OND-027). Het subdoel telt niet mee. Het subthema heeft daardoor geen meetellende verdelingsindicator (methodiek 4.1) en blijft concept. H11.30: zolang dit subdoel niet meetelt, is er geen dubbele populatie met voortijdig-schoolverlaten. Wordt de schaal later wel geldig, dan wordt het totaal of deze deelgroep context. De basislijn is toch bijgewerkt (midden 12,9, band tot 26,2 en 40,0) zodat een lezer niet de oude onbegrensde band gebruikt. Het subdoel telt desondanks niet mee. Het percentage kan veranderen door samenstelling van de groep, zonder dat dezelfde jongeren een andere schoolloopbaan hebben. Onder in Nederland geboren jongeren was het percentage in 2025 6,7 (OND-026). Het gewicht van de groep in het totaal is niet vastgesteld (KL-OND-003).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "eu27NietDeSchaal": {
+            "jaar": 2025,
+            "lidstatenMetCijfer": 15,
+            "lidstatenZonderCijfer": 12,
+            "bron": {
+              "id": "OND-027",
+              "citaat": "Early leavers from education and training by country of birth",
+              "vindplaats": "Gefilterd op time=2025, unit=PC, wstatus=POP, c_birth=NEU27_2020_FOR. De 15 landwaarden en de 12 ontbrekende lidstaten staan in kader.md paragraaf 6. Geen percentiel: de schaal is null."
+            }
+          }
         },
         {
           "id": "voortijdig-schoolverlaten",
@@ -323,33 +537,48 @@
           "eenheid": "% van de 18- tot 24-jarigen",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "OND-006",
-              "citaat": "eindigt zodra de jongere de leeftijd van 18 jaar bereikt of een startkwalificatie heeft behaald",
-              "vindplaats": "Leerplichtwet 1969, artikel 4b"
+              "id": "OND-005",
+              "citaat": "The EU has set an EU-level target stipulating that the share of early leavers from education and training should be less than 9% by 2030.",
+              "vindplaats": "Statistics Explained, Early leavers from education and training. De zin noemt het aandeel early leavers en het doel minder dan 9%."
             },
             "aanvullend": [
               {
                 "id": "OND-005",
                 "citaat": "In 2025, 9.1% of 18-24-year-olds in the EU had completed at most a lower secondary education and were not in further education or training (early leavers).",
-                "vindplaats": "Statistics Explained, Highlights. De zin erna noemt het EU-doel van minder dan 9% in 2030."
+                "vindplaats": "Statistics Explained, Highlights. EU-gemiddelde, geen Nederlandse norm."
+              },
+              {
+                "id": "OND-006",
+                "citaat": "eindigt zodra de jongere de leeftijd van 18 jaar bereikt of een startkwalificatie heeft behaald",
+                "vindplaats": "Leerplichtwet 1969, artikel 4b. Regelt de duur van de inschrijvingsplicht, niet het Eurostat-percentage. Daarom geen soort wet (H11.25)."
               },
               {
                 "id": "OND-006",
                 "citaat": "een diploma hoger algemeen voortgezet onderwijs of voorbereidend wetenschappelijk onderwijs",
-                "vindplaats": "Leerplichtwet 1969, artikel 1, onderdeel f, definitie startkwalificatie. Ook een diploma van een mbo-opleiding als bedoeld in artikel 7.2.2, eerste lid, onder b tot en met e, van de Wet educatie en beroepsonderwijs."
+                "vindplaats": "Leerplichtwet 1969, artikel 1, onderdeel f, definitie startkwalificatie. Andere grens dan ten hoogste lager secundair."
+              },
+              {
+                "id": "OND-028",
+                "citaat": "een streefcijfer voor studiejaar 2025/2026 gericht op beperking van het landelijke aantal nieuwe voortijdig schoolverlaters per studiejaar tot 18.000",
+                "vindplaats": "Stcrt. 2025, 34596, artikel 2.3 onder a."
+              },
+              {
+                "id": "OND-028",
+                "citaat": "streefcijfers voor de studiejaren 2026/2027 tot en met 2029/2030 gericht op beperking van het landelijke aantal nieuwe voortijdig schoolverlaters per studiejaar tot 23.000",
+                "vindplaats": "Stcrt. 2025, 34596, artikel 2.3 onder b. Aantal nieuwe voortijdig schoolverlaters, niet dit percentage (KL-OND-005)."
               }
             ],
-            "toelichting": "De wet noemt geen Eurostat-percentage. Ze legt wel vast dat de inschrijvingsplicht doorloopt tot een startkwalificatie of 18 jaar. De startkwalificatie is een andere grens dan ten hoogste lager secundair onderwijs. Het EU-doel van minder dan 9% staat niet als politiekDoel: er is in deze run geen Nederlandse wet, kabinetsstuk of parlementair besluit geopend dat dit percentage vastlegt (KL-OND-005)."
+            "toelichting": "Lager-beter volgt uit het EU-doel voor dit aandeel (minder dan 9% in 2030). Artikel 4b en de Nederlandse streefcijfers van 18.000 en 23.000 gaan over een andere grootheid (KL-OND-004, KL-OND-005). Daarom geen politiekDoel."
           },
           "huidig": {
             "waarde": 7.4,
             "jaar": 2025,
             "bron": {
-              "id": "OND-003",
-              "citaat": "\"713\":7.4",
-              "vindplaats": "edat_lfse_14, wstatus=POP, sex=T, age=Y18-24, unit=PC, geo=NL, time=2025. Zelfde 7.4 als edat_lfse_02, c_birth=TOTAL, index 2075."
+              "id": "OND-023",
+              "citaat": "\"0\":7.4",
+              "vindplaats": "edat_lfse_14, wstatus=POP, sex=T, age=Y18-24, unit=PC, geo=NL, time=2025. Een cel."
             }
           },
           "schaal": {
@@ -358,9 +587,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "OND-003",
+              "id": "OND-024",
               "citaat": "Early leavers from education and training by labour status",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, wstatus=POP. Lineaire interpolatie, positie = (n-1) x p. Landen en vlaggen staan in kader.md. HR en LU hebben vlag u, FR en ES vlag d, DK vlag b. Ze blijven in de schaal."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, wstatus=POP, unit=PC. Lineaire interpolatie, positie = (n-1) x p. Landwaarden en vlaggen: kader.md paragraaf 6. HR en LU vlag u, FR en ES vlag d, DK vlag b. Ze blijven in de schaal."
             }
           },
           "schaalAlternatief": {
@@ -372,27 +601,104 @@
             "2030": {
               "waarde": 7.4,
               "laag": 7.4,
-              "hoog": 10.4
+              "hoog": 11.9
             },
             "2035": {
               "waarde": 7.4,
               "laag": 7.4,
-              "hoog": 13.4
+              "hoog": 16.4
             },
             "methode": "standaardtrend",
             "reeksbreuk": {
               "jaar": 2021,
               "meetjarenNaBreuk": 5,
-              "regel": "methodiek H11.12 en H11.16"
+              "regel": "methodiek H11.12, H11.23 en H11.27"
             },
             "bron": {
               "id": "OND-003",
-              "citaat": "\"709\":\"b\"",
-              "vindplaats": "NL, wstatus=POP, index 709 is 2021 = 5.1 met vlag b. Daarna 5.6, 6.2, 7.0, 7.4 (index 713). Vijf meetjaren. OLS-helling +0,60 procentpunt per jaar. Onbegrensde trend: 10.4 in 2030 en 13.4 in 2035. Bereik 5.1 tot 7.4. Midden begrensd op 7.4. Band van geen verandering (7.4) tot de onbegrensde trend."
-            }
+              "citaat": "\"7\":\"b\"",
+              "vindplaats": "time-index 7 = 2021, waarde 5,1 met vlag b. Daarna index 8 tot 11: 5,6, 6,2, 7,0, 7,4. Vijf meetjaren, dus standaardtrend (H11.12). OLS-helling +0,60 procentpunt per jaar. Onbegrensde trend: 10,4 in 2030 en 13,4 in 2035. Gemeten bereik 5,1 tot 7,4. Midden begrensd op 7,4 (H11.23). Band: geen verandering (7,4) tot onbegrensde trend maal 1,5: 11,9 en 16,4 (H11.27), binnen bereik 0 tot 100. Er is geen planbureauprognose van dit percentage tot 2035 (KL-OND-022), dus geen prognose+trend."
+            },
+            "reeks": [
+              {
+                "jaar": 2021,
+                "waarde": 5.1,
+                "vlag": "b",
+                "bron": {
+                  "id": "OND-003",
+                  "citaat": "\"7\":5.1",
+                  "vindplaats": "time-index 7 = 2021"
+                },
+                "vlagBron": {
+                  "id": "OND-003",
+                  "citaat": "\"7\":\"b\"",
+                  "vindplaats": "status, time-index 7 = 2021"
+                }
+              },
+              {
+                "jaar": 2022,
+                "waarde": 5.6,
+                "bron": {
+                  "id": "OND-003",
+                  "citaat": "\"8\":5.6",
+                  "vindplaats": "time-index 8 = 2022"
+                }
+              },
+              {
+                "jaar": 2023,
+                "waarde": 6.2,
+                "bron": {
+                  "id": "OND-003",
+                  "citaat": "\"9\":6.2",
+                  "vindplaats": "time-index 9 = 2023"
+                }
+              },
+              {
+                "jaar": 2024,
+                "waarde": 7.0,
+                "bron": {
+                  "id": "OND-003",
+                  "citaat": "\"10\":7.0",
+                  "vindplaats": "time-index 10 = 2024. De waarde 7,0 staat ook op index 6 (2020); het citaat noemt index 10."
+                }
+              },
+              {
+                "jaar": 2025,
+                "waarde": 7.4,
+                "bron": {
+                  "id": "OND-003",
+                  "citaat": "\"11\":7.4",
+                  "vindplaats": "time-index 11 = 2025"
+                }
+              }
+            ],
+            "eerdereBreuken": [
+              {
+                "jaar": 2014,
+                "bron": {
+                  "id": "OND-003",
+                  "citaat": "\"0\":\"b\"",
+                  "vindplaats": "status, time-index 0 = 2014. Niet het begin van de gebruikte periode: er is een latere breuk in 2021."
+                }
+              },
+              {
+                "jaar": 2019,
+                "bron": {
+                  "id": "OND-003",
+                  "citaat": "\"5\":\"b\"",
+                  "vindplaats": "status, time-index 5 = 2019. Latere breuk in 2021, dus deze periode telt niet door tot 2025."
+                }
+              }
+            ]
           },
-          "uitkomstdoelen": ["D4", "D1"],
-          "toelichting": "NL 7,4 ligt tussen P25 (6,00) en P75 (9,85). Het EU-gemiddelde in de Statistics Explained-tekst is 9,1% (OND-005). Het midden van de basislijn blijft 7,4 omdat de stijgende trend boven het gemeten maximum wordt afgekapt (H11.16). De bovenkant 13,4 in 2035 ligt boven P90 (11,24). H11.15: de getoonde score loopt dan tegen 0 aan; de pakketkeuze niet. Jongeren geboren buiten de EU zitten in dit totaal. Hun gewicht is niet vastgesteld (KL-OND-003)."
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "NL 7,4 ligt tussen P25 (6,00) en P75 (9,85). Het EU-gemiddelde in Statistics Explained is 9,1% (OND-005). D1 is verwijderd: het percentage meet geen inkomen, koopkracht, werk of lasten (H11.20). D4 blijft als label voor de onderwijsuitkomst. H11.6: dat label sluit neveneffecten op andere uitkomstdoelen niet uit. Het midden blijft 7,4 omdat de stijgende trend boven het gemeten maximum wordt afgekapt (H11.23). De bandhoogte is de onbegrensde trend maal 1,5: 11,9 in 2030 en 16,4 in 2035 (H11.27), niet de onbegrensde trend zelf. 16,4 ligt boven P90 (11,24). H11.15: de getoonde score loopt dan tegen 0 aan; de pakketkeuze niet. Jongeren geboren buiten de EU zitten in dit totaal. Hun gewicht is niet vastgesteld (KL-OND-003).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "netto-budgettaire-last",
@@ -417,8 +723,12 @@
             "bron": null,
             "toelichting": "Geen indicatorreeks. Het formaat kent alleen prognose en standaardtrend. De waarde vult het rekenmodel in. H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Telt alleen mee in de pakketkeuze."
           },
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: kader.huishoudens (8.474.674). D1 en D8 op dit subdoel sluiten neveneffecten op die doelen niet uit (H11.19), tenzij een ander subdoel dat doel al meet. D1 wordt ook gemeten door voortijdig-schoolverlaten."
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: kader.huishoudens (8.474.674). D1 staat niet meer op voortijdig-schoolverlaten (H11.20). H11.6: uitkomstdoel-labels sluiten neveneffecten niet uit. H11.19: de labels van dit kosten-subdoel sluiten neveneffecten op D1 en D8 evenmin uit.",
+          "bereik": null
         },
         {
           "id": "kwalificatieplicht",
@@ -451,14 +761,15 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": []
+          "uitkomstdoelen": [],
+          "bereik": null
         }
       ]
     },
     {
       "id": "basisvaardigheden",
       "naam": "Basisvaardigheden",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "laag-presteren-rekenen",
@@ -472,17 +783,17 @@
             "bron": {
               "id": "OND-002",
               "citaat": "The Council Resolution sets the EU target for the share of low-achieving 15-year-olds in reading, mathematics and science as measured by this SDG indicator to be less than 15% by 2030.",
-              "vindplaats": "sdg_04_40 reference metadata, sectie 3 Relevance. Resolutie van de Raad van 26 februari 2021. EUR-Lex gaf in deze run een lege response (KL-OND-018)."
+              "vindplaats": "sdg_04_40 reference metadata, sectie 3 Relevance. De zin noemt lezen, wiskunde en natuurwetenschappen en het doel minder dan 15%."
             },
-            "toelichting": "Geen Nederlandse wet of kamerstuk geopend dat dit PISA-percentage als norm zet. Daarom geen politiekDoel. Het EU-doel van 15% ligt onder de EU-P10 van 2025 (26,96) en is hier alleen toelichting (KL-OND-005)."
+            "toelichting": "Geen Nederlandse wet of kamerstuk geopend dat dit PISA-percentage als norm zet. Daarom geen politiekDoel en geen soort wet (H11.25). Het EU-doel van 15% ligt onder de EU-P10 van 2025 (26,96) en is hier alleen richting (KL-OND-005)."
           },
           "huidig": {
             "waarde": 29.7,
             "jaar": 2025,
             "bron": {
-              "id": "OND-001",
-              "citaat": "\"593\":29.7",
-              "vindplaats": "sdg_04_40, field=EF461 (Mathematics), sex=T, unit=PC, geo=NL, time=2025. Geen vlag."
+              "id": "OND-018",
+              "citaat": "\"0\":29.7",
+              "vindplaats": "sdg_04_40, field=EF461, sex=T, unit=PC, geo=NL, time=2025. Een cel. Geen vlag."
             }
           },
           "schaal": {
@@ -491,9 +802,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "OND-001",
+              "id": "OND-021",
               "citaat": "Low achieving 15-year-olds in reading, mathematics or science",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, field=EF461, time=2025. Lineaire interpolatie, positie = (n-1) x p. Geen vlaggen b, d of u op deze 27 cellen. Landen staan in kader.md."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, field=EF461, unit=PC, time=2025. Lineaire interpolatie, positie = (n-1) x p. Geen vlaggen b, d of u op deze 27 cellen. Landwaarden: kader.md paragraaf 6."
             }
           },
           "schaalAlternatief": {
@@ -503,24 +814,109 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 39.9,
+              "waarde": 29.7,
               "laag": 29.7,
-              "hoog": 45.0
+              "hoog": 36.0
             },
             "2035": {
-              "waarde": 50.1,
+              "waarde": 29.7,
               "laag": 29.7,
-              "hoog": 60.2
+              "hoog": 42.4
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "OND-001",
-              "citaat": "\"593\":29.7",
-              "vindplaats": "Venster 2016-2025, drie meetpunten zonder breukvlag: 2018 = 15.8 (index 591), 2022 = 27.4 (index 592), 2025 = 29.7 (index 593). OLS-helling +2,035135 procentpunt per kalenderjaar. 2030 onafgerond 39,8757, afgerond 39,9. 2035 onafgerond 50,0514, afgerond 50,1. Band: geen verandering (29,7) tot helling x 1,5 (2030: 44,9635 afgerond 45,0; 2035: 60,227 afgerond 60,2). Oudere vergelijkbare golven vallen buiten het venster van 10 jaar (KL-OND-014)."
-            }
+              "citaat": "\"8\":29.7",
+              "vindplaats": "Acht meetpunten zonder vlag b, 2003-2025 (H11.26: minder dan 10 metingen, meer dan 6 over meer dan 15 jaar, dus alle acht). OLS-helling +0,846149 procentpunt per jaar. Onbegrensde trend vanaf 29,7: 33,9307 in 2030 en 38,1615 in 2035. Gemeten bereik 10,9 tot 29,7. Midden begrensd op 29,7 (H11.23). Band: geen verandering (29,7) tot helling maal 1,5: 36,046 afgerond 36,0 in 2030 en 42,392 afgerond 42,4 in 2035 (H11.27), binnen bereik 0 tot 100. Geen planbureauprognose (KL-OND-022)."
+            },
+            "vergelijkbaarheid": {
+              "id": "OND-002",
+              "citaat": "Length of comparable time series without methodological break is more than 4 data points for Science and Mathematics.",
+              "vindplaats": "sdg_04_40 reference metadata, 20 april 2026, sectie 6.4.2. De tekst is ouder dan de datasetupdate van 8 oktober 2026. De dataset zelf zet op Nederland, wiskunde, 2003-2025 geen vlag b."
+            },
+            "reeks": [
+              {
+                "jaar": 2003,
+                "waarde": 10.9,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"1\":10.9",
+                  "vindplaats": "time-index 1 = 2003. Index 0 is 2000 en heeft geen waarde."
+                }
+              },
+              {
+                "jaar": 2006,
+                "waarde": 11.6,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"2\":11.6",
+                  "vindplaats": "time-index 2 = 2006"
+                }
+              },
+              {
+                "jaar": 2009,
+                "waarde": 13.4,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"3\":13.4",
+                  "vindplaats": "time-index 3 = 2009"
+                }
+              },
+              {
+                "jaar": 2012,
+                "waarde": 14.8,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"4\":14.8",
+                  "vindplaats": "time-index 4 = 2012"
+                }
+              },
+              {
+                "jaar": 2015,
+                "waarde": 16.7,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"5\":16.7",
+                  "vindplaats": "time-index 5 = 2015"
+                }
+              },
+              {
+                "jaar": 2018,
+                "waarde": 15.8,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"6\":15.8",
+                  "vindplaats": "time-index 6 = 2018"
+                }
+              },
+              {
+                "jaar": 2022,
+                "waarde": 27.4,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"7\":27.4",
+                  "vindplaats": "time-index 7 = 2022"
+                }
+              },
+              {
+                "jaar": 2025,
+                "waarde": 29.7,
+                "bron": {
+                  "id": "OND-001",
+                  "citaat": "\"8\":29.7",
+                  "vindplaats": "time-index 8 = 2025"
+                }
+              }
+            ]
           },
-          "uitkomstdoelen": ["D4", "D1"],
-          "toelichting": "NL 29,7 ligt tussen P25 (28,85) en P75 (35,9). Er is geen breukvlag op de Nederlandse wiskundereeks. De metadata (OND-002, 20 april 2026) noemt de reeks voor wiskunde langer vergelijkbaar dan vier punten. De helling gebruikt alleen de drie punten in 2016-2025, conform het venster van de laatste 10 jaar. De band tot geen verandering laat zien wat die keuze doet. Het midden 2035 (50,1) ligt tegen P90 (50,52). De bovenkant van de band ligt erboven (H11.15). Dezelfde leerlingen zitten ook in de leesindicator. De vakken zijn niet hetzelfde percentage."
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "NL 29,7 ligt tussen P25 (28,85) en P75 (35,9). D1 is verwijderd (H11.20): een PISA-aandeel onder niveau 2 meet geen inkomen of lasten. D4 blijft als label voor de onderwijsuitkomst. H11.6: het label sluit neveneffecten niet uit. De helling gebruikt acht meetjaren, niet drie kalenderpunten in 2016-2025 (H11.26, herstel van de afgekeurde lezing). Het midden is 29,7 in 2030 en 2035, het gemeten maximum (H11.23). Dezelfde leerlingen zitten ook in de leesindicator. Het kenmerk verschilt (vak), dus H11.30 maakt niet een van beide context. De overlapfactor hoort in de inventaris (KL-OND-020). PISA meet leerlingen in de steekproef, niet 15-jarigen die al van school zijn (KL-OND-021).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "laag-presteren-lezen",
@@ -533,17 +929,18 @@
             "soort": "consensus",
             "bron": {
               "id": "OND-002",
-              "citaat": "The indicator measures the share of 15-year-old students failing to reach level 2 ('minimum level of proficiency') on the PISA scale for the three domains of reading, mathematics and science.",
-              "vindplaats": "sdg_04_40 reference metadata, sectie 4.1 Data description. Richting van het doel: dezelfde Council Resolution als bij rekenen, minder dan 15% in 2030."
-            }
+              "citaat": "The Council Resolution sets the EU target for the share of low-achieving 15-year-olds in reading, mathematics and science as measured by this SDG indicator to be less than 15% by 2030.",
+              "vindplaats": "sdg_04_40 reference metadata, sectie 3 Relevance. Dezelfde doelzin als bij rekenen: minder dan 15% in lezen, wiskunde en natuurwetenschappen."
+            },
+            "toelichting": "De eerdere citaatzin beschreef alleen wat de indicator meet, niet dat lager beter is. Deze zin draagt de richting. Geen politiekDoel (KL-OND-005)."
           },
           "huidig": {
             "waarde": 38.5,
             "jaar": 2025,
             "bron": {
-              "id": "OND-001",
-              "citaat": "\"197\":38.5",
-              "vindplaats": "sdg_04_40, field=READ, sex=T, unit=PC, geo=NL, time=2025. Geen vlag."
+              "id": "OND-020",
+              "citaat": "\"0\":38.5",
+              "vindplaats": "sdg_04_40, field=READ, sex=T, unit=PC, geo=NL, time=2025. Een cel. Geen vlag."
             }
           },
           "schaal": {
@@ -552,9 +949,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "OND-001",
+              "id": "OND-022",
               "citaat": "Low achieving 15-year-olds in reading, mathematics or science",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, field=READ, time=2025. Geen vlaggen b, d of u op deze 27 cellen. Landen staan in kader.md."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, field=READ, unit=PC, time=2025. Geen vlaggen b, d of u op deze 27 cellen. Landwaarden: kader.md paragraaf 6."
             }
           },
           "schaalAlternatief": {
@@ -566,27 +963,89 @@
             "2030": {
               "waarde": 38.5,
               "laag": 38.5,
-              "hoog": 48.9
+              "hoog": 54.2
             },
             "2035": {
               "waarde": 38.5,
               "laag": 38.5,
-              "hoog": 59.4
+              "hoog": 69.8
             },
             "methode": "standaardtrend",
             "reeksbreuk": {
               "jaar": 2018,
+              "eerdereBreuk": 2009,
               "meetjarenNaBreuk": 3,
-              "regel": "methodiek H11.12"
+              "regel": "methodiek H11.12 en H11.27. Minder dan vijf meetjaren na de laatste breuk: midden is geen verandering."
             },
             "bron": {
-              "id": "OND-001",
-              "citaat": "\"195\":\"b\"",
-              "vindplaats": "NL, field=READ, index 195 is 2018 = 24.1 met vlag b. Daarna 2022 = 34.6 (index 196) en 2025 = 38.5 (index 197). Drie meetjaren, minder dan vijf: midden is geen verandering (38.5). OLS-helling over die drie punten +2,087838 procentpunt per jaar. Band tot die trend: 2030 onafgerond 48,939 afgerond 48,9; 2035 onafgerond 59,378 afgerond 59,4."
-            }
+              "id": "OND-019",
+              "citaat": "\"6\":\"b\"",
+              "vindplaats": "time-index 6 = 2018, waarde 24,1 met vlag b. Daarna 2022 = 34,6 (index 7) en 2025 = 38,5 (index 8). Drie meetjaren, minder dan vijf: midden is geen verandering, 38,5 (H11.12). OLS over die drie punten +2,087838 procentpunt per jaar. Onbegrensde trend: 48,939 in 2030 en 59,378 in 2035. Band tot die trend maal 1,5 (H11.27): 54,159 afgerond 54,2 en 69,818 afgerond 69,8, binnen bereik 0 tot 100. Een eerdere vlag b staat op 2009 (index 3). Die periode telt niet mee na de breuk van 2018."
+            },
+            "vergelijkbaarheid": {
+              "id": "OND-002",
+              "citaat": "Length of comparable time series without methodological breaks for Reading is 2 data points.",
+              "vindplaats": "sdg_04_40 reference metadata, 20 april 2026, sectie 6.4.2. Ouder dan de datasetupdate van 8 oktober 2026, die 2025 toevoegt zonder nieuwe breukvlag (KL-OND-015)."
+            },
+            "reeks": [
+              {
+                "jaar": 2009,
+                "waarde": 14.3,
+                "vlag": "b",
+                "bron": {
+                  "id": "OND-019",
+                  "citaat": "\"3\":14.3",
+                  "vindplaats": "time-index 3 = 2009, niet in de helling"
+                },
+                "vlagBron": {
+                  "id": "OND-019",
+                  "citaat": "\"3\":\"b\"",
+                  "vindplaats": "status, time-index 3 = 2009, eerdere breuk"
+                }
+              },
+              {
+                "jaar": 2018,
+                "waarde": 24.1,
+                "vlag": "b",
+                "bron": {
+                  "id": "OND-019",
+                  "citaat": "\"6\":24.1",
+                  "vindplaats": "time-index 6 = 2018"
+                },
+                "vlagBron": {
+                  "id": "OND-019",
+                  "citaat": "\"6\":\"b\"",
+                  "vindplaats": "status, time-index 6 = 2018"
+                }
+              },
+              {
+                "jaar": 2022,
+                "waarde": 34.6,
+                "bron": {
+                  "id": "OND-019",
+                  "citaat": "\"7\":34.6",
+                  "vindplaats": "time-index 7 = 2022"
+                }
+              },
+              {
+                "jaar": 2025,
+                "waarde": 38.5,
+                "bron": {
+                  "id": "OND-019",
+                  "citaat": "\"8\":38.5",
+                  "vindplaats": "time-index 8 = 2025"
+                }
+              }
+            ]
           },
-          "uitkomstdoelen": ["D4", "D1"],
-          "toelichting": "NL 38,5 ligt net boven P75 (38,45) en onder P90 (47,78). Eurostat zet op 2018 een breukvlag voor lezen, ook bij de andere landen in deze download. De metadata van 20 april 2026 zegt dat de vergelijkbare leesreeks zonder breuk 2 punten lang is. Die tekst is van voor de update van 8 oktober 2026, die 2025 toevoegt zonder nieuwe breukvlag. Met 2018 erbij zijn het drie punten, nog steeds minder dan vijf (KL-OND-015). De bovenkant 2030 (48,9) en 2035 (59,4) ligt boven P90. H11.15: de getoonde score loopt dan tegen 0 aan; de pakketkeuze niet. Overlap met rekenen: dezelfde leerlingen, een ander vak."
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "NL 38,5 ligt net boven P75 (38,45) en onder P90 (47,78). D1 is verwijderd (H11.20). D4 blijft als label voor de onderwijsuitkomst. H11.6: het label sluit neveneffecten niet uit. Drie meetjaren na de breuk van 2018: het midden is geen verandering (H11.12). De band loopt tot de onbegrensde trend maal 1,5, niet tot de trend zelf (H11.27). 54,2 en 69,8 liggen boven P90. H11.15: de getoonde score loopt dan tegen 0 aan; de pakketkeuze niet. Overlap met rekenen: dezelfde leerlingen, een ander vak (KL-OND-020). PISA dekt niet wie buiten de steekproef valt (KL-OND-021).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "laag-presteren-lage-ses",
@@ -599,9 +1058,10 @@
             "soort": "consensus",
             "bron": {
               "id": "OND-002",
-              "citaat": "Improving quality, equity, inclusion and success for all in education and training",
-              "vindplaats": "sdg_04_40 reference metadata, sectie 3, eerste strategische prioriteit van de Raadresolutie van 26 februari 2021. Waarde nog niet gevonden (KL-OND-001)."
-            }
+              "citaat": "The Council Resolution sets the EU target for the share of low-achieving 15-year-olds in reading, mathematics and science as measured by this SDG indicator to be less than 15% by 2030.",
+              "vindplaats": "sdg_04_40 reference metadata, sectie 3 Relevance. De zin draagt lager-beter voor laag presteren. Ze noemt het ESCS-kwartiel niet."
+            },
+            "toelichting": "Voorlopige definitie, geen waarde (KL-OND-001). De eerdere citaatzin was alleen een prioriteitstitel."
           },
           "huidig": {
             "waarde": null,
@@ -618,8 +1078,14 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D4"],
-          "toelichting": "Voorlopige definitie. Het subthema blijft daarom concept (H11.17), ook al zijn rekenen en lezen ingevuld."
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "Voorlopige definitie. Het subthema blijft daarom concept (H11.17), ook al zijn rekenen en lezen ingevuld.",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "netto-budgettaire-last",
@@ -644,8 +1110,12 @@
             "bron": null,
             "toelichting": "Geen indicatorreeks. H11.1: 50 punten per 500 euro per huishouden per jaar, alleen in de pakketkeuze."
           },
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: kader.huishoudens. D1 wordt ook gemeten door de twee PISA-subdoelen. D8 niet. H11.19: de uitkomstdoelen van het kosten-subdoel zelf sluiten neveneffecten niet uit."
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: kader.huishoudens. D1 staat niet op de PISA-subdoelen (H11.20). H11.6 en H11.19: neveneffecten op D1 en D8 blijven meetellen. Het kosten-subdoel telt alleen in de pakketkeuze.",
+          "bereik": null
         },
         {
           "id": "voorschriften-basisvaardigheden",
@@ -674,7 +1144,8 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": []
+          "uitkomstdoelen": [],
+          "bereik": null
         }
       ]
     },
@@ -695,12 +1166,25 @@
             "bron": null,
             "toelichting": "Geen bron geopend in deze run (KL-OND-006). Richting niet vastgelegd zolang de definitie voorlopig is."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null, "toelichting": "Niet uitgewerkt (KL-OND-006)."},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet uitgewerkt (KL-OND-006)."
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": ["D4"]
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "bereik": null
         },
         {
           "id": "openstaande-vacatures",
@@ -714,12 +1198,25 @@
             "bron": null,
             "toelichting": "Geen bron geopend (KL-OND-006)."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null, "toelichting": "Niet uitgewerkt (KL-OND-006)."},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet uitgewerkt (KL-OND-006)."
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": ["D4"]
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "bereik": null
         },
         {
           "id": "netto-budgettaire-last",
@@ -737,9 +1234,19 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null, "toelichting": "Geen indicatorreeks. H11.1."},
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: kader.huishoudens. H11.19."
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen indicatorreeks. H11.1."
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: kader.huishoudens. H11.19.",
+          "bereik": null
         },
         {
           "id": "bevoegdheidseisen",
@@ -753,12 +1260,22 @@
             "bron": null,
             "toelichting": "Context volgens H11.14. Geen uitkomstdoel D5. Geen wettekst geopend in deze run (KL-OND-006)."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": []
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "bereik": null
         }
       ]
     },
@@ -777,14 +1294,27 @@
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Geen bron geopend (KL-OND-007). Of meer bijzonder onderwijs beter is, is omstreden. Dit subdoel zou alleen de toegang meten, niet het aandeel bijzonder onderwijs."
+            "toelichting": "Geen bron geopend (KL-OND-007). Of meer bijzonder onderwijs beter is, is omstreden. Dit subdoel zou alleen de toegang meten, niet het aandeel bijzonder onderwijs. D5 is niet gezet (H11.20): de indicator zou bereik meten, niet de vrijheid zelf. De vrijheidscheck blijft een neveneffect (H11.6)."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null, "toelichting": "Niet uitgewerkt (KL-OND-007)."},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet uitgewerkt (KL-OND-007)."
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": ["D4", "D5"]
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "bereik": null
         },
         {
           "id": "aandeel-bijzonder-onderwijs",
@@ -798,12 +1328,25 @@
             "bron": null,
             "toelichting": "Context volgens methodiek 4.2. Geen waarde gezocht in deze run, om geen halve indicator met een omstreden richting in te vullen (KL-OND-007). Geen uitkomstdoel D5: de vrijheidscheck per maatregel blijft tellen."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": []
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "netto-budgettaire-last",
@@ -821,9 +1364,19 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null, "toelichting": "H11.1."},
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: kader.huishoudens. H11.19."
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "H11.1."
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: kader.huishoudens. H11.19.",
+          "bereik": null
         },
         {
           "id": "administratieve-lasten-scholen",
@@ -837,12 +1390,26 @@
             "bron": null,
             "toelichting": "Methodiek H11.14 noemt administratieve lasten bij gelijk doelbereik als vrijheid-indicator met breed gedragen richting. Geen meting gevonden (KL-OND-007)."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null, "toelichting": "Niet uitgewerkt (KL-OND-007)."},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null,
+            "toelichting": "Niet uitgewerkt (KL-OND-007)."
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": ["D5"]
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D5"
+          ],
+          "toelichting": "D5 blijft, omdat het subdoel administratieve lasten direct zou meten (H11.20). Het telt niet mee zolang definitie, eenheid en waarde ontbreken. H11.6: het label sluit de vrijheidscheck per maatregel niet uit. Richting lager-beter volgt H11.14, nog zonder meting (KL-OND-007).",
+          "bereik": null
         }
       ]
     },
@@ -863,12 +1430,25 @@
             "bron": null,
             "toelichting": "Niet uitgewerkt (KL-OND-008)."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": ["D4", "D1"]
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "D1 is niet gezet: uitval zonder diploma meet geen inkomen of lasten (H11.20). De definitie blijft voorlopig, dus het subdoel telt niet mee.",
+          "bereik": null
         },
         {
           "id": "uitval-mbo-ho",
@@ -882,12 +1462,25 @@
             "bron": null,
             "toelichting": "Niet uitgewerkt (KL-OND-008)."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": ["D1", "D4"]
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "D1 is niet gezet: uitval zonder diploma meet geen inkomen of lasten (H11.20). De definitie blijft voorlopig, dus het subdoel telt niet mee.",
+          "bereik": null
         },
         {
           "id": "tertiair-bereik",
@@ -901,12 +1494,25 @@
             "bron": null,
             "toelichting": "Context volgens methodiek 4.2. Geen cijfer ingevuld, om geen omstreden richting als doel te presenteren (KL-OND-008). Een EU-streefcijfer van 45% is in deze run niet als Nederlandse wet, kabinet of parlement geopend."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": []
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "netto-budgettaire-last",
@@ -924,9 +1530,19 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null, "toelichting": "H11.1."},
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: kader.huishoudens. H11.19."
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "H11.1."
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: kader.huishoudens. H11.19.",
+          "bereik": null
         }
       ]
     },
@@ -947,12 +1563,24 @@
             "bron": null,
             "toelichting": "Niet uitgewerkt (KL-OND-009). Of meer cultuurdeelname een breed gedragen doel is, is nog niet getoetst aan een geopende bron."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": ["D6"]
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [
+            "D6"
+          ],
+          "bereik": null
         },
         {
           "id": "bereik-publieke-omroep",
@@ -966,12 +1594,22 @@
             "bron": null,
             "toelichting": "Context volgens methodiek 4.2. Geen cijfer ingevuld (KL-OND-009). Geen uitkomstdoel D5."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": []
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "bereik": null
         },
         {
           "id": "cultuuruitgaven",
@@ -985,12 +1623,22 @@
             "bron": null,
             "toelichting": "Context volgens methodiek 4.2. Niet ingevuld, om de omstreden richting niet als doel te scoren (KL-OND-009). De kosten van maatregelen lopen via het kosten-subdoel, niet via dit context-subdoel."
           },
-          "huidig": {"waarde": null, "jaar": null, "bron": null},
+          "huidig": {
+            "waarde": null,
+            "jaar": null,
+            "bron": null
+          },
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null},
-          "uitkomstdoelen": []
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "bereik": null
         },
         {
           "id": "netto-budgettaire-last",
@@ -1008,31 +1656,133 @@
           "schaal": null,
           "schaalAlternatief": null,
           "politiekDoel": null,
-          "basislijn": {"2030": null, "2035": null, "methode": "standaardtrend", "bron": null, "toelichting": "H11.1."},
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: kader.huishoudens. H11.19. Cultuuruitgaven als context-subdoel meten niet dezelfde grootheid: dat subdoel heeft een omstreden richting en telt niet mee."
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "H11.1."
+          },
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: kader.huishoudens. H11.19. Cultuuruitgaven als context-subdoel meten niet dezelfde grootheid: dat subdoel heeft een omstreden richting en telt niet mee.",
+          "bereik": null
         }
       ]
     }
   ],
   "kennislacunes": [
-    {"id": "KL-OND-001", "omschrijving": "Geen EU-27-reeks voor laag presteren op PISA naar sociaal-economische status of migratieachtergrond. sdg_04_40 in deze download heeft alleen het totaal per vak.", "benodigdeData": "PISA-aandeel onder niveau 2 in het laagste ESCS-kwartiel, per EU-lidstaat, laatste cyclus."},
-    {"id": "KL-OND-002", "omschrijving": "Geen meting van administratieve lasten van basisvaardigheidsregels bij gelijk doelbereik. Het context-subdoel voorschriften-basisvaardigheden heeft daarom geen waarde.", "benodigdeData": "Uren of euro administratieve last per school of leraar, met een bron die de richting niet politiek omstreden maakt."},
-    {"id": "KL-OND-003", "omschrijving": "Het gewicht van 18- tot 24-jarigen geboren buiten de EU in het totale voortijdig schoolverlaten is niet vastgesteld. Effecten op schooluitval-buiten-eu en voortijdig-schoolverlaten overlappen daardoor in onbekende mate.", "benodigdeData": "Aantal of aandeel 18- tot 24-jarigen naar geboorteland, dezelfde populatie als edat_lfse_02."},
-    {"id": "KL-OND-004", "omschrijving": "Het Nederlandse cijfer van nieuwe voortijdig schoolverlaters (instroom, DUO) is een andere indicator dan de Eurostat-voorraad van 18- tot 24-jarigen. Ze zijn niet als hetzelfde subdoel gebruikt.", "benodigdeData": "Alleen nodig als een volgend kader de Nederlandse instroom als apart subdoel wil. Dan een DUO-reeks en een uitspraak of de richting uit de Leerplichtwet ook die instroom dekt."},
-    {"id": "KL-OND-005", "omschrijving": "De EU-doelen van minder dan 9% voortijdig schoolverlaten en minder dan 15% laag presteren op PISA in 2030 staan niet in politiekDoel. Er is geen Nederlandse wet, kabinetsstuk of parlementair besluit geopend dat die percentages vastlegt.", "benodigdeData": "Kamerstuk of wet waarin het kabinet of het parlement dit percentage overneemt, als dat bestaat."},
-    {"id": "KL-OND-006", "omschrijving": "Lerarentekort is niet ingevuld. Een leerling-leraarratio is geen tekort en de richting ervan is omstreden.", "benodigdeData": "Openstaande vacatures of onbevoegd gegeven lessen, landelijk en naar schoolgewicht, met een vergelijkbare reeks. Liever EU-27, anders een Nederlandse reeks met het werkelijke aantal jaren."},
-    {"id": "KL-OND-007", "omschrijving": "Onderwijsvrijheid en stelsel is niet ingevuld. Het aandeel bijzonder onderwijs heeft een omstreden richting. Administratieve lasten van scholen zijn niet gemeten.", "benodigdeData": "Een vrijheid-indicator met breed gedragen richting, zoals administratieve lasten bij gelijk doelbereik. Geen score op het aandeel openbaar of bijzonder onderwijs."},
-    {"id": "KL-OND-008", "omschrijving": "Mbo en hoger onderwijs is niet ingevuld. Het aandeel hoogopgeleiden is context omdat de richting omstreden is, en ook dat cijfer is niet opgehaald.", "benodigdeData": "Uitval of diplomarendement mbo en ho, bij voorkeur naar inkomen van het ouderlijk huishouden, met EU-27 of een Nederlandse reeks. Apart houden van tertiair bereik."},
-    {"id": "KL-OND-009", "omschrijving": "Cultuur en publieke omroep is niet ingevuld. Omvang van cultuursubsidie en van de publieke omroep heeft een omstreden richting.", "benodigdeData": "Alleen een indicator waarvan de richting uit wet, parlement of brede consensus volgt, bijvoorbeeld deelname met een geopende onderbouwing. Geen score op de hoogte van de NPO-bijdrage of de cultuurbegroting."},
-    {"id": "KL-OND-010", "omschrijving": "De groepsindeling is leeftijd, niet feitelijke onderwijsdeelname. Daardoor valt iemand die niet ingeschreven staat in de leeftijdsgroep van een onderwijssector.", "benodigdeData": "Een indeling naar inschrijving die optelt tot de bevolking, zonder dubbeltellingen. Tot die tijd blijft leeftijd de indeling."},
-    {"id": "KL-OND-011", "omschrijving": "Het armoedepercentage (2024) gaat over personen in particuliere huishoudens met waargenomen inkomen. De groepsgrootte is de totale bevolking op 1 januari 2026. Die populaties vallen niet samen.", "benodigdeData": "Armoede naar dezelfde leeftijdsgroepen voor de totale bevolking, of een expliciete restcategorie zonder waargenomen inkomen."},
-    {"id": "KL-OND-012", "omschrijving": "De inkomenskwintielen over 2025 zijn voorlopig. Tien afgeronde 10%-groepen van 831,9 duizend sommeren tot 8.319,0 duizend, het tabeltotaal is 8.318,6 duizend.", "benodigdeData": "Definitieve cijfers 2025, of de onafgeronde groepsgroottes."},
-    {"id": "KL-OND-013", "omschrijving": "Het kosten-subdoel heeft geen euroreeks. De schaal volgt H11.1 zodra de inventaris de maatregelkosten levert.", "benodigdeData": "Netto budgettaire last van het huidige beleid per subthema, uit de inventaris."},
-    {"id": "KL-OND-014", "omschrijving": "De standaardtrend voor rekenen gebruikt drie PISA-punten in 2016-2025 (2018, 2022, 2025). Eurostat noemt de wiskundereeks langer vergelijkbaar. Oudere golven zitten niet in de helling.", "benodigdeData": "Geen extra data voor de huidige regel. Een toetser kan vragen of de langere reeks toch de helling moet zijn. Dat is een lezing van '10 meetjaren', geen ontbrekend cijfer."},
-    {"id": "KL-OND-015", "omschrijving": "Lezen heeft een Eurostat-breukvlag in 2018. Daarna zijn er drie meetpunten (2018, 2022, 2025), minder dan vijf. De basislijn is daarom geen verandering. De metadata van april 2026 noemt nog twee vergelijkbare leespunten en is ouder dan de publicatie van PISA 2025 in de dataset (8 oktober 2026).", "benodigdeData": "Een geactualiseerde Eurostat-toelichting of de vergelijkbaarheid van PISA 2025 met 2018 en 2022 voor lezen."},
-    {"id": "KL-OND-016", "omschrijving": "Voortijdig schoolverlaten van buiten de EU geboren jongeren ontbreekt in 2025 voor 12 van de 27 lidstaten. De schaal is daarom de Nederlandse reeks van vijf jaar na de breuk van 2021, niet EU-27. Die reeks is volatiel (6,3 in 2022, 12,9 in 2024).", "benodigdeData": "Het percentage voor de ontbrekende lidstaten, of een betrouwbaarheidsmarge bij de Nederlandse enquêtecijfers."},
-    {"id": "KL-OND-017", "omschrijving": "Geen vrijheid-indicator met breed gedragen richting voor kansengelijkheid. De kwalificatieplicht is context omdat het een gebod is.", "benodigdeData": "Administratieve lasten van de kwalificatieplicht of van verzuimaanpak, bij gelijk doelbereik."},
-    {"id": "KL-OND-018", "omschrijving": "De Raadresolutie van 26 februari 2021 is niet uit EUR-Lex geciteerd. Die URL gaf een lege response (HTTP 202, 0 bytes). De doelzinnen komen uit Eurostat-metadata en Statistics Explained, die de resolutie aanhalen.", "benodigdeData": "De tekst van Publicatieblad C 66 van 26 februari 2021, als een volgende run het EU-doel rechtstreeks wil citeren."}
+    {
+      "id": "KL-OND-001",
+      "omschrijving": "Geen EU-27-reeks voor laag presteren op PISA naar sociaal-economische status of migratieachtergrond. sdg_04_40 in deze download heeft alleen het totaal per vak.",
+      "benodigdeData": "PISA-aandeel onder niveau 2 in het laagste ESCS-kwartiel, per EU-lidstaat, laatste cyclus."
+    },
+    {
+      "id": "KL-OND-002",
+      "omschrijving": "Geen meting van administratieve lasten van basisvaardigheidsregels bij gelijk doelbereik. Het context-subdoel voorschriften-basisvaardigheden heeft daarom geen waarde.",
+      "benodigdeData": "Uren of euro administratieve last per school of leraar, met een bron die de richting niet politiek omstreden maakt."
+    },
+    {
+      "id": "KL-OND-003",
+      "omschrijving": "Het gewicht van 18- tot 24-jarigen geboren buiten de EU in het totale voortijdig schoolverlaten is niet vastgesteld. Effecten op schooluitval-buiten-eu en voortijdig-schoolverlaten overlappen daardoor in onbekende mate.",
+      "benodigdeData": "Aantal of aandeel 18- tot 24-jarigen naar geboorteland, dezelfde populatie als edat_lfse_02."
+    },
+    {
+      "id": "KL-OND-004",
+      "omschrijving": "Het Nederlandse cijfer van nieuwe voortijdig schoolverlaters (instroom, DUO) is een andere indicator dan de Eurostat-voorraad van 18- tot 24-jarigen. Ze zijn niet als hetzelfde subdoel gebruikt.",
+      "benodigdeData": "Alleen nodig als een volgend kader de Nederlandse instroom als apart subdoel wil. Dan een DUO-reeks en een uitspraak of de richting uit de Leerplichtwet ook die instroom dekt."
+    },
+    {
+      "id": "KL-OND-005",
+      "omschrijving": "Geen politiekDoel op het Eurostat-percentage. De EU-doelen (minder dan 9% early leavers, minder dan 15% laag op PISA, beide 2030) staan niet in een Nederlandse wet die dat percentage noemt. De Regeling regionaal programma en Doorstroompuntfunctie 2026-2029 (OND-028) zet wel streefcijfers: maximaal 18.000 nieuwe voortijdig schoolverlaters in studiejaar 2025/2026 en 23.000 in de studiejaren 2026/2027 tot en met 2029/2030. Dat is een aantal nieuwe uitvallers volgens de Nederlandse definitie, een andere grootheid dan het Eurostat-percentage (KL-OND-004).",
+      "benodigdeData": "Een wet, kabinetsstuk of parlementair besluit dat het Eurostat-percentage of het PISA-percentage zelf als Nederlandse norm noemt, als dat bestaat."
+    },
+    {
+      "id": "KL-OND-006",
+      "omschrijving": "Lerarentekort is niet ingevuld. Een leerling-leraarratio is geen tekort en de richting ervan is omstreden.",
+      "benodigdeData": "Openstaande vacatures of onbevoegd gegeven lessen, landelijk en naar schoolgewicht, met een vergelijkbare reeks. Liever EU-27, anders een Nederlandse reeks met het werkelijke aantal jaren."
+    },
+    {
+      "id": "KL-OND-007",
+      "omschrijving": "Onderwijsvrijheid en stelsel is niet ingevuld. Het aandeel bijzonder onderwijs heeft een omstreden richting. Administratieve lasten van scholen zijn niet gemeten.",
+      "benodigdeData": "Een vrijheid-indicator met breed gedragen richting, zoals administratieve lasten bij gelijk doelbereik. Geen score op het aandeel openbaar of bijzonder onderwijs."
+    },
+    {
+      "id": "KL-OND-008",
+      "omschrijving": "Mbo en hoger onderwijs is niet ingevuld. Het aandeel hoogopgeleiden is context omdat de richting omstreden is, en ook dat cijfer is niet opgehaald.",
+      "benodigdeData": "Uitval of diplomarendement mbo en ho, bij voorkeur naar inkomen van het ouderlijk huishouden, met EU-27 of een Nederlandse reeks. Apart houden van tertiair bereik."
+    },
+    {
+      "id": "KL-OND-009",
+      "omschrijving": "Cultuur en publieke omroep is niet ingevuld. Omvang van cultuursubsidie en van de publieke omroep heeft een omstreden richting.",
+      "benodigdeData": "Alleen een indicator waarvan de richting uit wet, parlement of brede consensus volgt, bijvoorbeeld deelname met een geopende onderbouwing. Geen score op de hoogte van de NPO-bijdrage of de cultuurbegroting."
+    },
+    {
+      "id": "KL-OND-010",
+      "omschrijving": "De groepsindeling is leeftijd, niet feitelijke onderwijsdeelname. Daardoor valt iemand die niet ingeschreven staat in de leeftijdsgroep van een onderwijssector.",
+      "benodigdeData": "Een indeling naar inschrijving die optelt tot de bevolking, zonder dubbeltellingen. Tot die tijd blijft leeftijd de indeling."
+    },
+    {
+      "id": "KL-OND-011",
+      "omschrijving": "Het armoedepercentage (2024) gaat over personen in particuliere huishoudens met waargenomen inkomen. De groepsgrootte is de totale bevolking op 1 januari 2026. Die populaties vallen niet samen.",
+      "benodigdeData": "Armoede naar dezelfde leeftijdsgroepen voor de totale bevolking, of een expliciete restcategorie zonder waargenomen inkomen."
+    },
+    {
+      "id": "KL-OND-012",
+      "omschrijving": "De inkomenskwintielen over 2025 zijn voorlopig. Tien afgeronde 10%-groepen van 831,9 duizend sommeren tot 8.319,0 duizend, het tabeltotaal is 8.318,6 duizend.",
+      "benodigdeData": "Definitieve cijfers 2025, of de onafgeronde groepsgroottes."
+    },
+    {
+      "id": "KL-OND-013",
+      "omschrijving": "Het kosten-subdoel heeft geen euroreeks. De schaal volgt H11.1 zodra de inventaris de maatregelkosten levert.",
+      "benodigdeData": "Netto budgettaire last van het huidige beleid per subthema, uit de inventaris."
+    },
+    {
+      "id": "KL-OND-014",
+      "omschrijving": "De helling voor rekenen gebruikt de acht meetpunten 2003-2025 zonder vlag b (H11.26). De metadata van 20 april 2026 zegt dat de vergelijkbare wiskundereeks langer is dan vier punten, en is ouder dan de publicatie van PISA 2025 (8 oktober 2026). De metadata noemt de acht punten niet met zoveel woorden.",
+      "benodigdeData": "Een geactualiseerde Eurostat-toelichting die de vergelijkbaarheid van de wiskundereeks 2003-2025, inclusief 2025, expliciet bevestigt of een breuk aanwijst."
+    },
+    {
+      "id": "KL-OND-015",
+      "omschrijving": "Lezen heeft een Eurostat-breukvlag in 2018. Daarna zijn er drie meetpunten (2018, 2022, 2025), minder dan vijf. De basislijn is daarom geen verandering. De metadata van april 2026 noemt nog twee vergelijkbare leespunten en is ouder dan de publicatie van PISA 2025 in de dataset (8 oktober 2026).",
+      "benodigdeData": "Een geactualiseerde Eurostat-toelichting of de vergelijkbaarheid van PISA 2025 met 2018 en 2022 voor lezen."
+    },
+    {
+      "id": "KL-OND-016",
+      "omschrijving": "schooluitval-buiten-eu heeft schaal null en telt niet mee (H11.22). Na de breuk van 2021 zijn er vijf meetjaren, minder dan tien met dezelfde definitie. In 2025 ontbreekt het cijfer voor 12 van de 27 lidstaten, dus ook geen EU-27-schaal. Zonder meetellende verdelingsindicator blijft het subthema concept (methodiek 4.1).",
+      "benodigdeData": "Het percentage voor de ontbrekende lidstaten, of een Nederlandse reeks van minstens tien meetjaren zonder breuk."
+    },
+    {
+      "id": "KL-OND-017",
+      "omschrijving": "Geen vrijheid-indicator met breed gedragen richting voor kansengelijkheid. De kwalificatieplicht is context omdat het een gebod is.",
+      "benodigdeData": "Administratieve lasten van de kwalificatieplicht of van verzuimaanpak, bij gelijk doelbereik."
+    },
+    {
+      "id": "KL-OND-018",
+      "omschrijving": "De Raadresolutie van 26 februari 2021 is niet uit EUR-Lex geciteerd. Die URL gaf een lege response (HTTP 202, 0 bytes). De doelzinnen komen uit Eurostat-metadata en Statistics Explained, die de resolutie aanhalen.",
+      "benodigdeData": "De tekst van Publicatieblad C 66 van 26 februari 2021, als een volgende run het EU-doel rechtstreeks wil citeren."
+    },
+    {
+      "id": "KL-OND-019",
+      "omschrijving": "De groepsindeling is leeftijd. Daardoor is het groepseffect voor geboorteland, de dimensie van de verdelingsindicator schooluitval-buiten-eu, niet apart zichtbaar. Ook leerlingen tegenover niet-ingeschrevenen en leraren zijn geen eigen groep. Een extra dimensie naast leeftijd zou dezelfde mensen dubbel tellen (H11.29 en H11.30).",
+      "benodigdeData": "Een indeling waarin iedere inwoner in precies een groep valt en waarin geboorteland of onderwijsdeelname zichtbaar is, met CBS-armoede per groep."
+    },
+    {
+      "id": "KL-OND-020",
+      "omschrijving": "Laag presteren op rekenen en op lezen gaat over dezelfde 15-jarigen. Het kenmerk verschilt (vak), dus H11.30 zet niet een van beide op context. De uitkomsten hangen sterk samen. De overlapfactor is nog niet gezet: die hoort in overlapMet van de scoringsrun, en de inventaris moet de samenhang noemen.",
+      "benodigdeData": "Geen extra indicator. Wel, bij de inventaris, een overlapfactor tussen maatregelen die beide vakken raken, en tussen de twee subdoelen als een maatregel op beide werkt."
+    },
+    {
+      "id": "KL-OND-021",
+      "omschrijving": "PISA meet 15-jarige leerlingen in de steekproef, niet jongeren die het onderwijs al verlaten hebben. De subdoelen van basisvaardigheden meten dus wie al in het getoetste onderwijs zit. Een toegangssubdoel voor wie erbuiten valt is niet gevonden (H11.21).",
+      "benodigdeData": "Aandeel 15-jarigen dat niet in de PISA-populatie zit, of een andere bron voor wie het voortgezet onderwijs niet bereikt."
+    },
+    {
+      "id": "KL-OND-022",
+      "omschrijving": "Geen planbureauprognose gevonden voor het Eurostat-percentage early leavers of voor het PISA-aandeel onder niveau 2 tot 2030 of 2035. De CPB-pagina van de actualisatie van de middellangetermijnraming tot en met 2030 (juli 2025) noemt deze indicatoren niet. Daarom is de basislijn de standaardtrend, niet prognose+trend (H11.28).",
+      "benodigdeData": "Een prognose van een planbureau of van het ministerie voor precies deze indicatoren, met een waarde voor 2030 of 2035."
+    }
   ]
 }

@@ -56,7 +56,7 @@ Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `o
 
 | Thema | Stand | Lopende taak | Daarna |
 |---|---|---|---|
-| Wonen (pilot betaalbaarheid-huur) | **kader v2 en inventaris goedgekeurd** | geen | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
+| Wonen (pilot betaalbaarheid-huur) | **kader v2 en inventaris goedgekeurd**; neutraal sjabloon (40 scorebare maatregelen, S-nummers) en spiegel klaar | blind scoren: 3 runs + spiegel door Harvey in de blinde repo `/data/jgharmsma/projects/politiek-correct-blind` (`onderzoek/runner/2026-10-31-pilot-blind-scoren.jsonl`) | bij goedkeuring: sjabloon bijwerken (kosten v1.4, overlap-aanwijzingen) en blind scoren |
 | Bestaanszekerheid | **goedgekeurd**: minimuminkomen-armoede, schulden, aow-ouderen | geen | inventaris per goedgekeurd subthema |
 | Zorg | **goedgekeurd**: toegankelijkheid-wachttijden, kosten-eigen-risico | geen | inventaris per goedgekeurd subthema |
 | Economie | belastingstelsel-lastendruk goedgekeurd; herstelronde 2 klaar | toets ronde 3, laatste (GPT) | |
@@ -86,7 +86,7 @@ Wachtrij van deze toetsronde: `onderzoek/runner/2026-10-31-toetsen-2.jsonl`.
 2. **Jeugd en gezin** samenvoegen, toetsen en een herstelronde geven.
 3. **Zes resterende kaders** starten zodra de hertoetsen laten zien dat de v1.2-instructie werkt: mobiliteit, veiligheid, migratie, Europa en defensie, digitalisering, democratie. De opdrachten in `onderzoek/runner/later-zeven-kaders-v1.1.jsonl` zijn van vóór v1.2: verwijs ze eerst naar H11 punten 1 tot en met 31 en lessen 1 tot en met 19, en haal Jeugd en gezin eruit.
 4. **Pilot Wonen, betaalbaarheid huur.** Kader goedgekeurd, maar toegang voor woningzoekenden wordt nog niet gemeten, waardoor regulerende maatregelen structureel voordeel krijgen (toetsronde 3). Daarom eerst kaderversie 2: Harvey zoekt een toegangsindicator en voegt de groep particuliere verhuurders toe (`onderzoek/runner/2026-10-31-wonen-toegang.jsonl`, task_73bbd0707b), daarna bronscript en toets. Tegelijk herziet Harvey de kosten in de inventaris volgens methodiek v1.4 (velden `kosten` en `budgettair`, `onderzoek/runner/2026-10-31-pilot-kosten.jsonl`); daarna bronscript en toets van de inventaris (Opus). Vindt hij geen bruikbare indicator, dan wordt er gescoord met de verplichte melding op de site dat toegang niet is gemeten. Daarna:
-   - Blind scoren: drie runs plus een spiegelrun door Harvey, **zonder repo** (research-taak zonder `repo`; sjabloon met neutrale ID's en de subdoelen in de opdracht, want de repo bevat de herkomst).
+   - Blind scoren: drie runs plus een spiegelrun door Harvey in een **aparte blinde repo** (`/data/jgharmsma/projects/politiek-correct-blind`: alleen sjabloon, kader-subthema, methodiek en OPDRACHT.md; geen herkomst). Sleutel S-nummer naar maatregel: `onderzoek/wonen/betaalbaarheid-huur/sjabloon-sleutel.json` (nooit naar de blinde repo kopiëren). Resultaten (`scoring-*.json`, `bronnen-scoring-*.json`) per taakbranch van de blinde repo overnemen naar `onderzoek/wonen/betaalbaarheid-huur/`.
    - Dossier samenvoegen, bronscript, toetser (Opus).
    - Rekenmodel draaien, uitkomst en gevoeligheid bespreken met de eigenaar.
    - Pilotcriterium: is de spreiding tussen runs kleiner dan de verschillen die we willen publiceren? Zo nee, eerst de methode aanscherpen.

@@ -1,7 +1,7 @@
 {
   "thema": "landbouw-natuur",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
     "aantal": 8474674,
@@ -81,7 +81,7 @@
           "vindplaats": "70072ned, RegioS=NL01, Perioden=2026JJ00, kolom WeinigStedelijk_25. Definitie LAN-021: 500 tot 1000 adressen per km2."
         },
         "kwetsbaar": true,
-        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014. Agrarische huishoudens zijn hier niet uit afgezonderd (KL-LAN-004)."
+        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014. Agrarische huishoudens zitten in deze klasse en zijn niet afgetrokken: er is geen kruistabel met stedelijkheid. Ze staan apart in extraIndeling (H11.34, KL-LAN-004)."
       },
       {
         "id": "niet-stedelijk",
@@ -93,7 +93,7 @@
           "vindplaats": "70072ned, RegioS=NL01, Perioden=2026JJ00, kolom NietStedelijk_26. Definitie LAN-021: minder dan 500 adressen per km2."
         },
         "kwetsbaar": true,
-        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014. Agrarische huishoudens zijn hier niet uit afgezonderd (KL-LAN-004)."
+        "kwetsbaarOnderbouwing": "Geen armoede-aandeel voor deze klasse. H11.29 en KL-LAN-014. Agrarische huishoudens zitten in deze klasse en zijn niet afgetrokken: er is geen kruistabel met stedelijkheid. Ze staan apart in extraIndeling (H11.34, KL-LAN-004)."
       }
     ],
     "inkomensindeling": {
@@ -162,13 +162,75 @@
       },
       "hardeRegel": "Harde regel 6.2.1 (methodiek H11.13) geldt voor de groep laag. De laagste inkomensgroep is altijd kwetsbaar (H9.11).",
       "toelichting": "Een kwintiel is de som van twee opeenvolgende 10%-groepen. Dit is een tweede dimensie naast stedelijkheid. De tabel telt 8.262.200 particuliere huishoudens in 2024. Dat is niet de 8.474.674 huishoudens op 1 januari 2026 (LAN-006) en niet de bevolking van 18.130.208. Personen in institutionele huishoudens vallen erbuiten."
+    },
+    "extraIndeling": {
+      "regel": "methodiek H11.34",
+      "dimensie": "boeren",
+      "teltMeeVoorBreedte": false,
+      "teltMeeVoorHardeRegel": true,
+      "toelichting": "De vijf stedelijkheidsklassen blijven de hoofdindeling: iedere inwoner eenmaal, geen groep boven 80 procent. Boeren zijn daar niet uit af te zonderen zonder kruistabel. Deze extra indeling toont de groep waar het thema over gaat. Zij telt mee voor de harde regel over kwetsbare groepen, niet voor de breedte.",
+      "groepen": [
+        {
+          "id": "agrarische-huishoudens",
+          "naam": "Boeren (agrarische huishoudens)",
+          "eenheid": "huishoudens",
+          "aantalHuishoudens": 56000,
+          "afgerondOpDuizendtallen": true,
+          "peiljaar": 2022,
+          "bronAantal": {
+            "id": "LAN-011",
+            "citaat": "In 2022 waren 400 van de 56 duizend agrarische huishoudens arm.",
+            "vindplaats": "CBS-bericht 14 maart 2025. 56 duizend is de afgeronde telling in het bericht, niet een optelsom van personen."
+          },
+          "bronDefinitie": {
+            "id": "LAN-028",
+            "citaat": "Een agrarisch huishouden is een particulier huishouden waarvan een of meerdere leden als eigenaar, maat of vennoot betrokken zijn in een agrarisch bedrijf, zoals waargenomen in de Landbouwtelling.",
+            "vindplaats": "CBS-definitiepagina bij het bericht van 14 maart 2025"
+          },
+          "gemiddeldAantalGezinsleden": 3.1,
+          "bronGezinsleden": {
+            "id": "LAN-011",
+            "citaat": "Agrarische huishoudens bestonden in 2022 uit gemiddeld 3,1 gezinsleden",
+            "vindplaats": "CBS-bericht 14 maart 2025. Het product van 56 duizend en 3,1 is niet als persoonsaantal gebruikt."
+          },
+          "kwetsbaar": false,
+          "kwetsbaarOnderbouwing": "0,7 procent onder de CBS-armoedegrens in 2022, ruim onder de helft (H11.13). Niet per definitie zonder buffer. De eenheid is huishoudens, niet personen.",
+          "armoede": {
+            "waarde": 0.7,
+            "eenheid": "% van de agrarische huishoudens",
+            "jaar": 2022,
+            "bron": {
+              "id": "LAN-011",
+              "citaat": "In 2022 was 0,7 procent van de agrarische huishoudens arm.",
+              "vindplaats": "CBS-bericht 14 maart 2025, eerste alinea"
+            }
+          }
+        }
+      ],
+      "nietAlsTweedeGroep": {
+        "id": "bedrijfshoofden",
+        "naam": "Bedrijfshoofden van landbouwbedrijven",
+        "aantalPersonen": 43345,
+        "peiljaar": 2025,
+        "bronAantal": {
+          "id": "LAN-029",
+          "citaat": "\"Bedrijfshoofden_3\":43345",
+          "vindplaats": "80784ned, RegioS=NL01, Geslacht=Totaal (1100), Perioden=2025JJ00, kolom Bedrijfshoofden_3"
+        },
+        "bronDefinitie": {
+          "id": "LAN-030",
+          "citaat": "Bedrijfshoofden zijn personen die voor eigen rekening en risico een land- of tuinbouwbedrijf exploiteren.",
+          "vindplaats": "80784ned, DataProperties, Key Bedrijfshoofden_3"
+        },
+        "reden": "Niet als tweede groep in deze extra indeling. Het zijn personen op de landbouwtelling in 2025, niet de leden van de agrarische huishoudens uit 2022. Een armoedecijfer voor deze personen is niet geopend. Zouden beide groepen meetellen, dan raken deels dezelfde mensen de harde regel twee keer. Het armoedepercentage van de huishoudens is daarom niet op deze 43.345 personen gezet."
+      }
     }
   },
   "subthemas": [
     {
       "id": "stikstof-vergunningen",
       "naam": "Stikstof en vergunningen",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "ammoniak-per-hectare",
@@ -255,6 +317,119 @@
             }
           ],
           "toelichting": "NL 2024 (53,6) ligt boven P90 (45,92). Het begrensde midden 53,6 ligt daar ook boven, in 2030 en in 2035. De getoonde score van het midden is dan 0 (H11.15). De onderkant van de band (43,68 en 35,41) ligt onder P90, dus de band bevat wel een verbetering. Definitie-asymmetrie: de totale emissie daalde van 136.964 ton (2005) naar 96.274 ton (2024), een verschil van 40.690 ton, 29,7 procent van 136.964. Per hectare daalde de reeks van 71,2 (2005) naar 53,6 (2024), 24,7 procent. De procenten staan niet als veld in de bron. Een kleiner areaal cultuurgrond verhoogt de kilogram per hectare ook als de tonnen dalen. De NEC-verplichting gaat over de tonnen, niet over deze indicator."
+        },
+        {
+          "id": "factorinkomen-per-aje",
+          "rol": "doel",
+          "omschrijving": "De landbouw houdt een reëel factorinkomen per arbeidsjaareenheid",
+          "indicator": "Reëel factorinkomen in de landbouw per arbeidsjaareenheid (AWU), kettingvolumes in euro, prijzen van 2020. Het factorinkomen is het inkomen dat de landbouw genereert om geleend, gepacht of eigen kapitaal, arbeid en grond te belonen. Dit is niet het besteedbaar inkomen van agrarische huishoudens, niet een verdeling naar inkomenskwintiel, en niet het aantal verleende stikstofvergunningen.",
+          "eenheid": "euro per arbeidsjaareenheid, prijzen van 2020",
+          "bereik": {
+            "min": 0,
+            "max": 200000
+          },
+          "richting": "hoger-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "LAN-027",
+              "citaat": "Improving agricultural productivity and the incomes of food producers are key factors in achieving this goal.",
+              "vindplaats": "Eurostat-metadata sdg_02_20, alinea Relevance. Metadata laatst gecertificeerd 10 maart 2026."
+            },
+            "aanvullend": [
+              {
+                "id": "LAN-027",
+                "citaat": "One of the five general objectives of the Common Agricultural Policy (CAP) is to ensure a fair standard of living for farmers.",
+                "vindplaats": "Zelfde alinea Relevance"
+              }
+            ],
+            "toelichting": "H11.25: soort wet alleen als de wet deze indicator of precies dezelfde grootheid noemt. De metadata noemt het GLB-doel van een redelijke levensstandaard voor boeren en het verbeteren van de inkomens van voedselproducenten. Zij noemt niet euro factorinkomen per arbeidsjaareenheid in prijzen van 2020. Daarom consensus, geen wet, en geen politiekDoel (KL-LAN-015). Hoger is de richting van dat inkomensdoel. Het cijfer bevat ook subsidies en de beloning van kapitaal en grond, niet alleen het huishoudinkomen van boeren."
+          },
+          "huidig": {
+            "waarde": 58145.58,
+            "jaar": 2024,
+            "bron": {
+              "id": "LAN-023",
+              "citaat": "58145.58",
+              "vindplaats": "sdg_02_20, filter geo=NL, unit=CLV20_EUR_AWU, time=2024. De waarde staat één keer in dit bestand. Geen statusvlag."
+            }
+          },
+          "schaal": {
+            "p10": 7686.71,
+            "p90": 49838.54,
+            "basis": "eu27",
+            "jaar": 2024,
+            "label": "EU-27, 27 lidstaten, 2024, euro per AWU in prijzen van 2020. Landwaarden en de gefilterde URL staan in kader.md.",
+            "bron": {
+              "id": "LAN-025",
+              "citaat": "4150.06",
+              "vindplaats": "sdg_02_20, filter unit=CLV20_EUR_AWU en time=2024, alle geo. 4150.06 is RO en staat één keer. P10/P25/P75/P90 over de 27 lidstaten, lineaire interpolatie (positie = (n-1) x p). EA21, EU en EU27_2020 tellen niet mee."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 10995.84,
+            "p75": 33870.82
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 59138.23,
+              "laag": 58145.58,
+              "hoog": 59634.55
+            },
+            "2035": {
+              "waarde": 59965.44,
+              "laag": 58145.58,
+              "hoog": 60875.37
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "LAN-024",
+              "citaat": "53981.28",
+              "vindplaats": "Reeks NL, CLV20_EUR_AWU, 2015-2024: 53981.28, 55243.23, 61373.56, 50687.91, 52116.89, 49651.63, 51540.64, 53747.10, 59223.02, 58145.58. Tien meetjaren, geen statusvlag. OLS-helling 165,441576 euro per AWU per jaar. Laagste waarde in dit venster is 49651.63 (2020), de hoogste 61373.56 (2017). De onbegrensde trend is 59138.23 (2030) en 59965.44 (2035), allebei binnen dat venster, dus het midden is de trend (H11.23). De band loopt van geen verandering (58145.58) tot helling x 1,5: 59634.55 en 60875.37 (H11.27). 2025 is een schatting en telt niet mee."
+            }
+          },
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "aanvullend": [
+            {
+              "id": "LAN-023",
+              "citaat": "Chain linked volumes (2020), euro per annual work unit (AWU)",
+              "vindplaats": "sdg_02_20 JSON, dimension unit, label van CLV20_EUR_AWU. Het bestand is bijgewerkt op 2026-06-25."
+            },
+            {
+              "id": "LAN-027",
+              "citaat": "Agricultural real factor income measures the income generated by farming, which is used to remunerate borrowed, rented or own factors of production (capital, labour and land).",
+              "vindplaats": "Metadata sdg_02_20, paragraaf 4.1 Data description"
+            },
+            {
+              "id": "LAN-027",
+              "citaat": "Chain linked volumes, index 2015=100 and Chain linked volumes (2015), euro per annual work unit (AWU)",
+              "vindplaats": "Metadata paragraaf 4.2. De metadata noemt basisjaar 2015. Het databestand labelt prijzen van 2020. De cijfers volgen het bestand (KL-LAN-015)."
+            },
+            {
+              "id": "LAN-027",
+              "citaat": "EU subsidies and direct payments have become an important share of the agriculture factor income.",
+              "vindplaats": "Metadata, alinea Relevance. Subsidies zitten in het factorinkomen."
+            },
+            {
+              "id": "LAN-026",
+              "citaat": "57119.92 e",
+              "vindplaats": "sdg_02_20, alle geo, CLV20_EUR_AWU, alleen 2025. 57119.92 e is de regel NL. De vlag e betekent schatting. Niet gebruikt voor huidig, schaal of trend. Andere lidstaten hebben ook een e, maar niet dit bedrag."
+            },
+            {
+              "id": "LAN-025",
+              "citaat": "69274.91",
+              "vindplaats": "Zelfde bestand als de schaal, regel DK, 2024. Hoogste lidstaat in dit jaar. bereik.max 200000 ligt daarboven en is geen wettelijk plafond."
+            },
+            {
+              "id": "LAN-023",
+              "citaat": "\"id\":[\"freq\",\"indic_agr\",\"unit\",\"geo\",\"time\"]",
+              "vindplaats": "Zelfde JSON als de Nederlandse waarde 2024. Geen dimensie voor inkomenskwintiel."
+            }
+          ],
+          "toelichting": "Dit is de andere kant naast ammoniak per hectare: bestaanszekerheid van de landbouw (D1), niet leefomgeving (D7). NL 2024 (58145,58) ligt boven P90 (49838,54). bereik is 0 tot 200000. 200000 ligt boven Denemarken 2024 (69274,91) en boven het Nederlandse maximum in het trendvenster (61373,56). Het is geen wettelijk plafond. De geopende waarden van 2024 en van de Nederlandse reeks 2015-2024 zijn positief; een negatief factorinkomen is in de rekeningen niet uitgesloten en zou op 0 worden afgekapt. H11.30: dit is niet hetzelfde kenmerk als het armoedepercentage van agrarische huishoudens in het subthema toekomst-van-boeren, en dat percentage telt daar niet mee. Eurostat noemt de indicator ook een maat voor arbeidsproductiviteit; het label hier is het factorinkomen, omdat de metadata het inkomen beschrijft dat de landbouw genereert."
         },
         {
           "id": "areaal-onder-kdw",
@@ -360,8 +535,55 @@
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Geen indicator met een schaal gevonden die de verdeling van stikstoflasten over inkomens meet (KL-LAN-003). Armoede onder agrarische huishoudens staat bij toekomst-van-boeren en is niet hetzelfde als de lastenverdeling van stikstofbeleid."
+            "toelichting": "Geen verdelingsindicator met een schaal die de lasten van stikstofmaatregelen naar inkomen meet. De terugvalregel (methodiek 4.1) geldt: per geopende kandidaatbron staat hieronder waarom die niet bruikbaar is, en KL-LAN-003 blijft de lacune. De bescherming van de laagste inkomensgroep loopt via de inkomenseffecten en de harde regel (H11.13). Factorinkomen per arbeidsjaareenheid meet de andere kant (D1) en telt mee, maar is een sectorgemiddelde, geen verdeling. Armoede onder agrarische huishoudens staat bij toekomst-van-boeren."
           },
+          "onderzochteKandidaten": [
+            {
+              "bron": "CBS",
+              "waaromNiet": "Het bericht over agrarische huishoudens geeft hun positie in de inkomensverdeling in 2022, niet de lasten van stikstofmaatregelen, en de armoedereeks heeft drie meetjaren. Te weinig voor een schaal (H11.22).",
+              "bronverwijzing": {
+                "id": "LAN-011",
+                "citaat": "In 2022 behoorde meer dan de helft (56 procent) van de agrarische huishoudens tot de 20 procent huishoudens met de hoogste besteedbare inkomens in Nederland, 6 procent behoorde tot de 20 procent laagste inkomens.",
+                "vindplaats": "CBS-bericht 14 maart 2025"
+              }
+            },
+            {
+              "bron": "Eurostat",
+              "waaromNiet": "sdg_02_20 heeft geen dimensie voor inkomenskwintiel. Het is het factorinkomen per arbeidsjaareenheid van de sector, niet de verdeling van stikstoflasten.",
+              "bronverwijzing": {
+                "id": "LAN-023",
+                "citaat": "\"id\":[\"freq\",\"indic_agr\",\"unit\",\"geo\",\"time\"]",
+                "vindplaats": "sdg_02_20 JSON, filter geo=NL, unit=CLV20_EUR_AWU, time=2024"
+              }
+            },
+            {
+              "bron": "OESO",
+              "waaromNiet": "De steunindicatoren meten de bruto overdrachten van beleid, niet het effect op boereninkomens en niet de verdeling van Nederlandse stikstoflasten over kwintielen.",
+              "bronverwijzing": {
+                "id": "LAN-032",
+                "citaat": "The indicators, therefore, are not intended to and do not measure the impact of policy effort on farm production, farm incomes, trade or environment.",
+                "vindplaats": "PSE Manual, maart 2016, paragraaf over provision of support en impact of support"
+              }
+            },
+            {
+              "bron": "PBL",
+              "waaromNiet": "Nationale kosten zijn kosten voor de samenleving als geheel. Het rapport zegt dat die geen informatie geven over wie de kosten draagt. Geen reeks van tien jaren voor het laagste kwintiel.",
+              "bronverwijzing": {
+                "id": "LAN-031",
+                "citaat": "Daarmee geeft het begrip nationale kosten dus geen informatie over wie die kosten voor zijn rekening neemt, ofwel hoe die kosten zijn verdeeld over partijen in de samenleving.",
+                "vindplaats": "PBL-notitie 24 april 2020, toelichting nationale kosten"
+              }
+            },
+            {
+              "bron": "CPB",
+              "waaromNiet": "De analyse van het coalitieakkoord noemt de doorsnee koopkracht en de totale stikstofuitstoot. Dat is geen reeks van de lasten van stikstofmaatregelen voor het eerste kwintiel.",
+              "bronverwijzing": {
+                "id": "LAN-033",
+                "citaat": "De doorsnee koopkracht daalt beperkt. De uitstoot van zowel broeikasgassen als stikstof daalt, al is het nog onvoldoende om de stikstofdoelen uit het coalitieakkoord te halen.",
+                "vindplaats": "CPB-pagina Analyse Coalitieakkoord 2026-2030, publicatiedatum 20 februari 2026"
+              }
+            }
+          ],
           "huidig": null,
           "schaal": null,
           "schaalAlternatief": null,
@@ -909,17 +1131,17 @@
     },
     {
       "id": "KL-LAN-003",
-      "omschrijving": "Geen verdelingsindicator die meetelt voor de lasten van stikstofmaatregelen naar inkomen. Armoede van agrarische huishoudens is een ander subthema. Het enige subdoel dat in stikstof-vergunningen meetelt, blijft ammoniak per hectare (D7). De andere kant (inkomen, vergunningen, woningbouw) telt daarmee alleen mee als neveneffect.",
-      "benodigdeData": "Inkomenseffect van depositiemaatregelen voor het eerste kwintiel tegenover de andere kwintielen, met een reeks die een schaal draagt, of een andere uitkomstindicator met breed gedragen richting (niet een vergunningplicht als middel)."
+      "omschrijving": "Geen verdelingsindicator die meetelt voor de lasten van stikstofmaatregelen naar inkomen. De terugvalregel (methodiek 4.1) is toegepast: CBS, Eurostat, OESO, PBL en CPB zijn geopend en per bron staat in lasten-lage-inkomens waarom die bron geen schaal voor deze verdeling draagt. De andere kant telt wel mee via factorinkomen per arbeidsjaareenheid (D1). Dat is een sectorgemiddelde, geen verdeling naar kwintiel. Vergunningverlening blijft context.",
+      "benodigdeData": "Inkomenseffect van depositiemaatregelen voor het eerste kwintiel tegenover de andere kwintielen, met minstens 10 meetjaren van dezelfde definitie, of 6 metingen over minstens 15 jaar."
     },
     {
       "id": "KL-LAN-004",
-      "omschrijving": "De groepsindeling is stedelijkheid op 1 januari 2026. Geen klasse is groter dan 80 procent. Agrarische huishoudens (56 duizend, afgerond, 2022, gemiddeld 3,1 gezinsleden) zijn geen aparte persoonsgroep: het product is geen CBS-telling, en een kruistabel met stedelijkheid die iedereen precies één keer telt is niet geopend. Boeren zijn daardoor niet zichtbaar als eigen groep.",
-      "benodigdeData": "Personen in agrarische huishoudens die samen met de overige inwoners exact de bevolking zijn, zonder overlap met de stedelijkheidsklassen, plus het aandeel onder de CBS-armoedegrens per klasse."
+      "omschrijving": "Boeren staan in extraIndeling als agrarische huishoudens (H11.34): 56 duizend in 2022, afgerond, 0,7 procent arm, dus niet kwetsbaar. Zij tellen niet mee in de breedte. Er is geen kruistabel die hen uit de stedelijkheidsklassen haalt, en het product met 3,1 gezinsleden is geen persoonsaantal. Bedrijfshoofden (43.345 personen in 2025) zijn een andere populatie zonder eigen armoedecijfer en zijn daarom geen tweede groep.",
+      "benodigdeData": "Een persoonsindeling waarin boeren en de overige inwoners elkaar uitsluiten en samen de bevolking zijn, plus het aandeel onder de CBS-armoedegrens voor die persoonsgroep en per stedelijkheidsklasse."
     },
     {
       "id": "KL-LAN-005",
-      "omschrijving": "Geen meting van vergunningplicht of administratieve lasten voor stikstof bij een gelijk depositiedoel. Het subdoel vergunningplicht-stikstof is context zonder waarde. Een telling van vergunde bouwprojecten is niet geopend.",
+      "omschrijving": "Geen meting van vergunningplicht of administratieve lasten voor stikstof bij een gelijk depositiedoel. Het subdoel vergunningplicht-stikstof blijft context zonder waarde. In de geopende bronnen (landbouwtelling, sdg_02_20, PBL, CPB) staat geen reeks van tien jaren met verleende stikstofvergunningen. De richting van meer of minder vergunningplicht blijft omstreden (H11.14, H11.24).",
       "benodigdeData": "Aantal vergunningplichtige activiteiten of uren administratieve last, met een reeks, bij een vastgelegde depositienorm. Alleen als context als de richting omstreden blijft."
     },
     {
@@ -966,6 +1188,11 @@
       "id": "KL-LAN-014",
       "omschrijving": "Voor de vijf stedelijkheidsklassen is het aandeel onder de CBS-armoedegrens niet geopend. Ze staan daarom als kwetsbaar (H11.29, H9.12). Dat is geen meting dat meer dan de helft arm is. Agrarische huishoudens zijn in 2022 voor 0,7 procent arm, maar dat is een andere groep.",
       "benodigdeData": "Aandeel personen of huishoudens onder de CBS-armoedegrens per stedelijkheidsklasse, zelfde peiljaar als de bevolkingsaantallen."
+    },
+    {
+      "id": "KL-LAN-015",
+      "omschrijving": "De richting van factorinkomen per arbeidsjaareenheid is consensus, niet wet: de metadata noemt het GLB-doel en de inkomens van voedselproducenten, niet deze euro-reeks. De metadata noemt nog basisjaar 2015; het databestand van 25 juni 2026 labelt prijzen van 2020. De cijfers volgen het bestand. 2025 heeft vlag e en telt niet mee. Subsidies en de beloning van kapitaal en grond zitten in het factorinkomen. Het is niet het besteedbaar inkomen van agrarische huishoudens.",
+      "benodigdeData": "Een wet of kamerstuk die het reële factorinkomen per arbeidsjaareenheid in prijzen van 2020 zelf noemt, als de richting wet moet worden. Een metadataversie die hetzelfde basisjaar noemt als het databestand."
     }
   ]
 }

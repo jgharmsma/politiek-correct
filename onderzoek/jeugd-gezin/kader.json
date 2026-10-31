@@ -1,6 +1,6 @@
 {
   "thema": "jeugd-gezin",
-  "versie": 1,
+  "versie": 2,
   "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
@@ -16,7 +16,7 @@
     "dimensie": "leeftijd",
     "peiljaar": 2026,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. De tabel 86127NED heeft geen band 0 tot 18 jaar en geen band 18 jaar of ouder. Voor de gepubliceerde banden die minderjarigen overlappen ligt het aandeel ver onder 50 procent. Een bovengrens, waarin alle armen van 15 tot 25 jaar aan de leeftijden 15 tot 18 worden toegerekend, blijft ook onder 50 procent. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Uitkomst: geen van beide leeftijdsgroepen is kwetsbaar.",
+      "omschrijving": "Methodiek H11.13 en H11.29: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of per definitie zonder buffer is. Ontbreekt elk aanknopingspunt, dan geldt de groep als kwetsbaar. Hier is voor elke leeftijdsgroep een bovengrens onder 50% te berekenen, dus kwetsbaar is false. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. De groep 18 jaar of ouder was 14.844.481 personen, 81,9% van 18.130.208, en is daarom gesplitst (H11.29).",
       "regel": "methodiek H11.13",
       "bron": {
         "id": "JGD-026",
@@ -128,6 +128,71 @@
           "id": "JGD-024",
           "citaat": "Particuliere huishoudens",
           "vindplaats": "83932NED, KenmerkenVanHuishoudens, code 1050010"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":97.5",
+          "vindplaats": "86127NED, 2024, leeftijd 15 tot 25 jaar, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":101.6",
+          "vindplaats": "86127NED, 2024, leeftijd 25 tot 35 jaar, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":75.4",
+          "vindplaats": "86127NED, 2024, leeftijd 35 tot 45 jaar, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":70.6",
+          "vindplaats": "86127NED, 2024, leeftijd 45 tot 55 jaar, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":74.8",
+          "vindplaats": "86127NED, 2024, leeftijd 55 tot 65 jaar, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":32.5",
+          "vindplaats": "86127NED, 2024, leeftijd 65 tot 75 jaar, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":16.9",
+          "vindplaats": "86127NED, 2024, leeftijd 75 tot 85 jaar, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenArm_2\":5.3",
+          "vindplaats": "86127NED, 2024, leeftijd 85 jaar of ouder, x 1 000"
+        },
+        {
+          "id": "JGD-025",
+          "citaat": "\"PersonenTotaal_1\":17507.3",
+          "vindplaats": "86127NED, 2024, leeftijd totaal, x 1 000. Bevolking 18130208 min 17507300 = 622908 personen buiten deze tabel."
+        },
+        {
+          "id": "JGD-054",
+          "citaat": "2.8",
+          "vindplaats": "86128NED, Leeftijd totaal, Huishoudenskenmerken totaal personen, 2024JJ00, KinderenArmRelatief_4"
+        },
+        {
+          "id": "JGD-062",
+          "citaat": "100",
+          "vindplaats": "85510NED, Leeftijd code 22300, 2026JJ00, BevolkingOp1Januari_1"
+        },
+        {
+          "id": "JGD-016",
+          "citaat": "18 jaar",
+          "vindplaats": "85510NED, Leeftijd, code 11800"
+        },
+        {
+          "id": "JGD-016",
+          "citaat": "67 jaar",
+          "vindplaats": "85510NED, Leeftijd, code 16700"
         }
       ]
     },
@@ -140,22 +205,34 @@
         "bron": {
           "id": "JGD-015",
           "citaat": "\"BevolkingOp1Januari_1\":166395",
-          "vindplaats": "85510NED, Geslacht=T001038, Nationaliteit=T001059, Perioden=2026JJ00. Som van de enkelvoudige leeftijden 0 jaar (166395, code 10010) tot en met 17 jaar. De achttien termen en de optelling staan in kader.md. Uitkomst 3285727."
+          "vindplaats": "85510NED, Geslacht=T001038, Nationaliteit=T001059, Perioden=2026JJ00, Leeftijd code 10010 (0 jaar). Som van de enkelvoudige leeftijden 0 tot en met 17 jaar. Uitkomst 3285727, 18,1% van 18130208."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. CBS-armoede 2024 (voorlopig), totaal personen: 0 tot 15 jaar 2,9% (PersonenArmRelatief_22), 15 tot 25 jaar 4,6%. Geen cel voor precies 0 tot 18 jaar (KL-JGD-008). Bovengrens als alle 97,5 duizend armen van 15 tot 25 jaar 15, 16 of 17 jaar zijn: 76,8 + 97,5 = 174,3 duizend op een noemer van ongeveer 3,29 miljoen, rond 5%. Dat ligt onder 50%."
+        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. CBS-armoede van kinderen 2024, voorlopig: 2,8% (JGD-054). Dat ligt onder 50%. De noemer is 3.260,0 duizend kinderen in particuliere huishoudens met waargenomen inkomen, niet de 3.285.727 inwoners van 0 tot en met 17 jaar op 1 januari 2026 (KL-JGD-008)."
       },
       {
-        "id": "meerderjarig",
-        "naam": "Meerderjarigen (18 jaar of ouder)",
-        "aantalPersonen": 14844481,
+        "id": "volwassen-18-66",
+        "naam": "Volwassenen van 18 tot en met 66 jaar",
+        "aantalPersonen": 11466108,
         "bron": {
           "id": "JGD-015",
-          "citaat": "\"BevolkingOp1Januari_1\":18130208",
-          "vindplaats": "85510NED, Leeftijd=10000 (totaal), Perioden=2026JJ00. 18130208 min 3285727 minderjarigen = 14844481. Controle: som van 18 jaar tot en met 104 jaar plus 105 jaar of ouder sluit op hetzelfde totaal (kader.md)."
+          "citaat": "\"BevolkingOp1Januari_1\":207498",
+          "vindplaats": "85510NED, zelfde filter, Leeftijd code 11800 (18 jaar, JGD-016). Som van de enkelvoudige leeftijden 18 tot en met 66 jaar. Uitkomst 11466108, 63,2% van 18130208."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. Geen CBS-cel voor precies 18 jaar of ouder (KL-JGD-008). Het totaal onder de armoedegrens is 551,3 duizend personen op 17.507,3 duizend (3,1%). Zelfs als al die armen 18 jaar of ouder zijn, blijft het aandeel in deze groep ver onder 50%."
+        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. Geen cel voor precies deze leeftijden. Bovengrens 2024: de armen in de banden 15-25 tot en met 65-75 zijn 97,5+101,6+75,4+70,6+74,8+32,5 = 452,4 duizend (JGD-025). Op 11.466.108 personen is dat 3,9%. De teller bevat ook leeftijden buiten de groep. Zelfs met alle 622.908 personen buiten de armoedetabel erbij blijft het onder 10%, en dus onder 50%."
+      },
+      {
+        "id": "vanaf-67",
+        "naam": "Personen van 67 jaar of ouder",
+        "aantalPersonen": 3378373,
+        "bron": {
+          "id": "JGD-015",
+          "citaat": "\"BevolkingOp1Januari_1\":217254",
+          "vindplaats": "85510NED, zelfde filter, Leeftijd code 16700 (67 jaar, JGD-016). Som van 67 tot en met 104 jaar plus 105 jaar of ouder (100 personen, JGD-062). Uitkomst 3378373, 18,6% van 18130208."
+        },
+        "kwetsbaar": false,
+        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. Geen cel voor precies 67 jaar of ouder. Bovengrens 2024: armen van 65-75, 75-85 en 85 of ouder zijn 32,5+16,9+5,3 = 54,7 duizend, inclusief 65 en 66 jaar (JGD-025). Op 3.378.373 personen is dat 1,6%, onder 50%."
       }
     ],
     "inkomensindeling": {
@@ -267,12 +344,12 @@
                 "vindplaats": "Glossary: At-risk-of-poverty rate, eerste alinea"
               },
               {
-                "id": "JGD-002",
+                "id": "JGD-033",
                 "citaat": "357",
                 "vindplaats": "ilc_li02, statinfo=MED_EI, unit=THS_PER, rskpovth=B_60, age=Y_LT18, sex=T, geo=NL, time=2025"
               },
               {
-                "id": "JGD-003",
+                "id": "JGD-034",
                 "citaat": "13.4",
                 "vindplaats": "ilc_li41, unit=PC, geo=NL, time=2025. Zelfde waarde als MED_EI voor de totale bevolking in ilc_li03/sdg-patroon; gebruikt als controle dat MED_EI de ratio is, niet een inkomen."
               },
@@ -280,6 +357,26 @@
                 "id": "JGD-009",
                 "citaat": "reduce the number of people at risk of poverty or social exclusion by at least 15 million by 2030",
                 "vindplaats": "Living conditions in Europe - poverty and social exclusion, sectie over de EU2030 target"
+              },
+              {
+                "id": "JGD-056",
+                "citaat": "Distribution of income by quantiles",
+                "vindplaats": "ilc_di01. Geen leeftijdsdimensie, dus niet bruikbaar als bovenkant voor kinderen (KL-JGD-019)."
+              },
+              {
+                "id": "JGD-055",
+                "citaat": "De cijfers over het jaar 2024 zijn voorlopig.",
+                "vindplaats": "86128NED, TableInfos. De tabel meet kinderen die arm zijn, niet een hoge inkomensgroep."
+              },
+              {
+                "id": "JGD-055",
+                "citaat": "De nieuwe cijfers komen naar verwachting in december 2026 beschikbaar.",
+                "vindplaats": "86128NED, TableInfos. Geen prognose (KL-JGD-001)."
+              },
+              {
+                "id": "JGD-055",
+                "citaat": "Onder kinderen worden kinderen van de (partner van de) hoofdkostwinner en overige huishoudensleden tot 18 jaar verstaan.",
+                "vindplaats": "86128NED, TableInfos, afbakening van de kinderarmoede."
               }
             ]
           },
@@ -287,7 +384,7 @@
             "waarde": 10.9,
             "jaar": 2025,
             "bron": {
-              "id": "JGD-001",
+              "id": "JGD-028",
               "citaat": "10.9",
               "vindplaats": "ilc_li02, statinfo=MED_EI, unit=PC, rskpovth=B_60, sex=T, age=Y_LT18, geo=NL, time=2025. Het categorielabel van MED_EI in de API is Median equivalised income. Dat label dekt dit veld niet: dezelfde code voor de totale bevolking loopt gelijk met de armoederatio in ilc_li41, en de eenheid THS_PER is een personenantal (KL-JGD-003)."
             }
@@ -321,7 +418,7 @@
             },
             "methode": "standaardtrend",
             "bron": {
-              "id": "JGD-001",
+              "id": "JGD-029",
               "citaat": "14.8",
               "vindplaats": "NL 2016-2025: 14,8 (2016, status b), 14,4, 13,1, 13,6, 14,1, 13,8, 12,7, 14,2, 13,7, 10,9. De vlag b staat op het eerste jaar van dit venster en markeert de breuk met 2015, dat buiten de laatste 10 meetjaren valt. OLS-helling -0,227273 procentpunt per jaar. Midden begrensd op het gemeten bereik 10,9 tot 14,8 (H11.23). Band: onbegrensde trend maal 1,5 tot geen verandering, daarna begrensd op 0 tot 100."
             }
@@ -329,7 +426,7 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Verdeling: de indicator meet de inkomenspositie van minderjarigen, niet van alle inwoners. Eurostat schrijft dat de ratio laag inkomen ten opzichte van andere inwoners meet, en niet vermogen of armoede (JGD-006). Dat is een andere grens dan de CBS-armoedegrens en dan het eerste kwintiel (H11.18). De waarde 10,9 ligt onder P10 (12,02). De getoonde score loopt dan tegen 100 aan. H11.15: de pakketkeuze rekent onbegrensd door. Geen planbureauprognose voor deze reeks geopend (KL-JGD-001). Geen Nederlands streefpercentage geopend (KL-JGD-002). De ratio geldt voor alle minderjarigen in particuliere huishoudens, ook wie geen regeling ontvangt (H11.21). D4 staat er niet op: de ratio meet geen toegang tot onderwijs of zorg. D1-neveneffecten vallen in dit subthema weg zodra ook de deprivatie-indicator meetelt (H11.6)."
+          "toelichting": "Verdeling: de indicator meet de inkomenspositie van minderjarigen, niet van alle inwoners. Eurostat schrijft dat de ratio laag inkomen ten opzichte van andere inwoners meet, en niet vermogen of armoede (JGD-006). Dat is een andere grens dan de CBS-armoedegrens en dan het eerste kwintiel (H11.18). De waarde 10,9 ligt onder P10 (12,02). De getoonde score loopt dan tegen 100 aan. H11.15: de pakketkeuze rekent onbegrensd door. Geen planbureauprognose voor deze reeks geopend (KL-JGD-001). Geen Nederlands streefpercentage geopend (KL-JGD-002). De ratio geldt voor alle minderjarigen in particuliere huishoudens, ook wie geen regeling ontvangt (H11.21). D4 staat er niet op: de ratio meet geen toegang tot onderwijs of zorg. D1-neveneffecten vallen in dit subthema weg zodra ook de deprivatie-indicator meetelt (H11.6). Onder- en bovenkant (methodiek 4.1): deze indicator meet alleen de onderkant van de inkomensverdeling. Een meetellende bovenkant is niet gevonden (KL-JGD-019)."
         },
         {
           "id": "materiele-deprivatie-kinderen",
@@ -356,7 +453,7 @@
                 "vindplaats": "European Pillar of Social Rights Action Plan, kop Reducing poverty"
               },
               {
-                "id": "JGD-005",
+                "id": "JGD-032",
                 "citaat": "12.7",
                 "vindplaats": "ilc_peps01n, unit=PC, sex=T, age=Y_LT18, geo=NL, time=2025. AROPE, niet als subdoel gebruikt (KL-JGD-004). Status b op 2016 (17,2)."
               },
@@ -374,6 +471,66 @@
                 "id": "JGD-007",
                 "citaat": "these children live in (socially and materially) deprived households",
                 "vindplaats": "Glossary SMSD, sectie Child deprivation"
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "intersections of EU 2030 poverty target indicators",
+                "vindplaats": "ilc_pees01n, geo=NL, age=Y_LT18, unit=PC, time=2025. Datasetitel."
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "0.1",
+                "vindplaats": "2025, YES_ARP, SEV, WI02-1_NAP. Procent van de kinderen."
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "0.9",
+                "vindplaats": "2025, YES_ARP, SEV, WI0-02."
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "0.5",
+                "vindplaats": "2025, NO_ARP, SEV, WI02-1_NAP."
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "0.4",
+                "vindplaats": "2025, NO_ARP, SEV, WI0-02. Som van de vier ernstige cellen: 1,9. Som van de twee cellen met armoederisico: 1,0."
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "6.1",
+                "vindplaats": "2025, YES_ARP, NSEV, WI02-1_NAP. Samen met 0,1, 0,9 en 3,7 is het armoederisico in de cellen 10,8, tegen 10,9 in ilc_li02."
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "3.7",
+                "vindplaats": "2025, YES_ARP, NSEV, WI0-02."
+              },
+              {
+                "id": "JGD-048",
+                "citaat": "87.3",
+                "vindplaats": "2025, NO_ARP, NSEV, WI02-1_NAP. De acht cellen sommeren tot 99,0 door afronding."
+              },
+              {
+                "id": "JGD-049",
+                "citaat": "2.1",
+                "vindplaats": "2024, YES_ARP, SEV, WI0-02."
+              },
+              {
+                "id": "JGD-050",
+                "citaat": "0.5",
+                "vindplaats": "2024, YES_ARP, SEV, WI02-1_NAP. Samen met 2,1 is de overlap 2,6 procentpunt."
+              },
+              {
+                "id": "JGD-051",
+                "citaat": "0.9",
+                "vindplaats": "2024, NO_ARP, SEV, WI02-1_NAP."
+              },
+              {
+                "id": "JGD-052",
+                "citaat": "\"value\":{\"0\":0.2}",
+                "vindplaats": "2024, NO_ARP, SEV, WI0-02. Het kale getal 0,2 staat vaker in dit bestand. Som van de vier ernstige cellen: 3,7, tegen SMSD 4,2."
               }
             ]
           },
@@ -381,7 +538,7 @@
             "waarde": 2.1,
             "jaar": 2025,
             "bron": {
-              "id": "JGD-004",
+              "id": "JGD-030",
               "citaat": "2.1",
               "vindplaats": "ilc_mdsd11, unit=PC, sex=T, age=Y_LT18, geo=NL, time=2025. Geen statusvlag op deze cel."
             }
@@ -415,7 +572,7 @@
             },
             "methode": "standaardtrend",
             "bron": {
-              "id": "JGD-004",
+              "id": "JGD-031",
               "citaat": "2.4",
               "vindplaats": "NL 2016-2025: 2,4, 2,6, 2,4, 2,4, 2,0, 1,7, 2,4, 2,7, 4,2, 2,1. Geen statusvlag b in dit venster. OLS-helling +0,058788 procentpunt per jaar. Midden binnen het gemeten bereik 1,7 tot 4,2 (H11.23). Band: trend maal 1,5 tot geen verandering, begrensd op 0 tot 100. 2024 (4,2) is een uitschieter binnen de reeks, geen gemarkeerde breuk."
             }
@@ -423,19 +580,19 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Dit is geen deelverzameling van het armoederisico. Een kind kan in één van beide, in allebei of in geen van beide vallen. AROPE (JGD-005, NL 2025: 12,7%) is de unie van armoederisico, ernstige deprivatie en een huishouden met zeer lage werkintensiteit, en is daarom geen derde subdoel (dubbeltelling, KL-JGD-004). Eurostat schat een deel van de items voor kinderen onder 16 uit volwassenen in het huishouden en noemt het resultaat een deprivatiecontext van het huishouden (JGD-007, KL-JGD-005). De waarde 2,1 ligt net boven P10 (2,02). D1 dekt het materiële tekort. D2 en D4 staan er niet op. Samen met armoederisico-kinderen dekt dit subthema D1, dus een extra neveneffect op D1 telt hier niet nog eens (H11.6)."
+          "toelichting": "Dit is geen deelverzameling van het armoederisico. Een kind kan in één van beide, in allebei of in geen van beide vallen. AROPE (JGD-005, NL 2025: 12,7%) is de unie van armoederisico, ernstige deprivatie en een huishouden met zeer lage werkintensiteit, en is daarom geen derde subdoel (dubbeltelling, KL-JGD-004). Eurostat schat een deel van de items voor kinderen onder 16 uit volwassenen in het huishouden en noemt het resultaat een deprivatiecontext van het huishouden (JGD-007, KL-JGD-005). De waarde 2,1 ligt net boven P10 (2,02). D1 dekt het materiële tekort. D2 en D4 staan er niet op. Samen met armoederisico-kinderen dekt dit subthema D1, dus een extra neveneffect op D1 telt hier niet nog eens (H11.6). H11.33: in 2025 is het aandeel kinderen dat zowel een armoederisico als ernstige deprivatie heeft 1,0 procentpunt (0,1+0,9, JGD-048). Dat is 48% van de gepubliceerde SMSD van 2,1, dus niet meer dan de helft. Beide indicatoren blijven meetellen. De celsom van ernstige deprivatie is 1,9, niet 2,1. In 2024 lag de overlap wel boven de helft (KL-JGD-018). De hoofdagent zet die overlap in het sjabloon."
         },
         {
-          "id": "netto-budgettaire-last",
+          "id": "maatschappelijke-kosten",
           "rol": "kosten",
-          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
-          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
-          "eenheid": "euro per huishouden per jaar",
+          "omschrijving": "Maatschappelijke kosten van de maatregelen in dit subthema per huishouden",
+          "indicator": "Maatschappelijke kosten volgens methodiek 4.4: extra overheidsuitgaven plus kosten die de maatregel verplicht bij huishoudens of bedrijven legt (eigen bijdragen, nalevingskosten, administratieve lasten), min besparingen. Belastingen, premies en toeslagen zijn overdrachten en tellen niet in dit subdoel. Het budgettaire effect op de overheidsbegroting is een apart veld (budgettair, H11.37) voor de dekking en het begrotingsoverzicht, en telt niet in de score van dit subdoel.",
+          "eenheid": "euro maatschappelijke kosten per huishouden per jaar",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": null,
-            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+            "toelichting": "Vastgelegd in methodiek 4.4 en H11.1. Lagere maatschappelijke kosten scoren hoger. Geen externe bron nodig."
           },
           "huidig": null,
           "schaal": null,
@@ -446,13 +603,11 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Geen indicatorreeks en geen planbureauprognose. Het formaat kent alleen prognose en standaardtrend. De waarde vult het rekenmodel in. Methodiek H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder netto last per huishouden per jaar."
+            "toelichting": "Geen indicatorreeks. Het rekenmodel zet de score op 50 bij de maatschappelijke kosten van het huidige beleid en 50 punten per 500 euro verschil per huishouden per jaar (H11.1). Het formaat kent alleen prognose en standaardtrend."
           },
-          "uitkomstdoelen": [
-            "D8",
-            "D1"
-          ],
-          "toelichting": "Waarde en schaal blijven leeg (H11.1). Noemer: kader.huishoudens. D1 en D8 op dit subdoel sluiten neveneffecten niet uit (H11.19)."
+          "uitkomstdoelen": [],
+          "toelichting": "Waarde en schaal blijven leeg (H11.1). Score 50 bij de maatschappelijke kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Bereik is null: het eurobedrag heeft geen vaste bovengrens en kan negatief zijn als besparingen groter zijn dan de extra kosten. Het rekenmodel begrenst de score, niet het bedrag. Dit subdoel krijgt geen label D1 of D8 (H11.20): maatschappelijke kosten zijn geen inkomensverdeling en geen staatsschuld. Neveneffecten op D1 en D8 blijven daardoor meetellen, tenzij een ander meetellend subdoel dat doel al meet (H11.19). Noemer: de particuliere huishoudens in kader.huishoudens. De armoede-indicatoren meten D1.",
+          "bereik": null
         },
         {
           "id": "administratieve-lasten-inkomensondersteuning",
@@ -522,6 +677,31 @@
                 "id": "JGD-013",
                 "citaat": "setting the threshold for the number of hours in formal childcare or education at 25 hours per week",
                 "vindplaats": "Living conditions in Europe - childcare arrangements, sectie Context, over ilc_caindform25"
+              },
+              {
+                "id": "JGD-061",
+                "citaat": "21.9",
+                "vindplaats": "ilc_caindform25b, age=Y_LT3, duration=H_GE25, yn_arope=YES_AROPE, geo=NL, time=2024. Status u. Niet als subdoel gebruikt."
+              },
+              {
+                "id": "JGD-053",
+                "citaat": "u low reliability",
+                "vindplaats": "Tutorial: Symbols and abbreviations, lijst Eurostat standard flags"
+              },
+              {
+                "id": "JGD-053",
+                "citaat": "b break in time series",
+                "vindplaats": "Tutorial: Symbols and abbreviations, lijst Eurostat standard flags"
+              },
+              {
+                "id": "JGD-053",
+                "citaat": "p provisional value",
+                "vindplaats": "Tutorial: Symbols and abbreviations, lijst Eurostat standard flags"
+              },
+              {
+                "id": "JGD-053",
+                "citaat": "f forecast",
+                "vindplaats": "Tutorial: Symbols and abbreviations, lijst Eurostat standard flags"
               }
             ]
           },
@@ -529,13 +709,13 @@
             "waarde": 59.6,
             "jaar": 2024,
             "bron": {
-              "id": "JGD-012",
+              "id": "JGD-035",
               "citaat": "59.6",
               "vindplaats": "ilc_caindform25b, unit=PC, age=Y3-CSA, duration=H_GE25, yn_arope=YES_AROPE, geo=NL, time=2024. Geen statusvlag."
             },
             "aanvullend": [
               {
-                "id": "JGD-012",
+                "id": "JGD-036",
                 "citaat": "43.6",
                 "vindplaats": "zelfde filter, time=2025. Statuscode u in het statusveld van de API. Niet als huidige waarde gebruikt (KL-JGD-007)."
               }
@@ -570,7 +750,7 @@
             },
             "methode": "standaardtrend",
             "bron": {
-              "id": "JGD-012",
+              "id": "JGD-037",
               "citaat": "26.8",
               "vindplaats": "NL YES_AROPE, H_GE25, Y3-CSA, 2015-2024: 26,8, 32,4, 41,8, 26,6, 21,6, 35,2, 50,5, 47,8, 61,9, 59,6. Geen statusvlag b in dit venster. 2025 (43,6, status u) valt buiten de fit. OLS-helling +3,739394 procentpunt per jaar. Ruwe trend 2030 is 82,0 en 2035 is 100,7. Midden stopt op de hoogste gemeten waarde 61,9 (H11.23). Band 2035 is begrensd op 100."
             }
@@ -578,7 +758,7 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "Verdeling: kinderen met AROPE, niet alle kinderen. De noemer bevat ook kinderen met 0 uur, dus wie buiten de opvang of het onderwijs staat telt mee in de ratio (H11.21). De leeftijdsgroep loopt tot de leerplicht en telt formeel onderwijs mee, in Nederland dus ook de basisschool vanaf 4 jaar naast opvang voor 3-jarigen (KL-JGD-010). De reeks springt van 21,6 (2019) naar 61,9 (2023). De helling is daardoor steil en het midden blijft op 61,9 hangen. De band is breed. Dat is een eigenschap van deze reeks, geen precieze prognose (KL-JGD-007). De richting geldt voor toegang van kinderen in need, niet voor de stelling dat meer uren voor alle kinderen beter is. Die laatste richting is omstreden en staat in de contextindicatoren. D4 meet toegang tot opvang of onderwijs. Arbeid van ouders (D1) en welbevinden (D2) zijn geen onderdeel van deze ratio en blijven neveneffecten. Prijs en kwaliteit zijn niet gemeten (KL-JGD-011)."
+          "toelichting": "Verdeling: kinderen met AROPE, niet alle kinderen. De noemer bevat ook kinderen met 0 uur, dus wie buiten de opvang of het onderwijs staat telt mee in de ratio (H11.21). De leeftijdsgroep loopt tot de leerplicht en telt formeel onderwijs mee, in Nederland dus ook de basisschool vanaf 4 jaar naast opvang voor 3-jarigen (KL-JGD-010). De reeks springt van 21,6 (2019) naar 61,9 (2023). De helling is daardoor steil en het midden blijft op 61,9 hangen. De band is breed. Dat is een eigenschap van deze reeks, geen precieze prognose (KL-JGD-007). De richting geldt voor toegang van kinderen in need, niet voor de stelling dat meer uren voor alle kinderen beter is. Die laatste richting is omstreden en staat in de contextindicatoren. D4 meet toegang tot opvang of onderwijs. Arbeid van ouders (D1) en welbevinden (D2) zijn geen onderdeel van deze ratio en blijven neveneffecten. Prijs en kwaliteit zijn niet gemeten (KL-JGD-011). Kinderen jonger dan 3 jaar met AROPE staan niet in dit subdoel. Die reeks is niet bruikbaar voor een schaal (KL-JGD-020)."
         },
         {
           "id": "deelname-vanaf-3",
@@ -600,18 +780,18 @@
             "waarde": 95.8,
             "jaar": 2025,
             "bron": {
-              "id": "JGD-011",
+              "id": "JGD-038",
               "citaat": "60.6",
               "vindplaats": "ilc_caindformal, age=Y3-CSA, duration=H1-29, unit=PC, geo=NL, time=2025"
             },
             "aanvullend": [
               {
-                "id": "JGD-011",
+                "id": "JGD-039",
                 "citaat": "35.2",
                 "vindplaats": "ilc_caindformal, age=Y3-CSA, duration=H_GE30, geo=NL, time=2025. Som met 60,6 = 95,8."
               },
               {
-                "id": "JGD-011",
+                "id": "JGD-040",
                 "citaat": "4.2",
                 "vindplaats": "ilc_caindformal, age=Y3-CSA, duration=H0, geo=NL, time=2025"
               }
@@ -646,7 +826,7 @@
             },
             "methode": "standaardtrend",
             "bron": {
-              "id": "JGD-011",
+              "id": "JGD-041",
               "citaat": "73.9",
               "vindplaats": "NL som H1-29 en H_GE30, 2016-2025: 95,5, 96,8, 89,9, 96,8, 95,4, 97,8, 97,2, 96,3, 95,9, 95,8. 2016 begint bij H1-29 = 73,9. OLS-helling +0,193939 procentpunt per jaar. Midden binnen 89,9 tot 97,8 (H11.23)."
             }
@@ -674,29 +854,29 @@
             "waarde": 66.5,
             "jaar": 2025,
             "bron": {
-              "id": "JGD-010",
+              "id": "JGD-042",
               "citaat": "55.9",
               "vindplaats": "ilc_caindformal, age=Y_LT3, duration=H1-29, unit=PC, geo=NL, time=2025"
             },
             "aanvullend": [
               {
-                "id": "JGD-010",
+                "id": "JGD-043",
                 "citaat": "10.6",
                 "vindplaats": "ilc_caindformal, age=Y_LT3, duration=H_GE30, geo=NL, time=2025. Som met 55,9 = 66,5."
               },
               {
-                "id": "JGD-010",
+                "id": "JGD-044",
                 "citaat": "33.5",
                 "vindplaats": "ilc_caindformal, age=Y_LT3, duration=H0, geo=NL, time=2025"
               },
               {
-                "id": "JGD-010",
+                "id": "JGD-045",
                 "citaat": "65.9",
                 "vindplaats": "ilc_caindformal, age=Y_LT3, duration=H1-29, geo=NL, time=2024"
               },
               {
-                "id": "JGD-010",
-                "citaat": "13",
+"id": "JGD-046",
+              "citaat": "13.0",
                 "vindplaats": "ilc_caindformal, age=Y_LT3, duration=H_GE30, geo=NL, time=2024. Samen met 65,9 is de som 78,9."
               }
             ]
@@ -730,7 +910,7 @@
             },
             "methode": "standaardtrend",
             "bron": {
-              "id": "JGD-010",
+              "id": "JGD-047",
               "citaat": "47.6",
               "vindplaats": "NL som H1-29 en H_GE30, 2016-2025: 53,0, 61,6, 56,8, 64,8, 67,6, 74,2, 72,3, 71,5, 78,9, 66,5. 2016 begint bij H1-29 = 47,6. OLS-helling +2,092121 procentpunt per jaar. Ruwe trend 2035 is 87,4 en stopt op de hoogste gemeten waarde 78,9 (H11.23). De daling van 78,9 (2024) naar 66,5 (2025) heeft geen statusvlag."
             }
@@ -739,16 +919,16 @@
           "toelichting": "Context, telt niet mee. Nederland (66,5) ligt boven P90 (59,94). Het grootste deel van de Nederlandse uren zit in 1 tot 29 uur (55,9), niet in 30 uur of meer (10,6). Een doel dat alleen volledige weken beloont, beschrijft deze reeks dus niet. De sprong tussen 2024 en 2025 blijft in de reeks omdat Eurostat geen breuk markeert."
         },
         {
-          "id": "netto-budgettaire-last",
+          "id": "maatschappelijke-kosten",
           "rol": "kosten",
-          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
-          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
-          "eenheid": "euro per huishouden per jaar",
+          "omschrijving": "Maatschappelijke kosten van de maatregelen in dit subthema per huishouden",
+          "indicator": "Maatschappelijke kosten volgens methodiek 4.4: extra overheidsuitgaven plus kosten die de maatregel verplicht bij huishoudens of bedrijven legt (eigen bijdragen, nalevingskosten, administratieve lasten), min besparingen. Belastingen, premies en toeslagen zijn overdrachten en tellen niet in dit subdoel. Het budgettaire effect op de overheidsbegroting is een apart veld (budgettair, H11.37) voor de dekking en het begrotingsoverzicht, en telt niet in de score van dit subdoel.",
+          "eenheid": "euro maatschappelijke kosten per huishouden per jaar",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": null,
-            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4. Geen externe bron nodig."
+            "toelichting": "Vastgelegd in methodiek 4.4 en H11.1. Lagere maatschappelijke kosten scoren hoger. Geen externe bron nodig."
           },
           "huidig": null,
           "schaal": null,
@@ -759,13 +939,11 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, schaal H11.1."
+            "toelichting": "Geen indicatorreeks. Het rekenmodel zet de score op 50 bij de maatschappelijke kosten van het huidige beleid en 50 punten per 500 euro verschil per huishouden per jaar (H11.1). Het formaat kent alleen prognose en standaardtrend."
           },
-          "uitkomstdoelen": [
-            "D8",
-            "D1"
-          ],
-          "toelichting": "Waarde en schaal blijven leeg (H11.1). D1 en D8 sluiten neveneffecten niet uit (H11.19). Ouderlijke arbeid en het armoederisico zijn daardoor neveneffecten, tenzij een ander meetellend subdoel ze al meet. In dit subthema meet alleen opvang-arope-25uur mee, en dat meet D4."
+          "uitkomstdoelen": [],
+          "toelichting": "Waarde en schaal blijven leeg (H11.1). Score 50 bij de maatschappelijke kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Bereik is null: het eurobedrag heeft geen vaste bovengrens en kan negatief zijn als besparingen groter zijn dan de extra kosten. Het rekenmodel begrenst de score, niet het bedrag. Dit subdoel krijgt geen label D1 of D8 (H11.20): maatschappelijke kosten zijn geen inkomensverdeling en geen staatsschuld. Neveneffecten op D1 en D8 blijven daardoor meetellen, tenzij een ander meetellend subdoel dat doel al meet (H11.19). In dit subthema meet alleen opvang-arope-25uur mee, en dat meet D4. Arbeid van ouders en het armoederisico blijven neveneffecten.",
+          "bereik": null
         },
         {
           "id": "administratieve-lasten-kinderopvang",
@@ -817,7 +995,39 @@
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Een hoger aandeel kinderen in jeugdhulp kan meer toegang zijn of meer problemen. Die richting is omstreden. Lager is beter is alleen verdedigbaar voor onvervulde, aangewezen hulp. Die richting is in deze run niet met een geopende wet of kamertekst vastgelegd (KL-JGD-013)."
+            "toelichting": "Een hoger aandeel kinderen in jeugdhulp kan meer toegang zijn of meer problemen. Die richting is omstreden. Lager is beter is alleen verdedigbaar voor onvervulde, aangewezen hulp. Die richting is in deze run niet met een geopende wet of kamertekst vastgelegd (KL-JGD-013).",
+            "aanvullend": [
+              {
+                "id": "JGD-057",
+                "citaat": "Deze tabel beschrijft het aantal jongeren met jeugdzorg en het aantal trajecten waarin de jeugdzorg in natura is verleend.",
+                "vindplaats": "84134NED, TableInfos, ShortDescription"
+              },
+              {
+                "id": "JGD-057",
+                "citaat": "Vanwege een trendbreuk verschijnen de cijfers vanaf 2021 in een nieuwe tabel",
+                "vindplaats": "84134NED, TableInfos, ShortDescription"
+              },
+              {
+                "id": "JGD-057",
+                "citaat": "De tabel is stopgezet.",
+                "vindplaats": "84134NED, TableInfos, ShortDescription"
+              },
+              {
+                "id": "JGD-058",
+                "citaat": "Deze tabel beschrijft het totale aantal trajecten jeugdhulp in natura",
+                "vindplaats": "85096NED, TableInfos, ShortDescription"
+              },
+              {
+                "id": "JGD-058",
+                "citaat": "Deze tabel bevat de cijfers vanaf 2021.",
+                "vindplaats": "85096NED, TableInfos, ShortDescription"
+              },
+              {
+                "id": "JGD-059",
+                "citaat": "VerwijzerJeugdzorg",
+                "vindplaats": "85096NED, entity set. Naast Perioden is dit de enige inhoudelijke dimensie."
+              }
+            ]
           },
           "huidig": {
             "waarde": null,
@@ -838,7 +1048,7 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "Zonder schaal telt het subdoel niet mee. Bedoeld als toegang tot jeugdhulp (D4), niet als gezondheidsuitkomst (D2). D2 blijft daardoor een neveneffect zolang dit subdoel niet meetelt. EU-27-vergelijking van jeugdhulp is in deze run niet gevonden."
+          "toelichting": "Terugvalregel verdeling (methodiek 4.1). De geopende CBS-tabellen meten gebruik of trajecten, niet onvervulde hulp van het eerste kwintiel (KL-JGD-013). Zonder schaal telt dit subdoel niet mee. De site moet bij een eventuele publicatie vermelden dat de verdeling naar inkomen niet is gemeten."
         },
         {
           "id": "wachttijd-jeugdhulp",
@@ -934,16 +1144,16 @@
           "toelichting": "Vastgelegd omdat kandidaatmaatregelen in de jeugdzorg geboden en verboden bevatten (les uit eerdere toetsrondes). Geen vrijheid-indicator met een meetellende richting zolang alleen de dwang zelf gemeten zou worden."
         },
         {
-          "id": "netto-budgettaire-last",
+          "id": "maatschappelijke-kosten",
           "rol": "kosten",
-          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
-          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
-          "eenheid": "euro per huishouden per jaar",
+          "omschrijving": "Maatschappelijke kosten van de maatregelen in dit subthema per huishouden",
+          "indicator": "Maatschappelijke kosten volgens methodiek 4.4: extra overheidsuitgaven plus kosten die de maatregel verplicht bij huishoudens of bedrijven legt (eigen bijdragen, nalevingskosten, administratieve lasten), min besparingen. Belastingen, premies en toeslagen zijn overdrachten en tellen niet in dit subdoel. Het budgettaire effect op de overheidsbegroting is een apart veld (budgettair, H11.37) voor de dekking en het begrotingsoverzicht, en telt niet in de score van dit subdoel.",
+          "eenheid": "euro maatschappelijke kosten per huishouden per jaar",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": null,
-            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4. Geen externe bron nodig."
+            "toelichting": "Vastgelegd in methodiek 4.4 en H11.1. Lagere maatschappelijke kosten scoren hoger. Geen externe bron nodig."
           },
           "huidig": null,
           "schaal": null,
@@ -954,13 +1164,11 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, schaal H11.1."
+            "toelichting": "Geen indicatorreeks. Het rekenmodel zet de score op 50 bij de maatschappelijke kosten van het huidige beleid en 50 punten per 500 euro verschil per huishouden per jaar (H11.1). Het formaat kent alleen prognose en standaardtrend."
           },
-          "uitkomstdoelen": [
-            "D8",
-            "D1"
-          ],
-          "toelichting": "Waarde en schaal blijven leeg (H11.1). Dit subthema heeft nog geen subdoel dat meetelt. Publicatie wacht op een verdelingsindicator met schaal (H11.17)."
+          "uitkomstdoelen": [],
+          "toelichting": "Waarde en schaal blijven leeg (H11.1). Score 50 bij de maatschappelijke kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Bereik is null: het eurobedrag heeft geen vaste bovengrens en kan negatief zijn als besparingen groter zijn dan de extra kosten. Het rekenmodel begrenst de score, niet het bedrag. Dit subdoel krijgt geen label D1 of D8 (H11.20): maatschappelijke kosten zijn geen inkomensverdeling en geen staatsschuld. Neveneffecten op D1 en D8 blijven daardoor meetellen, tenzij een ander meetellend subdoel dat doel al meet (H11.19). Dit subthema heeft nog geen subdoel dat meetelt. Publicatie wacht op een verdelingsindicator met schaal, of op toepassing van de terugvalregel (H11.17, methodiek 4.1).",
+          "bereik": null
         }
       ]
     },
@@ -979,7 +1187,14 @@
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Minder niet-gebruik bij een bestaande wettelijke aanspraak ligt voor de hand, maar is in deze run niet vastgelegd met een geopende kamertekst. De hoogte van de regeling zelf is omstreden en is een aparte contextindicator (KL-JGD-015)."
+            "toelichting": "Minder niet-gebruik bij een bestaande wettelijke aanspraak ligt voor de hand, maar is in deze run niet vastgelegd met een geopende kamertekst. De hoogte van de regeling zelf is omstreden en is een aparte contextindicator (KL-JGD-015).",
+            "aanvullend": [
+              {
+                "id": "JGD-060",
+                "citaat": "Wanbetalers; met zorgtoeslag, 2010-2022",
+                "vindplaats": "ODataCatalog Tables, filter ShortTitle bevat toeslag. Geen tabel over het kindgebonden budget in deze respons."
+              }
+            ]
           },
           "huidig": {
             "waarde": null,
@@ -1000,7 +1215,7 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Bedoeld als toegang tot een bestaande inkomensregeling (H11.21), niet als oordeel over de hoogte. Zonder schaal telt het niet mee. Overlap met armoede-kinderen: wie de regeling niet ontvangt, kan in het armoederisico blijven. Een maatregel hoort in de scoringsfase maar op één plek volledig, met een overlapfactor als het effect op beide indicatoren slaat."
+          "toelichting": "Terugvalregel verdeling (methodiek 4.1). Geen tabel voor niet-gebruik van het kindgebonden budget geopend (KL-JGD-015). Zonder schaal telt dit subdoel niet mee. De hoogte van de regelingen blijft context. De site moet bij een eventuele publicatie vermelden dat de verdeling naar inkomen niet is gemeten."
         },
         {
           "id": "hoogte-kindregelingen",
@@ -1066,16 +1281,16 @@
           "toelichting": "Zonder schaal telt dit subdoel niet mee. De vrijheidscheck blijft gelden. Dit raakt hetzelfde type last als administratieve-lasten-inkomensondersteuning bij armoede en administratieve-lasten-kinderopvang. Scoringsruns moeten die overlap benoemen."
         },
         {
-          "id": "netto-budgettaire-last",
+          "id": "maatschappelijke-kosten",
           "rol": "kosten",
-          "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
-          "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
-          "eenheid": "euro per huishouden per jaar",
+          "omschrijving": "Maatschappelijke kosten van de maatregelen in dit subthema per huishouden",
+          "indicator": "Maatschappelijke kosten volgens methodiek 4.4: extra overheidsuitgaven plus kosten die de maatregel verplicht bij huishoudens of bedrijven legt (eigen bijdragen, nalevingskosten, administratieve lasten), min besparingen. Belastingen, premies en toeslagen zijn overdrachten en tellen niet in dit subdoel. Het budgettaire effect op de overheidsbegroting is een apart veld (budgettair, H11.37) voor de dekking en het begrotingsoverzicht, en telt niet in de score van dit subdoel.",
+          "eenheid": "euro maatschappelijke kosten per huishouden per jaar",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": null,
-            "toelichting": "Vastgelegd in methodiek 4.1 en 4.4. Geen externe bron nodig."
+            "toelichting": "Vastgelegd in methodiek 4.4 en H11.1. Lagere maatschappelijke kosten scoren hoger. Geen externe bron nodig."
           },
           "huidig": null,
           "schaal": null,
@@ -1086,13 +1301,11 @@
             "2035": null,
             "methode": "standaardtrend",
             "bron": null,
-            "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, schaal H11.1. Het bestaande beslag van de kindregelingen is niet deze indicator. Die meet het verschil door maatregelen ten opzichte van huidig beleid."
+            "toelichting": "Geen indicatorreeks. Het rekenmodel zet de score op 50 bij de maatschappelijke kosten van het huidige beleid en 50 punten per 500 euro verschil per huishouden per jaar (H11.1). Het formaat kent alleen prognose en standaardtrend."
           },
-          "uitkomstdoelen": [
-            "D8",
-            "D1"
-          ],
-          "toelichting": "Waarde en schaal blijven leeg (H11.1). Geen meetellend inkomenssubdoel in dit subthema. Het inkomenseffect van een hoger of lager kindbedrag hoort bij armoede-kinderen, niet als tweede volledige score hier."
+          "uitkomstdoelen": [],
+          "toelichting": "Waarde en schaal blijven leeg (H11.1). Score 50 bij de maatschappelijke kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Bereik is null: het eurobedrag heeft geen vaste bovengrens en kan negatief zijn als besparingen groter zijn dan de extra kosten. Het rekenmodel begrenst de score, niet het bedrag. Dit subdoel krijgt geen label D1 of D8 (H11.20): maatschappelijke kosten zijn geen inkomensverdeling en geen staatsschuld. Neveneffecten op D1 en D8 blijven daardoor meetellen, tenzij een ander meetellend subdoel dat doel al meet (H11.19). Een kindregeling is een overdracht. Die telt niet in dit kostensubdoel en wel in het budgettaire veld en in de inkomenseffecten (4.4, H11.37). Het inkomenseffect hoort bij armoede-kinderen.",
+          "bereik": null
         }
       ]
     }
@@ -1100,8 +1313,8 @@
   "kennislacunes": [
     {
       "id": "KL-JGD-001",
-      "omschrijving": "Geen prognose van een planbureau of ABF geopend voor het armoederisico van kinderen, de ernstige deprivatie van kinderen of de formele opvang tot 2030 en 2035.",
-      "benodigdeData": "Een CPB-, SCP- of vergelijkbare raming op dezelfde definitie als de indicator. Tot die er is, geldt de standaardtrend (methodiek 4.3)."
+      "omschrijving": "Geen prognose van een planbureau of ABF geopend voor het armoederisico van kinderen, de ernstige deprivatie of de formele opvang tot 2030 en 2035. CBS 86128NED loopt tot 2024 en kondigt nieuwe cijfers aan voor december 2026, geen raming (JGD-055). Op de gebruikte Eurostat-cellen staat geen status f (forecast, JGD-053).",
+      "benodigdeData": "Een CPB-, SCP- of vergelijkbare raming op dezelfde definitie. SearXNG gaf op 2026-10-31 geen treffers (engines geblokkeerd of captcha). Tot die raming er is, geldt de standaardtrend. H11.35 is niet van toepassing zolang er geen officiële prognose is."
     },
     {
       "id": "KL-JGD-002",
@@ -1110,7 +1323,7 @@
     },
     {
       "id": "KL-JGD-003",
-      "omschrijving": "In ilc_li02 heet het veld MED_EI in de API Median equivalised income, terwijl de dataset een armoederatio is. Voor de totale bevolking loopt MED_EI in procenten gelijk met ilc_li41 (2025: beide 13,4, met soms 0,1 punt verschil in eerdere jaren). MED_EI in duizend personen is voor kinderen in 2025 gelijk aan 357. 357 gedeeld door 10,9% is ongeveer 3,28 miljoen, in de buurt van het aantal minderjarigen. MEAN_EI (13,8 in 2025 voor kinderen) is niet gebruikt.",
+      "omschrijving": "In ilc_li02 heet het veld MED_EI in de API Median equivalised income, terwijl de dataset een armoederatio is. Voor de totale bevolking is MED_EI in procenten in 2025 gelijk aan 13,4 in ilc_li41 (JGD-034). MED_EI in duizend personen is voor kinderen in 2025 gelijk aan 357 (JGD-033). 357 gedeeld door 10,9% is ongeveer 3,28 miljoen, in de buurt van het aantal minderjarigen.",
       "benodigdeData": "Een Eurostat-toelichting die de codenaam MED_EI rechtzet. Tot die tijd blijft de lezing steunen op de datasetitel, ilc_li41 en de personenantal."
     },
     {
@@ -1120,8 +1333,8 @@
     },
     {
       "id": "KL-JGD-005",
-      "omschrijving": "De SMSD voor kinderen gebruikt voor een deel items die alleen bij volwassenen worden uitgevraagd en daarna worden toegerekend. Eurostat noemt het resultaat kinderen in een deprivatiecontext van het huishouden, niet een rechtstreekse meting bij het kind.",
-      "benodigdeData": "De kindspecifieke deprivatie (ilc_chmd01) heeft in de API alleen 2021 en 2024. Te kort voor een standaardtrend over 10 jaar. Nog niet als subdoel uitgewerkt."
+      "omschrijving": "De SMSD voor kinderen gebruikt voor een deel items die alleen bij volwassenen worden uitgevraagd en daarna worden toegerekend. Eurostat noemt het resultaat kinderen in een deprivatiecontext van het huishouden, niet een rechtstreekse meting bij het kind (JGD-007).",
+      "benodigdeData": "Een kindspecifieke deprivatiereeks met minstens 10 vergelijkbare meetjaren, als de huishoudentoerekening te grof blijkt. In deze aanpassing niet als vervangend subdoel uitgewerkt."
     },
     {
       "id": "KL-JGD-006",
@@ -1130,13 +1343,13 @@
     },
     {
       "id": "KL-JGD-007",
-      "omschrijving": "De 25-uursdeelname van kinderen met AROPE is in 2025 voor Nederland 43,6 met statuscode u. De betekenis van code u is in deze run niet in een vlaggenlegenda geopend. De huidige waarde is daarom 2024 (59,6, zonder vlag). De reeks 2015-2024 loopt van 21,6 tot 61,9. De standaardtrend is daardoor steil en het midden blijft op 61,9 liggen.",
-      "benodigdeData": "De Eurostat-legenda bij status u, en een stabielere reeks of een verklaring van de sprongen. Tot die tijd de brede band niet als precieze prognose lezen."
+      "omschrijving": "De 25-uursdeelname van kinderen met AROPE is in 2025 voor Nederland 43,6 met status u (JGD-036). Status u betekent low reliability (JGD-053). Die meting telt niet als huidige waarde en niet in de tienjaarsfit. Het is geen reeksbreukvlag (b). De huidige waarde blijft 2024 (59,6, zonder vlag). De reeks 2015-2024 loopt van 21,6 tot 61,9. Het midden van de trend blijft daardoor op 61,9 liggen.",
+      "benodigdeData": "Een verklaring van de sprongen, of een latere jaargang zonder vlag u. Tot die tijd de brede band niet als precieze prognose lezen (H11.36)."
     },
     {
       "id": "KL-JGD-008",
-      "omschrijving": "86127NED splitst armoede niet naar 0 tot 18 jaar en niet naar 18 jaar of ouder, maar naar 0 tot 15 jaar (2,9%) en 15 tot 25 jaar (4,6%), verslagjaar 2024, voorlopig. Studentenhuishoudens tellen niet mee als arm of niet-arm.",
-      "benodigdeData": "CBS-armoedepercentage voor precies de leeftijdsgroepen van de groepsindeling, op dezelfde populatie als 85510NED."
+      "omschrijving": "86128NED meet kinderen in particuliere huishoudens met waargenomen inkomen, 2024 voorlopig: 2,8% arm (JGD-054, JGD-055). Dat is niet de bevolking van 0 tot en met 17 jaar op 1 januari 2026. 86127NED heeft geen band 18 tot en met 66 jaar en geen band 67 jaar of ouder. De kwetsbaarheidsconclusie gebruikt daarom een bovengrens uit de wel gepubliceerde banden.",
+      "benodigdeData": "CBS-armoede op precies 0-17, 18-66 en 67+ , op dezelfde populatie als 85510NED."
     },
     {
       "id": "KL-JGD-009",
@@ -1160,8 +1373,8 @@
     },
     {
       "id": "KL-JGD-013",
-      "omschrijving": "Jeugdzorg heeft geen waarden. Wachttijd, onvervulde hulpvraag naar inkomen en het gebruik zijn niet geopend. Er is geen EU-27-reeks gevonden. Een Nederlandse schaal zou minstens 10 vergelijkbare jaren nodig hebben (H11.22).",
-      "benodigdeData": "CBS- of inspectiereeks van wachttijden of onvervulde hulp, met definitie, breuken sinds de Jeugdwet, en zo mogelijk een internationale vergelijking. Plus een wettekst die de richting draagt."
+      "omschrijving": "Geen bruikbare verdelingsindicator voor jeugdzorg. Geopende kandidaten meten gebruik of trajecten, niet onvervulde hulp naar inkomen. 84134NED telt jongeren met jeugdzorg, stopt in 2020 en noemt een trendbreuk (JGD-057). 85096NED telt vanaf 2021 trajecten naar verwijzer, zonder inkomensdimensie (JGD-058, JGD-059). Terugvalregel (methodiek 4.1): de verdeling naar inkomen is in dit subthema niet gemeten. Het subthema blijft concept (H11.17).",
+      "benodigdeData": "Een reeks van onvervulde, aangewezen jeugdhulp voor het eerste inkomenskwintiel, met minstens 10 vergelijkbare jaren of een EU-27-schaal, plus een bron die de richting draagt."
     },
     {
       "id": "KL-JGD-014",
@@ -1170,8 +1383,8 @@
     },
     {
       "id": "KL-JGD-015",
-      "omschrijving": "Kindregelingen hebben geen waarden. Niet-gebruik van het kindgebonden budget en de hoogte van de regelingen zijn niet geopend. De richting van niet-gebruik is niet met een kamertekst vastgelegd.",
-      "benodigdeData": "Niet-gebruik met teller, noemer en jaar (SZW, Belastingdienst of CBS), en een bron voor de richting. De hoogte blijft context."
+      "omschrijving": "Geen bruikbare verdelingsindicator voor kindregelingen. In de CBS-catalogus leverde een filter op toeslag alleen tabellen over wanbetalers met zorgtoeslag op (JGD-060), niet het kindgebonden budget en niet niet-gebruik. Filters op kindgebonden, niet-gebruik en kinderbijslag gaven een lege lijst. Die lege respons herhaalt het filter niet in de tekst, dus er is geen citaat van de lege zoekactie. Terugvalregel: de verdeling naar inkomen is in dit subthema niet gemeten. Het subthema blijft concept.",
+      "benodigdeData": "Niet-gebruik van het kindgebonden budget met teller, noemer en jaar (Belastingdienst, SZW of CBS), en een bron voor de richting. De hoogte van de regelingen blijft context."
     },
     {
       "id": "KL-JGD-016",
@@ -1180,8 +1393,23 @@
     },
     {
       "id": "KL-JGD-017",
-      "omschrijving": "Meerderjarigen zijn niet gesplitst in ouders of verzorgers en volwassenen zonder minderjarig kind in het huishouden. Een 17-jarige ouder valt in de groep minderjarig. Een meerderjarig kind dat thuis woont valt bij de meerderjarigen.",
-      "benodigdeData": "Een CBS-indeling van personen naar huishoudenspositie die de hele bevolking dekt en optelt tot 18.130.208, met een armoedepercentage per groep."
+      "omschrijving": "De hoofdindeling is leeftijd, omdat een groep van alle 18-plussers 81,9% van de bevolking was (H11.29). Ouders of verzorgers van een minderjarig kind zijn geen aparte groep. Een 17-jarige ouder valt bij de minderjarigen. Er is geen tweede groepsindeling (H11.34): een personentabel die iedereen in precies één huishoudenspositie zet en optelt tot 18.130.208 is in deze run niet geopend.",
+      "benodigdeData": "CBS-personen naar huishoudenspositie, dekkend voor de hele bevolking, met een armoedepercentage per groep. Huishoudentellingen en geboortetabellen voldoen niet, omdat niet elke inwoner dan in precies één groep valt."
+    },
+    {
+      "id": "KL-JGD-018",
+      "omschrijving": "Overlap van armoederisico en ernstige deprivatie bij kinderen (H11.33). In 2025 is de overlap 1,0 procentpunt op een SMSD van 2,1 (48% van de kleinere indicator). De vier ernstige cellen in ilc_pees01n sommeren tot 1,9, niet tot 2,1. In 2024 is de overlap minstens 2,6 op een SMSD van 4,2 (62%), ook als het gat tussen celsom 3,7 en SMSD 4,2 geheel buiten de overlap valt. 2024 is ook de uitschieter in de SMSD-reeks. Omdat het peiljaar 2025 niet boven de helft van de gepubliceerde indicator uitkomt, blijven beide subdoelen meetellen. De hoofdagent zet de overlap in het sjabloon.",
+      "benodigdeData": "Een niet-afgeronde doorsnede van SMSD en armoederisico voor kinderen, bij voorkeur 2025, zodat vaststaat of de overlap van de kleinste populatie boven of onder de helft ligt."
+    },
+    {
+      "id": "KL-JGD-019",
+      "omschrijving": "Onder- en bovenkant (methodiek 4.1). Armoede-kinderen meet de onderkant (armoederisico en ernstige deprivatie) en niet het aandeel kinderen in een hoge inkomensgroep. ilc_di01 geeft kwintielen van het nationale inkomen zonder leeftijd (JGD-056). ilc_pees01n kent alleen wel of niet onder de armoedegrens (JGD-048). 86128NED meet alleen kinderen die arm zijn (JGD-055). Een hoog aandeel kinderen in het bovenste kwintiel heeft bovendien geen richting uit wet, parlement of brede consensus.",
+      "benodigdeData": "Een reeks van het aandeel minderjarigen boven een hoge inkomensgrens, met een bron die de richting draagt. Zonder die richting blijft een eventuele reeks context."
+    },
+    {
+      "id": "KL-JGD-020",
+      "omschrijving": "Kinderen jonger dan 3 jaar met AROPE en 25 uur of meer formele opvang zijn geen meetellend subdoel. De Nederlandse reeks (JGD-061) heeft op 2015, 2019, 2023 en 2024 status u (low reliability, JGD-053) en geen waarneming 2025. Zonder die jaren blijven 6 metingen over 2016-2022, te kort voor 10 metingen of voor 6 metingen over minstens 15 jaar (H11.22, H11.26, H11.36). De verdelingsindicator dekt daarom alleen de leeftijd van 3 jaar tot de leerplicht.",
+      "benodigdeData": "Een reeks zonder opeenvolgende vlaggen u, met minstens 10 vergelijkbare jaren, voor kinderen jonger dan 3 jaar met AROPE."
     }
   ]
 }

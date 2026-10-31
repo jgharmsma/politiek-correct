@@ -1,0 +1,696 @@
+{
+  "id": "koopmarkt-starters",
+  "naam": "Koopmarkt en starters",
+  "status": "concept",
+  "subdoelen": [
+    {
+      "id": "overbelasting-jong-laag",
+      "rol": "verdeling",
+      "omschrijving": "Jongeren met een laag inkomen wonen niet in een huishouden dat een onevenredig deel van het inkomen aan wonen kwijt is",
+      "indicator": "Housing cost overburden rate van personen van 20 tot 29 jaar in een huishouden onder 60% van het mediane equivalente inkomen",
+      "eenheid": "% van de personen van 20 tot 29 jaar onder 60% van de mediaan",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1107",
+          "citaat": "For indicators where lower values indicate better performance (e.g. unemployment rate), '[Very] low' represents a positive outcome, while '[Very] high' represents a negative one.",
+          "vindplaats": "COM(2025) 958 final, annexes, voetnoot 16 bij de cut-off points. De rij Housing cost overburden rate staat in dezelfde tabel."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1107",
+            "citaat": "Housing cost overburden rate (% of total",
+            "vindplaats": "Cut-off points: minder dan 2,9% staat in de kolom very low, meer dan 12,7% in very high. Voetnoot 16 koppelt very low aan een positieve uitkomst wanneer een lagere waarde beter is."
+          },
+          {
+            "id": "WON-1106",
+            "citaat": "measures housing affordability as the percentage of the population living in households where the total housing costs",
+            "vindplaats": "Living conditions in Europe - housing, data sources. De pagina meet betaalbaarheid met deze rate. De EU-cijfers op die pagina zijn van 2024 en zijn hier geen subdoelwaarde."
+          },
+          {
+            "id": "WON-1122",
+            "citaat": "Het Nibud kijkt voor zijn jaarlijks advies over de leennormen hoe hoog de hypotheeklasten kunnen zijn, zonder dat huishoudens financieel in de knel komen.",
+            "vindplaats": "Kamerstuk 32847, nr. 1387. Draagt de richting voor woonlasten die het budget klem zetten. De brief noemt de 40%-grens niet."
+          }
+        ],
+        "toelichting": "Soort is consensus, niet wet en niet parlement (H11.25). De Joint Employment Report noemt de housing cost overburden rate in de scoreboardtabel en zegt dat een very low uitkomst positief is wanneer een lagere waarde betere prestatie betekent. De voorbeeldindicator in die voetnoot is de werkloosheid, niet deze rate. De koppeling is de rij van deze rate in diezelfde tabel, plus de zin dat de rate betaalbaarheid meet. De kamerbrief draagt dezelfde richting voor lasten die huishoudens in de knel brengen, zonder de 40%-grens te noemen."
+      },
+      "huidig": {
+        "waarde": 61.0,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1101",
+          "citaat": "61.0",
+          "vindplaats": "ilc_lvho07a, geo=NL, time=2025, unit=PC, age=Y20-29, sex=T, rskpovth=B_60"
+        }
+      },
+      "schaal": {
+        "p10": 16.3,
+        "p90": 59.68,
+        "basis": "eu27",
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1104",
+          "citaat": "Housing cost overburden rate by age, sex and poverty status",
+          "vindplaats": "P10 16,3, P25 26,85, P75 45,85, P90 59,68. EU-27, 2025, Y20-29, B_60, lineaire interpolatie, positie = (n-1) x p. Landen in kader-subthema.md. Denemarken en Luxemburg en Slowakije hebben vlag b, Litouwen vlag p. Die blijven in de percentielen."
+        }
+      },
+      "schaalAlternatief": { "p25": 26.85, "p75": 45.85 },
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": { "waarde": 61.0, "laag": 54.5, "hoog": 61.0 },
+        "2035": { "waarde": 61.0, "laag": 48.1, "hoog": 61.0 },
+        "methode": "standaardtrend",
+        "bron": {
+          "id": "WON-1102",
+          "citaat": "71.7",
+          "vindplaats": "ilc_lvho07a, NL, 2016, Y20-29, B_60. Statusvlag b. De breuk ligt tussen 2015 en 2016. Het venster 2016-2025 telt 10 metingen van de nieuwe reeks. Helling -0,8612 procentpunt per jaar. Reeks in kader-subthema.md."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1103",
+            "citaat": "73.9",
+            "vindplaats": "ilc_lvho07a, NL, 2022, Y20-29, B_60. Hoogste waarde in het trendvenster. De onbegrensde trend zakt daaronder, dus het midden blijft op de laagste gemeten waarde, 61,0 in 2025."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D1"],
+      "toelichting": "Telt mee. Dit is de verdelingsindicator (methodiek 4.1). Alle woonvormen, niet alleen koop. H11.20: alleen D1. De rate meet mensen die al in een huishouden wonen, ook thuiswonenden in het huishouden van hun ouders. Dat is geen toegang tot een eigen koopwoning (D4). H11.21: toegang staat apart en telt niet mee. 60% van de mediaan is niet het eerste kwintiel uit H11.18 (KL-WON-1107). Nederland 61,0 ligt boven P90 59,68. De getoonde score is daardoor 0. Een verbetering telt wel mee in de pakketkeuze (H11.15). De rate telt rente na belastingvoordeel en noemt aflossing niet (KL-WON-1109). Onderkant: de rate meet de staart boven 40%. Een heel lage woonquote is hier geen tweede subdoel (KL-WON-1110)."
+    },
+    {
+      "id": "prijs-inkomen",
+      "rol": "doel",
+      "omschrijving": "De prijs van bestaande koopwoningen loopt niet verder uit op het besteedbaar inkomen",
+      "indicator": "Index van de prijsindex bestaande koopwoningen ten opzichte van het mediaan besteedbaar inkomen van particuliere huishoudens, 2015=100",
+      "eenheid": "index, 2015=100",
+      "bereik": null,
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1121",
+          "citaat": "De betaalbaarheid van koopwoningen nam daarmee in het hele land fors af.",
+          "vindplaats": "Kadaster, Starters op de koopwoningmarkt, 18 december 2025, par. 1.1. De zin ervoor noemt loon achter bij de woningprijs."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1121",
+            "citaat": "tussen 2020 en 2025 steeg het modaal inkomen met 24%, terwijl de gemiddelde woningprijs met 43% toenam",
+            "vindplaats": "Par. 1.1. Kadaster gebruikt modaal inkomen en de gemiddelde prijs. Deze indicator gebruikt de prijsindex en het mediaan besteedbaar inkomen. De richting is dezelfde vergelijking: prijsontwikkeling tegenover inkomen."
+          },
+          {
+            "id": "WON-1118",
+            "citaat": "De ontwikkeling van de gemiddelde verkoopprijs is namelijk geen indicator voor de prijsontwikkeling van bestaande koopwoningen.",
+            "vindplaats": "85773NED, tabeltoelichting. Daarom is de prijsindex de prijsmaat, niet de gemiddelde koopsom."
+          }
+        ],
+        "toelichting": "Soort is consensus, niet wet (H11.25). Er is geen getalsmatig politiek doel voor deze index. Lager is beter zolang de index de prijsontwikkeling tegenover het inkomen meet. Er is geen ondergrens genoemd waaronder een verdere daling ongewenst wordt. Vermogenswinst van zittende eigenaren is een groepseffect bij het scoren, geen omkering van deze richting."
+      },
+      "huidig": {
+        "waarde": 135.28,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1112",
+          "citaat": "137.7",
+          "vindplaats": "85773NED, PrijsindexVerkoopprijzen_1, 2024JJ00, 2020=100. Index 2024 = (137,7 / 69,5) / (47,6 / 32,5) x 100 = 135,28. Inkomen 2025 ontbreekt, dus het laatste gemeenschappelijke jaar is 2024."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1113",
+            "citaat": "69.5",
+            "vindplaats": "85773NED, PrijsindexVerkoopprijzen_1, 2015JJ00. Basisjaar van de verhoudingsindex."
+          },
+          {
+            "id": "WON-1115",
+            "citaat": "47.6",
+            "vindplaats": "84493NED, MediaanInkomen_5, bestanddeel A047979 besteedbaar inkomen, kenmerk 1050010 particuliere huishoudens, 2024JJ00. Eenheid 1 000 euro (WON-1120). Voorlopig (WON-1119)."
+          },
+          {
+            "id": "WON-1116",
+            "citaat": "32.5",
+            "vindplaats": "84493NED, zelfde selectie, 2015JJ00. Eenheid 1 000 euro."
+          },
+          {
+            "id": "WON-1120",
+            "citaat": "1 000 euro",
+            "vindplaats": "DataProperties, Key MediaanInkomen_5, Unit."
+          },
+          {
+            "id": "WON-1119",
+            "citaat": "De cijfers voor 2024 zijn voorlopig.",
+            "vindplaats": "84493NED, tabeltoelichting. 2011 tot en met 2023 zijn definitief. Geen melding dat 2024 een andere definitie heeft. H11.36: genoemd, niet als reeksbreuk behandeld. KL-WON-1108."
+          }
+        ]
+      },
+      "schaal": {
+        "p10": 99.32,
+        "p90": 135.49,
+        "basis": "nl-25jaar",
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1118",
+          "citaat": "Bestaande koopwoningen; verkoopprijzen prijsindex 2020=100",
+          "vindplaats": "Schaal over 14 jaar, 2011-2024, niet over 25 jaar. P10 99,32, P25 103,40, P75 130,02, P90 135,49. Percentielen op de onafgeronde index. Reeks in kader-subthema.md. Geen EU-27 van deze Nederlandse index (KL-WON-1103)."
+        }
+      },
+      "schaalAlternatief": { "p25": 103.40, "p75": 130.02 },
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": { "waarde": 146.23, "laag": 135.28, "hoog": 177.71 },
+        "2035": { "waarde": 146.23, "laag": 135.28, "hoog": 213.06 },
+        "methode": "standaardtrend",
+        "bron": {
+          "id": "WON-1114",
+          "citaat": "130.4",
+          "vindplaats": "85773NED, 2022JJ00. Samen met mediaan 41,7 (WON-1117) geeft dat de hoogste index in het trendvenster 2015-2024: 146,23. De onbegrensde trend ligt daarboven, dus het midden stopt daar (H11.23)."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1117",
+            "citaat": "41.7",
+            "vindplaats": "84493NED, MediaanInkomen_5, 2022JJ00, eenheid 1 000 euro. Helling over 2015-2024: 4,7143 indexpunten per jaar, start op 135,28 in 2024. 2030 is 6 jaar verder, 2035 is 11 jaar verder."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D1"],
+      "toelichting": "Telt mee. H11.20: alleen D1. De index meet de prijsontwikkeling tegenover het inkomen, niet of een starter een woning kreeg (D4). Formule: (PBK_t / PBK_2015) / (mediaan_t / mediaan_2015) x 100. PBK is 2020=100 en direct definitief. De gemiddelde koopsom is niet de prijsmaat. Geen gesloten bovengrens, bereik null. Nederland 135,28 zit net onder P90 135,49 van de eigen 14-jaarsreeks. H11.22: 14 meetjaren met dezelfde definitie volstaan. Het label blijft nl-25jaar. H11.30: de regionale aandelen van Kadaster meten hetzelfde betaalbaarheidsfeit en tellen niet apart mee."
+    },
+    {
+      "id": "overbelasting-eigenaren-hypotheek",
+      "rol": "context",
+      "omschrijving": "Eigenaar-bewoners met een hypotheek kunnen hun woonlasten dragen",
+      "indicator": "Housing cost overburden rate van eigenaren met een hypotheek of woninglening (Eurostat tenure OWN_L)",
+      "eenheid": "% van de bevolking in een eigen woning met hypotheek",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1107",
+          "citaat": "For owners paying a mortgage, related interest payments are included (any tax relief deduced, but housing benefits not deduced).",
+          "vindplaats": "COM(2025) 958 final, annexes, voetnoot 7. Definitie, niet de richting. De richting staat in voetnoot 16 van dezelfde bijlage."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1105",
+            "citaat": "mortgage interest payments net of any tax relief",
+            "vindplaats": "Glossary: Housing cost overburden rate. Aflossing van de hoofdsom staat er niet bij."
+          },
+          {
+            "id": "WON-1107",
+            "citaat": "For indicators where lower values indicate better performance (e.g. unemployment rate), '[Very] low' represents a positive outcome, while '[Very] high' represents a negative one.",
+            "vindplaats": "Voetnoot 16. Dezelfde scoreboardrate, hier gesneden op tenure OWN_L."
+          }
+        ],
+        "toelichting": "Lager-beter geldt voor de rate, ook op de hypotheeksnede. Het subdoel telt niet mee. De doorsnede met 20- tot 29-jarigen onder 60% van de mediaan is niet gepubliceerd, dus beide mogen niet meetellen (H11.33, KL-WON-1102). De rate meet zittende eigenaren met een hypotheek, niet de toegang van starters (H11.20 en H11.21)."
+      },
+      "huidig": {
+        "waarde": 1.1,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1108",
+          "citaat": "1.1",
+          "vindplaats": "ilc_lvho07c, geo=NL, time=2025, unit=PC, tenure=OWN_L"
+        }
+      },
+      "schaal": {
+        "p10": 1.02,
+        "p90": 10.84,
+        "basis": "eu27",
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1111",
+          "citaat": "Housing cost overburden rate by tenure status",
+          "vindplaats": "P10 1,02, P25 1,75, P75 5,25, P90 10,84. EU-27, 2025, OWN_L. Landen in kader-subthema.md. Luxemburg, Denemarken en Slowakije vlag b, Litouwen vlag p. Die blijven in de percentielen. Nederland 1,1 ligt tegen P10 1,02. Weinig onderscheid aan de goede kant. H11.15: een verslechtering telt wel mee als dit subdoel zou meetellen. Het telt niet mee."
+        }
+      },
+      "schaalAlternatief": { "p25": 1.75, "p75": 5.25 },
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": { "waarde": 1.0, "laag": 0, "hoog": 1.1 },
+        "2035": { "waarde": 1.0, "laag": 0, "hoog": 1.1 },
+        "methode": "standaardtrend",
+        "bron": {
+          "id": "WON-1109",
+          "citaat": "3.1",
+          "vindplaats": "ilc_lvho07c, NL, 2016, OWN_L. Statusvlag b. Venster 2016-2025, 10 metingen. Helling -0,1752 procentpunt per jaar. Onbegrensd 2030 is 0,22 en 2035 is negatief. Midden stopt op de laagste gemeten waarde 1,0 (2024). Bandvloer is het bereik 0."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1110",
+            "citaat": "{\"0\":1.0}",
+            "vindplaats": "ilc_lvho07c, NL, 2024, OWN_L. Het kale getal 1.0 staat ook in het versienummer van de API en is daarom niet als kaal citaat gebruikt (H11.31)."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D1"],
+      "toelichting": "Context. Volledig gespecificeerd, niet voorlopig. H11.25 van kaderversie 1 is verholpen: de richting komt uit de scoreboardbijlage die deze rate noemt, niet uit een algemene zin over betaalbare nieuwbouw. De definitie telt hypotheekrente na belastingvoordeel en noemt aflossing niet. Minder hypotheekrenteaftrek verhoogt de rate. Een aflossingsregel doet dat niet. Nederland zit op de EU-vloer. Dat is benoemd en is niet de reden dat het subdoel context is."
+    },
+    {
+      "id": "toegang-koopstarter",
+      "rol": "context",
+      "omschrijving": "Een huishouden met een modaal of anderhalf keer modaal inkomen kan een verkochte woning met alleen een hypotheek financieren",
+      "indicator": "Aandeel verkochte woningen dat met alleen een hypotheek te financieren is bij een gegeven bruto-inkomen",
+      "eenheid": "% van de verkochte woningen",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": "hoger-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1121",
+          "citaat": "De betaalbaarheid van koopwoningen nam daarmee in het hele land fors af.",
+          "vindplaats": "Kadaster, par. 1.1. De daling van dit aandeel is het feit waarna Kadaster schrijft dat de betaalbaarheid afnam."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1121",
+            "citaat": "Met een bruto jaarinkomen van € 60.000 (ongeveer 1,5 keer modaal) kon je in 2020 in de G4 nog 38% van de verkochte woningen financieren met alleen een hypotheek. In 2025 was dat nog slechts 10%.",
+            "vindplaats": "Par. 1.1. Regionaal, niet het landelijk totaal. 2025 is het eerste halfjaar."
+          },
+          {
+            "id": "WON-1121",
+            "citaat": "In de G40 daalde het aandeel van 56% naar 13% en in andere delen van Nederland van 51% naar 9%.",
+            "vindplaats": "Par. 1.1. Drie regio's, niet opgeteld tot een landelijk cijfer."
+          }
+        ],
+        "toelichting": "Hoger-beter volgt uit de zin dat betaalbaarheid afnam toen deze aandelen daalden. Het subdoel telt niet mee: geen landelijk totaal, geen 10 meetjaren, geen EU-27 (H11.22, KL-WON-1101). H11.30: hetzelfde betaalbaarheidsfeit als prijs-inkomen. Dat subdoel meet wel mee."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1121",
+          "citaat": "De onderzoeksperiode loopt van 2020 tot en met het 1e halfjaar van 2025.",
+          "vindplaats": "Kadaster, afbakening. Geen landelijke waarde. De regionale percentages staan bij de richting."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": ["D4"],
+      "toelichting": "Het toegangssubdoel (H11.21). Telt niet mee, schaal null. H11.20: D4, want het gaat om het kunnen financieren van een te kopen woning, niet om de lasten van wie al woont. De twee meetellende subdoelen meten dat niet. D4 blijft daardoor als neveneffect beschikbaar (H11.6). De regionale cijfers zijn niet gemiddeld."
+    },
+    {
+      "id": "aandeel-starters",
+      "rol": "context",
+      "omschrijving": "Het aandeel koopstarters in de woningtransacties",
+      "indicator": "Aandeel koopstarters in het aantal woningtransacties, eerste aankoop, zonder combi-starters",
+      "eenheid": "% van de transacties",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1121",
+          "citaat": "In dit onderzoek richten we ons specifiek op koopstarters die voor het eerst een woning kopen.",
+          "vindplaats": "Kadaster, par. 2.1."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1121",
+            "citaat": "Aankopen waarbij één koper een starter is en de andere een doorstromer, de zogenoemde combi-starters, nemen we niet mee in de analyse.",
+            "vindplaats": "Par. 2.1."
+          },
+          {
+            "id": "WON-1121",
+            "citaat": "Het aandeel koopstarters in het aantal woningtransacties steeg van 27% in 2020 naar bijna 42% in 2025.",
+            "vindplaats": "Par. 1.2. 2025 is het eerste halfjaar. Geen exact slotpercentage en geen reeks van 10 jaar."
+          }
+        ],
+        "toelichting": "Geen richting. Een hoger aandeel starters onder de kopers is niet vastgesteld als beter. Het aandeel kan stijgen doordat doorstromers minder kopen, terwijl de positie van wie nog geen woning kocht niet verbetert. H11.24: dit is een samenstelling van de transacties, niet de uitkomst toegang."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1121",
+          "citaat": "De onderzoeksperiode loopt van 2020 tot en met het 1e halfjaar van 2025.",
+          "vindplaats": "Geen puntwaarde. De tekst zegt bijna 42% in 2025, bij een periode tot en met het eerste halfjaar."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Context. Niet het betwiste hoger-beter van het eigenwoningbezit van jongeren uit kaderversie 1. Alleen-starters gingen van 11% naar 17% en samen-starters van 16% naar 24%, in dezelfde publicatie. Die uitsplitsing is geen tweede subdoel."
+    },
+    {
+      "id": "leennormen",
+      "rol": "context",
+      "omschrijving": "De wettelijke leennormen begrenzen de hypotheek",
+      "indicator": "Jaarlijkse financieringslastnormen en de daarbij horende maximale hypotheek, zoals vastgesteld voor het komende jaar",
+      "eenheid": "norm, geen enkel getal",
+      "bereik": null,
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1122",
+          "citaat": "Het kabinet vindt het belangrijk dat mensen een huis kunnen kopen dat zoveel mogelijk aansluit op hun wensen en persoonlijke situatie.",
+          "vindplaats": "Kamerstuk 32847, nr. 1387, 31 oktober 2025."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1122",
+            "citaat": "Tegelijkertijd mag de aanschaf van een woning niet leiden tot onverantwoorde financiële risico's voor huishoudens.",
+            "vindplaats": "Zelfde alinea. Ruimere normen helpen de eerste zin en schaden de tweede."
+          },
+          {
+            "id": "WON-1122",
+            "citaat": "De leennormen voorkomen dat huishoudens bij het aangaan van een hypotheek onverantwoorde financiële risico's nemen.",
+            "vindplaats": "Begin van de brief."
+          },
+          {
+            "id": "WON-1122",
+            "citaat": "Deze brief licht toe dat huishoudens volgend jaar iets meer kunnen lenen.",
+            "vindplaats": "Leennormen 2026. Geen enkel bedrag voor de hele norm. De brief noemt hier geen loan-to-value van 100%."
+          }
+        ],
+        "toelichting": "Context volgens H11.14. De brief wil tegelijk toegang tot kopen en het vermijden van onverantwoorde risico's. Daarop is geen enkele richting te zetten. De norm is een tabel, geen scalair. Niet voorlopig: de bron en de dubbele doelstelling zijn geopend."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-1122",
+          "citaat": "Daarbij staan betaalbaarheid, hanteerbaarheid en robuustheid centraal.",
+          "vindplaats": "Nibud-advies zoals de minister het weergeeft. Geen eurobedrag van de norm in deze waarde."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Middel, geen uitkomst. Geen D5: de norm is regulering met een betwiste richting, niet de administratieve last (H11.14). De vrijheid-indicator staat apart en heeft geen meting."
+    },
+    {
+      "id": "hypotheekrenteaftrek",
+      "rol": "context",
+      "omschrijving": "Het aftrektarief van de hypotheekrente in de hoogste schijf",
+      "indicator": "Maximaal aftrektarief van de hypotheekrente in de hoogste belastingschijf na tariefsaanpassing",
+      "eenheid": "% van de aftrekbare rente",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1123",
+          "citaat": "Door de aanpassing wordt in 2026 in de hoogste belastingschijf de aftrek van de hypotheekrente beperkt tot 37,56%.",
+          "vindplaats": "Belastingdienst, tariefsaanpassing eigen woning. Pagina gecontroleerd op 2026-10-31, zonder aparte publicatiedatum."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1123",
+            "citaat": "Het percentage van de tariefsaanpassing is in 2026 11,94%.",
+            "vindplaats": "Zelfde pagina."
+          },
+          {
+            "id": "WON-1123",
+            "citaat": "Is uw inkomen uit werk en woning zonder uw aftrekposten in 2026 hoger dan € 78.426?",
+            "vindplaats": "Drempel 2026. De pagina noemt voor 2025 een drempel van € 76.817 en een aftrek begrensd op 37,48%."
+          }
+        ],
+        "toelichting": "Geen richting. H11.24: de aftrek is een instrument. H11.14: of een hoger aftrektarief beter is, is betwist. H11 punt 14 van hoofdstuk 4: belasting is een overdracht en telt niet in het kostensubdoel. Het budgettaire bedrag in miljarden is in deze ronde niet geopend (KL-WON-1104)."
+      },
+      "huidig": {
+        "waarde": 37.56,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-1123",
+          "citaat": "beperkt tot 37,56%",
+          "vindplaats": "Belastingdienst. Alleen de hoogste schijf, boven € 78.426 inkomen uit werk en woning zonder aftrekposten."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Context. Minder aftrek verhoogt de Eurostat-rate van eigenaren met hypotheek, omdat die rente na belastingvoordeel telt. Dat is een definitie-effect, geen tweede meetellend subdoel."
+    },
+    {
+      "id": "startersvrijstelling",
+      "rol": "context",
+      "omschrijving": "Vrijstelling van overdrachtsbelasting voor een eerste eigen woning onder voorwaarden",
+      "indicator": "Woningwaardegrens van de startersvrijstelling, naast de leeftijds- en bewoningseisen",
+      "eenheid": "euro woningwaarde",
+      "bereik": null,
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1124",
+          "citaat": "Op het moment dat u de woning verkrijgt, mag de woningwaarde niet hoger zijn dan € 555.000.",
+          "vindplaats": "Belastingdienst, voorwaarden startersvrijstelling. Pagina gecontroleerd op 2026-10-31."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1124",
+            "citaat": "U bent meerderjarig en jonger dan 35 jaar op het moment dat u de woning verkrijgt.",
+            "vindplaats": "Voorwaarde 2."
+          },
+          {
+            "id": "WON-1124",
+            "citaat": "U verkrijgt een woning waarin u zélf voor langere tijd gaat wonen.",
+            "vindplaats": "Voorwaarde 1."
+          },
+          {
+            "id": "WON-1124",
+            "citaat": "U hebt niet eerder gebruikgemaakt van de startersvrijstelling.",
+            "vindplaats": "Voorwaarde 3."
+          }
+        ],
+        "toelichting": "Geen richting. H11.24: de vrijstelling is een instrument, een belastinguitgave. Of een hogere grens beter is, is betwist. Niet de uitkomst toegang."
+      },
+      "huidig": {
+        "waarde": 555000,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-1124",
+          "citaat": "niet hoger zijn dan € 555.000",
+          "vindplaats": "Belastingdienst. De pagina noemt € 555.000 als grens. Een hoger bedrag voor een later jaar staat op deze pagina niet."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Context. Overdracht, geen maatschappelijke kosten (H11.39). Kadaster noemt de vrijstelling als een factor bij de stijging van het aandeel koopstarters. Dat aandeel heeft zelf geen richting."
+    },
+    {
+      "id": "vermogensverhouding-leeftijd",
+      "rol": "context",
+      "omschrijving": "Mediaan vermogen van jongere huishoudens tegenover dat van oudere huishoudens",
+      "indicator": "Verhouding van het mediaan totaal vermogen van huishoudens met een hoofdkostwinner van 25 tot 35 jaar tot dat van huishoudens met een hoofdkostwinner van 65 jaar of ouder",
+      "eenheid": "verhouding van medianen",
+      "bereik": null,
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1128",
+          "citaat": "Het samenstellen van de cijfers is per verslagjaar 2011 in vergelijking met voorgaande jaren op enkele onderdelen gewijzigd",
+          "vindplaats": "83834NED, tabeltoelichting. Geen bron die een hogere verhouding jong tegenover oud als doel noemt."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1128",
+            "citaat": "De cijfers over 2006 tot en met 2024 zijn definitief. De cijfers over 2025 zijn voorlopig.",
+            "vindplaats": "Stand per 1 januari. 2025 is niet als waarde gebruikt."
+          },
+          {
+            "id": "WON-1129",
+            "citaat": "1 000 euro",
+            "vindplaats": "DataProperties, Key MediaanVermogen_4, Unit."
+          }
+        ],
+        "toelichting": "Geen richting. Een kleinere afstand kan levensloop zijn en kan ook ontstaan doordat de eigen woning in het totaal vermogen zit. Een hogere huizenprijs verhoogt dan het vermogen van wie al een woning heeft. Dat is niet dezelfde uitkomst als toegang voor wie nog koopt. Jaren met een negatieve mediaan bij 25 tot 35 jaar maken een schaal op de verhouding misleidend. Daarom schaal null."
+      },
+      "huidig": {
+        "waarde": 0.052,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1126",
+          "citaat": "13.9",
+          "vindplaats": "83834NED, MediaanVermogen_4, vermogensbestanddeel T001126, kenmerk A025342, 2024JJ00. 13,9 / 265,8 = 0,052. Stand 1 januari 2024. Eenheid 1 000 euro."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1127",
+            "citaat": "265.8",
+            "vindplaats": "Zelfde tabel, kenmerk A025359, 65 jaar of ouder, 2024JJ00."
+          }
+        ]
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": ["D1"],
+      "toelichting": "Context. H11.20: D1, vermogen, niet D4. De verhouding is berekend uit twee medianen en staat niet als cel in de tabel. 2025 (voorlopig) is niet gebruikt. De reeks 2011-2024 staat in kader-subthema.md, inclusief jaren waarin de mediaan van 25 tot 35 jaar negatief was. KL-WON-1111."
+    },
+    {
+      "id": "administratieve-lasten-hypotheek",
+      "rol": "vrijheid",
+      "omschrijving": "Een hypotheek aanvragen kost zo weinig mogelijk administratieve lasten bij dezelfde leennorm",
+      "indicator": "Administratieve lasten van de hypotheeknormen en de aanvraag, in euro of uren, bij gelijkblijvende bescherming tegen onverantwoorde leningen",
+      "eenheid": "euro of uren per aanvraag",
+      "bereik": null,
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": null,
+        "toelichting": "Methodiek H11.14 noemt administratieve lasten bij gelijk doelbereik als vrijheid-indicator met een breed gedragen richting. Een externe meting in euro of uren is in de geopende brief, het Kadasterrapport en de Belastingdienstpagina's niet gevonden (KL-WON-1105)."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null,
+        "toelichting": "Geen waarde. De kamerbrief noemt de normen en de taxatiepraktijk, niet een bedrag of urental administratieve lasten."
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": ["D5"],
+      "toelichting": "De symmetrische vrijheid-indicator (methodiek 4.1, H11.14). Telt niet mee: schaal null (H11.22). H11.20: D5, omdat de indicator de regeldruk zelf zou meten. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6). De leennorm zelf is niet als vervanger gebruikt."
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "rol": "kosten",
+      "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "eenheid": "euro per huishouden per jaar",
+      "bereik": null,
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": null,
+        "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+      },
+      "huidig": null,
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null,
+        "toelichting": "Geen indicatorreeks en geen planbureauprognose. De waarde vult het rekenmodel in. Methodiek H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder maatschappelijke kosten per huishouden per jaar, begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze. Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (WON-1125).",
+        "aanvullend": [
+          {
+            "id": "WON-1125",
+            "citaat": "8474674",
+            "vindplaats": "71486NED, Nederland, leeftijd referentiepersoon totaal, 2026JJ00, TotaalParticuliereHuishoudens_1."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D8", "D1"],
+      "toelichting": "H11.38: telt niet mee voor de grens van 2 tot 5. H11.39: omschrijving en indicator volgen methodiek 4.4. Uitkomstdoelen D1 en D8 sluiten neveneffecten niet uit (H11.6 en H11.19). Hypotheekrenteaftrek en de startersvrijstelling zijn overdrachten, geen waarde van dit subdoel."
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-WON-1101",
+      "omschrijving": "Er is geen landelijke reeks van minstens 10 jaar, en geen EU-27, van het aandeel woningen dat een starter of een huishouden met modaal inkomen met alleen een hypotheek kan financieren. Kadaster publiceert drie regio's over 2020 en het eerste halfjaar van 2025. Die percentages zijn niet gemiddeld. Het toegangssubdoel blijft staan en telt niet mee.",
+      "benodigdeData": "Een landelijk jaartotaal van dat aandeel, minstens 10 jaar met dezelfde inkomens- en financieringsdefinitie, of een EU-27 van dezelfde grootheid."
+    },
+    {
+      "id": "KL-WON-1102",
+      "omschrijving": "De overlap van personen van 20 tot 29 jaar onder 60% van de mediaan met eigenaren met een hypotheek is niet gepubliceerd. Eurostat heeft geen kruising van leeftijd, armoederisico en tenure in de geopende tabellen. Zonder die kruising mogen beide overbelastingssubdoelen niet meetellen (H11.33). Alleen de jongerenrate telt mee.",
+      "benodigdeData": "Een door Eurostat of CBS gepubliceerde kruising van leeftijd 20-29, onder 60% van de mediaan, en hypotheek, in personen."
+    },
+    {
+      "id": "KL-WON-1103",
+      "omschrijving": "Er is geen EU-27 van de Nederlandse index van prijsindex bestaande koopwoningen tegenover het mediaan besteedbaar inkomen. De schaal is de Nederlandse reeks van 14 jaar, 2011-2024. Dat is genoeg om mee te tellen (H11.22). Het label is nl-25jaar. De tekst noemt 14 jaar.",
+      "benodigdeData": "Een EU-27 van dezelfde verhouding, met de prijsindex en niet de gemiddelde transactieprijs, als een Europese schaal de Nederlandse moet vervangen."
+    },
+    {
+      "id": "KL-WON-1104",
+      "omschrijving": "Het budgettaire bedrag van de hypotheekrenteaftrek is in deze ronde niet geopend. Het aftrektarief 37,56% is dat bedrag niet. De aftrek is een overdracht en hoort niet in het kostensubdoel.",
+      "benodigdeData": "Het bedrag uit de Miljoenennota of een vergelijkbare begrotingsbijlage, als de latere inventaris de overdracht per groep moet laten zien."
+    },
+    {
+      "id": "KL-WON-1105",
+      "omschrijving": "Geen meting van administratieve lasten van hypotheeknormen of de hypotheekaanvraag in euro of uren, bij gelijkblijvende bescherming tegen onverantwoorde leningen. Gezocht in de kamerbrief, het Kadasterrapport en de Belastingdienstpagina's. De vrijheid-indicator telt daardoor niet mee.",
+      "benodigdeData": "Een meting van die lasten, bijvoorbeeld een ATR-advies of een regeldrukparagraaf, in euro of uren."
+    },
+    {
+      "id": "KL-WON-1106",
+      "omschrijving": "Starters zijn geen groep die de bevolking in precies een deel snijdt. Een koopstarter zit, zolang hij nog niet heeft gekocht, in het huishouden waar hij woont, en daarna bij eigenaar-bewoner. De groepsindeling van thema wonen is niet gewijzigd. Er ontbreekt geen officiële groep. Een extra startergroep zou mensen dubbel tellen.",
+      "benodigdeData": "Een CBS-aantal starters dat optelt met de andere woongroepen tot de bevolking, zonder overlap, plus een armoedecijfer. Tot die tijd geen nieuwe groep."
+    },
+    {
+      "id": "KL-WON-1107",
+      "omschrijving": "De verdelingsindicator gebruikt 60% van het mediane equivalente inkomen. H11.18 definieert laag als het eerste kwintiel van het besteedbaar huishoudinkomen. Dat zijn niet dezelfde mensen. Scoringsruns mogen het groepseffect laag niet gelijkstellen aan de populatie van overbelasting-jong-laag.",
+      "benodigdeData": "Geen nieuwe meting voor dit kader. Bij scoren het onderscheid houden."
+    },
+    {
+      "id": "KL-WON-1108",
+      "omschrijving": "Het mediaan besteedbaar inkomen van 2024 is voorlopig. De tabel zegt niet dat 2024 een andere definitie heeft dan 2011-2023. H11.36: het voorbehoud is genoemd en niet als reeksbreuk behandeld, omdat de vergelijkbaarheid van de definitie niet is ingetrokken. De index 135,28 kan nog schuiven als het inkomen definitief wordt.",
+      "benodigdeData": "Het definitieve mediaan besteedbaar inkomen van 2024, en daarna van 2025, in dezelfde cel."
+    },
+    {
+      "id": "KL-WON-1109",
+      "omschrijving": "De Eurostat-rate voor eigenaren telt hypotheekrente na belastingvoordeel en noemt aflossing van de hoofdsom niet. Minder hypotheekrenteaftrek verhoogt de rate. Een regel die alleen de aflossing raakt, doet dat niet. Dit geldt voor de contextindicator van eigenaren en voor het rentedeel in de jongerenrate.",
+      "benodigdeData": "Een reeks die de woonlast van eigenaren inclusief aflossing meet, met minstens 10 vergelijkbare jaren of een EU-27, als aflossing in de indicator moet zitten."
+    },
+    {
+      "id": "KL-WON-1110",
+      "omschrijving": "Onderkant en bovenkant. De overbelasting meet de staart die meer dan 40% van het inkomen aan wonen kwijt is. De bovenkant, een heel lage woonquote, is niet automatisch beter: wie zonder hypotheek woont heeft lage woonlasten zonder dat de koopmarkt voor starters toegankelijker is. Er is geen tweede subdoel van gemaakt.",
+      "benodigdeData": "Een bron die de richting draagt voor een indicator van zeer lage woonlasten, als de bovenkant ooit moet meetellen."
+    },
+    {
+      "id": "KL-WON-1111",
+      "omschrijving": "De vermogensverhouding 25-35 tegenover 65-plus heeft geen richting en geen schaal. Vanaf verslagjaar 2011 is de samenstelling gewijzigd ten opzichte van eerdere jaren. In meerdere jaren daarna is de mediaan van 25 tot 35 jaar negatief. Het totaal vermogen bevat de eigen woning, dus een hogere prijs kan de verhouding verhogen voor wie al eigenaar is. 2025 is voorlopig en niet gebruikt.",
+      "benodigdeData": "Een bron die de richting van precies deze verhouding draagt, en een afspraak of jaren met een negatieve mediaan in een schaal mogen, als de verhouding ooit moet meetellen."
+    },
+    {
+      "id": "KL-WON-1112",
+      "omschrijving": "CBS 85949NED bevat woonlasten en woonquotes van eigenaren en huurders. Er is geen cijfer uit die tabel in dit kader gezet. Een gemiddelde woonquote van zittende eigenaren meet niet de toegang van starters en zou naast de overbelastingssubdoelen hetzelfde lastenfeit nog een keer meten.",
+      "benodigdeData": "Alleen nodig als een latere ronde de gemiddelde woonquote als context wil tonen, met een reeks van minstens 10 jaar en een expliciete keuze tegenover de Eurostat-rate."
+    }
+  ]
+}

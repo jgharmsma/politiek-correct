@@ -1,0 +1,175 @@
+{
+  "thema": "wonen",
+  "subthema": "betaalbaarheid-huur",
+  "iteraties": 1000,
+  "seed": 20261030,
+  "nu": 26.106816584680253,
+  "huidigBeleid": {
+    "p10": 30.684244383488277,
+    "p50": 36.02236833282763,
+    "p90": 42.16672009396512
+  },
+  "aiVoorstel": {
+    "p10": 30.684244383488277,
+    "p50": 36.02236833282763,
+    "p90": 42.16672009396512
+  },
+  "verschil": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+  },
+  "verschilAantoonbaar": false,
+  "beleidsscore": {
+    "p10": 100,
+    "p50": 100,
+    "p90": 100
+  },
+  "achterstand": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+  },
+  "voorstel": {
+    "maatregelIds": [
+      "m-borging-middenhuur-corporaties",
+      "m-iah-verplicht",
+      "m-nieuwbouwopslag-verlengen",
+      "m-objectsubsidie-middenhuur",
+      "m-ovb-investeerders-7",
+      "m-tijdelijk-contract-studenten",
+      "m-vermogenstoets-sociale-huur",
+      "m-wbh-optimalisatie"
+    ],
+    "toegevoegd": [],
+    "geschrapt": []
+  },
+  "kostenPerHuishouden": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+  },
+  "breedte": {
+    "positief": 0,
+    "negatief": 0,
+    "neutraal": 1,
+    "perGroep": [
+      {
+        "groep": "eigenaar-bewoner",
+        "netto": 0
+      },
+      {
+        "groep": "huur-met-huurtoeslag",
+        "netto": 0
+      },
+      {
+        "groep": "huur-zonder-huurtoeslag",
+        "netto": 0
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "dak-en-thuisloos",
+        "netto": 0
+      },
+      {
+        "groep": "overig-particulier",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "overbelasting-lage-inkomens",
+      "nu": 52.213633169360506,
+      "huidigBeleid": {
+        "p10": 61.368488766976554,
+        "p50": 72.04473666565526,
+        "p90": 84.33344018793024
+      },
+      "aiVoorstel": {
+        "p10": 61.368488766976554,
+        "p50": 72.04473666565526,
+        "p90": 84.33344018793024
+      }
+    },
+    {
+      "id": "overbelasting-huur-marktprijs",
+      "nu": 0,
+      "huidigBeleid": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      },
+      "aiVoorstel": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      }
+    }
+  ],
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-huurverhoging-loon-inflatie",
+        "m-wws-uitbreiden-250",
+        "m-handhaving-huurprijzen",
+        "m-huurregister",
+        "m-inkomensgrens-sociale-huur-hoger",
+        "m-borging-middenhuur-corporaties"
+      ],
+      "zelfde": false
+    },
+    {
+      "variant": "zonder subdoel overbelasting-lage-inkomens",
+      "voorstel": [
+        "m-marktconforme-huren",
+        "m-huurtoeslag-normhuur",
+        "m-tijdelijke-contracten"
+      ],
+      "zelfde": false
+    },
+    {
+      "variant": "zonder subdoel overbelasting-huur-marktprijs",
+      "voorstel": [
+        "m-borging-middenhuur-corporaties",
+        "m-iah-verplicht",
+        "m-nieuwbouwopslag-verlengen",
+        "m-objectsubsidie-middenhuur",
+        "m-ovb-investeerders-7",
+        "m-tijdelijk-contract-studenten",
+        "m-vermogenstoets-sociale-huur",
+        "m-wbh-optimalisatie"
+      ],
+      "zelfde": true
+    }
+  ],
+  "aantalPakkettenBekeken": 9,
+  "uitgesloten": [
+    {
+      "maatregelIds": [
+        "m-wbh-afschaffen",
+        "m-tijdelijke-contracten",
+        "m-ovb-investeerders-7",
+        "m-huurtoeslag-grenzen-verlagen"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-huurtoeslag-afschaffen",
+        "m-tijdelijk-buiten-wws-heffingskorting",
+        "m-wbh-afschaffen"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    }
+  ],
+  "waarschuwingen": [],
+  "berekend": "2026-10-31T13:41:50.571Z",
+  "kaderVersie": 2,
+  "concept": true
+}

@@ -1,19 +1,19 @@
 # Kader Economie, werk en belastingen (versie 1)
 
-Peildatum: 2026-10-31. Bronnen gecontroleerd: 2026-10-31. Status: concept.
-Methode: `docs/methodiek.md` v1.2, hoofdstuk 4, 5.4 en H11 punten 1 tot en met 31. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ECO-001 tot en met ECO-049).
+Peildatum: 2026-10-31. Bronnen gecontroleerd: 2026-10-31. Status thema: concept. Subthema `belastingstelsel-lastendruk`: goedgekeurd.
+Methode: `docs/methodiek.md` v1.4, hoofdstuk 4, 5.4 en H11. Deze herstelronde past H11.30 (geen dubbele populatie) en H11.32 (restgroep) toe. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ECO-001 tot en met ECO-049).
 
 ## Samenvatting per subthema
 
 | Subthema | Volledigheid | Wat er ligt |
 |---|---|---|
-| `arbeidsmarkt-flexwerk` | uitgewerkt, concept | werkgelegenheid 20-64 (doel, midden begrensd op 83,5), werkgelegenheid laagopgeleid (verdeling, reeksbreuk 2021, band x 1,5), aandeel tijdelijk (context, midden 22,3), kosten. Geen vrijheid-indicator die meetelt (KL-ECO-002). |
-| `belastingstelsel-lastendruk` | uitgewerkt, concept | armoederisico van werkenden (verdeling, D1, midden 2035 begrensd op 4,7), armoederisico van niet-werkenden (doel, H11.21), lastendruk (context), regeldruk (context, leeg, KL-ECO-003), kosten. |
+| `arbeidsmarkt-flexwerk` | uitgewerkt, concept | werkgelegenheid 20-64 (context, H11.30, midden begrensd op 83,5), werkgelegenheid laagopgeleid (verdeling, reeksbreuk 2021, band x 1,5), aandeel tijdelijk (context, midden 22,3), kosten. Geen vrijheid-indicator die meetelt (KL-ECO-002). |
+| `belastingstelsel-lastendruk` | uitgewerkt, goedgekeurd | armoederisico van werkenden (verdeling, D1, midden 2035 begrensd op 4,7), armoederisico van niet-werkenden (doel, H11.21), lastendruk (context), regeldruk (context, leeg, KL-ECO-003), kosten. |
 | `ondernemerschap-regeldruk` | voorlopig, concept | alleen de plek van verdeling, vrijheid en kosten. Geen schaal en geen basislijn (KL-ECO-006). |
 | `pensioenen` | voorlopig, concept | aanvullend pensioen, niet de AOW. Vervangingsratio is context zonder waarde (KL-ECO-007). |
 | `concurrentiepositie` | voorlopig, concept | productiviteit en loonaandeel zijn niet ingevuld en de richting is niet bevroren (KL-ECO-008). |
 
-De vijf startsubthema's uit methodiek H3 zijn niet samengevoegd. Twee zijn doorgerekend. Drie blijven concept met voorlopige definities (H11.17). Alle statussen staan op concept.
+De vijf startsubthema's uit methodiek H3 zijn niet samengevoegd. Twee zijn doorgerekend. Drie blijven concept met voorlopige definities (H11.17). Het thema en arbeidsmarkt staan op concept. Belastingstelsel blijft goedgekeurd. In de toelichting van het armoederisico van niet-werkenden staat nu dat de werkgelegenheidsgraad 20-64 bij arbeidsmarkt context is. Indicatoren, schalen en rollen van dat subthema zijn gelijk gebleven.
 
 ## 1. Keuzes
 
@@ -37,17 +37,17 @@ Getoonde scores liggen tussen 0 en 100. De pakketkeuze rekent door buiten die gr
 
 Dit subthema is uitgewerkt. Status: concept.
 
-De werkgelegenheidsgraad deelt door de bevolking, dus wie geen werk heeft zit in de noemer. Dat is de toegangskant van dit subthema (H11.21). Het aandeel tijdelijke contracten meet alleen werknemers en is context.
+De werkgelegenheidsgraad deelt door de bevolking, dus wie geen werk heeft zit in de noemer. Bij de scorende graad van laagopgeleiden is dat de toegangskant voor die onderwijsgroep (H11.21). De totale graad 20-64 doet hetzelfde voor de hele leeftijdsgroep en telt niet mee (H11.30). Het aandeel tijdelijke contracten meet alleen werknemers en is context. De zekerheidskant van flexwerk scoort niet (KL-ECO-002).
 
-### Werkgelegenheid 20-64 jaar (doel)
+### Werkgelegenheid 20-64 jaar (context, H11.30)
 
 Eurostat, aandeel werkzame personen in de bevolking van 20 tot 64 jaar (ECO-030, ECO-002). NL 2025: 83,4%. EU-27: P10 71,84, P25 74,90, P75 81,10, P90 82,24. NL ligt boven P90, na Malta (83,6).
 
-Richting hoger is beter: het actieplan van de Europese pijler wil dat in 2030 minstens 78% van de 20-64-jarigen in de Unie werkt (ECO-003). Dat is consensus, geen wet: de Nederlandse wet noemt deze graad niet (H11.25). Uitkomstdoel alleen D1. De totale graad meet niet gelijke kansen (H11.20).
+Richting hoger is beter: het actieplan van de Europese pijler wil dat in 2030 minstens 78% van de 20-64-jarigen in de Unie werkt (ECO-003). Dat is consensus, geen wet: de Nederlandse wet noemt deze graad niet (H11.25). De graad is context omdat hij de deelgroep ISCED 0-2 bevat (H11.30). Uitkomstdoelen zijn leeg (H11.6). De totale graad meet niet gelijke kansen. D1 en D4 blijven op de laagopgeleide graad (H11.20).
 
 Markering: het nationale doel is 82,5%. EMCO-tabel 1 geeft voor NL 7,7 / 5,5 / 1,0 / 4,5 (ECO-004). Dan is 78 + 5,5 = 83,5 en 83,5 min 1,0 = 82,5. Ook 78 + 4,5 = 82,5. Het getal 82,5 staat niet letterlijk in het rapport (KL-ECO-001). Het rapport noemt het een doel van de lidstaat.
 
-Reeks NL 2016-2025, zonder breukvlag: 77,9 / 78,9 / 80,0 / 81,0 / 80,8 / 81,7 / 82,9 / 83,5 / 83,5 / 83,4. Helling +0,641212 procentpunt per jaar. De onbegrensde trend is 86,61 in 2030 en 89,81 in 2035. De hoogste gemeten waarde is 83,5. H11.23: het midden is 83,5 in beide jaren. De band loopt van 83,4 (geen verandering) tot 88,21 en 93,02 (helling x 1,5). De getoonde score is 100. De pakketkeuze niet (H11.15).
+Reeks NL 2016-2025, zonder breukvlag: 77,9 / 78,9 / 80,0 / 81,0 / 80,8 / 81,7 / 82,9 / 83,5 / 83,5 / 83,4. Helling +0,641212 procentpunt per jaar. De onbegrensde trend is 86,61 in 2030 en 89,81 in 2035. De hoogste gemeten waarde is 83,5. H11.23: het midden is 83,5 in 2030 en in 2035. De band loopt van 83,4 (geen verandering) tot 88,21 en 93,02 (helling x 1,5). De positie op de schaal is 100. Het subdoel telt niet mee in de score.
 
 Definitie-asymmetrie: de graad telt personen, niet uren. In 2025 werken 4.782 van 9.833 duizend werkzamen in deeltijd (ECO-012, kolommen `Deeltijd_12` en `WerkzameBeroepsbevolking_3`), dus 48,6%. Een maat in uren zou Nederland lager plaatsen.
 
@@ -63,7 +63,7 @@ Eurostat zet vlag b op 2019 en op 2021. De laatste breuk is 2021. De reeks daarn
 
 69,7 ligt net boven P90 (69,66). De getoonde score loopt dan tegen 100 aan (H11.15).
 
-Samenstelling: als mensen een hoger diploma halen, verandert wie er in ISCED 0-2 overblijft (KL-ECO-010). H11.30: de groep zit in de 20-64-jarigen, maar de noemer is alleen ISCED 0-2. Beide subdoelen blijven meetellen, omdat methodiek 4.1 een verdeling vraagt en het doel de hele groep is. Een effect op alleen de deelgroep telt in de scoring niet nog eens volledig op de totaalgraad (KL-ECO-016). Het subthemagewicht neigt daardoor naar werkgelegenheid zolang beide meetellen.
+Samenstelling: als mensen een hoger diploma halen, verandert wie er in ISCED 0-2 overblijft (KL-ECO-010). H11.30: deze groep zit in de 20-64-jarigen en beide graden meten werk. De totaalgraad is daarom context. Deze graad blijft de scorende verdeling (methodiek 4.1). De noemer is alleen ISCED 0-2. Werk buiten die groep kan als neveneffect meetellen, omdat de totaalgraad geen uitkomstdoel heeft (H11.6, KL-ECO-016). Het subthema scoort op deze verdeling en op kosten.
 
 ### Aandeel tijdelijk (context)
 
@@ -103,7 +103,7 @@ Reeks 2016-2025: 20,5 (vlag b) / 21,8 / 22,6 / 23,4 / 23,3 / 26,9 / 28,4 / 23,3 
 
 De groep mengt gepensioneerden, werklozen en andere inactieven. Het percentage kan bewegen doordat de mix verandert (KL-ECO-014). Ook hier gaat tijd=2025 over inkomen 2024.
 
-De participatiegraad is niet als extra score toegevoegd. Het 78%-doel noemt de werkgelegenheidsgraad, en die scoort al bij arbeidsmarkt. Een tweede score van dezelfde graad zou het thema dubbel laten tellen.
+De participatiegraad is niet als extra score toegevoegd. Het 78%-doel noemt de werkgelegenheidsgraad 20-64. Die graad staat bij arbeidsmarkt als context (H11.30). Een tweede score van dezelfde graad zou het thema alsnog op dat ene kenmerk laten leunen. De scorende verdeling daar is de graad van laagopgeleiden.
 
 SK en LU hebben vlag b, LT vlag p. Noorwegen, Albanië, Turkije en Servië staan in de API en zitten niet in de EU-27-percentielen.
 
@@ -149,11 +149,11 @@ Dimensie arbeidspositie. De som is de bevolking op 1 januari 2026: 18.130.208 (E
 | 75 jaar of ouder | 1.815.067 | 10,0% | 7461bev |
 | rest 15-74 jaar | 205.443 | 1,1% | verschil |
 
-Controle leeftijd: 2.683.698 + 13.631.443 + 1.815.067 = 18.130.208. De 13.631.443 is de bevolking van 15 tot en met 74 jaar. Daarvan zit 13.426.000 in de EBB-groepen. Het verschil is de rest van 205.443. Die rest is geen sociale groep en hoort geen inhoudelijk groepseffect te krijgen (KL-ECO-005). Er zitten onder meer mensen in instellingen van 15 tot 74 jaar in, plus het verschil tussen 1 januari 2026 en het gemiddelde van 2025, plus de afronding op duizendtallen. Personen in institutionele huishoudens zijn 335 duizend op 1 januari 2026 (ECO-015, ECO-016, eenheid x 1 000).
+Controle leeftijd, 7461bev, 1 januari 2026, enkelvoudige leeftijden (ECO-017): 0 tot en met 14 jaar = 2.683.698. 75 jaar tot en met 104 jaar plus 105 jaar of ouder (100 personen) = 1.815.067. Som met de bevolking 18.130.208 (ECO-015, `TotaleBevolking_1`): 2.683.698 + 13.631.443 + 1.815.067 = 18.130.208. De 13.631.443 is de bevolking van 15 tot en met 74 jaar. Daarvan zit 13.426.000 in de EBB-groepen (ECO-012, `BeroepsEnNietBeroepsbevolking_1`, eenheid x 1 000). Het verschil is de rest van 205.443, ofwel 1,1 procent van de bevolking. Vijf procent van 18.130.208 is 906.510. De rest blijft daarom in de indeling (H11.32). Er is geen armoedecijfer voor deze rest. Hij geldt als kwetsbaar (H11.29, H11.32, H9.12, KL-ECO-005). De rest mengt mensen in instellingen van 15 tot 74 jaar, het verschil tussen 1 januari 2026 en het gemiddelde van 2025, en de afronding op duizendtallen. Het groepseffect is onbekend. Personen in institutionele huishoudens, alle leeftijden, zijn 335 duizend op 1 januari 2026 (ECO-015, `PersonenInInstitutioneleHuishoudens_64`, eenheid x 1 000 volgens ECO-016). Dat is een andere groep dan de rest van 205.443.
 
 Niet aangetoond dat ieder mens op één peildatum in precies één groep valt (KL-ECO-005). Werknemers van 75 jaar of ouder vallen in de groep 75-plus, niet bij de werknemers. Gepensioneerden hebben geen eigen groep (KL-ECO-015).
 
-Kwetsbaarheid is getoetst aan 86127NED, 2024, niet meer als keuze bij een lege tabel. De EBB-groepen vallen niet samen met de SEC-categorieën. Alle geopende aandelen liggen onder 50 procent, dus `kwetsbaar` blijft false (H11.13):
+Kwetsbaarheid is getoetst aan 86127NED, 2024. De EBB-groepen vallen niet samen met de SEC-categorieën. Alle geopende aandelen liggen onder 50 procent, dus die groepen blijven `kwetsbaar` false (H11.13). `rest-15-74` staat niet in deze tabel en is `kwetsbaar` true:
 
 | Meting 86127NED | Aandeel onder de CBS-grens |
 |---|---|
@@ -168,7 +168,7 @@ Kwetsbaarheid is getoetst aan 86127NED, 2024, niet meer als keuze bij een lege t
 | 75 tot 85 jaar | 1,4% |
 | 85 jaar of ouder | 1,5% |
 
-Het hoogste geopende aandeel is 21,6%. De afbakeningsverschillen staan in KL-ECO-004. De harde regel voor de laagste inkomensgroep regelt het rekenmodel apart (H11.13 en H11.18).
+Het hoogste geopende aandeel is 21,6%. De afbakeningsverschillen staan in KL-ECO-004. De restgroep heeft geen rij in deze tabel. Voor die groep geldt de voorzichtigheidsregel (H9.12, H11.32). De harde regel voor de laagste inkomensgroep regelt het rekenmodel apart (H11.13 en H11.18).
 
 Inkomen, 2025 voorlopig, besteedbaar huishoudinkomen (ECO-019, ECO-020, ECO-021). Elke 10%-groep telt 831,9 duizend huishoudens. Laag 1.663.800, midden 4.991.400, hoog 1.663.800. Midden is 60,0% van de 8.318.600 huishoudens in die tabel, onder de grens van 80% (H11.29). Het totaal in de tabel is 8.318.600. Tien keer 831,9 duizend is 8.319.000. Het verschil van 400 komt door afronding. Dit is niet de 8.474.674 huishoudens van 1 januari 2026. Het gat is 156.074 huishoudens (1,8%). Die vallen buiten laag, midden en hoog. De oorzaak is niet vastgesteld (KL-ECO-013).
 
@@ -186,7 +186,7 @@ Bron: Eurostat API, geraadpleegd 2026-10-31. Elke regel hoort bij een URL met `t
 ## 8. Twijfels
 
 - 82,5% is een afleiding uit tabel 1, geen letterlijk citaat. De markering staat wel. Een Nederlandse kamerbrief met dat percentage is niet geopend.
-- Het begrensde midden van de werkgelegenheidsgraad blijft 83,5. De getoonde score blijft daarmee 100. De pakketkeuze rekent onbegrensd (H11.15).
-- De groepsindeling mixt 2025 en 1 januari 2026. De restgroep vangt dat op, maar is geen groep mensen.
-- De armoedepercentages en de EBB-groepen meten niet dezelfde mensen. `kwetsbaar: false` steunt op de geopende aandelen, die allemaal onder 22 procent liggen, niet op een perfecte koppeling.
+- De totale werkgelegenheidsgraad is context (H11.30). Het begrensde midden blijft 83,5 en de getoonde positie blijft 100. Die telt niet mee in de subthemascore. De scorende verdeling is de graad van laagopgeleiden. Die loopt ook tegen 100 aan zodra het midden op 69,7 staat (H11.15). De pakketkeuze rekent onbegrensd.
+- De groepsindeling mixt 2025 en 1 januari 2026. De restgroep van 205.443 personen (1,1 procent) vangt dat op en blijft in de indeling (H11.32). Hij is kwetsbaar, omdat een armoedecijfer ontbreekt (H9.12).
+- De armoedepercentages en de EBB-groepen meten niet dezelfde mensen. Voor de groepen met een geopend aandeel steunt `kwetsbaar: false` op percentages onder 22 procent (KL-ECO-004).
 - Ondernemerschap, pensioenen en concurrentiepositie zijn bewust niet half ingevuld. Eurostat heeft reeksen voor productiviteit, vervangingsratio en inkomen van zelfstandigen. Die zijn in deze herstelronde niet uitgewerkt.

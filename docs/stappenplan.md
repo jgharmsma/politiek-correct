@@ -57,7 +57,7 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 | Thema | Wat | Runner-taak | Daarna |
 |---|---|---|---|
 | Wonen | aanpassing aan v1.2 klaar en samengevoegd, bronscript 81/81 | task_2114cb7c1c | toetsronde 3 (laatste) loopt |
-| Bestaanszekerheid | herstelronde 1 klaar en samengevoegd, bronscript 76/76 | task_594879d66d | toetsronde 2 loopt |
+| Bestaanszekerheid | **goedgekeurd** (ronde 2): minimuminkomen-armoede, schulden, aow-ouderen; toeslagen en arbeidsongeschiktheid nog concept | task_594879d66d | score Nu: 92, 97, 77; volgende: inventaris per goedgekeurd subthema |
 | Economie | herstelronde 1 van 2 | task_66e112b19d | idem |
 | Zorg | herstelronde 1 van 2 | task_dc0b012de4 | idem |
 | Onderwijs | herstelronde 1 van 2 | task_208542b8da | idem |

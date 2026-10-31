@@ -51,6 +51,15 @@ Lees eerst, elke run:
 8. **URL exact:** de URL wijst naar precies de pagina of filtervariant waar het citaat staat.
 9. **Groepsindeling:** laat zien dat iedereen in precies één groep valt, of benoem de overlap als kennislacune. Inkomensgroepen volgens H11.18.
 10. **Kosten-subdoel** per subthema verplicht, zonder waarde of schaal (H11.1).
+11. **Label alleen wat de indicator direct meet** (H11.20). Woonlasten of armoederisico zijn geen "toegang" (D4); toegang tot zorg is geen "gezondheid" (D2); een uitstootindex is geen "houdbaarheid" (D8). Dit was in zes van de zes eerste kaders fout.
+12. **Begrens elk middenscenario** op de laagste en hoogste gemeten waarde, ook zonder reeksbreuk (H11.23, H11.27). Band: geen verandering tot onbegrensde trend maal 1,5, binnen het fysieke bereik. Geef elk subdoel een `bereik`.
+13. **Tel meetjaren vóór je een schaal of trend kiest** (H11.22, H11.26): 10 metingen, of 6 over minstens 15 jaar. Anders schaal `null` en kennislacune.
+14. **Middel is geen doel** (H11.24): een aandeel van een techniek is `context`; meet de uitkomst.
+15. **Richting "wet"** alleen als de wet de indicator noemt (H11.25). De richtingsbron moet de richting zelf dragen.
+16. **Groepsindeling** (H11.29): geen groep boven 80%, de groepen waar het thema over gaat zichtbaar, kwetsbaarheid uit CBS-data; geen data betekent kwetsbaar plus kennislacune. Geen dubbele populatie binnen een subthema (H11.30).
+17. **Gefilterde cijferbronnen** (H11.31): een getal als citaat moet uit een URL komen die op land, jaar en eenheid filtert (Eurostat: `&geo=NL&time=2025&unit=...`). Het bronscript keurt anders af.
+18. **Toegang en symmetrie** (H11.21): meten de subdoelen alleen wie al gebruikmaakt, voeg een toegangssubdoel toe of een kennislacune. Zorg dat elke kant van de gebruikelijke politieke afweging in het subthema meetbaar is of als kennislacune benoemd.
+19. **Horizon voorbij de prognose** (H11.28): methode `prognose+trend`.
 
 ## Praktisch
 

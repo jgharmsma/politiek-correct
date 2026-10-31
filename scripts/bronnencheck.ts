@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 
 type BronRef = { id: string; citaat?: string; vindplaats?: string };
 type Bron = { id: string; url: string; titel?: string };
-type Uitkomst = "ok" | "citaat-niet-gevonden" | "geen-citaat" | "onbekende-id" | "url-fout" | "niet-leesbaar";
+type Uitkomst = "ok" | "niet-eenduidig" | "citaat-niet-gevonden" | "geen-citaat" | "onbekende-id" | "url-fout" | "niet-leesbaar";
 
 const [thema, ...bestanden] = process.argv.slice(2);
 if (!thema) {
@@ -132,17 +132,29 @@ async function main() {
       if (fout) regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "url-fout", detail: `${bron.url}: ${fout}` });
       else if (!tekst || normaliseer(tekst).length < 200)
         regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "niet-leesbaar", detail: `${bron.url} (te weinig tekst, mogelijk dynamische pagina)` });
-      else if (normaliseer(tekst).includes(normaliseer(ref.citaat))) regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "ok", detail: "" });
+      else if (normaliseer(tekst).includes(normaliseer(ref.citaat))) {
+        // Methodiek H11.31: een kaal getal moet eenduidig zijn in de bron.
+        const kaal = normaliseer(ref.citaat);
+        if (/^[-+]?[\d.,\s%]+$/.test(kaal)) {
+          const esc = kaal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const n = (normaliseer(tekst).match(new RegExp(`(?<![\\d.,])${esc}(?![\\d])`, "g")) ?? []).length;
+          if (n > 1) {
+            regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "niet-eenduidig", detail: `getal "${ref.citaat}" staat ${n} keer in ${bron.url}; filter de bron op land, jaar en eenheid` });
+            continue;
+          }
+        }
+        regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "ok", detail: "" });
+      }
       else regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "citaat-niet-gevonden", detail: `"${ref.citaat.slice(0, 120)}" in ${bron.url}` });
     }
   }
 
   const tel = (u: Uitkomst) => regels.filter((r) => r.uitkomst === u).length;
   console.log(`# Bronnencheck ${thema} (${new Date().toISOString().slice(0, 10)})\n`);
-  console.log(`Verwijzingen: ${regels.length}. ok ${tel("ok")}, citaat niet gevonden ${tel("citaat-niet-gevonden")}, geen citaat ${tel("geen-citaat")}, onbekende ID ${tel("onbekende-id")}, URL-fout ${tel("url-fout")}, niet leesbaar ${tel("niet-leesbaar")}.\n`);
+  console.log(`Verwijzingen: ${regels.length}. ok ${tel("ok")}, citaat niet gevonden ${tel("citaat-niet-gevonden")}, niet eenduidig ${tel("niet-eenduidig")}, geen citaat ${tel("geen-citaat")}, onbekende ID ${tel("onbekende-id")}, URL-fout ${tel("url-fout")}, niet leesbaar ${tel("niet-leesbaar")}.\n`);
   console.log("Niet leesbaar betekent: het script kan de pagina niet lezen (bijv. een dataportaal dat met JavaScript laadt). De toetser controleert die handmatig.\n");
   for (const r of regels.filter((x) => x.uitkomst !== "ok")) console.log(`- [${r.uitkomst}] ${r.id} in ${r.bestand} ${r.pad}: ${r.detail}`);
-  const fouten = tel("citaat-niet-gevonden") + tel("onbekende-id") + tel("url-fout") + tel("geen-citaat");
+  const fouten = tel("citaat-niet-gevonden") + tel("niet-eenduidig") + tel("onbekende-id") + tel("url-fout") + tel("geen-citaat");
   process.exit(fouten > 0 ? 1 : 0);
 }
 

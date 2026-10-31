@@ -15,9 +15,9 @@ Lees eerst `docs/methodiek.md`, `docs/bronarchitectuur.md` en `onderzoek/README.
 2. **Volledigheid**: ontbreekt een serieuze maatregel uit een partijprogramma, planbureau of adviesraad? Is elk kwadrant (markt/overheid, behoudend/vernieuwend) gedekt waar voorstellen bestaan? Hebben alle zes stromingen een steelman? Valt iedereen in precies één groep?
 3. **Eenzijdigheid**: vergelijk minstens twee maatregelen met een tegengestelde politieke kleur. Zelfde strengheid van bewijs? Dekking, incidentie en neveneffecten bij beide kanten even volledig? Bekijk de uitkomst van de spiegelrun als die er is.
 4. **Schijnprecisie**: is `direct-gemeten` echt direct gemeten? Klopt bij `afgeleid` de formule met de bronparameter? Zijn bandbreedtes realistisch breed?
-5. **Dubbeltelling**: zijn effecten echt ten opzichte van "zonder deze maatregel"? Is overlap tussen maatregelen op dezelfde indicator benoemd?
+5. **Dubbeltelling**: zijn effecten echt ten opzichte van "zonder deze maatregel"? Is overlap tussen maatregelen op dezelfde indicator benoemd? Scoort een neveneffect alleen het deel dat geen subdoel al meet (H11.6)?
 6. **Kosten en incidentie**: heeft elke maatregel kosten en dekking, en zijn organisatiekosten naar mensen vertaald?
-7. **Kader**: schaal volgens methodiek 4.2, richting onderbouwd door wet, parlement of consensus (anders `context`), symmetrische subdoelset aanwezig, kwetsbaarheid volgens het vaste criterium.
+7. **Kader**: schaal volgens methodiek 4.2, richting onderbouwd door wet, parlement of consensus (anders `context`), symmetrische subdoelset aanwezig, kwetsbaarheid volgens het vaste criterium, en alle regels uit methodiek H11 (1 tot en met het laatste punt), in het bijzonder 20-31.
 8. **Blind scoren**: verraadt iets in een scoringsrun dat herkomst is meegewogen?
 9. **Publiekstekst** (`publiek.md`): klopt elke uitspraak met de berekende data? Geen jargon, geen sturende taal, wie inlevert is even zichtbaar als wie wint?
 10. **Formaat**: JSON volgt `onderzoek/README.md`, alle bron-ID's bestaan in `bronnen.json`, elke `?` heeft een kennislacune.

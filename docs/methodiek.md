@@ -127,7 +127,7 @@ Elke score bestaat in drie varianten, en het rekenmodel berekent ze alle drie op
 
 **Horizonjaren:** 2030 en 2035. De gepubliceerde score is het gemiddelde van beide, zodat maatregelen die later werken (woningbouw, onderwijs, defensie) niet structureel achterblijven.
 
-**Basislijn huidig beleid:** de officiële prognose van een planbureau of ABF als die bestaat; anders de standaardtrend: lineair over de laatste 10 meetjaren, met als band "geen verandering" tot "trend x 1,5".
+**Basislijn huidig beleid:** de officiële prognose van een planbureau of ABF als die bestaat; anders de standaardtrend (uitwerking in H11.11, 16, 23, 26-28).
 
 **Hetzelfde model voor beide scenario's:** het AI-voorstel wordt berekend als `basislijn - effecten van huidige maatregelen die het pakket schrapt + effecten van maatregelen die het pakket toevoegt`. Alle effecten komen uit dezelfde blinde scoring (8.3). Zo heeft geen van beide scenario's een andere, gunstigere schattingsmethode.
 
@@ -311,6 +311,7 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 9. Kwetsbaarheid, klimaat, vrijheid en regeldruk, en houdbaarheid zijn verplichte checks met gelijk gewicht.
 10. *(v1.2-concept, nog vast te stellen)* De prijs van geld: € 500 extra netto last per huishouden per jaar kost 50 punten op het kosten-subdoel, dat even zwaar telt als elk ander subdoel. Bij ongeveer 8 miljoen huishoudens is dat circa € 4 miljard per jaar.
 11. *(v1.2-concept, nog vast te stellen)* De laagste inkomensgroep geldt altijd als kwetsbaar voor de harde regel dat een kwetsbare groep er niet sterk op achteruit mag gaan.
+12. *(v1.2-concept, nog vast te stellen)* Is van een groep niet bekend of die kwetsbaar is, dan wordt hij als kwetsbaar behandeld (voorzichtigheid).
 
 ## 10. Presentatie
 
@@ -331,7 +332,7 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 3. **Verschil aantoonbaar:** als de 80%-band van het verschil tussen AI-voorstel en huidig beleid de nul niet bevat. Dat is strenger en zuiverder dan het vergelijken van twee losse banden.
 4. **Meerdere scoringsruns:** per trekking wordt per maatregel een willekeurige run gekozen. De spreiding tussen runs telt zo vanzelf mee in de band. Groepseffecten zijn de mediaan over runs; "strijdig met hoger recht" geldt bij een meerderheid of gelijke stand van de runs. De spiegelrun telt niet mee in de score; het verschil staat in het toetsrapport.
 5. **Overlap:** als twee maatregelen in een pakket op hetzelfde subdoel overlappen, wordt het kleinste van de twee effecten met de hoogst opgegeven overlapfactor verminderd.
-6. **Neveneffecten:** alleen op uitkomstdoelen die niet al door de subdoelen van het subthema worden gemeten (anders dubbeltelling). De checks klimaat, vrijheid en houdbaarheid gelden als neveneffect op D7, D5 en D8.
+6. **Neveneffecten (v1.2):** neveneffecten tellen voor elk uitkomstdoel mee. De scorer scoort per uitkomstdoel alleen het deel van het effect dat niet al via een subdoel van het subthema wordt gemeten, en schrijft op welk deel dat is; de toetser controleert dat op dubbeltelling. De uitkomstdoel-labels op subdoelen zijn daardoor alleen informatief en sluiten niets meer uit. De checks klimaat, vrijheid en houdbaarheid gelden als neveneffect op D7, D5 en D8. *(v1.1: een label op één subdoel sloot het hele uitkomstdoel uit; in zes van de zes eerste kaders liet een te ruim label zo een kant van de afweging wegvallen.)*
 7. **Standaarddekking:** beide varianten (lastenverzwaring, uitgavenverlaging) tellen in v1 even zwaar via het kosten-subdoel. Het verschil zit in wie betaalt en wordt in woorden getoond; de gevoeligheidsanalyse op dekking (H6.3) vervalt daarom tot een rekenmodel per inkomensgroep bestaat.
 8. **Zoeken:** tot 10 maatregelen worden alle combinaties doorgerekend; daarboven alleen de vooraf samengestelde pakketten plus huidig beleid.
 9. **Gelijke stand:** bij gelijke voorzichtige verbetering wint het goedkoopste pakket. Zekerheid en uitvoerbaarheid als eerdere beslisregels (H6.2) volgen in een latere versie.
@@ -352,6 +353,15 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 22. **Nederlandse schaal:** een schaal op basis van de Nederlandse reeks (`nl-25jaar`) vraagt minstens 10 meetjaren met dezelfde definitie. Zijn die er niet, dan is de schaal `null` met een kennislacune en telt het subdoel niet mee in de score.
 23. **Begrenzing van trends en banden:** de begrenzing van het middenscenario uit punt 16 geldt voor alle trends, met of zonder reeksbreuk. Elke getrokken waarde (midden en band) blijft binnen het fysieke bereik van de indicator (`bereik`, standaard 0 tot 100 voor percentages).
 
+24. **Middel of uitkomst:** een indicator die een middel meet (aandeel van een techniek, aantal gebouwde installaties) is `context`. Alleen de uitkomst die het middel moet opleveren telt (uitstoot, leveringszekerheid, woonlasten), zodat alle routes naar dat resultaat gelijk behandeld worden.
+25. **Richting "wet":** alleen als de wet de indicator of precies dezelfde grootheid noemt. Anders `consensus` met een bron die de richting zelf draagt (geen definitie of datasettitel), en anders `context`.
+26. **Meetjaren:** "10 meetjaren" in H11.22 en de standaardtrend betekent 10 metingen. Bij reeksen die minder vaak meten (zoals elke drie jaar) gelden minstens 6 metingen over minstens 15 jaar.
+27. **Band van de standaardtrend:** midden = trend, begrensd op het gemeten bereik (H11.23). Band = van "geen verandering" tot de onbegrensde trend maal 1,5, binnen het fysieke bereik. Dit vervangt de losse formuleringen in 4.3 en H11.16.
+28. **Horizon voorbij de prognose:** stopt een prognose voor 2035, dan is 2035 = prognosewaarde van het laatste jaar plus de helling van de standaardtrend, begrensd volgens punt 27, met een band die minstens even breed is als die van de prognose. Methode: `prognose+trend`.
+29. **Groepsindeling:** geen groep omvat meer dan 80% van de bevolking, en de groepen waar het thema over gaat zijn zichtbaar (bijvoorbeeld boeren bij landbouw, werkenden en niet-werkenden bij economie). Kwetsbaarheid volgt uit data (CBS-armoede per groep). Ontbreken die data, dan geldt de groep als kwetsbaar (voorzichtigheid, H9.12) en komt er een kennislacune.
+30. **Geen dubbele populatie:** binnen een subthema meet hooguit één meetellend subdoel hetzelfde kenmerk van dezelfde groep. Bevat het ene subdoel het andere (totaal en deelgroep), dan wordt één van beide `context`.
+31. **Eenduidige cijferbronnen:** een citaat dat alleen uit een getal bestaat, moet uit een bron komen die op land, jaar en eenheid is gefilterd, zodat het getal er maar één keer in staat. Het bronscript keurt een getal af dat vaker voorkomt.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer
@@ -361,4 +371,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 0.1 | 2026-03 | Werkdocument `project-plan.txt` |
 | 1.0-concept | 2026-10-30 | Doelen en thema's herzien, doelbereikscore, groepen als mensen, dekking verplicht, pakketkeuze in code, biaswaarborgen |
 | 1.1 | 2026-10-30 | Na architectuurreview: Europese schaal met politiek doel als markering, symmetrische subdoelen en checks, beide scenario's uit één model, voorzichtige schatting, overlap en incidentie, afleidingen en bronscript, gevoeligheidsanalyse, vaste lijst stromingen, meer thema's, eigenaar stelt waardekeuzes vast |
-| 1.2-concept | 2026-10-31 | Uitwerking rekenmodel (H11), waardekeuzes prijs van geld (H9.10) en laagste inkomensgroep altijd kwetsbaar (H9.11), regels voor trend, reeksbreuk en vrijheid-indicatoren; nog vast te stellen door de eigenaar |
+| 1.2-concept | 2026-10-31 | Uitwerking rekenmodel (H11.1-31), waardekeuzes H9.10-12, neveneffecten tellen altijd (H11.6 herzien na zes kadertoetsen); nog vast te stellen door de eigenaar |

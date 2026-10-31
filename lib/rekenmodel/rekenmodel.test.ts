@@ -240,13 +240,26 @@ test("effecten buiten de schaal tellen mee in keuze en verschil, de getoonde sco
 test("indicatorwaarden blijven binnen het fysieke bereik", () => {
   const k: Kader = JSON.parse(JSON.stringify(kader));
   const last = k.subthemas[0].subdoelen[1];
-  last.eenheid = "%";
+  last.eenheid = "% van de huishoudens";
   last.schaal = { p10: -20, p90: 60 };
   last.basislijn = { "2030": { waarde: 2, laag: -30, hoog: 4 }, "2035": { waarde: 2, laag: -30, hoog: 4 } };
   const d = dossier([{ id: "a", onderdeelHuidigBeleid: true, kosten: gratis }], [maatregel("a", 0)]);
   const r = berekenSubthema(k, d, opties);
   // Waarde kan niet onder 0% komen, dus de score kan niet boven (60-0)/(60+20) = 75 uitkomen.
   assert.ok(r.subdoelen.find((s) => s.id === "last")!.huidigBeleid.p90 <= 75 + 1e-9);
+});
+
+test("neveneffecten tellen ook mee als een subdoel hetzelfde uitkomstdoel als label draagt", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    // aanbod draagt label D1; een sterk negatief neveneffect op D1 moet de keuze toch kunnen tegenhouden
+    [maatregel("a", 0), maatregel("b", 1, { neveneffecten: [{ uitkomstdoel: "D1", score: -2 }, { uitkomstdoel: "D4", score: -2 }] })]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.toegevoegd, []);
 });
 
 test("gevoeligheidsanalyse draait varianten en meldt robuustheid", () => {

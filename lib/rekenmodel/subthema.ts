@@ -77,7 +77,7 @@ export function schaalScore(waarde: number, sd: Subdoel, variant: SchaalVariant 
 
 /** Houdt een indicatorwaarde binnen het fysieke bereik (H11.23). */
 export function binnenBereik(waarde: number, sd: Subdoel): number {
-  const b = sd.bereik ?? (sd.eenheid === "%" ? { min: 0, max: 100 } : null);
+  const b = sd.bereik ?? (sd.eenheid?.trim().startsWith("%") ? { min: 0, max: 100 } : null);
   return b ? Math.max(b.min, Math.min(b.max, waarde)) : waarde;
 }
 
@@ -131,7 +131,6 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const idx = new Map(ids.map((id, i) => [id, i]));
   const huidig = new Set(dossier.maatregelen.filter((m) => m.onderdeelHuidigBeleid).map((m) => m.id));
   const groepen = kader.groepsindeling.groepen;
-  const gedekteDoelen = new Set(subdoelen.flatMap((sd) => sd.uitkomstdoelen ?? []));
 
   // Samenvatten over runs: groepseffecten (mediaan), juridische strijdigheid (meerderheid, gelijk = strijdig),
   // conflicten (vereniging), overlap (hoogste factor), neveneffecten (mediaan per doel).
@@ -183,7 +182,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     }
     let som = 0;
     for (const [doel, scores] of perDoel) {
-      if (gedekteDoelen.has(doel)) continue;
+      // H11.6 (v1.2): neveneffecten tellen altijd; de scorer scoort alleen het deel dat geen subdoel al meet.
       while (scores.length < runs.length) scores.push(0);
       som += mediaan(scores);
     }

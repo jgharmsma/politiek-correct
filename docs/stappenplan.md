@@ -13,15 +13,15 @@ Per thema: subthema's, meetbare subdoelen, Europese schaal, basislijn 2030/2035,
 | Economie | loopt | task_38c5c4350e | |
 | Zorg | loopt | task_ff4fc3c387 | |
 | Onderwijs | loopt | task_71136ad463 | |
-| Jeugd en gezin | loopt | task_a12ad86397 | |
+| Jeugd en gezin | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
 | Klimaat en energie | loopt | task_2ff7da52c5 | |
 | Landbouw en natuur | loopt | task_9b1c4e546c | |
-| Mobiliteit | loopt | task_91acdb0c0f | |
-| Veiligheid | loopt | task_2f5781106e | |
-| Migratie | loopt | task_dc881a8348 | |
-| Europa en defensie | loopt | task_dfbe180c37 | |
-| Digitalisering | loopt | task_1acb8a5bb5 | |
-| Democratie | loopt | task_84e4fc37ba | |
+| Mobiliteit | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
+| Veiligheid | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
+| Migratie | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
+| Europa en defensie | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
+| Digitalisering | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
+| Democratie | wachtrij (start zodra Grok vrij is) | nieuw ID volgt | |
 
 ## Fase 2: pilot Wonen, betaalbaarheid huur
 

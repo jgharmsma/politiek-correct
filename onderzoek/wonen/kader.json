@@ -1,7 +1,7 @@
 {
   "thema": "wonen",
   "versie": 2,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-30",
   "huishoudens": {
     "aantal": 8474674,
@@ -16,7 +16,7 @@
     "dimensie": "woonsituatie",
     "peiljaar": 2024,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt (methode CBS/SCP/Nibud, vervangt niet-veel-maar-toereikend), of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep (inkomenseffect 'laag'); dat regelt het rekenmodel, niet deze indeling. Uitkomst: dak-en-thuisloos is kwetsbaar per definitie. institutioneel en overig-particulier zijn kwetsbaar omdat het armoedecijfer ontbreekt (H11.29, H9.12; KL-WON-004, KL-WON-014). Geen groep omvat meer dan 80% van de bevolking. Het grootst is eigenaar-bewoner met 63,2% (11.341.200 van 17.942.942). Particuliere verhuurders zijn in kaderversie 2 niet als eigen groep opgenomen (KL-WON-021): CBS telt eigenaren van huurwoningen, niet inwoners naar woonsituatie.",
+      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt (methode CBS/SCP/Nibud, vervangt niet-veel-maar-toereikend), of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep (inkomenseffect 'laag'); dat regelt het rekenmodel, niet deze indeling. Uitkomst: dak-en-thuisloos is kwetsbaar per definitie. institutioneel en overig-particulier zijn kwetsbaar omdat het armoedecijfer ontbreekt (H11.29, H9.12; KL-WON-004, KL-WON-014). Geen groep in de hoofdindeling omvat meer dan 80% van de bevolking. Het grootst is eigenaar-bewoner met 63,2% (11.341.200 van 17.942.942). Particuliere verhuurders staan in de extra indeling (H11.34), niet in de hoofdgroepen. Zij zijn kwetsbaar gezet omdat een armoedecijfer ontbreekt (H11.29, H9.12, KL-WON-021). Die indeling telt mee voor de harde regel en niet voor de breedte.",
       "regel": "methodiek H11.13 en H11.29",
       "bron": {
         "id": "WON-007",
@@ -26,7 +26,11 @@
     },
     "totaalPersonen": 17942942,
     "particuliereVerhuurders": {
-      "opgenomenAlsGroep": false,
+      "opgenomenAlsGroep": true,
+      "plaats": "extraIndeling",
+      "id": "particuliere-verhuurders",
+      "kwetsbaar": true,
+      "kwetsbaarOnderbouwing": "Geen CBS-armoedecijfer voor deze eigenaren. H11.29 en H9.12: ontbrekende data betekent kwetsbaar, plus kennislacune KL-WON-021. kwetsbaar=true is de voorzorgsregel, geen vastgesteld armoedeaandeel. De groep is niet per definitie zonder buffer.",
       "peilmoment": "2024-01-01",
       "aantalNatuurlijkePersonen": 375890,
       "bronAantal": {
@@ -66,7 +70,34 @@
           "vindplaats": "86288NED, tabeltoelichting, definitie Huurwoning"
         }
       ],
-      "reden": "Geen eigen groep. De telling is het aantal natuurlijke personen met huurwoningen in eigendom, niet een indeling van inwoners. De tabel zegt niet of zij in Nederland wonen en niet in welke bestaande woongroep zij vallen. Aftrekken van eigenaar-bewoner zou mensen dubbel of verkeerd indelen. BV's, NV's en corporaties zijn organisaties en dus geen groep (methodiek 5.4). Een armoedecijfer voor deze eigenaren ontbreekt. Zie KL-WON-021."
+      "reden": "Zichtbaar als extra indeling volgens H11.34 (veld extraIndeling, groep particuliere-verhuurders). Niet in de hoofdgroepen: de telling is het aantal natuurlijke personen met huurwoningen in eigendom, niet een woonsituatie die de bevolking in precies een groep snijdt. De tabel zegt niet of zij in Nederland wonen en niet in welke hoofdgroep zij vallen. Aftrekken van eigenaar-bewoner zou mensen dubbel of verkeerd indelen en de som van de hoofdindeling breken. De extra indeling telt mee voor de harde regel over kwetsbare groepen en niet voor de breedte. BV's, NV's en corporaties blijven organisaties en dus geen groep (methodiek 5.4). Een armoedecijfer ontbreekt, daarom kwetsbaar (H11.29, H9.12, KL-WON-021)."
+    },
+    "extraIndeling": {
+      "regel": "methodiek H11.34",
+      "dimensie": "eigendom van huurwoningen door natuurlijke personen",
+      "teltMeeVoorBreedte": false,
+      "teltMeeVoorHardeRegel": true,
+      "peilmoment": "2024-01-01",
+      "toelichting": "Naast de hoofdindeling (iedereen in precies een woongroep, voor de breedte) en de inkomensindeling (H11.18). Deze indeling dekt niet de hele bevolking en telt niet op bij 17.942.942. Een persoon kan in een hoofdgroep en in deze groep vallen. Scoringsruns geven particuliere-verhuurders een groepseffect. De breedte gebruikt alleen groepsindeling.groepen. 375.890 van 17.942.942 is 2,1%, onder de grens van 80% (H11.29).",
+      "groepen": [
+        {
+          "id": "particuliere-verhuurders",
+          "naam": "Natuurlijke personen met huurwoningen in eigendom",
+          "aantalPersonen": 375890,
+          "bron": {
+            "id": "WON-044",
+            "citaat": "\"EigenarenHuurwoningen_1\":375890",
+            "vindplaats": "86288NED, EigenarenVanHuurwoningen=Totaal natuurlijke personen (A069685), Perioden=2024JJ00 (1 januari 2024), kolom EigenarenHuurwoningen_1"
+          },
+          "bronDefinitie": {
+            "id": "WON-045",
+            "citaat": "Het betreft hier particuliere eigenaren.",
+            "vindplaats": "86288NED, tabeltoelichting, definitie Natuurlijke personen"
+          },
+          "kwetsbaar": true,
+          "kwetsbaarOnderbouwing": "Geen CBS-armoedecijfer voor deze eigenaren. H11.29 en H9.12: ontbrekende data betekent kwetsbaar, plus kennislacune KL-WON-021. kwetsbaar=true is de voorzorgsregel, geen vastgesteld armoedeaandeel. De groep is niet per definitie zonder buffer."
+        }
+      ]
     },
     "groepen": [
       {
@@ -214,7 +245,33 @@
     {
       "id": "betaalbaarheid-huur",
       "naam": "Betaalbaarheid huur",
-      "status": "afgekeurd",
+      "status": "concept",
+      "tellingMeetellend": {
+        "regel": "methodiek 4.1 en H11.38",
+        "meetellend": [
+          "overbelasting-lage-inkomens",
+          "overbelasting-huur-marktprijs"
+        ],
+        "nietMeetellend": [
+          {
+            "id": "overbelasting-huur-gereduceerd",
+            "reden": "context wegens overlap boven de helft van de kleinste populatie (H11.33)"
+          },
+          {
+            "id": "toegang-huurwoning",
+            "reden": "schaal null, telt niet mee (H11.22)"
+          },
+          {
+            "id": "netto-budgettaire-last",
+            "reden": "kostensubdoel, telt niet mee voor de grens van 2 tot 5 (H11.38)"
+          },
+          {
+            "id": "regulering-huurprijs",
+            "reden": "context, telt niet mee voor de grens van 2 tot 5 (H11.14 en H11.38)"
+          }
+        ],
+        "toelichting": "Zes subdoelen in de lijst. Twee tellen mee in de score. Dat ligt binnen 2 tot 5. H11.38 heft het eerdere punt over het aantal subdoelen op: het kostensubdoel en context-indicatoren tellen daarvoor niet mee. toegang-huurwoning telt niet mee omdat de schaal null is."
+      },
       "subdoelen": [
         {
           "id": "overbelasting-lage-inkomens",
@@ -293,7 +350,7 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Omvat ook eigenaren met een laag inkomen. 68,6% van de personen onder 60% van de mediaan in NL is huurder (WON-037, tenure=RENT, rskpovth=B_60, 2025). Die grens van 60% mediaan is niet het eerste inkomenskwintiel uit H11.18 (KL-WON-020). Scoringsruns mogen het groepseffect 'laag' niet gelijkstellen aan de populatie van deze indicator. Geen politiek doel voor deze indicator gevonden. H11.20: dit subdoel meet woonlasten van mensen die al een woning hebben, niet de toegang van woningzoekenden. Daarom staat D4 hier niet op. H11.6 (v1.2): dat label sluit toegang niet uit. De scorer scoort op D4 alleen het deel dat niet al via een meetellend subdoel is gemeten. toegang-huurwoning heeft geen schaal en telt niet mee, dus dat deel is nog niet via een subdoel gemeten. H11.23: de onbegrensde trend (22,8 in 2030 en 15,8 in 2035) ligt onder de laagste gemeten waarde 27,9 (2024). Het midden is 27,9. De band blijft de onbegrensde trend maal 1,5 tot geen verandering, binnen 0-100. Het midden 27,9 ligt tussen P10 (16,30) en P90 (44,76). De onderkant van de band (8,7 in 2035) ligt onder P10. H11.15: de getoonde score is begrensd, de pakketkeuze niet.",
+          "toelichting": "Omvat ook eigenaren met een laag inkomen. 68,6% van de personen onder 60% van de mediaan in NL is huurder (WON-037, tenure=RENT, rskpovth=B_60, 2025). Die grens van 60% mediaan is niet het eerste inkomenskwintiel uit H11.18 (KL-WON-020). Scoringsruns mogen het groepseffect 'laag' niet gelijkstellen aan de populatie van deze indicator. Geen politiek doel voor deze indicator gevonden. H11.20: dit subdoel meet woonlasten van mensen die al een woning hebben, niet de toegang van woningzoekenden. Daarom staat D4 hier niet op. H11.6 (v1.2): dat label sluit toegang niet uit. De scorer scoort op D4 alleen het deel dat niet al via een meetellend subdoel is gemeten. toegang-huurwoning heeft geen schaal en telt niet mee, dus dat deel is nog niet via een subdoel gemeten. H11.23: de onbegrensde trend (22,8 in 2030 en 15,8 in 2035) ligt onder de laagste gemeten waarde 27,9 (2024). Het midden is 27,9. De band blijft de onbegrensde trend maal 1,5 tot geen verandering, binnen 0-100. Het midden 27,9 ligt tussen P10 (16,30) en P90 (44,76). De onderkant van de band (8,7 in 2035) ligt onder P10. H11.15: de getoonde score is begrensd, de pakketkeuze niet. H11.33: dit subdoel blijft meetellen. De overlap met overbelasting-huur-gereduceerd is groter dan de helft van de kleinste populatie; dat subdoel is daarom context. Deze indicator blijft de verdelingsindicator (methodiek 4.1).",
           "aandeelHuurders": {
             "waarde": 68.6,
             "jaar": 2025,
@@ -390,11 +447,33 @@
               "citaat": "4.0",
               "vindplaats": "ilc_lvho02, tenure=RENT_MKT, hhcomp=TOTAL, rskpovth=TOTAL, geo=NL: 2020 = 30.1, 2021 = 4.0, 2025 = 5.5. Aandeel van de hele bevolking, niet een officiële indeling naar vrije sector."
             }
+          },
+          "overlapMetLageInkomens": {
+            "waarde": 7.6,
+            "jaar": 2025,
+            "eenheid": "% van de personen onder 60% mediaan dat in RENT_MKT valt",
+            "bron": {
+              "id": "WON-057",
+              "citaat": "7.6",
+              "vindplaats": "ilc_lvho02, unit=PC, tenure=RENT_MKT, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+            },
+            "bronPopulatieRentMkt": {
+              "id": "WON-058",
+              "citaat": "5.5",
+              "vindplaats": "ilc_lvho02, unit=PC, tenure=RENT_MKT, hhcomp=TOTAL, rskpovth=TOTAL, geo=NL, time=2025"
+            },
+            "bronPopulatieLaag": {
+              "id": "WON-055",
+              "citaat": "13.4",
+              "vindplaats": "ilc_li02, statinfo=MED_EI (Median equivalised income), unit=PC, rskpovth=B_60 (Below 60%), sex=T, age=TOTAL, geo=NL, time=2025"
+            },
+            "controle": "RENT_MKT is 5,5% van de bevolking (WON-058). Personen onder 60% van het mediane equivalente inkomen zijn 13,4% (WON-055). RENT_MKT is de kleinste populatie. Het snijvlak is 7,6% van 13,4% = 1,0184 procentpunt van de bevolking, dus 1,0184 / 5,5 = 18,5% van die kleinste populatie. Dat is minder dan de helft. H11.33 laat dit subdoel en overbelasting-lage-inkomens allebei meetellen. De 18,5% is een controle uit drie afgeronde cellen, geen door Eurostat gepubliceerd snijvlak. De uitkomst ligt ruim onder 50%."
           }
         },
         {
           "id": "overbelasting-huur-gereduceerd",
-          "rol": "doel",
+          "rol": "context",
+          "contextReden": "H11.33, niet H11.14. De richting lager-beter blijft staan voor de weergave. Het subdoel telt niet mee omdat de overlap met overbelasting-lage-inkomens groter is dan de helft van de kleinste populatie. De verdelingsindicator blijft meetellen (methodiek 4.1).",
           "omschrijving": "Huurders met een huur onder de marktprijs of zonder huur geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
           "indicator": "Housing cost overburden rate van huurders met een huur onder marktprijs of zonder huur (Eurostat tenure RENT_FR). Welk Nederlands huursegment in RENT_FR valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen.",
           "eenheid": "% van de huurders met gereduceerde huur",
@@ -480,7 +559,7 @@
               "vindplaats": "85949NED, EigenaarHuurder=Huurder van een woningcorporatie (A047047), Huishoudenskenmerken=Totaal, Woningkenmerken=Totaal, Regio=Nederland, Perioden=2024JJ00 (voorlopig), kolom Woonquote_5 (gemiddelde woonquote)"
             }
           },
-          "toelichting": "H11.20: dit subdoel meet woonlasten van huurders die al een huur onder de marktprijs of geen huur hebben, niet de toegang van woningzoekenden. D4 staat hier niet op. Het woord gereguleerd staat niet in de omschrijving: welk segment in RENT_FR valt is niet bevestigd. Reeksbreuk 2021: aandeel RENT_FR van 0,8% in 2020 naar 25,9% in 2021 (WON-039). Vijf meetjaren na de breuk, dus de standaardtrend (H11.12 en H11.16), niet de uitzondering 'geen verandering'. De onbegrensde trend vanaf 12,9 met helling -2,84 komt uit op -1,3 (2030) en -15,5 (2035). Het midden mag niet voorbij het gemeten bereik (12,9 tot 26,1). Omdat 12,9 de laagste waarde in die periode is, blijft het midden 12,9. Dat is de begrenzing van H11.16, niet de afgewezen keuze om bij vijf meetjaren toch 'geen verandering' als regel te nemen. H11.27: de onbegrensde trend maal 1,5 is -8,4 (2030) en -29,7 (2035). Het fysieke bereik zet de onderkant op 0. De trekking loopt van 0 tot 12,9, met de top op 12,9. Waarschuwing samenstelling: welk segment in RENT_FR valt is niet bevestigd. Schuiven huurwoningen tussen segmenten, dan verandert dit percentage zonder dat de woonlasten van dezelfde huishoudens veranderen. De daling van 21,9 (2023) naar 14,3 (2024) kan daar deels door komen; dat is niet vastgesteld. Van de personen onder 60% mediaan valt 61,0% in RENT_FR (WON-017, 2025). Een effect op overbelasting-lage-inkomens valt dus vaak samen met een effect op deze indicator. H11.30: de drie overbelastingsindicatoren meten hetzelfde kenmerk niet voor dezelfde groep. RENT_MKT en RENT_FR sluiten elkaar uit. De lage-inkomensindicator is een andere doorsnede (inkomen, alle woonvormen) en bevat geen van beide. Geen van de drie wordt context. De overlap van 61,0% blijft staan voor de scoringsruns.",
+          "toelichting": "H11.20: dit subdoel meet woonlasten van huurders die al een huur onder de marktprijs of geen huur hebben, niet de toegang van woningzoekenden. D4 staat hier niet op. Het woord gereguleerd staat niet in de omschrijving: welk segment in RENT_FR valt is niet bevestigd. Reeksbreuk 2021: aandeel RENT_FR van 0,8% in 2020 naar 25,9% in 2021 (WON-039). Vijf meetjaren na de breuk, dus de standaardtrend (H11.12 en H11.16), niet de uitzondering 'geen verandering'. De onbegrensde trend vanaf 12,9 met helling -2,84 komt uit op -1,3 (2030) en -15,5 (2035). Het midden mag niet voorbij het gemeten bereik (12,9 tot 26,1). Omdat 12,9 de laagste waarde in die periode is, blijft het midden 12,9. Dat is de begrenzing van H11.16, niet de afgewezen keuze om bij vijf meetjaren toch 'geen verandering' als regel te nemen. H11.27: de onbegrensde trend maal 1,5 is -8,4 (2030) en -29,7 (2035). Het fysieke bereik zet de onderkant op 0. De trekking loopt van 0 tot 12,9, met de top op 12,9. Waarschuwing samenstelling: welk segment in RENT_FR valt is niet bevestigd. Schuiven huurwoningen tussen segmenten, dan verandert dit percentage zonder dat de woonlasten van dezelfde huishoudens veranderen. De daling van 21,9 (2023) naar 14,3 (2024) kan daar deels door komen; dat is niet vastgesteld. Van de personen onder 60% mediaan valt 61,0% in RENT_FR (WON-038, 2025). Die groep is 13,4% van de bevolking (WON-055, ilc_li02, statinfo=MED_EI, rskpovth=B_60) en RENT_FR is 25,7% van de bevolking (WON-056). De lage-inkomensgroep is de kleinste. 61,0% is meer dan de helft daarvan. H11.33: dit subdoel is daarom context en telt niet mee. overbelasting-lage-inkomens blijft de verdelingsindicator. De overlap met RENT_MKT is kleiner dan de helft van de kleinste populatie, dus dat subdoel blijft meetellen. RENT_MKT en RENT_FR sluiten elkaar uit. De schaal en de basislijn blijven staan voor de weergave.",
           "overlapMetLageInkomens": {
             "waarde": 61.0,
             "jaar": 2025,
@@ -489,7 +568,21 @@
               "id": "WON-038",
               "citaat": "61.0",
               "vindplaats": "ilc_lvho02, unit=PC, tenure=RENT_FR, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-            }
+            },
+            "kleinstePopulatie": {
+              "omschrijving": "Personen onder 60% van het mediane equivalente inkomen zijn 13,4% van de bevolking. RENT_FR is 25,7% van de bevolking. De lage-inkomensgroep is kleiner. 61,0% van die groep valt in RENT_FR, meer dan de helft.",
+              "bronPopulatie": {
+                "id": "WON-055",
+                "citaat": "13.4",
+                "vindplaats": "ilc_li02, statinfo=MED_EI (Median equivalised income), unit=PC, rskpovth=B_60 (Below 60%), sex=T, age=TOTAL, geo=NL, time=2025"
+              },
+              "bronRentFr": {
+                "id": "WON-056",
+                "citaat": "25.7",
+                "vindplaats": "ilc_lvho02, unit=PC, tenure=RENT_FR, hhcomp=TOTAL, rskpovth=TOTAL, geo=NL, time=2025"
+              }
+            },
+            "regel": "H11.33: een van de twee meetellende subdoelen wordt context. Gekozen is dit subdoel, zodat de verdelingsindicator blijft meetellen (methodiek 4.1)."
           }
         },
         {
@@ -1787,8 +1880,8 @@
     },
     {
       "id": "KL-WON-021",
-      "omschrijving": "Particuliere verhuurders zijn geen eigen groep (H11.29, kaderversie 2). CBS telt op 1 januari 2024 375.890 natuurlijke personen met huurwoningen in eigendom (WON-044). Dat zijn particuliere eigenaren (WON-045), geen indeling van inwoners. De tabeltoelichting noemt huurwoningen die niet door de eigenaar worden bewoond of niet als tweede woning in gebruik zijn. Of de eigenaar in Nederland woont en in welke woongroep hij nu valt, staat er niet in. Aftrekken van eigenaar-bewoner zou de eis schenden dat iedereen in precies een groep valt. BV's, NV's en corporaties zijn organisaties en dus geen groep (methodiek 5.4). De cijfers zijn afgerond op vijftallen. Een armoedecijfer ontbreekt; bij een toekomstige splitsing geldt dan kwetsbaar als voorzorg (H11.29, H9.12). De bestaande groepen en hun som (17.942.942) zijn ongewijzigd.",
-      "benodigdeData": "CBS- of Kadasterbestand dat natuurlijke personen met huurwoningen in eigendom koppelt aan woonland en aan precies een woonsituatie uit deze indeling, zodat zij uit die groep kunnen worden gehaald zonder de som te breken, plus het aandeel onder de CBS-armoedegrens."
+      "omschrijving": "Particuliere verhuurders zijn zichtbaar als extra groep (H11.29 en H11.34, herstelronde 1). CBS telt op 1 januari 2024 375.890 natuurlijke personen met huurwoningen in eigendom (WON-044). Dat zijn particuliere eigenaren (WON-045). Zij staan niet in de hoofdindeling: de tabel zegt niet of de eigenaar in Nederland woont en niet in welke woongroep hij valt. Aftrekken van eigenaar-bewoner zou de eis schenden dat iedereen in precies een hoofdgroep valt. De extra indeling telt mee voor de harde regel en niet voor de breedte. BV's, NV's en corporaties zijn organisaties en dus geen groep (methodiek 5.4). De cijfers zijn afgerond op vijftallen. Een armoedecijfer ontbreekt. De groep is daarom kwetsbaar gezet (H11.29, H9.12). Dat is voorzorg, geen vastgesteld aandeel onder de armoedegrens. De hoofdgroepen en hun som (17.942.942) zijn ongewijzigd.",
+      "benodigdeData": "CBS- of Kadasterbestand dat natuurlijke personen met huurwoningen in eigendom koppelt aan woonland en aan precies een woonsituatie uit de hoofdindeling, plus het aandeel onder de CBS-armoedegrens. Tot die data er zijn blijft de extra indeling staan en blijft kwetsbaar true."
     }
   ]
 }

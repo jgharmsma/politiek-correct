@@ -17,6 +17,7 @@ Lees eerst, elke run:
 ## Modi
 
 **kader**: schrijf `kader.json`, `kader.md` en vul `bronnen.json`.
+- **Begin met een verkenning van het debat** (eerste sectie van `kader.md`): wat zeggen planbureaus, monitors, Kamerbrieven, adviesraden en toezichthouders over dit thema, wat zijn de kernproblemen, welke cijfers staan centraal en welke doelen heeft de politiek gesteld? Kies subthema's en indicatoren zo dat de kern van het debat gemeten wordt. Laat je niet leiden door wat makkelijk meetbaar is: is de kern niet goed meetbaar, leg dat dan vast als kennislacune en zoek een benadering.
 - 3 tot 6 subthema's met elk 2 tot 5 subdoelen, inclusief de symmetrische set uit methodiek 4.1 (verdeling, kosten, en vrijheid/regeldruk waar van toepassing).
 - Schaal: P10 en P90 van de EU-27 (Eurostat, OESO), anders de Nederlandse reeks over 25 jaar. Vul ook P25 en P75 in voor de gevoeligheidsanalyse.
 - Richting alleen als wet, parlement of brede consensus die draagt. Is de richting politiek omstreden, dan `rol: "context"`.

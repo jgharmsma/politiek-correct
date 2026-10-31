@@ -1,7 +1,7 @@
 {
   "thema": "economie",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
     "aantal": 8474674,
@@ -16,7 +16,7 @@
     "dimensie": "arbeidspositie",
     "peiljaar": 2025,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Voor deze arbeidspositie-indeling is het armoedeaandeel per groep niet geopend. kwetsbaar=false is daar een keuze bij ontbrekende data, geen bevinding dat de groep niet kwetsbaar is (KL-ECO-004).",
+      "omschrijving": "Methodiek H11.13 en H11.29: een groep is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. De EBB-groepen vallen niet samen met de sociaaleconomische categorieën van 86127NED. De geopende aandelen (2024) liggen allemaal onder 50 procent: werknemer 1,7, zelfstandige 3,9, werkloosheidsuitkering 9,5, sociale voorziening 21,6, arbeidsongeschikt 5,4, pensioen 1,4, student 3,0, 0 tot 15 jaar 2,9, 75 tot 85 jaar 1,4, 85 of ouder 1,5. Daarom blijft kwetsbaar false, met de afbakeningslacune KL-ECO-004. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep.",
       "regel": "methodiek H11.13",
       "bron": {
         "id": "ECO-022",
@@ -36,7 +36,12 @@
           "vindplaats": "85264NED, Geslacht=Totaal (T001038), Leeftijd=15 tot 75 jaar (52052), Onderwijsniveau=Totaal (T001143), Perioden=2025JJ00, kolom Werknemer_4. Eenheid x 1 000 (ECO-013). Jaar 2025, exclusief institutionele bevolking."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens voor deze groep is niet geopend. kwetsbaar=false is een keuze bij ontbrekende data (KL-ECO-004)."
+        "kwetsbaarOnderbouwing": "Dichtstbijzijnde meting 86127NED, 2024: SEC werknemer 1,7 procent onder de CBS-armoedegrens (PersonenArmRelatief_22). Dat is niet de EBB-groep van 8.290 duizend (SEC telt 7.097 duizend). 1,7 procent ligt onder 50 procent. Het verschil in afbakening staat in KL-ECO-004.",
+        "armoede": {
+          "id": "ECO-040",
+          "citaat": "\"PersonenArmRelatief_22\":1.7",
+          "vindplaats": "86127NED, 2024JJ00, Geslacht T001038, Leeftijd 10000 (totaal), kenmerk 2017551 (SEC werknemer), kolom PersonenArmRelatief_22."
+        }
       },
       {
         "id": "zelfstandigen",
@@ -48,7 +53,12 @@
           "vindplaats": "85264NED, zelfde filter als werknemers, kolom Zelfstandige_7 (x 1 000). Onderverdeling in dezelfde rij: zzp 1200, met personeel 318, meewerkend gezinslid 25. 1200+318+25=1543, dus meewerkenden zitten in deze groep en niet apart."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Aandeel onder de CBS-armoedegrens voor deze groep is niet geopend. kwetsbaar=false is een keuze bij ontbrekende data (KL-ECO-004)."
+        "kwetsbaarOnderbouwing": "SEC zelfstandige, 2024: 3,9 procent onder de CBS-armoedegrens. Onder 50 procent. Niet identiek aan de EBB-groep zelfstandigen inclusief meewerkenden (KL-ECO-004).",
+        "armoede": {
+          "id": "ECO-041",
+          "citaat": "\"PersonenArmRelatief_22\":3.9",
+          "vindplaats": "86127NED, 2024JJ00, Leeftijd totaal, kenmerk 2016951 (SEC zelfstandige)."
+        }
       },
       {
         "id": "werklozen",
@@ -60,7 +70,12 @@
           "vindplaats": "85264NED, zelfde filter, kolom WerklozeBeroepsbevolking_20 (x 1 000)"
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer: een werkloze kan vermogen of een partnerinkomen hebben. Het aandeel onder de CBS-armoedegrens van deze EBB-groep is niet geopend. kwetsbaar=false is een keuze bij ontbrekende data (KL-ECO-004)."
+        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. De EBB telt 396 duizend werklozen. 86127NED telt 73,3 duizend ontvangers van een werkloosheidsuitkering, met 9,5 procent onder de armoedegrens. Dat is een andere, kleinere groep, en 9,5 procent ligt onder 50 procent. Een percentage van precies de EBB-werklozen is niet geopend (KL-ECO-004).",
+        "armoede": {
+          "id": "ECO-042",
+          "citaat": "\"PersonenArmRelatief_22\":9.5",
+          "vindplaats": "86127NED, 2024JJ00, Leeftijd totaal, kenmerk 2017200 (SEC ontvanger werkloosheidsuitkering)."
+        }
       },
       {
         "id": "niet-beroepsbevolking",
@@ -72,7 +87,29 @@
           "vindplaats": "85264NED, zelfde filter, kolom NietBeroepsbevolking_22 (x 1 000). Samen met werknemers, zelfstandigen en werklozen: 8290+1543+396+3197=13426, gelijk aan BeroepsEnNietBeroepsbevolking_1."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "De groep mengt studenten, mensen met een uitkering en anderen. Het armoedeaandeel is niet geopend. kwetsbaar=false is een keuze bij ontbrekende data (KL-ECO-004)."
+        "kwetsbaarOnderbouwing": "De groep mengt studenten, mensen met een uitkering, arbeidsongeschikten en gepensioneerden van 65 tot 75 jaar. Geopende aandelen 2024, allemaal onder 50 procent: student 3,0, sociale voorziening 21,6, arbeidsongeschikt 5,4, pensioenontvanger 1,4. De EBB-groep is niet één SEC-categorie (KL-ECO-004, KL-ECO-015).",
+        "armoedeBronnen": [
+          {
+            "id": "ECO-046",
+            "citaat": "\"PersonenArmRelatief_22\":3.0",
+            "vindplaats": "86127NED, 2024JJ00, kenmerk 2017570 (SEC schoolkind of student), Leeftijd totaal."
+          },
+          {
+            "id": "ECO-043",
+            "citaat": "\"PersonenArmRelatief_22\":21.6",
+            "vindplaats": "86127NED, 2024JJ00, kenmerk 2017201 (SEC ontvanger sociale voorziening), Leeftijd totaal. Hoogste geopende aandeel."
+          },
+          {
+            "id": "ECO-044",
+            "citaat": "\"PersonenArmRelatief_22\":5.4",
+            "vindplaats": "86127NED, 2024JJ00, kenmerk 2017350 (SEC arbeidsongeschikte), Leeftijd totaal."
+          },
+          {
+            "id": "ECO-045",
+            "citaat": "\"PersonenArmRelatief_22\":1.4",
+            "vindplaats": "86127NED, 2024JJ00, kenmerk 2017554 (SEC pensioenontvanger), Leeftijd totaal."
+          }
+        ]
       },
       {
         "id": "kinderen-0-14",
@@ -84,7 +121,12 @@
           "vindplaats": "7461bev, Geslacht=Totaal (T001038), BurgerlijkeStaat=Totaal (T001019), Perioden=2026JJ00, leeftijd 0 jaar (10010) = 166395. Groep is de som van de enkelvoudige leeftijden 0 tot en met 14 jaar op 1 januari 2026 = 2.683.698. Controle in kader.md."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. Kinderarmoede hoort bij het thema jeugd en gezin. Het aandeel onder de CBS-armoedegrens van precies 0-14 jaar is hier niet geopend (KL-ECO-004)."
+        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. Dichtstbijzijnde leeftijd in 86127NED is 0 tot 15 jaar: 2,9 procent (2024). Deze groep is 0 tot en met 14 jaar op 1 januari 2026. 2,9 procent ligt onder 50 procent. Jaargrens en peildatum wijken af (KL-ECO-004).",
+        "armoede": {
+          "id": "ECO-047",
+          "citaat": "\"PersonenArmRelatief_22\":2.9",
+          "vindplaats": "86127NED, 2024JJ00, Leeftijd 10680 (0 tot 15 jaar), kenmerk T009002 (totaal personen)."
+        }
       },
       {
         "id": "vijfenzeventig-plus",
@@ -96,7 +138,19 @@
           "vindplaats": "7461bev, zelfde filter, leeftijd 75 jaar (17500) = 171614. Groep is de som van de enkelvoudige leeftijden 75 tot en met 104 jaar plus 105 jaar of ouder (100 personen) = 1.815.067 op 1 januari 2026."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. AOW-armoede hoort bij bestaanszekerheid. Het aandeel onder de CBS-armoedegrens van precies 75-plus is hier niet geopend (KL-ECO-004)."
+        "kwetsbaarOnderbouwing": "Niet per definitie zonder buffer. 75 tot 85 jaar: 1,4 procent. 85 jaar of ouder: 1,5 procent (2024). Beide onder 50 procent, dus ook de samengevoegde groep 75-plus.",
+        "armoedeBronnen": [
+          {
+            "id": "ECO-048",
+            "citaat": "\"PersonenArmRelatief_22\":1.4",
+            "vindplaats": "86127NED, 2024JJ00, Leeftijd 53975 (75 tot 85 jaar), kenmerk T009002."
+          },
+          {
+            "id": "ECO-049",
+            "citaat": "\"PersonenArmRelatief_22\":1.5",
+            "vindplaats": "86127NED, 2024JJ00, Leeftijd 21800 (85 jaar of ouder), kenmerk T009002."
+          }
+        ]
       },
       {
         "id": "rest-15-74",
@@ -108,7 +162,7 @@
           "vindplaats": "Rest, berekend: bevolking 1 januari 2026 (85496NED, TotaleBevolking_1 = 18130208) min kinderen 0-14 (2.683.698) min 75-plus (1.815.067) min EBB 15 tot 75 jaar 2025 (13.426.000) = 205.443. Dat is gelijk aan de bevolking 15-74 jaar (13.631.443) min het EBB-totaal. Geen eigen sociale groep (KL-ECO-005)."
         },
         "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Het criterium H11.13 is niet toetsbaar. De rest is een rekenverschil, geen vastgestelde groep mensen. kwetsbaar=false is een keuze bij ontbrekende data (KL-ECO-004, KL-ECO-005)."
+        "kwetsbaarOnderbouwing": "Rekenverschil, geen sociale groep. Geen armoedecijfer. De restpost is geen groep om als kwetsbaar te beschermen. kwetsbaar blijft false. In de scoringsfase hoort hier geen inhoudelijk groepseffect (KL-ECO-005)."
       }
     ],
     "inkomensindeling": {
@@ -184,7 +238,7 @@
     {
       "id": "arbeidsmarkt-flexwerk",
       "naam": "Arbeidsmarkt en flexwerk",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "werkgelegenheid-20-64",
@@ -217,13 +271,13 @@
                 "vindplaats": "Tabel 1, rij NL. Kolommen: verschil met EU-gemiddelde 2024, verschil met EU-doel 78%, verschil met het nationale doel 2030, verschil tussen nationaal doel en EU-doel. Het derde getal +1,0 betekent dat de graad in 2024 1,0 procentpunt boven het nationale doel lag. Het doelpercentage zelf staat niet in de tabel."
               }
             ],
-            "toelichting": "De 78% is een EU-kerndoel voor de Unie als geheel, niet een Nederlandse wettelijke norm. Daarom blijft politiekDoel leeg (KL-ECO-001). De richting hoger is beter volgt uit dat kerndoel."
+            "toelichting": "De 78% is een EU-kerndoel voor de Unie als geheel, niet een Nederlandse wettelijke norm. De richting hoger is beter volgt uit dat kerndoel (consensus, niet wet: de wet noemt deze indicator niet, H11.25). Het nationale doel 82,5% is een markering, afgeleid uit tabel 1 (KL-ECO-001)."
           },
           "huidig": {
             "waarde": 83.4,
             "jaar": 2025,
             "bron": {
-              "id": "ECO-001",
+              "id": "ECO-030",
               "citaat": "83.4",
               "vindplaats": "lfsi_emp_a, indic_em=EMP_LFS, sex=T, age=Y20-64, unit=PC_POP, geo=NL, time=2025. Geen statusvlag."
             }
@@ -234,24 +288,39 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ECO-001",
+              "id": "ECO-023",
               "citaat": "Employment and labour force by sex and age - annual data",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, lineaire interpolatie (positie = (n-1) x p). Landen in kader.md. ES en FR hebben vlag d (definition differs) en zijn meegenomen."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, time=2025, lineaire interpolatie (positie = (n-1) x p). Landen in kader.md. ES en FR hebben vlag d en zijn meegenomen."
             }
           },
           "schaalAlternatief": {
             "p25": 74.9,
             "p75": 81.1
           },
-          "politiekDoel": null,
+          "politiekDoel": {
+            "waarde": 82.5,
+            "soort": "kabinet",
+            "bron": {
+              "id": "ECO-004",
+              "citaat": "NL 7.7 5.5 1.0 4.5",
+              "vindplaats": "Tabel 1, rij NL. Kolommen: verschil met het EU-gemiddelde 2024 (7,7), verschil met het EU-doel van 78% (5,5), verschil met het nationale doel 2030 (1,0), verschil tussen nationaal doel en EU-doel (4,5). Afleiding: 78 + 5,5 = 83,5 en 83,5 - 1,0 = 82,5. Ook 78 + 4,5 = 82,5. Het getal 82,5 staat niet letterlijk in de tabel."
+            },
+            "aanvullend": [
+              {
+                "id": "ECO-004",
+                "citaat": "National employment rate targets set by Member States for 2030",
+                "vindplaats": "Figuur 3, bijschrift. Het rapport noemt het een nationaal doel van de lidstaat, niet een Nederlandse wet die 82,5 procent noemt."
+              }
+            ]
+          },
           "basislijn": {
             "2030": {
-              "waarde": 86.61,
+              "waarde": 83.5,
               "laag": 83.4,
               "hoog": 88.21
             },
             "2035": {
-              "waarde": 89.81,
+              "waarde": 83.5,
               "laag": 83.4,
               "hoog": 93.02
             },
@@ -259,10 +328,12 @@
             "bron": {
               "id": "ECO-001",
               "citaat": "77.9",
-              "vindplaats": "Reeks NL 2016-2025: 77.9, 78.9, 80.0, 81.0, 80.8, 81.7, 82.9, 83.5, 83.5, 83.4. Geen statusvlag b. OLS-helling 0,641212 procentpunt per jaar. Start op 83,4 (2025). Band: geen verandering tot helling x 1,5. Geen planbureauprognose tot 2030 of 2035 geopend in deze run (KL-ECO-012)."
+              "vindplaats": "Reeks NL 2016-2025: 77.9, 78.9, 80.0, 81.0, 80.8, 81.7, 82.9, 83.5, 83.5, 83.4. Geen statusvlag b. OLS-helling 0,641212 procentpunt per jaar. Start op 83,4 (2025). Onbegrensde trend 86,61 (2030) en 89,81 (2035). H11.23: midden begrensd op de hoogste gemeten waarde 83,5. H11.27: band van geen verandering (83,4) tot helling x 1,5 (88,21 en 93,02). Geen planbureau-prognose van deze graad geopend (KL-ECO-012)."
             }
           },
-          "uitkomstdoelen": ["D1", "D4"],
+          "uitkomstdoelen": [
+            "D1"
+          ],
           "controlereeks": {
             "omschrijving": "CBS nettoarbeidsparticipatie, 15 tot 75 jaar, 2025. Geen subdoel: andere leeftijd dan 20-64.",
             "waarde": 73.2,
@@ -281,7 +352,28 @@
               "vindplaats": "85264NED TableInfos, Description. Voorafgaande zin: de cijfers over 2021 zijn niet zonder meer vergelijkbaar met de cijfers tot en met 2020 door een wijziging van de EBB. De kerncijfers over 2013-2020 zijn herberekend. Bij detaillering naar baan- en persoonskenmerken kunnen verschillen blijven."
             }
           },
-          "toelichting": "NL 2025 (83,4) ligt boven P90 (82,24). De basislijn ligt daar verder boven. De getoonde score is dan 100. H11.15: de pakketkeuze rekent onbegrensd door. Eurostat zet op deze NL-reeks geen breukvlag. CBS heeft de kerncijfers herberekend. Daarom is de reeks niet ingekort. De onderwijsreeks heeft wel een breukvlag en is wel ingekort."
+          "toelichting": "NL 2025 (83,4) ligt boven P90 (82,24). H11.23 begrenst het midden op 83,5, de hoogste waarde in 2016-2025. De band is geen verandering tot de onbegrensde trend maal 1,5 (H11.27). De getoonde score van de meting en van het begrensde midden is 100. H11.15 houdt de pakketkeuze onbegrensd. Uitkomstdoel alleen D1: de totale graad meet niet gelijke kansen (H11.20). D4 blijft op de laagopgeleide graad. Definitie-asymmetrie: de graad telt personen, niet uren. 4.782 van 9.833 duizend werkzamen werken in deeltijd (ECO-012). Een urenmaat zou Nederland lager plaatsen. H11.30: laagopgeleiden zijn een deelgroep. De noemers verschillen (alle 20-64-jarigen tegen alleen ISCED 0-2). Beide blijven meetellen, omdat anders of het doel of de verplichte verdeling wegvalt. De overlap staat in KL-ECO-016. Eurostat zet op deze NL-reeks geen breukvlag. CBS heeft de kerncijfers herberekend. Daarom is de reeks niet ingekort.",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "deeltijd": {
+            "omschrijving": "De werkgelegenheidsgraad telt personen, niet uren. Deeltijd in de CBS-EBB, 15 tot 75 jaar, 2025.",
+            "deeltijdX1000": 4782,
+            "werkzaamX1000": 9833,
+            "bronnen": [
+              {
+                "id": "ECO-012",
+                "citaat": "\"Deeltijd_12\":4782",
+                "vindplaats": "85264NED, 2025JJ00, 15 tot 75 jaar, totaal geslacht en onderwijsniveau, kolom Deeltijd_12 (x 1 000)."
+              },
+              {
+                "id": "ECO-012",
+                "citaat": "\"WerkzameBeroepsbevolking_3\":9833",
+                "vindplaats": "Zelfde filter, kolom WerkzameBeroepsbevolking_3 (x 1 000). 4782 / 9833 = 48,6 procent van de werkzame beroepsbevolking werkt in deeltijd."
+              }
+            ]
+          }
         },
         {
           "id": "werkgelegenheid-laagopgeleid",
@@ -303,7 +395,7 @@
             "waarde": 68.5,
             "jaar": 2025,
             "bron": {
-              "id": "ECO-005",
+              "id": "ECO-031",
               "citaat": "68.5",
               "vindplaats": "lfsa_ergaed, unit=PC, sex=T, age=Y20-64, isced11=ED0-2, geo=NL, time=2025. Geen statusvlag op 2025."
             }
@@ -314,9 +406,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ECO-005",
+              "id": "ECO-024",
               "citaat": "Employment rates by educational attainment level",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025. Landen in kader.md. ES en FR hebben vlag d en zijn meegenomen."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, time=2025. Landen in kader.md. ES en FR hebben vlag d en zijn meegenomen."
             }
           },
           "schaalAlternatief": {
@@ -328,26 +420,29 @@
             "2030": {
               "waarde": 69.7,
               "laag": 68.5,
-              "hoog": 70.75
+              "hoog": 71.88
             },
             "2035": {
               "waarde": 69.7,
               "laag": 68.5,
-              "hoog": 73.0
+              "hoog": 75.25
             },
             "methode": "standaardtrend",
             "reeksbreuk": {
               "jaar": 2021,
               "meetjarenNaBreuk": 5,
-              "regel": "methodiek H11.12 en H11.16"
+              "regel": "methodiek H11.12, H11.16 en H11.27"
             },
             "bron": {
               "id": "ECO-005",
               "citaat": "66.7",
-              "vindplaats": "Reeks NL 2021-2025: 66.7, 68.1, 69.7, 69.0, 68.5. Statusvlag b op 2019 en op 2021. Laatste breuk is 2021, dus vijf meetjaren. OLS-helling +0,45 per jaar. Onbegrensde trend 2030 = 70,75 en 2035 = 73,0. Gemeten bereik 66,7 tot 69,7. Het midden stopt op 69,7. Band = onbegrensde trend tot geen verandering (68,5)."
+              "vindplaats": "Reeks NL 2021-2025: 66.7, 68.1, 69.7, 69.0, 68.5. Statusvlag b op 2019 en op 2021. Laatste breuk is 2021, dus vijf meetjaren. OLS-helling +0,45 per jaar. Onbegrensde trend 70,75 (2030) en 73,0 (2035). Gemeten bereik 66,7 tot 69,7. Het midden stopt op 69,7 (H11.23). H11.27 vervangt de band uit H11.16: geen verandering (68,5) tot onbegrensde trend maal 1,5, dus 71,88 (68,5 + 5 x 0,45 x 1,5 = 71,875, afgerond) en 75,25."
             }
           },
-          "uitkomstdoelen": ["D1", "D4"],
+          "uitkomstdoelen": [
+            "D1",
+            "D4"
+          ],
           "reeksbreukToelichting": {
             "bron": {
               "id": "ECO-014",
@@ -355,7 +450,11 @@
               "vindplaats": "85264NED TableInfos, Description. Dit past bij de Eurostat-vlag b op de onderwijsreeks in 2021, terwijl de totale werkgelegenheidsgraad geen vlag b heeft."
             }
           },
-          "toelichting": "Waarschuwing samenstelling: als meer mensen een diploma boven ISCED 0-2 halen, verandert de groep die overblijft. De graad kan dan stijgen of dalen zonder dat de kans op werk van dezelfde personen verandert (KL-ECO-010). NL 2025 (68,5) ligt onder P90 (69,66). Het begrensde midden 69,7 ligt er net boven. De getoonde score loopt dan tegen 100 aan. H11.15 houdt de pakketkeuze onbegrensd. Overlap: een effect op de totale werkgelegenheidsgraad valt deels samen met een effect op deze groep, omdat ISCED 0-2 een deel van de 20-64-jarigen is."
+          "toelichting": "Waarschuwing samenstelling: als meer mensen een diploma boven ISCED 0-2 halen, verandert de groep die overblijft. De graad kan dan stijgen of dalen zonder dat de kans op werk van dezelfde personen verandert (KL-ECO-010). NL 2025 (68,5) ligt onder P90 (69,66). Het begrensde midden 69,7 ligt er net boven. De getoonde score loopt dan tegen 100 aan. H11.15 houdt de pakketkeuze onbegrensd. H11.30: ISCED 0-2 is een deel van de 20-64-jarigen, maar de indicator deelt door een andere bevolking. Het subdoel blijft de scorende verdeling (methodiek 4.1). Een effect dat alleen deze groep raakt, telt in de scoring niet nog eens volledig mee op de totaalgraad (KL-ECO-016). D1 en D4: de graad meet of mensen met een laag onderwijsniveau werk hebben. Dat is toegang tot werk voor die achtergrond (H11.20).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "aandeel-tijdelijk",
@@ -373,9 +472,9 @@
             "waarde": 22.3,
             "jaar": 2025,
             "bron": {
-              "id": "ECO-006",
+              "id": "ECO-032",
               "citaat": "22.3",
-              "vindplaats": "lfsi_pt_a, wstatus=EMP_TEMP, sex=T, age=Y20-64, unit=PC_SAL, geo=NL, time=2025"
+              "vindplaats": "lfsi_pt_a, wstatus=EMP_TEMP, sex=T, age=Y20-64, unit=PC_SAL, geo=NL, time=2025."
             }
           },
           "schaal": {
@@ -384,9 +483,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ECO-006",
+              "id": "ECO-025",
               "citaat": "Employed persons with temporary contract",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, unit PC_SAL (Percentage of employees). Landen in kader.md. ES en FR hebben vlag d en zijn meegenomen. De schaal wordt getoond. Het subdoel telt niet mee."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025, unit PC_SAL. Landen in kader.md. ES en FR hebben vlag d en zijn meegenomen. De schaal wordt getoond. Het subdoel telt niet mee."
             }
           },
           "schaalAlternatief": {
@@ -396,20 +495,20 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 20.08,
+              "waarde": 22.3,
               "laag": 18.97,
               "hoog": 22.3
             },
             "2035": {
-              "waarde": 17.86,
+              "waarde": 22.3,
               "laag": 15.65,
               "hoog": 22.3
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "ECO-006",
-              "citaat": "25.8",
-              "vindplaats": "Reeks NL 2016-2025: 25.8, 26.5, 25.8, 24.6, 22.7, 23.0, 23.7, 23.4, 22.6, 22.3. Geen statusvlag b. OLS-helling -0,443636 procentpunt per jaar. Alleen ter informatie: context telt niet mee in de score."
+              "citaat": "\"0\":25.8",
+              "vindplaats": "Reeks NL 2016-2025: 25.8, 26.5, 25.8, 24.6, 22.7, 23.0, 23.7, 23.4, 22.6, 22.3. Geen statusvlag b. OLS-helling -0,443636 procentpunt per jaar. Laagste gemeten waarde is 22,3 (2025). H11.23: midden 22,3 in 2030 en 2035. H11.27: band van helling x 1,5 (18,97 en 15,65) tot geen verandering (22,3). Alleen ter informatie: context telt niet mee. Het citaat wijst de cel 2016 aan, omdat 25,8 ook in 2018 staat."
             }
           },
           "uitkomstdoelen": [],
@@ -427,7 +526,11 @@
               "vindplaats": "85264NED, zelfde filter, kolom WerknemerMetFlexibeleArbeidsrelatie_6 (x 1 000). Noemer Werknemer_4 = 8290."
             }
           },
-          "toelichting": "NL 2025 (22,3) is de hoogste waarde van de EU-27 en ligt boven P90 (14,84). CBS-flex is 32,4% van de werknemers van 15 tot 75 jaar. Dat is een andere definitie en een andere leeftijd. Niet als hetzelfde feit gebruiken (KL-ECO-011)."
+          "toelichting": "NL 2025 (22,3) is de hoogste waarde van de EU-27 en ligt boven P90 (14,84). Context op twee gronden: de richting is omstreden (H11.14) en een contractvorm is een middel, geen uitkomst (H11.24). CBS-flex is 32,4% van de werknemers van 15 tot 75 jaar. Dat is een andere definitie en een andere leeftijd (KL-ECO-011).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "netto-budgettaire-last",
@@ -452,15 +555,19 @@
             "bron": null,
             "toelichting": "Geen indicatorreeks. Het formaat kent alleen prognose en standaardtrend. De waarde vult het rekenmodel in. H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar. Telt alleen mee in de pakketkeuze (KL-ECO-009)."
           },
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (ECO-018). D1 en D8 op dit subdoel tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten."
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (ECO-018). D1 en D8 op dit subdoel tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten.",
+          "bereik": null
         }
       ]
     },
     {
       "id": "belastingstelsel-lastendruk",
       "naam": "Belastingstelsel en lastendruk",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "werkenden-armoederisico",
@@ -481,6 +588,11 @@
                 "id": "ECO-008",
                 "citaat": "defined as 60% of the national median equivalised disposable income after social transfers",
                 "vindplaats": "Living conditions in Europe - poverty and social exclusion, definitie People at risk of poverty"
+              },
+              {
+                "id": "ECO-036",
+                "citaat": "For all countries, the reference period for income variables in EU-SILC is the previous calendar year.",
+                "vindplaats": "EU-SILC metadata ilc_sieusilc, income reference period. De waarde met tijd=2025 gaat over het inkomen van 2024."
               }
             ],
             "toelichting": "Het EU-doel van 15 miljoen gaat over armoede of sociale uitsluiting in de hele bevolking, niet over een percentage werkenden. Daarom blijft politiekDoel leeg. De richting lager is beter volgt uit dat doel. De hoogte van de belastingdruk zelf is context, niet dit subdoel."
@@ -489,9 +601,9 @@
             "waarde": 5.3,
             "jaar": 2025,
             "bron": {
-              "id": "ECO-007",
+              "id": "ECO-033",
               "citaat": "5.3",
-              "vindplaats": "sdg_01_41, wstatus=EMP, sex=T, age=Y_GE18, unit=PC, geo=NL, time=2025. Geen statusvlag."
+              "vindplaats": "sdg_01_41, wstatus=EMP, sex=T, age=Y_GE18, unit=PC, geo=NL, time=2025. Geen statusvlag. Het inkomensjaar is het kalenderjaar voor het enquêtejaar (ECO-036)."
             }
           },
           "schaal": {
@@ -500,9 +612,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ECO-007",
+              "id": "ECO-026",
               "citaat": "In work at-risk-of-poverty rate",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, 2025. Landen in kader.md. SK en LU hebben vlag b, LT heeft vlag p. Ze zijn meegenomen."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, time=2025. Landen in kader.md. SK en LU hebben vlag b, LT heeft vlag p. Ze zijn meegenomen."
             }
           },
           "schaalAlternatief": {
@@ -517,19 +629,105 @@
               "hoog": 5.3
             },
             "2035": {
-              "waarde": 4.15,
+              "waarde": 4.7,
               "laag": 3.58,
               "hoog": 5.3
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "ECO-007",
-              "citaat": "5.6",
-              "vindplaats": "Reeks NL 2016-2025: 5.6 (vlag b), 6.1, 6.1, 5.5, 5.6, 5.2, 5.0, 5.2, 4.7, 5.3. De vlag b staat op 2016, het eerste jaar van het venster van 10 jaar. Daarna geen breukvlag. OLS-helling -0,114545 procentpunt per jaar. Band: geen verandering tot helling x 1,5. Geen planbureauprognose geopend (KL-ECO-012)."
+              "citaat": "\"1\":5.6",
+              "vindplaats": "Reeks NL 2016-2025: 5.6 (vlag b), 6.1, 6.1, 5.5, 5.6, 5.2, 5.0, 5.2, 4.7, 5.3. De vlag b staat op 2016, het eerste jaar van het venster. Daarna geen breukvlag. OLS-helling -0,114545 procentpunt per jaar. Laagste gemeten waarde 4,7 (2024). Onbegrensd 4,73 (2030) en 4,15 (2035). H11.23: midden 2030 blijft 4,73 (boven 4,7); midden 2035 is 4,7. H11.27: band van helling x 1,5 (4,44 en 3,58) tot geen verandering (5,3). Het citaat wijst index 1 (2016) aan. De bron-URL begint in 2015 (5,0). 5,6 staat ook in 2020. Geen planbureauprognose van deze indicator (KL-ECO-012)."
             }
           },
-          "uitkomstdoelen": ["D1", "D4"],
-          "toelichting": "De grens van 60% van de mediaan is niet het eerste kwintiel uit H11.18. De indicator beweegt ook door lonen, uren en huishoudsamenstelling, niet alleen door belastingen en toeslagen. Een verschuiving tussen voltijd en deeltijd kan het percentage veranderen zonder dat het belastingtarief verandert. NL 2025 (5,3) ligt tussen P10 (4,82) en P25 (6,20). Het midden 2030 (4,73) en 2035 (4,15) ligt onder P10. De getoonde score loopt tegen 100 aan. H11.15 houdt de pakketkeuze onbegrensd."
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "toelichting": "De grens van 60% van de mediaan is niet het eerste kwintiel uit H11.18. De indicator beweegt ook door lonen, uren en huishoudsamenstelling. Uitkomstdoel alleen D1. Het armoederisico van mensen die al werken meet geen toegang tot werk (H11.20). Mensen buiten het werk staan in niet-werkenden-armoederisico (H11.21). EU-SILC 2025 meet het inkomen van 2024 (ECO-036). NL 2025 (5,3) ligt tussen P10 (4,82) en P25 (6,20). Het midden 2030 (4,73) en het begrensde midden 2035 (4,7) liggen onder P10. De getoonde score loopt tegen 100 aan. H11.15 houdt de pakketkeuze onbegrensd. De richting lager is beter volgt indirect uit het EU-doel voor de hele bevolking, niet uit een doel dat dit percentage noemt.",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "id": "niet-werkenden-armoederisico",
+          "rol": "doel",
+          "omschrijving": "Mensen van 18 jaar of ouder die niet werken hebben een besteedbaar inkomen boven de armoedegrens",
+          "indicator": "Aandeel niet-werkenden van 18 jaar of ouder met een gestandaardiseerd besteedbaar inkomen onder 60% van de nationale mediaan (Eurostat ilc_li04, meest frequente activiteit NEMP, drempel B_60, mediaan)",
+          "eenheid": "% van de niet-werkenden van 18 jaar of ouder",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "ECO-003",
+              "citaat": "At least 15.00 million fewer people at risk of poverty or social exclusion by 2030",
+              "vindplaats": "Webpagina European Pillar of Social Rights Action Plan, blok Reducing poverty"
+            },
+            "aanvullend": [
+              {
+                "id": "ECO-008",
+                "citaat": "defined as 60% of the national median equivalised disposable income after social transfers",
+                "vindplaats": "Living conditions in Europe - poverty and social exclusion, definitie People at risk of poverty"
+              },
+              {
+                "id": "ECO-036",
+                "citaat": "For all countries, the reference period for income variables in EU-SILC is the previous calendar year.",
+                "vindplaats": "EU-SILC metadata. Tijd=2025 gaat over inkomen 2024."
+              }
+            ],
+            "toelichting": "Het EU-doel gaat over armoede of sociale uitsluiting in de hele bevolking, niet over dit percentage niet-werkenden. De richting lager is beter is daarmee indirect, net als bij het armoederisico van werkenden. Het is geen wet (H11.25). politiekDoel blijft leeg."
+          },
+          "huidig": {
+            "waarde": 26.3,
+            "jaar": 2025,
+            "bron": {
+              "id": "ECO-035",
+              "citaat": "26.3",
+              "vindplaats": "ilc_li04, statinfo=MED_EI, wstatus=NEMP, rskpovth=B_60, sex=T, age=Y_GE18, unit=PC, geo=NL, time=2025. Geen statusvlag op 2025."
+            }
+          },
+          "schaal": {
+            "p10": 17.12,
+            "p90": 36.62,
+            "basis": "eu27",
+            "jaar": 2025,
+            "bron": {
+              "id": "ECO-029",
+              "citaat": "At-risk-of-poverty rate by poverty threshold and most frequent activity in the previous year - EU-SILC and ECHP surveys",
+              "vindplaats": "P10/P25/P75/P90 over de 27 lidstaten, time=2025. NO, AL, TR en RS staan in de API en zijn niet meegenomen. SK en LU vlag b, LT vlag p. Landen in kader.md."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 21.4,
+            "p75": 28.95
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 28.4,
+              "laag": 26.3,
+              "hoog": 29.65
+            },
+            "2035": {
+              "waarde": 28.4,
+              "laag": 26.3,
+              "hoog": 32.99
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "ECO-028",
+              "citaat": "20.5",
+              "vindplaats": "Reeks NL 2016-2025: 20.5 (vlag b), 21.8, 22.6, 23.4, 23.3, 26.9, 28.4, 23.3, 21.7, 26.3. Vlag b alleen op 2016, het eerste jaar van het venster. OLS-helling +0,446061 procentpunt per jaar. Gemeten bereik 20,5 tot 28,4. Onbegrensd 28,53 (2030) en 30,76 (2035). H11.23: midden 28,4 in beide jaren. H11.27: band van geen verandering (26,3) tot helling x 1,5: 29,65 (26,3 + 5 x 0,446061 x 1,5 = 29,645) en 32,99 (32,991)."
+            }
+          },
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "toelichting": "H11.21: het armoederisico van werkenden meet alleen mensen die al werken. Dit subdoel meet mensen van 18 jaar of ouder wier meest frequente activiteit geen werk was (NEMP: werkloos, gepensioneerd of anders inactief). Het is geen deelverzameling van de werkenden, en de werkenden zijn geen deel van NEMP (H11.30). Uitkomstdoel alleen D1. Het percentage meet het inkomen van wie buiten het werk staat, niet de toegang tot werk zelf (H11.20). D4 blijft daardoor als neveneffect meetellen (H11.6). De participatiegraad is niet als tweede score gebruikt: het EU-doel van 78% noemt de werkgelegenheidsgraad, en die graad scoort al in arbeidsmarkt-flexwerk. NL 2025 is 26,3, tussen P25 (21,40) en P75 (28,95). Samenstelling: de groep mengt gepensioneerden, werklozen en andere inactieven. Het percentage kan bewegen doordat de mix verandert (KL-ECO-014). EU-SILC 2025 gaat over inkomen 2024."
         },
         {
           "id": "lastendruk-bbp",
@@ -547,9 +745,9 @@
             "waarde": 39.3,
             "jaar": 2025,
             "bron": {
-              "id": "ECO-009",
+              "id": "ECO-034",
               "citaat": "39.3",
-              "vindplaats": "gov_10a_taxag, unit=PC_GDP, sector=S13, na_item=D2_D5_D91_D61_M_D995, geo=NL, time=2025. Geen statusvlag."
+              "vindplaats": "gov_10a_taxag, unit=PC_GDP, sector=S13, na_item=D2_D5_D91_D61_M_D995, geo=NL, time=2025. Geen statusvlag. 39,3 staat ook in 2023, daarom is het peiljaar apart gefilterd."
             }
           },
           "schaal": {
@@ -558,9 +756,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ECO-009",
+              "id": "ECO-027",
               "citaat": "Total receipts from taxes and social contributions (including imputed social contributions) after deduction of amounts assessed but unlikely to be collected",
-              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, sector S13, 2025. Landen in kader.md. DE en BE hebben vlag p en zijn meegenomen. De schaal wordt getoond. Het subdoel telt niet mee."
+              "vindplaats": "P10/P25/P75/P90 over 27 lidstaten, sector S13, time=2025. Landen in kader.md. DE en BE hebben vlag p en zijn meegenomen."
             }
           },
           "schaalAlternatief": {
@@ -583,7 +781,7 @@
             "bron": {
               "id": "ECO-009",
               "citaat": "38.7",
-              "vindplaats": "Reeks NL 2016-2025: 38.7, 39.0, 39.0, 39.4, 39.7, 39.2, 38.2, 39.3, 39.4, 39.3. Geen statusvlag b. OLS-helling +0,033939 procentpunt per jaar. Alleen ter informatie: context telt niet mee."
+              "vindplaats": "Reeks NL 2016-2025: 38.7, 39.0, 39.0, 39.4, 39.7, 39.2, 38.2, 39.3, 39.4, 39.3. Geen statusvlag b. OLS-helling +0,033939 procentpunt per jaar. Gemeten bereik 38,2 tot 39,7. De middens 39,47 en 39,64 liggen daarbinnen (H11.23). Band: geen verandering tot helling x 1,5 (H11.27). Alleen ter informatie: context telt niet mee."
             }
           },
           "uitkomstdoelen": [],
@@ -614,7 +812,31 @@
               }
             }
           },
-          "toelichting": "De post omvat sociale premies, ook toegerekende premies. Een land met hoge premies staat daardoor hoger dan een land dat zorg via belastingen op producten financiert. Statistics Explained noemt voor de EU in 2025 40,7% van het bbp. In de dataset is 40,7 de sector S13 plus EU-instellingen. Alleen de overheid (S13) is voor de EU 40,5. Deze indicator gebruikt S13, omdat dat de nationale overheid is. NL S13 is 39,3 in 2025."
+          "toelichting": "Context volgens methodiek 4.2 en H11.24: de hoogte van de belastingdruk is omstreden, en de quote is een middel, geen uitkomst. De post omvat belastingen en sociale premies van sector S13, ook toegerekende premies. Wettelijke premies zijn premies voor wettelijke sociale verzekeringen (ECO-038). Pensioenpremies boekt CBS als particuliere sociale premies (ECO-037). Een land met een omslagstelsel via de overheid staat daardoor hoger dan Nederland, waar de tweede pijler buiten S13 valt. Statistics Explained noemt voor de EU in 2025 40,7% van het bbp. In de dataset is 40,7 de sector S13 plus EU-instellingen. Alleen de overheid (S13) is voor de EU 40,5. Deze indicator gebruikt S13. NL S13 is 39,3 in 2025.",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "definitieAsymmetrie": {
+            "omschrijving": "Verplichte premies voor pensioenfondsen zitten niet in deze ontvangsten van de sector overheid. De post telt belastingen en wettelijke sociale premies. Pensioenpremies zijn bij CBS particuliere sociale premies.",
+            "bronnen": [
+              {
+                "id": "ECO-038",
+                "citaat": "Door de sector overheid ontvangen belastingen en wettelijke premies.",
+                "vindplaats": "CBS 84120NED, korte beschrijving."
+              },
+              {
+                "id": "ECO-038",
+                "citaat": "Wettelijke premies: dit zijn de premies wettelijke sociale verzekeringen en komen ten laste van werkgevers, werknemers, zelfstandigen en niet-werkenden.",
+                "vindplaats": "CBS 84120NED, toelichting wettelijke premies."
+              },
+              {
+                "id": "ECO-037",
+                "citaat": "particuliere sociale premies (waaronder pensioenpremies)",
+                "vindplaats": "CBS-begrip Sociale premies ten laste van werkgevers. Die premies worden afgedragen aan verzekeraars, niet beschreven als ontvangst van de sector overheid."
+              }
+            ]
+          }
         },
         {
           "id": "regeldruk-belasting",
@@ -638,7 +860,8 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": []
+          "uitkomstdoelen": [],
+          "bereik": null
         },
         {
           "id": "netto-budgettaire-last",
@@ -663,8 +886,12 @@
             "bron": null,
             "toelichting": "Geen indicatorreeks. Waarde via het rekenmodel, schaal H11.1 (KL-ECO-009)."
           },
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Een belastingmaatregel kan de last verlagen. D1 en D8 op dit subdoel sluiten neveneffecten op die doelen niet uit (H11.19)."
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Een belastingmaatregel kan de last verlagen. D1 en D8 op dit subdoel sluiten neveneffecten op die doelen niet uit (H11.19).",
+          "bereik": null
         }
       ]
     },
@@ -683,7 +910,7 @@
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Voorlopig (H11.17). Geen EU-27-reeks geopend (KL-ECO-006). Telt niet mee zolang schaal en basislijn ontbreken."
+            "toelichting": "Voorlopig (H11.17). Geen EU-27-reeks geopend (KL-ECO-006). Telt niet mee zolang schaal en basislijn ontbreken. D4 is verwijderd: een inkomensgrens voor mensen die al zelfstandige zijn meet geen toegang (H11.20)."
           },
           "huidig": null,
           "schaal": null,
@@ -695,7 +922,10 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D1", "D4"]
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "bereik": null
         },
         {
           "id": "administratieve-lasten-ondernemers",
@@ -707,7 +937,7 @@
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": null,
-            "toelichting": "H11.14 noemt administratieve lasten bij gelijk doelbereik als voorbeeld van een breed gedragen richting. De meting ontbreekt (KL-ECO-006). Zonder schaal telt het subdoel niet mee. Een indicator die het aantal vergunningen of verboden telt, zou context zijn."
+            "toelichting": "H11.14 noemt administratieve lasten bij gelijk doelbereik als voorbeeld van een breed gedragen richting. Er is nog geen bron met een letterlijk citaat dat die richting draagt, en de meting ontbreekt (KL-ECO-006). Zonder schaal telt het subdoel niet mee. Een telling van vergunningen of verboden zou context zijn (H11.24)."
           },
           "huidig": null,
           "schaal": null,
@@ -719,7 +949,10 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D5"]
+          "uitkomstdoelen": [
+            "D5"
+          ],
+          "bereik": null
         },
         {
           "id": "netto-budgettaire-last",
@@ -744,8 +977,12 @@
             "bron": null,
             "toelichting": "Geen indicatorreeks (KL-ECO-009)."
           },
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Subthema is voorlopig (H11.17)."
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Subthema is voorlopig (H11.17).",
+          "bereik": null
         }
       ]
     },
@@ -776,7 +1013,10 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D1"]
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "bereik": null
         },
         {
           "id": "vervangingsratio",
@@ -800,7 +1040,8 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": []
+          "uitkomstdoelen": [],
+          "bereik": null
         },
         {
           "id": "netto-budgettaire-last",
@@ -825,8 +1066,12 @@
             "bron": null,
             "toelichting": "Geen indicatorreeks (KL-ECO-009)."
           },
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Subthema is voorlopig (H11.17)."
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Subthema is voorlopig (H11.17).",
+          "bereik": null
         }
       ]
     },
@@ -845,7 +1090,7 @@
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Voorlopig (H11.17). Geen EU-27-reeks en geen richtingsbron geopend (KL-ECO-008). De richting wordt niet bevroren."
+            "toelichting": "Voorlopig (H11.17). Geen EU-27-reeks en geen richtingsbron geopend (KL-ECO-008). De richting wordt niet bevroren. D8 is verwijderd: productie per uur meet niet de houdbaarheid van de overheidsfinanciën (H11.20)."
           },
           "huidig": null,
           "schaal": null,
@@ -857,7 +1102,10 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D1", "D8"]
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "bereik": null
         },
         {
           "id": "loonaandeel",
@@ -869,7 +1117,7 @@
           "richtingOnderbouwing": {
             "soort": null,
             "bron": null,
-            "toelichting": "Voorlopig. Geen reeks geopend (KL-ECO-008). Als de richting omstreden blijft, wordt dit context en niet verdeling."
+            "toelichting": "Voorlopig. Geen reeks geopend (KL-ECO-008). Als de richting omstreden blijft, wordt dit context en niet verdeling. D4 is verwijderd: een loonaandeel meet niet de toegang tot werk (H11.20)."
           },
           "huidig": null,
           "schaal": null,
@@ -881,7 +1129,10 @@
             "methode": "standaardtrend",
             "bron": null
           },
-          "uitkomstdoelen": ["D1", "D4"]
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "bereik": null
         },
         {
           "id": "netto-budgettaire-last",
@@ -906,8 +1157,12 @@
             "bron": null,
             "toelichting": "Geen indicatorreeks (KL-ECO-009)."
           },
-          "uitkomstdoelen": ["D8", "D1"],
-          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Subthema is voorlopig (H11.17)."
+          "uitkomstdoelen": [
+            "D8",
+            "D1"
+          ],
+          "toelichting": "Noemer: 8.474.674 huishoudens (ECO-018). Subthema is voorlopig (H11.17).",
+          "bereik": null
         }
       ]
     }
@@ -915,8 +1170,8 @@
   "kennislacunes": [
     {
       "id": "KL-ECO-001",
-      "omschrijving": "Het percentage van het Nederlandse nationale werkgelegenheidsdoel voor 2030 staat niet letterlijk in de geopende bronnen. EMCO schrijft dat Nederland het nationale doel in 2024 al had gehaald en dat het verschil met dat doel +1,0 procentpunt was, maar de tabel drukt het doel niet als percentage uit.",
-      "benodigdeData": "De kamerbrief of de EPSCO-opgave uit 2022 met het Nederlandse percentage voor de werkgelegenheidsgraad 20-64 jaar in 2030."
+      "omschrijving": "Het nationale werkgelegenheidsdoel van 82,5% staat niet als getal in het EMCO-rapport. Het is afgeleid uit tabel 1: 78 + 4,5 en (78 + 5,5) - 1,0. Die afleiding is als markering in politiekDoel gezet. Een Nederlandse kamerbrief waarin 82,5% letterlijk staat, is in deze run niet geopend.",
+      "benodigdeData": "De kamerbrief of EPSCO-opgave uit 2022 waarin het Nederlandse percentage 82,5 voor 2030 letterlijk staat, als bevestiging van de afleiding."
     },
     {
       "id": "KL-ECO-002",
@@ -930,12 +1185,12 @@
     },
     {
       "id": "KL-ECO-004",
-      "omschrijving": "Het aandeel onder de CBS-armoedegrens is niet gekoppeld aan de groepen werknemers, zelfstandigen, werklozen, niet-beroepsbevolking, kinderen 0-14 en 75-plus. Kwetsbaar=false is een keuze bij ontbrekende data.",
-      "benodigdeData": "86127NED of een opvolger uitgesplitst naar deze groepen, met het aandeel onder de CBS-armoedegrens."
+      "omschrijving": "De arbeidsgroepen in dit kader zijn EBB-categorieën. De armoedepercentages komen uit 86127NED (SEC en leeftijd, 2024) en vallen niet precies samen met die groepen. Alle geopende aandelen liggen onder 50 procent, daarom is kwetsbaar false geen keuze meer bij een lege tabel. Wel blijft de afbakening onzuiver: EBB-werklozen zijn niet de ontvangers van een werkloosheidsuitkering, en 0 tot 15 jaar is niet 0 tot en met 14 jaar.",
+      "benodigdeData": "Armoedepercentage op dezelfde peildatum en dezelfde afbakening als de EBB-groepen en de leeftijdsgroepen 0-14 en 75-plus."
     },
     {
       "id": "KL-ECO-005",
-      "omschrijving": "Niet aangetoond dat iedere inwoner in precies één groep valt. De arbeidsgroepen zijn het jaargemiddelde 2025 van de EBB (15 tot 75 jaar, exclusief instellingen). De leeftijdsgroepen zijn de stand op 1 januari 2026, inclusief instellingen. De rest van 205.443 personen is het verschil voor 15-74 jaar, geen sociale groep.",
+      "omschrijving": "Niet aangetoond dat iedere inwoner op één peildatum in precies één groep valt. De arbeidsgroepen zijn het jaargemiddelde 2025 van de EBB. De leeftijdsgroepen zijn de stand op 1 januari 2026. De rest van 205.443 personen is een rekenverschil, geen sociale groep, en hoort in de scoring geen inhoudelijk groepseffect te krijgen.",
       "benodigdeData": "Eén populatiekader op één peildatum waarin arbeidspositie, leeftijd en institutioneel verblijf elkaar uitsluiten en optellen tot de bevolking."
     },
     {
@@ -970,8 +1225,33 @@
     },
     {
       "id": "KL-ECO-012",
-      "omschrijving": "In deze run is geen prognose van een planbureau of ABF tot 2030 of 2035 geopend voor de uitgewerkte indicatoren. De basislijn is daarom de standaardtrend.",
-      "benodigdeData": "CPB- of andere planbureau-raming van de werkgelegenheidsgraad 20-64, de werkgelegenheidsgraad ISCED 0-2 en het armoederisico van werkenden in 2030 en 2035, als die bestaat."
+      "omschrijving": "De CPB-actualisatie van de middellangetermijnverkenning tot en met 2030 (juli 2025) is geopend. Die raamt werkgelegenheid in uren, niet de werkgelegenheidsgraad 20-64, de ISCED-graad, het armoederisico van werkenden of dat van niet-werkenden. Daarom blijft de basislijn de standaardtrend. H11.28 (prognose plus trend) geldt pas als een prognose van de indicator zelf voor 2030 stopt voor 2035.",
+      "benodigdeData": "Een planbureau- of ABF-raming van precies deze vier indicatoren in 2030 en 2035.",
+      "bron": {
+        "id": "ECO-039",
+        "citaat": "Werkgelegenheid (in uren, %)",
+        "vindplaats": "CPB, Actualisatie Verkenning middellange termijn tot en met 2030, juli 2025. Groei van gewerkte uren, niet de graad 20-64."
+      }
+    },
+    {
+      "id": "KL-ECO-013",
+      "omschrijving": "De inkomensindeling dekt 8.318.600 huishoudens (83932NED, 2025 voorlopig). De noemer van de kosten is 8.474.674 huishoudens op 1 januari 2026 (71486ned). Het verschil is 156.074 huishoudens, 1,8 procent. Die huishoudens vallen buiten laag, midden en hoog. De oorzaak (peildatum, voorlopig cijfer, of een andere populatie) is niet vastgesteld.",
+      "benodigdeData": "Een aansluiting van 83932NED op 71486ned op dezelfde peildatum, met de reden van het verschil."
+    },
+    {
+      "id": "KL-ECO-014",
+      "omschrijving": "Het armoederisico van niet-werkenden mengt gepensioneerden, werklozen en andere inactieven. Het percentage kan veranderen doordat de mix verandert, zonder dat het inkomen van dezelfde mensen verandert.",
+      "benodigdeData": "Een reeks apart voor werklozen, gepensioneerden en overig inactieven, of een uitsplitsing van het mixeffect."
+    },
+    {
+      "id": "KL-ECO-015",
+      "omschrijving": "Gepensioneerden hebben geen eigen groep. Zij zitten in de niet-beroepsbevolking van 15 tot 75 jaar en in 75-plus. Een groepseffect van een pensioenmaatregel is daardoor niet apart te lezen. De SEC-indeling van 86127NED heeft wel een groep pensioenontvangers (3.343 duizend in 2024).",
+      "benodigdeData": "Een populatie-indeling op één peildatum waarin gepensioneerden een eigen groep zijn en de groepen optellen tot de bevolking."
+    },
+    {
+      "id": "KL-ECO-016",
+      "omschrijving": "H11.30: de werkgelegenheidsgraad 20-64 en de graad van ISCED 0-2 meten allebei werk, en de tweede groep zit in de eerste. De noemers verschillen, dus de percentages zijn niet optelbaar. Beide blijven meetellen: de totaalgraad als doel, de deelgroep als verplichte verdeling (methodiek 4.1). Scoringsruns moeten een effect op de deelgroep niet nog eens volledig op de totaalgraad zetten.",
+      "benodigdeData": "Geen extra reeks. Wel een overlapfactor in de scoringsfase."
     }
   ]
 }

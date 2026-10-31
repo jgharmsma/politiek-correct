@@ -1,115 +1,102 @@
-# Toetsrapport kader Wonen, Ronde 2
+# Toetsrapport kader Wonen, Ronde 3
 
-Ronde 2 (herstelronde 1 van maximaal 2). Toetser: pc-toetser. Datum: 2026-10-31.
+Ronde 3, de laatste toetsronde (na twee herstelrondes en een aanpassing aan methodiek v1.2 die niet als herstelronde telt). Toetser: pc-toetser. Datum: 2026-10-31.
 Getoetst: `onderzoek/wonen/kader.json`, `kader.md`, `bronnen.json`.
-Toetskader: `docs/methodiek.md` v1.1 met hoofdstuk 11 (v1.2-concept, punten 1-19), `docs/bronarchitectuur.md`, `onderzoek/README.md`.
-Uitkomst bronscript (aangeleverd): 74 bronverwijzingen, alle 74 citaten letterlijk gevonden, geen URL-fouten, geen onbekende ID's.
+Toetskader: `docs/methodiek.md` v1.2 met hoofdstuk 11 punten 1 tot en met 31, `docs/bronarchitectuur.md`, `onderzoek/README.md`.
+Uitkomst bronscript (aangeleverd): 81 verwijzingen, alle citaten letterlijk gevonden, geen dubbelzinnige getallen, geen URL-fouten. Eigen controle: alle `KL-WON`-verwijzingen bestaan, alle `WON`-ID's staan in `bronnen.json` en omgekeerd, geen em dash in de bestanden.
 
-## Oordeel: **afgekeurd**
+## Oordeel: pilot **goedgekeurd**, vier andere subthema's **afgekeurd**
 
 | Subthema | Status | Reden |
 |---|---|---|
-| `betaalbaarheid-huur` (pilot) | **afgekeurd** | Blokkerend punt 1 (uitkomstdoel D4 sluit toegangseffecten uit) |
-| `woningbouw-aanbod` | **afgekeurd** | Blokkerend punt 2 (schaal van twee waarden) |
-| `koopmarkt-starters` | concept | Voorlopige definities (H11.17); geen verdelingsindicator die meetelt |
-| `verduurzaming-woningvoorraad` | concept | Voorlopige definities en lacunes (H11.17) |
-| `dakloosheid-sociale-huur` | concept | Zoektijd voorlopig; dakloze-mensen zonder schaal telt niet mee (H11.17) |
-| Top-level | **afgekeurd** | Het pilotsubthema is niet goedgekeurd |
+| `betaalbaarheid-huur` (pilot) | **goedgekeurd** | Geen blokkerend punt. Verbeterpunten en aandachtspunten hieronder. |
+| `woningbouw-aanbod` | **afgekeurd** | Blokkerend punt 1: richting van `overbewoning-lage-inkomens` voldoet niet aan H11.25, daardoor meet geen enkel doel mee |
+| `koopmarkt-starters` | **afgekeurd** | Blokkerend punt 2: voorlopige definities, geen verdelingsindicator die meetelt (4.1), richting `overbelasting-eigenaren-hypotheek` voldoet niet aan H11.25 |
+| `verduurzaming-woningvoorraad` | **afgekeurd** | Blokkerend punt 3: voorlopige definities, indicator zonder definitie of eenheid, geen uitkomstindicator voor verduurzaming zelf |
+| `dakloosheid-sociale-huur` | **afgekeurd** | Blokkerend punt 4: geen enkel subdoel meet mee, zoektijd nog niet gedefinieerd |
+| Top-level `kader.json` | **goedgekeurd** | Het pilotsubthema is goedgekeurd. Alleen goedgekeurde subthema's liggen vast en gaan door (H11.17). |
 
-Alle zes blokkerende punten uit ronde 1 zijn opgelost of correct ondergebracht (zie de tabel hieronder). De cijfers kloppen opnieuw: ik heb de Eurostat-reeksen en de EU-27-waarden van 2025 opnieuw opgehaald en de percentielen en hellingen nagerekend. Er zijn twee nieuwe blokkerende punten. Bij de pilot gaat het om een label dat bij goedkeuring vastligt en de pakketkeuze eenzijdig maakt. Het herstel is klein.
+Opmerking over de vier afgekeurde subthema's: het kader zelf zegt dat `koopmarkt-starters`, `verduurzaming-woningvoorraad` en `dakloosheid-sociale-huur` voorlopig zijn en niet ter goedkeuring zijn aangeboden (H11.17). Omdat dit de laatste ronde is en de opdracht per subthema goed of af vraagt, staan ze nu op `afgekeurd` en niet op `concept`. De blokkerende punten zijn methodiekschendingen in de huidige tekst, geen oordeel over de inhoud van de latere uitwerking.
 
-## Ronde 1: blokkerende punten
+## Ronde 2: blokkerende punten
 
-| # | Punt ronde 1 | Status | Toelichting |
+| # | Punt ronde 2 | Status | Toelichting |
 |---|---|---|---|
-| 1 | Basislijn RENT_MKT/RENT_FR week af van H11.12 | **Opgelost** | Vijf meetjaren na de breuk, dus standaardtrend. Midden begrensd op het gemeten bereik volgens H11.16 (RENT_MKT 39,55/39,60, RENT_FR 12,9). Band is de onbegrensde trend tot geen verandering. Nagerekend: helling +0,010 en -2,84. Over de werking van die band, zie aandachtspunt A. |
-| 2 | Woningtekort: schaal, label, breuk en band | **Deels opgelost, nieuw probleem** | Label, breuk en band zijn verwerkt. De schaal is nu P10-P90 over twee waarden (4,62-4,78). Dat is erger dan in ronde 1: zie blokkerend punt 2. |
-| 3 | `toegang-starters` had een omstreden richting | **Opgelost** | Nu `context`, zonder richting. Gevolg: `koopmarkt-starters` heeft geen verdelingsindicator die meetelt (4.1). Het subthema blijft concept, dus nu niet blokkerend. |
-| 4 | Vrijheidsindicator dakloosheid ontbrak | **Opgelost** | `urgentieregeling` als context volgens H11.14, zonder D5, en KL-WON-017. |
-| 5 | Voorlopige definities zouden worden bevroren | **Opgelost** | Status per subthema (H11.17, `onderzoek/README.md`). Voorlopige subthema's blijven concept. |
-| 6 | Onzekere populatie stond als feit in de indicator | **Opgelost in `indicator`**, rest in `omschrijving` | De indicatortekst is voorwaardelijk, er staat een waarschuwing voor samenstelling in `toelichting` en `samenstelling`, en KL-WON-003 is bijgewerkt. Restpunt: `overbelasting-huur-gereduceerd.omschrijving` zegt "gereguleerde of verlaagde huur" (verbeterpunt 1). |
+| 1 | D4 op de drie overbelastingsindicatoren sloot toegang uit (pilot) | **Opgelost** | D4 staat nu alleen op `toegang-huurwoning`. De drie overbelastingsindicatoren hebben alleen D1 (H11.20). H11.6 (v1.2) laat neveneffecten op D4 altijd meetellen, en `toegang-huurwoning` bestaat als subdoel met kennislacune KL-WON-018 (H11.21). Dit is optie (b) uit ronde 2 gecombineerd met optie (a). Zie aandachtspunt 1 voor wat dat in de weging betekent. |
+| 2 | Schaal van twee waarden bij `woningtekort` | **Opgelost** | `schaal` is `null` (H11.22), het subdoel telt niet mee, KL-WON-006. Zie wel blokkerend punt 1 voor wat dat voor dit subthema betekent. |
 
 ## Blokkerende punten
 
-1. **`kader.json`, `betaalbaarheid-huur` > `overbelasting-lage-inkomens`, `overbelasting-huur-marktprijs` en `overbelasting-huur-gereduceerd`, veld `uitkomstdoelen` (D4): toegang tot een huurwoning valt zo overal buiten de pakketkeuze.**
-   - Volgens H11.6 tellen neveneffecten alleen op uitkomstdoelen die de subdoelen van het subthema nog niet meten. Alle drie de overbelastingsindicatoren dragen D4 ("toegang tot ... wonen"). Daardoor telt in dit subthema geen enkel neveneffect op D4.
-   - De indicatoren meten echter geen toegang. Ze meten de woonlasten van mensen die al een woning hebben: huurders in RENT_MKT en RENT_FR, en personen onder 60% van de mediaan die zelfstandig wonen. Wat een maatregel doet met de kans van woningzoekenden om een huurwoning te vinden (aanbod, wachttijd, inwonende woningzoekenden), meet geen enkel subdoel van dit subthema. Toch is het via het D4-label uitgesloten als neveneffect.
-   - Dat werkt politiek ongelijk uit. Het belangrijkste argument voor huurprijsregulering, lagere lasten voor zittende huurders, telt volledig mee via drie subdoelen. Het belangrijkste argument ertegen, minder aanbod en slechtere toegang voor nieuwkomers, telt nergens mee: niet als subdoel, en niet als neveneffect op D4 of D1. Alleen de vrijheidscheck (D5) blijft over. Andersom krijgen maatregelen die vooral de toegang verbeteren (aanbod, doorstroming) daar geen erkenning voor. Dit is een eenzijdigheid op indicatorniveau (controle 3). Bij goedkeuring liggen subdoelen vast (4.2).
-   - Herstel (een van de drie):
-     - (a) haal D4 van de drie overbelastingsindicatoren. Ze meten betaalbaarheid (D1). Toegang telt dan als neveneffect D4.
-     - (b) voeg een toegangssubdoel toe aan dit subthema, bijvoorbeeld zoektijd of het aandeel inwonende woningzoekenden, met een kennislacune als er geen waarde is.
-     - (c) laat de eigenaar vastleggen dat D4 hier bewust zo is gelabeld, met het gevolg in hoofdstuk 9.
+1. **`kader.json`, `woningbouw-aanbod` > `overbewoning-lage-inkomens`, veld `richtingOnderbouwing`: de richting is niet onderbouwd zoals H11.25 vraagt, en zonder dit subdoel meet er niets mee.**
+   - H11.25: `consensus` vraagt een bron die de richting zelf draagt, "geen definitie of datasettitel", anders `context`. De bron is WON-004 (de Commissie wil "affordable housing", energie-efficiëntie en steun voor kwetsbare groepen: niets over overbevolking) plus WON-018 (glossary: "The overcrowding rate is defined as the percentage of the population living in an overcrowded household": letterlijk een definitie). Geen van beide draagt "lager is beter" voor deze indicator.
+   - Het kader past dezelfde regel elders streng toe: `co2-woningen` en `efg-labels` zijn `context` omdat geen bron de richting voor precies die indicator draagt. Dezelfde maatstaf geeft hier `context`.
+   - Gevolg: `woningtekort` heeft geen schaal (H11.22), `doorlooptijd-woningbouw` is context, `overbewoning-lage-inkomens` wordt context, en alleen het kosten-subdoel blijft over. Dat geeft het subthema geen themascore (4.3). Ook zonder die omzetting is de uitkomst eenzijdig: de enige meetellende doelindicator (overbewoning onder lage inkomens, NL 13,4 tegen EU-P10 12,6, getoonde score ongeveer 97, "bij de Europese top") zegt niets over aanbod, terwijl het tekort 4,6% is tegen een kabinetsdoel van 2%. Het effect van bouwmaatregelen telt dan alleen als neveneffect op D4 (hooguit 2 stappen van 2% van de schaal), terwijl de kosten volledig meetellen (50 punten per 500 euro per huishouden). Dat bevoordeelt goedkope maatregelen boven bouwinvesteringen, ongeacht hun effect op het tekort.
+   - Herstel had gekund via een bron die de richting draagt en een toegangs- of tekortindicator met bruikbare schaal. Er is geen herstelronde meer.
 
-   Optie (a) is het kleinst en past bij de rest van het kader. Dezelfde redenering is bij `regulering-huurprijs` en `urgentieregeling` al toegepast voor D5.
+2. **`kader.json`, `koopmarkt-starters`: voorlopige definities en geen meetellende verdelingsindicator.**
+   - 4.1 verplicht minstens één verdelingsindicator. `toegang-starters` is `context` en heeft `huidig: null` en een voorlopige definitie, `leennormen` heeft `indicator` "Voorlopig" en geen waarde (KL-WON-008, KL-WON-011). Het kader stelt zelf dat het subthema niet ter goedkeuring komt.
+   - `overbelasting-eigenaren-hypotheek` heeft alleen WON-004 als richtingbron (algemeen, niet over hypotheeklasten), dus ook hier H11.25. De indicator zit bovendien op EU-P10 (1,1 tegen 1,02) en meet de rente na belastingvoordeel, niet aflossing: minder hypotheekrenteaftrek verhoogt de indicator, een aflossingseis niet. Dat is een inhoudelijke scheefheid die het kader zelf benoemt.
 
-2. **`kader.json`, `woningbouw-aanbod` > `woningtekort`, veld `schaal` (p10 4,62, p90 4,78, basis `nl-2jaar`): een schaal van twee waarden is geen bruikbare meetlat.**
-   - De herstelronde past de reeksbreukregel (H11.12/H11.16) ook op de schaal toe. Daardoor blijven twee waarden over: 4,8 (2025) en 4,6 (2026). De breedte is 0,16 procentpunt; in ronde 1 was dat nog 1,34.
-   - Gevolgen:
-     - De huidige waarde 4,6 ligt onder P10. "Nu" toont dan 100, "bij de Europese top" (laag 1), terwijl het tekort volgens dezelfde bron (WON-013) een van de hoogste van de reeks is en ruim boven het kabinetsdoel van 2% ligt.
-     - De pakketkeuze rekent onbegrensd (H11.15). Elk procentpunt tekort weegt dan 625 schaalpunten. Ter vergelijking: bij `overbewoning-lage-inkomens` is dat 3,4 punten en bij `overbelasting-lage-inkomens` 3,5 punten. Op het kosten-subdoel kosten 50 punten 500 euro per huishouden, ongeveer 4 miljard euro per jaar (H9.10). Een daling van 0,08 procentpunt tekort, ongeveer 6.500 woningen, weegt dan even zwaar als 4 miljard euro per jaar. Het woningtekort bepaalt daarmee de hele pakketkeuze van het subthema. Een kleine meet- of schattingsfout wordt zo een groot scoreverschil.
-     - Doordat de richting `lager-beter` onbegrensd doorloopt, beloont de pakketkeuze ook een tekort onder 2%. De bron noemt dat zelf een risico op leegstand (WON-014).
-   - De methodiek kent geen minimumaantal jaren voor een Nederlandse schaal. Volgens 4.2 is die schaal "de Nederlandse reeks over de laatste 25 jaar". H11.12 en H11.16 gaan over de basislijn en noemen voor de schaal alleen het label. Dat de breuk ook de schaal inkort, is een interpretatie. Die interpretatie levert hier een schaal op die 4.2 (vergelijkbare schalen tussen thema's) niet waarmaakt.
-   - Herstel: leg de eigenaar een regel voor over het minimumaantal jaren voor een Nederlandse schaal. Tot die regel er is: zet `schaal` op `null` met een kennislacune (dan telt het subdoel niet mee, zoals `dakloze-mensen`), of gebruik de hele reeks 2018-2026 met de breuken gemarkeerd. Kies een indicator met een bruikbare schaal als die er is.
+3. **`kader.json`, `verduurzaming-woningvoorraad` > `administratieve-lasten-verduurzaming`, `efg-labels`, `co2-woningen`: subdoelen zonder definitie en geen uitkomstindicator voor het onderwerp.**
+   - `administratieve-lasten-verduurzaming` heeft `eenheid` "nog vast te stellen", `indicator` "Voorlopig" en geen richtingbron. Een subdoel is altijd meetbaar (4.1), en bij goedkeuring worden subdoelen bevroren (4.2).
+   - De uitkomsten voor verduurzaming zelf (CO2, energielabels) zijn terecht `context` (H11.24, H11.25), maar dan meet alleen `warm-wonen-lage-inkomens` mee. Het klimaateffect telt alleen als neveneffect, terwijl de kosten volledig meetellen. Zelfde scheefheid als bij punt 1.
+   - Richting `warm-wonen-lage-inkomens`: de aanvullende bron zegt dat de indicator "explicitly focuses on affordability" (WON-004). Dat beschrijft de indicator en draagt de richting zwak (H11.25).
 
-## Aandachtspunten voor de hoofdagent en de eigenaar (niet blokkerend voor het kader)
-
-Basislijnen worden bij goedkeuring niet bevroren (4.2 bevriest schaal, richting en subdoelen). Deze punten hoeven dus niet in deze ronde in het kader te worden opgelost. Ze moeten wel zijn opgelost voordat scores worden gepubliceerd.
-
-A. **De begrenzing van het midden uit H11.16 wordt in de getoonde score grotendeels tenietgedaan door de band.** `trekBand` trekt uit een driehoeksverdeling. Voor RENT_FR ligt de top op 12,9, en dat is ook de bovengrens; de ondergrens is -1,3 (2030) of -15,5 (2035). Ik heb de functie nagebootst (20.000 trekkingen):
-
-| Jaar | Mediaan van de getrokken waarde | Mediaan van de getoonde score | Score bij het midden 12,9 |
-|---|---|---|---|
-| 2030 | 8,8 | 43 | ongeveer 2 |
-| 2035 | 4,6 | 84 | ongeveer 2 |
-
-De onbegrensde trend bepaalt zo toch de getoonde score "huidig beleid". De band bevat ook waarden onder 0%, wat fysiek onmogelijk is. Het kader volgt H11.16 letterlijk, dus dit is een vraag over de regel en het rekenmodel: begrens de band op het fysieke bereik, of publiceer het midden in plaats van de mediaan van de trekkingen. Op de pakketkeuze heeft dit geen effect: die gebruikt dezelfde trekkingen voor beide scenario's en rekent onbegrensd.
-
-B. **Geldt de begrenzing uit H11.16 ook voor trends zonder breuk?** De zin "Een trend wordt in het middenscenario niet verder doorgetrokken dan de laagste of hoogste waarde die in de gebruikte periode is gemeten" staat onder "Reeksbreuk", maar is algemeen geformuleerd. Het kader past hem alleen toe na een breuk (`kader.md` §2). Dat maakt bij de pilot veel uit. Bij `overbelasting-lage-inkomens` is de laagste waarde in 2016-2025 27,9 (2024). Het midden 22,8 (2030) en 15,8 (2035) ligt daaronder. Met de begrenzing zou het midden 27,9 zijn. Hetzelfde geldt bij `warm-wonen-lage-inkomens`: de hoogste gemeten waarde is 21,6, het midden is 30,0 en 38,8. Laat de eigenaar dit vastleggen.
+4. **`kader.json`, `dakloosheid-sociale-huur`: geen enkel subdoel dat meetelt.**
+   - `dakloze-mensen` heeft geen schaal (drie meetjaren na de breuk van 2022, H11.22), `zoektijd-sociale-huur` heeft `indicator` "definitie nog vast te stellen", geen waarde en geen schaal, `urgentieregeling` is context. Alleen het kosten-subdoel blijft over (KL-WON-013). Er is geen subthemascore (4.3). Het kader zegt dit zelf.
 
 ## Verbeterpunten (niet blokkerend)
 
-1. **`overbelasting-huur-gereduceerd.omschrijving`:** "Huurders met een gereguleerde of verlaagde huur". Eurostat zegt "reduced price or free", en het kader schrijft zelf dat de koppeling aan het gereguleerde segment niet is bevestigd. Maak er "huurders met een huur onder de marktprijs of zonder huur" van, vóór publicatie op laag 2.
-2. **Inwonende woningzoekenden** zijn geen eigen groep: ze vallen in de groep van het huishouden waar ze wonen. Methodiek 5.4 noemt ze als voorbeeldgroep. Hun groepseffect (toegang) is daardoor niet apart zichtbaar. Samen met blokkerend punt 1 vallen woningzoekenden zo in twee lagen tegelijk weg. Overweeg ze in de groepsindeling of in een kennislacune op te nemen.
-3. **`koopmarkt-starters`** heeft geen verdelingsindicator die meetelt, sinds `toegang-starters` context is (4.1). KL-WON-008 noemt dat. Dat moet zijn opgelost voordat dit subthema ter goedkeuring komt. `overbelasting-eigenaren-hypotheek` zit op P10 en de basislijn ligt eronder: dan blijft er weinig onderscheidend vermogen over.
-4. **`efg-labels.politiekDoel.soort`** is nog `kabinet`, terwijl `richtingOnderbouwing.soort` naar `consensus` is gezet omdat de NPA geen kabinets- of parlementsbesluit is. Maak dat consistent.
-5. **`co2-woningen.richtingOnderbouwing`** heeft `soort: wet` zonder bron (KL-WON-010). Dat kan pas worden goedgekeurd met een bron.
-6. **`dakloze-mensen`** heeft geen schaal, dus het telt niet mee (`telMee` in `lib/rekenmodel/subthema.ts`). Het subthema heeft dan geen subdoel dat meetelt. Benoem dat in `kader.md`.
-7. **`overbelasting-huur-gereduceerd.schaalAlternatief.p75`** is 10,32. Nagerekend is het 10,325: alleen afronding.
-8. **`overbelasting-lage-inkomens`** gebruikt de Eurostat-grens van 60% van de mediaan, niet het eerste kwintiel uit H11.18. Dat staat netjes in `toelichting`. Scoringsruns moeten weten dat "laag" in groepseffecten iets anders is dan de populatie van deze indicator.
+Pilot `betaalbaarheid-huur`:
+
+1. **Richtingbron `overbelasting-huur-marktprijs` en `overbelasting-huur-gereduceerd`:** deze hebben WON-004 (algemeen) en WON-005 (huren gematigd laten stijgen, dus over huurprijzen, niet over overbelasting). `overbelasting-lage-inkomens` heeft daarnaast WON-003 (Social Scoreboard). H11.25 vraagt een bron die de richting zelf draagt. WON-005 draagt voor huurlasten de richting aanvaardbaar, daarom niet blokkerend, maar voeg WON-003 toe aan beide indicatoren om de onderbouwing gelijk te trekken.
+2. **Overlap `overbelasting-lage-inkomens` met `overbelasting-huur-gereduceerd` (H11.30):** 61,0% van de personen onder 60% van de mediaan zit in RENT_FR (WON-038), en 68,6% is huurder (WON-037). De groepen zijn niet dezelfde, dus H11.30 letterlijk niet geschonden, maar het effect van een maatregel op arme huurders met gereduceerde huur telt in twee meetellende subdoelen. Het kader noemt de overlap voor de scoringsruns. De toetser van het dossier moet de overlapfactor (5.3.2) hierop controleren.
+3. **Groepsindeling (H11.29, 5.4):** sociale huurders (KL-WON-005) en inwonende woningzoekenden (KL-WON-019) hebben een kennislacune. Particuliere verhuurders staan als voorbeeldgroep in 5.4, maar zijn in de indeling alleen als zin in `kader.md` §5 en in de naam van `eigenaar-bewoner` aanwezig, zonder kennislacune. Zij zijn de belangrijkste verliezers van huurregulering en vallen nu in een groep van 63,2% van de bevolking. Leg dit vast in een lacune voordat het dossier wordt getoetst, en laat de scorer incidentie bij verhuurders expliciet schrijven.
+4. **Niet-herleidbaar getal:** `kader.md` §3: "EU-27-gemiddelde 29,0" heeft geen bron. Het ongewogen gemiddelde van de 27 landwaarden is 28,6. Noem de bron of schrap het getal.
+5. **`toegang-huurwoning.richtingOnderbouwing.soort`** is `parlement`, maar de bron is een memorie van toelichting (een kabinetsstuk, geen parlementsbesluit). Idem `woningtekort` en `dakloze-mensen`. Het subdoel telt niet mee, dus niet blokkerend. Gebruik `kabinet` of `consensus`.
+6. **`regulering-huurprijs` en het aantal subdoelen:** de pilot heeft zes subdoelen, waarvan een context-indicator zonder waarde. 4.1 noemt 2 tot 5. Gelezen als "meetellende en meetbare subdoelen" (4.2 noemt een context-indicator geen doelindicator) zijn het er vijf. Laat de eigenaar dat bevestigen.
+7. **Kosten-subdoel `richtingOnderbouwing`:** `soort: consensus` zonder bron bij alle vijf subthema's. De richting is vastgelegd in 4.1 en 4.4. Zet de soort op iets wat dat zegt of laat de eigenaar vastleggen dat het kosten-subdoel buiten H11.25 valt.
+8. **Toegangsmeting:** WoON meet 28 maanden (corporatie) en 9 maanden (private huur) voor huishoudens die al verhuisd zijn. Het kader noemt dit. Laat laag 2 van de publiekstekst dit expliciet zeggen ("toegang is niet gemeten").
+9. **`efg-labels.politiekDoel.soort`, `co2-woningen`:** ongewijzigd uit ronde 2, nu consistent behandeld. Geen actie.
+
+## Aandachtspunten voor de eigenaar en de hoofdagent (geen kaderfouten, wel vóór publicatie van scores)
+
+1. **Structurele weging in de pilot:** drie meetellende subdoelen meten de lasten van mensen die al huren. Toegang telt alleen als neveneffect op D4 (hooguit twee stappen van 2% van de schaal, 5.3.5 en 6.1), terwijl huurregulering geen budgettaire kosten heeft en dus niets inlevert op het kosten-subdoel. Een regulerend pakket wint zo structureel van een pakket dat vooral het aanbod vergroot. De methodiek (H11.6, H11.21) legt dat zo vast en het kader volgt die regels, dus dit is geen kaderfout. Het maakt de gevoeligheidsanalyse en de kennislacune KL-WON-018 wel zwaar: publiceer de uitkomst van de pilot nooit zonder de zin dat toegang voor woningzoekenden niet is gemeten.
+2. **Banden uit H11.27 zijn bij ruisige reeksen onrealistisch smal.** RENT_MKT: band 39,50 tot 39,58 in 2030, terwijl de reeks na de breuk tussen 39,5 en 47,9 schommelt. Overbewoning (woningbouw, afgekeurd): band 13,4 tot 13,4 bij een reeks tussen 8,6 en 17,1. De helling is bijna nul, dus "helling x 1,5" geeft geen band. Dat volgt de methodiek letterlijk, maar de onzekerheid van de basislijn wordt zo onderschat.
+3. **Begrenzing van het midden en de driehoeksverdeling (ronde 2, aandachtspunt A):** voor RENT_FR is het midden 12,9 en ook de bovengrens van de band (0 tot 12,9). De mediaan van een driehoeksverdeling met top op de bovengrens is circa 9,1, dus de getoonde score "huidig beleid" 2030 is ongeveer 39 terwijl de score bij het midden ongeveer 2 is. Op de pakketkeuze heeft dit geen effect (dezelfde trekkingen voor beide scenario's), op de getoonde score "huidig beleid" wel. Laat de eigenaar kiezen: toon het midden, of begrens de verdeling.
+4. **Samenstelling RENT_MKT en RENT_FR (KL-WON-003):** het aandeel RENT_MKT onder de Nederlandse bevolking is 5,5% (2025) en RENT_FR 25,7% (WON-039). RENT_MKT telt één derde mee in de themascore van de pilot, ondanks een klein en niet bevestigd segment. Equal weighting is de methodiek (H9.3). Let in het dossier op maatregelen die woningen tussen de twee categorieën laten schuiven (bijvoorbeeld regulering van middenhuur): die veranderen beide indicatoren zonder dat de lasten van dezelfde huishoudens veranderen.
 
 ## Gecontroleerde claims
 
-Opnieuw opgehaald via de Eurostat-API op 2026-10-31 (ilc_lvho07a, ilc_lvho07c, ilc_lvho02). Daarnaast de bronteksten in `kader.json` tegen de claims gelegd en de rekenmodelcode gelezen (`lib/rekenmodel/kans.ts`, `subthema.ts`).
+Eigen ophaal op 2026-10-31 bij Eurostat (`ilc_lvho07a`, `ilc_lvho07c`, `ilc_lvho05a`, `ilc_mdes01`, `ilc_lvho02`) en bij CBS StatLine (`86127NED`, `85949NED`).
 
 | # | Claim | Resultaat |
 |---|---|---|
-| 1 | ilc_lvho07a B_60 NL 2016-2025: 42,9 ... 27,9 (2024), 29,9 (2025); helling -1,412 | Klopt (-1,4115). Laagste waarde in het venster 27,9: zie aandachtspunt B |
-| 2 | Basislijn `overbelasting-lage-inkomens` 22,8 (19,3-29,9) en 15,8 (8,7-29,9) | Klopt rekenkundig volgens H11.11 |
-| 3 | Schaal B_60 EU-27 2025: 16,30 / 20,45 / 31,70 / 44,76 | Klopt (27 landen) |
-| 4 | RENT_MKT NL 2021-2025: 40,7 / 41,4 / 47,9 / 43,9 / 39,5; helling +0,010; midden 39,55 en 39,60 | Klopt; binnen het gemeten bereik (H11.16) |
-| 5 | RENT_FR NL 2021-2025: 21,2 / 26,1 / 21,9 / 14,3 / 12,9; helling -2,84; trend -1,3 en -15,5; midden 12,9 | Klopt; begrenzing H11.16 juist toegepast. Werking van de band: aandachtspunt A |
-| 6 | Schaal RENT_MKT EU-27: 14,00 / 18,25 / 27,00 / 37,56 | Klopt; landwaarden 2025 gelijk aan `kader.md` §7 |
-| 7 | Schaal RENT_FR (26 landen, DK ontbreekt): 2,95 / 4,40 / 10,325 / 13,10 | Klopt; DK ontbreekt inderdaad |
-| 8 | WON-017 (B_60, NL, 2025): RENT 68,6; RENT_FR 61,0 | Klopt; URL bevat nu `rskpovth=B_60` (verbeterpunt 7 uit ronde 1 opgelost). Aanvulling: RENT_MKT 7,6, OWN 31,4 |
-| 9 | WON-003: het Social Scoreboard draagt de richting `lager-beter` | Draagt de claim. Samen met WON-004 en WON-005 is de onderbouwing als `consensus` verdedigbaar |
-| 10 | WON-004 als richtingbron voor RENT_MKT | Draagt de claim zwak (gaat over beleid voor betaalbaar wonen in het algemeen). Aanvaardbaar als consensus samen met WON-005 |
-| 11 | WON-013: reeks tekort 2018-2026 en voetnoot meetwijziging 2023/2025 | Klopt (citaat bevestigd door bronscript). De schaal die daaruit volgt: blokkerend punt 2 |
-| 12 | P10/P90 woningtekort 4,62/4,78 over 4,8 en 4,6 | Rekenkundig juist; als schaal onbruikbaar (blokkerend punt 2) |
-| 13 | WON-013: prognose 3,6% (2031) en 1,9% (2041); interpolatie 3,8 en 2,9; eenzijdige band tot 4,6 | Klopt. De prognose als midden volgt 4.3 |
-| 14 | WON-014: 2% "in elke woondealregio" | Klopt; nu correct in `politiekDoel` |
-| 15 | WON-012: doorlooptijd tien jaar, bouwtijd twee à drie jaar, vertraging in alle fasen | Draagt de keuze voor `context` |
-| 16 | WON-012 par. 3.2.4: verplichte urgentieregeling | Draagt de claim dat het een gebod is |
-| 17 | Inkomensindeling 83932NED: 10 x 826,2 duizend; kwintielen 1.652.400 / 4.957.200 / 1.652.400; totaal 8.262.200 | Klopt rekenkundig; volgt H11.18 |
-| 18 | Groepsindeling en kwetsbaarheid (86127NED, H11.13) | Ongewijzigd ten opzichte van ronde 1, die toen al is nagerekend. `kwetsbaar: false` bij institutioneel en de restgroep is nu als keuze benoemd |
-| 19 | `trekBand`: driehoeksverdeling over laag, midden en hoog | Bevestigd in `lib/rekenmodel/kans.ts`; basis voor aandachtspunt A |
+| 1 | `ilc_lvho07a` B_60 NL 2016-2025: 42,9 (b), 40,9, 40,6, 39,6, 33,3, 34,1, 41,2, 34,5, 27,9, 29,9; helling -1,412 | Klopt. Enige breukvlag is `b` op 2016 (begin van het venster). Trend 22,8 en 15,8, band 19,3 en 8,7, midden 27,9: klopt volgens H11.11, H11.23, H11.27. |
+| 2 | RENT_MKT NL 2021-2025: 40,7 / 41,4 / 47,9 / 43,9 / 39,5; helling +0,010; midden 39,55 en 39,60 | Klopt. Vijf meetjaren na de breuk, dus standaardtrend (H11.16). |
+| 3 | RENT_FR NL 2021-2025: 21,2 / 26,1 / 21,9 / 14,3 / 12,9; helling -2,84; trend -1,3 en -15,5; band 0 tot 12,9 | Klopt (H11.16, H11.23, H11.27). |
+| 4 | Schaal `overbelasting-lage-inkomens`: P10 16,30, P25 20,45, P75 31,70, P90 44,76 (27 landen) | Klopt. |
+| 5 | Schaal RENT_MKT: 14,00 / 18,25 / 27,00 / 37,56 (27 landen) | Klopt. |
+| 6 | Schaal RENT_FR: 2,95 / 4,40 / 10,325 / 13,10 (26 landen, DK ontbreekt) | Klopt. |
+| 7 | Schaal OWN_L: 1,02 / 1,75 / 5,25 / 10,84; overbewoning: 12,6 / 21,95 / 37,85 / 41,6; warm wonen: 8,14 / 10,4 / 25,25 / 32,2; eigenwoningbezit: 60,2 / 67,85 / 84,15 / 90,44 | Klopt. |
+| 8 | Overbewoning NL 2016-2025, helling +0,002; warm wonen helling +1,749, midden 21,6, band 34,4 en 47,5 | Klopt. |
+| 9 | Groepsindeling `86127NED` 2024: 11.341,2 (0,6% arm), 2.443,8 (9,4%), 3.722,3 (6,9%); tot 150% van de grens 3,3% / 64,6% / 18,7% | Klopt. Som met 289.000, 33.000 en restgroep 113.642 geeft 17.942.942. Geen groep boven 80% (grootst 63,2%). Kwetsbaar-criterium H11.13 en H11.29 juist toegepast. |
+| 10 | CBS woonquote 2024 (`85949NED`): corporatie 25,4; niet-corporatie 34,2; eigenaren 18,7; eerste kwintiel huurders 33,0 | Klopt. |
+| 11 | WON-037 en WON-038: 68,6% van de personen onder 60% mediaan huurt, 61,0% in RENT_FR | Gelezen via de URL-filters in `bronnen.json`, citaten door het bronscript bevestigd. Consistent met de overlap in `kader.md`. |
+| 12 | WON-004 als richtingbron voor overbewoning en voor de tenure-indicatoren | Draagt de claim niet (algemeen beleid, niets over overbewoning). Basis voor blokkerend punt 1 en verbeterpunt 1. |
+| 13 | WON-018 als richtingbron voor overbewoning | Is een definitie (H11.25). Blokkerend punt 1. |
+| 14 | WON-023: 28 maanden corporatie, 9 maanden private huur; kop 29 | Bronscript bevestigt; correct als niet-meetellend. |
+| 15 | WON-012 (MvT 36512): urgentieregeling is een gebod; beëindiging van dakloosheid in 2030 | Citaten in de bron aanwezig; bron is een kabinetsstuk (verbeterpunt 5). |
+| 16 | H11.22: geen schaal met basis `nl-25jaar` of `nl-2jaar` meer in het kader | Klopt, alle schalen zijn `eu27` of `null`. |
+| 17 | H11.31: URL's in `bronnen.json` zijn gefilterd op land, jaar, eenheid en dimensies | Klopt voor alle Eurostat-API-bronnen in `bronnen.json`. |
+| 18 | Kennislacunes KL-WON-001 tot en met KL-WON-020 bestaan en worden gebruikt | Klopt. |
 
-Niet van toepassing in de kaderfase: kwadranten, steelman, spiegelrun, blind scoren en publiekstekst. Eenzijdigheid is getoetst op het niveau van indicatoren en uitkomstdoel-labels (blokkerend punt 1, verbeterpunt 2).
+Niet van toepassing in de kaderfase: kwadranten, steelman, spiegelrun, blind scoren en publiekstekst. Eenzijdigheid is getoetst op het niveau van indicatoren, labels en groepsindeling.
 
 ## Verslag aan de hoofdagent
 
-Kader afgekeurd in ronde 2, met één herstelronde over. De zes punten uit ronde 1 zijn opgelost of correct ondergebracht, en de cijfers kloppen.
+Pilot `betaalbaarheid-huur` is goedgekeurd. De twee blokkerende punten uit ronde 2 zijn opgelost, de cijfers kloppen opnieuw (Eurostat en CBS zelf opgehaald), en de pilot voldoet aan H11.1 tot en met 31. Voor `kader.json` staat top-level en `betaalbaarheid-huur` op `goedgekeurd`.
 
-- Pilot `betaalbaarheid-huur`: afgekeurd op één punt. Het label D4 op de drie overbelastingsindicatoren sluit via H11.6 de toegangseffecten voor woningzoekenden uit, terwijl geen subdoel toegang meet. Het kleinste herstel is D4 van die drie subdoelen halen.
-- `woningbouw-aanbod`: afgekeurd. De schaal van twee waarden (breedte 0,16 procentpunt) zet "Nu" op 100 en laat het tekort de pakketkeuze domineren (625 punten per procentpunt). Hier is een besluit van de eigenaar nodig over een minimumlengte voor een Nederlandse schaal.
-- Overige subthema's: concept volgens H11.17.
-- Voor de eigenaar, vóór publicatie van scores: de band uit H11.16 doet de begrenzing van het midden in de getoonde score grotendeels teniet (aandachtspunt A). Daarnaast is onduidelijk of de begrenzing ook geldt voor trends zonder breuk (aandachtspunt B).
+- `woningbouw-aanbod`: afgekeurd. De richtingbron van `overbewoning-lage-inkomens` is een definitie (H11.25). Zonder dat subdoel meet niets mee, en met dat subdoel zegt de score niets over aanbod en bevoordeelt de weging goedkope maatregelen.
+- `koopmarkt-starters`, `verduurzaming-woningvoorraad`, `dakloosheid-sociale-huur`: afgekeurd op voorlopige definities en het ontbreken van meetellende indicatoren. Het kader zei zelf al dat ze niet ter goedkeuring waren; ze zijn nu `afgekeurd` in plaats van `concept` omdat dit de laatste ronde is. Het zetten van `niet-gepubliceerd` met reden is aan de hoofdagent (`onderzoek/README.md`).
+- Vóór het scoren van de pilot: voeg een kennislacune voor particuliere verhuurders toe (verbeterpunt 3), neem de overlap tussen de drie overbelastingsindicatoren mee in de dossiertoets, en leg de eigenaar de aandachtspunten 1 tot en met 3 voor.

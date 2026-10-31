@@ -56,7 +56,7 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 
 | Thema | Wat | Runner-taak | Daarna |
 |---|---|---|---|
-| Wonen | aanpassing aan v1.2 klaar en samengevoegd, bronscript 81/81 | task_2114cb7c1c | toetsronde 3 (laatste) loopt |
+| Wonen | **pilot betaalbaarheid-huur goedgekeurd** (ronde 3); andere vier subthema's niet gepubliceerd in kaderversie 1 | task_2114cb7c1c | kaderversie 2 voor de pilot loopt: toegangsindicator en groep particuliere verhuurders (zie Volgende stappen) |
 | Bestaanszekerheid | **goedgekeurd** (ronde 2): minimuminkomen-armoede, schulden, aow-ouderen; toeslagen en arbeidsongeschiktheid nog concept | task_594879d66d | score Nu: 92, 97, 77; volgende: inventaris per goedgekeurd subthema |
 | Economie | herstelronde 1 van 2 | task_66e112b19d | idem |
 | Zorg | herstelronde 1 van 2 | task_dc0b012de4 | idem |
@@ -79,13 +79,17 @@ Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doors
 1. **Herstelrondes afronden** (hierboven) en hertoetsen.
 2. **Jeugd en gezin** samenvoegen, toetsen en een herstelronde geven.
 3. **Zes resterende kaders** starten zodra de hertoetsen laten zien dat de v1.2-instructie werkt: mobiliteit, veiligheid, migratie, Europa en defensie, digitalisering, democratie. De opdrachten in `onderzoek/runner/later-zeven-kaders-v1.1.jsonl` zijn van vóór v1.2: verwijs ze eerst naar H11 punten 1 tot en met 31 en lessen 1 tot en met 19, en haal Jeugd en gezin eruit.
-4. **Pilot Wonen, betaalbaarheid huur** zodra dat subthema in het kader is goedgekeurd:
+4. **Pilot Wonen, betaalbaarheid huur.** Kader goedgekeurd, maar toegang voor woningzoekenden wordt nog niet gemeten, waardoor regulerende maatregelen structureel voordeel krijgen (toetsronde 3). Daarom eerst kaderversie 2: Harvey zoekt een toegangsindicator en voegt de groep particuliere verhuurders toe (`onderzoek/runner/2026-10-31-wonen-toegang.jsonl`), daarna bronscript en toets. Vindt hij geen bruikbare indicator, dan wordt er gescoord met de verplichte melding op de site dat toegang niet is gemeten. Daarna:
    - Blind scoren: drie runs plus een spiegelrun door Harvey, **zonder repo** (research-taak zonder `repo`; sjabloon met neutrale ID's en de subdoelen in de opdracht, want de repo bevat de herkomst).
    - Dossier samenvoegen, bronscript, toetser (Opus).
    - Rekenmodel draaien, uitkomst en gevoeligheid bespreken met de eigenaar.
    - Pilotcriterium: is de spreiding tussen runs kleiner dan de verschillen die we willen publiceren? Zo nee, eerst de methode aanscherpen.
 5. **Publicatielaag:** site leest goedgekeurde data uit `onderzoek/`; themapagina met drie lagen (methodiek H10); methodiekpagina in gewone taal; v0.1-proefpagina weg zodra Wonen gepubliceerd is; publiekstekst door de toetser (Opus).
 6. **Opschalen** per thema in de volgorde van methodiek H3.
+
+## Open vraag aan de eigenaar
+
+- **Beleidsscore (v1.3-voorstel):** het hoofdgetal wordt de afstand van het huidige beleid tot het AI-voorstel (100 = huidig beleid is al het best verdedigbare pakket), en niet meer de positie op de Europese schaal. Die positie blijft zichtbaar als context. Aanleiding: Bestaanszekerheid scoort "Nu" 77 tot 97 omdat Nederland dicht bij de Europese top staat; dat zegt iets over de toestand, niet over de kwaliteit van het beleid.
 
 ## Besluiten
 

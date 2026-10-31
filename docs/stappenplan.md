@@ -56,7 +56,7 @@ Controleer altijd eerst: `scripts/runner.sh status`. Wachtrij van deze ronde: `o
 
 | Thema | Stand | Lopende taak | Daarna |
 |---|---|---|---|
-| Wonen | **kaderversie 3 goedgekeurd**: betaalbaarheid-huur (pilot; toegang = kennislacune) en woningbouw-aanbod (nieuwe versie); drie andere subthema's niet gepubliceerd | toets inventaris pilot v2 ronde 2 (Codex) | bij goedkeuring: sjabloon opnieuw (Codex), blinde repo bijwerken, 3 runs + spiegel; daarna inventaris voor woningbouw-aanbod |
+| Wonen | **kaderversie 3 goedgekeurd**: betaalbaarheid-huur (pilot; toegang = kennislacune) en woningbouw-aanbod (nieuwe versie); drie andere subthema's niet gepubliceerd | geen (pilot: dossiertoets afgekeurd, zie Pilotevaluatie) | herstel dossier pilot; daarna inventaris voor woningbouw-aanbod |
 | Bestaanszekerheid | **goedgekeurd**: minimuminkomen-armoede, schulden, aow-ouderen | geen | inventaris per goedgekeurd subthema |
 | Zorg | **goedgekeurd**: toegankelijkheid-wachttijden, kosten-eigen-risico | geen | inventaris per goedgekeurd subthema |
 | Economie | belastingstelsel-lastendruk goedgekeurd; herstelronde 2 klaar | toets ronde 3, laatste (GPT) | |
@@ -94,7 +94,19 @@ De keten werkt van begin tot eind: blinde repo, drie runs, spiegelrun, dossier, 
 **Les (2026-10-31):** een kader begint voortaan met een verkenning van het debat (planbureaus, monitors, Kamerbrieven), zodat de kern van het debat gemeten wordt en niet alleen wat makkelijk meetbaar is (`pc-onderzoeker.md`). Aanleiding: een vergelijking met een Perplexity-antwoord liet zien dat woningbouw, de kern van het woondebat, in de pilot ontbrak.
 
 **Pilotronde 2, uitkomst (concept, 2026-10-31 17:30):** ~40% van de effecten nu afgeleid uit bronnen (ronde 1: 0%). Met alleen de 10 vooraf samengestelde pakketten won niets (beste verwacht +1,2). Na toevoeging van lokaal zoeken (H11.42; 430 pakketten bekeken): **beleidsscore 77 (70-84)**, AI-voorstel 43 tegenover huidig beleid 36, verschil aantoonbaar, **niet robuust**. Voorstel: 8 maatregelen erbij (o.a. normhuur in huurtoeslag, huurverhoging max. laagste van loon/inflatie, tijdelijke contracten 5-7 jaar, huurverlaging bij slecht label, huurtoeslag voor kamers, hogere inkomensgrens sociale huur, WOZ-cap los, hogere grens passend toewijzen), 4 eraf (verplichte inkomensafhankelijke huurverhoging, lagere overdrachtsbelasting beleggers, vermogenstoets, WWS-optimalisatie).
-Stand 18:00: controle met nieuwe trekkingen ok (voorzichtig +18,4), robuust op richting (overlap 0,61-0,71), **bewijs zwak (21% gekwantificeerd)**: onder de voorgestelde drempel van v1.5 dus nog geen publiceerbare score. Loopt: ijkpunt planbureaus (Harvey) en dossiertoets (Codex). Open voor de eigenaar: vaststellen v1.5-concept. Overige open punten: (3) toegang voor woningzoekenden niet gemeten (kennislacune); (4) 13 maatregelen zonder maatschappelijke kosten; (5) dossiertoets (Codex) en bronscript op dossier; (6) v1.5-voorstel: drempel voor bewijs, ijkpunt planbureaus, label bewijskwaliteit.
+Stand 18:00: controle met nieuwe trekkingen ok (voorzichtig +18,4), robuust op richting (overlap 0,61-0,71), **bewijs zwak (21% gekwantificeerd)**: onder de drempel van v1.5 dus nog geen publiceerbare score. v1.5 is vastgesteld.
+
+Stand avond 31-10: **ijkpunt planbureaus** klaar (`ijkpunt.md`, bronscript 38/38 ok). Overeenstemming ja: normhuur, tijdelijke contracten 5 jaar, huurtoeslag kamers. Nee: WOZ-cap loslaten, ovb beleggers 7% schrappen, Wbh-optimalisatie schrappen. Gemengd: passend toewijzen hoger, huurverhoging laagste loon/inflatie, inkomensgrens sociale huur hoger, iah schrappen. Onbekend: huurverlaging slecht label, vermogenstoets. Die afwijkingen vragen uitleg (uitlegplicht v1.5) of herziening.
+
+**Dossiertoets ronde 1 (Codex): afgekeurd** (`dossier.toets.md`; getoetst tegen v1.4). Herstelplan per punt:
+1. Onbekende maatschappelijke kosten staan als zekere 0 in het dossier. Rekenmodel moet `kostenOnbekend` meenemen (hoofdagent: brede band of uitsluiten van pakket; eerst regel bepalen). Isolatie-maatregel heeft private kosten.
+2. Afleidingen met parameters die niet uit de bron volgen (S01, S07, S14 run 1; S07 run 3 dichtheid 1,5 vs 0,65). Herstel door Harvey in blinde repo: parameter onderbouwen of indicatief.
+3. Spiegel S08: omkering -18,5% moet 0,185/(1-0,185) zijn. Herstel spiegelrun (Harvey). Bronscript vindt dezelfde EIB-waarde ook niet eenduidig (12 meldingen).
+4. Dossier mist dekking en instrumentvelden; S03 (1,3 mld) zonder betalers in de mediaan; groep particuliere-verhuurders niet in kader. Hoofdagent: dossieropbouw uit sjabloon aanvullen; incidentie van dekking door Harvey.
+5. Overlap S12/S40 in toegang (D4) dubbel geteld; rekenmodel past overlap niet toe op neveneffecten. Hoofdagent: overlap ook op neveneffecten of S12 en S40 vervangend.
+6. Robuustheid: opgelost door v1.5 (H11.43); H6.3 verwijst nu naar H11.43.
+7. Bronscript: opgelost. Herkent nu ID's als SCR-1-002 en slaat archiefmappen `ronde-N/` over. Over de vier scoringsbestanden: 1.889 verwijzingen, 1.877 ok, 12 niet eenduidig (allemaal EIB -18,5%, zie punt 3).
+Daarna: herberekenen, dossiertoets ronde 2.
 
 ## Werkwijze per stap
 

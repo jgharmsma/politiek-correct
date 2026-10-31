@@ -68,7 +68,7 @@ export interface SubthemaResultaat {
   gevoeligheid: { variant: string; voorstel: string[]; overlap: number; beter: boolean }[];
   /** Het gekozen pakket opnieuw doorgerekend met onafhankelijke trekkingen (toevalstreffer-controle). */
   controle: { voorzichtig: number; verwacht: number } | null;
-  /** Aandeel gemeten of afgeleide effecten bij de maatregelen die het voorstel verandert (v1.5-concept). */
+  /** Aandeel gemeten of afgeleide effecten bij de maatregelen die het voorstel verandert (v1.5, H4.3). */
   bewijs: { aandeelGekwantificeerd: number; label: "sterk" | "gemiddeld" | "zwak" };
   aantalPakkettenBekeken: number;
   /** Per geldig pakket: voorzichtige (P20) en verwachte (P50) verbetering ten opzichte van huidig beleid. */
@@ -426,7 +426,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     else resultaat.waarschuwingen.push("Gevoeligheid schaal P25-P75 niet mogelijk: schaalAlternatief ontbreekt.");
     if (subdoelen.length > 1)
       for (const sd of subdoelen) varianten.push({ naam: `zonder subdoel ${sd.id}`, opties: { zonderSubdoel: sd.id } });
-    // Robuust (v1.5-concept): in elke variant blijft het voorstel beter dan huidig beleid en grotendeels hetzelfde.
+    // Robuust (v1.5, H11.43): in elke variant blijft het voorstel beter dan huidig beleid en grotendeels hetzelfde.
     const wijziging = (set: string[]) =>
       new Set([...set.filter((id) => !huidig.has(id)).map((id) => `+${id}`), ...huidigLijst.filter((id) => !set.includes(id)).map((id) => `-${id}`)]);
     const hoofd = wijziging(beste);

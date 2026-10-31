@@ -21,7 +21,8 @@ const map = path.join(process.cwd(), "onderzoek", thema);
 function bronBestanden(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) return bronBestanden(p);
+    // Archiefmappen van eerdere rondes (ronde-1/ enz.) horen niet bij het actuele register.
+    if (e.isDirectory()) return /^ronde-\d+$/.test(e.name) ? [] : bronBestanden(p);
     return e.name === "bronnen.json" || /^bronnen-.+\.json$/.test(e.name) ? [p] : [];
   });
 }
@@ -35,7 +36,7 @@ for (const f of bronBestanden(map))
 function alleJson(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) return alleJson(p);
+    if (e.isDirectory()) return /^ronde-\d+$/.test(e.name) ? [] : alleJson(p);
     return e.name.endsWith(".json") && !/^bronnen(-.+)?\.json$/.test(e.name) && e.name !== "resultaat.json" ? [p] : [];
   });
 }
@@ -44,7 +45,7 @@ function verzamelRefs(x: unknown, pad: string, uit: { pad: string; ref: BronRef 
   if (Array.isArray(x)) x.forEach((v, i) => verzamelRefs(v, `${pad}[${i}]`, uit));
   else if (x && typeof x === "object") {
     const o = x as Record<string, unknown>;
-    if (typeof o.id === "string" && /^[A-Z]{3}-\d{3,}$/.test(o.id) && ("citaat" in o || "vindplaats" in o)) uit.push({ pad, ref: o as BronRef });
+    if (typeof o.id === "string" && /^[A-Z]{3}(-[A-Z0-9]+)*-\d{3,}$/.test(o.id) && ("citaat" in o || "vindplaats" in o)) uit.push({ pad, ref: o as BronRef });
     else for (const [k, v] of Object.entries(o)) verzamelRefs(v, pad ? `${pad}.${k}` : k, uit);
   }
 }

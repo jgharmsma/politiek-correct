@@ -268,7 +268,7 @@ Het rekenmodel herhaalt de keuze met:
 - een schaal op basis van P25-P75 in plaats van P10-P90;
 - elk subdoel één keer weggelaten.
 
-Wint steeds hetzelfde pakket, dan heet het voorstel **robuust**. Wisselt de winnaar, dan publiceert de site geen winnaar maar "de keuze hangt af van ..." met de opties.
+Wint steeds hetzelfde pakket, dan heet het voorstel **robuust**. Sinds v1.5 geldt hiervoor de uitwerking in H11.43: steeds beter dan huidig beleid en minstens de helft overlap met het hoofdvoorstel. Wisselt de winnaar, dan publiceert de site geen winnaar maar "de keuze hangt af van ..." met de opties.
 
 ### 6.4 Advies en vergelijking
 

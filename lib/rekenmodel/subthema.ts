@@ -35,6 +35,9 @@ export interface Opties {
   schaal?: SchaalVariant;
   zonderSubdoel?: string;
   gevoeligheid?: boolean;
+  /** Alleen dit pakket naast huidig beleid beoordelen (voor de controle met nieuwe trekkingen). */
+  vastPakket?: string[];
+  controle?: boolean;
 }
 
 export interface Pakket {
@@ -62,7 +65,11 @@ export interface SubthemaResultaat {
   breedte: { positief: number; negatief: number; neutraal: number; perGroep: { groep: string; netto: number }[] };
   subdoelen: { id: string; nu: number | null; huidigBeleid: Verdeling; aiVoorstel: Verdeling }[];
   robuust: boolean | null;
-  gevoeligheid: { variant: string; voorstel: string[]; zelfde: boolean }[];
+  gevoeligheid: { variant: string; voorstel: string[]; overlap: number; beter: boolean }[];
+  /** Het gekozen pakket opnieuw doorgerekend met onafhankelijke trekkingen (toevalstreffer-controle). */
+  controle: { voorzichtig: number; verwacht: number } | null;
+  /** Aandeel gemeten of afgeleide effecten bij de maatregelen die het voorstel verandert (v1.5-concept). */
+  bewijs: { aandeelGekwantificeerd: number; label: "sterk" | "gemiddeld" | "zwak" };
   aantalPakkettenBekeken: number;
   /** Per geldig pakket: voorzichtige (P20) en verwachte (P50) verbetering ten opzichte van huidig beleid. */
   kandidaten: { maatregelIds: string[]; voorzichtig: number; verwacht: number }[];
@@ -273,7 +280,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
 
   // Kandidaten en harde regels.
   let kandidaten: string[][];
-  if (M <= VOLLEDIG_ZOEKEN_MAX) kandidaten = deelverzamelingen(ids);
+  if (opties.vastPakket) kandidaten = [huidigLijst, opties.vastPakket];
+  else if (M <= VOLLEDIG_ZOEKEN_MAX) kandidaten = deelverzamelingen(ids);
   else {
     if (!dossier.pakketten?.length) throw new Error(`Meer dan ${VOLLEDIG_ZOEKEN_MAX} maatregelen zonder vooraf samengestelde pakketten`);
     kandidaten = [huidigLijst, ...dossier.pakketten.map((p) => p.maatregelIds)];
@@ -325,7 +333,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
 
   // H11.42: bij vooraf samengestelde pakketten ook lokaal zoeken: vanuit het beste pakket één maatregel erbij of eraf,
   // zolang de voorzichtige verbetering stijgt. Zo blijft "huidig beleid plus of min één maatregel" niet onbekeken.
-  if (M > VOLLEDIG_ZOEKEN_MAX) {
+  if (M > VOLLEDIG_ZOEKEN_MAX && !opties.vastPakket) {
     const gezien = new Set(kandidaten.map((k) => [...k].sort().join("|")));
     for (let stap = 0; stap < 15; stap++) {
       let verbeterd = false;
@@ -362,6 +370,20 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const aandeel = (f: (n: number) => boolean) =>
     perGroep.reduce((a, g) => a + (f(g.netto) ? groepen.find((x) => x.id === g.groep)!.aantalPersonen : 0), 0) / totaal;
 
+  // Bewijskwaliteit: aandeel direct gemeten of afgeleide effecten bij de maatregelen die het voorstel verandert.
+  const veranderd = new Set([...beste.filter((id) => !huidig.has(id)), ...huidigLijst.filter((id) => !beste.includes(id))]);
+  const bekeken = veranderd.size ? veranderd : new Set(ids);
+  let gekwantificeerd = 0;
+  let effectenTotaal = 0;
+  for (const r of runs)
+    for (const m of r.maatregelen)
+      if (bekeken.has(m.id))
+        for (const e of m.effecten) {
+          effectenTotaal++;
+          if (e.soort !== "indicatief") gekwantificeerd++;
+        }
+  const aandeelBewijs = effectenTotaal ? gekwantificeerd / effectenTotaal : 0;
+
   const resultaat: SubthemaResultaat = {
     thema: kader.thema,
     subthema: st.id,
@@ -389,6 +411,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     })),
     robuust: null,
     gevoeligheid: [],
+    controle: null,
+    bewijs: { aandeelGekwantificeerd: aandeelBewijs, label: aandeelBewijs >= 0.6 ? "sterk" : aandeelBewijs >= 0.3 ? "gemiddeld" : "zwak" },
     aantalPakkettenBekeken: kandidaatScores.length,
     kandidaten: [...kandidaatScores].sort((a, b) => b.verwacht - a.verwacht).slice(0, 15),
     uitgesloten,
@@ -402,12 +426,29 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     else resultaat.waarschuwingen.push("Gevoeligheid schaal P25-P75 niet mogelijk: schaalAlternatief ontbreekt.");
     if (subdoelen.length > 1)
       for (const sd of subdoelen) varianten.push({ naam: `zonder subdoel ${sd.id}`, opties: { zonderSubdoel: sd.id } });
-    const zelfde = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+    // Robuust (v1.5-concept): in elke variant blijft het voorstel beter dan huidig beleid en grotendeels hetzelfde.
+    const wijziging = (set: string[]) =>
+      new Set([...set.filter((id) => !huidig.has(id)).map((id) => `+${id}`), ...huidigLijst.filter((id) => !set.includes(id)).map((id) => `-${id}`)]);
+    const hoofd = wijziging(beste);
     for (const v of varianten) {
-      const r = berekenSubthema(kader, dossier, { ...opties, ...v.opties, gevoeligheid: false });
-      resultaat.gevoeligheid.push({ variant: v.naam, voorstel: r.voorstel.maatregelIds, zelfde: zelfde(r.voorstel.maatregelIds, beste) });
+      const r = berekenSubthema(kader, dossier, { ...opties, ...v.opties, gevoeligheid: false, controle: false });
+      const w = wijziging(r.voorstel.maatregelIds);
+      const unie = new Set([...hoofd, ...w]);
+      const overlap = unie.size ? [...hoofd].filter((x) => w.has(x)).length / unie.size : 1;
+      resultaat.gevoeligheid.push({ variant: v.naam, voorstel: r.voorstel.maatregelIds, overlap, beter: r.achterstand.p50 > 0 || hoofd.size === 0 });
     }
-    resultaat.robuust = resultaat.gevoeligheid.every((g) => g.zelfde);
+    resultaat.robuust = resultaat.gevoeligheid.every((g) => g.beter && g.overlap >= 0.5);
+  }
+
+  // Controle op toevalstreffer: het gekozen pakket opnieuw beoordelen met onafhankelijke trekkingen.
+  if (opties.controle !== false && !opties.vastPakket && resultaat.voorstel.toegevoegd.length + resultaat.voorstel.geschrapt.length > 0) {
+    const r = berekenSubthema(kader, dossier, { ...opties, seed: seed + 7919, vastPakket: beste, gevoeligheid: false, controle: false });
+    const k = r.kandidaten.find((x) => x.maatregelIds.length === beste.length && x.maatregelIds.every((id) => beste.includes(id)));
+    resultaat.controle = k ? { voorzichtig: k.voorzichtig, verwacht: k.verwacht } : null;
+    if (!k || k.voorzichtig <= 0) {
+      resultaat.verschilAantoonbaar = false;
+      resultaat.waarschuwingen.push("Controle met nieuwe trekkingen: het voorstel is daar niet met voldoende zekerheid beter; verschil niet aantoonbaar.");
+    }
   }
 
   return resultaat;

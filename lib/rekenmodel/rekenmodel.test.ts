@@ -305,4 +305,6 @@ test("gevoeligheidsanalyse draait varianten en meldt robuustheid", () => {
   const r = berekenSubthema(kader, d, { iteraties: 200 });
   assert.equal(r.gevoeligheid.length, 3);
   assert.equal(typeof r.robuust, "boolean");
+  assert.ok(r.controle && r.controle.voorzichtig > 0);
+  assert.equal(r.bewijs.label, "sterk");
 });

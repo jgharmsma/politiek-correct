@@ -1,7 +1,7 @@
 {
   "thema": "wonen",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-30",
   "huishoudens": {
     "aantal": 8474674,
@@ -171,7 +171,7 @@
     {
       "id": "betaalbaarheid-huur",
       "naam": "Betaalbaarheid huur",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "overbelasting-lage-inkomens",
@@ -179,6 +179,7 @@
           "omschrijving": "Huishoudens met een laag inkomen geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
           "indicator": "Housing cost overburden rate (woonlasten inclusief energie, na aftrek huurtoeslag, boven 40% van het besteedbaar inkomen) van personen met een inkomen onder 60% van het mediane equivalente inkomen, alle woonvormen",
           "eenheid": "% van de personen onder 60% mediaan",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -227,12 +228,12 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 22.8,
+              "waarde": 27.9,
               "laag": 19.3,
               "hoog": 29.9
             },
             "2035": {
-              "waarde": 15.8,
+              "waarde": 27.9,
               "laag": 8.7,
               "hoog": 29.9
             },
@@ -240,14 +241,13 @@
             "bron": {
               "id": "WON-002",
               "citaat": "42.9",
-              "vindplaats": "Reeks NL 2016-2025 (10 meetjaren; 2016 = 42.9 met breukvlag b, 2025 = 29.9); OLS-helling -1,412 %-punt per jaar; waarde = laatste meting + helling x (jaar - 2025); band: geen verandering tot helling x 1,5 (methodiek 4.3)"
+              "vindplaats": "Reeks NL 2016-2025 (10 meetjaren; 2016 = 42.9 met breukvlag b, 2024 = 27.9, 2025 = 29.9). OLS-helling -1,412 %-punt per jaar. Onbegrensde trend = laatste meting + helling x (jaar - 2025): 22,8 (2030) en 15,8 (2035). Gemeten bereik in het venster: 27,9 tot 42,9. H11.23: het midden stopt op de laagste gemeten waarde 27,9, ook zonder reeksbreuk. Band = geen verandering (29,9) tot helling x 1,5 (19,3 en 8,7). Die band ligt binnen het fysieke bereik 0-100."
             }
           },
           "uitkomstdoelen": [
-            "D1",
-            "D4"
+            "D1"
           ],
-          "toelichting": "Omvat ook eigenaren met een laag inkomen. 68,6% van de personen onder 60% van de mediaan in NL is huurder (WON-017, tenure=RENT, rskpovth=B_60, 2025). Die grens van 60% mediaan is niet het eerste inkomenskwintiel uit H11.18. Geen politiek doel voor deze indicator gevonden. De basislijn 2035 (15,8) ligt onder P10 (16,30). De getoonde score loopt daar tegen 100 aan. Methodiek H11.15: de weergave is begrensd op 0 en 100; de pakketkeuze en het verschil met het AI-voorstel rekenen onbegrensd door.",
+          "toelichting": "Omvat ook eigenaren met een laag inkomen. 68,6% van de personen onder 60% van de mediaan in NL is huurder (WON-017, tenure=RENT, rskpovth=B_60, 2025). Die grens van 60% mediaan is niet het eerste inkomenskwintiel uit H11.18 (KL-WON-020). Scoringsruns mogen het groepseffect 'laag' niet gelijkstellen aan de populatie van deze indicator. Geen politiek doel voor deze indicator gevonden. H11.20: dit subdoel meet woonlasten van mensen die al een woning hebben, niet de toegang van woningzoekenden. Daarom staat D4 hier niet op. D4 telt als neveneffect, zolang het toegangssubdoel geen schaal heeft en dus niet meetelt. H11.23: de onbegrensde trend (22,8 in 2030 en 15,8 in 2035) ligt onder de laagste gemeten waarde 27,9 (2024). Het midden is 27,9. De band blijft de onbegrensde trend maal 1,5 tot geen verandering, binnen 0-100. Het midden 27,9 ligt tussen P10 (16,30) en P90 (44,76). De onderkant van de band (8,7 in 2035) ligt onder P10. H11.15: de getoonde score is begrensd, de pakketkeuze niet.",
           "aandeelHuurders": {
             "waarde": 68.6,
             "jaar": 2025,
@@ -265,6 +265,7 @@
           "omschrijving": "Huurders die een marktconforme huur betalen geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
           "indicator": "Housing cost overburden rate van huurders met een huur tegen marktprijs (Eurostat tenure RENT_MKT). Welk Nederlands huursegment in RENT_MKT valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen.",
           "eenheid": "% van de huurders tegen marktprijs",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -326,14 +327,13 @@
             "bron": {
               "id": "WON-001",
               "citaat": "40.7",
-              "vindplaats": "Reeks NL RENT_MKT 2021-2025: 40.7, 41.4, 47.9, 43.9, 39.5. Breuk in 2021 (herindeling huurstatus, WON-019: aandeel RENT_MKT 2020 = 30.1, 2021 = 4.0). Vijf meetjaren na de breuk, dus standaardtrend (H11.12 en H11.16). OLS-helling 2021-2025 = +0,010 per jaar. Start op de laatste meting (H11.11): onbegrensde trend 2030 = 39.55 en 2035 = 39.60. Gemeten bereik na de breuk: 39.5 tot 47.9. Het midden blijft binnen dat bereik. Band = onbegrensde trend tot geen verandering (39.5)."
+              "vindplaats": "Reeks NL RENT_MKT 2021-2025: 40.7, 41.4, 47.9, 43.9, 39.5. Breuk in 2021 (herindeling huurstatus, WON-019: aandeel RENT_MKT 2020 = 30.1, 2021 = 4.0). Vijf meetjaren na de breuk, dus standaardtrend (H11.12 en H11.16). OLS-helling 2021-2025 = +0,010 per jaar. Start op de laatste meting (H11.11): onbegrensde trend 2030 = 39.55 en 2035 = 39.60. Gemeten bereik na de breuk: 39.5 tot 47.9. Het midden blijft binnen dat bereik. Band = onbegrensde trend tot geen verandering (39.5). Fysiek bereik 0-100 (H11.23) bindt hier niet."
             }
           },
           "uitkomstdoelen": [
-            "D1",
-            "D4"
+            "D1"
           ],
-          "toelichting": "Reeksbreuk 2021: Eurostat deelt Nederlandse huurders sinds 2021 anders in (aandeel RENT_MKT van 30,1% in 2020 naar 4,0% in 2021, WON-019, niet door Eurostat als breuk gemarkeerd). Na de breuk zijn er vijf meetjaren, dus geldt de standaardtrend, niet 'geen verandering' als midden (H11.12 en H11.16). Het midden is begrensd op het gemeten bereik 39,5-47,9; de trend 39,55 en 39,60 valt daarbinnen. De band loopt van geen verandering (39,5) tot die trend. NL ligt in 2025 boven de EU-P90 (39,5 tegen 37,56), en de basislijn ook. De getoonde score is dan 0. H11.15: de pakketkeuze telt een verbetering toch mee. Waarschuwing samenstelling: welk segment in RENT_MKT valt is niet bevestigd. Schuiven huurwoningen tussen RENT_MKT en RENT_FR, dan veranderen beide indicatoren zonder dat de woonlasten van dezelfde huishoudens veranderen. Vergelijkbaarheid tussen landen is beperkt doordat de indeling marktprijs/gereduceerde prijs per land verschilt.",
+          "toelichting": "H11.20: dit subdoel meet woonlasten van huurders die al een woning tegen marktprijs hebben, niet de toegang van woningzoekenden. D4 staat hier niet op. Reeksbreuk 2021: Eurostat deelt Nederlandse huurders sinds 2021 anders in (aandeel RENT_MKT van 30,1% in 2020 naar 4,0% in 2021, WON-019, niet door Eurostat als breuk gemarkeerd). Na de breuk zijn er vijf meetjaren, dus geldt de standaardtrend, niet 'geen verandering' als midden (H11.12 en H11.16). Het midden is begrensd op het gemeten bereik 39,5-47,9; de trend 39,55 en 39,60 valt daarbinnen. De band loopt van geen verandering (39,5) tot die trend. NL ligt in 2025 boven de EU-P90 (39,5 tegen 37,56), en de basislijn ook. De getoonde score is dan 0. H11.15: de pakketkeuze telt een verbetering toch mee. Waarschuwing samenstelling: welk segment in RENT_MKT valt is niet bevestigd. Schuiven huurwoningen tussen RENT_MKT en RENT_FR, dan veranderen beide indicatoren zonder dat de woonlasten van dezelfde huishoudens veranderen. Vergelijkbaarheid tussen landen is beperkt doordat de indeling marktprijs/gereduceerde prijs per land verschilt.",
           "samenstelling": {
             "waarschuwing": "Segmentverschuivingen veranderen de indicator zonder dat woonlasten van dezelfde huishoudens veranderen.",
             "bron": {
@@ -346,9 +346,10 @@
         {
           "id": "overbelasting-huur-gereduceerd",
           "rol": "doel",
-          "omschrijving": "Huurders met een gereguleerde of verlaagde huur geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
+          "omschrijving": "Huurders met een huur onder de marktprijs of zonder huur geven niet meer dan 40% van hun besteedbaar inkomen uit aan wonen",
           "indicator": "Housing cost overburden rate van huurders met een huur onder marktprijs of zonder huur (Eurostat tenure RENT_FR). Welk Nederlands huursegment in RENT_FR valt, is niet officieel bevestigd (KL-WON-003). Een verschuiving tussen segmenten kan dit percentage veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen.",
           "eenheid": "% van de huurders met gereduceerde huur",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -387,18 +388,18 @@
           },
           "schaalAlternatief": {
             "p25": 4.4,
-            "p75": 10.32
+            "p75": 10.325
           },
           "politiekDoel": null,
           "basislijn": {
             "2030": {
               "waarde": 12.9,
-              "laag": -1.3,
+              "laag": 0,
               "hoog": 12.9
             },
             "2035": {
               "waarde": 12.9,
-              "laag": -15.5,
+              "laag": 0,
               "hoog": 12.9
             },
             "methode": "standaardtrend",
@@ -410,12 +411,11 @@
             "bron": {
               "id": "WON-001",
               "citaat": "21.2",
-              "vindplaats": "Reeks NL RENT_FR 2021-2025: 21.2, 26.1, 21.9, 14.3, 12.9. Breuk in 2021 (herindeling huurstatus, WON-019: aandeel RENT_FR 2020 = 0.8, 2021 = 25.9). Vijf meetjaren na de breuk, dus standaardtrend (H11.12 en H11.16). OLS-helling 2021-2025 = -2,84 per jaar. Start op de laatste meting: onbegrensde trend 2030 = -1.3 en 2035 = -15.5. Gemeten bereik na de breuk: 12.9 tot 26.1. Het midden stopt op de laagste gemeten waarde 12.9. Band = onbegrensde trend tot geen verandering (12.9). Niet begrensd op 0."
+              "vindplaats": "Reeks NL RENT_FR 2021-2025: 21.2, 26.1, 21.9, 14.3, 12.9. Breuk in 2021 (herindeling huurstatus, WON-019: aandeel RENT_FR 2020 = 0.8, 2021 = 25.9). Vijf meetjaren na de breuk, dus standaardtrend (H11.12 en H11.16). OLS-helling 2021-2025 = -2,84 per jaar. Start op de laatste meting: onbegrensde trend 2030 = -1.3 en 2035 = -15.5. Gemeten bereik na de breuk: 12.9 tot 26.1. Het midden stopt op de laagste gemeten waarde 12.9. De onbegrensde trend ligt onder 0. H11.23: de band blijft de onbegrensde trend tot geen verandering, maar elke getrokken waarde blijft binnen het fysieke bereik 0-100. De onderkant van de band is daarom 0."
             }
           },
           "uitkomstdoelen": [
-            "D1",
-            "D4"
+            "D1"
           ],
           "controlereeks": {
             "omschrijving": "CBS-woonquote (netto huur plus bijkomende woonlasten, gedeeld door besteedbaar inkomen) van huurders van een woningcorporatie, Nederland 2024",
@@ -428,7 +428,7 @@
               "vindplaats": "85949NED, EigenaarHuurder=Huurder van een woningcorporatie (A047047), Huishoudenskenmerken=Totaal, Woningkenmerken=Totaal, Regio=Nederland, Perioden=2024JJ00 (voorlopig), kolom Woonquote_5 (gemiddelde woonquote)"
             }
           },
-          "toelichting": "Reeksbreuk 2021: aandeel RENT_FR van 0,8% in 2020 naar 25,9% in 2021 (WON-019). Vijf meetjaren na de breuk, dus de standaardtrend (H11.12 en H11.16), niet de uitzondering 'geen verandering'. De onbegrensde trend vanaf 12,9 met helling -2,84 komt uit op -1,3 (2030) en -15,5 (2035). Het midden mag niet voorbij het gemeten bereik (12,9 tot 26,1). Omdat 12,9 de laagste waarde in die periode is, blijft het midden 12,9. Dat is de begrenzing van H11.16, niet de afgewezen keuze om bij vijf meetjaren toch 'geen verandering' als regel te nemen. De band is de onbegrensde trend tot geen verandering en is niet op 0 gezet. Waarschuwing samenstelling: welk segment in RENT_FR valt is niet bevestigd. Schuiven huurwoningen tussen segmenten, dan verandert dit percentage zonder dat de woonlasten van dezelfde huishoudens veranderen. De daling van 21,9 (2023) naar 14,3 (2024) kan daar deels door komen; dat is niet vastgesteld. Van de personen onder 60% mediaan valt 61,0% in RENT_FR (WON-017, 2025). Een effect op overbelasting-lage-inkomens valt dus vaak samen met een effect op deze indicator. Dat is overlap binnen het subthema, geen dubbele meting van een ander subthema.",
+          "toelichting": "H11.20: dit subdoel meet woonlasten van huurders die al een huur onder de marktprijs of geen huur hebben, niet de toegang van woningzoekenden. D4 staat hier niet op. Het woord gereguleerd staat niet in de omschrijving: welk segment in RENT_FR valt is niet bevestigd. Reeksbreuk 2021: aandeel RENT_FR van 0,8% in 2020 naar 25,9% in 2021 (WON-019). Vijf meetjaren na de breuk, dus de standaardtrend (H11.12 en H11.16), niet de uitzondering 'geen verandering'. De onbegrensde trend vanaf 12,9 met helling -2,84 komt uit op -1,3 (2030) en -15,5 (2035). Het midden mag niet voorbij het gemeten bereik (12,9 tot 26,1). Omdat 12,9 de laagste waarde in die periode is, blijft het midden 12,9. Dat is de begrenzing van H11.16, niet de afgewezen keuze om bij vijf meetjaren toch 'geen verandering' als regel te nemen. H11.23 zet de onderkant van de band op 0, omdat een percentage niet onder 0 kan. De trekking loopt dus van 0 tot 12,9, met de top op 12,9. Waarschuwing samenstelling: welk segment in RENT_FR valt is niet bevestigd. Schuiven huurwoningen tussen segmenten, dan verandert dit percentage zonder dat de woonlasten van dezelfde huishoudens veranderen. De daling van 21,9 (2023) naar 14,3 (2024) kan daar deels door komen; dat is niet vastgesteld. Van de personen onder 60% mediaan valt 61,0% in RENT_FR (WON-017, 2025). Een effect op overbelasting-lage-inkomens valt dus vaak samen met een effect op deze indicator. Dat is overlap binnen het subthema, geen dubbele meting van een ander subthema.",
           "overlapMetLageInkomens": {
             "waarde": 61.0,
             "jaar": 2025,
@@ -441,11 +441,86 @@
           }
         },
         {
+          "id": "toegang-huurwoning",
+          "rol": "doel",
+          "omschrijving": "Woningzoekenden vinden binnen redelijke tijd een huurwoning",
+          "indicator": "Actieve zoektijd in maanden van huishoudens die in de afgelopen twee jaar naar een huurwoning zijn verhuisd (WoON). WoON publiceert geen totaal voor alle huur, alleen corporatie en private huur apart. De meting gaat over huishoudens die een woning hebben gevonden, niet over woningzoekenden die nog zoeken.",
+          "eenheid": "maanden",
+          "bereik": { "min": 0, "max": 1200 },
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "parlement",
+            "bron": {
+              "id": "WON-012",
+              "citaat": "Dit moet er op termijn toe leiden dat woningzoekenden makkelijker een woning kunnen vinden dan nu het geval is.",
+              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 2.2.1"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-012",
+                "citaat": "Tegelijk neemt de wachttijd voor een sociale huurwoning in alle regio's toe.",
+                "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 1.1"
+              }
+            ],
+            "toelichting": "De memorie noemt een kortere weg naar een woning als doel van de wet, en beschrijft een stijgende wachttijd voor een sociale huurwoning als probleem. Dat draagt lager-beter voor zoektijd. De memorie meet die zoektijd niet."
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": 2024,
+            "bron": null,
+            "toelichting": "Geen enkel landelijk totaal voor alle huur. Twee deelmetingen staan in waarnemingen. Zolang die niet tot een reeks van minstens 10 meetjaren of een EU-27-schaal zijn te brengen, blijft de schaal leeg (H11.22) en telt dit subdoel niet mee. D4 op dit subdoel sluit neveneffecten op D4 dus niet uit."
+          },
+          "waarnemingen": [
+            {
+              "segment": "corporatie",
+              "waarde": 28,
+              "jaar": 2024,
+              "eenheid": "maanden",
+              "bron": {
+                "id": "WON-023",
+                "citaat": "corporatiewoning 28 maanden actief op zoek naar hun huidige woning.",
+                "vindplaats": "Tussen wensen en wonen, WoON 2024, hoofdstuk 4, tekst bij figuur 4.6. Tabel bij figuur 4.6: totaal 28 maanden."
+              },
+              "afwijkendeKop": {
+                "id": "WON-023",
+                "citaat": "Gemiddelde actieve zoektijd corporatiewoning 29 maanden",
+                "vindplaats": "WoON 2024, kop naast figuur 4.5. Wijkt af van de tekst en de tabel (28). De waarde 28 is gebruikt, de kop 29 is niet weggestreept."
+              }
+            },
+            {
+              "segment": "private-huur",
+              "waarde": 9,
+              "jaar": 2024,
+              "eenheid": "maanden",
+              "bron": {
+                "id": "WON-023",
+                "citaat": "Huishoudens die de afgelopen twee jaar een private huurwoning betrokken, waren gemiddeld negen maanden actief op zoek.",
+                "vindplaats": "WoON 2024, hoofdstuk 4, tekst bij figuur 4.7. Tabel bij figuur 4.7: totaal 9 maanden."
+              }
+            }
+          ],
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Een meting (WoON 2024). Geen reeks van 10 meetjaren met dezelfde definitie en geen EU-27-vergelijking. H11.22: schaal null. methode standaardtrend is de formaatwaarde zolang er geen prognose is."
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "H11.21: de overbelastingsindicatoren meten zittende huurders. Dit subdoel is de toegang voor wie nog een huurwoning zoekt. Geschikte schaal ontbreekt (KL-WON-018). Het subdoel telt niet mee (geen schaal). Neveneffecten op D4 blijven daardoor meetellen (H11.6, telMee in het rekenmodel). De WoON-cijfers zijn de zoektijd van huishoudens die al verhuisd zijn. Wie geen woning vond, zit niet in het gemiddelde. Corporatie (28 maanden) en private huur (9 maanden) zijn niet opgeteld: er is geen gepubliceerd totaal en een gewogen gemiddelde zou een eigen berekening zijn. Bereik 0 tot 1200 maanden is 0 tot 100 jaar, de fysieke vloer en een bovengrens gelijk aan de 100 jaar bij indicatoren in jaren."
+        },
+        {
           "id": "netto-budgettaire-last",
           "rol": "kosten",
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema betaalbaarheid huur, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -475,6 +550,7 @@
           "omschrijving": "Deel van de huurwoningen waarvoor een wettelijke maximale huurprijs geldt",
           "indicator": "Aandeel huurwoningen met een wettelijke maximale huurprijs (puntenstelsel sociale huur en middenhuur tot en met 186 punten)",
           "eenheid": "% van de huurvoorraad",
+          "bereik": { "min": 0, "max": 100 },
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -503,7 +579,7 @@
     {
       "id": "woningbouw-aanbod",
       "naam": "Woningbouw, aanbod en ruimte",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "woningtekort",
@@ -511,6 +587,7 @@
           "omschrijving": "Het aantal woningen sluit aan bij het aantal huishoudens dat een woning zoekt",
           "indicator": "Statistisch woningtekort (ABF Primos) als % van de woningvoorraad",
           "eenheid": "% van de woningvoorraad",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "parlement",
@@ -531,7 +608,7 @@
                 "vindplaats": "Primos-prognose 2026, paragraaf 3.5"
               }
             ],
-            "toelichting": "ABF noemt welk tekortpercentage acceptabel is zelf een politieke afweging (WON-013). Het kabinetsdoel van 2% geldt in elke woondealregio, niet als landelijk gemiddelde (WON-014). Onder 2% noemt de kamerbrief risico's op leegstand (WON-014, voetnoot 2). 'Lager is beter' is daarmee niet onbeperkt. Met de schaal na de meetwijziging (P10 4,62) ligt 2% buiten de schaal."
+            "toelichting": "ABF noemt welk tekortpercentage acceptabel is zelf een politieke afweging (WON-013). Het kabinetsdoel van 2% geldt in elke woondealregio, niet als landelijk gemiddelde (WON-014). Onder 2% noemt de kamerbrief risico's op leegstand (WON-014, voetnoot 2). 'Lager is beter' is daarmee niet onbeperkt. H11.22: na de laatste meetwijziging (2025) resteren twee meetjaren met dezelfde definitie. Dat is minder dan 10. De schaal is daarom null en dit subdoel telt niet mee. Het doel van 2% blijft als markering staan, zonder schaal om het op te zetten."
           },
           "huidig": {
             "waarde": 4.6,
@@ -542,27 +619,17 @@
               "vindplaats": "Primos-prognose 2026, Samenvatting, p. 5; ook tabel 3.2"
             }
           },
-          "schaal": {
-            "p10": 4.62,
-            "p90": 4.78,
-            "basis": "nl-2jaar",
-            "jaar": 2026,
-            "bron": {
-              "id": "WON-013",
-              "citaat": "Woningtekort: % van de woningvoorraad",
-              "vindplaats": "Primos-prognose 2026, tabel 3.2. Hele reeks 2018-2026: 3,4 / 3,8 / 4,2 / 3,5 / 3,9 / 4,8 / 4,9 / 4,8 / 4,6. Voetnoot bij de leegstand: meetwijziging in 2023 en extra bron vanaf 2025. H11.12 en H11.16: alleen de periode na de laatste meetwijziging telt. Dat zijn 2025 (4,8) en 2026 (4,6): twee jaar. Label nl-2jaar, niet nl-25jaar. P10/P25/P75/P90 over die twee waarden met lineaire interpolatie (positie = (n-1) x p, gelijk aan Excel PERCENTILE.INC): 4,62 / 4,65 / 4,75 / 4,78. Alleen Nederlandse vergelijking."
-            },
-            "aanvullend": [
-              {
-                "id": "WON-013",
-                "citaat": "In 2023 sterk verbeterd als gevolg van een betere koppeling tussen woningen en energieverbruiksmetingen. Sinds 2025 wordt de CBS Leegstandsmonitor als extra bron ingezet.",
-                "vindplaats": "Primos-prognose 2026, tabel 3.2, voetnoot bij beschikbare leegstand"
-              }
-            ]
+          "schaal": null,
+          "schaalAlternatief": null,
+          "schaalToelichting": {
+            "id": "WON-013",
+            "citaat": "Woningtekort: % van de woningvoorraad",
+            "vindplaats": "Primos-prognose 2026, tabel 3.2. Hele reeks 2018-2026: 3,4 / 3,8 / 4,2 / 3,5 / 3,9 / 4,8 / 4,9 / 4,8 / 4,6. Voetnoot bij de leegstand: meetwijziging in 2023 en extra bron vanaf 2025. H11.22: een Nederlandse schaal vraagt minstens 10 meetjaren met dezelfde definitie. Na de laatste meetwijziging (2025) resteren 2025 (4,8) en 2026 (4,6). De langste homogene stukken ervoor zijn ook korter dan 10 jaar. Schaal null, geen percentielen. Het subdoel telt niet mee (KL-WON-006)."
           },
-          "schaalAlternatief": {
-            "p25": 4.65,
-            "p75": 4.75
+          "schaalBronAanvullend": {
+            "id": "WON-013",
+            "citaat": "In 2023 sterk verbeterd als gevolg van een betere koppeling tussen woningen en energieverbruiksmetingen. Sinds 2025 wordt de CBS Leegstandsmonitor als extra bron ingezet.",
+            "vindplaats": "Primos-prognose 2026, tabel 3.2, voetnoot bij beschikbare leegstand"
           },
           "politiekDoel": {
             "waarde": 2.0,
@@ -614,7 +681,7 @@
             "D1",
             "D4"
           ],
-          "toelichting": "Twee meetwijzigingen in de leegstand die het tekortpercentage voedt (WON-013, tabel 3.2): in 2023 een betere koppeling tussen woningen en energieverbruiksmetingen (sprong van 3,9% in 2022 naar 4,8% in 2023, tegelijk daalt de beschikbare leegstand van 90.000 naar 47.000), en vanaf 2025 de CBS Leegstandsmonitor als extra bron. H11.16: een meetwijziging is een reeksbreuk. Alleen de periode na de laatste breuk telt: 2025 en 2026. Het schaallabel is nl-2jaar. De schaal is daardoor smal (4,62 tot 4,78). De huidige waarde 4,6 ligt onder P10; de getoonde score zit op 100. H11.15: de pakketkeuze rekent onbegrensd, zodat het verschil tussen de prognose 3,8 en 2,9 wel meetelt. Het kabinetsdoel van 2% geldt per woondealregio en ligt ver buiten deze schaal."
+          "toelichting": "Twee meetwijzigingen in de leegstand die het tekortpercentage voedt (WON-013, tabel 3.2): in 2023 een betere koppeling tussen woningen en energieverbruiksmetingen (sprong van 3,9% in 2022 naar 4,8% in 2023, tegelijk daalt de beschikbare leegstand van 90.000 naar 47.000), en vanaf 2025 de CBS Leegstandsmonitor als extra bron. H11.16: een meetwijziging is een reeksbreuk. H11.22: minder dan 10 meetjaren met dezelfde definitie, dus schaal null. Dit subdoel telt niet mee in de score. De basislijn blijft de Primos-prognose (methodiek 4.3), niet een trend die op het gemeten bereik 4,6-4,8 wordt afgekapt. H11.23 begrenst trends. Een officiële prognose is geen doorgerekende trend. Het fysieke bereik 0-100 bindt de prognose 3,8 en 2,9 niet. Het kabinetsdoel van 2% geldt per woondealregio."
         },
         {
           "id": "overbewoning-lage-inkomens",
@@ -622,6 +689,7 @@
           "omschrijving": "Huishoudens met een laag inkomen wonen niet in een te kleine woning",
           "indicator": "Overcrowding rate (te weinig kamers voor de huishoudenssamenstelling) van personen onder 60% van het mediane equivalente inkomen",
           "eenheid": "% van de personen onder 60% mediaan",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -678,7 +746,7 @@
             "bron": {
               "id": "WON-015",
               "citaat": "14.6",
-              "vindplaats": "Reeks NL 2016-2025 (2016 = 14.6, 2025 = 13.4); OLS-helling +0,002 per jaar; band geen verandering tot helling x 1,5"
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 14.6, 2022 = 8.6, 2024 = 17.1, 2025 = 13.4). OLS-helling +0,002 per jaar. Gemeten bereik 8,6 tot 17,1. Het midden 13,4 ligt daarbinnen (H11.23 bindt niet). Band geen verandering tot helling x 1,5, afgerond 13,4."
             }
           },
           "uitkomstdoelen": [
@@ -692,6 +760,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema woningbouw, aanbod en ruimte, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -721,6 +790,7 @@
           "omschrijving": "Regels en procedures vertragen woningbouw zo weinig mogelijk",
           "indicator": "Gemiddelde doorlooptijd van initiatief tot oplevering van een woningbouwproject",
           "eenheid": "jaar",
+          "bereik": { "min": 0, "max": 100 },
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -778,6 +848,7 @@
           "omschrijving": "Eigenaar-bewoners met een hypotheek kunnen hun woonlasten dragen",
           "indicator": "Housing cost overburden rate van eigenaren met een hypotheek of woninglening (Eurostat tenure OWN_L)",
           "eenheid": "% van de eigenaren met hypotheek",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -814,26 +885,26 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 0.2,
-              "laag": 0.0,
+              "waarde": 1.0,
+              "laag": 0,
               "hoog": 1.1
             },
             "2035": {
-              "waarde": 0.0,
-              "laag": 0.0,
+              "waarde": 1.0,
+              "laag": 0,
               "hoog": 1.1
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "WON-001",
               "citaat": "3.1",
-              "vindplaats": "Reeks NL 2016-2025 (2016 = 3.1 met breukvlag b, 2025 = 1.1); OLS-helling -0,175 per jaar; begrensd op 0"
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 3.1 met breukvlag b, 2024 = 1.0, 2025 = 1.1). OLS-helling -0,175 per jaar. Onbegrensde trend 0,2 (2030) en -0,7 (2035). Gemeten bereik 1,0 tot 3,1. H11.23: het midden stopt op 1,0. De band (helling x 1,5) valt onder 0 en is daarom op het fysieke bereik 0 gezet. Bovenkant is geen verandering (1,1)."
             }
           },
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Meet de lasten van zittende eigenaren, niet de toegang voor starters. Eurostat telt bij eigenaren de hypotheekrente na belastingvoordeel (WON-003). Aflossing staat niet in die definitie. Minder hypotheekrenteaftrek verhoogt deze indicator dus direct, terwijl een aflossingseis niet meetelt. NL zit in 2025 op 1,1, vrijwel gelijk aan P10 (1,02). De basislijn gaat naar 0,2 (2030) en 0,0 (2035), onder P10. De getoonde score onderscheidt dan nauwelijks tussen maatregelen. H11.15: de pakketkeuze rekent onbegrensd door, de weergave is begrensd op 0 en 100.",
+          "toelichting": "Meet de lasten van zittende eigenaren, niet de toegang voor starters. Eurostat telt bij eigenaren de hypotheekrente na belastingvoordeel (WON-003). Aflossing staat niet in die definitie. Minder hypotheekrenteaftrek verhoogt deze indicator dus direct, terwijl een aflossingseis niet meetelt. NL zit in 2025 op 1,1, vrijwel gelijk aan P10 (1,02). H11.23: het midden stopt op de laagste gemeten waarde 1,0 (2024), niet op de onbegrensde trend 0,2 en 0,0. 1,0 ligt nog net onder P10. De getoonde score onderscheidt dan nauwelijks tussen maatregelen. H11.15: de pakketkeuze rekent onbegrensd door, de weergave is begrensd op 0 en 100. Een verdelingsindicator die meetelt ontbreekt nog (KL-WON-008). Het subthema blijft concept.",
           "definitieGrens": {
             "bron": {
               "id": "WON-003",
@@ -848,6 +919,7 @@
           "omschrijving": "Aandeel jonge huishoudens dat in een koopwoning woont",
           "indicator": "Voorlopig: aandeel eigenaar-bewoners onder huishoudens met een hoofdbewoner van 25-34 jaar (definitie en bron nog vast te stellen)",
           "eenheid": "%",
+          "bereik": { "min": 0, "max": 100 },
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -877,6 +949,7 @@
           "omschrijving": "Aandeel inwoners dat in een eigen woning woont",
           "indicator": "Aandeel van de bevolking in een koopwoning (Eurostat tenure OWN)",
           "eenheid": "% van de bevolking",
+          "bereik": { "min": 0, "max": 100 },
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -923,7 +996,7 @@
             "bron": {
               "id": "WON-019",
               "citaat": "69.0",
-              "vindplaats": "Reeks NL 2016-2025 (2016 = 69.0, 2025 = 68.8); OLS-helling +0,013 per jaar"
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 69.0, 2022 = 70.6, 2025 = 68.8). OLS-helling +0,013 per jaar. Gemeten bereik 68,8 tot 70,6. Het midden 68,9 ligt daarbinnen (H11.23 bindt niet). Fysiek bereik 0-100 bindt de band niet."
             }
           },
           "uitkomstdoelen": [
@@ -936,6 +1009,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema koopmarkt en starters, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -965,6 +1039,7 @@
           "omschrijving": "Strengheid van de wettelijke leennormen voor een hypotheek",
           "indicator": "Voorlopig: wettelijke maximale financieringslast en loan-to-value (definitie nog vast te stellen)",
           "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -1001,6 +1076,7 @@
           "omschrijving": "Huishoudens met een laag inkomen kunnen hun woning voldoende warm houden",
           "indicator": "Aandeel personen onder 60% van het mediane equivalente inkomen dat de woning niet voldoende warm kan houden (zelfrapportage, EU-SILC)",
           "eenheid": "% van de personen onder 60% mediaan",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -1044,12 +1120,12 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 30.0,
+              "waarde": 21.6,
               "laag": 21.3,
               "hoog": 34.4
             },
             "2035": {
-              "waarde": 38.8,
+              "waarde": 21.6,
               "laag": 21.3,
               "hoog": 47.5
             },
@@ -1057,7 +1133,7 @@
             "bron": {
               "id": "WON-016",
               "citaat": "7.9",
-              "vindplaats": "Reeks NL 2016-2025 (2016 = 7.9, 2022 = 14.9, 2023 = 21.6, 2025 = 21.3); OLS-helling +1,749 per jaar"
+              "vindplaats": "Reeks NL 2016-2025 (2016 = 7.9, 2018 = 6.3, 2023 = 21.6, 2025 = 21.3). OLS-helling +1,749 per jaar. Onbegrensde trend 30,0 (2030) en 38,8 (2035). Gemeten bereik 6,3 tot 21,6. H11.23: het midden stopt op 21,6, ook zonder reeksbreuk. Band = geen verandering (21,3) tot helling x 1,5 (34,4 en 47,5), binnen het fysieke bereik 0-100."
             }
           },
           "uitkomstdoelen": [
@@ -1065,7 +1141,7 @@
             "D7",
             "D4"
           ],
-          "toelichting": "Trend sterk beïnvloed door de energieprijzen van 2022-2023; de lineaire doortrekking is waarschijnlijk te hoog (KL-WON-015). P90 is 32,2. Het midden 2030 (30,0) ligt daar nog onder; de bovenkant van die band (34,4) en het midden 2035 (38,8) liggen erboven. De getoonde score loopt dan tegen 0 aan (lager-beter). H11.15: de pakketkeuze rekent onbegrensd door. Uitkomstdoel D7 blijft gekoppeld: deze indicator meet al of mensen met een laag inkomen de woning warm kunnen houden. Een extra neveneffect op D7 in dit subthema zou dezelfde uitkomst nog eens tellen (H11.6)."
+          "toelichting": "Trend sterk beïnvloed door de energieprijzen van 2022-2023; de lineaire doortrekking is waarschijnlijk te hoog (KL-WON-015). H11.23: de onbegrensde trend (30,0 en 38,8) ligt boven de hoogste gemeten waarde 21,6 (2023). Het midden is 21,6. De band loopt nog tot 34,4 (2030) en 47,5 (2035). P90 is 32,2. Het midden 21,6 ligt daar onder. De bovenkant van de band ligt erboven. H11.15: de pakketkeuze rekent onbegrensd door. Uitkomstdoel D7 blijft gekoppeld: deze indicator meet al of mensen met een laag inkomen de woning warm kunnen houden. Een extra neveneffect op D7 in dit subthema zou dezelfde uitkomst nog eens tellen (H11.6)."
         },
         {
           "id": "efg-labels",
@@ -1073,6 +1149,7 @@
           "omschrijving": "Weinig woningen met een slecht energielabel",
           "indicator": "Aandeel woningen met energielabel E, F of G",
           "eenheid": "% van de woningvoorraad",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -1093,13 +1170,13 @@
           "schaalAlternatief": null,
           "politiekDoel": {
             "waarde": 0,
-            "soort": "kabinet",
+            "soort": null,
             "bron": {
               "id": "WON-005",
               "citaat": "Woningcorporaties blijven onverminderd inzet plegen om uiterlijk in 2028 alle E, F en G-labels uit de",
               "vindplaats": "Nationale Prestatieafspraken 2025-2035; geldt alleen voor corporatiewoningen, jaar 2028"
             },
-            "toelichting": "Het doel 0 geldt voor corporatiewoningen, uiterlijk 2028 (WON-005). De indicator meet het aandeel E-, F- en G-labels in de hele woningvoorraad. Die populaties vallen niet samen."
+            "toelichting": "Het streven 0 geldt voor corporatiewoningen, uiterlijk 2028 (WON-005). De Nationale Prestatieafspraken zijn een afspraak van Rijk, Aedes, VNG en Woonbond, geen wet, kabinetsbesluit of parlementsbesluit. soort blijft daarom leeg, in lijn met richtingOnderbouwing soort consensus. De indicator meet het aandeel E-, F- en G-labels in de hele woningvoorraad. Die populaties vallen niet samen."
           },
           "basislijn": {
             "2030": null,
@@ -1111,7 +1188,7 @@
             "D7",
             "D2"
           ],
-          "toelichting": "Huidige waarde niet gevonden (KL-WON-009). Het politieke doel van 0 komt uit de Nationale Prestatieafspraken en geldt alleen voor corporatiewoningen."
+          "toelichting": "Huidige waarde niet gevonden (KL-WON-009). Het streven van 0 komt uit de Nationale Prestatieafspraken en geldt alleen voor corporatiewoningen. politiekDoel.soort is leeg: de afspraak is geen kabinets- of parlementsbesluit."
         },
         {
           "id": "co2-woningen",
@@ -1119,11 +1196,16 @@
           "omschrijving": "Lagere broeikasgasuitstoot van woningen",
           "indicator": "Directe CO2-uitstoot van woningen (Mton per jaar)",
           "eenheid": "Mton CO2-eq per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "wet",
-            "bron": null,
-            "toelichting": "Klimaatwet; bron nog niet geopend in deze run (KL-WON-010)"
+            "bron": {
+              "id": "WON-024",
+              "citaat": "onomkeerbaar en stapsgewijs terugdringen van de emissies van broeikasgassen in Nederland",
+              "vindplaats": "Klimaatwet, artikel 2 lid 1, versie geldend van 1 januari 2026. De wet noemt de nationale emissies, niet de uitstoot van woningen apart."
+            },
+            "toelichting": "De Klimaatwet draagt lager-beter voor broeikasgasemissies. Ze legt geen apart doel voor woningen vast. De waarde en de PBL-prognose ontbreken nog (KL-WON-010)."
           },
           "huidig": {
             "waarde": null,
@@ -1150,6 +1232,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema verduurzaming woningvoorraad, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -1179,6 +1262,7 @@
           "omschrijving": "Lage administratieve lasten voor woningeigenaren en verhuurders bij verduurzaming, bij gelijk doelbereik",
           "indicator": "Voorlopig: administratieve lasten (uren of euro per jaar) van verduurzamingsregels voor woningeigenaren en verhuurders (definitie en bron nog vast te stellen)",
           "eenheid": "nog vast te stellen",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -1218,6 +1302,7 @@
           "omschrijving": "Zo weinig mogelijk mensen zijn dakloos",
           "indicator": "Geschat aantal dakloze mensen van 18 tot 65 jaar op 1 januari (CBS, geregistreerd plus bijschatting)",
           "eenheid": "x 1.000 personen",
+          "bereik": { "min": 0, "max": 17942.942 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "parlement",
@@ -1275,7 +1360,7 @@
             "D2",
             "D4"
           ],
-          "toelichting": "Reeksbreuk 2022 (nieuwe CBS-methode), 3 meetjaren erna: basislijn volgens H11.12. Geen schaal: geen vergelijkbare EU-27-data en de Nederlandse reeks in deze methode loopt pas vanaf 2022 (KL-WON-013)."
+          "toelichting": "Reeksbreuk 2022 (nieuwe CBS-methode), 3 meetjaren erna: basislijn volgens H11.12 (midden = geen verandering). H11.22 bevestigt schaal null: minder dan 10 meetjaren met dezelfde definitie, en geen EU-27-schaal (KL-WON-013). Samen met zoektijd-sociale-huur (ook schaal null) heeft dit subthema geen subdoel dat meetelt. Het blijft concept. Bereik 0 tot 17942,942 (x 1.000 personen) is 0 tot de bevolking op 1 januari 2024. De band 52,2 en 68,2 ligt daarbinnen. H11.23 kapt de band niet af op het gemeten maximum 33: de band is de trend sinds de breuk, het midden is geen verandering."
         },
         {
           "id": "zoektijd-sociale-huur",
@@ -1283,17 +1368,22 @@
           "omschrijving": "Woningzoekenden vinden binnen redelijke tijd een sociale huurwoning",
           "indicator": "Gemiddelde inschrijfduur of zoektijd bij toewijzing van een sociale huurwoning (definitie nog vast te stellen)",
           "eenheid": "jaar",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "parlement",
-            "bron": null,
-            "toelichting": "Bron nog niet geopend (KL-WON-012)"
+            "bron": {
+              "id": "WON-012",
+              "citaat": "Dit moet er op termijn toe leiden dat woningzoekenden makkelijker een woning kunnen vinden dan nu het geval is.",
+              "vindplaats": "MvT Kamerstuk 36512, nr. 3, par. 2.2.1"
+            },
+            "toelichting": "De meting is WoON 2024: 28 maanden actieve zoektijd naar een corporatiewoning voor wie al verhuisde (WON-023). Een jaar, geen schaal (KL-WON-012, H11.22)."
           },
           "huidig": {
             "waarde": null,
             "jaar": null,
             "bron": null,
-            "toelichting": "Geen landelijke reeks gevonden in deze run (KL-WON-012)"
+            "toelichting": "WoON 2024 meet 28 maanden voor corporatie en 9 maanden voor private huur, alleen voor wie al verhuisde (WON-023, KL-WON-012). Geen reeks van 10 meetjaren. waarde blijft leeg: de indicatordefinitie (inschrijfduur bij toewijzing) is nog niet dezelfde grootheid als die zoektijd, en een enkel jaartal is geen schaal."
           },
           "schaal": null,
           "schaalAlternatief": null,
@@ -1315,6 +1405,7 @@
           "omschrijving": "Verplichte urgentieregeling voor woningzoekenden",
           "indicator": "Aanwezigheid en reikwijdte van de wettelijk verplichte urgentieregeling in de huisvestingsverordening",
           "eenheid": "nog niet als reeks gemeten",
+          "bereik": null,
           "richting": null,
           "richtingOnderbouwing": {
             "soort": null,
@@ -1350,6 +1441,7 @@
           "omschrijving": "Netto budgettaire last van de maatregelen in dit subthema per huishouden",
           "indicator": "Netto budgettaire last (uitgaven min ontvangsten van de overheid) van maatregelen in subthema dakloosheid en sociale huur, gedeeld door het aantal particuliere huishoudens",
           "eenheid": "euro per huishouden per jaar",
+          "bereik": null,
           "richting": "lager-beter",
           "richtingOnderbouwing": {
             "soort": "consensus",
@@ -1389,7 +1481,7 @@
     },
     {
       "id": "KL-WON-003",
-      "omschrijving": "Eurostat-reeksen naar huurstatus (RENT_MKT, RENT_FR) hebben voor NL een ongemarkeerde breuk in 2021: het aandeel RENT_MKT daalt van 30,1% naar 4,0% en RENT_FR stijgt van 0,8% naar 25,9% (WON-019, hele bevolking). Na de breuk zijn er vijf meetjaren (2021-2025). De basislijn volgt daarom de standaardtrend, met het midden begrensd op het gemeten bereik en de band gelijk aan de onbegrensde trend tot geen verandering (H11.12 en H11.16). Open: officiële bevestiging welk Nederlands huursegment in welke Eurostat-categorie valt. Zolang dat ontbreekt, kan een verschuiving tussen segmenten beide overbelastingpercentages veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen. De daling van RENT_FR van 21,9 (2023) naar 14,3 (2024) kan daar deels door komen; dat is niet vastgesteld.",
+      "omschrijving": "Eurostat-reeksen naar huurstatus (RENT_MKT, RENT_FR) hebben voor NL een ongemarkeerde breuk in 2021: het aandeel RENT_MKT daalt van 30,1% naar 4,0% en RENT_FR stijgt van 0,8% naar 25,9% (WON-019, hele bevolking). Na de breuk zijn er vijf meetjaren (2021-2025). De basislijn volgt daarom de standaardtrend, met het midden begrensd op het gemeten bereik en de band gelijk aan de onbegrensde trend tot geen verandering (H11.12 en H11.16). H11.23 zet die band binnen het fysieke bereik 0-100. Bij RENT_FR is de onderkant daarom 0, niet -1,3 of -15,5. Open: officiële bevestiging welk Nederlands huursegment in welke Eurostat-categorie valt. Zolang dat ontbreekt, kan een verschuiving tussen segmenten beide overbelastingpercentages veranderen zonder dat de woonlasten van dezelfde huishoudens veranderen. De daling van RENT_FR van 21,9 (2023) naar 14,3 (2024) kan daar deels door komen; dat is niet vastgesteld.",
       "benodigdeData": "Methodologische toelichting van CBS of Eurostat over de herindeling van huurstatus in EU-SILC NL vanaf 2021, en of latere segmentverschuivingen (gereguleerde huur tegenover marktprijs) de categorieën RENT_MKT en RENT_FR veranderen. CBS-woonquote (85949NED) blijft de Nederlandse controlereeks."
     },
     {
@@ -1404,8 +1496,8 @@
     },
     {
       "id": "KL-WON-006",
-      "omschrijving": "Woningtekort: geen Europese vergelijking. De reeks 2018-2026 bevat meetwijzigingen in 2023 (betere koppeling woningen en energieverbruik) en 2025 (CBS Leegstandsmonitor als extra bron). H11.16 behandelt dat als reeksbreuk. De schaal gebruikt alleen 2025-2026 en heet nl-2jaar. Die schaal is smal, dus getoonde scores lopen snel tegen 0 of 100 aan (H11.15 houdt de pakketkeuze onbegrensd). Het midden van de basislijn is de Primos-prognose (3,8 in 2030 en 2,9 in 2035). De band loopt eenzijdig tot 4,6 (geen verandering), omdat na de laatste breuk minder dan vijf meetjaren zijn en Primos de productieveronderstelling mogelijk te optimistisch noemt. Er is geen gepubliceerde band van ABF voor het tekortpercentage zelf.",
-      "benodigdeData": "Langere vergelijkbare reeks na de meetwijziging van 2025, of een door ABF gepubliceerde onzekerheidsband voor het tekortpercentage. Europese spanningsindicator."
+      "omschrijving": "Woningtekort: geen Europese vergelijking. De reeks 2018-2026 bevat meetwijzigingen in 2023 en 2025. H11.22: na de laatste meetwijziging resteren twee meetjaren, minder dan 10 met dezelfde definitie. De schaal is null en het subdoel telt niet mee. Een schaal over twee waarden (eerder 4,62-4,78) is daarmee van tafel. Het midden van de basislijn blijft de Primos-prognose (3,8 in 2030 en 2,9 in 2035), want dat is een prognose en geen trend (methodiek 4.3, H11.23). De band loopt eenzijdig tot 4,6. Er is geen gepubliceerde band van ABF voor het tekortpercentage zelf.",
+      "benodigdeData": "Minstens 10 meetjaren na de meetwijziging van 2025 met dezelfde definitie, of een EU-27-schaal. Daarnaast een door ABF gepubliceerde onzekerheidsband voor het tekortpercentage."
     },
     {
       "id": "KL-WON-007",
@@ -1414,8 +1506,8 @@
     },
     {
       "id": "KL-WON-008",
-      "omschrijving": "toegang-starters is context (methodiek 4.2): een hoger aandeel eigenaar-bewoners onder jonge huishoudens is dezelfde omstreden richting als eigenwoningbezit. De definitie is voorlopig. Een verdelingsindicator met een breed gedragen richting, ongeacht koop of huur, is nog niet ingevuld. Het subthema koopmarkt-starters blijft daarom concept (H11.17).",
-      "benodigdeData": "Indicator van betaalbaarheid of overbelasting voor jonge huishoudens, ongeacht woonvorm, met bron en schaal. CBS of Eurostat naar leeftijd blijft bruikbaar als context."
+      "omschrijving": "toegang-starters is context (methodiek 4.2): een hoger aandeel eigenaar-bewoners onder jonge huishoudens is dezelfde omstreden richting als eigenwoningbezit. De definitie is voorlopig. Een verdelingsindicator met een breed gedragen richting, ongeacht koop of huur, is in deze laatste herstelronde niet gevonden. Het subthema koopmarkt-starters blijft concept (H11.17) en komt niet ter goedkeuring.",
+      "benodigdeData": "Indicator van betaalbaarheid of overbelasting voor jonge huishoudens, ongeacht woonvorm, met bron en schaal volgens 4.2 of H11.22. CBS of Eurostat naar leeftijd blijft bruikbaar als context."
     },
     {
       "id": "KL-WON-009",
@@ -1424,8 +1516,8 @@
     },
     {
       "id": "KL-WON-010",
-      "omschrijving": "CO2-uitstoot woningen en PBL-prognose (KEV) niet opgezocht.",
-      "benodigdeData": "PBL Klimaat- en Energieverkenning, sector gebouwde omgeving, deel woningen; Eurostat env_air_gge voor EU-schaal per inwoner."
+      "omschrijving": "De richting lager-beter voor CO2-uitstoot steunt nu op de Klimaatwet (WON-024, artikel 2). De wet gaat over nationale emissies, niet over woningen apart. De huidige waarde en de PBL-prognose (KEV) zijn nog niet opgezocht. Het subdoel blijft daarom concept.",
+      "benodigdeData": "PBL Klimaat- en Energieverkenning, sector gebouwde omgeving, deel woningen; Eurostat env_air_gge voor een EU-schaal per inwoner."
     },
     {
       "id": "KL-WON-011",
@@ -1434,13 +1526,13 @@
     },
     {
       "id": "KL-WON-012",
-      "omschrijving": "Geen landelijke reeks wachttijd of zoektijd sociale huur gevonden.",
-      "benodigdeData": "Landelijke registratie inschrijfduur bij toewijzing (corporaties, WoON)."
+      "omschrijving": "WoON 2024 (WON-023) geeft een actieve zoektijd van 28 maanden voor huishoudens die in de afgelopen twee jaar naar een corporatiewoning verhuisden, en 9 maanden voor private huur. Dat is een meting, geen reeks van 10 meetjaren, en het zijn geslaagde verhuizers. Een landelijke reeks inschrijfduur bij toewijzing is niet gevonden. H11.22: schaal null. zoektijd-sociale-huur telt niet mee.",
+      "benodigdeData": "Landelijke reeks van minstens 10 meetjaren, inschrijfduur bij toewijzing of zoektijd inclusief niet-geslaagden (corporaties of opeenvolgende WoON-golven met dezelfde definitie)."
     },
     {
       "id": "KL-WON-013",
-      "omschrijving": "Dakloosheid: geen vergelijkbare EU-27-data; CBS-reeks in huidige methode vanaf 2022 (3 meetjaren); personen onder 18 en vanaf 65 jaar niet meegeteld; cijfers 2025 nog niet in StatLine.",
-      "benodigdeData": "Nieuwe CBS-cijfers; ETHOS-conforme Europese telling."
+      "omschrijving": "Dakloosheid: geen vergelijkbare EU-27-data; CBS-reeks in huidige methode vanaf 2022 (3 meetjaren). H11.22: schaal null. Personen onder 18 en vanaf 65 jaar niet meegeteld. Cijfers 2025 nog niet in StatLine. Samen met de zoektijd zonder schaal telt in dit subthema geen subdoel mee.",
+      "benodigdeData": "Nieuwe CBS-cijfers over minstens 10 meetjaren met dezelfde definitie, of een ETHOS-conforme Europese telling voor een EU-schaal."
     },
     {
       "id": "KL-WON-014",
@@ -1461,6 +1553,21 @@
       "id": "KL-WON-017",
       "omschrijving": "dakloosheid-sociale-huur: de verplichte urgentieregeling (WON-012) is een gebod. Een vrijheid-indicator met breed gedragen richting is niet gevonden. Daarom staat urgentieregeling als context-subdoel (H11.14) en telt D5 mee via de vrijheidscheck. Kandidaat voor later: administratieve lasten van de urgentieregeling voor gemeenten en woningzoekenden bij gelijke toegang tot een woning.",
       "benodigdeData": "Meting van die lasten in uren of euro per jaar, bijvoorbeeld uit een regeldrukparagraaf of een ATR-advies bij de Wet versterking regie volkshuisvesting."
+    },
+    {
+      "id": "KL-WON-018",
+      "omschrijving": "Toegang tot een huurwoning (betaalbaarheid-huur, H11.21). WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar verhuisden: 28 maanden naar een corporatiewoning en 9 maanden naar een private huurwoning (WON-023). Er is geen totaal voor alle huur, geen reeks van 10 meetjaren en geen EU-27-vergelijking. H11.22: schaal null, het subdoel telt niet mee. De meting sluit woningzoekenden uit die geen woning vonden. Een kop in dezelfde publicatie noemt 29 maanden voor corporatie; tekst en tabel noemen 28. D4 blijft als neveneffect meetellen zolang dit subdoel niet meetelt.",
+      "benodigdeData": "Landelijke reeks van minstens 10 meetjaren met dezelfde definitie van zoektijd of slaagkans voor woningzoekenden naar een huurwoning, inclusief wie niet slaagt, of een EU-27-indicator. Een gepubliceerd totaal voor alle huur, niet alleen corporatie en private huur apart."
+    },
+    {
+      "id": "KL-WON-019",
+      "omschrijving": "Inwonende woningzoekenden zijn geen eigen groep. Ze vallen in de groep van het huishouden waar ze wonen. Methodiek 5.4 noemt ze als voorbeeld. Hun toegangseffect is daardoor niet apart zichtbaar in de groepsindeling. Een eigen groep zou mensen dubbel tellen, en een CBS-aantal dat de bevolking alsnog in precies een groep snijdt is niet gevonden. Het toegangssubdoel toegang-huurwoning dekt die kant op indicatorniveau, maar telt niet mee (KL-WON-018).",
+      "benodigdeData": "CBS-aantal inwonende woningzoekenden dat optelt met de andere woongroepen tot de bevolking, zonder overlap, plus een armoedecijfer voor de kwetsbaarheidstoets."
+    },
+    {
+      "id": "KL-WON-020",
+      "omschrijving": "overbelasting-lage-inkomens, overbewoning-lage-inkomens en warm-wonen-lage-inkomens gebruiken de Eurostat-grens van 60% van de mediaan. De inkomensgroepen in dit kader volgen H11.18: laag is het eerste kwintiel. Dat zijn niet dezelfde mensen. Scoringsruns moeten het groepseffect 'laag' niet invullen alsof het de populatie van deze indicatoren is.",
+      "benodigdeData": "Geen nieuwe meting nodig voor het kader. Bij scoren het onderscheid expliciet houden, of een Eurostat- of CBS-reeks op het eerste kwintiel als die de indicator een-op-een dekt."
     }
   ]
 }

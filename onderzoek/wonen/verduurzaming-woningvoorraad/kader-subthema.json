@@ -1,0 +1,478 @@
+{
+  "id": "verduurzaming-woningvoorraad",
+  "naam": "Verduurzaming woningvoorraad",
+  "status": "concept",
+  "subdoelen": [
+    {
+      "id": "warm-wonen-lage-inkomens",
+      "rol": "verdeling",
+      "omschrijving": "Huishoudens met een laag inkomen kunnen hun woning voldoende warm houden",
+      "indicator": "Aandeel personen onder 60 procent van het mediane equivalente inkomen dat de woning niet voldoende warm kan houden (zelfrapportage, EU-SILC)",
+      "eenheid": "% van de personen onder 60% mediaan",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1206",
+          "citaat": "Bij de toepassing van de regels gesteld bij of krachtens deze wet is het uitgangspunt dat energiearmoede wordt tegengegaan.",
+          "vindplaats": "Energiewet, artikel 1.7 lid 1"
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1206",
+            "citaat": "wat de ontwikkelingen zijn met betrekking tot het terugdringen van energiearmoede",
+            "vindplaats": "Energiewet, artikel 1.7 lid 3"
+          },
+          {
+            "id": "WON-1207",
+            "citaat": "self-assessment of the household's energy poverty situation",
+            "vindplaats": "EPAH-leaflet, kolom definitie en beperkingen. De wet noemt deze Eurostat-indicator niet, daarom geen soort wet (H11.25)."
+          }
+        ],
+        "toelichting": "Lager is beter omdat de wet energiearmoede laat terugdringen. De EPAH-leaflet, een publicatie van de Europese Commissie, noemt deze indicator een zelfbeoordeling van de energiearmoedesituatie van het huishouden. De wet noemt ilc_mdes01 niet, dus soort is consensus en niet wet. De indicator meet een betaalbaarheidsprobleem van warmte, niet de uitstoot."
+      },
+      "huidig": {
+        "waarde": 21.3,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1201",
+          "citaat": "21.3",
+          "vindplaats": "ilc_mdes01, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+        }
+      },
+      "schaal": {
+        "p10": 8.14,
+        "p90": 32.2,
+        "basis": "eu27",
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1202",
+          "citaat": "Inability to keep home adequately warm",
+          "vindplaats": "P10/P25/P75/P90 over de 27 lidstaten, 2025, PERCENTILE.INC. Landenwaarden in kader-subthema.md. Luxemburg heeft vlag b, Litouwen vlag p. Beide blijven in de percentielen."
+        }
+      },
+      "schaalAlternatief": { "p25": 10.4, "p75": 25.25 },
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": { "waarde": 21.6, "laag": 21.3, "hoog": 34.4 },
+        "2035": { "waarde": 21.6, "laag": 21.3, "hoog": 47.5 },
+        "methode": "standaardtrend",
+        "bron": {
+          "id": "WON-1205",
+          "citaat": "Inability to keep home adequately warm",
+          "vindplaats": "Reeks NL 2016-2025 in kader-subthema.md. Anker 2016 is 7,9 met vlag b (WON-1203). Hoogste punt 21,6 in 2023 (WON-1204). Helling +1,749 per jaar. Midden begrensd op 21,6 (H11.23). Band: geen verandering 21,3 tot helling maal 1,5."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1203",
+            "citaat": "7.9",
+            "vindplaats": "ilc_mdes01, NL, 2016, B_60. Vlag b. Eerste jaar van het venster na de breuk."
+          },
+          {
+            "id": "WON-1204",
+            "citaat": "21.6",
+            "vindplaats": "ilc_mdes01, NL, 2023, B_60. Hoogste waarde in 2016-2025."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D1"],
+      "toelichting": "Meetellende verdeling. H11.20: alleen D1. De indicator meet of mensen met een laag inkomen de woning warm kunnen houden, een vaste last. Niet de uitstoot (D7), niet de gezondheid (D2) en niet de toegang tot een woning (D4). H11.6: het ontbreken van D7 sluit een klimaatneveneffect niet uit. De uitstoot zelf staat op uitstoot-huishoudens. H11.26: tien metingen 2016-2025. Vlag b op 2016 is het begin van het venster, zoals in het goedgekeurde huurkader. H11.23: het midden stopt op 21,6. H11.27: de band loopt tot 34,4 (2030) en 47,5 (2035). P90 is 32,2. De bovenkant van de band ligt daarboven. H11.15: de pakketkeuze rekent onbegrensd door. De sprong na 2021 volgt de energieprijzen. Een lineaire doortrekking beschrijft dat slecht (KL-WON-1205). Een planbureauprognose van deze indicator is niet gevonden, dus de standaardtrend (methodiek 4.3). 60 procent van de mediaan is niet het eerste kwintiel (KL-WON-1206). Dit is niet de betalingsachterstand op de energierekening. Die hoort bij thema Klimaat en energie."
+    },
+    {
+      "id": "uitstoot-huishoudens",
+      "rol": "doel",
+      "omschrijving": "Lagere directe broeikasgasuitstoot van particuliere huishoudens",
+      "indicator": "Directe broeikasgasuitstoot van de klimaatsector particulier huishouden (CBS 85669NED, SBI-sectie T, totaal broeikasgassen)",
+      "eenheid": "megaton CO2-equivalent per jaar",
+      "bereik": { "min": 0, "max": 40 },
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1216",
+          "citaat": "Het doel is een emissievrije gebouwenvoorraad in 2050, met tussentijdse doelen en eisen.",
+          "vindplaats": "IPLO, tijdlijn EPBD IV. De richtlijn noemt de gebouwenvoorraad, niet deze CBS-reeks. Daarom geen soort wet (H11.25)."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1217",
+            "citaat": "de netto-uitstoot van broeikasgassen uiterlijk in 2050 tot nul reduceert",
+            "vindplaats": "Klimaatwet, artikel 2 lid 1. De wet noemt de nationale netto-uitstoot, niet de huishoudelijke uitstoot. De woorden woning en gebouw komen in de geldende tekst niet voor."
+          },
+          {
+            "id": "WON-1212",
+            "citaat": "Dit betreft de SBI-sectie T.",
+            "vindplaats": "85669NED, klimaatsector 1050010 Particulier huishouden"
+          }
+        ],
+        "toelichting": "Lager tot een emissievrije gebouwenvoorraad in 2050 wordt gedragen door de Nederlandse toelichting op de EPBD IV. De Klimaatwet draagt die richting voor de nationale netto-uitstoot, niet voor deze sector. Soort is daarom consensus. De indicator is de directe uitstoot van huishoudens, vooral het stoken van woningen. Elektriciteit en stadswarmte zitten er niet in."
+      },
+      "huidig": {
+        "waarde": 11.8,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1208",
+          "citaat": "11.8",
+          "vindplaats": "85669NED, klimaatsector 1050010, emissie T001372, 2025JJ00. Voorlopig (WON-1211)."
+        }
+      },
+      "schaal": {
+        "p10": 12.56,
+        "p90": 22.1,
+        "basis": "nl-25jaar",
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1210",
+          "citaat": "28.2",
+          "vindplaats": "85669NED, 1050010, T001372, 1996JJ00. Anker van de reeks, niet de schaal zelf. P10/P90 over 2001-2025 (25 jaren), PERCENTILE.INC. Waarden in kader-subthema.md. Alleen Nederlandse vergelijking."
+        }
+      },
+      "schaalAlternatief": { "p25": 16.5, "p75": 20.9 },
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": { "waarde": 11.1, "laag": 9.2, "hoog": 13.1 },
+        "2035": { "waarde": 7.3, "laag": 5.5, "hoog": 11.1 },
+        "methode": "prognose-verandering",
+        "bron": {
+          "id": "WON-1215",
+          "citaat": "Het aardgasverbruik van de huishoudens daalt van 196 petajoule in 2025 (na weercorrectie 217 petajoule) naar 184 [152-218] petajoule in 2030.",
+          "vindplaats": "KEV 2026, paragraaf 4.3. De KEV publiceert deze petajoules, niet de megaton van alleen huishoudens. Aanname: de directe uitstoot beweegt evenredig met het aardgas, omdat de CO2 van de gebouwde omgeving nagenoeg volledig uit aardgas komt. 2030 = 11,8 maal 184/196. 2035 = dat punt plus vijf maal de helling 2016-2025 (H11.28)."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1215",
+            "citaat": "De CO2-uitstoot kwam nagenoeg volledig voort uit het aardgasverbruik.",
+            "vindplaats": "KEV 2026, paragraaf 4.3, over de gebouwde omgeving in 2025."
+          },
+          {
+            "id": "WON-1209",
+            "citaat": "17.7",
+            "vindplaats": "85669NED, 1050010, 2016JJ00. Eerste jaar van de helling. Helling -0,748 megaton per jaar."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D7"],
+      "toelichting": "Meetellende uitkomst van de verduurzaming. H11.20: alleen D7. De reeks meet tonnen, niet het inkomen (D1) en niet de staatsschuld (D8). H11.24: dit is de uitkomst, niet het label of de warmtepomp. H11.22: 25 meetjaren 2001-2025, dezelfde tabel, door CBS elk jaar als geheel herberekend (WON-1211). Geen breuk in de laatste tien jaar. Schaal nl-25jaar, alleen Nederlandse vergelijking. 2025 is voorlopig (H11.36), geen definitiebreuk. De huidige 11,8 ligt onder P10 12,56. De getoonde positie is daardoor 100. Verdere daling telt in de pakketkeuze onbegrensd (H11.15, KL-WON-1215). Een EU-27-reeks van precies deze klimaatsector is niet gevonden. Eurostat CRF 1.A.4.b is 11,375 megaton in 2024 tegen CBS 11,8 (KL-WON-1201). H11.35: de KEV-prognose is aardgas in petajoule, niet deze megaton. Alleen de verandering gaat de basislijn in. Dat is een aanname (KL-WON-1202). 11,1 in 2030 ligt onder het gemeten minimum 11,8. Een officiële verandering mag daar (H11.35). 2035 telt de helling erbij en wordt niet teruggezet op 11,8. Elektriciteit en stadswarmte zitten niet in de indicator (KL-WON-1213). Het sectordoel van 13,2 megaton hoort bij de bredere gebouwde omgeving, niet bij deze reeks."
+    },
+    {
+      "id": "uitstoot-gebouwde-omgeving",
+      "rol": "context",
+      "omschrijving": "De broeikasgasuitstoot van de gebouwde omgeving daalt richting het sectordoel",
+      "indicator": "Directe broeikasgasuitstoot van de klimaatsector gebouwde omgeving (huishoudens plus dienstensector, CBS 85669NED)",
+      "eenheid": "megaton CO2-equivalent per jaar",
+      "bereik": { "min": 0, "max": 40 },
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1216",
+          "citaat": "Het doel is een emissievrije gebouwenvoorraad in 2050, met tussentijdse doelen en eisen.",
+          "vindplaats": "IPLO, tijdlijn EPBD IV"
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1215",
+            "citaat": "Het sectordoel voor de gebouwde omgeving is 13,2 megaton CO2-equivalenten in 2030.",
+            "vindplaats": "KEV 2026, paragraaf 4.3. PBL rapporteert het doel. De vaststellende kamerbrief is in deze run niet geopend."
+          }
+        ],
+        "toelichting": "Lager-beter volgt het doel van een emissievrije gebouwenvoorraad en het gerapporteerde sectordoel, dat lager ligt dan de stand. De Klimaatwet noemt deze sector niet. Rol is context vanwege de overlap met uitstoot-huishoudens (H11.33), niet omdat de richting omstreden is."
+      },
+      "huidig": {
+        "waarde": 16.3,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1213",
+          "citaat": "16.3",
+          "vindplaats": "85669NED, klimaatsector A050127, 2025JJ00. Zelfde getal als de KEV."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1215",
+            "citaat": "uit op 16,3 megaton CO2-equivalenten",
+            "vindplaats": "KEV 2026, paragraaf 4.3. Voorlopige cijfers. De KEV corrigeert dit cijfer niet voor het weer."
+          }
+        ]
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": {
+        "waarde": 13.2,
+        "soort": null,
+        "bron": {
+          "id": "WON-1215",
+          "citaat": "Het sectordoel voor de gebouwde omgeving is 13,2 megaton CO2-equivalenten in 2030.",
+          "vindplaats": "KEV 2026, paragraaf 4.3. PBL noemt dit het sectordoel. soort blijft leeg zolang de vaststellende brief niet is geopend."
+        },
+        "toelichting": "13,2 megaton in 2030 is 56 procent onder 1990 volgens de KEV. De kans dat het basispad dit haalt is circa 25 procent. De indicator omvat ook de dienstensector. De huishoudindicator is een deel daarvan."
+      },
+      "basislijn": {
+        "2030": { "waarde": 14.3, "laag": 11.7, "hoog": 16.6 },
+        "2035": { "waarde": 8.7, "laag": 5.9, "hoog": 14.3 },
+        "methode": "prognose+trend",
+        "bron": {
+          "id": "WON-1215",
+          "citaat": "14,3 [11,7-16,6] megaton",
+          "vindplaats": "KEV 2026, paragraaf 4.3, basispad 2030. Zelfde grootheid als de indicator. 2035 is 14,3 plus vijf maal de helling van de CBS-reeks 2016-2025, -1,116 megaton per jaar (H11.28). Geen KEV-punt voor 2035."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1215",
+            "citaat": "onwaarschijnlijk dat het sectordoel wordt gehaald",
+            "vindplaats": "KEV 2026, paragraaf 4.3. Kans circa 25 procent."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D7"],
+      "toelichting": "Telt niet mee. H11.33: de huishoudelijke uitstoot zit geheel in deze sector. 11,8 van 16,3 is 72 procent. De kleinste populatie overlapt voor meer dan de helft. Daarom is deze de context en telt uitstoot-huishoudens. H11.30: de sector bevat de huishoudens. D7 staat erop omdat de indicator uitstoot meet. De scorer gebruikt voor het meetellende klimaateffect de huishoudreeks en telt dezelfde tonnen hier niet nog eens. H11.35: 14,3 ligt onder het recente minimum 16,3. Dat mag, het is de KEV-prognose van dezelfde grootheid. De band 11,7 tot 16,6 is de KEV-band. 2035 hoog is 14,3 (geen verdere daling na het basispad 2030). 2035 laag is de helling maal 1,5. Dienstensector en huishoudens samen (WON-1212). Ongeveer 70 procent van het aardgas in de sector is van huishoudens (WON-1215)."
+    },
+    {
+      "id": "efg-labels",
+      "rol": "context",
+      "omschrijving": "Woningen hebben een betere energieprestatie dan label E, F of G",
+      "indicator": "Aandeel woningen met een geldig energielabel E, F of G, onder de woningen die een geldig label hebben",
+      "eenheid": "% van de woningen met een geldig label",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1215",
+          "citaat": "Het is voorgenomen beleid dat eigenaren van huurwoningen met een energielabel E, F of G hun pand uiterlijk op 1 januari 2029 moeten verduurzamen naar minimaal energielabel D.",
+          "vindplaats": "KEV 2026, paragraaf 4.3. Voorgenomen, niet vastgesteld. Geldt voor huurwoningen, niet voor de hele voorraad."
+        },
+        "toelichting": "H11.24: het labelaandeel is een middel. De uitkomst is de directe uitstoot en het warm kunnen wonen. Daarom geen richting en rol context. De norm van label D per 2029 is voorgenomen beleid voor huurwoningen. De Nationale Prestatieafspraken gaan over corporatiewoningen en 2028. Die populaties vallen niet samen met alle gelabelde woningen."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1218",
+          "citaat": "Het aandeel van de energie-onzuinige labels E, F en G liep terug van 25% in 2010 naar minder dan 14% in 2024.",
+          "vindplaats": "CLO-indicator energielabels, peildatum 31 december 2024. Minder dan 14 is geen puntwaarde. Alleen woningen met een geldig label."
+        },
+        "toelichting": "Geen puntwaarde. Het CLO schrijft minder dan 14 procent van de gelabelde woningen, en dat dit niet de hele voorraad is (KL-WON-1208)."
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null,
+        "toelichting": "Geen reeks van het aandeel in de hele voorraad, en het label is een middel. Geen basislijn."
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Telt niet mee. H11.24 en H11.20: een labelklasse meet niet direct de uitstoot of de gezondheid. Het CLO: eind 2024 had ruim 5 miljoen van de bijna 8,3 miljoen woningen een geldig label, 61 procent. 3,2 miljoen woningen hebben geen geldig label. Het cijfer is niet representatief voor de voorraad (H11.36, KL-WON-1208). Voorgenomen norm: huurwoningen minimaal label D op 1 januari 2029. De KEV schrijft dat handhaving en naleving door particuliere verhuurders onzeker zijn. Corporaties spraken 2028 af voor E-, F- en G-labels. De KEV schrijft dat die afspraken volgens een doorrekening begin 2026 niet meer haalbaar zijn. Geen politiekDoel met waarde 0, omdat geen van die doelen de hele gelabelde voorraad is."
+    },
+    {
+      "id": "administratieve-lasten-verduurzaming",
+      "rol": "vrijheid",
+      "omschrijving": "Lage administratieve lasten voor woningeigenaren en verhuurders bij verduurzaming, bij gelijk doelbereik",
+      "indicator": "Administratieve lasten in euro per jaar voor eigenaren en verhuurders door de energieprestatie-eisen voor bestaande woningen, bij gelijk blijvende energieprestatie en uitstoot",
+      "eenheid": "euro per jaar",
+      "bereik": null,
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": null,
+        "toelichting": "Methodiek H11.14 noemt administratieve lasten bij gelijk doelbereik als vrijheid-indicator met een breed gedragen richting. Een externe meting in euro of uren is in de geopende bronnen niet gevonden (KL-WON-1207)."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null,
+        "toelichting": "Geen bedrag. De KEV noemt normering, subsidie en handhaving, niet een last in euro of uren."
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": ["D5"],
+      "toelichting": "De verplichte vrijheid-indicator (methodiek 4.1, H11.14). De eenheid is euro per jaar. Telt niet mee: geen waarde en schaal null (H11.22). H11.20: D5, omdat de indicator de regeldruk zelf zou meten. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6). De labelplicht voor huur is een gebod. De richting van dat gebod is omstreden en staat daarom niet op deze indicator. D5 blijft via de vrijheidscheck per maatregel meetellen."
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "rol": "kosten",
+      "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "eenheid": "euro per huishouden per jaar",
+      "bereik": null,
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": null,
+        "toelichting": "Vastgelegd in methodiek 4.1 en 4.4 (verplichte kostenindicator, voor elk subthema gelijk berekend); geen externe bron nodig"
+      },
+      "huidig": null,
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null,
+        "toelichting": "Geen indicatorreeks en geen planbureauprognose. De waarde vult het rekenmodel in. Methodiek H11.1: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro extra of minder maatschappelijke kosten per huishouden per jaar, begrensd op 0 en 100. Dit subdoel telt alleen mee in de pakketkeuze. Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (WON-1219).",
+        "aanvullend": [
+          {
+            "id": "WON-1219",
+            "citaat": "8474674",
+            "vindplaats": "71486NED, Nederland, leeftijd referentiepersoon totaal, 2026JJ00, TotaalParticuliereHuishoudens_1."
+          },
+          {
+            "id": "WON-1215",
+            "citaat": "ISDE-budget van 2,2 miljard euro",
+            "vindplaats": "KEV 2026, paragraaf 4.3. Budget 2026-2030 in het basispad. Geen waarde van dit subdoel. Subsidie is deels een overdracht."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D8", "D1"],
+      "toelichting": "H11.38: telt niet mee voor de grens van 2 tot 5. H11.39: omschrijving en indicator volgen methodiek 4.4. Uitkomstdoelen D1 en D8 sluiten neveneffecten niet uit (H11.6 en H11.19). Het ISDE-budget, de SVOH, de SVVE, DUMAVA en de 1,65 miljard voor Groningen en Noord-Drenthe zijn financieringsfeiten voor de latere inventaris, geen waarde van dit subdoel."
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-WON-1201",
+      "omschrijving": "Geen EU-27-schaal van de CBS-klimaatsector particulier huishouden. Eurostat CRF 1.A.4.b is voor Nederland 11375,11 duizend ton in 2024 (WON-1220) en 21319,88 duizend ton in 1990 (WON-1221). 11375,11 duizend ton is 11,4 megaton. CBS meet 11,8 megaton in 2024 en in 2025. Het verschil is ongeveer 0,4 megaton. De definities zijn niet gelijkgetrokken. De schaal is daarom nl-25jaar, alleen Nederlandse vergelijking. Een index van de Eurostat-reeks is niet als indicator gebruikt, omdat de KEV en het sectordoel op de Nederlandse klimaatsector steunen.",
+      "benodigdeData": "Een Eurostat- of CBS-reeks die de klimaatsector particulier huishouden voor de EU-27 in dezelfde afbakening publiceert.",
+      "bronnen": [
+        {
+          "id": "WON-1220",
+          "citaat": "11375.11",
+          "vindplaats": "env_air_gge, CRF1A4B, THS_T, NL, 2024."
+        },
+        {
+          "id": "WON-1221",
+          "citaat": "21319.88",
+          "vindplaats": "env_air_gge, CRF1A4B, THS_T, NL, 1990."
+        }
+      ]
+    },
+    {
+      "id": "KL-WON-1202",
+      "omschrijving": "De KEV publiceert voor 2030 geen megaton van alleen particuliere huishoudens. Wel het aardgasverbruik: van 196 petajoule in 2025 naar 184 (152 tot 218) in 2030. Aanname: de directe uitstoot beweegt evenredig mee, omdat de CO2 van de gebouwde omgeving nagenoeg volledig uit aardgas komt. De band is de KEV-band van dat gasverbruik, niet een zelf verzonnen factor. Elektriciteit voor warmtepompen en uitstoot van stadswarmte zitten niet in de indicator. Een warmtepomp verlaagt deze reeks ook als de stroom elders nog uitstoot.",
+      "benodigdeData": "Een KEV- of CBS-raming in megaton voor de klimaatsector particulier huishouden in 2030 en 2035, met band, inclusief of exclusief indirecte uitstoot, expliciet gemaakt."
+    },
+    {
+      "id": "KL-WON-1203",
+      "omschrijving": "CBS: de cijfers t/m 2024 zijn definitief, 2025 is voorlopig. Definitieve cijfers over 2025 komen in februari 2027. De tabel herberekent elk jaar de hele reeks. De wijziging van 3 september 2026 over bunkerbrandstoffen gaat niet over huishoudens. 2025 is een voorbehoud (H11.36), geen definitiebreuk.",
+      "benodigdeData": "Het definitieve cijfer 2025, zodra CBS dat publiceert.",
+      "bronnen": [
+        {
+          "id": "WON-1211",
+          "citaat": "De cijfers van 1990 tot en met 2024 zijn definitief, de cijfers over 2025 zijn voorlopig.",
+          "vindplaats": "TableInfos 85669NED, ShortDescription."
+        },
+        {
+          "id": "WON-1211",
+          "citaat": "de complete tijdreeks (her)berekend",
+          "vindplaats": "TableInfos 85669NED. Samenhangende reeks, geen breuk binnen de laatste tien jaar."
+        }
+      ]
+    },
+    {
+      "id": "KL-WON-1204",
+      "omschrijving": "De CBS-toelichting zegt dat CO2-emissies zijn afgerond op honderdtallen met als eenheid miljoen kg. De OData-waarde van het nationale totaal in 2025 is 144,7 en die van de gebouwde omgeving is 16,3. 16,3 is het KEV-getal in megaton. 144,7 miljoen kg zou 0,145 megaton zijn en past niet bij de KEV. De indicator gebruikt daarom megaton CO2-equivalent, dezelfde grootte als de KEV. De zin over miljoen kg blijft staan als voorbehoud van de bronhouder.",
+      "benodigdeData": "Een CBS-zin die de eenheid van EmissieBroeikasgassen_1 in 85669NED expliciet megaton noemt.",
+      "bronnen": [
+        {
+          "id": "WON-1211",
+          "citaat": "De CO2-emissies zijn afgerond op 100-tallen met als eenheid",
+          "vindplaats": "TableInfos 85669NED, Description. De zin eindigt op miljoen kg."
+        },
+        {
+          "id": "WON-1214",
+          "citaat": "144.7",
+          "vindplaats": "85669NED, totaal klimaatsectoren T001616, 2025JJ00."
+        }
+      ]
+    },
+    {
+      "id": "KL-WON-1205",
+      "omschrijving": "De warmtereeks stijgt van 7,6 in 2021 naar 21,6 in 2023. De lineaire helling +1,749 per jaar trekt die sprong door. Het midden is begrensd op 21,6. De band tot 34,4 en 47,5 is de methodiek (H11.27), niet een verwachting dat het aandeel zo hoog wordt. Een prognose van deze SILC-indicator is niet gevonden.",
+      "benodigdeData": "Een planbureauprognose van het aandeel dat de woning niet warm kan houden, onder 60 procent van de mediaan, voor 2030 en 2035."
+    },
+    {
+      "id": "KL-WON-1206",
+      "omschrijving": "De verdelingsindicator gebruikt 60 procent van het mediane equivalente inkomen. H11.18 definieert laag als het eerste kwintiel van het besteedbaar huishoudinkomen. Dat zijn niet dezelfde mensen. Scoringsruns mogen het groepseffect laag niet gelijkstellen aan de populatie van warm-wonen-lage-inkomens.",
+      "benodigdeData": "Geen nieuwe meting voor dit kader. Bij scoren het onderscheid houden."
+    },
+    {
+      "id": "KL-WON-1207",
+      "omschrijving": "Geen meting van administratieve lasten van energieprestatie-eisen voor bestaande woningen, in euro of uren per jaar, bij gelijk blijvende prestatie en uitstoot. Gezocht in de KEV 2026, de CLO-indicator, de Energiewet, de Klimaatwet en de IPLO-pagina over de EPBD. Die bronnen noemen normen, subsidies en handhaving, niet zo'n last.",
+      "benodigdeData": "Een ATR-advies of regeldrukparagraaf bij de voorgenomen labelnorm voor huurwoningen, in euro of uren."
+    },
+    {
+      "id": "KL-WON-1208",
+      "omschrijving": "Het aandeel labels E, F en G is alleen bekend voor woningen met een geldig label. Het CLO: minder dan 14 procent in 2024, niet representatief, 3,2 miljoen woningen zonder geldig label. Daarom geen puntwaarde en geen schaal. H11.36: het voorbehoud raakt de vergelijkbaarheid met de hele voorraad.",
+      "benodigdeData": "Een RVO- of CBS-reeks van het aandeel E, F en G in de hele woningvoorraad, inclusief woningen zonder geldig label, minstens tien jaren met dezelfde methode.",
+      "bronnen": [
+        {
+          "id": "WON-1218",
+          "citaat": "niet representatief voor de gehele woningvoorraad",
+          "vindplaats": "CLO, energielabels van woningen 2010-2024."
+        },
+        {
+          "id": "WON-1218",
+          "citaat": "er zijn nog 3,2 miljoen woningen zonder formeel geldig energielabel",
+          "vindplaats": "CLO, dezelfde alinea."
+        }
+      ]
+    },
+    {
+      "id": "KL-WON-1209",
+      "omschrijving": "Het sectordoel van 13,2 megaton in 2030 geldt de gebouwde omgeving, inclusief diensten. Het geldt niet voor de huishoudindicator van 11,8 megaton. PBL rapporteert het doel. De kamerbrief die het vaststelt is in deze run niet geopend. politiekDoel.soort blijft daarom leeg. De KEV acht het onwaarschijnlijk dat het basispad het doel haalt (kans circa 25 procent).",
+      "benodigdeData": "De kamerbrief of het besluit waarin 13,2 megaton voor de gebouwde omgeving is vastgesteld, als soort kabinet of parlement moet worden ingevuld."
+    },
+    {
+      "id": "KL-WON-1210",
+      "omschrijving": "Onderkant en bovenkant. Warm niet kunnen houden meet de onderkant. De bovenkant zou het aandeel zeer zuinige woningen zijn. Dat is een labelklasse en dus een middel (H11.24). Er is geen tweede subdoel van gemaakt. De uitstootreeks meet het gemiddelde, niet de bovenste staart.",
+      "benodigdeData": "Een uitkomstindicator van de bovenkant, bijvoorbeeld het aandeel woningen zonder directe fossiele uitstoot, met een EU-schaal of tien vergelijkbare jaren, en een bron die de richting draagt."
+    },
+    {
+      "id": "KL-WON-1211",
+      "omschrijving": "H11.21: de meetellende indicatoren gaan over mensen die een woning hebben en over de uitstoot van huishoudens. Ze meten niet of iemand een verduurzaamde woning kan krijgen, of een huurder de verhuurder tot isolatie kan brengen. Een aparte toegangsschaal is niet gevonden. Het toegangseffect blijft een neveneffect op D4.",
+      "benodigdeData": "Een landelijke reeks van huurders of eigenaren die een verduurzaming willen en die niet kunnen uitvoeren, met minstens tien metingen of een EU-vergelijking."
+    },
+    {
+      "id": "KL-WON-1212",
+      "omschrijving": "De groepsindeling van thema wonen in kader.json is niet gewijzigd. Bewoners van een slecht geïsoleerde woning en huishoudens in energiearmoede snijden de bevolking niet in precies een groep. Zij vallen in eigenaar-bewoner, huur met of zonder huurtoeslag, of een andere hoofdgroep. Een eigen groep zou mensen dubbel tellen. Er ontbreekt geen groep die de indeling kan completeren. Wat ontbreekt is een zichtbare doorsnede naar label of energiearmoede binnen de bestaande groepen.",
+      "benodigdeData": "Een CBS-aantal personen in woningen met een slechte energieprestatie dat optelt met de andere woongroepen tot de bevolking, zonder overlap, plus een armoedecijfer. Tot die reeks er is, blijft de doorsnede deze lacune."
+    },
+    {
+      "id": "KL-WON-1213",
+      "omschrijving": "Afbakening met thema Klimaat en energie. De betalingsachterstand op nutsrekeningen (ilc_mdes07) en de energieprijs horen bij subthema energierekening en zijn hier geen indicator. De nationale broeikasgasindex hoort bij co2-reductie. Hier telt de directe uitstoot van huishoudens. Die zit ook in het nationale totaal. Een maatregel hoort niet in beide thema's dezelfde tonnen nog eens te scoren. Indirecte uitstoot van stroom en stadswarmte zit in andere klimaatsectoren, niet in uitstoot-huishoudens.",
+      "benodigdeData": "Een afspraak bij de scoring welk thema de indirecte uitstoot van verwarming scoort, zodat warmtepompen niet alleen als daling van de directe huishouduitstoot meetellen.",
+      "bronnen": [
+        {
+          "id": "WON-1215",
+          "citaat": "toegerekend aan de sector waar de elektriciteitsproductie plaatsvindt",
+          "vindplaats": "KEV 2026, paragraaf 4.3, afbakening gebouwde omgeving."
+        },
+        {
+          "id": "WON-1215",
+          "citaat": "ongeveer 70 procent van het aardgas verbruikt door huishoudens",
+          "vindplaats": "KEV 2026, paragraaf 4.3. Ongeveer 30 procent is de dienstensector."
+        }
+      ]
+    },
+    {
+      "id": "KL-WON-1214",
+      "omschrijving": "Vlag b op de Nederlandse warmtemeting van 2016. Het venster 2016-2025 telt die meting mee als eerste jaar, zoals het goedgekeurde huurkader deed. In de EU-doorsnede 2025 heeft Luxemburg (8,7) vlag b en Litouwen (31,6) vlag p. Beide blijven in de percentielen. P10 gebruikt Luxemburg.",
+      "benodigdeData": "Geen nieuwe meting. Bij een latere actualisatie de vlaggen opnieuw lezen."
+    },
+    {
+      "id": "KL-WON-1215",
+      "omschrijving": "Op de Nederlandse schaal van de huishouduitstoot ligt 11,8 onder P10 12,56. De getoonde positie is 100. De reeks staat op het laagste punt van de laatste 25 jaar. Extra reductie verhoogt die getoonde positie niet verder. In de pakketkeuze telt de daling wel, onbegrensd (H11.15).",
+      "benodigdeData": "Geen andere schaal verzinnen. Als een EU-reeks van dezelfde klimaatsector verschijnt, kan een latere kaderversie de schaal vervangen."
+    }
+  ]
+}

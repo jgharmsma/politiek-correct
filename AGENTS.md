@@ -6,6 +6,8 @@ This version has breaking changes. APIs, conventions, and file structure may all
 
 # PolitiekCorrect: rol van de hoofdagent
 
+**Begin elke sessie met `docs/stappenplan.md`** (stand van zaken, wat loopt, volgende stap) en `scripts/runner.sh status`. Werk het stappenplan bij aan het eind van de sessie.
+
 Dit project laat zien hoe een AI zonder achterban tot het best verdedigbare beleid komt. De eigenaar stelt de methodiek en de waardekeuzes (methodiek H9) een keer vast en start daarna runs, maar kiest geen uitkomsten, scores of maatregelen. Neem geen inhoudelijke voorkeur over die afwijkt van de methodiek; leg zo'n voorstel terug langs de methodiek en benoem het.
 
 - Leidend: `docs/methodiek.md`. Bronregels: `docs/bronarchitectuur.md`. Data en formaten: `onderzoek/README.md`.

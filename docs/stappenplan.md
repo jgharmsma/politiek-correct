@@ -59,12 +59,12 @@ Controleer altijd eerst: `scripts/runner.sh status`.
 | Wonen | aanpassing aan v1.2 (telt niet als herstelronde) | task_2114cb7c1c | samenvoegen, bronscript, toetsronde 3 (Sonnet) |
 | Bestaanszekerheid | herstelronde 1 van 2 | task_594879d66d | samenvoegen, bronscript, toetsronde 2 |
 | Economie | herstelronde 1 van 2 | task_66e112b19d | idem |
-| Zorg | herstelronde 1 van 2 | wachtrij | idem |
-| Onderwijs | herstelronde 1 van 2 | wachtrij | idem |
-| Klimaat en energie | herstelronde 1 van 2 | wachtrij | idem |
-| Landbouw en natuur | herstelronde 1 van 2 | wachtrij | idem |
+| Zorg | herstelronde 1 van 2 | task_dc0b012de4 | idem |
+| Onderwijs | herstelronde 1 van 2 | task_208542b8da | idem |
+| Klimaat en energie | herstelronde 1 van 2 | task_be99804ec6 | idem |
+| Landbouw en natuur | herstelronde 1 van 2 | task_de7559b144 | idem |
 
-De wachtrij staat in `onderzoek/runner/2026-10-31-herstelrondes.jsonl`. Een doorstuurlus in de sessie van 2026-10-31 dient die taken één voor één in zodra er een Grok-plek vrij is. **Die lus stopt als de sessie stopt.** Ontbreekt een taak in `scripts/runner.sh status`, zet dan een bestand met alleen de ontbrekende regels klaar en start `scripts/runner.sh doorstuur <bestand>` op de achtergrond.
+Alle zeven taken zijn ingediend en draaien op Grok (log: `onderzoek/runner/doorstuur.log`). Moet je later een wachtrij opnieuw indienen: `scripts/runner.sh doorstuur <bestand>` op de achtergrond; die lus stopt als de sessie stopt.
 
 ## Werkwijze per stap
 

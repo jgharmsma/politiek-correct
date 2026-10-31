@@ -82,6 +82,11 @@ De keten werkt van begin tot eind: blinde repo, drie runs, spiegelrun, dossier, 
 4. **Overeenstemming tussen runs:** richting gelijk in 56 van 80 cellen, tegengesteld in 1.
 5. **Spiegelrun:** de politieke woordkeus veranderde de beoordeling in 3 van 8 cellen (o.a. uitbreiding huurregulering naar 250 punten: +2/+2/0 neutraal, -1 in rechtse woordkeus). Het rekenmodel neemt de spiegel nog niet mee als onzekerheid (methodiek 8.4 vraagt dat wel).
 
+**Pilotronde 2 (voorbereiding loopt):**
+1. Klaar: rekenmodel neemt de spiegelrun mee als onzekerheid (H11.40); scorer zoekt eerst gekwantificeerde effecten (H11.41, `pc-onderzoeker.md`).
+2. Loopt (Harvey, `onderzoek/runner/2026-10-31-pilot-ronde2-voorbereiding.jsonl`): toegangsdata voor kaderversie 3, en ontbrekende kosten van twaalf maatregelen.
+3. Daarna: toets kader v3 en inventaris (Codex); sjabloon opnieuw genereren (Codex, zoals `2026-10-31-pilot-sjabloon.jsonl`) en controleren op lekken; blinde repo bijwerken (sjabloon, kader-subthema, methodiek, OPDRACHT.md uit de nieuwe `pc-onderzoeker.md`); drie runs plus spiegel opnieuw; dossier samenstellen (script zoals in commit "Pilot betaalbaarheid-huur: drie blinde runs"); `npm run reken -- wonen --concept`.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

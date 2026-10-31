@@ -110,6 +110,9 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Besluit eigenaar 31-10 (avond):** keuze C voor onbekende kosten (eerst zoeken, dan realistisch schatten met ruime band, pas onbekend als zelfs de orde van grootte ontbreekt), en een eerste thema mét score uitwerken. Zorg: methodiek niet zo streng dat er nooit een score komt. Daarom **v1.6-concept (werkbaarheid)** in `docs/methodiek.md`, wacht op vaststelling. Na vaststelling: rekenmodel H11.45-46 en bewijslabel (aanname telt als indicatief), pc-onderzoeker en pc-toetser bijwerken, herstel pilot via Harvey (kosten zoeken/schatten, afleidingen, spiegel S08, dekking/incidentie), herberekenen, dossiertoets ronde 2, proefpagina met score. Daarna woningbouw-aanbod voor de themascore Wonen.
 
+**v1.6 vastgesteld (31-10, 21:30) en doorgevoerd:** rekenmodel (H11.45 overlap op neveneffecten, H11.46 kosten onbekend vast op huidig beleid, `aanname` telt als indicatief; 19 tests), pc-onderzoeker lessen 24-27, pc-toetser (afkeuren alleen om fouten), onderzoek/README.md (`kostenStatus`, `aanname`), site methodiek v1.6 live. Blinde repo: methodiek v1.6, OPDRACHT lessen 24-28, `herstel-{1,2,3,spiegel}.md`, actuele scoringsbestanden gekopieerd (commit 3f6d6ff).
+**Loopt:** wachtrij `onderzoek/runner/2026-10-31-pilot-herstel-v16.jsonl` (vier herstelruns in de blinde repo plus kosten zoeken/schatten in de inventaris). Daarna (hoofdagent): taakbranches samenvoegen (blinde runs: bestanden overnemen naar `onderzoek/wonen/betaalbaarheid-huur/`), bronscript, dossier opnieuw opbouwen met `kostenStatus`, `dekking` en instrumentvelden uit het sjabloon (toetspunt 4; liefst als script), `npm run reken -- wonen --concept`, dossiertoets ronde 2 door Codex volgens v1.6.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

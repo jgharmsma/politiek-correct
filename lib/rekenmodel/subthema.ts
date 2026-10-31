@@ -75,6 +75,12 @@ export function schaalScore(waarde: number, sd: Subdoel, variant: SchaalVariant 
   return begrens ? Math.max(0, Math.min(100, f * 100)) : f * 100;
 }
 
+/** Houdt een indicatorwaarde binnen het fysieke bereik (H11.23). */
+export function binnenBereik(waarde: number, sd: Subdoel): number {
+  const b = sd.bereik ?? (sd.eenheid === "%" ? { min: 0, max: 100 } : null);
+  return b ? Math.max(b.min, Math.min(b.max, waarde)) : waarde;
+}
+
 function telMee(sd: Subdoel): boolean {
   return (sd.rol === "doel" || sd.rol === "verdeling" || sd.rol === "vrijheid") && !!sd.schaal && !!sd.basislijn;
 }
@@ -193,7 +199,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const kost: number[][] = [];
   const nevenU: number[][] = [];
   for (let i = 0; i < N; i++) {
-    basis.push(subdoelen.map((sd) => HORIZONNEN.map((h) => trekBand(sd.basislijn![h], rng))));
+    basis.push(subdoelen.map((sd) => HORIZONNEN.map((h) => binnenBereik(trekBand(sd.basislijn![h], rng), sd))));
     eff.push(
       ids.map((id) => {
         const run = runs[Math.floor(rng() * runs.length)];
@@ -228,7 +234,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   function subdoelScores(i: number, set: string[], begrens = true): number[] {
     return subdoelen.map((sd, s) => {
       const per = HORIZONNEN.map((_, h) => {
-        const waarde = basis[i][s][h] - effHuidig[i][s][h] + effectSom(i, set, s, h);
+        const waarde = binnenBereik(basis[i][s][h] - effHuidig[i][s][h] + effectSom(i, set, s, h), sd);
         return schaalScore(waarde, sd, variant, begrens);
       });
       return per.reduce((a, b) => a + b, 0) / per.length;

@@ -347,6 +347,11 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
 18. **Inkomensgroepen:** laag = eerste kwintiel van het besteedbaar huishoudinkomen (CBS), midden = tweede tot en met vierde kwintiel, hoog = vijfde kwintiel. De harde regel uit punt 13 geldt voor "laag".
 19. **Kosten-subdoel en neveneffecten:** de uitkomstdoelen van het kosten-subdoel tellen niet mee bij het uitsluiten van neveneffecten (punt 6). Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet.
 
+20. **Uitkomstdoelen van een subdoel:** een subdoel krijgt alleen de uitkomstdoelen die het direct meet. Lasten van mensen die al een woning hebben meten niet "toegang" (D4). Zo blijven neveneffecten op niet-gemeten doelen meetellen (punt 6) en valt geen kant van een afweging weg.
+21. **Symmetrie binnen een subthema:** meten de subdoelen alleen de positie van mensen die al ergens gebruik van maken (zittende huurders, patiënten in zorg), dan krijgt het subthema ook een toegangssubdoel voor wie er nog buiten staat. Is daar geen bron voor, dan een kennislacune, en geldt punt 20 extra strikt.
+22. **Nederlandse schaal:** een schaal op basis van de Nederlandse reeks (`nl-25jaar`) vraagt minstens 10 meetjaren met dezelfde definitie. Zijn die er niet, dan is de schaal `null` met een kennislacune en telt het subdoel niet mee in de score.
+23. **Begrenzing van trends en banden:** de begrenzing van het middenscenario uit punt 16 geldt voor alle trends, met of zonder reeksbreuk. Elke getrokken waarde (midden en band) blijft binnen het fysieke bereik van de indicator (`bereik`, standaard 0 tot 100 voor percentages).
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer

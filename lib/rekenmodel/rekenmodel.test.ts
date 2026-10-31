@@ -237,6 +237,18 @@ test("effecten buiten de schaal tellen mee in keuze en verschil, de getoonde sco
   assert.equal(r.subdoelen.find((s) => s.id === "aanbod")!.aiVoorstel.p50, 0);
 });
 
+test("indicatorwaarden blijven binnen het fysieke bereik", () => {
+  const k: Kader = JSON.parse(JSON.stringify(kader));
+  const last = k.subthemas[0].subdoelen[1];
+  last.eenheid = "%";
+  last.schaal = { p10: -20, p90: 60 };
+  last.basislijn = { "2030": { waarde: 2, laag: -30, hoog: 4 }, "2035": { waarde: 2, laag: -30, hoog: 4 } };
+  const d = dossier([{ id: "a", onderdeelHuidigBeleid: true, kosten: gratis }], [maatregel("a", 0)]);
+  const r = berekenSubthema(k, d, opties);
+  // Waarde kan niet onder 0% komen, dus de score kan niet boven (60-0)/(60+20) = 75 uitkomen.
+  assert.ok(r.subdoelen.find((s) => s.id === "last")!.huidigBeleid.p90 <= 75 + 1e-9);
+});
+
 test("gevoeligheidsanalyse draait varianten en meldt robuustheid", () => {
   const d = dossier(
     [

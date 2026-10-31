@@ -105,6 +105,7 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
           "omschrijving": "",
           "indicator": "",
           "eenheid": "%",
+          "bereik": { "min": 0, "max": 100 },
           "richting": "hoger-beter | lager-beter",
           "richtingOnderbouwing": { "soort": "wet | parlement | consensus", "bron": {} },
           "huidig": { "waarde": 0, "jaar": 2024, "bron": {} },

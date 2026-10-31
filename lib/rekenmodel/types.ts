@@ -34,6 +34,8 @@ export interface Subdoel {
   omschrijving?: string;
   indicator?: string;
   eenheid?: string;
+  // Fysiek bereik van de indicator (H11.23); standaard 0-100 bij eenheid "%".
+  bereik?: { min: number; max: number };
   richting: "hoger-beter" | "lager-beter";
   huidig?: { waarde: number; jaar?: number; bron?: BronRef };
   schaal?: { p10: number; p90: number; basis?: string };

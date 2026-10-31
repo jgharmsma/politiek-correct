@@ -1,7 +1,7 @@
 {
   "thema": "zorg",
   "versie": 1,
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huishoudens": {
     "aantal": 8474674,
@@ -16,7 +16,7 @@
     "dimensie": "leeftijd",
     "peiljaar": 2024,
     "kwetsbaarCriterium": {
-      "omschrijving": "Methodiek H11.13: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Uitkomst: geen leeftijdsgroep is kwetsbaar. Institutioneel en de restgroep zijn niet toetsbaar.",
+      "omschrijving": "Methodiek H11.13 en H11.29: een groep is kwetsbaar als meer dan de helft van de leden onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Ontbreekt het armoedecijfer, dan geldt de groep als kwetsbaar en is er een kennislacune. Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Uitkomst: geen leeftijdsgroep met een armoedecijfer is kwetsbaar. Institutioneel en de restgroep hebben geen armoedecijfer en zijn daarom kwetsbaar (KL-ZRG-008).",
       "regel": "methodiek H11.13",
       "bron": {
         "id": "ZRG-013",
@@ -193,8 +193,8 @@
           "citaat": "\"PersonenInInstitutioneleHuishoudens_64\":289",
           "vindplaats": "85496NED, Perioden=2024JJ00, kolom PersonenInInstitutioneleHuishoudens_64. Eenheid x 1 000 (ZRG-011), dus 289.000 personen, peildatum 1 januari 2024."
         },
-        "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "CBS publiceert in 86127NED geen armoedecijfer voor institutionele huishoudens. Het criterium H11.13 is niet toetsbaar, en de groep is niet per definitie zonder buffer. kwetsbaar=false is een keuze bij ontbrekende data (KL-ZRG-008)."
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "CBS publiceert in 86127NED geen armoedecijfer voor institutionele huishoudens. H11.29: zonder die data geldt de groep als kwetsbaar, met kennislacune KL-ZRG-008. De groep mengt verpleeghuis, opvang en detentie. Het deel in opvang is niet apart geteld."
       },
       {
         "id": "overig",
@@ -205,8 +205,8 @@
           "citaat": "\"TotaleBevolking_1\":17942942",
           "vindplaats": "Restgroep, berekend: totale bevolking 1 januari 2024 (85496NED, TotaleBevolking_1 = 17942942) min 17.507.300 personen in 86127NED (T009002, PersonenTotaal_1 = 17507.3) min 289.000 institutioneel = 146.642. Aanname: institutionele bewoners vallen niet in 86127NED; niet geverifieerd (KL-ZRG-008)."
         },
-        "kwetsbaar": false,
-        "kwetsbaarOnderbouwing": "Geen inkomensgegevens. Het criterium H11.13 is niet toetsbaar. kwetsbaar=false is een keuze bij ontbrekende data (KL-ZRG-008)."
+        "kwetsbaar": true,
+        "kwetsbaarOnderbouwing": "Geen inkomensgegevens. H11.29: zonder armoedecijfer geldt de groep als kwetsbaar, met kennislacune KL-ZRG-008. Het aantal is een rest: totale bevolking min de leeftijdsgroepen in 86127NED min institutioneel."
       }
     ],
     "inkomensindeling": {
@@ -301,7 +301,7 @@
     {
       "id": "toegankelijkheid-wachttijden",
       "naam": "Toegankelijkheid en wachttijden",
-      "status": "afgekeurd",
+      "status": "concept",
       "volledigheid": "uitgewerkt",
       "subdoelen": [
         {
@@ -312,27 +312,33 @@
           "eenheid": "% van de personen van 16 jaar of ouder in het eerste kwintiel",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
             },
             "aanvullend": [
+              {
+                "id": "ZRG-008",
+                "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
+                "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              },
               {
                 "id": "ZRG-008",
                 "citaat": "Indien zorg niet tijdig toegankelijk is, kijkt de NZa ook of de zorgverzekeraar zijn verzekerden tijdig bemiddelt naar zorg, indien verzekerden daarom vragen.",
                 "vindplaats": "Artikel 4.3"
               }
-            ]
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft. De wet noemt het Eurostat-percentage niet. De NZa-beleidsregel (ZRG-008) draagt tijdige toegang, niet het percentage zelf, en is geen wet. Uitkomstdoel alleen D4: de indicator meet of iemand de zorg niet kreeg, niet de gezondheid (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
           },
           "huidig": {
             "waarde": 1.3,
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-001",
+              "id": "ZRG-021",
               "citaat": "1.3",
-              "vindplaats": "hlth_silc_08, sex=T, age=Y_GE16 (16 years or over), geo=NL, time=2025, unit=PC. Celwaarde 1.3."
+              "vindplaats": "hlth_silc_08, gefilterd op geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16. Celwaarde 1.3. De URL bevat alleen deze cel (H11.31)."
             }
           },
           "schaal": {
@@ -341,9 +347,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-001",
+              "id": "ZRG-026",
               "citaat": "Self-reported unmet needs for medical examination by sex, age, main reason declared and income quintile",
-              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). Landenwaarden in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p (provisional); beide tellen mee. n=27."
+              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). De URL filtert op time=2025 en unit=PC. Landenwaarden en de URL staan in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p. Beide tellen mee. n=27."
             }
           },
           "schaalAlternatief": {
@@ -353,27 +359,26 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 1.78,
+              "waarde": 1.6,
               "laag": 1.3,
               "hoog": 2.02
             },
             "2035": {
-              "waarde": 2.26,
+              "waarde": 1.6,
               "laag": 1.3,
               "hoog": 2.75
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "ZRG-001",
-              "citaat": "0.3",
-              "vindplaats": "Reeks NL QU1 TXP_TFAR_WLIST 2016-2025: 0.3, 0.2, 0.6, 0.7, 0.7, 0.5, 0.3, 0.3, 1.6, 1.3. Geen vlag b. OLS-helling +0,096364 procentpunt per jaar. 2030 = 1,3 + 5 x helling = 1,78. 2035 = 1,3 + 10 x helling = 2,26. Band tot helling x 1,5: 2,02 en 2,75. Laag = geen verandering (1,3). Afgerond op twee decimalen."
+              "citaat": "\"value\":{\"0\":0.3,\"1\":0.2,\"2\":0.6,\"3\":0.7,\"4\":0.7,\"5\":0.5,\"6\":0.3,\"7\":0.3,\"8\":1.6,\"9\":1.3}",
+              "vindplaats": "hlth_silc_08, geo=NL, sex=T, age=Y_GE16, unit=PC, quant_inc=QU1, reason=TXP_TFAR_WLIST, sinceTimePeriod=2016, untilTimePeriod=2025. Index 0 is 2016 en index 9 is 2025: 0,3 / 0,2 / 0,6 / 0,7 / 0,7 / 0,5 / 0,3 / 0,3 / 1,6 / 1,3. Geen statusvlag. OLS-helling +0,096364 procentpunt per jaar. Onbegrensde trend: 1,78 in 2030 en 2,26 in 2035. Gemeten bereik in die tien jaren: 0,2 tot 1,6. Midden begrensd op 1,6 (H11.23). Laag = geen verandering (1,3). Hoog = helling maal 1,5: 2,02 en 2,75 (H11.27), binnen bereik 0 tot 100."
             }
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "toelichting": "Zelfrapportage, afgelopen 12 maanden, medisch onderzoek (niet tandheelkundig), 16 jaar of ouder. Eurostat telt bij 'barriers of access' drie redenen samen: te duur, wachtlijst, te ver. Eén hoofdreden per persoon. Het eerste kwintiel is het EU-SILC-kwintiel van het gestandaardiseerd inkomen. H11.18 gebruikt het kwintiel van het besteedbaar huishoudinkomen. Dat zijn verschillende groepen (KL-ZRG-010). NL 2025: 1,3%. Dat is gelijk aan P25 (1,3) en ver onder P90 (9,26). Standaardtrend over 2016-2025, helling +0,096 procentpunt per jaar, vooral door de sprong van 0,3 (2023) naar 1,6 (2024). Geen breukvlag in die tien jaren. Het midden is de standaardtrend vanaf de laatste meting (H11.11). Geen politiek doel in dezelfde eenheid: de Treeknorm is een wachttijd in weken (KL-ZRG-006). Overlap: deze indicator bevat ook de reden te duur, die in kosten-eigen-risico apart staat (KL-ZRG-005).",
+          "toelichting": "Zelfrapportage, afgelopen 12 maanden, medisch onderzoek (niet tandheelkundig), 16 jaar of ouder. Eurostat telt bij 'barriers of access' drie redenen samen: te duur, wachtlijst, te ver. Eén hoofdreden per persoon. Het eerste kwintiel is het EU-SILC-kwintiel van het gestandaardiseerd inkomen. H11.18 gebruikt het kwintiel van het besteedbaar huishoudinkomen. Dat zijn verschillende groepen (KL-ZRG-010). NL 2025: 1,3%. Dat is gelijk aan P25 (1,3) en ver onder P90 (9,26). Standaardtrend over 2016-2025, helling +0,096 procentpunt per jaar, vooral door de sprong van 0,3 (2023) naar 1,6 (2024). Geen breukvlag in die tien jaren. Het midden is die trend, begrensd op de hoogste gemeten waarde 1,6 (H11.11 en H11.23). De band loopt van geen verandering tot helling maal 1,5 (H11.27). Geen politiek doel in dezelfde eenheid: de Treeknorm is een wachttijd in weken (KL-ZRG-006). Overlap: deze indicator bevat ook de reden te duur, die in kosten-eigen-risico apart staat (KL-ZRG-005). Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6).",
           "definitie": {
             "id": "ZRG-007",
             "citaat": "The reference period for the health status variables is the current situation and for the unmet needs variables the past 12 months.",
@@ -383,37 +388,47 @@
             "id": "ZRG-007",
             "citaat": "combines the following three reasons",
             "vindplaats": "hlth_silc_01_esms: Reasons of barriers of access combines too expensive, waiting list and too far to travel"
+          },
+          "bereik": {
+            "min": 0,
+            "max": 100
           }
         },
         {
           "id": "onvervuld-totaal",
-          "rol": "doel",
+          "rol": "context",
           "omschrijving": "De bevolking krijgt een nodig medisch onderzoek",
           "indicator": "Aandeel personen van 16 jaar of ouder met een zelfgerapporteerde onvervulde behoefte aan medisch onderzoek omdat dat te duur was, de afstand te groot was of er een wachtlijst was (Eurostat reason TXP_TFAR_WLIST, quant_inc TOTAL)",
           "eenheid": "% van de personen van 16 jaar of ouder",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
             },
             "aanvullend": [
+              {
+                "id": "ZRG-008",
+                "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
+                "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              },
               {
                 "id": "ZRG-008",
                 "citaat": "Indien zorg niet tijdig toegankelijk is, kijkt de NZa ook of de zorgverzekeraar zijn verzekerden tijdig bemiddelt naar zorg, indien verzekerden daarom vragen.",
                 "vindplaats": "Artikel 4.3"
               }
-            ]
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft. De wet noemt het Eurostat-percentage niet. De NZa-beleidsregel (ZRG-008) draagt tijdige toegang, niet het percentage zelf, en is geen wet. Uitkomstdoel alleen D4: de indicator meet of iemand de zorg niet kreeg, niet de gezondheid (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
           },
           "huidig": {
             "waarde": 0.5,
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-002",
+              "id": "ZRG-022",
               "citaat": "0.5",
-              "vindplaats": "hlth_silc_08, sex=T, age=Y_GE16 (16 years or over), geo=NL, time=2025, unit=PC. Celwaarde 0.5."
+              "vindplaats": "hlth_silc_08, gefilterd op geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16. Celwaarde 0.5. De URL bevat alleen deze cel (H11.31)."
             }
           },
           "schaal": {
@@ -422,9 +437,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-002",
+              "id": "ZRG-027",
               "citaat": "Self-reported unmet needs for medical examination by sex, age, main reason declared and income quintile",
-              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). Landenwaarden in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p (provisional); beide tellen mee. n=27."
+              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). De URL filtert op time=2025 en unit=PC. Landenwaarden en de URL staan in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p. Beide tellen mee. n=27."
             }
           },
           "schaalAlternatief": {
@@ -434,27 +449,30 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 0.7,
+              "waarde": 0.6,
               "laag": 0.5,
               "hoog": 0.8
             },
             "2035": {
-              "waarde": 0.91,
+              "waarde": 0.6,
               "laag": 0.5,
               "hoog": 1.11
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "ZRG-002",
-              "citaat": "0.2",
-              "vindplaats": "Reeks NL TOTAL TXP_TFAR_WLIST 2016-2025: 0.2, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.6, 0.5. Geen vlag b. OLS-helling +0,040606 procentpunt per jaar. 2030 = 0,70. 2035 = 0,91. Band tot helling x 1,5: 0,80 en 1,11. Laag = 0,5."
+              "citaat": "\"value\":{\"0\":0.2,\"1\":0.1,\"2\":0.2,\"3\":0.2,\"4\":0.2,\"5\":0.2,\"6\":0.2,\"7\":0.3,\"8\":0.6,\"9\":0.5}",
+              "vindplaats": "hlth_silc_08, geo=NL, sex=T, age=Y_GE16, unit=PC, quant_inc=TOTAL, reason=TXP_TFAR_WLIST, sinceTimePeriod=2016, untilTimePeriod=2025. Index 0 is 2016 en index 9 is 2025: 0,2 / 0,1 / 0,2 / 0,2 / 0,2 / 0,2 / 0,2 / 0,3 / 0,6 / 0,5. Geen statusvlag. OLS-helling +0,040606 procentpunt per jaar. Onbegrensde trend: 0,70 in 2030 en 0,91 in 2035. Gemeten bereik: 0,1 tot 0,6. Midden begrensd op 0,6 (H11.23). Laag = geen verandering (0,5). Hoog = helling maal 1,5: 0,80 en 1,11 (H11.27)."
             }
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "toelichting": "Zelfde gecombineerde redenen, hele bevolking van 16 jaar of ouder. NL 2025: 0,5%, net boven P10 (0,42). Van de personen in het eerste kwintiel met een onvervulde behoefte is dit de bredere noemer niet. Overlap met onvervuld-laag-inkomen: het eerste kwintiel is een deel van deze populatie. Overlap met onvervuld-wachttijd: wachtlijst is een van de drie redenen. Een persoon heeft één hoofdreden, dus de redenen sluiten elkaar uit, maar een maatregel kan beide redenen raken."
+          "toelichting": "Zelfde gecombineerde redenen, hele bevolking van 16 jaar of ouder. NL 2025: 0,5%, net boven P10 (0,42). Van de personen in het eerste kwintiel met een onvervulde behoefte is dit de bredere noemer niet. Overlap met onvervuld-laag-inkomen: het eerste kwintiel is een deel van deze populatie. Overlap met onvervuld-wachttijd: wachtlijst is een van de drie redenen. Een persoon heeft één hoofdreden, dus de redenen sluiten elkaar uit, maar een maatregel kan beide redenen raken. Rol context vanwege H11.30: dit totaal bevat een ander subdoel in hetzelfde subthema (deelpopulatie of reden die al apart meetelt). Het cijfer blijft zichtbaar en telt niet mee in de score. Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "onvervuld-wachttijd",
@@ -464,27 +482,33 @@
           "eenheid": "% van de personen van 16 jaar of ouder",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
             },
             "aanvullend": [
+              {
+                "id": "ZRG-008",
+                "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
+                "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              },
               {
                 "id": "ZRG-008",
                 "citaat": "Indien zorg niet tijdig toegankelijk is, kijkt de NZa ook of de zorgverzekeraar zijn verzekerden tijdig bemiddelt naar zorg, indien verzekerden daarom vragen.",
                 "vindplaats": "Artikel 4.3"
               }
-            ]
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft. De wet noemt het Eurostat-percentage niet. De NZa-beleidsregel (ZRG-008) draagt tijdige toegang, niet het percentage zelf, en is geen wet. Uitkomstdoel alleen D4: de indicator meet of iemand de zorg niet kreeg, niet de gezondheid (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
           },
           "huidig": {
             "waarde": 0.2,
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-003",
+              "id": "ZRG-023",
               "citaat": "0.2",
-              "vindplaats": "hlth_silc_08, sex=T, age=Y_GE16 (16 years or over), geo=NL, time=2025, unit=PC. Celwaarde 0.2."
+              "vindplaats": "hlth_silc_08, gefilterd op geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16. Celwaarde 0.2. De URL bevat alleen deze cel (H11.31)."
             }
           },
           "schaal": {
@@ -493,9 +517,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-003",
+              "id": "ZRG-028",
               "citaat": "Self-reported unmet needs for medical examination by sex, age, main reason declared and income quintile",
-              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). Landenwaarden in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p (provisional); beide tellen mee. n=27."
+              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). De URL filtert op time=2025 en unit=PC. Landenwaarden en de URL staan in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p. Beide tellen mee. n=27."
             }
           },
           "schaalAlternatief": {
@@ -505,27 +529,26 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 0.32,
+              "waarde": 0.3,
               "laag": 0.2,
               "hoog": 0.37
             },
             "2035": {
-              "waarde": 0.43,
+              "waarde": 0.3,
               "laag": 0.2,
               "hoog": 0.55
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "ZRG-003",
-              "citaat": "0.1",
-              "vindplaats": "Reeks NL TOTAL WLIST 2016-2025: 0.1, 0.0 (vlag n), 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.3, 0.2. Geen vlag b. OLS-helling +0,023030 procentpunt per jaar. 2030 = 0,32. 2035 = 0,43. Band tot helling x 1,5: 0,37 en 0,55. Laag = 0,2."
+              "citaat": "\"value\":{\"0\":0.1,\"1\":0.0,\"2\":0.1,\"3\":0.1,\"4\":0.1,\"5\":0.1,\"6\":0.2,\"7\":0.2,\"8\":0.3,\"9\":0.2},\"status\":{\"1\":\"n\"}",
+              "vindplaats": "hlth_silc_08, geo=NL, sex=T, age=Y_GE16, unit=PC, quant_inc=TOTAL, reason=WLIST, sinceTimePeriod=2016, untilTimePeriod=2025. Index 0 is 2016 en index 9 is 2025: 0,1 / 0,0 (vlag n, statusindex 1 = 2017) / 0,1 / 0,1 / 0,1 / 0,1 / 0,2 / 0,2 / 0,3 / 0,2. Geen vlag b. OLS-helling +0,023030 procentpunt per jaar. Onbegrensde trend: 0,32 in 2030 en 0,43 in 2035. Gemeten bereik: 0,0 tot 0,3. Midden begrensd op 0,3 (H11.23). Laag = geen verandering (0,2). Hoog = helling maal 1,5: 0,37 en 0,55 (H11.27)."
             }
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "toelichting": "Alleen de hoofdreden wachtlijst, hele bevolking 16+. NL 2025: 0,2%. P10 is 0,1 en P90 is 3,72. De schaal is bruikbaar maar de Nederlandse reeks ligt dicht bij nul. 2017 is 0,0 met vlag n (not significant). Die waarde blijft in de tienjaarsreeks. Ter vergelijking, eerste kwintiel,zelfde reden, NL 2025: 0,6% (ZRG-004). Dat is geen apart subdoel, om binnen de grens van vijf subdoelen te blijven. Samenstellingswaarschuwing: als mensen van reden wisselen (wachtlijst naar te duur of omgekeerd) verandert dit percentage zonder dat vaststaat dat zij de zorg alsnog kregen.",
+          "toelichting": "Alleen de hoofdreden wachtlijst, hele bevolking 16+. NL 2025: 0,2%. P10 is 0,1 en P90 is 3,72. De schaal is bruikbaar maar de Nederlandse reeks ligt dicht bij nul. 2017 is 0,0 met vlag n (not significant). Die waarde blijft in de tienjaarsreeks. Ter vergelijking, eerste kwintiel,zelfde reden, NL 2025: 0,6% (ZRG-004). Dat is geen apart subdoel, om binnen de grens van vijf subdoelen te blijven. Samenstellingswaarschuwing: als mensen van reden wisselen (wachtlijst naar te duur of omgekeerd) verandert dit percentage zonder dat vaststaat dat zij de zorg alsnog kregen. Laag 2: het aandeel volwassenen dat een nodig medisch onderzoek niet kreeg omdat er een wachtlijst was. Geen wachttijd in weken (KL-ZRG-006). Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6).",
           "vergelijkingEersteKwintiel": {
             "waarde": 0.6,
             "jaar": 2025,
@@ -534,6 +557,10 @@
               "citaat": "0.6",
               "vindplaats": "hlth_silc_08, quant_inc=QU1, reason=WLIST, age=Y_GE16, sex=T, geo=NL, time=2025"
             }
+          },
+          "bereik": {
+            "min": 0,
+            "max": 100
           }
         },
         {
@@ -563,7 +590,8 @@
             "D8",
             "D1"
           ],
-          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet."
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet. bereik is null: een netto last kan negatief zijn. Er is geen gesloten fysiek bereik.",
+          "bereik": null
         },
         {
           "id": "verzekeringsplicht",
@@ -593,14 +621,18 @@
             "bron": null
           },
           "uitkomstdoelen": [],
-          "kennislacune": "KL-ZRG-007"
+          "kennislacune": "KL-ZRG-007",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         }
       ]
     },
     {
       "id": "kosten-eigen-risico",
       "naam": "Kosten en eigen risico",
-      "status": "afgekeurd",
+      "status": "concept",
       "volledigheid": "uitgewerkt",
       "subdoelen": [
         {
@@ -611,27 +643,28 @@
           "eenheid": "% van de personen van 16 jaar of ouder in het eerste kwintiel",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
             },
             "aanvullend": [
               {
-                "id": "ZRG-008",
-                "citaat": "Indien zorg niet tijdig toegankelijk is, kijkt de NZa ook of de zorgverzekeraar zijn verzekerden tijdig bemiddelt naar zorg, indien verzekerden daarom vragen.",
-                "vindplaats": "Artikel 4.3"
+                "id": "ZRG-019",
+                "citaat": "verplicht eigen risico: een bedrag aan kosten van zorg of overige diensten als bedoeld bij of krachtens artikel 11 , dat voor rekening van de verzekerde blijft",
+                "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, begripsbepaling verplicht eigen risico"
               }
-            ]
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft. De wet noemt het Eurostat-percentage niet. De wet definieert het verplicht eigen risico als een bedrag dat voor rekening van de verzekerde blijft. Ze noemt de reden te duur niet als te vermijden percentage. De richting lager-beter gaat over het niet krijgen van nodige zorg, niet over de hoogte van het eigen risico. Die hoogte blijft context (H11.14). Uitkomstdoel alleen D4 (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
           },
           "huidig": {
             "waarde": 0.5,
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-005",
+              "id": "ZRG-024",
               "citaat": "0.5",
-              "vindplaats": "hlth_silc_08, sex=T, age=Y_GE16 (16 years or over), geo=NL, time=2025, unit=PC. Celwaarde 0.5."
+              "vindplaats": "hlth_silc_08, gefilterd op geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16. Celwaarde 0.5. De URL bevat alleen deze cel (H11.31)."
             }
           },
           "schaal": {
@@ -640,9 +673,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-005",
+              "id": "ZRG-029",
               "citaat": "Self-reported unmet needs for medical examination by sex, age, main reason declared and income quintile",
-              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). Landenwaarden in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p (provisional); beide tellen mee. n=27."
+              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). De URL filtert op time=2025 en unit=PC. Landenwaarden en de URL staan in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p. Beide tellen mee. n=27."
             }
           },
           "schaalAlternatief": {
@@ -657,52 +690,56 @@
               "hoog": 0.72
             },
             "2035": {
-              "waarde": 0.79,
+              "waarde": 0.7,
               "laag": 0.5,
               "hoog": 0.94
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "ZRG-005",
-              "citaat": "0.2",
-              "vindplaats": "Reeks NL QU1 TXP 2016-2025: 0.2, 0.0 (vlag n), 0.3, 0.3, 0.5, 0.1, 0.0 (vlag n), 0.0 (vlag n), 0.7, 0.5. Geen vlag b. OLS-helling +0,029091 procentpunt per jaar. 2030 = 0,65. 2035 = 0,79. Band tot helling x 1,5: 0,72 en 0,94. Laag = 0,5."
+              "citaat": "\"value\":{\"0\":0.2,\"1\":0.0,\"2\":0.3,\"3\":0.3,\"4\":0.5,\"5\":0.1,\"6\":0.0,\"7\":0.0,\"8\":0.7,\"9\":0.5},\"status\":{\"1\":\"n\",\"6\":\"n\",\"7\":\"n\"}",
+              "vindplaats": "hlth_silc_08, geo=NL, sex=T, age=Y_GE16, unit=PC, quant_inc=QU1, reason=TXP, sinceTimePeriod=2016, untilTimePeriod=2025. Index 0 is 2016 en index 9 is 2025: 0,2 / 0,0 (vlag n) / 0,3 / 0,3 / 0,5 / 0,1 / 0,0 (vlag n) / 0,0 (vlag n) / 0,7 / 0,5. Statusvlaggen n op index 1, 6 en 7 (2017, 2022, 2023). Geen vlag b. OLS-helling +0,029091 procentpunt per jaar. Onbegrensde trend: 0,65 in 2030 en 0,79 in 2035. Gemeten bereik: 0,0 tot 0,7. Midden 2030 blijft 0,65 (binnen het bereik). Midden 2035 begrensd op 0,7 (H11.23). Laag = geen verandering (0,5). Hoog = helling maal 1,5: 0,72 en 0,94 (H11.27)."
             }
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "toelichting": "Alleen de hoofdreden te duur, eerste kwintiel, 16+. NL 2025: 0,5%. P10 0,16, P90 4,26. Jaren 2017, 2022 en 2023 hebben vlag n (not significant), waarden 0,0. Ze blijven in de trend. Dit is een uitkomst (zorg niet gekregen omdat die te duur was), niet het bedrag van het eigen risico. Dat bedrag is context, omdat de gewenste hoogte politiek omstreden is (H11.14). Dezelfde personen kunnen in onvervuld-laag-inkomen zitten wanneer hun hoofdreden te duur is (KL-ZRG-005)."
+          "toelichting": "Alleen de hoofdreden te duur, eerste kwintiel, 16+. NL 2025: 0,5%. P10 0,16, P90 4,26. Jaren 2017, 2022 en 2023 hebben vlag n (not significant), waarden 0,0. Ze blijven in de trend. Dit is een uitkomst (zorg niet gekregen omdat die te duur was), niet het bedrag van het eigen risico. Dat bedrag is context, omdat de gewenste hoogte politiek omstreden is (H11.14). Dezelfde personen kunnen in onvervuld-laag-inkomen zitten wanneer hun hoofdreden te duur is (KL-ZRG-005). Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "onvervuld-te-duur-totaal",
-          "rol": "doel",
+          "rol": "context",
           "omschrijving": "De bevolking ziet niet af van een nodig medisch onderzoek omdat het te duur is",
           "indicator": "Aandeel personen van 16 jaar of ouder met een zelfgerapporteerde onvervulde behoefte aan medisch onderzoek met als hoofdreden te duur (Eurostat reason TXP, quant_inc TOTAL)",
           "eenheid": "% van de personen van 16 jaar of ouder",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
             },
             "aanvullend": [
               {
-                "id": "ZRG-008",
-                "citaat": "Indien zorg niet tijdig toegankelijk is, kijkt de NZa ook of de zorgverzekeraar zijn verzekerden tijdig bemiddelt naar zorg, indien verzekerden daarom vragen.",
-                "vindplaats": "Artikel 4.3"
+                "id": "ZRG-019",
+                "citaat": "verplicht eigen risico: een bedrag aan kosten van zorg of overige diensten als bedoeld bij of krachtens artikel 11 , dat voor rekening van de verzekerde blijft",
+                "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, begripsbepaling verplicht eigen risico"
               }
-            ]
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft. De wet noemt het Eurostat-percentage niet. De wet definieert het verplicht eigen risico als een bedrag dat voor rekening van de verzekerde blijft. Ze noemt de reden te duur niet als te vermijden percentage. De richting lager-beter gaat over het niet krijgen van nodige zorg, niet over de hoogte van het eigen risico. Die hoogte blijft context (H11.14). Uitkomstdoel alleen D4 (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
           },
           "huidig": {
             "waarde": 0.3,
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-006",
+              "id": "ZRG-025",
               "citaat": "0.3",
-              "vindplaats": "hlth_silc_08, sex=T, age=Y_GE16 (16 years or over), geo=NL, time=2025, unit=PC. Celwaarde 0.3."
+              "vindplaats": "hlth_silc_08, gefilterd op geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16. Celwaarde 0.3. De URL bevat alleen deze cel (H11.31)."
             }
           },
           "schaal": {
@@ -711,9 +748,9 @@
             "basis": "eu27",
             "jaar": 2025,
             "bron": {
-              "id": "ZRG-006",
+              "id": "ZRG-030",
               "citaat": "Self-reported unmet needs for medical examination by sex, age, main reason declared and income quintile",
-              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). Landenwaarden in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p (provisional); beide tellen mee. n=27."
+              "vindplaats": "P10, P25, P75 en P90 over de 27 lidstaten, jaar 2025, lineaire interpolatie (positie = (n-1) x p, Excel PERCENTILE.INC). De URL filtert op time=2025 en unit=PC. Landenwaarden en de URL staan in kader.md. LU 2025 heeft breukvlag b en LT 2025 vlag p. Beide tellen mee. n=27."
             }
           },
           "schaalAlternatief": {
@@ -723,27 +760,30 @@
           "politiekDoel": null,
           "basislijn": {
             "2030": {
-              "waarde": 0.4,
+              "waarde": 0.3,
               "laag": 0.3,
               "hoog": 0.45
             },
             "2035": {
-              "waarde": 0.5,
+              "waarde": 0.3,
               "laag": 0.3,
               "hoog": 0.6
             },
             "methode": "standaardtrend",
             "bron": {
               "id": "ZRG-006",
-              "citaat": "0.1",
-              "vindplaats": "Reeks NL TOTAL TXP 2016-2025: 0.1, 0.0 (vlag n), 0.1, 0.1, 0.1, 0.0 (vlag n), 0.1, 0.0 (vlag n), 0.3, 0.3. Geen vlag b. OLS-helling +0,020000 procentpunt per jaar. 2030 = 0,40. 2035 = 0,50. Band tot helling x 1,5: 0,45 en 0,60. Laag = 0,3."
+              "citaat": "\"value\":{\"0\":0.1,\"1\":0.0,\"2\":0.1,\"3\":0.1,\"4\":0.1,\"5\":0.0,\"6\":0.1,\"7\":0.0,\"8\":0.3,\"9\":0.3},\"status\":{\"1\":\"n\",\"5\":\"n\",\"7\":\"n\"}",
+              "vindplaats": "hlth_silc_08, geo=NL, sex=T, age=Y_GE16, unit=PC, quant_inc=TOTAL, reason=TXP, sinceTimePeriod=2016, untilTimePeriod=2025. Index 0 is 2016 en index 9 is 2025: 0,1 / 0,0 (vlag n) / 0,1 / 0,1 / 0,1 / 0,0 (vlag n) / 0,1 / 0,0 (vlag n) / 0,3 / 0,3. Statusvlaggen n op index 1, 5 en 7 (2017, 2021, 2023). Geen vlag b. OLS-helling +0,020000 procentpunt per jaar. Onbegrensde trend: 0,40 in 2030 en 0,50 in 2035. Gemeten bereik: 0,0 tot 0,3. Midden begrensd op 0,3 (H11.23). Dat valt samen met de laatste meting. Laag = geen verandering (0,3). Hoog = helling maal 1,5: 0,45 en 0,60 (H11.27)."
             }
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "toelichting": "Alleen de hoofdreden te duur, hele bevolking 16+. NL 2025: 0,3%. P10 0,1, P90 1,94. Vlag n in 2017, 2021 en 2023. Overlap met het eerste kwintiel: dat kwintiel is een deel van deze populatie."
+          "toelichting": "Alleen de hoofdreden te duur, hele bevolking 16+. NL 2025: 0,3%. P10 0,1, P90 1,94. Vlag n in 2017, 2021 en 2023. Overlap met het eerste kwintiel: dat kwintiel is een deel van deze populatie. Rol context vanwege H11.30: dit totaal bevat een ander subdoel in hetzelfde subthema (deelpopulatie of reden die al apart meetelt). Het cijfer blijft zichtbaar en telt niet mee in de score. Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6).",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "hoogte-eigen-risico",
@@ -781,7 +821,11 @@
             "toelichting": "De informatiepagina noemt 2026 en 2027, niet 2030 of 2035. Geen tienjaarsreeks van het wettelijke bedrag geopend. Geen planbureauprognose geopend."
           },
           "uitkomstdoelen": [],
-          "toelichting": "Betrouwbaarheid van ZRG-009 is midden: één overheidsinformatiepagina, niet het besluit dat het bedrag vaststelt. De pagina zegt dat 2027 ook 385 euro is. Een latere wijziging is in deze run niet in een wetstekst gecontroleerd (KL-ZRG-004)."
+          "toelichting": "Betrouwbaarheid van ZRG-009 is midden: één overheidsinformatiepagina, niet het besluit dat het bedrag vaststelt. De pagina zegt dat 2027 ook 385 euro is. Een latere wijziging is in deze run niet in een wetstekst gecontroleerd (KL-ZRG-004). bereik is 0 tot 1.000.000 euro. De ondergrens is fysiek. De bovengrens is een technische rand, ver boven 385 euro. Een wettelijk maximum is in de geopende bronnen niet gevonden.",
+          "bereik": {
+            "min": 0,
+            "max": 1000000
+          }
         },
         {
           "id": "netto-budgettaire-last",
@@ -810,7 +854,8 @@
             "D8",
             "D1"
           ],
-          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet."
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet. bereik is null: een netto last kan negatief zijn. Er is geen gesloten fysiek bereik.",
+          "bereik": null
         }
       ]
     },
@@ -828,13 +873,25 @@
           "eenheid": "% van de personen in het eerste kwintiel, of aantal wachtenden",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
             },
-            "toelichting": "Zelfde wettelijke pijler als bij toegankelijkheid (ZRG-008): tijdige toegang. De indicator zelf is in deze run niet gemeten."
+            "aanvullend": [
+              {
+                "id": "ZRG-008",
+                "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
+                "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              },
+              {
+                "id": "ZRG-008",
+                "citaat": "Indien zorg niet tijdig toegankelijk is, kijkt de NZa ook of de zorgverzekeraar zijn verzekerden tijdig bemiddelt naar zorg, indien verzekerden daarom vragen.",
+                "vindplaats": "Artikel 4.3"
+              }
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft. De wet noemt het Eurostat-percentage niet. De NZa-beleidsregel (ZRG-008) draagt tijdige toegang, niet het percentage zelf, en is geen wet. Uitkomstdoel alleen D4: de indicator meet of iemand de zorg niet kreeg, niet de gezondheid (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
           },
           "huidig": {
             "waarde": null,
@@ -853,10 +910,14 @@
             "toelichting": "Geen reeks en geen geopende planbureauprognose voor deze indicator."
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "kennislacune": "KL-ZRG-001"
+          "kennislacune": "KL-ZRG-001",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "toelichting": "Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6). De indicator ziet alleen wie al wacht, niet wie de ggz niet bereikt (H11.21, KL-ZRG-001)."
         },
         {
           "id": "wachtenden-ggz",
@@ -866,13 +927,25 @@
           "eenheid": "% van de wachtenden",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
             },
-            "toelichting": "Zelfde wettelijke pijler als bij toegankelijkheid (ZRG-008): tijdige toegang. De indicator zelf is in deze run niet gemeten."
+            "aanvullend": [
+              {
+                "id": "ZRG-008",
+                "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
+                "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              },
+              {
+                "id": "ZRG-008",
+                "citaat": "Indien zorg niet tijdig toegankelijk is, kijkt de NZa ook of de zorgverzekeraar zijn verzekerden tijdig bemiddelt naar zorg, indien verzekerden daarom vragen.",
+                "vindplaats": "Artikel 4.3"
+              }
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft. De wet noemt het Eurostat-percentage niet. De NZa-beleidsregel (ZRG-008) draagt tijdige toegang, niet het percentage zelf, en is geen wet. Uitkomstdoel alleen D4: de indicator meet of iemand de zorg niet kreeg, niet de gezondheid (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
           },
           "huidig": {
             "waarde": null,
@@ -891,10 +964,14 @@
             "toelichting": "Geen reeks en geen geopende planbureauprognose voor deze indicator."
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "kennislacune": "KL-ZRG-001"
+          "kennislacune": "KL-ZRG-001",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "toelichting": "Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6). De indicator ziet alleen wie al wacht, niet wie de ggz niet bereikt (H11.21, KL-ZRG-001)."
         },
         {
           "id": "netto-budgettaire-last",
@@ -923,7 +1000,8 @@
             "D8",
             "D1"
           ],
-          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet."
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet. bereik is null: een netto last kan negatief zijn. Er is geen gesloten fysiek bereik.",
+          "bereik": null
         },
         {
           "id": "verplichte-ggz",
@@ -953,7 +1031,11 @@
             "bron": null
           },
           "uitkomstdoelen": [],
-          "kennislacune": "KL-ZRG-001"
+          "kennislacune": "KL-ZRG-001",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         }
       ]
     },
@@ -971,13 +1053,13 @@
           "eenheid": "weken, of % van de wachtenden in het eerste kwintiel",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-020",
+              "citaat": "hij ervoor zorgt dat de zorg waarop de verzekerde aangewezen is binnen redelijke termijn en op redelijke afstand van waar deze wenst te gaan wonen dan wel bij hem thuis, wordt geleverd",
+              "vindplaats": "Wet langdurige zorg, BWBR0035917, geldend op 2025-07-01, zorgplicht van de Wlz-uitvoerder bij zorg in natura"
             },
-            "toelichting": "Zelfde wettelijke pijler als bij toegankelijkheid (ZRG-008): tijdige toegang. De indicator zelf is in deze run niet gemeten."
+            "toelichting": "H11.25: soort is consensus, niet wet. De wet noemt levering binnen redelijke termijn, niet het aandeel wachtenden of een Treeknorm. De NZa-beleidsregel over de Zvw draagt deze Wlz-indicator niet. De indicator is nog niet gemeten. Uitkomstdoel alleen D4 (H11.20)."
           },
           "huidig": {
             "waarde": null,
@@ -996,10 +1078,11 @@
             "toelichting": "Geen reeks en geen geopende planbureauprognose voor deze indicator."
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "kennislacune": "KL-ZRG-002"
+          "kennislacune": "KL-ZRG-002",
+          "bereik": null,
+          "toelichting": "De indicator ziet alleen wie al op een Wlz-wachtlijst staat, niet wie geen indicatie aanvraagt (H11.21, KL-ZRG-002)."
         },
         {
           "id": "wacht-wlz",
@@ -1009,13 +1092,13 @@
           "eenheid": "personen of weken",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
-            "soort": "wet",
+            "soort": "consensus",
             "bron": {
-              "id": "ZRG-008",
-              "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
-              "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              "id": "ZRG-020",
+              "citaat": "hij ervoor zorgt dat de zorg waarop de verzekerde aangewezen is binnen redelijke termijn en op redelijke afstand van waar deze wenst te gaan wonen dan wel bij hem thuis, wordt geleverd",
+              "vindplaats": "Wet langdurige zorg, BWBR0035917, geldend op 2025-07-01, zorgplicht van de Wlz-uitvoerder bij zorg in natura"
             },
-            "toelichting": "Zelfde wettelijke pijler als bij toegankelijkheid (ZRG-008): tijdige toegang. De indicator zelf is in deze run niet gemeten."
+            "toelichting": "H11.25: soort is consensus, niet wet. De wet noemt levering binnen redelijke termijn, niet het aandeel wachtenden of een Treeknorm. De NZa-beleidsregel over de Zvw draagt deze Wlz-indicator niet. De indicator is nog niet gemeten. Uitkomstdoel alleen D4 (H11.20)."
           },
           "huidig": {
             "waarde": null,
@@ -1034,10 +1117,11 @@
             "toelichting": "Geen reeks en geen geopende planbureauprognose voor deze indicator."
           },
           "uitkomstdoelen": [
-            "D2",
             "D4"
           ],
-          "kennislacune": "KL-ZRG-002"
+          "kennislacune": "KL-ZRG-002",
+          "bereik": null,
+          "toelichting": "De indicator ziet alleen wie al op een Wlz-wachtlijst staat, niet wie geen indicatie aanvraagt (H11.21, KL-ZRG-002)."
         },
         {
           "id": "netto-budgettaire-last",
@@ -1066,7 +1150,8 @@
             "D8",
             "D1"
           ],
-          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet."
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet. bereik is null: een netto last kan negatief zijn. Er is geen gesloten fysiek bereik.",
+          "bereik": null
         },
         {
           "id": "leveringsvorm",
@@ -1096,7 +1181,11 @@
             "bron": null
           },
           "uitkomstdoelen": [],
-          "kennislacune": "KL-ZRG-002"
+          "kennislacune": "KL-ZRG-002",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         }
       ]
     },
@@ -1137,7 +1226,12 @@
           "uitkomstdoelen": [
             "D2"
           ],
-          "kennislacune": "KL-ZRG-003"
+          "kennislacune": "KL-ZRG-003",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "toelichting": "Uitkomstdoel D2 hoort bij een leefstijl- of gezondheidsuitkomst. Is de latere reeks alleen toegang tot een programma, dan wordt het label D4 (H11.20). Nog niet gemeten (KL-ZRG-003)."
         },
         {
           "id": "vermijdbare-sterfte",
@@ -1170,7 +1264,12 @@
           "uitkomstdoelen": [
             "D2"
           ],
-          "kennislacune": "KL-ZRG-003"
+          "kennislacune": "KL-ZRG-003",
+          "bereik": {
+            "min": 0,
+            "max": 100000
+          },
+          "toelichting": "Uitkomstdoel D2 blijft: de voorgenomen indicator meet sterfte, dus gezondheid, direct (H11.20). bereik 0 tot 100.000 per 100.000 inwoners. Richting en waarde ontbreken nog (KL-ZRG-003)."
         },
         {
           "id": "netto-budgettaire-last",
@@ -1199,7 +1298,8 @@
             "D8",
             "D1"
           ],
-          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet."
+          "toelichting": "Waarde, schaal en basislijn worden door het rekenmodel uit de maatregelkosten afgeleid. Noemer: kader.huishoudens. Schaal: methodiek H11.1 (50 punten per 500 euro per huishouden per jaar). Uitkomstdoelen D1 en D8 blijven staan, maar tellen volgens H11.19 niet mee bij het uitsluiten van neveneffecten. Neveneffecten op D1 en D8 tellen dus mee, tenzij een ander subdoel dat doel al meet. bereik is null: een netto last kan negatief zijn. Er is geen gesloten fysiek bereik.",
+          "bereik": null
         },
         {
           "id": "vaccinatieplicht",
@@ -1229,7 +1329,8 @@
             "bron": null
           },
           "uitkomstdoelen": [],
-          "kennislacune": "KL-ZRG-003"
+          "kennislacune": "KL-ZRG-003",
+          "bereik": null
         }
       ]
     }
@@ -1237,12 +1338,12 @@
   "kennislacunes": [
     {
       "id": "KL-ZRG-001",
-      "omschrijving": "Ggz is niet gemeten. Geen geopende landelijke tijdreeks van wachtenden boven de Treeknorm, geen uitsplitsing naar inkomen, geen EU-27-schaal en geen basislijn.",
+      "omschrijving": "Ggz is niet gemeten. Geen geopende landelijke tijdreeks van wachtenden boven de Treeknorm, geen uitsplitsing naar inkomen, geen EU-27-schaal en geen basislijn. H11.21: een wachtindicator ziet alleen wie al op de lijst staat. Wie de ggz niet bereikt, ontbreekt. H11.25: de richting lager-beter steunt op artikel 11 Zvw als consensus, niet als soort wet, omdat de wet het percentage niet noemt.",
       "benodigdeData": "Landelijke reeks van het aandeel of aantal wachtenden op ggz dat de Treeknorm overschrijdt, bij voorkeur met een inkomensuitsplitsing, plus een vergelijkbare EU-reeks of een Nederlandse reeks die lang genoeg is voor H11.12."
     },
     {
       "id": "KL-ZRG-002",
-      "omschrijving": "Ouderenzorg is niet gemeten. Geen geopende reeks van wachtenden op Wlz-zorg of verpleeghuiszorg, geen EU-schaal en geen basislijn.",
+      "omschrijving": "Ouderenzorg is niet gemeten. Geen geopende reeks van wachtenden op Wlz-zorg of verpleeghuiszorg, geen EU-schaal en geen basislijn. H11.21: wie geen Wlz-indicatie aanvraagt, valt buiten een wachtindicator. H11.25: de richting steunt op de Wlz-zorgplicht (levering binnen redelijke termijn, ZRG-020) als consensus. De wet noemt het aandeel wachtenden niet. De Zvw-beleidsregel van de NZa is hier niet de bron.",
       "benodigdeData": "Landelijke wachtindicator Wlz of verpleeghuiszorg, met peiljaar, bij voorkeur naar inkomen, en een EU-27-vergelijking of een bruikbare Nederlandse reeks."
     },
     {
@@ -1252,13 +1353,13 @@
     },
     {
       "id": "KL-ZRG-004",
-      "omschrijving": "Het verplichte eigen risico van 385 euro in 2026 en volgens de informatiepagina ook in 2027 komt van Rijksoverheid (ZRG-009), niet uit de vaststellende wetsbepaling. Die tekst is in deze run niet geopend (een poging op de Zorgverzekeringswet per 2026-07-01 gaf HTTP 404). Er is geen schaal en geen basislijn voor 2030 en 2035. De richting is context.",
+      "omschrijving": "Het verplichte eigen risico van 385 euro in 2026 en volgens de informatiepagina ook in 2027 komt van Rijksoverheid (ZRG-009), niet uit de bepaling die het bedrag vaststelt. De Zorgverzekeringswet is in deze run wel geopend (ZRG-019, geldend 2026-01-01). Artikel 11 noemt het bedrag niet. De begripsbepaling definieert het verplicht eigen risico als een bedrag dat voor rekening van de verzekerde blijft, zonder het getal 385. Er is geen schaal en geen basislijn voor 2030 en 2035. De hoogte blijft context (H11.14).",
       "benodigdeData": "Geldende wettekst of besluit met het bedrag voor het peiljaar, en alleen als de richting ooit zou meetellen: een EU-vergelijkbare reeks of een Nederlandse reeks van 25 jaar. Zolang de richting omstreden is, blijft dit context."
     },
     {
       "id": "KL-ZRG-005",
-      "omschrijving": "Overlap tussen subthema's. De hoofdreden te duur (TXP) is een onderdeel van de gebundelde onvervulde behoefte (TXP_TFAR_WLIST). Een maatregel die zorg goedkoper maakt, kan beide subthema's raken. Binnen toegankelijkheid overlappen het totaal, het eerste kwintiel en de wachtlijstreden eveneens. Scoringsruns moeten een overlapfactor zetten. De redenen sluiten elkaar uit per persoon (één hoofdreden), de populaties niet.",
-      "benodigdeData": "Geen extra bron nodig om de overlap te zien. Wel een schatting van de overlapfactor per maatregel in de scoring."
+      "omschrijving": "H11.30, binnen één subthema: onvervuld-totaal is context omdat het de wachtlijstreden (zelfde bevolking) en het eerste kwintiel (zelfde kenmerk, deelgroep) bevat. onvervuld-te-duur-totaal is context omdat het het eerste kwintiel van dezelfde reden bevat. Meetellend blijven onvervuld-wachttijd, onvervuld-laag-inkomen en onvervuld-te-duur-laag-inkomen. Die drie zijn niet elkaars totaal, maar overlappen deels. Scoringsruns tellen een persoon met één hoofdreden één keer: de reden te duur op onvervuld-te-duur-laag-inkomen, de reden wachtlijst op onvervuld-wachttijd, en op onvervuld-laag-inkomen alleen het deel dat daar nog niet in zit (vooral de reden te ver, en wat niet al op de andere twee is gezet). De toetser controleert die afbakening (H11.6). De redenen sluiten elkaar uit per persoon.",
+      "benodigdeData": "Geen extra bron voor de samenhang. In de scoring wel een afbakening per maatregel, zoals hier beschreven."
     },
     {
       "id": "KL-ZRG-006",
@@ -1272,18 +1373,33 @@
     },
     {
       "id": "KL-ZRG-008",
-      "omschrijving": "De groepen leeftijd in 86127NED, institutionele huishoudens en de restgroep tellen rekenkundig op tot de bevolking van 1 januari 2024. Niet aangetoond is dat iedereen in precies één groep valt. Als institutionele bewoners ook in 86127NED zitten, is er overlap en wordt de restgroep kleiner of negatief.",
-      "benodigdeData": "Bevestiging of personen in institutionele huishoudens buiten de populatie van 86127NED vallen."
+      "omschrijving": "De negen leeftijdsgroepen, institutioneel en de restgroep tellen rekenkundig op tot de bevolking van 1 januari 2024. 86127NED telt personen in particuliere huishoudens met waargenomen inkomen (ZRG-014). Dat maakt aannemelijk dat institutionele bewoners erbuiten vallen, maar een kruistabel die dat aantoont is niet geopend. H11.29: institutioneel en de restgroep hebben geen armoedecijfer en zijn daarom kwetsbaar. De leeftijdsindeling toont ouderen. Mensen met een chronische ziekte of een beperking, de groepen die een eigen risico het hardst raakt, hebben geen eigen groep. Een extra dimensie zou mensen dubbel tellen (KL-ZRG-011).",
+      "benodigdeData": "Kruistabel die institutionele bewoners buiten 86127NED bevestigt, en een indeling waarin chronisch zieken of mensen met een beperking zichtbaar zijn zonder dubbeltelling."
     },
     {
       "id": "KL-ZRG-009",
-      "omschrijving": "De basislijn is de standaardtrend, niet een planbureauprognose. Er is geen prognose van onvervulde zorgbehoefte geopend. De helling van de gebundelde indicator voor het eerste kwintiel wordt sterk bepaald door 2024 en 2025 (0,3 naar 1,6 naar 1,3). Bij de wachtlijst en de reden te duur staan meerdere jaren op vlag n (not significant). De trend is daardoor onzeker. Er is geen breukvlag, dus H11.16 beperkt het midden niet.",
+      "omschrijving": "De basislijn is de standaardtrend (H11.11), niet een planbureauprognose. H11.28 (prognose+trend) is daardoor niet van toepassing. Een zoekactie leverde CPB-stukken over zorguitgaven op, niet over deze indicator. Die stukken zijn niet als bron opgenomen. H11.23 begrenst het midden op het gemeten bereik van 2016-2025, ook zonder reeksbreuk. H11.27 zet de band van geen verandering tot de onbegrensde trend maal 1,5, binnen bereik 0 tot 100. Dat vervangt de formulering in H11.16 waarin de onbegrensde trend zelf de bovenkant van de band was. De helling van het eerste kwintiel (drie redenen) hangt aan 2024 en 2025 (0,3 naar 1,6 naar 1,3). Over 2016-2023 is die helling nagenoeg nul. Er is geen breukvlag. Een meetwijziging is niet aangetoond en niet uitgesloten. Bij wachtlijst en te duur staan jaren op vlag n (not significant).",
       "benodigdeData": "Een prognose van een planbureau voor dezelfde indicator, of een Eurostat-toelichting als de sprong in 2024 een meetwijziging is."
     },
     {
       "id": "KL-ZRG-010",
       "omschrijving": "Definitieverschil inkomen. Het Eurostat-kwintiel bij hlth_silc_08 is niet het eerste kwintiel van het besteedbaar huishoudinkomen uit H11.18 (83932NED). De indicator geldt voor 16 jaar of ouder, niet voor kinderen. Studentenhuishoudens zitten in de CBS-leeftijdsgroepen wel in het totaal, maar niet bij arm of niet-arm.",
       "benodigdeData": "Geen omzetting gevonden. De scoringsruns moeten het Eurostat-kwintiel niet gelijkstellen aan H11.18-laag."
+    },
+    {
+      "id": "KL-ZRG-011",
+      "omschrijving": "De groepsindeling is leeftijd. Geen groep is groter dan 80% van de bevolking (H11.29). Ouderen zijn zichtbaar (65-75, 75-85, 85+). Mensen met een chronische ziekte of een beperking zijn niet als eigen groep zichtbaar. Zij zijn de groepen waar het eigen risico in het debat overheen gaat. Een tweede dimensie naast leeftijd zou dezelfde persoon twee keer tellen.",
+      "benodigdeData": "Een CBS-indeling die iedereen in precies één groep plaatst en chronisch zieken of mensen met een beperking apart toont, met een armoedecijfer per groep."
+    },
+    {
+      "id": "KL-ZRG-012",
+      "omschrijving": "kosten-eigen-risico meet de kostenbarrière alleen via Eurostat-reden te duur: één hoofdreden, alleen medisch onderzoek, 16 jaar of ouder (NL 2025: 0,3% totaal en 0,5% in het eerste kwintiel). Uitstel van andere zorg, of zorg die iemand niet aanvraagt, zit daar niet in. Nivel beschrijft een eenmalige peiling van november 2022 in het Consumentenpanel (ZRG-031, N=660). Dat is geen reeks van tien meetjaren en niet dezelfde grootheid. De peiling is niet als indicator gebruikt.",
+      "benodigdeData": "Een officiële reeks, bij voorkeur tien meetjaren, van uitstel of mijden van zorg vanwege kosten, breder dan hlth_silc_08 reden TXP, met een inkomensuitsplitsing.",
+      "bron": {
+        "id": "ZRG-031",
+        "citaat": "Daarom is in november 2022 door middel van een vragenlijst onder 1.500 leden van het Nivel Consumentenpanel Gezondheidszorg onderzocht of mensen hebben afgezien van zorg en in hoeverre kosten hierbij een rol speelden (44% respons, N=660).",
+        "vindplaats": "Nivel, publicatie 30 mei 2023, peiling november 2022 onder het Consumentenpanel Gezondheidszorg"
+      }
     }
   ]
 }

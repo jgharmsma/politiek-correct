@@ -1,0 +1,613 @@
+{
+  "thema": "wonen",
+  "subthema": "koopmarkt-starters",
+  "iteraties": 1000,
+  "seed": 20261030,
+  "nu": 0.29029582526957126,
+  "huidigBeleid": {
+    "p10": 0.11842975681410228,
+    "p50": 2.2024690546961727,
+    "p90": 5.110921131648777
+  },
+  "aiVoorstel": {
+    "p10": 2.9479671088538666,
+    "p50": 14.298938364639817,
+    "p90": 26.85816021279846
+  },
+  "verschil": {
+    "p10": 29.568325422504618,
+    "p50": 37.15718834606514,
+    "p90": 45.114644619069054
+  },
+  "verschilAantoonbaar": true,
+  "beleidsscore": {
+    "p10": 41.81392845764369,
+    "p50": 51.506773475783405,
+    "p90": 62.14011755718096
+  },
+  "achterstand": {
+    "p10": 37.85988244281904,
+    "p50": 48.493226524216595,
+    "p90": 58.18607154235631
+  },
+  "voorstel": {
+    "maatregelIds": [
+      "m-doorstroomhypotheek",
+      "m-ewf-huidig",
+      "m-leennormen",
+      "m-nfbk",
+      "m-nhg",
+      "m-opkoop-lokaal",
+      "m-ovb-naar-7",
+      "m-hra-4-volt",
+      "m-hillen-af",
+      "m-ovb-vrijstelling-weg-volt",
+      "m-financieringskosten-af-ja21"
+    ],
+    "toegevoegd": [
+      "m-hra-4-volt",
+      "m-hillen-af",
+      "m-ovb-vrijstelling-weg-volt",
+      "m-financieringskosten-af-ja21"
+    ],
+    "geschrapt": [
+      "m-erfpacht-aftrek",
+      "m-financieringskosten-aftrek",
+      "m-hillen-rest",
+      "m-hra-huidig",
+      "m-opkoop-leefbaarheid",
+      "m-ovb-2",
+      "m-ovb-terugkoop",
+      "m-restschuld-renteaftrek",
+      "m-startersvrijstelling"
+    ]
+  },
+  "kostenPerHuishouden": {
+    "p10": -2.698805540741293,
+    "p50": -1.8885703583211295,
+    "p90": -1.2964052596524185
+  },
+  "breedte": {
+    "positief": 0.3436504448378644,
+    "negatief": 0.6320702591581693,
+    "neutraal": 0.02427929600396635,
+    "perGroep": [
+      {
+        "groep": "eigenaar-bewoner",
+        "netto": -2
+      },
+      {
+        "groep": "huur-met-huurtoeslag",
+        "netto": 2
+      },
+      {
+        "groep": "huur-zonder-huurtoeslag",
+        "netto": 1
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "dak-en-thuisloos",
+        "netto": 0
+      },
+      {
+        "groep": "overig-particulier",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "overbelasting-jong-laag",
+      "nu": 0,
+      "huidigBeleid": {
+        "p10": 0.23685951362820457,
+        "p50": 4.404938109392345,
+        "p90": 10.221842263297553
+      },
+      "aiVoorstel": {
+        "p10": 0,
+        "p50": 1.8814725861609995,
+        "p90": 7.551217911646961
+      }
+    },
+    {
+      "id": "prijs-inkomen",
+      "nu": 0.5805916505391425,
+      "huidigBeleid": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      },
+      "aiVoorstel": {
+        "p10": 3.0695245012879853,
+        "p50": 25.9278554990155,
+        "p90": 51.09975068566904
+      }
+    }
+  ],
+  "robuust": true,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel overbelasting-jong-laag",
+      "voorstel": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel prijs-inkomen",
+      "voorstel": [
+        "m-nfbk",
+        "m-leennormen",
+        "m-financieringskosten-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-doorstroomhypotheek",
+        "m-nhg",
+        "m-hra-4-volt",
+        "m-ewf-huidig",
+        "m-hillen-af",
+        "m-ovb-2-fvd",
+        "m-ovb-terugkoop"
+      ],
+      "overlap": 0.5,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 42.13415730517661,
+    "verwacht": 48.29647947318969
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0.34265734265734266,
+    "label": "gemiddeld"
+  },
+  "aantalPakkettenBekeken": 178,
+  "kandidaten": [
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.21838380819123,
+      "verwacht": 48.63489522860341
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-restschuld-renteaftrek",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.1854333407956,
+      "verwacht": 48.6106322776423
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.19109928345327,
+      "verwacht": 48.584034234865555
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-restschuld-renteaftrek",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.1753871606781,
+      "verwacht": 48.56342656167409
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-ovb-terugkoop"
+      ],
+      "voorzichtig": 41.08525836990422,
+      "verwacht": 48.52222637691587
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-ovb-terugkoop",
+        "m-restschuld-renteaftrek",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.07346614205,
+      "verwacht": 48.49849170571489
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21",
+        "m-restschuld-renteaftrek"
+      ],
+      "voorzichtig": 41.22019225102781,
+      "verwacht": 48.49533486937287
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21"
+      ],
+      "voorzichtig": 41.24019253925375,
+      "verwacht": 48.493226524216595
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-ovb-terugkoop",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.07559503397148,
+      "verwacht": 48.47887796268982
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-ovb-terugkoop",
+        "m-restschuld-renteaftrek",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.06447727868997,
+      "verwacht": 48.45462376965591
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21"
+      ],
+      "voorzichtig": 41.19087796459219,
+      "verwacht": 48.4542299670171
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-restschuld-renteaftrek",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21"
+      ],
+      "voorzichtig": 41.16344286063988,
+      "verwacht": 48.44914653010752
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21",
+        "m-ovb-terugkoop"
+      ],
+      "voorzichtig": 41.190165638939675,
+      "verwacht": 48.41288765000782
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-ovb-terugkoop",
+        "m-restschuld-renteaftrek",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-financieringskosten-af-ja21"
+      ],
+      "voorzichtig": 41.07352120283368,
+      "verwacht": 48.34254269293737
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-ovb-naar-7",
+        "m-hra-4-volt",
+        "m-hillen-af",
+        "m-ovb-vrijstelling-weg-volt"
+      ],
+      "voorzichtig": 41.180542680590854,
+      "verwacht": 48.29424054038048
+    }
+  ],
+  "uitgesloten": [
+    {
+      "maatregelIds": [
+        "m-hra-huidig",
+        "m-ewf-huidig",
+        "m-hillen-rest",
+        "m-startersvrijstelling",
+        "m-ovb-2",
+        "m-ovb-terugkoop",
+        "m-ovb-naar-7",
+        "m-nfbk",
+        "m-leennormen",
+        "m-opkoop-lokaal",
+        "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-opkoop-leefbaarheid",
+        "m-hra-12-gl",
+        "m-opkoop-landelijk-gl",
+        "m-doorstroomhypotheek",
+        "m-nhg"
+      ],
+      "reden": "conflict: m-hra-huidig en m-hra-12-gl"
+    },
+    {
+      "maatregelIds": [
+        "m-hra-huidig",
+        "m-ewf-huidig",
+        "m-hillen-rest",
+        "m-startersvrijstelling",
+        "m-ovb-2",
+        "m-ovb-terugkoop",
+        "m-ovb-naar-7",
+        "m-nfbk",
+        "m-leennormen",
+        "m-opkoop-lokaal",
+        "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-opkoop-leefbaarheid",
+        "m-hra-12-d66",
+        "m-ewf-grens-d66",
+        "m-hillen-af",
+        "m-doorstroomhypotheek",
+        "m-nhg"
+      ],
+      "reden": "conflict: m-hra-huidig en m-hra-12-d66"
+    },
+    {
+      "maatregelIds": [
+        "m-hra-huidig",
+        "m-ewf-huidig",
+        "m-hillen-rest",
+        "m-startersvrijstelling",
+        "m-ovb-2",
+        "m-ovb-terugkoop",
+        "m-ovb-naar-7",
+        "m-nfbk",
+        "m-leennormen",
+        "m-opkoop-lokaal",
+        "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-opkoop-leefbaarheid",
+        "m-hra-30-cda",
+        "m-doorstroomhypotheek",
+        "m-nhg"
+      ],
+      "reden": "conflict: m-hra-huidig en m-hra-30-cda"
+    },
+    {
+      "maatregelIds": [
+        "m-hra-huidig",
+        "m-ewf-huidig",
+        "m-hillen-rest",
+        "m-startersvrijstelling",
+        "m-ovb-2",
+        "m-ovb-terugkoop",
+        "m-ovb-naar-7",
+        "m-nfbk",
+        "m-leennormen",
+        "m-opkoop-lokaal",
+        "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-opkoop-leefbaarheid",
+        "m-hra-4-volt",
+        "m-ewf-af-volt",
+        "m-ovb-vrijstelling-weg-volt",
+        "m-box3-volt",
+        "m-hillen-af",
+        "m-doorstroomhypotheek",
+        "m-nhg"
+      ],
+      "reden": "conflict: m-hra-huidig en m-hra-4-volt"
+    },
+    {
+      "maatregelIds": [
+        "m-hra-huidig",
+        "m-ewf-huidig",
+        "m-hillen-rest",
+        "m-startersvrijstelling",
+        "m-ovb-2",
+        "m-ovb-terugkoop",
+        "m-ovb-naar-7",
+        "m-nfbk",
+        "m-leennormen",
+        "m-opkoop-lokaal",
+        "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-opkoop-leefbaarheid",
+        "m-ovb-af-ja21",
+        "m-ewf-ja21",
+        "m-financieringskosten-af-ja21",
+        "m-doorstroomhypotheek",
+        "m-nhg"
+      ],
+      "reden": "conflict: m-ewf-huidig en m-ewf-ja21"
+    },
+    {
+      "maatregelIds": [
+        "m-hra-huidig",
+        "m-ewf-huidig",
+        "m-hillen-rest",
+        "m-startersvrijstelling",
+        "m-ovb-2",
+        "m-ovb-terugkoop",
+        "m-ovb-naar-7",
+        "m-nfbk",
+        "m-leennormen",
+        "m-opkoop-lokaal",
+        "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-opkoop-leefbaarheid",
+        "m-hra-600-sp",
+        "m-doorstroomhypotheek",
+        "m-nhg"
+      ],
+      "reden": "conflict: m-hra-huidig en m-hra-600-sp"
+    }
+  ],
+  "waarschuwingen": [
+    "Kosten onbekend, stand vast op huidig beleid: m-doorstroomhypotheek, m-kooprecht-vvd, m-koopwet-vvd, m-leennorm-sgp, m-lokale-binding-bbb, m-ltv-90, m-nhg, m-startersfonds-gl, m-studieschuld-garantie-volt, m-studieschuld-maatwerk-gl, m-studieschuld-niet, m-zelfbewoning-weg-vvd."
+  ],
+  "berekend": "2026-11-02T18:51:43.197Z",
+  "kaderVersie": 6,
+  "concept": true
+}

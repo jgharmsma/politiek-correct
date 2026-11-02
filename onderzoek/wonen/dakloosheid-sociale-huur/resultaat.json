@@ -1,0 +1,625 @@
+{
+  "thema": "wonen",
+  "subthema": "dakloosheid-sociale-huur",
+  "iteraties": 1000,
+  "seed": 20261030,
+  "nu": 81.33199635069492,
+  "huidigBeleid": {
+    "p10": 65.09864804426755,
+    "p50": 69.77343622506059,
+    "p90": 73.93090862328407
+  },
+  "aiVoorstel": {
+    "p10": 65.36136456364754,
+    "p50": 70.2561216754947,
+    "p90": 74.54673128843972
+  },
+  "verschil": {
+    "p10": -0.7938743021391615,
+    "p50": 0.5278145557633991,
+    "p90": 1.9120774561033123
+  },
+  "verschilAantoonbaar": false,
+  "beleidsscore": {
+    "p10": 81.13277730844385,
+    "p50": 86.41040694025328,
+    "p90": 91.55843317775337
+  },
+  "achterstand": {
+    "p10": 8.441566822246633,
+    "p50": 13.589593059746715,
+    "p90": 18.867222691556147
+  },
+  "voorstel": {
+    "maatregelIds": [
+      "m-bw-integratie",
+      "m-dumo-opvang",
+      "m-eu-opvang-13",
+      "m-nad-55",
+      "m-voorrang-tot-flex",
+      "m-vroegsignalering",
+      "m-wlz-pilots",
+      "m-briefadres-volt",
+      "m-uitzetting-financieel-pvdd",
+      "m-terugkeer-cda",
+      "m-uitzetting-alternatief-sp",
+      "m-fi-huurcontract",
+      "m-taak-af-pvv",
+      "m-uitzetting-cu"
+    ],
+    "toegevoegd": [
+      "m-briefadres-volt",
+      "m-uitzetting-financieel-pvdd",
+      "m-terugkeer-cda",
+      "m-uitzetting-alternatief-sp",
+      "m-fi-huurcontract",
+      "m-taak-af-pvv",
+      "m-uitzetting-cu"
+    ],
+    "geschrapt": [
+      "m-taakstelling",
+      "m-urgentie-wet"
+    ]
+  },
+  "kostenPerHuishouden": {
+    "p10": 7.343716350919802,
+    "p50": 9.07767681989221,
+    "p90": 10.934681288476765
+  },
+  "breedte": {
+    "positief": 0.34548960811443297,
+    "negatief": 0.0161066117251006,
+    "neutraal": 0.6384037801604664,
+    "perGroep": [
+      {
+        "groep": "eigenaar-bewoner",
+        "netto": 0
+      },
+      {
+        "groep": "huur-met-huurtoeslag",
+        "netto": 2
+      },
+      {
+        "groep": "huur-zonder-huurtoeslag",
+        "netto": 2
+      },
+      {
+        "groep": "institutioneel",
+        "netto": -1
+      },
+      {
+        "groep": "dak-en-thuisloos",
+        "netto": 2
+      },
+      {
+        "groep": "overig-particulier",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "dakloze-mensen",
+      "nu": 61.53846153846154,
+      "huidigBeleid": {
+        "p10": 34.394523777260176,
+        "p50": 46.49676401085222,
+        "p90": 55.82529840607954
+      },
+      "aiVoorstel": {
+        "p10": 35.62247532471872,
+        "p50": 48.92223194372207,
+        "p90": 58.76968395462726
+      }
+    },
+    {
+      "id": "zware-woondeprivatie-laag",
+      "nu": 86.12244897959182,
+      "huidigBeleid": {
+        "p10": 67.7721579054753,
+        "p50": 75.73280729580017,
+        "p90": 81.23685010072721
+      },
+      "aiVoorstel": {
+        "p10": 67.70763635402731,
+        "p50": 75.68030126849875,
+        "p90": 81.55828772192322
+      }
+    },
+    {
+      "id": "zware-woondeprivatie-kinderen",
+      "nu": 96.33507853403141,
+      "huidigBeleid": {
+        "p10": 81.54993636416103,
+        "p50": 88.29566239813018,
+        "p90": 93.304686693626
+      },
+      "aiVoorstel": {
+        "p10": 80.77261849012312,
+        "p50": 87.49608082879999,
+        "p90": 92.80423289496122
+      }
+    }
+  ],
+  "robuust": true,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel dakloze-mensen",
+      "voorstel": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-uitzetting-alternatief-sp"
+      ],
+      "overlap": 0.5,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel zware-woondeprivatie-laag",
+      "voorstel": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-alternatief-sp",
+        "m-uitzetting-cu"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel zware-woondeprivatie-kinderen",
+      "voorstel": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu"
+      ],
+      "overlap": 1,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 10.259756134386013,
+    "verwacht": 13.65209344514615
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0.40229885057471265,
+    "label": "gemiddeld"
+  },
+  "aantalPakkettenBekeken": 160,
+  "kandidaten": [
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu"
+      ],
+      "voorzichtig": 10.11142289141549,
+      "verwacht": 13.589593059746715
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu"
+      ],
+      "voorzichtig": 10.072816457891685,
+      "verwacht": 13.579841833640991
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv"
+      ],
+      "voorzichtig": 10.029273824304255,
+      "verwacht": 13.515575505620951
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu"
+      ],
+      "voorzichtig": 10.072502097863644,
+      "verwacht": 13.49494465252101
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv"
+      ],
+      "voorzichtig": 10.004154752662123,
+      "verwacht": 13.48149626650224
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv"
+      ],
+      "voorzichtig": 9.986777235238048,
+      "verwacht": 13.47469634955651
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu"
+      ],
+      "voorzichtig": 9.967143003702253,
+      "verwacht": 13.433295683645447
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv"
+      ],
+      "voorzichtig": 9.889335958335804,
+      "verwacht": 13.3509337524601
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu"
+      ],
+      "voorzichtig": 9.855205358078637,
+      "verwacht": 13.336263233262457
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv"
+      ],
+      "voorzichtig": 9.810865853841829,
+      "verwacht": 13.260990151938302
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu",
+        "m-uitzetting-crimineel-gl"
+      ],
+      "voorzichtig": 8.67817706965591,
+      "verwacht": 12.346328286758421
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-crimineel-gl"
+      ],
+      "voorzichtig": 8.445381609389575,
+      "verwacht": 12.251497426901075
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu",
+        "m-slaapzalen-cu"
+      ],
+      "voorzichtig": 8.086232152676981,
+      "verwacht": 11.80358162534614
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-slaapzalen-cu"
+      ],
+      "voorzichtig": 8.080135090508467,
+      "verwacht": 11.726735745687279
+    },
+    {
+      "maatregelIds": [
+        "m-bw-integratie",
+        "m-dumo-opvang",
+        "m-eu-opvang-13",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-vroegsignalering",
+        "m-wlz-pilots",
+        "m-briefadres-volt",
+        "m-uitzetting-financieel-pvdd",
+        "m-terugkeer-cda",
+        "m-uitzetting-alternatief-sp",
+        "m-fi-huurcontract",
+        "m-taak-af-pvv",
+        "m-uitzetting-cu",
+        "m-40-sociaal-gl"
+      ],
+      "voorzichtig": 8.056994664719765,
+      "verwacht": 11.66328054571752
+    }
+  ],
+  "uitgesloten": [
+    {
+      "maatregelIds": [
+        "m-nad-55",
+        "m-voorrang-daklozen-sp",
+        "m-briefadres-volt",
+        "m-vroegsignalering",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-dumo-opvang",
+        "m-bw-integratie",
+        "m-eu-opvang-13",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-wachtlijst-bbb",
+        "m-taakstelling",
+        "m-vroegsignalering",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "conflict: m-wachtlijst-bbb en m-voorrang-tot-flex"
+    },
+    {
+      "maatregelIds": [
+        "m-vroegsignalering",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-voorrang-pvv",
+        "m-vroegsignalering",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "conflict: m-voorrang-pvv en m-voorrang-tot-flex"
+    },
+    {
+      "maatregelIds": [
+        "m-voorrang-terug-gl",
+        "m-taakstelling",
+        "m-40-sociaal-gl",
+        "m-nad-55",
+        "m-urgentie-volt",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "conflict: m-voorrang-terug-gl en m-voorrang-tot-flex"
+    },
+    {
+      "maatregelIds": [
+        "m-uitzetting-crimineel-gl",
+        "m-vroegsignalering",
+        "m-urgentie-wet",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-fi-huurcontract",
+        "m-nad-55",
+        "m-briefadres-volt",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-slaapzalen-cu",
+        "m-dumo-opvang",
+        "m-nad-55",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    }
+  ],
+  "waarschuwingen": [
+    "Kosten onbekend, stand vast op huidig beleid: m-nad-aanscherpen-sgp, m-pilots-gemeente-gl, m-recht-huisvesting-denk, m-skaev-ja21, m-slaapplekken-pvdd, m-taak-af-vvd, m-tehuizen-50plus, m-tijdelijk-volt, m-voorrang-tot-flex, m-wlz-pilots, m-zelfredzaamheid-pvdd."
+  ],
+  "berekend": "2026-11-02T18:20:17.685Z",
+  "kaderVersie": 6,
+  "concept": true
+}

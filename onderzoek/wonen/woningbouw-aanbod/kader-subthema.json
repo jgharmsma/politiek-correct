@@ -1,6 +1,7 @@
 {
   "id": "woningbouw-aanbod",
   "naam": "Woningbouw en aanbod",
+  "versie": 4,
   "status": "concept",
   "subdoelen": [
     {
@@ -91,7 +92,7 @@
         ]
       },
       "uitkomstdoelen": ["D4"],
-      "toelichting": "H11.20: alleen D4. Het percentage meet of er woningen genoeg zijn voor huishoudens die een zelfstandige woning zoeken, niet het inkomen. H11.21: dit is het toegangssubdoel. Het telt niet mee, want de schaal is null. H11.6: het toegangseffect is daardoor nog niet via een meetellend subdoel gemeten. Meetwijzigingen in de leegstand die het tekort voedt: 2023 en vanaf 2025 (WON-602, tabel 3.2). De methode zelf bestaat pas sinds 2018. Na 2025 resteren twee ramingsjaren, 2025 en 2026. H11.22 en H11.26: minder dan 10 metingen met dezelfde definitie, geen EU-27-reeks van dit percentage gevonden. Schaal null. KL-WON-601. De basislijn is de Primos-prognose, niet een trend (methodiek 4.3, H11.35). 2% in 2034 hoort bij een productiescenario van 100.000 per jaar, niet bij het middenpad. Dat middenpad komt volgens Primos in de loop van 2039 op 2% en in 2041 op 1,9%. Hoog in de band is 4,6: geen daling ten opzichte van 2026. Een gepubliceerde band onder of boven de puntraming ontbreekt (KL-WON-604). Primos schrijft dat de productieveronderstelling te optimistisch kan zijn en dat latente vraag onderschat kan zijn."
+      "toelichting": "H11.20: alleen D4. Het percentage meet of er woningen genoeg zijn voor huishoudens die een zelfstandige woning zoeken, niet het inkomen. H11.21: dit is het toegangssubdoel. H11.50: ankerschaal bekeken, schaal blijft null. ABF schrijft dat bij een normale spanning op een regionale woningmarkt het statistisch tekort circa 2% bedraagt (WON-625) en dat bij 2,0% een normale spanning wordt verwacht (WON-626). Dezelfde evaluatie noemt het streven naar 1,5% of 2% een politieke afweging van het Rijk, zonder wetenschappelijke onderbouwing. Primos 2026 herhaalt die politieke afweging en schrijft dat de Rijksoverheid nu 2% hanteert (WON-602). Een kabinetsdoel alleen is geen anker. Frictieleegstand is leegstand korter dan een jaar. ABF werkt niet expliciet met een benodigde woningreserve. De beschikbare frictieleegstand is 150.000 woningen, 1,9% van de voorraad per 1-1-2023 (WON-626). Bij circa 0% statistisch tekort is die frictieleegstand er volgens ABF nog bij. 0% is geen benoemd optimum. Geen wetsartikel gevonden dat het percentage noemt. Zonder optimum blijft de schaal null. De reeks 2018-2026 staat in Primos 2026 naast elkaar: 3,4% in 2018 en 4,9% in 2024, daarna 4,6% in 2026 (WON-602). De hoogste waarde is 4,9%. Die zou p90 zijn als er een optimum was. De breuk van 2023 is circa 40.000 woningen: het tekort van 2022 zou volgens Primos 2023 circa 40.000 hoger zijn (WON-625). Latere tabellen herschrijven 2018-2022 niet. Voor de jaren voor 2018 ontbreekt het cijfer volgens deze methode. Het verschil met een substituut van de oude methode liep van 169.000 woningen in 2020 terug tot 109.000 in 2022 (WON-626). Het subdoel telt niet mee. H11.6: het toegangseffect is daardoor nog niet via een meetellend subdoel gemeten. KL-WON-601. De basislijn is de Primos-prognose, niet een trend (methodiek 4.3, H11.35). 2% in 2034 hoort bij een productiescenario van 100.000 per jaar, niet bij het middenpad. Dat middenpad komt volgens Primos in de loop van 2039 op 2% en in 2041 op 1,9%. Hoog in de band is 4,6: geen daling ten opzichte van 2026. Een scenario van Primos 2023 komt in de hoge variant in 2026 op 5,6% (WON-625) en Primos 2024 raamde 5,1% in 2026 (WON-627). Dat zijn geen metingen en niet de huidige basislijn. Een gepubliceerde band onder of boven de puntraming ontbreekt (KL-WON-604). Primos schrijft dat de productieveronderstelling te optimistisch kan zijn en dat latente vraag onderschat kan zijn."
     },
     {
       "id": "woningproductie",
@@ -495,8 +496,110 @@
   "kennislacunes": [
     {
       "id": "KL-WON-601",
-      "omschrijving": "Woningtekort heeft geen schaal. De Primos-methode bestaat sinds 2018. Tabel 3.2 meldt een meetwijziging in de leegstand in 2023 en de CBS Leegstandsmonitor als extra bron vanaf 2025. H11.16: een meetwijziging is een reeksbreuk. Na 2025 resteren twee jaren. H11.22 en H11.26: minder dan 10 metingen met dezelfde definitie. Een EU-27-reeks van het statistische woningtekort is niet gevonden. Het subdoel blijft de toegang (H11.21) maar telt niet mee.",
-      "benodigdeData": "Minstens 10 ramingsjaren na de meetwijziging van 2025 met dezelfde tekortdefinitie, of een EU-27-schaal van dezelfde grootheid."
+      "omschrijving": "Woningtekort heeft geen ankerschaal (H11.50, v1.8). Een EU-27-schaal en 10 metingen met dezelfde definitie ontbreken nog steeds (H11.22, H11.26). De ankerschaal vraagt daarnaast een optimum dat de meetbron, een wet of brede consensus noemt. ABF noemt circa 2% de normale spanning en gebruikt dat getal in de eigen tabel, maar noemt 1,5% of 2% een politieke afweging van het Rijk zonder wetenschappelijke onderbouwing (WON-625, WON-626, WON-602). Dat blijft de kabinetsmarkering, geen anker. Frictieleegstand is leegstand korter dan een jaar, geen optimum van dit percentage: 150.000 woningen, 1,9% van de voorraad per 1-1-2023, en bij circa 0% tekort is die leegstand er nog bij (WON-626). Geen wetsartikel gevonden. De reeks 2018-2026 publiceert Primos 2026 naast elkaar, hoogste waarde 4,9% in 2024. De breuk van 2023 kwantificeert ABF als circa 40.000 woningen (tekort 2022 eigenlijk circa 40.000 hoger, WON-625). Latere jaargangen herschrijven 2018-2022 niet. Voor 2018 ontbreekt het cijfer volgens deze methode. Het verschil met de oude methode is in woningen gegeven (169.000 in 2020, 109.000 in 2022, WON-626), niet als vaste procentpuntverschuiving. Zonder optimum blijft de schaal null. Het subdoel blijft de toegang (H11.21) maar telt niet mee.",
+      "benodigdeData": "Een optimum van dit percentage dat ABF zelf, een wet of brede consensus noemt, niet alleen het rijksstreven. Of een door ABF vastgelegde benodigde woningreserve die het evenwicht van deze indicator is. Een EU-27-reeks of 10 ramingsjaren na de meetwijziging van 2025 met dezelfde definitie blijft de andere route naar een schaal.",
+      "bronnen": [
+        {
+          "id": "WON-602",
+          "citaat": "2018 naar 4,9% in 2024",
+          "vindplaats": "Primos-prognose 2026, par. 3.5.3. Tabel 3.2 zet 2018-2026 naast elkaar: 3,4 / 3,8 / 4,2 / 3,5 / 3,9 / 4,8 / 4,9 / 4,8 / 4,6."
+        },
+        {
+          "id": "WON-602",
+          "citaat": "voor de jaren ervoor het tekortcijfer volgens deze",
+          "vindplaats": "Primos-prognose 2026, par. 3.5.3. De zin loopt door: methode ontbreekt. De berekening is in 2018 herzien."
+        },
+        {
+          "id": "WON-602",
+          "citaat": "In 2026 wordt het tekort geraamd op 384.000, ofwel 4,6% van de woningvoorraad.",
+          "vindplaats": "Primos-prognose 2026, par. 3.5.3"
+        },
+        {
+          "id": "WON-602",
+          "citaat": "het een politieke afweging is welk tekortpercentage",
+          "vindplaats": "Primos-prognose 2026, par. 3.5.2. De zin loopt door: acceptabel wordt gevonden."
+        },
+        {
+          "id": "WON-625",
+          "citaat": "Bij een normale spanning op een regionale woningmarkt bedraagt",
+          "vindplaats": "Primos-prognose 2023, par. 3.5. De zin loopt door: het statistisch woningtekort circa 2%."
+        },
+        {
+          "id": "WON-625",
+          "citaat": "circa 40.000 woningen lager ingeschat",
+          "vindplaats": "Primos-prognose 2023, samenvatting. Betere meting van de beschikbare langdurige leegstand."
+        },
+        {
+          "id": "WON-625",
+          "citaat": "in één jaar tijd met 75.000",
+          "vindplaats": "Primos-prognose 2023, samenvatting. De zin loopt door: woningen toegenomen. Van 3,9% naar 4,8%."
+        },
+        {
+          "id": "WON-625",
+          "citaat": "4,8%        0,9%-pt",
+          "vindplaats": "Primos-prognose 2023, vertrekpunt-tabel, kolom ontwikkeling bij het tekort 2022-2023. Acht spaties tussen de twee getallen."
+        },
+        {
+          "id": "WON-625",
+          "citaat": "Tekort in 2022 eigenlijk circa 40.000 hoger",
+          "vindplaats": "Primos-prognose 2023, vertrekpunt-tabel. De stijging 3,9% naar 4,8% staat erbij als 0,9%-pt en 75.000 woningen."
+        },
+        {
+          "id": "WON-625",
+          "citaat": "in de hoge variant pas in 2026 en met 5,6%",
+          "vindplaats": "Primos-prognose 2023, hoofdstuk 4. Scenario, geen meting en niet de basislijn van Primos 2026."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "Streven naar een acceptabel woningtekort van 2% is een politieke afweging",
+          "vindplaats": "Evaluatie woningtekort, conclusies"
+        },
+        {
+          "id": "WON-626",
+          "citaat": "zonder wetenschappelijke onderbouwing van dit percentage",
+          "vindplaats": "Evaluatie woningtekort, conclusies. Het Rijk streefde sinds de jaren tachtig naar 1,5% of 2%."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "een normale spanning op de woningmarkt verwacht",
+          "vindplaats": "Evaluatie woningtekort, conclusies. Vooraf gaat: Bij een woningtekort van 2,0% wordt."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "terwijl er daarnaast ook nog frictieleegstand",
+          "vindplaats": "Evaluatie woningtekort, conclusies. Bij circa 0,0% tekort is er volgens de ramingswijze ook nog frictieleegstand, gedefinieerd als leegstand korter dan 1 jaar."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "niet expliciet gewerkt met een",
+          "vindplaats": "Evaluatie woningtekort, aanbeveling 3. De zin noemt een benodigde woningreserve, noodzakelijk geachte frictieleegstand. De grens van een jaar volgt uit jaarlijks energieverbruik."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "gezien bedraagt 150.000 woningen, 1,9% van de voorraad per 1-1-2023.",
+          "vindplaats": "Evaluatie woningtekort, par. 3.3.2. Beschikbare leegstand korter dan een jaar, in de raming als benodigde frictieleegstand gezien."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "een normatieve frictieleegstand van 2,4%.",
+          "vindplaats": "Evaluatie woningtekort, hoofdstuk 5. Jaren tachtig, oude methode."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "gehanteerd (1,5% tot 2,4%)",
+          "vindplaats": "Evaluatie woningtekort, overzichtstabel bij frictieleegstand korter dan 1 jaar. In het verleden gehanteerde percentages."
+        },
+        {
+          "id": "WON-626",
+          "citaat": "169.000 woningen maximaal in 2020 en is in 2022 teruggelopen tot 109.000",
+          "vindplaats": "Evaluatie woningtekort, par. 5.4. Verschil nieuwe methode minus substituut oude methode. Geen procentreeks van voor 2018 in de tekst."
+        },
+        {
+          "id": "WON-627",
+          "citaat": "422.300 in 2026, hetgeen dan 5,1% van de voorraad zal zijn.",
+          "vindplaats": "Primos-prognose 2024, par. 3.5.2. Verwachting, later vervangen door 4,6% in Primos 2026. Tabel 3.2 2018-2024 heeft dezelfde percentages als Primos 2026."
+        }
+      ]
     },
     {
       "id": "KL-WON-602",

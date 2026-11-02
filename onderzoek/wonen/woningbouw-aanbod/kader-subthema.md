@@ -1,14 +1,20 @@
 # Woningbouw en aanbod (kader, concept)
 
-Peildatum: 2026-10-31. Status: concept. Dit bestand hoort bij `kader-subthema.json` en `bronnen-kader.json` (WON-601 tot en met WON-624). `onderzoek/wonen/kader.json` is niet gewijzigd.
+Peildatum: 2026-10-31. Ankerbijwerking: 2026-11-02. Status: concept. Kaderversie 4. Dit bestand had geen versieveld. De goedgekeurde tekst hoort bij themakader versie 3. Deze bijwerking zet versie 4. Bronnen: `bronnen-kader.json` (WON-601 tot en met WON-627). `onderzoek/wonen/kader.json` is niet gewijzigd.
 
-Methode: `docs/methodiek.md` v1.4, hoofdstuk 4 en hoofdstuk 11 punten 1 tot en met 41. Formaat: `onderzoek/README.md`.
+Methode: `docs/methodiek.md` v1.8, vooral 4.2 en H11.50, naast de eerdere regels uit hoofdstuk 11. Formaat: `onderzoek/README.md`.
 
 ## 1. Verkenning van het debat
 
 De kern van het publieke woondebat is of er genoeg woningen bijkomen voor de huishoudens die een woning zoeken. Daaromheen staan de bouwproductie tegenover het doel van 100.000 woningen per jaar, de plancapaciteit, de doorlooptijd, de financiering van de onrendabele top en de regeldruk.
 
 **Tekort.** ABF raamt het statistische woningtekort in 2026 op 4,6% van de woningvoorraad, 384.000 woningen (WON-602). Om op het streefpercentage van 2% te komen zijn per direct 213.000 woningen nodig. De minister schrijft hetzelfde: van 4,8% in 2025 naar 4,6% in 2026, en twee procent als normale spanning op de woningmarkt (WON-601). Onder 2% noemt de voetnoot bij die brief risico's op leegstand, waardedaling en leefbaarheidsproblematiek. Primos noemt het acceptabele percentage zelf een politieke afweging en herhaalt die leegstandsrisico's bij 0% (WON-602, par. 3.5.2).
+
+Ankerschaal (H11.50). Het optimum moet van de meetbron, een wet of brede consensus komen. Alleen de kabinetsbrief volstaat niet. ABF schrijft in Primos 2023 dat bij een normale spanning het statistisch tekort circa 2% bedraagt (WON-625). De evaluatie van de methode, die Primos 2026 als toelichting noemt, kopt dat het streven naar 2% een politieke afweging is. Het Rijk streefde sinds de jaren tachtig naar 1,5% of 2%, zonder wetenschappelijke onderbouwing (WON-626). Primos 2026 herhaalt dat (WON-602). 2% blijft daarom de markering, niet p10.
+
+Frictieleegstand is een andere grootheid. ABF bedoelt leegstand korter dan een jaar, nodig om de markt te laten werken. De huidige systematiek gebruikt geen expliciete benodigde woningreserve. De grens van een jaar volgt uit het jaarlijkse energieverbruik. De beschikbare frictieleegstand is 150.000 woningen, 1,9% van de voorraad per 1-1-2023 (WON-626). Bij circa 0% statistisch tekort is die frictieleegstand er volgens ABF nog bij. In de jaren tachtig gold een normatieve frictieleegstand van 2,4%. Oudere percentages liepen van 1,5% tot 2,4%. Dat is niet het optimum van deze indicator. 0% noemt ABF geen optimum: dan zou er theoretisch direct een woning zijn, met risico's op leegstand. Een wetsartikel dat het percentage noemt is in de geopende rapporten niet gevonden. De schaal blijft null (KL-WON-601).
+
+Reeks en breuk. Primos 2026 zet 2018 tot en met 2026 naast elkaar: 3,4 / 3,8 / 4,2 / 3,5 / 3,9 / 4,8 / 4,9 / 4,8 / 4,6 (WON-602, tabel 3.2). Dezelfde percentages staan in Primos 2023 tot en met 2023 en in Primos 2024 tot en met 2024 (WON-625, WON-627). De hoogste meting is 4,9% in 2024. Die zou p90 zijn als er een optimum was. Primos 2023 kwantificeert de meetwijziging van 2023: de beschikbare leegstand wordt circa 40.000 woningen lager ingeschat, en het tekort van 2022 zou eigenlijk circa 40.000 hoger zijn. De sprong van 3,9% naar 4,8% is 75.000 woningen en 0,9 procentpunt. Latere tabellen herschrijven 2018-2022 niet. De voetnoot van 2025 (CBS Leegstandsmonitor) geeft geen apart effect in woningen of procentpunten. Voor de jaren voor 2018 ontbreekt het cijfer volgens deze methode. De evaluatie zet oude en nieuwe methode in een figuur naast elkaar en noemt het verschil in woningen: maximaal 169.000 in 2020 en 109.000 in 2022 (WON-626). Geen procentreeks van Primos-jaargangen van voor 2018 in de tekst. Primos 2024 verwachtte 5,1% in 2026. Primos 2023 komt in de hoge variant op 5,6% in 2026. Dat zijn scenario's, geen metingen, en niet de basislijn van Primos 2026 (hoog 4,6).
 
 Twee paden lopen uit elkaar. Bij een gemiddelde productie van 100.000 woningen per jaar brengt Primos het tekort in de loop van 2034 terug tot 2% (WON-602, par. 3.6). Het middenpad van Primos veronderstelt in die periode gemiddeld 89.400 woningen per jaar. Dan daalt het tekort in de loop van 2039 tot 2%, en in 2041 tot 1,9% (315.000 woningen en 3,6% in 2031). De zin "verwachte 2% rond 2034" is dus het 100.000-scenario, niet de centrale prognose.
 
@@ -49,7 +55,7 @@ Meetellend zijn er twee. Dat is het minimum van H11.38. Kosten, context en subdo
 
 | Id | Rol | Telt mee | Waarom |
 |---|---|---|---|
-| `woningtekort` | doel | nee | Uitkomst en toegang (D4, H11.21). Schaal null (KL-WON-601). Markering 2%. |
+| `woningtekort` | doel | nee | Uitkomst en toegang (D4, H11.21). Ankerschaal bekeken (H11.50). Schaal null: geen optimum buiten het rijksstreven (KL-WON-601). Markering 2%. |
 | `woningproductie` | context | nee | Middel (H11.24). Markering 100.000 op de Primos-definitie. Geen schaal (KL-WON-602). |
 | `overbewoning-lage-inkomens` | verdeling | ja | EU-27-schaal. Krapte bij lage inkomens. |
 | `overbewoning-jongvolwassenen` | doel | ja | EU-27-schaal. Maakt 20- tot 29-jarigen zichtbaar (H11.29). |
@@ -58,7 +64,7 @@ Meetellend zijn er twee. Dat is het minimum van H11.38. Kosten, context en subdo
 | `administratieve-lasten-woningbouw` | vrijheid | nee | Verplichte vrijheid-indicator. Geen meting (KL-WON-608). |
 | `maatschappelijke-kosten` | kosten | nee, wel in de pakketkeuze | Methodiek 4.4 en H11.1. |
 
-De scorebare kern is dus de krapte van de woning, niet de bouwproductie. Het tekort, de 100.000, de plancapaciteit, de doorlooptijd en de onrendabele top staan in het kader en tellen niet. Dat is de belangrijkste beperking van deze versie. Een schaal verzinnen over de gebroken reeks zou de afwijzing van versie 1 herhalen.
+De scorebare kern is dus de krapte van de woning, niet de bouwproductie. Het tekort, de 100.000, de plancapaciteit, de doorlooptijd en de onrendabele top staan in het kader en tellen niet. Dat is de belangrijkste beperking van deze versie. H11.50 maakt van de gebroken reeks nog geen schaal: de hoogste meting (4,9%) kan als p90 dienen, maar een optimum met bron ontbreekt.
 
 ## 4. Rekenregels
 
@@ -98,6 +104,6 @@ Bovenkant: onderbezetting is het tegendeel van overbewoning. Eurostat noemt als 
 
 Volledig genoeg om te toetsen: de verkenning, twee meetellende subdoelen met EU-schaal, percentielen, trend en overlap, het tekort en de 100.000 als markering, plancapaciteit, doorlooptijd, de vrijheid-indicator zonder getal, het kostensubdoel, en de kennislacunes.
 
-Niet klaar voor goedkeuring als de toetser eist dat de score de bouwproductie of het tekort zelf meet. Die twee hebben geen schaal. De score rust nu op krapte van de woning bij lage inkomens en bij 20- tot 29-jarigen. De richting lager-beter voor overbewoning steunt op de kwalificatie deprivatie bij Eurostat, niet op een wet die het percentage noemt.
+Niet klaar voor goedkeuring als de toetser eist dat de score de bouwproductie of het tekort zelf meet. Productie is context. Het tekort heeft na H11.50 nog geen schaal, omdat 2% een politieke afweging blijft. De score rust nu op krapte van de woning bij lage inkomens en bij 20- tot 29-jarigen. De richting lager-beter voor overbewoning steunt op de kwalificatie deprivatie bij Eurostat, niet op een wet die het percentage noemt.
 
 Niet ingevuld, en ook niet verzonnen: een EU-schaal van het Nederlandse tekort, een band van ABF, een eurobedrag voor regeldruk, een reeks voor transformatie en splitsing, en een uitsluitende groep woningzoekenden.

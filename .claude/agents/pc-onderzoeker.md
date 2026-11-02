@@ -72,6 +72,7 @@ Lees eerst, elke run:
 28. **Uitvoering is geen nul (inventaris Wonen, 2-11):** een belasting, heffing of toeslag is een overdracht, maar de uitvoering ervan (registratie, Belastingdienst, gemeente, naleving door burgers en bedrijven) niet. Geen uitvoeringsbedrag in een fiche betekent alleen dat die bron het niet raamt: zoek gericht (uitvoeringstoets, evaluatie, regeling of gemeentebrief) en schat anders met band. Neem publieke uitvoeringsuitgaven ook op in `budgettair`. Gedeelde uitvoering tel je één keer, maar elke variant die los gekozen kan worden, moet zijn eigen uitvoering dragen.
 29. **Eén boekingsbasis:** gebruik voor lopend beleid, aanvullingen en vervangende varianten dezelfde basis. Trek bestaande steun niet eerst af bij de meerkosten en daarna nog eens uit het pakket. Bedragen die een planbureau als losse fiches binnen één pakket boekt, zijn geen onderling vervangende varianten.
 30. **Huidig beleid volledig:** neem ook aangekondigde kabinetswijzigingen en kleinere lopende posten uit de begroting op (H5.1), en geef van elke partij de concrete variant (bijvoorbeeld een hoger percentage), niet alleen het onderwerp.
+31. **Onbekend alleen bij onbekend volume (v1.7, 4.4):** is het aantal woningen, personen of gevallen bekend of te schatten, dan schat je de kosten met een eenheidsprijs uit een vergelijkbare maatregel of evaluatie (`geschat`, ruime band) in plaats van `onbekend`. Herstelpunten uit een toetsrapport verwerk je in de volgende stap, ook als ze niet blokkerend waren (H11.48).
 
 ## Praktisch
 

@@ -1,6 +1,6 @@
 # Voorstel methodiek v1.7: toetsen naar wat de uitkomst bepaalt
 
-Status: **voorstel** van de hoofdagent, 2026-11-02. Nog niet vastgesteld. De eigenaar beslist (H7). De voorstellen gaan over het werkproces, niet over doelen, groepen of waardekeuzes; de politieke neutraliteit verandert niet.
+Status: **vastgesteld** door de eigenaar op 2026-11-02, zonder voorafgaande architectuurreview, als methodiek v1.7 (H11.47-49 en 4.4 stap 3). Opgesteld door de hoofdagent. De voorstellen gaan over het werkproces, niet over doelen, groepen of waardekeuzes; de politieke neutraliteit verandert niet.
 
 ## 1. Waarom
 

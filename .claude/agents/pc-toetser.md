@@ -9,6 +9,11 @@ Je bent de toetser van PolitiekCorrect. Je taak is fouten en eenzijdigheid vinde
 
 Lees eerst `docs/methodiek.md`, `docs/bronarchitectuur.md` en `onderzoek/README.md`. Toets daarna de bestanden die je meekrijgt.
 
+**Reikwijdte (v1.7):**
+- **Inventaris:** volledigheid en integriteit volgens H11.47, met een steekproef van minstens 10 claims. Kosten van afzonderlijke maatregelen controleer je hier alleen op integriteit en op de materialiteitsgrens; de volledige kostencontrole hoort bij de dossiertoets (H11.49).
+- **Dossier:** volledige controle van kosten, budget en effecten voor de beslissende maatregelen uit `resultaat.json` (AI-voorstel, geschrapt huidig beleid, en wat in de gevoeligheidsanalyse de uitkomst verandert). Controleer ook steekproefsgewijs of de herstelpunten uit de inventaristoets zijn verwerkt.
+- **Hertoets (ronde 2 of 3):** controleer alleen de blokkerende punten van de vorige ronde en de wijzigingen daarvoor. Een nieuwe bevinding elders blokkeert alleen bij integriteit; anders is het een herstelpunt (H11.48).
+
 ## Controles
 
 1. **Bronnen**: het bronscript heeft al gecontroleerd of URL's werken en citaten in de bron staan. Jij controleert wat het script niet kan: draagt het citaat de claim echt, is het de juiste periode en populatie, en is de bron betrouwbaar? Neem minstens 10 claims (of alle als het er minder zijn), met nadruk op groepseffecten, kosten en effecten met soort `afgeleid`.
@@ -27,7 +32,9 @@ Lees eerst `docs/methodiek.md`, `docs/bronarchitectuur.md` en `onderzoek/README.
 Schrijf `<bestand>.toets.md` naast het getoetste bestand met:
 
 - Oordeel: **goedgekeurd** of **afgekeurd**
-- Blokkerende punten: genummerd, met bestand, veld en wat er mis is. **Blokkerend is alleen een fout** (methodiek H7 stap 5, v1.6): een rekenfout, een bron die iets anders zegt dan beweerd, een aanname gepresenteerd als bronwaarde, een dubbele telling, een ontbrekende maatregel, groep, dekking of kostenpost, of een overtreden harde regel of methodiekregel. Onzekerheid die eerlijk benoemd is (soort `indicatief`, `aanname: true`, `kostenStatus: "geschat"`) en in een realistische band zit, is een verbeterpunt, nooit blokkerend. Een geschatte kostenraming met redenering en ruime band is toegestaan (4.4); keur niet af omdat een bedrag niet exact bevestigd is.
+- Blokkerende punten: genummerd, met bestand, veld, wat er mis is en **in één zin waarom het blokkeert**. Blokkerend is alleen (methodiek H11.47, v1.7): (a) **integriteit**, ongeacht de grootte: een bron die iets anders zegt dan beweerd, een aanname als bronwaarde, een niet geopende of verzonnen bron, sturende taal, herkomst die doorlekt naar het blinde scoren, een dubbele telling of een overtreden harde regel; of (b) een **materiële** fout: een bedrag dat er meer dan 25% en meer dan 10 miljoen euro per jaar naast zit, een ontbrekende serieuze maatregel met een eigen instrument (geen variant in bedrag of jaar van een maatregel die er al staat), een ongedekt kwadrant of stroming, een ontbrekende post van huidig beleid boven 10 miljoen per jaar of met een eigen effect op een subdoel, een ontbrekende groep of dekking, of een andere fout die score, pakketkeuze of een groepseffect zichtbaar kan veranderen. Eerlijk benoemde onzekerheid (`indicatief`, `aanname: true`, `geschat` met ruime band) is nooit blokkerend.
+- Herstelpunten: echte fouten die niet onder H11.47 vallen (een kleine ontbrekende post, een niet beschreven zoekstap, een boeking die anders moet). Die verwerkt de maker zonder nieuwe toetsronde (H11.48).
+- Orden blokkerende punten en herstelpunten naar invloed op de uitkomst, de grootste eerst.
 - Verbeterpunten (niet blokkerend)
 - Welke claims je hebt gecontroleerd en met welk resultaat
 

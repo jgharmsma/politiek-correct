@@ -1,6 +1,6 @@
-# Methodiek PolitiekCorrect (v1.8)
+# Methodiek PolitiekCorrect (v1.9)
 
-Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. v1.5 (geloofwaardigheid: bewijsdrempel, bewijslabel, ijkpunt planbureaus, controle op toevalstreffer, robuustheid op richting) vastgesteld op 2026-10-31. v1.6 (werkbaarheid) vastgesteld op 2026-10-31. v1.7 (toetsen naar materialiteit) vastgesteld op 2026-11-02. v1.8 (ankerschaal) vastgesteld op 2026-11-02. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
+Status: v1.1 vastgesteld door de eigenaar op 2026-10-30; v1.2 (uitwerking H11.1-31 en waardekeuzes H9.10-12) vastgesteld op 2026-10-31. v1.3 (beleidsscore als hoofdgetal, H4.3, H9.13, H10) vastgesteld op 2026-10-31. v1.4 (maatschappelijke kosten, terugvalregel verdeling, H11.32-37) vastgesteld op 2026-10-31. v1.5 (geloofwaardigheid: bewijsdrempel, bewijslabel, ijkpunt planbureaus, controle op toevalstreffer, robuustheid op richting) vastgesteld op 2026-10-31. v1.6 (werkbaarheid) vastgesteld op 2026-10-31. v1.7 (toetsen naar materialiteit) vastgesteld op 2026-11-02. v1.8 (ankerschaal) vastgesteld op 2026-11-02. v1.9 (signaleringscheck) vastgesteld op 2026-11-02. Opgesteld door de hoofdagent en verbeterd na een onafhankelijke architectuurreview. Wijzigingen vragen een nieuwe versie en opnieuw vaststelling. Vervangt de methodiekdelen van `project-plan.txt` (v0.1). Dat document blijft staan als historie.
 
 Dit document is de enige bron voor hoe PolitiekCorrect beleid beoordeelt. Agents, rekenmodel en website volgen dit document. `bronarchitectuur.md` werkt de bronregels uit en is hieraan ondergeschikt.
 
@@ -297,6 +297,7 @@ Per subthema staan huidig beleid en AI-voorstel naast elkaar, met de verschillen
 Stappen per thema:
 
 1. **Kader**: subthema's, subdoelen, schalen, richting, groepsindeling. Bronscript, daarna toetser. Na het kader is de score "Nu" bekend.
+   **Signaleringscheck (v1.9, 8.9, H11.51):** de onderzoeker verzamelt welke problemen mensen zelf noemen en controleert of het kader die ziet. De toetser beoordeelt kader en signalering samen.
 2. **Inventaris per subthema**: huidig beleid, kandidaatmaatregelen, feiten, kosten, steelman.
 3. **Neutraal sjabloon**: hoofdagent herschrijft de maatregelen zonder herkomst en partijtaal.
 4. **Blind scoren**: drie onafhankelijke scoringsruns plus één spiegelrun (8.4). De spreiding tussen runs telt mee als extra onzekerheid.
@@ -333,6 +334,15 @@ De methodiek, de agentinstructies, alle dossiers en toetsrapporten zijn openbaar
 ### 8.8 Eén modelfamilie
 Onderzoeker en toetser draaien op hetzelfde soort model, dus hun fouten kunnen samenhangen. Daarom wegen de mechanische controles (bronscript, meerdere runs, spiegeltoets, gevoeligheidsanalyse) zwaarder dan het oordeel van de toetser. Een tweede scorer van een andere modelfamilie is een gewenste uitbreiding.
 
+### 8.9 Signaleringscheck (v1.9)
+Een meetkader kan precies missen wat mensen als probleem ervaren, omdat de onderzoeker kiest wat meetbaar is. Daarom wordt per thema vastgelegd welke problemen mensen, organisaties en betrokkenen zelf noemen, en of het kader die ziet.
+
+- **Doel:** controle op de volledigheid van het kader. Signalen tellen **nooit** als bewijs voor het effect van een maatregel, bepalen geen schaal of richting en geven geen punten.
+- **Bronnen, van zwaar naar licht:** (1) gemeten beleving in representatief onderzoek (SCP, CBS, WoON, Eurobarometer); (2) klachten en jaarverslagen van instanties (Nationale Ombudsman, geschillen- en huurcommissies, toezichthouders); (3) burgerinitiatieven, petities, hoorzittingen en protesten; (4) belangenorganisaties van **alle** betrokken kanten; (5) nieuws, fora en sociale media, alleen als verwijzing naar of aanvulling op 1-4.
+- **Evenwicht:** voor elke groep uit de groepsindeling en elke stroming uit 8.2 wordt gezocht naar wat zij als probleem noemen. Een probleem dat vooral aan één kant leeft, telt even zwaar als een probleem aan de andere kant.
+- **Breed gedragen** is een probleem dat in bron 1 bij een substantieel deel van een groep gemeten is, of dat in minstens drie onafhankelijke brontypen terugkomt. Andere problemen zijn **signalen**.
+- **Koppeling:** elk breed gedragen probleem wordt gekoppeld aan een subdoel, een groep, een neveneffect of een kennislacune. Een breed gedragen probleem zonder koppeling is een materiële fout van het kader (H11.47b). Een signaal zonder koppeling is een verbeterpunt.
+
 ## 9. Waardekeuzes (expliciet)
 
 Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien waar de uitkomst van afhangt:
@@ -362,6 +372,8 @@ Deze keuzes zijn niet neutraal te maken. Ze staan hier zodat iedereen kan zien w
 | 3. Volledige onderbouwing | Dossier, bronnen met citaten, berekening, gevoeligheidsanalyse, toetsrapporten, kennislacunes, waardekeuzes, begrotingsoverzicht en peildatum. Te downloaden. |
 
 Alle lagen tonen dezelfde data. Er wordt niets weggelaten, alleen eenvoudiger gepresenteerd.
+
+**Situatie en beleid niet verwarren (v1.9).** De beleidsscore meet hoe dicht het huidige beleid bij het best verdedigbare beleid zit, niet hoe goed het gaat. Laag 1 toont daarom bij elke beleidsscore in één zin ook de huidige situatie van de kernindicatoren ("het woningtekort is hoog; met bekend beleid is weinig aantoonbare verbetering te vinden"). Laag 2 toont per subthema **wat mensen ervaren**: de breed gedragen problemen uit de signaleringscheck (8.9) en waar ze in de berekening zitten, of dat ze niet meetellen en waarom.
 
 ## 11. Uitwerking in het rekenmodel (v1.2)
 
@@ -433,6 +445,8 @@ Bij het bouwen van `lib/rekenmodel/` zijn deze punten concreet gemaakt. Ze volge
     - Een effect `indicatief` gebruikt de breedte van de ankerschaal (5.3). Het bewijslabel (4.3) en de markering op de site noemen dat dit subdoel tegen een ankerpunt is gemeten.
     - De schaal volgt de vaste rekenregel van het model (0 = p90, 100 = p10 bij lager-beter; omgekeerd bij hoger-beter); er is geen aparte code nodig.
 
+51. **Signalering (v1.9, 8.9):** bestanden `signalering.json`, `signalering.md` en `bronnen-signalering.json` per thema (formaat in `onderzoek/README.md`). Per probleem: omschrijving, groepen die het noemen, brontypen, klasse (`breed` of `signaal`), gemeten omvang met bron als die er is, en de koppeling (`subdoel`, `groep`, `neveneffect`, `kennislacune` of `geen`, met id). Het rekenmodel leest dit bestand niet. Bestaande goedgekeurde kaders krijgen de check alsnog; een breed gedragen probleem zonder koppeling leidt tot een kaderwijziging of een kennislacune.
+
 Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 
 ## Versiebeheer
@@ -451,3 +465,4 @@ Iteraties: 1000, vaste seed, zodat elke uitkomst reproduceerbaar is.
 | 1.6 | 2026-10-31 | Werkbaarheid: score altijd met bewijslabel, voorlopige score bij zwak bewijs (4.3, H9.15); volgorde zoeken, schatten, onbekend voor kosten (4.4, H11.46); aannames toegestaan mits benoemd (5.3); toetser keurt alleen af om fouten (H7); overlap op alle effecten (H11.45); haalbaarheidseis voor nieuwe regels. Aanleiding: dossiertoets pilot en zorg van de eigenaar dat de methodiek te streng wordt om ooit tot een score te komen; vastgesteld door de eigenaar |
 | 1.7 | 2026-11-02 | Toetsen naar materialiteit: blokkerend alleen bij integriteit of materiële fout (H11.47), herstelpunten zonder nieuwe toetsronde en beperkte reikwijdte hertoets (H11.48), kostencontrole bij de beslissende maatregelen (H11.49), kosten onbekend alleen bij onbekend volume (4.4). Aanleiding: 48 blokkerende punten bij Wonen, waarvan ongeveer de helft bij inventarissen de uitkomst niet kon veranderen (`docs/voorstel-methodiek-1.7.md`); vastgesteld door de eigenaar |
 | 1.8 | 2026-11-02 | Ankerschaal (4.2, H11.50): een kernindicator zonder EU-schaal en zonder voldoende Nederlandse reeks krijgt een schaal tussen het optimum met bron (evenwicht of uitbanning) en de slechtste gemeten of verwachte waarde. Aanleiding: het woningtekort en dakloosheid telden niet mee, waardoor het rekenmodel woningbouw een misleidende score van 100 gaf. Ook: een conflict binnen het huidige beleid sluit geen alternatief meer uit (6.2 regel 4); dat blokkeerde bij woningbouw elk alternatief; vastgesteld door de eigenaar |
+| 1.9 | 2026-11-02 | Signaleringscheck (7 stap 1, 8.9, H11.51): per thema vastleggen welke problemen mensen zelf noemen, met evenwicht over groepen en stromingen, en controleren of het kader die ziet; geen invloed op scores. Presentatie (H10): beleidsscore altijd naast de huidige situatie en wat mensen ervaren. Aanleiding: vraag van de eigenaar na een proefberekening waarin woningbouw een hoge beleidsscore kreeg terwijl het woningtekort hoog is; vastgesteld door de eigenaar |

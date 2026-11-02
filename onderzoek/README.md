@@ -11,6 +11,9 @@ onderzoek/
     kader.json            subthema's, subdoelen, schalen, richting, groepsindeling
     kader.md              leesbare toelichting en redenering
     kader.toets.md        toetsrapport
+    signalering.json      problemen die mensen zelf noemen en koppeling aan het kader (methodiek 8.9)
+    signalering.md
+    bronnen-signalering.json
     <subthema-slug>/
       inventaris.json     huidig beleid, kandidaatmaatregelen met herkomst, kosten, steelman
       inventaris.md
@@ -130,6 +133,31 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
 `schaal.p10` en `schaal.p90` (en `p25`/`p75`) zijn percentielen van de ruwe waarden, dus `p10` is altijd het kleinste getal. Bij `lager-beter` geeft het rekenmodel 100 punten bij `p10` en 0 bij `p90`.
 
 `rol: "context"` is een indicator met politiek omstreden richting: wordt getoond, telt niet mee. De rol `kosten` is verplicht per subthema; de waarde wordt door het rekenmodel uit de maatregelkosten afgeleid.
+
+## signalering.json (methodiek 8.9, H11.51)
+
+```json
+{
+  "thema": "wonen",
+  "status": "concept",
+  "peildatum": "2026-11-02",
+  "zoektocht": [{ "groepOfStroming": "huur-sociaal", "gezocht": "SCP, Woonbond, Huurcommissie jaarverslag", "gevonden": true }],
+  "problemen": [
+    {
+      "id": "P-01",
+      "omschrijving": "Lange wachttijd voor een sociale huurwoning",
+      "genoemdDoor": ["huur-sociaal", "inwonend"],
+      "brontypen": ["gemeten", "instantie", "belangenorganisatie"],
+      "klasse": "breed | signaal",
+      "omvang": { "waarde": 0, "eenheid": "", "bron": {} },
+      "bronnen": [{ "id": "WON-SIG-001", "citaat": "", "vindplaats": "" }],
+      "koppeling": { "soort": "subdoel | groep | neveneffect | kennislacune | geen", "id": "", "subthema": "", "toelichting": "" }
+    }
+  ]
+}
+```
+
+Brontypen: `gemeten` (representatief onderzoek), `instantie` (ombudsman, commissies, toezichthouders), `burger` (initiatieven, petities, protesten), `belangenorganisatie`, `media`. Het rekenmodel leest dit bestand niet.
 
 ## inventaris.json
 

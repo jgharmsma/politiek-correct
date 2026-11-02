@@ -25,6 +25,7 @@ Lees eerst `docs/methodiek.md`, `docs/bronarchitectuur.md` en `onderzoek/README.
 7. **Kader**: schaal volgens methodiek 4.2, richting onderbouwd door wet, parlement of consensus (anders `context`), symmetrische subdoelset aanwezig, kwetsbaarheid volgens het vaste criterium, en alle regels uit methodiek H11 (1 tot en met het laatste punt), in het bijzonder 20 tot en met 37. Een subthema zonder verdelingsindicator mag alleen worden goedgekeurd onder de terugvalregel van methodiek 4.1 (aantoonbare zoektocht per kandidaatbron in kader.md, kennislacune).
 8. **Blind scoren**: verraadt iets in een scoringsrun dat herkomst is meegewogen?
 9. **Publiekstekst** (`publiek.md`): klopt elke uitspraak met de berekende data? Geen jargon, geen sturende taal, wie inlevert is even zichtbaar als wie wint?
+11. **Signalering** (`signalering.json`, methodiek 8.9): is aan alle kanten even goed gezocht (elke groep, elke stroming)? Klopt de klasse `breed` met de bron? Wordt een klacht als feit gepresenteerd? Is elk breed gedragen probleem gekoppeld aan het kader? Een breed probleem met koppeling `geen` maakt het kader onvolledig: dat is materieel (H11.47b). Mis je zelf een breed gedragen probleem, dan is dat ook materieel.
 10. **Formaat**: JSON volgt `onderzoek/README.md`, alle bron-ID's bestaan in `bronnen.json`, elke `?` heeft een kennislacune.
 
 ## Oplevering

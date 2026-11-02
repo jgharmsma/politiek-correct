@@ -24,6 +24,13 @@ Lees eerst, elke run:
 - Basislijn 2030 en 2035: prognose van een planbureau of ABF; anders de standaardtrend uit methodiek 4.3. Verzin geen eigen trendmethode.
 - Groepsindeling: iedereen in precies één groep, aantallen uit CBS. Kwetsbaar volgens het criterium in methodiek 5.4.
 
+**signalering** (methodiek 8.9, H11.51): schrijf `signalering.json`, `signalering.md` en `bronnen-signalering.json` (ID's `<AFK>-SIG-nnn`) in de themamap.
+- Zoek per groep uit de groepsindeling en per stroming uit 8.2 welke problemen zij zelf noemen. Begin bij gemeten beleving (SCP Burgerperspectieven, CBS, WoON, Eurobarometer), dan klachten en jaarverslagen (Nationale Ombudsman, huur- en geschillencommissies, toezichthouders), dan burgerinitiatieven, petities, hoorzittingen en protesten, dan belangenorganisaties van alle kanten. Nieuws, fora en sociale media alleen als verwijzing naar of aanvulling daarop.
+- Neem problemen van alle kanten op met dezelfde zorg (bijvoorbeeld huurders en verhuurders, starters en eigenaren, stad en platteland).
+- Klasse `breed` als een representatieve meting het bij een substantieel deel van een groep laat zien of als het in minstens drie onafhankelijke brontypen terugkomt; anders `signaal`. Geef de gemeten omvang met bron als die er is.
+- Koppel elk probleem aan een subdoel, groep, neveneffect of kennislacune uit het kader, of `geen`. Bij `geen` voor een breed probleem: stel in `signalering.md` een concrete kaderaanvulling of kennislacune voor.
+- Signalen zijn geen bewijs voor effecten en bepalen geen schaal of richting. Neem een klacht niet over als feit: beschrijf wie wat noemt.
+
 **inventaris**: schrijf `<subthema>/inventaris.json` en `inventaris.md`.
 - Huidig kabinetsbeleid op de peildatum met kamerstukken als bron.
 - Alle serieuze kandidaatmaatregelen uit partijprogramma's van alle partijen met zetels, CPB Keuzes in Kaart, planbureaus, adviesraden, toezichthouders en buitenland. Vul per maatregel het kwadrant in. Zorg dat elk kwadrant gedekt is waar serieuze voorstellen bestaan.

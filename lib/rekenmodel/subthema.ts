@@ -98,10 +98,22 @@ function telMee(sd: Subdoel): boolean {
   return (sd.rol === "doel" || sd.rol === "verdeling" || sd.rol === "vrijheid") && !!sd.schaal && !!sd.basislijn;
 }
 
+/**
+ * Bewijslabel (4.3, 5.3; v1.10): een effect telt als gekwantificeerd bewijs als het direct gemeten is, of afgeleid uit
+ * minstens één variabele met bron, en geen aanname is. Een "afleiding" zonder variabelen met bron (bijv. formule "0")
+ * is een benoemde waarde, geen afleiding uit een bron, en telt voor het label als aanname. De berekening zelf verandert niet.
+ */
+export function telAlsBewijs(e: Effect): boolean {
+  if (e.aanname || e.soort === "indicatief") return false;
+  if (e.soort === "direct-gemeten") return true;
+  const vars = Object.values(e.afleiding?.variabelen ?? {}) as { bron?: unknown }[];
+  return vars.some((v) => v && v.bron && (typeof v.bron !== "object" || Object.keys(v.bron as object).length > 0));
+}
+
 function trekEffect(e: Effect, sd: Subdoel, h: (typeof HORIZONNEN)[number], rng: () => number): number {
   if (e.soort === "indicatief") {
     // "?" (geen richting uit de bronnen) of een onbekende klasse telt als 0, met kennislacune in de run.
-    if (!sd.schaal || !(e.klasse in INDICATIEF_KLASSE) || (e.richting !== "positief" && e.richting !== "negatief")) return 0;
+    if (!sd.schaal || !e.klasse || !(e.klasse in INDICATIEF_KLASSE) || (e.richting !== "positief" && e.richting !== "negatief")) return 0;
     const k = INDICATIEF_KLASSE[e.klasse] * Math.abs(sd.schaal.p90 - sd.schaal.p10);
     const grootte = rng() * 2 * k;
     const beter = e.richting === "positief" ? 1 : -1;
@@ -460,7 +472,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       if (bekeken.has(m.id))
         for (const e of m.effecten) {
           effectenTotaal++;
-          if (e.soort !== "indicatief" && !e.aanname) gekwantificeerd++;
+          if (telAlsBewijs(e)) gekwantificeerd++;
         }
   const aandeelBewijs = effectenTotaal ? gekwantificeerd / effectenTotaal : 0;
 

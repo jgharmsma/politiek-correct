@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { rekenFormule } from "./expressie";
-import { berekenSubthema, schaalScore } from "./subthema";
+import { berekenSubthema, schaalScore, telAlsBewijs } from "./subthema";
 import { Dossier, DossierMaatregel, Kader, ScoringMaatregel } from "./types";
 
 const kader: Kader = {
@@ -257,6 +257,14 @@ test("een indicatief effect met klasse en richting ? telt als 0, niet als NaN", 
   );
   const r = berekenSubthema(kader, d, opties);
   assert.ok(Number.isFinite(r.huidigBeleid.p50) && Number.isFinite(r.beleidsscore.p50));
+});
+
+test("een afgeleid effect zonder variabele met bron telt niet als bewijs (v1.10)", () => {
+  const nul = { subdoel: "aanbod", soort: "afgeleid" as const, afleiding: { variabelen: {}, formule2030: "0", formule2035: "0" } };
+  const metBron = { ...nul, afleiding: { variabelen: { e: { waarde: 1, laag: 1, hoog: 1, bron: { id: "X-001" } } }, formule2030: "e", formule2035: "e" } };
+  assert.equal(telAlsBewijs(nul), false);
+  assert.equal(telAlsBewijs(metBron as never), true);
+  assert.equal(telAlsBewijs({ ...metBron, aanname: true } as never), false);
 });
 
 test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstellen", () => {

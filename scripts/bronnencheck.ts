@@ -26,10 +26,15 @@ function bronBestanden(dir: string): string[] {
     return e.name === "bronnen.json" || /^bronnen-.+\.json$/.test(e.name) ? [p] : [];
   });
 }
+// Scoringsbronnen (SCR-<run>-nnn) zijn per subthema genummerd; een verwijzing zoekt eerst in de eigen map.
 const bronnen = new Map<string, Bron>();
+const perMap = new Map<string, Map<string, Bron>>();
 for (const f of bronBestanden(map))
   for (const b of JSON.parse(fs.readFileSync(f, "utf8")).bronnen as Bron[]) {
-    if (bronnen.has(b.id)) console.error(`Waarschuwing: bron-ID ${b.id} staat in meer dan één bronnenbestand (${path.relative(map, f)}).`);
+    const lokaal = perMap.get(path.dirname(f)) ?? perMap.set(path.dirname(f), new Map()).get(path.dirname(f))!;
+    if (lokaal.has(b.id) || (bronnen.has(b.id) && !b.id.startsWith("SCR-")))
+      console.error(`Waarschuwing: bron-ID ${b.id} staat in meer dan één bronnenbestand (${path.relative(map, f)}).`);
+    lokaal.set(b.id, b);
     bronnen.set(b.id, b);
   }
 
@@ -120,7 +125,7 @@ async function main() {
     verzamelRefs(JSON.parse(fs.readFileSync(bestand, "utf8")), "", refs);
     for (const { pad, ref } of refs) {
       const rel = path.relative(map, bestand);
-      const bron = bronnen.get(ref.id);
+      const bron = perMap.get(path.dirname(bestand))?.get(ref.id) ?? bronnen.get(ref.id);
       if (!bron) {
         regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "onbekende-id", detail: "niet in bronnen.json" });
         continue;

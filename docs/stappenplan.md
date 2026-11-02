@@ -123,6 +123,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Stand 2-11:** alle vier Harvey-taken klaar en samengevoegd; bronscript ok voor alle nieuwe bestanden (4704/4712, de 8 meldingen zijn bekend en betreffen oudere bestanden). Publiekstoets huur ronde 2 afgekeurd op drie onvolledige maatregelteksten (normhuur, vermogenstoets, puntenstelsel); voorgestelde teksten overgenomen en live gezet. **Loopt bij Codex** (`onderzoek/runner/2026-11-02-wonen-toetsen.jsonl`): toets inventaris woningbouw-aanbod, toetsen van de drie nieuwe subthemakaders (rapport en status in de eigen map, de hoofdagent neemt goedgekeurde subthema's over in kader.json) en publiekstoets huur ronde 3 (laatste ronde).
 
+**Uitslag toetsen ronde 1 (2-11):** inventaris woningbouw afgekeurd (5 punten: bestaand beleid en bedragen, PvdD-instrumenten, uitvoeringskosten grondwaardebelasting, planbaten, JA21-kosten); koopmarkt afgekeurd op één omschrijving (startersvrijstelling), door de hoofdagent hersteld; verduurzaming afgekeurd (begrenzing trend 2035, toerekenregel met Klimaat). Toets dakloosheid wordt door het doorstuurscript opnieuw ingediend. **Loopt** (`onderzoek/runner/2026-11-02-wonen-herstel-1.jsonl`): herstel woningbouw-inventaris en verduurzaming door Harvey, hertoets koopmarkt door Codex.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

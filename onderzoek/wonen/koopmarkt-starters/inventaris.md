@@ -1,6 +1,6 @@
 # Inventaris Wonen: koopmarkt en starters
 
-Status in `inventaris.json`: goedgekeurd. Peildatum: 31 oktober 2026. Horizonboeking v1.10, 2 november 2026: kosten en budgettair zijn het gemiddelde van 2030 en 2035. Onderzoeker: pc-onderzoeker (modus inventaris, herstelronde 1, daarna horizon). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-1401 tot en met WON-1428 en WON-1451 tot en met WON-1455, nog samen te voegen met `../bronnen.json`). Geen nieuwe bron-ID in deze horizonronde.
+Status in `inventaris.json`: goedgekeurd. Peildatum: 31 oktober 2026. Horizonboeking v1.10, 2 november 2026: kosten en budgettair zijn het gemiddelde van 2030 en 2035. Dezelfde dag, H11.52d-e: per kandidaatmaatregel staat de verhouding tot het huidige beleid in `zelfdeAlsSchrappen` of `vervangt`, of in geen van beide. Onderzoeker: pc-onderzoeker (modus inventaris, herstelronde 1, daarna horizon, daarna deze afbakening). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-1401 tot en met WON-1428 en WON-1451 tot en met WON-1455, nog samen te voegen met `../bronnen.json`). Geen nieuwe bron-ID in deze ronde.
 
 Afbakening: instrumenten die de koopprijs ten opzichte van het inkomen raken, de fiscale behandeling van de eigen woning, de overdrachtsbelasting, de leennormen, en subsidies of rechten die specifiek voor kopers of starters gelden. Het aanbod (envelop, betaalmix, btw 9 procent, verkoop door corporaties als algemene bevoegdheid) staat in de inventaris woningbouw-aanbod. Huurprijsregulering en de woontoeslag staan in de inventaris betaalbaarheid-huur. De subdoelen overbelasting van jongeren en lage inkomens, en de verhouding prijs-inkomen, worden hier niet gescoord.
 
@@ -98,6 +98,47 @@ De tabel toont het gemiddelde van 2030 en 2035 (H11.53).
 | `m-lokale-binding-bbb` | Lokaal aandeel boven 50 procent (BBB) | nee | onbekend | onbekend |
 
 De band van `m-ovb-naar-7` en van `m-hra-600-sp` is geen half-dubbelband: de eerste is een schatting van één procentpunt die in 2030 en 2035 gelijk blijft, de tweede de partijrange van 5 tot 6 miljard per jaar. De band van `m-hillen-af` is het tempo tussen het 2030-bedrag en nul in 2048, niet het verschil tussen Volt en D66.
+
+### Verhouding tot huidig beleid (H11.52d-e)
+
+De zestien maatregelen met `onderdeelHuidigBeleid: true` zijn de referentie en hebben geen veld. Een kandidaat krijgt `zelfdeAlsSchrappen` als hij niets anders doet dan één lopende regeling volledig en per direct laten vervallen. Hij krijgt `vervangt` als hij dezelfde regeling anders inricht (afbouw over 4, 12, 15 of 30 jaar, een grens, een tarief of een gedeeltelijke afschaffing). Twee kandidaten met hetzelfde `vervangt`-doel sluiten elkaar uit. Raakt één kandidaat twee lopende regelingen, dan wijst het veld naar de regeling waarvan hij de variant is; de andere staat in de omschrijving. Een zelfstandig instrument dat naast de lopende regeling kan bestaan, krijgt geen veld. Geen nieuwe bron: de afbakening volgt de al vastgelegde omschrijvingen.
+
+| ID | Veld | Doel |
+|---|---|---|
+| `m-hra-12-gl` | `vervangt` | `m-hra-huidig` |
+| `m-hra-12-d66` | `vervangt` | `m-hra-huidig` |
+| `m-hra-30-cda` | `vervangt` | `m-hra-huidig` |
+| `m-hra-15-cu` | `vervangt` | `m-hra-huidig` |
+| `m-hra-4-volt` | `vervangt` | `m-hra-huidig` |
+| `m-hra-600-sp` | `vervangt` | `m-hra-huidig` |
+| `m-hra-nhg-pvdd` | `vervangt` | `m-hra-huidig` |
+| `m-hra-ultrarijk-denk` | `vervangt` | `m-hra-huidig` |
+| `m-hra-52-fvd` | `vervangt` | `m-hra-huidig` |
+| `m-ewf-grens-d66` | `vervangt` | `m-ewf-huidig` |
+| `m-ewf-cu` | `vervangt` | `m-ewf-huidig` |
+| `m-ewf-ja21` | `vervangt` | `m-ewf-huidig` |
+| `m-ewf-af-volt` | `zelfdeAlsSchrappen` | `m-ewf-huidig` |
+| `m-ewf-af-fvd` | `zelfdeAlsSchrappen` | `m-ewf-huidig` |
+| `m-box3-volt` | geen | KiK telt de verplaatsing apart op naast aftrek en forfait |
+| `m-financieringskosten-af-ja21` | `zelfdeAlsSchrappen` | `m-financieringskosten-aftrek` |
+| `m-hillen-af` | `zelfdeAlsSchrappen` | `m-hillen-rest` |
+| `m-hillen-herstel` | `vervangt` | `m-hillen-rest` |
+| `m-ovb-af-ja21` | `vervangt` | `m-ovb-2` (ook startersvrijstelling, 7 procent en terugkoop) |
+| `m-ovb-2-fvd` | `vervangt` | `m-ovb-2` (ook ruimere startersvrijstelling en 7 procent naar 2) |
+| `m-ovb-vrijstelling-weg-volt` | `vervangt` | `m-ovb-2` (ook startersvrijstelling, familiebedrijf en cultuurgrond) |
+| `m-studieschuld-niet` | geen | uitzondering naast de leennormen |
+| `m-studieschuld-maatwerk-gl` | geen | maatwerk naast de leennormen |
+| `m-studieschuld-garantie-volt` | geen | garantie naast de leennormen |
+| `m-leennorm-sgp` | `vervangt` | `m-leennormen` |
+| `m-ltv-90` | geen | aparte limiet naast de jaarlijkse leennormen |
+| `m-opkoop-landelijk-gl` | geen | uitbreiding, bestaande gemeenten blijven bij `m-opkoop-lokaal` |
+| `m-zelfbewoning-weg-vvd` | `zelfdeAlsSchrappen` | `m-opkoop-lokaal` |
+| `m-startersfonds-gl` | geen | eigen fonds naast `m-nfbk` |
+| `m-kooprecht-vvd` | geen | nieuw recht |
+| `m-koopwet-vvd` | geen | verschuiving van rijksgeld |
+| `m-lokale-binding-bbb` | geen | hoger lokaal aandeel bij toewijzing |
+
+`m-erfpacht-aftrek` en `m-restschuld-renteaftrek` hebben geen kandidaatvariant. `m-ovb-terugkoop` en `m-ovb-naar-7` hebben er ook geen eigen; zij vallen alleen mee in de afschaffing van JA21. `m-opkoop-leefbaarheid` is zelf aangekondigd beleid en krijgt geen veld.
 
 ### Kwadrant
 

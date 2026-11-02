@@ -1,0 +1,51 @@
+# Ijkpunt planbureaus: koopmarkt-starters
+
+Het voorstel wijkt op twee punten af van de geopende planbureaus, IBO's en adviescolleges.
+
+1. **Hypotheekrenteaftrek geschrapt, zonder afbouwpad.** CPB en PBL (Kansrijk woonbeleid, 2016), het CPB (update 2020 en Keuzes in Kaart 2027-2030), het IBO Vermogensverdeling (2022), de bouwsteen Belasten van vermogen (1 mei 2020), DNB Analyse (2021), de VROM-raad (2010) en de Rli (2015) ondersteunen een kleinere subsidie op de eigen woning. Afbouw dempt de huizenprijsstijging. De mate hangt af van het tempo. Voor koopstarters is het effect bij een pad van twaalf jaar beperkt, omdat lagere prijzen een deel compenseren. Woningbezitters met een hypotheek gaan meer woonlasten betalen. Een grote verlaging geeft op korte termijn een prijsschok en meer vermogensrisico, vooral bij jongere eigenaren. De bronnen rekenen daarom een pad: 5 procentpunt per jaar naar 0 procent in 2030 samen met het eigenwoningforfait, daarna tien jaar overhevelen, of twintig jaar met terugsluis, of een hervorming die altijd gefaseerd verloopt. Het voorstel haalt de aftrek in één keer weg en laat het eigenwoningforfait staan. `voorstel.toegevoegd` is leeg. De prijsdalingen van 8,8 procent (defiscalisering, 2025) en 15,8 procent (woning naar box 3 zonder vrijstelling, 2021) zijn andere varianten dan dit voorstel.
+2. **Verlaagd tarief overdrachtsbelasting van 2 procent geschrapt.** Kansrijk 2016 en 2020, de bouwsteen en de VROM-raad rekenen het afschaffen of in jaren verlagen van de overdrachtsbelasting. Dat is een lagere last. Afschaffen verhoogt de vraag. De prijzen stijgen daardoor met 2,4 procent in 2025 (Kansrijk 2020). De doelmatigheid daalt in dat model met 0,1 procent bbp zolang andere subsidies blijven. Zonder die subsidies zou afschaffen volgens het CPB juist doelmatiger zijn. Het voorstel schrapt de hypotheekrenteaftrek wel, maar zet eigenaar-bewoners niet op nul. Het haalt hun 2 procent weg. SEO stelt vast dat de positie van doorstromers, de groep met dat tarief, ongewijzigd is gebleven. Geen bron beveelt aan hen onder het algemene tarief te brengen.
+
+Daarnaast staan twee geschrapte regelingen op gespannen voet met dezelfde bronnen. De resterende Wet Hillen gaat in Kansrijk 2016 in vier jaar weg. De prijzen liggen dan in 2021 1,8 procent lager, en huishoudens zonder of met een kleine hypotheek kunnen aanzienlijk hogere netto woonlasten krijgen. De bouwsteen noemt de invoering van de regeling niet doelmatig. Het basispad van Kansrijk 2020 bouwt de aftrek af tot 0 procent in 2048. Het voorstel haalt de rest in één keer weg en laat het forfait staan. De startersvrijstelling is volgens SEO (augustus 2024) deels doeltreffend en deels doelmatig. De differentiatie als geheel hielp starters tegenover beleggers. De vrijstelling zelf hielp volgens een indicatieve analyse niet tegenover doorstromers. Het voordeel komt vooral bij koopstarters met een hoger inkomen. Een prijsopdrijvend effect is volgens de literatuur plausibel. SEO vindt dat niet in de eigen prijsanalyse en vindt die analyse niet doorslaggevend.
+
+## Wat wel aansluit
+
+- **Kleinere subsidie op de eigen woning.** De richting van het schrappen van de hypotheekrenteaftrek sluit aan bij de conclusie dat de subsidie de prijzen en de hypotheekschuld verhoogt en het verschil tussen eigenaar-bewoners en huurders vergroot. Het IBO zet een lagere aftrek naast een hoger eigenwoningforfait. Het voorstel laat het forfait staan.
+- **Einde van de Wet Hillen.** Afschaffen in vier jaar verlaagt de prijzen met 1,8 procent in het jaar 2021 van Kansrijk 2016. De invoering was volgens de bouwsteen niet doelmatig. Het tempo van de rest, en het blijvende forfait, wijken af.
+- **Zwakke eigen werking van de startersvrijstelling.** SEO schrijft dat starters vooral zijn geholpen door de hogere heffing voor beleggers en in mindere mate door de vrijstelling. Dat is geen advies om de vrijstelling te schrappen. SEO kan niet vaststellen of hetzelfde aantal starterstransacties zonder de vrijstelling was bereikt.
+
+## Niet vastgesteld
+
+- **Aftrek erfpacht, opstal en beklemming.** Alleen een noot bij de hypotheekrenteaftrek in de bouwsteen. Geen prijseffect en geen tempo.
+- **Aftrek eenmalige financieringskosten.** De bouwsteen telt de post mee in een expliciete stimulans van structureel circa 2 miljard euro per jaar, samen met het saldo van hypotheekrenteaftrek en eigenwoningforfait en de overdrachtsbelasting. Geen aparte doorrekening. Keuzes in Kaart boekt de afschaffing door JA21 als 0,7 miljard euro lastenverzwaring. Dat is een partijboeking, geen oordeel over prijzen.
+- **Aftrek restschuldrente.** De post staat in tabel 5.1 van de bouwsteen. De kolommen vormen geen doorlopende zin. Geen oordeel over schrappen.
+- **Vrijstelling terugkoop onder voorwaarden.** SEO noemt de invoering in het Belastingplan 2022. Geen effect.
+- **Beperking opkoopbescherming tot leefbaarheid.** DNB Analyse oordeelt over de bestaande opkoopbescherming, die in het voorstel blijft (`m-opkoop-lokaal`). Minder nieuwe vrije huur doet de huren eerder stijgen. In de wijken waar de maatregel geldt, groeit de kans voor koopstarters. De aangekondigde beperking tot leefbaarheid en een WOZ-grens is niet beoordeeld.
+- **CPB-addendum differentiatie overdrachtsbelasting.** Niet geopend. Een gangbare CPB-url gaf 404. Kansrijk 2020 zegt zelf dat een onderscheid tussen starters en niet-starters niet is meegenomen, omdat dat niet of nauwelijks uitvoerbaar leek.
+- **Studiegroep Belastingstelsel als titel.** Geen rapport met die titel gevonden. Wel geopend: de bouwsteen Belasten van vermogen uit Bouwstenen voor een beter belastingstelsel.
+- **Gevoeligheidsanalyse.** Drie varianten in `resultaat.json`. Bij de schaal P25-P75 (overlap 0,82) vallen `m-opkoop-lokaal` en `m-ovb-naar-7` uit het pakket. Die twee zijn geen geschrapte regelingen van het hoofdpakket. Zonder het subdoel overbelasting-jong-laag is de overlap 1. Zonder het subdoel prijs-inkomen is de overlap 0,31. Dat pakket houdt de aftrek van financieringskosten, erfpacht en restschuld, de startersvrijstelling en de terugkoopvrijstelling, en vervangt het eigenwoningforfait door de variant van JA21. De hypotheekrenteaftrek, de resterende Wet Hillen, het 2-procenttarief en de beperking van de opkoopbescherming blijven ook dan buiten het pakket.
+
+## Werkwijze
+
+Per maatregel in `voorstel.geschrapt` is gezocht in CPB/PBL Kansrijk woonbeleid (2016), CPB Kansrijk woonbeleid update 2020, CPB Keuzes in Kaart 2027-2030, SEO Kopen zonder heffen (augustus 2024), het IBO Vermogensverdeling (1 juli 2022), de bouwsteen Belasten van vermogen (1 mei 2020), DNB Analyse Vier ingrediënten voor een evenwichtigere woningmarkt (2021), het advies Stap voor stap van de VROM-raad (10 februari 2010) en het Rli-advies Wonen in verandering (juni 2015). `voorstel.toegevoegd` is leeg. Elk citaat komt uit een in deze run geopende bron. `conclusie` is het oordeel van die bron over huizenprijzen, betaalbaarheid voor starters, de woningmarkt, de overheidsfinanciën of bijeffecten. `overeenstemming` is of schrappen met dat oordeel spoort. Bij een uitdrukkelijke aanbeveling in dezelfde richting is de overeenstemming ja, ook als de bron bijeffecten noemt. Een aanbeveling die hetzelfde eindbeeld in een pad zet, en een voorstel dat de regeling in één keer schrapt, is gemengd. Keuzes in Kaart is gebruikt voor de CPB-effecten, niet als bewijs van wat een partij wil. De twee kolommen van Wonen in verandering maken sommige zinnen in de tekstlaag onsamenhangend. Alleen aaneengesloten stukken zijn geciteerd.
+
+## Per maatregel
+
+### Geschrapt
+
+**m-erfpacht-aftrek.** Overeenstemming: onbekend. Geen bron beoordeelt deze post apart.
+
+**m-financieringskosten-aftrek.** Overeenstemming: onbekend. Geen aparte doorrekening. De bouwsteen telt de post mee in de stimulans die de prijzen verhoogt. Keuzes in Kaart boekt 0,7 miljard euro bij JA21, zonder prijseffect.
+
+**m-hillen-rest.** Overeenstemming: gemengd. Kansrijk 2016: afschaffing in vier jaar, prijzen 1,8 procent lager in 2021, hogere netto woonlasten voor wie weinig of geen schuld heeft. Kansrijk 2020: wettelijk pad naar 0 procent in 2048, en in een andere optie 10 procentpunt per jaar tot 2030. Bouwsteen: invoering niet doelmatig. Het voorstel haalt de rest in één keer weg en laat het forfait staan.
+
+**m-hra-huidig.** Overeenstemming: gemengd. Kleinere subsidie sluit aan. Het voorstel heeft geen pad en laat het forfait staan. Zie de afwijking bovenaan.
+
+**m-opkoop-leefbaarheid.** Overeenstemming: onbekend. DNB oordeelt gemengd over de bestaande opkoopbescherming. Die blijft in het voorstel. De beperking tot leefbaarheid is niet beoordeeld.
+
+**m-ovb-2.** Overeenstemming: nee. De bronnen die de belasting zelf beoordelen, schaffen haar af of bouwen haar af. Het voorstel haalt het lage tarief voor eigenaar-bewoners weg.
+
+**m-ovb-terugkoop.** Overeenstemming: onbekend. SEO noemt de invoering, zonder effect.
+
+**m-restschuld-renteaftrek.** Overeenstemming: onbekend. Alleen een tabelregel, geen oordeel.
+
+**m-startersvrijstelling.** Overeenstemming: gemengd. Differentiatie als geheel doeltreffend. De vrijstelling zelf deels doeltreffend en deels doelmatig, vooral hogere inkomens, indicatie dat zij niet helpt tegenover doorstromers, prijseffect niet vastgesteld. Geen advies om haar te schrappen en geen vergelijking van abrupt en geleidelijk.

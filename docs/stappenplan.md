@@ -121,6 +121,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Besluit eigenaar 1-11:** Wonen compleet maken in twee sporen. Wachtrij `onderzoek/runner/2026-11-01-wonen-compleet.jsonl`: (1) inventaris woningbouw-aanbod (Harvey, WON-1001+), daarna toets inventaris (Codex), sjabloon en sleutel (Codex), blinde repo voor dit subthema, 3 runs + spiegel, `scripts/dossier.py`, dossiertoets, reken, `scripts/publicatie.py`, publiekstekst; (2) nieuwe kaderversie voor koopmarkt-starters (WON-1101+), verduurzaming-woningvoorraad (WON-1201+) en dakloosheid-sociale-huur (WON-1301+) in `onderzoek/wonen/<id>/kader-subthema.*`, daarna kadertoets (Codex) en bij goedkeuring opnemen in kader.json. Themascore = gemiddelde van de subthema's (4.3); ontbrekende subthema's worden op de site benoemd.
 
+**Stand 2-11:** alle vier Harvey-taken klaar en samengevoegd; bronscript ok voor alle nieuwe bestanden (4704/4712, de 8 meldingen zijn bekend en betreffen oudere bestanden). Publiekstoets huur ronde 2 afgekeurd op drie onvolledige maatregelteksten (normhuur, vermogenstoets, puntenstelsel); voorgestelde teksten overgenomen en live gezet. **Loopt bij Codex** (`onderzoek/runner/2026-11-02-wonen-toetsen.jsonl`): toets inventaris woningbouw-aanbod, toetsen van de drie nieuwe subthemakaders (rapport en status in de eigen map, de hoofdagent neemt goedgekeurde subthema's over in kader.json) en publiekstoets huur ronde 3 (laatste ronde).
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

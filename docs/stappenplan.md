@@ -127,6 +127,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Ronde 2 (2-11):** koopmarkt-starters **goedgekeurd** (nog overnemen in kader.json, daarna inventaris en scoring); publiekstekst huur **goedgekeurd** (ronde 3); dakloosheid afgekeurd op één punt (huisuitzettingsreeks Aedes ten onrechte afgewezen), herstel bij Harvey (`2026-11-02-dakloosheid-herstel-1.jsonl`). Doorstuurscript wacht nu per leverancier op een vrij slot (Codex max 3, Cursor/Harvey max 6).
 
+**Herstel ronde 1 klaar (2-11):** samengevoegd, bronscript ok (4854/4858, 4 bekende niet-leesbare CBS-URL's). Koopmarkt-starters overgenomen in kader.json en kader.md (status nu: huur, woningbouw en koopmarkt goedgekeurd). **Loopt** (`2026-11-02-wonen-ronde-2.jsonl`): inventaris koopmarkt-starters (Harvey, WON-1401+), hertoets inventaris woningbouw, hertoets kaders verduurzaming en dakloosheid (Codex).
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

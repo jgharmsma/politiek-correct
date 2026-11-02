@@ -135,6 +135,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Ronde 3 (2-11): alle vijf subthemakaders van Wonen goedgekeurd** en in kader.json/kader.md opgenomen; inventaris woningbouw-aanbod goedgekeurd. Codex had tot 13:14 geen tegoed; besluit eigenaar: werk dat anders naar Codex gaat mag naar een Claude Sonnet-subagent (één tegelijk). **Loopt:** sjabloon, sleutel en spiegel woningbouw (Sonnet-subagent); inventarissen verduurzaming (WON-1501+) en dakloosheid (WON-1601+) en herstel inventaris koopmarkt (Harvey, `2026-11-02-wonen-inventarissen.jsonl`). Daarna voor woningbouw: blinde repo vullen, drie runs + spiegel (Harvey).
 
+**Stand 2-11 middag:** sjabloon, sleutel en spiegel woningbouw klaar (Sonnet, 60 maatregelen). Herstel inventaris koopmarkt samengevoegd; toets ronde 2 door Sonnet-subagent: **goedgekeurd** (`koopmarkt-starters/inventaris.toets-2.md`). Inventarissen verduurzaming (49 maatregelen) en dakloosheid (32) samengevoegd; bronnencheck wonen: alle verwijzingen ok behalve de 4 bekende CBS-portaalmeldingen. Blinde repo gevuld voor woningbouw (vorige ronde onder tag `archief/betaalbaarheid-huur`). Mission Control toont nu het AI-model per live taak. **Loopt:** blind scoren woningbouw run 1-3 + spiegel (Harvey, `2026-11-02-woningbouw-blind-scoren.jsonl`); toets inventaris verduurzaming en dakloosheid ronde 1 (Codex weer beschikbaar, `2026-11-02-wonen-inventaris-toetsen.jsonl`). **Volgende:** koopmarkt sjabloon/sleutel/spiegel; woningbouw dossier, dossiertoets, reken en publicatie na de runs.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

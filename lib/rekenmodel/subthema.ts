@@ -214,6 +214,15 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   for (const [k, rs] of conflictRuns) if (rs.size * 2 > runs.length) conflicten.add(k);
   // Een maatregel die voor zijn dekking een ander instrument nodig heeft, mag alleen samen met dat instrument (v1.10).
   const vereist = new Map(dossier.maatregelen.map((m) => [m.id, (m.dekking?.vereist ?? []).filter((x) => x !== m.id)]));
+  // Een variant die een huidige maatregel vervangt (v1.10, H11.52e), is gescoord als de verandering ten opzichte van die
+  // maatregel. In de berekening blijft de vervangen maatregel daarom staan; in het voorstel geldt hij als geschrapt.
+  // Twee varianten van dezelfde maatregel sluiten elkaar uit.
+  const vervangt = new Map(dossier.maatregelen.filter((m) => m.vervangt && m.vervangt !== m.id).map((m) => [m.id, m.vervangt!]));
+  for (const [a, h] of vervangt) for (const [b, h2] of vervangt) if (a < b && h === h2) conflicten.add(sleutel(a, b));
+  const rekenSet = (set: string[]) => {
+    const extra = set.map((id) => vervangt.get(id)).filter((h): h is string => !!h && !set.includes(h));
+    return extra.length ? [...set, ...new Set(extra)] : set;
+  };
 
   // Trekkingen (gemeenschappelijk voor alle pakketten, zodat verschillen zuiver zijn).
   const rng = maakRng(seed);
@@ -246,7 +255,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     return d;
   }
 
-  function effectSom(i: number, set: string[], s: number, h: number): number {
+  function effectSom(i: number, voorstelSet: string[], s: number, h: number): number {
+    const set = rekenSet(voorstelSet);
     const waarden = set.map((id) => eff[i][idx.get(id)!][s][h]);
     let som = waarden.reduce((a, b) => a + b, 0);
     // Elk effect wordt over alle paren samen hoogstens één keer volledig afgetrokken (v1.10); anders keert
@@ -276,7 +286,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     });
   }
 
-  const totaalKosten = (i: number, set: string[]) => set.reduce((a, id) => a + kost[i][idx.get(id)!], 0);
+  const totaalKosten = (i: number, set: string[]) => rekenSet(set).reduce((a, id) => a + kost[i][idx.get(id)!], 0);
   const kostenPerHh = (i: number, set: string[]) =>
     ((totaalKosten(i, set) - totaalKosten(i, huidigLijst)) * 1e6) / kader.huishoudens.aantal;
 
@@ -287,7 +297,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     const paar = k.slice(0, k.lastIndexOf("|"));
     paarOverlap.set(paar, Math.max(paarOverlap.get(paar) ?? 0, f));
   }
-  function nevenSom(i: number, set: string[]): number {
+  function nevenSom(i: number, voorstelSet: string[]): number {
+    const set = rekenSet(voorstelSet);
     const rest = new Map<string, number[]>();
     const w = set.map((id) => {
       const u = nevenU[i][idx.get(id)!];
@@ -316,7 +327,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     return gem + nevenSom(i, set) - nevenHuidig[i];
   }
 
-  function groepsVerschil(set: string[], lijst = groepen): { groep: string; netto: number }[] {
+  function groepsVerschil(voorstelSet: string[], lijst = groepen): { groep: string; netto: number }[] {
+    const set = rekenSet(voorstelSet);
     return lijst.map((g) => {
       let n = 0;
       for (const id of set) if (!huidig.has(id)) n += groepNetto.get(id)!.get(g.id)!;
@@ -362,8 +374,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     if (kwetsbaar) return `kwetsbare groep ${kwetsbaar.groep} gaat er sterk op achteruit`;
     // Methodiek H11.13: de laagste inkomensgroep geldt altijd als kwetsbaar.
     let laag = 0;
-    for (const id of set) if (!huidig.has(id)) laag += inkomenLaag.get(id)!;
-    for (const id of huidigLijst) if (!set.includes(id)) laag -= inkomenLaag.get(id)!;
+    const rs = rekenSet(set);
+    for (const id of rs) if (!huidig.has(id)) laag += inkomenLaag.get(id)!;
+    for (const id of huidigLijst) if (!rs.includes(id)) laag -= inkomenLaag.get(id)!;
     if (laag <= -2) return "laagste inkomensgroep gaat er sterk op achteruit";
     return null;
   }
@@ -414,6 +427,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     }
   }
 
+  // In het voorstel geldt een vervangen huidige maatregel als geschrapt (H11.52e); de berekening blijft gelijk.
+  beste = beste.filter((id) => ![...beste].some((v) => vervangt.get(v) === id));
   const gemiddeld = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   const achterstand = Array.from({ length: N }, (_, i) => pakketwaarde(i, beste) - waardeHuidig[i]);
   const scoreHuidig = Array.from({ length: N }, (_, i) => subdoelScores(i, huidigLijst));

@@ -230,6 +230,20 @@ test("een maatregel met dekking uit een ander instrument komt alleen samen met d
   assert.ok(r.uitgesloten.some((u) => u.reden === "dekking: besteding vereist heffing"));
 });
 
+test("een variant die een huidige maatregel vervangt telt alleen het verschil, en de huidige maatregel geldt als geschrapt (v1.10)", () => {
+  const d = dossier(
+    [
+      { id: "h", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "v", onderdeelHuidigBeleid: false, kosten: gratis, vervangt: "h" },
+      { id: "w", onderdeelHuidigBeleid: false, kosten: gratis, vervangt: "h" },
+    ],
+    [maatregel("h", 10), maatregel("v", 5), maatregel("w", 3)]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.toegevoegd, ["v"]);
+  assert.deepEqual(r.voorstel.geschrapt, ["h"]);
+});
+
 test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstellen", () => {
   const d = dossier(
     [

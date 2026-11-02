@@ -53,6 +53,7 @@ for mid in ids:
         "kostenStatus": status,
         "budgettair": band(m.get("budgettair")),
         "dekking": m.get("dekking"),
+        **({"vervangt": m["vervangt"]} if m.get("vervangt") else {}),
         "instrument": {v: s.get(v) for v in ("instrument", "doelgroep", "omvang", "looptijd")},
         "herkomst": m.get("herkomst", []),
     })

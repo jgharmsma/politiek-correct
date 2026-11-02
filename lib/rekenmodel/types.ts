@@ -113,6 +113,8 @@ export interface DossierMaatregel {
   budgettair?: Band;
   // v1.6 (4.4): herkomst van de kostenband. Bij "onbekend" blijft de maatregel in de stand van het huidige beleid (H11.46).
   kostenStatus?: "bron" | "geschat" | "onbekend";
+  // vervangt: huidige maatregel waarvan deze een variant is; de variant is ten opzichte daarvan gescoord (v1.10).
+  vervangt?: string;
   // vereist: instrumenten die voor de eigen dekking in hetzelfde pakket moeten zitten (v1.10).
   dekking?: { eigen: boolean; omschrijving?: string; vereist?: string[] };
 }

@@ -6,6 +6,8 @@ Gebruik: python3 scripts/dossier.py onderzoek/<thema>/<subthema> <versie> [toeli
 Neemt per maatregel over: kosten met kostenStatus (4.4, v1.6), budgettair, dekking (inventaris) en de neutrale
 instrumentvelden uit het sjabloon, zodat het gescoorde instrument uit het dossier zelf te reconstrueren is.
 Zet S-nummers in de runs om naar maatregel-ID's. Wijzigt geen scoringsbestanden.
+Een maatregel met `zelfdeAlsSchrappen` (H11.52d) valt weg: het rekenmodel bekijkt het schrappen van die huidige
+maatregel al, dus een aparte afschaffingsmaatregel zou hetzelfde effect dubbel tellen.
 """
 import json
 import sys
@@ -30,7 +32,10 @@ def band(x):
     return {"waarde": w, "laag": x["laag"] if x.get("laag") is not None else w, "hoog": x["hoog"] if x.get("hoog") is not None else w}
 
 
-ids = sorted(set(sleutel.values()))
+samengevoegd = {mid: m["zelfdeAlsSchrappen"] for mid, m in inv.items() if m.get("zelfdeAlsSchrappen")}
+for mid, h in samengevoegd.items():
+    assert h in inv and inv[h].get("onderdeelHuidigBeleid"), f"{mid}: zelfdeAlsSchrappen moet naar huidig beleid wijzen"
+ids = sorted(set(sleutel.values()) - set(samengevoegd))
 maatregelen, onbekend = [], []
 for mid in ids:
     m = inv[mid]
@@ -55,11 +60,13 @@ for mid in ids:
 runs, soorten = [], Counter()
 for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel.json"]:
     r = lees(f)
+    r["maatregelen"] = [m for m in r["maatregelen"] if sleutel[m["id"]] not in samengevoegd]
     for m in r["maatregelen"]:
         m["id"] = sleutel[m["id"]]
         for o in m.get("overlapMet") or []:
             o["maatregel"] = sleutel.get(o.get("maatregel"), o.get("maatregel"))
-        m["conflicteertMet"] = [sleutel.get(c, c) for c in m.get("conflicteertMet") or []]
+        m["overlapMet"] = [o for o in m.get("overlapMet") or [] if o["maatregel"] not in samengevoegd]
+        m["conflicteertMet"] = [c for c in (sleutel.get(c, c) for c in m.get("conflicteertMet") or []) if c not in samengevoegd]
         for e in m.get("effecten", []):
             soorten[e.get("soort") + ("+aanname" if e.get("aanname") else "")] += 1
     runs.append(r)
@@ -67,7 +74,8 @@ for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel
 pakketten = [{"id": p["id"], "maatregelIds": [x for x in p["maatregelIds"] if x in ids]} for p in pakketbron]
 json.dump(
     {"thema": thema, "subthema": subthema, "versie": versie, "status": "concept", "toelichting": toelichting,
-     "kostenOnbekend": onbekend, "maatregelen": maatregelen, "scoringen": runs, "pakketten": pakketten},
+     "kostenOnbekend": onbekend, "samengevoegd": [{"id": k, "zelfdeAlsSchrappen": v} for k, v in samengevoegd.items()],
+     "maatregelen": maatregelen, "scoringen": runs, "pakketten": pakketten},
     open(f"{D}/dossier.json", "w", encoding="utf8"), ensure_ascii=False, indent=2,
 )
 print("effectsoorten", dict(soorten), "| kosten", dict(Counter(m["kostenStatus"] for m in maatregelen)))

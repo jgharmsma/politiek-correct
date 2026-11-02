@@ -26,7 +26,7 @@ const GROEP: Record<string, string> = {
 const PUBLIEK: Record<string, { naam: string; tekst: string }> = {
   "m-huurtoeslag-normhuur": {
     naam: "Huurtoeslag op basis van een vaste standaardhuur",
-    tekst: "De huurtoeslag hangt niet meer af van de huur die je echt betaalt, maar van een vaste standaardhuur min een eigen bijdrage die meegroeit met je inkomen. Wie goedkoper woont, houdt het verschil; wie duurder woont, betaalt het verschil zelf.",
+    tekst: "De huurtoeslag hangt niet meer af van de huur die je echt betaalt, maar van een vaste standaardhuur min een eigen bijdrage die meegroeit met je inkomen. Ook huurders met een huur boven de grens voor de vrije sector kunnen in aanmerking komen. De bedragen verschillen per soort huishouden. Wie goedkoper woont, houdt het verschil; wie duurder woont, betaalt het verschil zelf.",
   },
   "m-passend-toewijzen-grens-verhogen": {
     naam: "Hogere huurgrens bij toewijzen aan lage inkomens",
@@ -54,19 +54,19 @@ const PUBLIEK: Record<string, { naam: string; tekst: string }> = {
   },
   "m-iah-verplicht": {
     naam: "Verplichte extra huurverhoging voor hogere inkomens in de sociale huur",
-    tekst: "Corporaties moeten huurders met een hoger inkomen elk jaar 50 of 100 euro per maand meer laten betalen, tot de maximale huur. Het gaat om ongeveer 177.000 huishoudens.",
+    tekst: "Corporaties moeten huurders met een hoger inkomen elk jaar 50 of 100 euro per maand meer laten betalen, tot de maximale huur. Het gaat om ongeveer 177.000 huishoudens (telling uit 2024). De beoogde ingang is 2028.",
   },
   "m-ovb-investeerders-7": {
     naam: "Lagere belasting bij aankoop van huurwoningen door beleggers",
     tekst: "De belasting die beleggers betalen als ze een woning kopen, gaat van 8% naar 7%.",
   },
   "m-vermogenstoets-sociale-huur": {
-    naam: "Vermogenstoets bij toewijzen van sociale huur",
-    tekst: "Wie meer spaargeld of vermogen heeft dan ongeveer 119.000 euro (de grens voor stellen in 2026), betaalt een hogere aanvangshuur. Boven het dubbele, ongeveer 237.000 euro, krijg je geen sociale huurwoning meer.",
+    naam: "Vermogenstoets bij een nieuwe sociale huurwoning van een corporatie",
+    tekst: "Bij een nieuwe toewijzing door een corporatie krijgen huishoudens onder de inkomensgrens voor sociale huur ook een vermogenstoets. Tussen ongeveer 119.000 en 237.000 euro vermogen geldt een hogere beginhuur. Die mag niet hoger zijn dan de maximale huur volgens het puntenstelsel en ook niet hoger dan de grens voor sociale huur. Boven ongeveer 237.000 euro volgt geen toewijzing door de corporatie. Deze grenzen gelden voor alle huishoudens en zijn gebaseerd op bedragen uit 2026.",
   },
   "m-wbh-optimalisatie": {
     naam: "Aanpassingen in het puntenstelsel voor de maximale huur",
-    tekst: "Drie aanpassingen: een opslag op de maximale huur van dure woningen, geen aftrek meer voor een woning zonder buitenruimte, en meer punten voor kleine monumenten. Een voorbeeld: ongeveer 95 euro per maand meer maximale huur.",
+    tekst: "Drie aanpassingen: een opslag op de maximale huur van woningen waar de invloed van de woningwaarde op de huurpunten nu is begrensd, geen aftrek meer voor ontbrekende buitenruimte, en meer punten voor kleine monumenten die door het Rijk zijn beschermd. Bij de opslag blijft de woning onder de wettelijke huurprijsregels vallen. Een voorbeeld: ongeveer 95 euro per maand meer maximale huur.",
   },
 };
 
@@ -74,7 +74,7 @@ const PUBLIEK: Record<string, { naam: string; tekst: string }> = {
 // Gebaseerd op de mediane neveneffecten in de drie normale scoringsruns (dossier.json).
 const AFWIJKING: Record<string, string> = {
   "m-woz-cap-loslaten":
-    "De beoordelaars zien weinig effect op de woonlasten, maar wel minder regels voor verhuurders. Dat geeft hier de doorslag. Het CPB beschrijft dat maar een klein aantal woningen wordt geraakt en dat hogere huren tot iets meer huurtoeslag leiden. In de geraadpleegde bronnen is geen berekende verbetering van betaalbaarheid of aanbod gevonden. De uitkomst kan dus afhangen van hoe zwaar minder regels weegt tegenover een klein effect op de woonlasten.",
+    "De beoordelaars zien een klein nadelig effect op de woonlasten, maar wel minder regels voor verhuurders. Dat geeft hier de doorslag. Het CPB beschrijft dat maar een klein aantal woningen wordt geraakt en dat hogere huren tot iets meer huurtoeslag leiden. In de geraadpleegde bronnen is geen berekende verbetering van betaalbaarheid of aanbod gevonden. De uitkomst kan dus afhangen van hoe zwaar minder regels weegt tegenover een klein effect op de woonlasten.",
   "m-ovb-investeerders-7":
     "De verlaging kost de overheid ongeveer 140 miljoen euro per jaar. De beoordelaars zien daar weinig effect op huurders tegenover. Het IBO ziet de verlaging als verbetering van het investeringsklimaat, maar heeft het verschil tussen 8 en 7 procent niet apart doorgerekend.",
   "m-wbh-optimalisatie":

@@ -69,6 +69,9 @@ Lees eerst, elke run:
 25. **Aanname benoemen (v1.6, 5.3):** volgt een parameter in een afleiding niet letterlijk uit de bron, zet dan `aanname: true` op het effect en leg in de toelichting uit waarom deze waarde redelijk is, met ruime band. Presenteer een aanname nooit als bronwaarde. Een eerlijke aanname is beter dan een effect weglaten.
 26. **Percentages omkeren:** een daling van p% terugdraaien is een stijging van p/(1-p), niet p.
 27. **Maatregelen die elkaar overbodig maken** (de ene maakt de andere overbodig): leg ze vast als `conflicteertMet`; anders `overlapMet` met factor, ook voor gedeelde neveneffecten (H11.45).
+28. **Uitvoering is geen nul (inventaris Wonen, 2-11):** een belasting, heffing of toeslag is een overdracht, maar de uitvoering ervan (registratie, Belastingdienst, gemeente, naleving door burgers en bedrijven) niet. Geen uitvoeringsbedrag in een fiche betekent alleen dat die bron het niet raamt: zoek gericht (uitvoeringstoets, evaluatie, regeling of gemeentebrief) en schat anders met band. Neem publieke uitvoeringsuitgaven ook op in `budgettair`. Gedeelde uitvoering tel je één keer, maar elke variant die los gekozen kan worden, moet zijn eigen uitvoering dragen.
+29. **Eén boekingsbasis:** gebruik voor lopend beleid, aanvullingen en vervangende varianten dezelfde basis. Trek bestaande steun niet eerst af bij de meerkosten en daarna nog eens uit het pakket. Bedragen die een planbureau als losse fiches binnen één pakket boekt, zijn geen onderling vervangende varianten.
+30. **Huidig beleid volledig:** neem ook aangekondigde kabinetswijzigingen en kleinere lopende posten uit de begroting op (H5.1), en geef van elke partij de concrete variant (bijvoorbeeld een hoger percentage), niet alleen het onderwerp.
 
 ## Praktisch
 

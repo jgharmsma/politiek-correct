@@ -1,10 +1,12 @@
 # Inventaris Wonen: verduurzaming van de woningvoorraad
 
-Status: concept. Peildatum: 31 oktober 2026. Modus: inventaris. Herstelronde 2. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (WON-1501 tot en met WON-1526, nog samen te voegen met `../bronnen.json`).
+Status in `inventaris.json`: goedgekeurd. Peildatum: 31 oktober 2026. Modus: inventaris. Herstelronde 2. Horizonboeking v1.10: kosten en budgettair zijn het gemiddelde van 2030 en 2035 (H11.53). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (WON-1501 tot en met WON-1526, nog samen te voegen met `../bronnen.json`). Deze horizonronde voegt geen nieuw bron-ID toe.
 
-Op de peildatum bestaat het beleid uit lopende subsidies en leningen, een nulregel voor het lokale isolatieprogramma in 2030, de aparte regels voor SAH-warmteprojecten, de Renovatieversneller, het Energiehuis en soortenmanagement, een aangekondigde hybride-warmtepompnorm per 2029, een ontwerpbesluit dat labels E, F en G voor huurwoningen per 2029 uitfaseert, het einde van de salderingsregeling, labelpunten in het woningwaarderingsstelsel, de Nationale Deelneming Warmte met een geboekte organisatiekostenpost, en de eerste tranche van de EPBD. De inventaris telt 55 maatregelen, waarvan 23 huidig beleid. Alle vier de hoekkwadranten zijn gevuld: markt/behoudend 9, markt/vernieuwend 1, overheid/behoudend 13, overheid/vernieuwend 25. Daarnaast midden/behoudend 4, midden/vernieuwend 2 en midden/midden 1. Kostenstatus: bron 25, geschat 9, onbekend 21. Eurobedragen ontbreken voor het restant van de EPBD, de woningdelen van fondsombuigingen, de afgeronde IBO-opties, de WEii-renovatienorm, de overnameprijs boven de geboekte kapitaalstorting en een advies van de Raad van State over het labelbesluit. Die posten blijven onbekend en verschuiven een pakketkeuze niet (methodiek H11.46).
+Op de peildatum bestaat het beleid uit lopende subsidies en leningen, een nulregel voor het lokale isolatieprogramma in 2030, de aparte regels voor SAH-warmteprojecten, de Renovatieversneller, het Energiehuis en soortenmanagement, een aangekondigde hybride-warmtepompnorm per 2029, een ontwerpbesluit dat labels E, F en G voor huurwoningen per 2029 uitfaseert, het einde van de salderingsregeling, labelpunten in het woningwaarderingsstelsel, de Nationale Deelneming Warmte met een geboekte organisatiekostenpost, en de eerste tranche van de EPBD. De inventaris telt 55 maatregelen, waarvan 23 huidig beleid. Alle vier de hoekkwadranten zijn gevuld: markt/behoudend 9, markt/vernieuwend 1, overheid/behoudend 13, overheid/vernieuwend 25. Daarnaast midden/behoudend 4, midden/vernieuwend 2 en midden/midden 1. Kostenstatus: bron 22, geschat 12, onbekend 21. Drie posten zijn van bron naar geschat gegaan omdat 2035 niet in de tabel staat: SAH-vaststellingen, Groningen en de CU-uitbreiding van het isolatieprogramma. Eurobedragen ontbreken voor het restant van de EPBD, de woningdelen van fondsombuigingen, de afgeronde IBO-opties, de WEii-renovatienorm, de overnameprijs boven de geboekte kapitaalstorting en een advies van de Raad van State over het labelbesluit. Die posten blijven onbekend en verschuiven een pakketkeuze niet (methodiek H11.46).
 
-Referentiejaar voor `mlnPerJaar` is 2030, het eerste scorejaar. Eerdere jaren staan in de toelichting. Maatschappelijke kosten volgen methodiek 4.4: extra overheidsuitgaven plus verplichte private kosten, min besparingen in euro. Belastingen, premies, toeslagen en huurverschuivingen zijn overdrachten: wel in `budgettair`, niet in `kosten`, behalve een aparte uitvoerings- of nalevingspost. Een geschatte post heeft een band van hoogstens de helft tot minstens het dubbele. Een 0 met status bron staat er alleen als de bron een nulregel, een afwezige verplichting of een zuivere overdracht toont.
+`kosten` en `budgettair` zijn het gemiddelde jaarbedrag van 2030 en 2035 (H11.53). De band is onzekerheid, geen kaspad. Een regeling die voor 2030 afloopt, of waarvan de begroting in 2031 op nul staat zonder voortzetting in dezelfde maatregel, heeft op de horizon het gemiddelde van het jaar 2030 en nul. Een bedrag voor een ander peiljaar is omgezet met de meerjarenraming, een structureel eindjaar of een benoemde aanname. Bij een aanname is de band ruim. De half-dubbel-regel geldt bij `geschat`, behalve waar die band het bronbedrag zou overschrijden: SAH, Groningen en de CU-uitbreiding, toegelicht per maatregel. Maatschappelijke kosten volgen methodiek 4.4: extra overheidsuitgaven plus verplichte private kosten, min besparingen in euro. Belastingen, premies, toeslagen en huurverschuivingen zijn overdrachten: wel in `budgettair`, niet in `kosten`, behalve een aparte uitvoerings- of nalevingspost. Een 0 met status bron staat er alleen als de bron een nulregel, een afwezige verplichting of een zuivere overdracht toont.
+
+Geen maatregel heeft `dekking.vereist` (H11.52c). De 25 procent subsidie bij de labelnorm en de ISDE-aftrek bij de hybride norm zijn overlap: de aftrek vervalt als het andere instrument uit het pakket gaat. De norm kan zonder die subsidie blijven bestaan. De uitvoering van de hybride norm heeft geen eigen dekking en gebruikt de twee standaarddekkingen. Dat is geen ander instrument uit deze inventaris.
 
 ## 1. Afbakening en toerekening
 
@@ -24,7 +26,7 @@ Kwadranten:
 
 Het minderheidskabinet is D66, VVD en CDA. Het coalitieakkoord van 30 januari 2026 noemt een nationaal isolatieoffensief, uitfasering van labels E, F en G per 2029 en van C en D per 2040, hybride slimme warmtepompen per 2029, en een staatsdeelneming in private warmtebedrijven binnen de huidige financiële kaders (WON-1501). De Tweede Kamer telt 17 fracties (WON-1509). NSC heeft geen zetels en staat niet in de lijst. KiK noemt de fractie van 20 zetels nog GroenLinks-PvdA. Hier heet die fractie PRO, zoals op de Kamerlijst. Een formele naamsverandering is niet apart vastgesteld.
 
-Lopende uitgaven, referentie 2030, afgerond op hele miljoenen uit de begrotingsreeksen (x € 1.000):
+De bullets hieronder noemen het bronjaar. De tabel daarna is het horizonbedrag, het gemiddelde van 2030 en 2035.
 
 - ISDE: 347 miljoen subsidie. De memorie noemt voor 2027 499 miljoen en zegt dat uitvoeringskosten daar nog buiten vallen. Aanname 2 procent, 7 miljoen. Totaal 354, status geschat, band 177 tot 708 omdat de post daardoor geschat is. Het anker blijft 347. Subsidie en uitvoering blijven apart. Van de 347 is 106 miljoen toegerekend aan de verplichte extra hybride pompen. Dat deel blijft in deze post (WON-1503, WON-1504).
 - SVVE via de post energiebesparing koopsector: 25 miljoen (WON-1502).
@@ -48,6 +50,8 @@ Lopende uitgaven, referentie 2030, afgerond op hele miljoenen uit de begrotingsr
 - Warmtenet: staatsdeelneming binnen de huidige financiële kaders is geen bewijs van kosteloosheid. Organisatiesubsidie 4 miljoen in 2030, status bron. Kapitaalstorting 21 miljoen in 2026 en 40 miljoen in 2027, 0 in 2030, en die storting telt niet integraal als maatschappelijke kost (WON-1501, WON-1503). Een koopprijs daarboven blijft onbekend.
 - EPBD IV: eerste tranche vanaf 29 mei 2026, doel een emissievrije gebouwenvoorraad in 2050. De rest van de omzetting, bovenop de labelnorm, heeft geen eurobedrag. Kosten onbekend (WON-1513).
 
+De horizonbedragen staan in de tabel. Waar kolom 2031 nul is of de regeling voor 2035 afloopt, is het veld de helft van het jaar 2030. NPLV blijft 135 en de CDA-taakstelling 500, omdat 2030 en 2035 gelijk zijn. Groningen gebruikt kolom 2031 als aanname voor 2035. De hybride norm loopt door. Alleen de ISDE-aftrek valt in 2035 weg.
+
 Het isolatieoffensief is een beleidsnaam zonder eigen euroregel naast de posten hierboven.
 
 ## 3. Kandidaatmaatregelen
@@ -58,46 +62,48 @@ Bij FvD, DENK en de Partij voor de Dieren lopen twee kolommen in de tekstlaag do
 
 Groep-Markuszower (7) en Groep-Keijzer (1) hebben geen eigen programma in de geopende bronnen.
 
+De tabel toont het gemiddelde van 2030 en 2035 (H11.53).
+
 | ID | Maatregel | Herkomst | Huidig | Kwadrant | Budgettair mln/jaar | Maatschappelijk mln/jaar |
 |---|---|---|---|---|---|---|
-| `m-isde` | Investeringssubsidie duurzame energie en energiebesparing (ISDE) | Begroting KGG 2027; RVO, stand van zaken budget | ja | midden / behoudend | 354 (177 tot 708) | 354 (177 tot 708), geschat |
-| `m-svve` | Subsidie verduurzaming voor verenigingen van eigenaars (SVVE), post energiebesparing koop | Begroting VRO 2027 | ja | overheid / behoudend | 25 (25 tot 25) | 25 (25 tot 25), bron |
-| `m-svoh` | Subsidie verduurzaming en onderhoud huurwoningen (SVOH) | Begroting VRO 2027; Nieuwsbericht VRO 10 juli 2026; Ontwerpbesluit EFG | ja | overheid / behoudend | 26 (26 tot 26) | 26 (26 tot 26), bron |
-| `m-sah` | Stimuleringsregeling aardgasvrije huurwoningen (SAH), lopende vaststellingen | Begroting VRO 2027 | ja | overheid / behoudend | 10 (10 tot 10) | 10 (10 tot 10), bron |
-| `m-sah-warmteprojecten` | SAH warmteprojecten, subsidie voor aardgasvrije huurwoningen | Begroting VRO 2027 | ja | overheid / vernieuwend | 39 (39 tot 39) | 39 (39 tot 39), bron |
-| `m-renovatieversneller` | Renovatieversneller, procesondersteuning en opschaling | Begroting VRO 2027 | ja | overheid / vernieuwend | 2 (2 tot 2) | 2 (2 tot 2), bron |
-| `m-energiehuis-scf` | Energiehuis, Social Climate Fund | Begroting VRO 2027 | ja | overheid / behoudend | 4 (4 tot 4) | 4 (4 tot 4), bron |
-| `m-warmtefonds` | Nationaal Warmtefonds, gunstige leningen | Begroting VRO 2027 | ja | midden / behoudend | 96 (96 tot 96) | 96 (48 tot 192), geschat |
+| `m-isde` | Investeringssubsidie duurzame energie en energiebesparing (ISDE) | Begroting KGG 2027; RVO, stand van zaken budget | ja | midden / behoudend | 177 (88,5 tot 354) | 177 (88,5 tot 354), geschat |
+| `m-svve` | Subsidie verduurzaming voor verenigingen van eigenaars (SVVE), post energiebesparing koop | Begroting VRO 2027 | ja | overheid / behoudend | 12,302 (12,302 tot 12,302) | 12,302 (12,302 tot 12,302), bron |
+| `m-svoh` | Subsidie verduurzaming en onderhoud huurwoningen (SVOH) | Begroting VRO 2027; Nieuwsbericht VRO 10 juli 2026; Ontwerpbesluit EFG | ja | overheid / behoudend | 12,8805 (12,8805 tot 12,8805) | 12,8805 (12,8805 tot 12,8805), bron |
+| `m-sah` | Stimuleringsregeling aardgasvrije huurwoningen (SAH), lopende vaststellingen | Begroting VRO 2027 | ja | overheid / behoudend | 5,1 (5,1 tot 26,35) | 5,1 (5,1 tot 26,35), geschat |
+| `m-sah-warmteprojecten` | SAH warmteprojecten, subsidie voor aardgasvrije huurwoningen | Begroting VRO 2027 | ja | overheid / vernieuwend | 19,25 (19,25 tot 19,25) | 19,25 (19,25 tot 19,25), bron |
+| `m-renovatieversneller` | Renovatieversneller, procesondersteuning en opschaling | Begroting VRO 2027 | ja | overheid / vernieuwend | 1,175 (1,175 tot 1,175) | 1,175 (1,175 tot 1,175), bron |
+| `m-energiehuis-scf` | Energiehuis, Social Climate Fund | Begroting VRO 2027 | ja | overheid / behoudend | 2,1335 (2,1335 tot 2,1335) | 2,1335 (2,1335 tot 2,1335), bron |
+| `m-warmtefonds` | Nationaal Warmtefonds, gunstige leningen | Begroting VRO 2027 | ja | midden / behoudend | 48,0295 (48,0295 tot 48,0295) | 48,0295 (24,015 tot 96,059), geschat |
 | `m-nip-lokaal` | Specifieke uitkering lokale aanpak woningisolatie (NIP) | Begroting VRO 2027; PBL, beleidsreconstructie 2013-2025 | ja | overheid / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
-| `m-nip-soorten` | NIP soortenmanagement, natuurinclusief isoleren | Begroting VRO 2027 | ja | overheid / behoudend | 6 (6 tot 6) | 6 (6 tot 6), bron |
+| `m-nip-soorten` | NIP soortenmanagement, natuurinclusief isoleren | Begroting VRO 2027 | ja | overheid / behoudend | 3 (3 tot 3) | 3 (3 tot 3), bron |
 | `m-energiearmoede-gemeenten` | Ondersteuning aanpak energiearmoede via gemeenten | Begroting VRO 2027 | ja | overheid / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
 | `m-nplv` | Aanvulling Nationaal Programma Leefbaarheid en Veiligheid, wijken met energiearmoede | Begroting VRO 2027 | ja | overheid / behoudend | 135 (135 tot 135) | 135 (135 tot 135), bron |
-| `m-groningen-isolatie` | Verduurzaming Groningen en Noord-Drenthe (Nij Begun), inclusief uitvoering | Begroting VRO 2027 | ja | overheid / behoudend | 143 (143 tot 143) | 143 (143 tot 143), bron |
-| `m-nplw` | Nationaal Programma Lokale Warmtetransitie, bijdrage aan gemeenten | Begroting VRO 2027 | ja | overheid / vernieuwend | 11 (11 tot 11) | 11 (11 tot 11), bron |
-| `m-ontzorgen-vve` | Ontzorgen van verenigingen van eigenaars | Begroting VRO 2027 | ja | overheid / behoudend | 5 (5 tot 5) | 5 (5 tot 5), bron |
-| `m-nip-rest` | Nationaal Isolatieprogramma, resterende subsidieregel | Begroting VRO 2027 | ja | overheid / behoudend | 1 (1 tot 1) | 1 (1 tot 1), bron |
+| `m-groningen-isolatie` | Verduurzaming Groningen en Noord-Drenthe (Nij Begun), inclusief uitvoering | Begroting VRO 2027 | ja | overheid / behoudend | 145,46 (71,5115 tot 198,9435) | 145,46 (71,5115 tot 198,9435), geschat |
+| `m-nplw` | Nationaal Programma Lokale Warmtetransitie, bijdrage aan gemeenten | Begroting VRO 2027 | ja | overheid / vernieuwend | 5,5115 (5,5115 tot 5,5115) | 5,5115 (5,5115 tot 5,5115), bron |
+| `m-ontzorgen-vve` | Ontzorgen van verenigingen van eigenaars | Begroting VRO 2027 | ja | overheid / behoudend | 2,4595 (2,4595 tot 2,4595) | 2,4595 (2,4595 tot 2,4595), bron |
+| `m-nip-rest` | Nationaal Isolatieprogramma, resterende subsidieregel | Begroting VRO 2027 | ja | overheid / behoudend | 0,49 (0,49 tot 0,49) | 0,49 (0,49 tot 0,49), bron |
 | `m-saldering-einde` | Salderingsregeling, derving tot en met 2026 | Begroting KGG 2027; PBL | ja | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
-| `m-label-efg` | Minimum label D voor huurwoningen per 1 januari 2029 | Nieuwsbericht 10 juli 2026; Coalitieakkoord; Ontwerpbesluit | ja | overheid / vernieuwend | 20 (10 tot 40) | 91 (45 tot 182), geschat |
-| `m-hybride-norm` | Norm slimme hybride warmtepomp bij vervanging van de cv-ketel, vanaf 2029 | Nieuwsbericht 7 oktober 2026; Coalitieakkoord; Keuzes in Kaart, vijf partijen; Milieu Centraal; Installatie.nl; RVO ISDE-budget | ja | overheid / vernieuwend | 5 (2 tot 10) | 1244 (622 tot 2488), geschat |
+| `m-label-efg` | Minimum label D voor huurwoningen per 1 januari 2029 | Nieuwsbericht 10 juli 2026; Coalitieakkoord; Ontwerpbesluit | ja | overheid / vernieuwend | 10 (5 tot 20) | 81,3 (40,65 tot 162,6), geschat |
+| `m-hybride-norm` | Norm slimme hybride warmtepomp bij vervanging van de cv-ketel, vanaf 2029 | Nieuwsbericht 7 oktober 2026; Coalitieakkoord; Keuzes in Kaart, vijf partijen; Milieu Centraal; Installatie.nl; RVO ISDE-budget | ja | overheid / vernieuwend | 5 (2 tot 10) | 1297 (648,5 tot 2594), geschat |
 | `m-wws-energielabel` | Energielabelpunten in het woningwaarderingsstelsel | EIB | ja | midden / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
-| `m-warmtenet-staat` | Nationale Deelneming Warmte, organisatie en geboekte kapitaalstorting | Coalitieakkoord; Begroting KGG 2027 | ja | overheid / vernieuwend | 4 (4 tot 4) | 4 (4 tot 4), bron |
+| `m-warmtenet-staat` | Nationale Deelneming Warmte, organisatie en geboekte kapitaalstorting | Coalitieakkoord; Begroting KGG 2027 | ja | overheid / vernieuwend | 2 (2 tot 2) | 2 (2 tot 2), bron |
 | `m-warmtenet-overname` | Overnameprijs private warmtebedrijven boven de geboekte kapitaalstorting | Coalitieakkoord; Begroting KGG 2027 | ja | overheid / vernieuwend | onbekend | onbekend |
 | `m-epbd-tranches` | Eerste tranche implementatie EPBD IV | IPLO | ja | overheid / vernieuwend | onbekend | onbekend |
-| `m-gl-wijkaanpak` | Wijkaanpak verduurzaming gebouwde omgeving, 0,4 miljard in 2030 (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | 400 (400 tot 400) | 400 (400 tot 400), bron |
+| `m-gl-wijkaanpak` | Wijkaanpak verduurzaming gebouwde omgeving, 0,4 miljard in 2030 (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | 200 (200 tot 200) | 200 (200 tot 200), bron |
 | `m-gl-huurkorting` | Huurkorting als een huurwoning de labelnorm mist (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | 8 (4 tot 16) | 8 (4 tot 16), geschat |
 | `m-gl-label-c` | Huurwoningen minimaal label C in 2032 en isolatiestandaard in 2034 (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | onbekend | onbekend |
 | `m-gl-waterzijdig` | Waterzijdig inregelen van warmte-installaties bij vervanging of onderhoud (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO; Techniek Nederland | nee | midden / behoudend | 0 (0 tot 0) | 174 (87 tot 348), geschat |
-| `m-d66-batterijen` | Middelen zodat zonnestroom meer zelf wordt gebruikt, waaronder thuisbatterijen (D66) | D66 | nee | midden / vernieuwend | 400 (400 tot 400) | 400 (400 tot 400), bron |
+| `m-d66-batterijen` | Middelen zodat zonnestroom meer zelf wordt gebruikt, waaronder thuisbatterijen (D66) | D66 | nee | midden / vernieuwend | 200 (200 tot 200) | 200 (200 tot 200), bron |
 | `m-d66-label-2028` | Labels E, F en G bij huur uit in 2028, C en D in 2040 (D66) | D66 | nee | overheid / vernieuwend | onbekend | onbekend |
 | `m-d66-dak-zon` | Verplichte zonne-energiesystemen op geschikte daken (D66) | D66 | nee | overheid / vernieuwend | onbekend | onbekend |
 | `m-cda-gebouwde` | Taakstellend 0,5 miljard voor verduurzaming gebouwde omgeving (CDA) | CDA | nee | overheid / behoudend | 500 (500 tot 500) | 500 (500 tot 500), bron |
-| `m-cu-nip` | Uitbreiding Nationaal Isolatieprogramma, 0,2 miljard in 2030 (ChristenUnie) | ChristenUnie | nee | overheid / behoudend | 200 (200 tot 200) | 200 (200 tot 200), bron |
+| `m-cu-nip` | Uitbreiding Nationaal Isolatieprogramma, 0,2 miljard in 2030 (ChristenUnie) | ChristenUnie | nee | overheid / behoudend | 116,667 (100 tot 200) | 116,667 (100 tot 200), geschat |
 | `m-cu-huur-d` | Huurlabels: E, F en G uit in 2028, label D uit in 2030 (ChristenUnie) | ChristenUnie | nee | overheid / vernieuwend | onbekend | onbekend |
 | `m-cu-koop-label` | Koopwoningen na verhuizing beter dan label G, later F en E (ChristenUnie) | ChristenUnie; Ontwerpbesluit, context koop | nee | overheid / vernieuwend | onbekend | onbekend |
-| `m-cu-warmtenetten` | Extra energie-infrastructuur, waaronder warmtenetten, 0,2 miljard in 2030 (ChristenUnie) | ChristenUnie | nee | overheid / vernieuwend | 200 (200 tot 200) | 200 (200 tot 200), bron |
+| `m-cu-warmtenetten` | Extra energie-infrastructuur, waaronder warmtenetten, 0,2 miljard in 2030 (ChristenUnie) | ChristenUnie | nee | overheid / vernieuwend | 100 (100 tot 100) | 100 (100 tot 100), bron |
 | `m-volt-renovatie` | CO2-neutraal bij renovatie vanaf 2035 (Volt) | Volt | nee | overheid / vernieuwend | onbekend | onbekend |
 | `m-cu-weii` | Norm werkelijk gebouwgebonden energiegebruik na renovatie vanaf 2028 (ChristenUnie) | ChristenUnie | nee | overheid / vernieuwend | onbekend | onbekend |
-| `m-sp-isolatie` | 1,5 miljoen slecht geïsoleerde woningen aanpakken tot 2030 (SP) | SP | nee | overheid / vernieuwend | onbekend | 4100 (2050 tot 8200), geschat |
+| `m-sp-isolatie` | 1,5 miljoen slecht geïsoleerde woningen aanpakken tot 2030 (SP) | SP | nee | overheid / vernieuwend | onbekend | 2050 (1025 tot 4100), geschat |
 | `m-sp-huur-automatisch` | Automatische huurverlaging bij label E, F of G (SP) | SP | nee | overheid / vernieuwend | 8 (4 tot 16) | 8 (4 tot 16), geschat |
 | `m-sp-warmte-publiek` | Overname van drie private warmtebedrijven (SP) | SP | nee | overheid / vernieuwend | onbekend | onbekend |
 | `m-pvv-geen-warmtepomp` | Geen verplichte warmtepomp en niet verplicht van het gas (PVV) | PVV | nee | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
@@ -120,10 +126,10 @@ Groep-Markuszower (7) en Groep-Keijzer (1) hebben geen eigen programma in de geo
 
 Negen pakketten, omdat er meer dan 20 maatregelen zijn. Maatregelen met kostenstatus onbekend blijven op hun plek in het huidige beleid en veranderen de kostenkeuze niet (H11.46).
 
-- `p-huidig` (Huidig en aangekondigd beleid, 23 maatregelen). Alle maatregelen met onderdeelHuidigBeleid. De 25 procent subsidie bij de labelnorm niet nog eens tellen zolang SVOH in het pakket blijft. In 2030 dekt dat kasbedrag de uitgesmeerde 22,5 miljoen, zodat de labelnorm niets van ISDE claimt. Het hybride ISDE-deel van 106 miljoen blijft eenmaal in ISDE. De norm bevat de private rest. SAH-vaststellingen en SAH-warmteprojecten zijn twee regels. Groningen is één post. De onbekende overnameprijs verschuift de keuze niet.
+- `p-huidig` (Huidig en aangekondigd beleid, 23 maatregelen). Alle maatregelen met onderdeelHuidigBeleid. De 25 procent subsidie bij de labelnorm niet nog eens tellen zolang SVOH in het pakket blijft. In het jaar 2030 dekt dat kasbedrag de uitgesmeerde 22,5 miljoen, zodat de labelnorm niets van ISDE claimt. Het hybride ISDE-deel van 106 miljoen is het jaar 2030 en blijft eenmaal in ISDE. In 2035 is de ISDE-aftrek nul. De norm bevat de private rest. SAH-vaststellingen en SAH-warmteprojecten zijn twee regels. Groningen is één post. De onbekende overnameprijs verschuift de keuze niet.
 - `p-subsidie-zwaarder` (Huidig beleid plus extra publiek geld, 28 maatregelen). Extra enveloppen boven op de begroting. D66-batterijen en de CU-infrapost overlappen met klimaat-energie. Niet dezelfde euro daar nog eens scoren.
 - `p-strengere-normen` (Huidig beleid plus strengere prestatie-eisen, 29 maatregelen). De geprijsde labelnorm blijft erin zolang de strengere varianten onbekende kosten hebben. Die varianten zijn een conflict met de basis, geen tweede investering. De WEii-norm en de Volt-renovatienorm zijn één keuze. De hybride norm blijft.
-- `p-sociaal` (Volume-aanpak en huurkoppeling, 27 maatregelen). De SP-investering overlapt met ISDE, SVOH en de CU-uitbreiding. In een pakket de gedeelde woningen een keer tellen. De huurverlaging is een overdracht. De SP-boeking over vier uitvoeringsjaren en de labelboeking over twintig gebruiksjaren zijn verschillende bases.
+- `p-sociaal` (Volume-aanpak en huurkoppeling, 27 maatregelen). De SP-investering overlapt met ISDE, SVOH en de CU-uitbreiding. In een pakket de gedeelde woningen een keer tellen. De huurverlaging is een overdracht. De SP-boeking over vier uitvoeringsjaren tot 2030 en de labelboeking over twintig gebruiksjaren zijn verschillende bases. Het horizonbedrag van de SP-aanpak is de helft van het uitvoeringsjaar, omdat 2035 buiten de aanpak valt.
 - `p-groen` (Energieneutrale voorraad en daken, 27 maatregelen). PvdD 2030 is een andere prestatie dan label D. Kosten onbekend. De wijkaanpak is de geprijsde publieke poot.
 - `p-markt-vrijwillig` (Subsidies en leningen, zonder ketelnorm, 23 maatregelen). De hybride norm gaat eruit. De labelnorm voor huur blijft. Lease is een onderzoeksvariant zonder bedrag.
 - `p-geen-plicht` (Geen ketelverplichting, fondsen ombuigen waar het woningdeel onbekend is, 29 maatregelen). Normen eruit. De afwijzingen van de warmtepompplicht zijn één conflict, geen drie kosten (H11.45). De fondsombuigingen hebben een onbekend woningdeel en verschuiven de pakketkeuze daarom niet (H11.46).
@@ -157,14 +163,14 @@ In één pakket niet dubbel tellen: de 25 procent subsidie uit het ontwerpbeslui
 
 - Een planbureau- of begrotingsraming van de hybride norm, en een verdeling van het ISDE-budget 2030 naar maatregel. De schatting gebruikt een eenheidsprijs van Milieu Centraal, het leveringsvolume van 2024 en het warmtepompaandeel in de ISDE-claim van 2025. Dat aandeel is een aanname voor 2030, geen begrotingsregel.
 - Een prijs voor de WEii-norm na renovatie (CU_315). Het fiche noemt hoge investeringen zonder euro. De prijzen tot label D meten een andere stap.
-- De koopprijs van private warmtebedrijven boven de geboekte kapitaalstorting. De organisatie van 4 miljoen en de stortingen van 2026 en 2027 zijn wel geboekt.
+- De koopprijs van private warmtebedrijven boven de geboekte kapitaalstorting. De organisatiesubsidie is 4 miljoen in 2030 en 0 in 2035, horizon 2 miljoen. De stortingen van 2026 en 2027 zijn wel geboekt en vallen voor de horizon.
 - Woningdeel van de fondsombuigingen van PVV, BBB (0,7 miljard in 2030), JA21 (0,8 miljard en een bredere subsidiekorting) en van de FvD-zin die verduurzaming van de voorraad afwijst. Het hele fonds is niet als woningpost geboekt.
 - Afgerond IBO-rapport met geprijsde opties. Alleen de taakopdracht van 14 november 2025 is geopend (`m-ibo-loopt`).
 - Advies van de Raad van State over het EFG-besluit. Het nieuwsbericht zegt dat dit advies na de voorhang komt. Geen RvS-stuk geopend.
 - Eurobedrag voor de EPBD-tranches na de labelnorm, voor label C in 2032, voor de D66-variant 2028, voor de CU-stappen bij koop, en voor een energieneutrale voorraad in 2030. De geopende eenheidsprijzen stoppen bij label D. Het CBS-kwartaalcijfer van bijna 59 duizend verkopen is geen jaartotaal en geen aandeel met een slecht label. De 4 miljoen daken zonder panelen in het position paper hebben geen prijs en geen uitzondering voor ongeschikte daken.
 - Aandeel gift in het Warmtefonds. Splitsing van NPLV en van de energiearmoederegeling naar isolatie.
 - Jaarlijks aantal kooptransacties voor de CU-verhuisplicht. Het ontwerpbesluit noemt 19,5 procent EFG van 4,6 miljoen koopwoningen, geen transactieaantal.
-- 2035-jaarbedrag van de CU-uitbreiding van het isolatieprogramma. Geboekt is het genoemde bedrag van 0,2 miljard in 2030.
+- 2035-jaarbedrag van de CU-uitbreiding van het isolatieprogramma. Het fiche noemt 0,2 miljard in 2030, cumulatief 1,0 miljard tot en met 2035, en nul vanaf 2036. Aanname: lineaire afloop, 2035 is 33,333 miljoen, horizon 116,667, band 100 tot 200.
 - Aankoopprijs van Eneco, Vattenfall en Ennatuurlijk.
 - Kamerbrief bij het hybride nieuwsbericht is niet apart opgehaald. Het nieuwsbericht en het coalitieakkoord zijn wel geopend.
 - Programma's van D66, GroenLinks-PvdA, CDA, ChristenUnie, SGP, Volt, JA21 en BBB niet als eigen PDF geciteerd. BBB-PDF is wel gedownload, niet als tekstlaag gebruikt. Citaten van die partijen komen uit KiK of het coalitieakkoord.

@@ -244,6 +244,21 @@ test("een variant die een huidige maatregel vervangt telt alleen het verschil, e
   assert.deepEqual(r.voorstel.geschrapt, ["h"]);
 });
 
+test("een indicatief effect met klasse en richting ? telt als 0, niet als NaN", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: true, kosten: gratis },
+    ],
+    [
+      maatregel("a", 0),
+      maatregel("b", 0, { effecten: [{ subdoel: "aanbod", soort: "indicatief", klasse: "?" as never, richting: "?" as never }] }),
+    ]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.ok(Number.isFinite(r.huidigBeleid.p50) && Number.isFinite(r.beleidsscore.p50));
+});
+
 test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstellen", () => {
   const d = dossier(
     [

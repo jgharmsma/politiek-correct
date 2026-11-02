@@ -100,7 +100,8 @@ function telMee(sd: Subdoel): boolean {
 
 function trekEffect(e: Effect, sd: Subdoel, h: (typeof HORIZONNEN)[number], rng: () => number): number {
   if (e.soort === "indicatief") {
-    if (!e.klasse || !e.richting || !sd.schaal) return 0;
+    // "?" (geen richting uit de bronnen) of een onbekende klasse telt als 0, met kennislacune in de run.
+    if (!sd.schaal || !(e.klasse in INDICATIEF_KLASSE) || (e.richting !== "positief" && e.richting !== "negatief")) return 0;
     const k = INDICATIEF_KLASSE[e.klasse] * Math.abs(sd.schaal.p90 - sd.schaal.p10);
     const grootte = rng() * 2 * k;
     const beter = e.richting === "positief" ? 1 : -1;

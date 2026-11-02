@@ -67,7 +67,10 @@ export function normaliseer(s: string): string {
     .replace(/&nbsp;| /g, " ")
     .replace(/\s+/g, " ")
     .toLowerCase()
-    .trim();
+    .trim()
+    // Een citaat dat op een afbreekstreepje eindigt ("CO2-"), staat in een pdf vaak op een regelovergang die hierboven
+    // wordt samengevoegd; zonder dat streepje is het citaat nog steeds letterlijk.
+    .replace(/-$/, "");
 }
 
 function htmlNaarTekst(html: string): string {

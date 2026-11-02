@@ -133,6 +133,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Herstelronde 2 klaar (2-11):** samengevoegd, bronscript 5007/5011 ok. Inventaris koopmarkt ronde 1 afgekeurd (5 punten: huidig/aangekondigd beleid, ontbrekende partijvarianten, Volt-fiches, fiscale uitvoeringskosten op nul, kostenzoektocht niet uitgeput). Terugkerend patroon (ook bij woningbouw) vastgelegd als lessen 28-30 in pc-onderzoeker.md. **Loopt** (`2026-11-02-wonen-ronde-3.jsonl`): laatste toetsen (ronde 3) woningbouw-inventaris, verduurzaming en dakloosheid (Codex); herstel inventaris koopmarkt (Harvey).
 
+**Ronde 3 (2-11): alle vijf subthemakaders van Wonen goedgekeurd** en in kader.json/kader.md opgenomen; inventaris woningbouw-aanbod goedgekeurd. Codex had tot 13:14 geen tegoed; besluit eigenaar: werk dat anders naar Codex gaat mag naar een Claude Sonnet-subagent (één tegelijk). **Loopt:** sjabloon, sleutel en spiegel woningbouw (Sonnet-subagent); inventarissen verduurzaming (WON-1501+) en dakloosheid (WON-1601+) en herstel inventaris koopmarkt (Harvey, `2026-11-02-wonen-inventarissen.jsonl`). Daarna voor woningbouw: blinde repo vullen, drie runs + spiegel (Harvey).
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

@@ -1,9 +1,9 @@
 {
   "thema": "wonen",
   "subthema": "verduurzaming-woningvoorraad",
-  "versie": 2,
-  "status": "afgekeurd",
-  "toelichting": "Versie 2 na dossiertoets ronde 1: herstelde runs (groepseffecten, nullen, D1) en inventaris (H11.52d-e, saldering, kostenbasis).",
+  "versie": 3,
+  "status": "concept",
+  "toelichting": "Versie 3 na dossiertoets ronde 2: sjabloon S13, S36 en S47 op de horizon, D8 en kostenrijen in de runs bijgewerkt.",
   "kostenOnbekend": [
     "m-bbb-fonds",
     "m-cu-huur-d",
@@ -1793,7 +1793,7 @@
       "instrument": {
         "instrument": "Beëindigen van de fiscale saldering van elektriciteit van kleinverbruikers (met name zonnepanelen); de derving loopt tot en met 2026.",
         "doelgroep": "Kleinverbruikers met zonnepanelen.",
-        "omvang": "Derving van 819 miljoen euro in 2026 en 847 miljoen euro in 2025 (een andere bron noemt voor 2025 684 miljoen euro); daarna geen bedrag.",
+        "omvang": "Belastingderving van 819 miljoen euro in 2026 en 847 miljoen euro in 2025 (een andere bron noemt voor 2025 684 miljoen euro). Met deze maatregel vervalt die derving structureel.",
         "looptijd": "Tot en met 2026; daarna beëindigd."
       },
       "herkomst": [
@@ -6917,12 +6917,12 @@
                   }
                 },
                 "aannames": [
-                  "Het miljoenbedrag is het horizonbedrag uit de maatregelkaart, niet een in deze run opnieuw geraamde kasreeks."
+                  "Het miljoenbedrag is het horizonbedrag uit de maatregelkaart: maatschappelijke kosten 0. Het budgettaire effect van -819 miljoen euro per jaar (band -847 tot -684) is het voorkomen van belastingderving, een overdracht, en zit niet in kostenMln."
                 ],
                 "formule2030": "(kostenMln * 1000000) / huishoudens",
                 "formule2035": "(kostenMln * 1000000) / huishoudens"
               },
-              "toelichting": "Euro per huishouden per jaar, gelijk aan het horizonbedrag uit de maatregeldefinitie (gemiddelde van 2030 en 2035) gedeeld door het CBS-aantal particuliere huishoudens. Geen tweede kostenpost: het rekenmodel leest hetzelfde bedrag uit het veld kosten. Belastingen en huurmutaties zitten niet in dit bedrag.",
+              "toelichting": "Euro per huishouden per jaar blijft 0, gelijk aan de maatschappelijke kosten op de horizon (gemiddelde van 2030 en 2035) gedeeld door het CBS-aantal particuliere huishoudens. Het budgettaire effect van -819 miljoen euro per jaar is belastingderving die de maatregel voorkomt. Dat is een overdracht (methodiek 4.4) en telt niet als maatschappelijke kost. Het begrotingseffect staat in de houdbaarheidscheck. Geen tweede kostenpost: het rekenmodel leest hetzelfde bedrag uit het veld kosten.",
               "bronnen": [
                 {
                   "id": "SCR-1-003",
@@ -6944,7 +6944,7 @@
             {
               "groep": "eigenaar-bewoner",
               "score": "-",
-              "toelichting": "Kleinverbruikers met panelen leveren na afloop van de saldering goedkoper terug of plaatsen minder nieuwe panelen. De derving op de begroting is voorbij 2026 en telt op de horizon niet.",
+              "toelichting": "Kleinverbruikers met panelen leveren na afloop van de saldering goedkoper terug of plaatsen minder nieuwe panelen. Het budgettaire effect op de horizon is -819 miljoen euro per jaar, omdat de maatregel die belastingderving voorkomt. Dat is een overdracht en staat in de houdbaarheidscheck.",
               "bronnen": [
                 {
                   "id": "SCR-1-001",
@@ -7032,8 +7032,8 @@
               "toelichting": "Geen nieuw gebod. Een fiscale regeling loopt af."
             },
             "houdbaarheid": {
-              "score": 0,
-              "toelichting": "Begrotingseffect op de horizon onder 30 miljoen euro per jaar. Te klein voor een stap op de houdbaarheidsschaal."
+              "score": 2,
+              "toelichting": "Begrotingseffect op de horizon -819 miljoen euro per jaar (band -847 tot -684). De maatregel voorkomt die belastingderving. Schrappen kost de begroting dat bedrag. De orde ligt boven 500 miljoen euro per jaar, daarom score 2. De derving is een overdracht en staat hier, niet in de maatschappelijke kosten."
             }
           },
           "toetsen": {
@@ -14854,22 +14854,22 @@
               "soort": "afgeleid",
               "aanname": true,
               "2030": {
-                "waarde": 153.04,
-                "laag": 76.52,
-                "hoog": 306.09
+                "waarde": 28.79,
+                "laag": 0.59,
+                "hoog": 144.55
               },
               "2035": {
-                "waarde": 153.04,
-                "laag": 76.52,
-                "hoog": 306.09
+                "waarde": 28.79,
+                "laag": 0.59,
+                "hoog": 144.55
               },
               "richting": "negatief",
               "afleiding": {
                 "variabelen": {
                   "kostenMln": {
-                    "waarde": 1297,
-                    "laag": 648.5,
-                    "hoog": 2594
+                    "waarde": 244,
+                    "laag": 5,
+                    "hoog": 1225
                   },
                   "huishoudens": {
                     "waarde": 8474674,
@@ -15006,7 +15006,7 @@
             {
               "uitkomstdoel": "D1",
               "score": 1,
-              "toelichting": "De private meerkosten staan al in de maatschappelijke kosten en tellen hier niet nog eens (H11.6). D1 beperkt zich tot de lagere gasrekening, het deel dat in die kosten niet is afgetrokken. KEV: variabele gasprijs 1,39 euro per m3 in 2030. Geen volledige eurodoorrekening. Dit is het euro-effect naast het binaire warmte-aandeel, niet de directe megaton."
+              "toelichting": "De private meerkosten en de gasbesparing zitten netto in de maatschappelijke kosten van 244 miljoen euro per jaar en tellen hier niet nog eens als eurobedrag (H11.6). D1 houdt de lagere gasrekening als verdelingseffect naast het binaire warmte-aandeel. KEV: variabele gasprijs 1,39 euro per m3 in 2030. Geen volledige eurodoorrekening. Dit is het euro-effect naast het binaire warmte-aandeel, niet de directe megaton."
             }
           ],
           "checks": {
@@ -18030,7 +18030,7 @@
                 "formule2030": "-(woningen * m3 * kgPerM3) / 1000000000",
                 "formule2035": "-(woningen * m3 * kgPerM3) / 1000000000"
               },
-              "toelichting": "1,5 miljoen slecht geïsoleerde woningen tot 2030. De voorraad staat er in 2030 en blijft in 2035, ook als de aanpak dan stopt. 1,0 miljoen is de onderkant als het volume niet gehaald wordt. 350 m3 is een aanname. De maatschappelijke kosten in de kaart zijn een schatting op 11.000 euro per woning en staan niet nog eens in deze megaton.",
+              "toelichting": "1,5 miljoen slecht geïsoleerde woningen tot 2030. De voorraad staat er in 2030 en blijft in 2035, ook als de aanpak dan stopt. 1,0 miljoen is de onderkant als het volume niet gehaald wordt. 350 m3 is een aanname. De kaart zet de eenmalige investering op 11.000 euro per woning, smeert die uit en trekt de gasbesparing af tot 257 miljoen euro per jaar. Dat eurobedrag staat niet in deze megaton.",
               "bronnen": [
                 {
                   "id": "SCR-1-002",
@@ -18158,22 +18158,22 @@
               "soort": "afgeleid",
               "aanname": true,
               "2030": {
-                "waarde": 241.9,
-                "laag": 120.95,
-                "hoog": 483.79
+                "waarde": 30.33,
+                "laag": 4.72,
+                "hoog": 97.35
               },
               "2035": {
-                "waarde": 241.9,
-                "laag": 120.95,
-                "hoog": 483.79
+                "waarde": 30.33,
+                "laag": 4.72,
+                "hoog": 97.35
               },
               "richting": "negatief",
               "afleiding": {
                 "variabelen": {
                   "kostenMln": {
-                    "waarde": 2050,
-                    "laag": 1025,
-                    "hoog": 4100
+                    "waarde": 257,
+                    "laag": 40,
+                    "hoog": 825
                   },
                   "huishoudens": {
                     "waarde": 8474674,
@@ -26737,7 +26737,7 @@
                   }
                 },
                 "aannames": [
-                  "Het miljoenbedrag is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, H11.53). Geen nieuwe kostenraming. Deling door het aantal particuliere huishoudens geeft euro per huishouden per jaar. Het mechanisme van een horizonkost ontbreekt: het sjabloon zet 2030 en 2035 op 0, als overdracht, als afloop voor de horizon, of als tabelgetal."
+                  "Het miljoenbedrag is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, H11.53). Geen nieuwe kostenraming. Deling door het aantal particuliere huishoudens geeft euro per huishouden per jaar. Maatschappelijke kosten blijven 0: de belastingderving is een overdracht en telt niet (methodiek 4.4), en in 2030 is er geen lopende uitvoering meer. Het budgettaire saldo is -819 miljoen euro per jaar (band -847 tot -684): de maatregel voorkomt die derving ook in 2030 en 2035. Dat saldo staat niet in deze kostenrij. Schrappen kost de begroting dat bedrag. Het begrotingseffect staat in de houdbaarheidscheck."
                 ],
                 "formule2030": "miljoen * 1000000 / huishoudens",
                 "formule2035": "miljoen * 1000000 / huishoudens"
@@ -26818,8 +26818,8 @@
               "toelichting": "Gebod of verbod verlaagt de score. Een subsidie is vrijwillig en staat op 0. Schrappen van een plicht verhoogt de score."
             },
             "houdbaarheid": {
-              "score": 0,
-              "toelichting": "Begrotingsbedragen lopen via de twee standaarddekkingen en vergroten de staatsschuld dus niet. Private investeringen zijn geen staatsschuld. Klimaateffect voor later staat bij de klimaatcheck en bij uitstoot-huishoudens."
+              "score": 1,
+              "toelichting": "Het budgettaire saldo op de horizon is -819 miljoen euro per jaar (band -847 tot -684). Negatief is een besparing: de maatregel voorkomt de belastingderving ook in 2030 en 2035. Dat verkleint het tekort en de lasten voor latere generaties. Het bedrag is een overdracht, geen maatschappelijke kost, en telt niet in maatschappelijke-kosten. Er is geen dekking nodig. Score 1: het saldo is materieel, maar verandert de staatsschuld niet van orde van grootte. Klimaateffect voor later staat bij de klimaatcheck."
             }
           },
           "toetsen": {
@@ -35742,14 +35742,14 @@
             },
             {
               "2030": {
-                "waarde": 153.0442350938809,
-                "laag": 153.0442350938809,
-                "hoog": 153.0442350938809
+                "waarde": 28.79166797448492,
+                "laag": 28.79166797448492,
+                "hoog": 28.79166797448492
               },
               "2035": {
-                "waarde": 153.0442350938809,
-                "laag": 153.0442350938809,
-                "hoog": 153.0442350938809
+                "waarde": 28.79166797448492,
+                "laag": 28.79166797448492,
+                "hoog": 28.79166797448492
               },
               "subdoel": "maatschappelijke-kosten",
               "basis": "zonder-deze-maatregel",
@@ -35758,9 +35758,9 @@
               "afleiding": {
                 "variabelen": {
                   "miljoen": {
-                    "waarde": 1297,
-                    "laag": 1297,
-                    "hoog": 1297
+                    "waarde": 244,
+                    "laag": 244,
+                    "hoog": 244
                   },
                   "huishoudens": {
                     "waarde": 8474674,
@@ -35774,7 +35774,7 @@
                   }
                 },
                 "aannames": [
-                  "Het miljoenbedrag is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, H11.53). Geen nieuwe kostenraming. Deling door het aantal particuliere huishoudens geeft euro per huishouden per jaar."
+                  "Het miljoenbedrag is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, H11.53): 244 miljoen euro per jaar. Dat is private investering min gasbesparing, plus publieke uitvoering. Geen nieuwe kostenraming. De band in het sjabloon loopt van 5 tot 1225 miljoen euro per jaar. Deze rij gebruikt het midden, net als de andere kostenrijen. Deling door het aantal particuliere huishoudens geeft euro per huishouden per jaar."
                 ],
                 "formule2030": "miljoen * 1000000 / huishoudens",
                 "formule2035": "miljoen * 1000000 / huishoudens"
@@ -39330,14 +39330,14 @@
             },
             {
               "2030": {
-                "waarde": 241.8972104413692,
-                "laag": 241.8972104413692,
-                "hoog": 241.8972104413692
+                "waarde": 30.32565028460092,
+                "laag": 30.32565028460092,
+                "hoog": 30.32565028460092
               },
               "2035": {
-                "waarde": 241.8972104413692,
-                "laag": 241.8972104413692,
-                "hoog": 241.8972104413692
+                "waarde": 30.32565028460092,
+                "laag": 30.32565028460092,
+                "hoog": 30.32565028460092
               },
               "subdoel": "maatschappelijke-kosten",
               "basis": "zonder-deze-maatregel",
@@ -39346,9 +39346,9 @@
               "afleiding": {
                 "variabelen": {
                   "miljoen": {
-                    "waarde": 2050,
-                    "laag": 2050,
-                    "hoog": 2050
+                    "waarde": 257,
+                    "laag": 257,
+                    "hoog": 257
                   },
                   "huishoudens": {
                     "waarde": 8474674,
@@ -39362,7 +39362,7 @@
                   }
                 },
                 "aannames": [
-                  "Het miljoenbedrag is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, H11.53). Geen nieuwe kostenraming. Deling door het aantal particuliere huishoudens geeft euro per huishouden per jaar."
+                  "Het miljoenbedrag is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, H11.53): 257 miljoen euro per jaar. De eenmalige investering (11.000 euro per woning, 1,5 miljoen woningen) is uitgesmeerd over 20 gebruiksjaren en de besparing op de gasrekening is afgetrokken. Dat jaarbedrag geldt in 2030 en in 2035. Geen nieuwe kostenraming. De band in het sjabloon loopt van 40 tot 825 miljoen euro per jaar. Deze rij gebruikt het midden, net als de andere kostenrijen. Deling door het aantal particuliere huishoudens geeft euro per huishouden per jaar."
                 ],
                 "formule2030": "miljoen * 1000000 / huishoudens",
                 "formule2035": "miljoen * 1000000 / huishoudens"
@@ -47525,7 +47525,7 @@
                 "formule2030": "mln30 * 1000000 / huishoudens",
                 "formule2035": "mln35 * 1000000 / huishoudens"
               },
-              "toelichting": "Zelfde horizonbedrag als het sjabloon, in euro per huishouden per jaar. Noemer 8.474.674 particuliere huishoudens op 1 januari 2026. Positief is meer maatschappelijke kosten. Het rekenmodel berekent dit subdoel uit het kostenveld; dit effect herhaalt dat bedrag in de eenheid van de indicator.",
+              "toelichting": "Maatschappelijke kosten op de horizon blijven 0 euro per huishouden per jaar: de belastingderving is een overdracht en telt niet als maatschappelijke kosten. Het budgettaire effect is -819 miljoen euro per jaar (band -847 tot -684) en staat in de houdbaarheidscheck, niet in dit subdoel. Noemer 8.474.674 particuliere huishoudens op 1 januari 2026. Positief is meer maatschappelijke kosten. Het rekenmodel berekent dit subdoel uit het kostenveld; dit effect herhaalt dat bedrag in de eenheid van de indicator.",
               "bronnen": [
                 {
                   "id": "SCR-3-006",
@@ -47541,43 +47541,43 @@
             {
               "groep": "eigenaar-bewoner",
               "score": "-",
-              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon is er geen budgettair bedrag meer. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
+              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon verbetert de begroting met 819 miljoen euro per jaar (band 684 tot 847), omdat de maatregel de belastingderving voorkomt. Dat is een overdracht, geen maatschappelijke kosten. Het budgettaire beslag is negatief, dus de standaarddekking geldt niet. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
               "bronnen": []
             },
             {
               "groep": "huur-met-huurtoeslag",
               "score": "0",
-              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon is er geen budgettair bedrag meer. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
+              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon verbetert de begroting met 819 miljoen euro per jaar (band 684 tot 847), omdat de maatregel de belastingderving voorkomt. Dat is een overdracht, geen maatschappelijke kosten. Het budgettaire beslag is negatief, dus de standaarddekking geldt niet. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
               "bronnen": []
             },
             {
               "groep": "huur-zonder-huurtoeslag",
               "score": "0",
-              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon is er geen budgettair bedrag meer. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
+              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon verbetert de begroting met 819 miljoen euro per jaar (band 684 tot 847), omdat de maatregel de belastingderving voorkomt. Dat is een overdracht, geen maatschappelijke kosten. Het budgettaire beslag is negatief, dus de standaarddekking geldt niet. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
               "bronnen": []
             },
             {
               "groep": "institutioneel",
               "score": "0",
-              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon is er geen budgettair bedrag meer. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
+              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon verbetert de begroting met 819 miljoen euro per jaar (band 684 tot 847), omdat de maatregel de belastingderving voorkomt. Dat is een overdracht, geen maatschappelijke kosten. Het budgettaire beslag is negatief, dus de standaarddekking geldt niet. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
               "bronnen": []
             },
             {
               "groep": "dak-en-thuisloos",
               "score": "0",
-              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon is er geen budgettair bedrag meer. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
+              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon verbetert de begroting met 819 miljoen euro per jaar (band 684 tot 847), omdat de maatregel de belastingderving voorkomt. Dat is een overdracht, geen maatschappelijke kosten. Het budgettaire beslag is negatief, dus de standaarddekking geldt niet. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
               "bronnen": []
             },
             {
               "groep": "overig-particulier",
               "score": "0",
-              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon is er geen budgettair bedrag meer. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
+              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon verbetert de begroting met 819 miljoen euro per jaar (band 684 tot 847), omdat de maatregel de belastingderving voorkomt. Dat is een overdracht, geen maatschappelijke kosten. Het budgettaire beslag is negatief, dus de standaarddekking geldt niet. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
               "bronnen": []
             },
             {
               "groep": "particuliere-verhuurders",
               "score": "0",
-              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon is er geen budgettair bedrag meer. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
+              "toelichting": "Kleinverbruikers met panelen verliezen de saldering. Op de horizon verbetert de begroting met 819 miljoen euro per jaar (band 684 tot 847), omdat de maatregel de belastingderving voorkomt. Dat is een overdracht, geen maatschappelijke kosten. Het budgettaire beslag is negatief, dus de standaarddekking geldt niet. Standaarddekking, als het budgettair beslag positief is en er geen eigen dekking is: lastenverzwaring naar draagkracht. De andere standaarddekking is een generieke uitgavenverlaging. Die raakt lage inkomens zwaarder dan deze score. Dak- en thuisloze mensen en bewoners van instellingen hebben geen eigen woning in deze maatregel en blijven op 0.",
               "bronnen": []
             }
           ],
@@ -47617,8 +47617,8 @@
               "toelichting": "Einde van een fiscale verrekening, geen nieuw gebod voor de woning."
             },
             "houdbaarheid": {
-              "score": 0,
-              "toelichting": "Op de horizon is het budgettaire effect 0. De derving hoort bij 2026. Inkomenseffect inclusief standaarddekking via lastenverzwaring naar draagkracht. Uitgavenverlaging als alternatief drukt zwaarder op laag en midden."
+              "score": 2,
+              "toelichting": "Budgettair effect op de horizon is -819 miljoen euro per jaar (band -847 tot -684). De maatregel voorkomt die belastingderving; schrappen kost de begroting dat bedrag. In deze run krijgt 500 miljoen euro structureel beslag score -2. Een begrotingsverbetering van 819 miljoen euro per jaar krijgt daarom score 2. De derving is een overdracht en telt niet als maatschappelijke kosten. Er is geen positief beslag, dus geen standaarddekking."
             }
           },
           "toetsen": {
@@ -56897,14 +56897,14 @@
             },
             {
               "2030": {
-                "waarde": 153.0442,
-                "laag": 76.5221,
-                "hoog": 306.0885
+                "waarde": 28.7917,
+                "laag": 0.59,
+                "hoog": 144.5483
               },
               "2035": {
-                "waarde": 153.0442,
-                "laag": 76.5221,
-                "hoog": 306.0885
+                "waarde": 28.7917,
+                "laag": 0.59,
+                "hoog": 144.5483
               },
               "subdoel": "maatschappelijke-kosten",
               "basis": "zonder-deze-maatregel",
@@ -56913,9 +56913,9 @@
               "afleiding": {
                 "variabelen": {
                   "mln30": {
-                    "waarde": 1297,
-                    "laag": 648.5,
-                    "hoog": 2594,
+                    "waarde": 244,
+                    "laag": 5,
+                    "hoog": 1225,
                     "bron": {
                       "id": "SCR-3-006",
                       "citaat": "8474674",
@@ -56923,9 +56923,9 @@
                     }
                   },
                   "mln35": {
-                    "waarde": 1297,
-                    "laag": 648.5,
-                    "hoog": 2594,
+                    "waarde": 244,
+                    "laag": 5,
+                    "hoog": 1225,
                     "bron": {
                       "id": "SCR-3-006",
                       "citaat": "8474674",
@@ -56947,7 +56947,7 @@
                 "formule2030": "mln30 * 1000000 / huishoudens",
                 "formule2035": "mln35 * 1000000 / huishoudens"
               },
-              "toelichting": "Zelfde horizonbedrag als het sjabloon, in euro per huishouden per jaar. Noemer 8.474.674 particuliere huishoudens op 1 januari 2026. Positief is meer maatschappelijke kosten. Het rekenmodel berekent dit subdoel uit het kostenveld; dit effect herhaalt dat bedrag in de eenheid van de indicator.",
+              "toelichting": "Horizonbedrag uit het sjabloon: 244 miljoen euro per jaar (band 5 tot 1.225 miljoen), investering min gasbesparing, omgerekend naar euro per huishouden per jaar. Hetzelfde bedrag in 2030 en 2035. Noemer 8.474.674 particuliere huishoudens op 1 januari 2026. Positief is meer maatschappelijke kosten. Het rekenmodel berekent dit subdoel uit het kostenveld; dit effect herhaalt dat bedrag in de eenheid van de indicator.",
               "bronnen": [
                 {
                   "id": "SCR-3-006",
@@ -57043,7 +57043,7 @@
             {
               "uitkomstdoel": "D1",
               "score": 0,
-              "toelichting": "De private meerkosten van de norm staan al in de maatschappelijke kosten van deze maatregel en tellen hier niet nog eens. Wat overblijft is de lagere gasrekening voor wie de woning al warm hield. Die besparing in euro is niet van de kosten afgetrokken en niet apart gemeten. Het effect op warm kunnen wonen staat op warm-wonen-lage-inkomens. Zonder gemeten restbedrag is de extra D1-score 0."
+              "toelichting": "De private meerkosten van de norm staan al in de maatschappelijke kosten van deze maatregel en tellen hier niet nog eens. De besparing op de gasrekening is in die kosten al afgetrokken (horizon 244 miljoen euro per jaar). Die besparing telt hier niet nog eens. Het effect op warm kunnen wonen staat op warm-wonen-lage-inkomens. De extra D1-score blijft 0."
             }
           ],
           "checks": {
@@ -60813,14 +60813,14 @@
             },
             {
               "2030": {
-                "waarde": 241.8972,
-                "laag": 120.9486,
-                "hoog": 483.7944
+                "waarde": 30.3257,
+                "laag": 4.7199,
+                "hoog": 97.3489
               },
               "2035": {
-                "waarde": 241.8972,
-                "laag": 120.9486,
-                "hoog": 483.7944
+                "waarde": 30.3257,
+                "laag": 4.7199,
+                "hoog": 97.3489
               },
               "subdoel": "maatschappelijke-kosten",
               "basis": "zonder-deze-maatregel",
@@ -60829,9 +60829,9 @@
               "afleiding": {
                 "variabelen": {
                   "mln30": {
-                    "waarde": 2050,
-                    "laag": 1025,
-                    "hoog": 4100,
+                    "waarde": 257,
+                    "laag": 40,
+                    "hoog": 825,
                     "bron": {
                       "id": "SCR-3-006",
                       "citaat": "8474674",
@@ -60839,9 +60839,9 @@
                     }
                   },
                   "mln35": {
-                    "waarde": 2050,
-                    "laag": 1025,
-                    "hoog": 4100,
+                    "waarde": 257,
+                    "laag": 40,
+                    "hoog": 825,
                     "bron": {
                       "id": "SCR-3-006",
                       "citaat": "8474674",
@@ -60863,7 +60863,7 @@
                 "formule2030": "mln30 * 1000000 / huishoudens",
                 "formule2035": "mln35 * 1000000 / huishoudens"
               },
-              "toelichting": "Zelfde horizonbedrag als het sjabloon, in euro per huishouden per jaar. Noemer 8.474.674 particuliere huishoudens op 1 januari 2026. Positief is meer maatschappelijke kosten. Het rekenmodel berekent dit subdoel uit het kostenveld; dit effect herhaalt dat bedrag in de eenheid van de indicator.",
+              "toelichting": "Horizonbedrag uit het sjabloon: 257 miljoen euro per jaar (band 40 tot 825 miljoen), investering min gasbesparing, omgerekend naar euro per huishouden per jaar. Dat jaarbedrag geldt in 2030 en in 2035. Noemer 8.474.674 particuliere huishoudens op 1 januari 2026. Positief is meer maatschappelijke kosten. Het rekenmodel berekent dit subdoel uit het kostenveld; dit effect herhaalt dat bedrag in de eenheid van de indicator.",
               "bronnen": [
                 {
                   "id": "SCR-3-006",
@@ -67362,6 +67362,55 @@
                   "vindplaats": "KEV 2026, paragraaf 4.3"
                 }
               ]
+            },
+            {
+              "2030": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "2035": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "subdoel": "maatschappelijke-kosten",
+              "basis": "zonder-deze-maatregel",
+              "soort": "afgeleid",
+              "aanname": true,
+              "richting": "positief",
+              "afleiding": {
+                "variabelen": {
+                  "kostenMln": {
+                    "waarde": 0,
+                    "laag": 0,
+                    "hoog": 0
+                  },
+                  "huishoudens": {
+                    "waarde": 8474674,
+                    "laag": 8474674,
+                    "hoog": 8474674,
+                    "bron": {
+                      "id": "SCR-S-006",
+                      "citaat": "8474674",
+                      "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                    }
+                  }
+                },
+                "aannames": [
+                  "kostenMln is 0 omdat de belastingderving een overdracht is. Dat volgt uit de maatregelkaart en methodiek 4.4, niet uit een bron die een nuleffect meet. Het budget van -819 miljoen euro per jaar staat niet in dit subdoel."
+                ],
+                "formule2030": "(kostenMln * 1000000) / huishoudens",
+                "formule2035": "(kostenMln * 1000000) / huishoudens"
+              },
+              "toelichting": "Euro per huishouden per jaar. Maatschappelijke kosten op de horizon zijn 0. De derving van 819 miljoen euro per jaar is een belastingoverdracht en telt niet als kosten. Dat budgettaire effect staat in de houdbaarheidscheck. Noemer is het CBS-aantal particuliere huishoudens. Het rekenmodel leest hetzelfde bedrag uit het veld kosten.",
+              "bronnen": [
+                {
+                  "id": "SCR-S-006",
+                  "citaat": "8474674",
+                  "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                }
+              ]
             }
           ],
           "overlapMet": [],
@@ -67473,8 +67522,8 @@
               "toelichting": "Geen nieuw gebod. Een fiscale regeling loopt af."
             },
             "houdbaarheid": {
-              "score": 0,
-              "toelichting": "Geen derving meer na 2026."
+              "score": 2,
+              "toelichting": "Begrotingsverlichting van 819 miljoen euro per jaar op de horizon (band -847 tot -684). De maatregel voorkomt die belastingderving. Schrappen kost de begroting dat bedrag. De derving is een overdracht en telt niet als maatschappelijke kosten. Score 2, omdat het bedrag groot en bekend is. Ook de kleinste verlichting in de band blijft groot."
             }
           },
           "toetsen": {
@@ -73126,6 +73175,55 @@
                   "vindplaats": "KEV 2026, paragraaf 4.3"
                 }
               ]
+            },
+            {
+              "2030": {
+                "waarde": 28.79,
+                "laag": 0.59,
+                "hoog": 144.55
+              },
+              "2035": {
+                "waarde": 28.79,
+                "laag": 0.59,
+                "hoog": 144.55
+              },
+              "subdoel": "maatschappelijke-kosten",
+              "basis": "zonder-deze-maatregel",
+              "soort": "afgeleid",
+              "aanname": true,
+              "richting": "negatief",
+              "afleiding": {
+                "variabelen": {
+                  "kostenMln": {
+                    "waarde": 244,
+                    "laag": 5,
+                    "hoog": 1225
+                  },
+                  "huishoudens": {
+                    "waarde": 8474674,
+                    "laag": 8474674,
+                    "hoog": 8474674,
+                    "bron": {
+                      "id": "SCR-S-006",
+                      "citaat": "8474674",
+                      "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                    }
+                  }
+                },
+                "aannames": [
+                  "kostenMln 244 is het horizonbedrag uit de maatregelkaart: private investering min gasbesparing, plus publieke uitvoering. De band 5 tot 1225 is de band uit die kaart, geen kaspad. Geen nieuwe raming in deze run."
+                ],
+                "formule2030": "(kostenMln * 1000000) / huishoudens",
+                "formule2035": "(kostenMln * 1000000) / huishoudens"
+              },
+              "toelichting": "Euro per huishouden per jaar, gelijk aan 244 miljoen euro maatschappelijke kosten op de horizon gedeeld door het CBS-aantal particuliere huishoudens. De gasbesparing is al afgetrokken. Schatting uit de maatregelkaart. Het rekenmodel leest hetzelfde bedrag uit het veld kosten. De uitstootafleiding gebruikt dit eurobedrag niet.",
+              "bronnen": [
+                {
+                  "id": "SCR-S-006",
+                  "citaat": "8474674",
+                  "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                }
+              ]
             }
           ],
           "overlapMet": [
@@ -73287,8 +73385,8 @@
           "neveneffecten": [
             {
               "uitkomstdoel": "D1",
-              "score": 1,
-              "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De private meerkosten van de norm staan in die kosten en komen hier niet nog eens terug. De energiebesparing in euro is daar niet afgetrokken. Wat overblijft is die rekening van midden en hoge inkomens. Die zit niet in de SILC-vraag, die alleen personen onder 60 procent van de mediaan en alleen het wel of niet warm kunnen houden meet."
+              "score": 0,
+              "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De netto kosten zijn 244 miljoen euro per jaar: private investering min de besparing op de gasrekening, plus de publieke uitvoering. Die besparing zit al in het kostensubdoel en komt hier niet nog eens terug. Er blijft geen apart koopkrachtdeel over. De SILC-vraag staat op warm-wonen-lage-inkomens."
             }
           ],
           "checks": {
@@ -75481,6 +75579,55 @@
                   "vindplaats": "CLO, dezelfde alinea"
                 }
               ]
+            },
+            {
+              "2030": {
+                "waarde": 30.33,
+                "laag": 4.72,
+                "hoog": 97.35
+              },
+              "2035": {
+                "waarde": 30.33,
+                "laag": 4.72,
+                "hoog": 97.35
+              },
+              "subdoel": "maatschappelijke-kosten",
+              "basis": "zonder-deze-maatregel",
+              "soort": "afgeleid",
+              "aanname": true,
+              "richting": "negatief",
+              "afleiding": {
+                "variabelen": {
+                  "kostenMln": {
+                    "waarde": 257,
+                    "laag": 40,
+                    "hoog": 825
+                  },
+                  "huishoudens": {
+                    "waarde": 8474674,
+                    "laag": 8474674,
+                    "hoog": 8474674,
+                    "bron": {
+                      "id": "SCR-S-006",
+                      "citaat": "8474674",
+                      "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                    }
+                  }
+                },
+                "aannames": [
+                  "kostenMln 257 is het horizonbedrag uit de maatregelkaart: investering in isolatie min gasbesparing. De band 40 tot 825 is de band uit die kaart, geen kaspad. Het volume van 1,5 miljoen woningen in de uitstootafleiding is hetzelfde volume als in die kaart. Geen nieuwe raming in deze run."
+                ],
+                "formule2030": "(kostenMln * 1000000) / huishoudens",
+                "formule2035": "(kostenMln * 1000000) / huishoudens"
+              },
+              "toelichting": "Euro per huishouden per jaar, gelijk aan 257 miljoen euro maatschappelijke kosten op de horizon gedeeld door het CBS-aantal particuliere huishoudens. De gasbesparing is al afgetrokken. Schatting uit de maatregelkaart. Het rekenmodel leest hetzelfde bedrag uit het veld kosten. De uitstootafleiding gebruikt het woningvolume, niet dit eurobedrag.",
+              "bronnen": [
+                {
+                  "id": "SCR-S-006",
+                  "citaat": "8474674",
+                  "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                }
+              ]
             }
           ],
           "overlapMet": [
@@ -75668,8 +75815,8 @@
           "neveneffecten": [
             {
               "uitkomstdoel": "D1",
-              "score": 1,
-              "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De investering in isolatie staat in die kosten en komt hier niet nog eens terug. De energiebesparing in euro is daar niet afgetrokken. Wat overblijft is die rekening van midden en hoge inkomens. Die zit niet in de SILC-vraag, die alleen personen onder 60 procent van de mediaan en alleen het wel of niet warm kunnen houden meet."
+              "score": 0,
+              "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De netto kosten zijn 257 miljoen euro per jaar: investering in isolatie min de besparing op de gasrekening. Die besparing zit al in het kostensubdoel en komt hier niet nog eens terug. Er blijft geen apart koopkrachtdeel over. De SILC-vraag staat op warm-wonen-lage-inkomens."
             },
             {
               "uitkomstdoel": "D2",

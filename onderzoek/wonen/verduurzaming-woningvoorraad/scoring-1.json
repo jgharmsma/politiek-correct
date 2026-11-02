@@ -4637,12 +4637,12 @@
               }
             },
             "aannames": [
-              "Het miljoenbedrag is het horizonbedrag uit de maatregelkaart, niet een in deze run opnieuw geraamde kasreeks."
+              "Het miljoenbedrag is het horizonbedrag uit de maatregelkaart: maatschappelijke kosten 0. Het budgettaire effect van -819 miljoen euro per jaar (band -847 tot -684) is het voorkomen van belastingderving, een overdracht, en zit niet in kostenMln."
             ],
             "formule2030": "(kostenMln * 1000000) / huishoudens",
             "formule2035": "(kostenMln * 1000000) / huishoudens"
           },
-          "toelichting": "Euro per huishouden per jaar, gelijk aan het horizonbedrag uit de maatregeldefinitie (gemiddelde van 2030 en 2035) gedeeld door het CBS-aantal particuliere huishoudens. Geen tweede kostenpost: het rekenmodel leest hetzelfde bedrag uit het veld kosten. Belastingen en huurmutaties zitten niet in dit bedrag.",
+          "toelichting": "Euro per huishouden per jaar blijft 0, gelijk aan de maatschappelijke kosten op de horizon (gemiddelde van 2030 en 2035) gedeeld door het CBS-aantal particuliere huishoudens. Het budgettaire effect van -819 miljoen euro per jaar is belastingderving die de maatregel voorkomt. Dat is een overdracht (methodiek 4.4) en telt niet als maatschappelijke kost. Het begrotingseffect staat in de houdbaarheidscheck. Geen tweede kostenpost: het rekenmodel leest hetzelfde bedrag uit het veld kosten.",
           "bronnen": [
             {
               "id": "SCR-1-003",
@@ -4664,7 +4664,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Kleinverbruikers met panelen leveren na afloop van de saldering goedkoper terug of plaatsen minder nieuwe panelen. De derving op de begroting is voorbij 2026 en telt op de horizon niet.",
+          "toelichting": "Kleinverbruikers met panelen leveren na afloop van de saldering goedkoper terug of plaatsen minder nieuwe panelen. Het budgettaire effect op de horizon is -819 miljoen euro per jaar, omdat de maatregel die belastingderving voorkomt. Dat is een overdracht en staat in de houdbaarheidscheck.",
           "bronnen": [
             {
               "id": "SCR-1-001",
@@ -4752,8 +4752,8 @@
           "toelichting": "Geen nieuw gebod. Een fiscale regeling loopt af."
         },
         "houdbaarheid": {
-          "score": 0,
-          "toelichting": "Begrotingseffect op de horizon onder 30 miljoen euro per jaar. Te klein voor een stap op de houdbaarheidsschaal."
+          "score": 2,
+          "toelichting": "Begrotingseffect op de horizon -819 miljoen euro per jaar (band -847 tot -684). De maatregel voorkomt die belastingderving. Schrappen kost de begroting dat bedrag. De orde ligt boven 500 miljoen euro per jaar, daarom score 2. De derving is een overdracht en staat hier, niet in de maatschappelijke kosten."
         }
       },
       "toetsen": {
@@ -12574,22 +12574,22 @@
           "soort": "afgeleid",
           "aanname": true,
           "2030": {
-            "waarde": 153.04,
-            "laag": 76.52,
-            "hoog": 306.09
+            "waarde": 28.79,
+            "laag": 0.59,
+            "hoog": 144.55
           },
           "2035": {
-            "waarde": 153.04,
-            "laag": 76.52,
-            "hoog": 306.09
+            "waarde": 28.79,
+            "laag": 0.59,
+            "hoog": 144.55
           },
           "richting": "negatief",
           "afleiding": {
             "variabelen": {
               "kostenMln": {
-                "waarde": 1297,
-                "laag": 648.5,
-                "hoog": 2594
+                "waarde": 244,
+                "laag": 5,
+                "hoog": 1225
               },
               "huishoudens": {
                 "waarde": 8474674,
@@ -12728,7 +12728,7 @@
         {
           "uitkomstdoel": "D1",
           "score": 1,
-          "toelichting": "De private meerkosten staan al in de maatschappelijke kosten en tellen hier niet nog eens (H11.6). D1 beperkt zich tot de lagere gasrekening, het deel dat in die kosten niet is afgetrokken. KEV: variabele gasprijs 1,39 euro per m3 in 2030. Geen volledige eurodoorrekening. Dit is het euro-effect naast het binaire warmte-aandeel, niet de directe megaton."
+          "toelichting": "De private meerkosten en de gasbesparing zitten netto in de maatschappelijke kosten van 244 miljoen euro per jaar en tellen hier niet nog eens als eurobedrag (H11.6). D1 houdt de lagere gasrekening als verdelingseffect naast het binaire warmte-aandeel. KEV: variabele gasprijs 1,39 euro per m3 in 2030. Geen volledige eurodoorrekening. Dit is het euro-effect naast het binaire warmte-aandeel, niet de directe megaton."
         }
       ],
       "checks": {
@@ -16097,7 +16097,7 @@
             "formule2030": "-(woningen * m3 * kgPerM3) / 1000000000",
             "formule2035": "-(woningen * m3 * kgPerM3) / 1000000000"
           },
-          "toelichting": "1,5 miljoen slecht geïsoleerde woningen tot 2030. De voorraad staat er in 2030 en blijft in 2035, ook als de aanpak dan stopt. 1,0 miljoen is de onderkant als het volume niet gehaald wordt. 350 m3 is een aanname. De maatschappelijke kosten in de kaart zijn een schatting op 11.000 euro per woning en staan niet nog eens in deze megaton.",
+          "toelichting": "1,5 miljoen slecht geïsoleerde woningen tot 2030. De voorraad staat er in 2030 en blijft in 2035, ook als de aanpak dan stopt. 1,0 miljoen is de onderkant als het volume niet gehaald wordt. 350 m3 is een aanname. De kaart zet de eenmalige investering op 11.000 euro per woning, smeert die uit en trekt de gasbesparing af tot 257 miljoen euro per jaar. Dat eurobedrag staat niet in deze megaton.",
           "bronnen": [
             {
               "id": "SCR-1-002",
@@ -16225,22 +16225,22 @@
           "soort": "afgeleid",
           "aanname": true,
           "2030": {
-            "waarde": 241.9,
-            "laag": 120.95,
-            "hoog": 483.79
+            "waarde": 30.33,
+            "laag": 4.72,
+            "hoog": 97.35
           },
           "2035": {
-            "waarde": 241.9,
-            "laag": 120.95,
-            "hoog": 483.79
+            "waarde": 30.33,
+            "laag": 4.72,
+            "hoog": 97.35
           },
           "richting": "negatief",
           "afleiding": {
             "variabelen": {
               "kostenMln": {
-                "waarde": 2050,
-                "laag": 1025,
-                "hoog": 4100
+                "waarde": 257,
+                "laag": 40,
+                "hoog": 825
               },
               "huishoudens": {
                 "waarde": 8474674,

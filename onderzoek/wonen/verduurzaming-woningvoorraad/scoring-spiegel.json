@@ -3241,6 +3241,55 @@
               "vindplaats": "KEV 2026, paragraaf 4.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "maatschappelijke-kosten",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "aanname": true,
+          "richting": "positief",
+          "afleiding": {
+            "variabelen": {
+              "kostenMln": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "huishoudens": {
+                "waarde": 8474674,
+                "laag": 8474674,
+                "hoog": 8474674,
+                "bron": {
+                  "id": "SCR-S-006",
+                  "citaat": "8474674",
+                  "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                }
+              }
+            },
+            "aannames": [
+              "kostenMln is 0 omdat de belastingderving een overdracht is. Dat volgt uit de maatregelkaart en methodiek 4.4, niet uit een bron die een nuleffect meet. Het budget van -819 miljoen euro per jaar staat niet in dit subdoel."
+            ],
+            "formule2030": "(kostenMln * 1000000) / huishoudens",
+            "formule2035": "(kostenMln * 1000000) / huishoudens"
+          },
+          "toelichting": "Euro per huishouden per jaar. Maatschappelijke kosten op de horizon zijn 0. De derving van 819 miljoen euro per jaar is een belastingoverdracht en telt niet als kosten. Dat budgettaire effect staat in de houdbaarheidscheck. Noemer is het CBS-aantal particuliere huishoudens. Het rekenmodel leest hetzelfde bedrag uit het veld kosten.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "8474674",
+              "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -3352,8 +3401,8 @@
           "toelichting": "Geen nieuw gebod. Een fiscale regeling loopt af."
         },
         "houdbaarheid": {
-          "score": 0,
-          "toelichting": "Geen derving meer na 2026."
+          "score": 2,
+          "toelichting": "Begrotingsverlichting van 819 miljoen euro per jaar op de horizon (band -847 tot -684). De maatregel voorkomt die belastingderving. Schrappen kost de begroting dat bedrag. De derving is een overdracht en telt niet als maatschappelijke kosten. Score 2, omdat het bedrag groot en bekend is. Ook de kleinste verlichting in de band blijft groot."
         }
       },
       "toetsen": {
@@ -9005,6 +9054,55 @@
               "vindplaats": "KEV 2026, paragraaf 4.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 28.79,
+            "laag": 0.59,
+            "hoog": 144.55
+          },
+          "2035": {
+            "waarde": 28.79,
+            "laag": 0.59,
+            "hoog": 144.55
+          },
+          "subdoel": "maatschappelijke-kosten",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "aanname": true,
+          "richting": "negatief",
+          "afleiding": {
+            "variabelen": {
+              "kostenMln": {
+                "waarde": 244,
+                "laag": 5,
+                "hoog": 1225
+              },
+              "huishoudens": {
+                "waarde": 8474674,
+                "laag": 8474674,
+                "hoog": 8474674,
+                "bron": {
+                  "id": "SCR-S-006",
+                  "citaat": "8474674",
+                  "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                }
+              }
+            },
+            "aannames": [
+              "kostenMln 244 is het horizonbedrag uit de maatregelkaart: private investering min gasbesparing, plus publieke uitvoering. De band 5 tot 1225 is de band uit die kaart, geen kaspad. Geen nieuwe raming in deze run."
+            ],
+            "formule2030": "(kostenMln * 1000000) / huishoudens",
+            "formule2035": "(kostenMln * 1000000) / huishoudens"
+          },
+          "toelichting": "Euro per huishouden per jaar, gelijk aan 244 miljoen euro maatschappelijke kosten op de horizon gedeeld door het CBS-aantal particuliere huishoudens. De gasbesparing is al afgetrokken. Schatting uit de maatregelkaart. Het rekenmodel leest hetzelfde bedrag uit het veld kosten. De uitstootafleiding gebruikt dit eurobedrag niet.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "8474674",
+              "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -9168,8 +9266,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D1",
-          "score": 1,
-          "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De private meerkosten van de norm staan in die kosten en komen hier niet nog eens terug. De energiebesparing in euro is daar niet afgetrokken. Wat overblijft is die rekening van midden en hoge inkomens. Die zit niet in de SILC-vraag, die alleen personen onder 60 procent van de mediaan en alleen het wel of niet warm kunnen houden meet."
+          "score": 0,
+          "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De netto kosten zijn 244 miljoen euro per jaar: private investering min de besparing op de gasrekening, plus de publieke uitvoering. Die besparing zit al in het kostensubdoel en komt hier niet nog eens terug. Er blijft geen apart koopkrachtdeel over. De SILC-vraag staat op warm-wonen-lage-inkomens."
         }
       ],
       "checks": {
@@ -11629,6 +11727,55 @@
               "vindplaats": "CLO, dezelfde alinea"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 30.33,
+            "laag": 4.72,
+            "hoog": 97.35
+          },
+          "2035": {
+            "waarde": 30.33,
+            "laag": 4.72,
+            "hoog": 97.35
+          },
+          "subdoel": "maatschappelijke-kosten",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "aanname": true,
+          "richting": "negatief",
+          "afleiding": {
+            "variabelen": {
+              "kostenMln": {
+                "waarde": 257,
+                "laag": 40,
+                "hoog": 825
+              },
+              "huishoudens": {
+                "waarde": 8474674,
+                "laag": 8474674,
+                "hoog": 8474674,
+                "bron": {
+                  "id": "SCR-S-006",
+                  "citaat": "8474674",
+                  "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+                }
+              }
+            },
+            "aannames": [
+              "kostenMln 257 is het horizonbedrag uit de maatregelkaart: investering in isolatie min gasbesparing. De band 40 tot 825 is de band uit die kaart, geen kaspad. Het volume van 1,5 miljoen woningen in de uitstootafleiding is hetzelfde volume als in die kaart. Geen nieuwe raming in deze run."
+            ],
+            "formule2030": "(kostenMln * 1000000) / huishoudens",
+            "formule2035": "(kostenMln * 1000000) / huishoudens"
+          },
+          "toelichting": "Euro per huishouden per jaar, gelijk aan 257 miljoen euro maatschappelijke kosten op de horizon gedeeld door het CBS-aantal particuliere huishoudens. De gasbesparing is al afgetrokken. Schatting uit de maatregelkaart. Het rekenmodel leest hetzelfde bedrag uit het veld kosten. De uitstootafleiding gebruikt het woningvolume, niet dit eurobedrag.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "8474674",
+              "vindplaats": "71486NED, RegioS NL01, LeeftijdReferentiepersoon 10000, 2026JJ00, TotaalParticuliereHuishoudens_1"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -11816,8 +11963,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D1",
-          "score": 1,
-          "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De investering in isolatie staat in die kosten en komt hier niet nog eens terug. De energiebesparing in euro is daar niet afgetrokken. Wat overblijft is die rekening van midden en hoge inkomens. Die zit niet in de SILC-vraag, die alleen personen onder 60 procent van de mediaan en alleen het wel of niet warm kunnen houden meet."
+          "score": 0,
+          "toelichting": "D1 telt alleen wat niet al in de maatschappelijke kosten zit. De netto kosten zijn 257 miljoen euro per jaar: investering in isolatie min de besparing op de gasrekening. Die besparing zit al in het kostensubdoel en komt hier niet nog eens terug. Er blijft geen apart koopkrachtdeel over. De SILC-vraag staat op warm-wonen-lage-inkomens."
         },
         {
           "uitkomstdoel": "D2",

@@ -1164,27 +1164,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -1269,14 +1251,35 @@
           ]
         }
       ],
-      "overlapMet": [],
+      "overlapMet": [
+        {
+          "maatregel": "S07",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S57",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        }
+      ],
       "conflicteertMet": [
-        "S07",
-        "S11",
-        "S23",
-        "S42",
-        "S46",
-        "S57"
+        "S11"
       ],
       "groepseffecten": [
         {
@@ -2615,27 +2618,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -2710,7 +2695,7 @@
             "formule2030": "mln30 * 1000000 / huishoudens",
             "formule2035": "mln35 * 1000000 / huishoudens"
           },
-          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect.",
+          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect. In 2035 is de uitgave nul omdat de looptijd tot en met 2034 loopt: dan ontbreekt het mechanisme van een uitgave.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -2720,12 +2705,24 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S25",
-        "S46",
-        "S53"
+      "overlapMet": [
+        {
+          "maatregel": "S25",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S53",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -3284,64 +3281,29 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen mechanisme naar de krapte van 20- tot 29-jarigen dat in een bron is gekwantificeerd."
+              "Het mechanisme ontbreekt: bij een-op-eenvervanging in dezelfde gemeente verandert het aantal woningen niet. Een herverdeling over buurten is geen verandering van de landelijke Eurostat-indicator voor 20- tot 29-jarigen."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen mechanisme naar de krapte van 20- tot 29-jarigen dat in een bron is gekwantificeerd.",
+          "toelichting": "Het mechanisme ontbreekt: bij een-op-eenvervanging in dezelfde gemeente verandert het aantal woningen niet. Een herverdeling over buurten is geen verandering van de landelijke Eurostat-indicator voor 20- tot 29-jarigen.",
           "bronnen": []
         },
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Een vervangingsplicht kan de route naar de vervangende bouw verlengen. Een jaartal is niet gemeten. Negatief betekent een langere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -3362,10 +3324,14 @@
           "bronnen": []
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S04"
+      "overlapMet": [
+        {
+          "maatregel": "S04",
+          "subdoel": "woningtekort",
+          "factor": 0.5
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -4275,53 +4241,17 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "De vereenvoudiging gaat over verkoopprocedures van bestaande corporatiewoningen, niet over de doorlooptijd van een bouwplan. Een jaareffect daarop is niet gemeten. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -4342,10 +4272,14 @@
           "bronnen": []
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S03"
+      "overlapMet": [
+        {
+          "maatregel": "S03",
+          "subdoel": "woningtekort",
+          "factor": 0.5
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -5376,54 +5310,29 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
-          "bronnen": []
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "CPB schrijft dat een tijdelijke subsidie de bouw naar voren kan halen, maar dat onduidelijk is of de Woningbouwimpuls dat deed. De Rekenkamer schrijft dat die impuls niet tot versnelling heeft geleid. Geen jaareffect. KL-SCR-3-006.",
+          "bronnen": [
+            {
+              "id": "SCR-3-002",
+              "citaat": "WBI zorgde mogelijk wel voor een versnelling van de woningbouw, maar het is onduidelijk of er uiteindelijk",
+              "vindplaats": "Inleiding"
+            },
+            {
+              "id": "SCR-3-004",
+              "citaat": "De Wbi heeft niet tot versnelling van woningbouw geleid.",
+              "vindplaats": "Samenvatting"
+            }
+          ]
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
@@ -5488,14 +5397,34 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S07",
-        "S12",
-        "S41",
-        "S46",
-        "S50"
+      "overlapMet": [
+        {
+          "maatregel": "S07",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S50",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -6572,27 +6501,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -6613,12 +6524,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een lening wijzigt de procedure van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een lening wijzigt de procedure van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -6639,12 +6550,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: een lening voegt geen vergunningstap of gebod toe aan de bouwprocedure."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: een lening voegt geen vergunningstap of gebod toe aan de bouwprocedure.",
           "bronnen": []
         },
         {
@@ -8004,27 +7915,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -8119,17 +8012,45 @@
           "maatregel": "S28",
           "subdoel": "woningtekort",
           "factor": 0.5
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S50",
+          "subdoel": "woningtekort",
+          "factor": 1
         }
       ],
       "conflicteertMet": [
-        "S01",
-        "S05",
-        "S11",
-        "S12",
-        "S23",
-        "S41",
-        "S46",
-        "S50"
+        "S11"
       ],
       "groepseffecten": [
         {
@@ -8357,79 +8278,27 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Het oplossen van uitvoeringsproblemen bij permanente bewoning kan de legalisatie verkorten. Een jaartal is niet gemeten. Positief betekent een kortere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een verbod op permanente bewoning vervalt. Dat verlaagt de handhavingslast. Een eurobedrag per woning ontbreekt. Positief betekent lagere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -9500,27 +9369,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -9541,12 +9392,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een belastingvrijstelling wijzigt de procedure van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een belastingvrijstelling wijzigt de procedure van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -9617,11 +9468,14 @@
           "maatregel": "S06",
           "subdoel": "woningtekort",
           "factor": 0.35
+        },
+        {
+          "maatregel": "S51",
+          "subdoel": "woningtekort",
+          "factor": 1
         }
       ],
-      "conflicteertMet": [
-        "S51"
-      ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -9998,7 +9852,7 @@
             "formule2030": "-(cum30 * 1000000 * add / gap * oplever30 * behoud) * 2.6 / nodig",
             "formule2035": "-(cum35 * 1000000 * add / gap * oplever35 * behoud) * 2.6 / nodig"
           },
-          "toelichting": "De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding: de opbrengst die naar gemeentelijke woningbouw gaat. De prikkel van de heffing staat bij S45. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
           "bronnen": [
             {
               "id": "SCR-3-006",
@@ -10918,27 +10772,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -10965,7 +10801,7 @@
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
           "richting": "negatief",
-          "toelichting": "Gemeenten moeten de bijdrage aanvragen en verantwoorden. Een eurobedrag per woning ontbreekt. KL-SCR-3-002.",
+          "toelichting": "Alleen de aanvraag en verantwoording van de besteding. De regeldruk van de heffing staat bij S45. Een eurobedrag per woning ontbreekt. KL-SCR-3-002.",
           "bronnen": [],
           "klasse": "klein"
         },
@@ -11023,15 +10859,19 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S46"
+      "overlapMet": [
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.5
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Het budgettaire bedrag is klein tegen de bevolking. De standaarddekkingen veranderen de groepsscore niet van teken. De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding aan gemeentelijke woningbouw. De heffing, de lasten voor grondeigenaren en de prikkel van de heffing staan bij S45 en worden hier niet geteld. Geen standaarddekking: de uitgave hoort bij de opbrengst van die heffing. Het bedrag is klein, de groepsscore blijft 0.",
           "bronnen": [
             {
               "id": "SCR-3-002",
@@ -11048,7 +10888,7 @@
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Het budgettaire bedrag is klein tegen de bevolking. De standaarddekkingen veranderen de groepsscore niet van teken. De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding aan gemeentelijke woningbouw. De heffing, de lasten voor grondeigenaren en de prikkel van de heffing staan bij S45 en worden hier niet geteld. Geen standaarddekking: de uitgave hoort bij de opbrengst van die heffing. Het bedrag is klein, de groepsscore blijft 0.",
           "bronnen": [
             {
               "id": "SCR-3-002",
@@ -11065,7 +10905,7 @@
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Het budgettaire bedrag is klein tegen de bevolking. De standaarddekkingen veranderen de groepsscore niet van teken. De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding aan gemeentelijke woningbouw. De heffing, de lasten voor grondeigenaren en de prikkel van de heffing staan bij S45 en worden hier niet geteld. Geen standaarddekking: de uitgave hoort bij de opbrengst van die heffing. Het bedrag is klein, de groepsscore blijft 0.",
           "bronnen": [
             {
               "id": "SCR-3-002",
@@ -11082,7 +10922,7 @@
         {
           "groep": "institutioneel",
           "score": "0",
-          "toelichting": "Het budgettaire bedrag is klein tegen de bevolking. De standaarddekkingen veranderen de groepsscore niet van teken. De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding aan gemeentelijke woningbouw. De heffing, de lasten voor grondeigenaren en de prikkel van de heffing staan bij S45 en worden hier niet geteld. Geen standaarddekking: de uitgave hoort bij de opbrengst van die heffing. Het bedrag is klein, de groepsscore blijft 0.",
           "bronnen": [
             {
               "id": "SCR-3-002",
@@ -11099,7 +10939,7 @@
         {
           "groep": "dak-en-thuisloos",
           "score": "0",
-          "toelichting": "Het budgettaire bedrag is klein tegen de bevolking. De standaarddekkingen veranderen de groepsscore niet van teken. De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding aan gemeentelijke woningbouw. De heffing, de lasten voor grondeigenaren en de prikkel van de heffing staan bij S45 en worden hier niet geteld. Geen standaarddekking: de uitgave hoort bij de opbrengst van die heffing. Het bedrag is klein, de groepsscore blijft 0.",
           "bronnen": [
             {
               "id": "SCR-3-002",
@@ -11116,7 +10956,7 @@
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Het budgettaire bedrag is klein tegen de bevolking. De standaarddekkingen veranderen de groepsscore niet van teken. De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding aan gemeentelijke woningbouw. De heffing, de lasten voor grondeigenaren en de prikkel van de heffing staan bij S45 en worden hier niet geteld. Geen standaarddekking: de uitgave hoort bij de opbrengst van die heffing. Het bedrag is klein, de groepsscore blijft 0.",
           "bronnen": [
             {
               "id": "SCR-3-002",
@@ -11133,7 +10973,7 @@
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Het budgettaire bedrag is klein tegen de bevolking. De standaarddekkingen veranderen de groepsscore niet van teken. De heffingsopbrengst gaat naar gemeentelijke woningbouw. In 2030 is de uitgave nul, in 2037 200 miljoen. 2035 is niet gegeven en daarom een band van 0 tot 200.",
+          "toelichting": "Alleen de besteding aan gemeentelijke woningbouw. De heffing, de lasten voor grondeigenaren en de prikkel van de heffing staan bij S45 en worden hier niet geteld. Geen standaarddekking: de uitgave hoort bij de opbrengst van die heffing. Het bedrag is klein, de groepsscore blijft 0.",
           "bronnen": [
             {
               "id": "SCR-3-002",
@@ -11156,7 +10996,7 @@
       "incidentie": [
         {
           "organisatie": "Rijk en gemeenten",
-          "effect": "De uitgave wordt gedekt via de twee standaarddekkingen. Een deel kan in grondprijzen neerslaan.",
+          "effect": "Besteding aan gemeentelijke woningbouw. Een deel van een subsidie kan in grondprijzen neerslaan. Dat is een effect van de besteding, niet de heffingslast. De heffingslast staat bij S45.",
           "landtBij": [
             "eigenaar-bewoner",
             "particuliere-verhuurders",
@@ -11180,7 +11020,7 @@
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Bij een grote ongedekte uitgave kan de dekking via uitgavenverlaging mensen met weinig buffer raken. De woonwinst is ongelijk verdeeld."
+          "toelichting": "De besteding is klein en wordt gedekt door de heffing in S45. Deze maatregel legt daarom geen extra dekking via uitgavenverlaging bij mensen met weinig buffer."
         },
         "klimaat": {
           "score": 0,
@@ -11188,7 +11028,7 @@
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "De bijdrage is geen nieuw gebod. De aanvraaglast staat bij de vrijheid-indicator en is klein."
+          "toelichting": "Alleen de aanvraag van de gemeentelijke bijdrage. De regeldruk van de heffing staat bij S45. De aanvraaglast is klein."
         },
         "houdbaarheid": {
           "score": 0,
@@ -12358,27 +12198,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -13813,27 +13635,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -13918,14 +13722,34 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S05",
-        "S07",
-        "S41",
-        "S46",
-        "S50"
+      "overlapMet": [
+        {
+          "maatregel": "S05",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S50",
+          "subdoel": "woningtekort",
+          "factor": 1
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -14959,79 +14783,37 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
-          "bronnen": []
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "CPB schrijft dat een tijdelijke subsidie de bouw naar voren kan halen, maar dat onduidelijk is of de Woningbouwimpuls dat deed. De Rekenkamer schrijft dat die impuls niet tot versnelling heeft geleid. Geen jaareffect. KL-SCR-3-006.",
+          "bronnen": [
+            {
+              "id": "SCR-3-002",
+              "citaat": "WBI zorgde mogelijk wel voor een versnelling van de woningbouw, maar het is onduidelijk of er uiteindelijk",
+              "vindplaats": "Inleiding"
+            },
+            {
+              "id": "SCR-3-004",
+              "citaat": "De Wbi heeft niet tot versnelling van woningbouw geleid.",
+              "vindplaats": "Samenvatting"
+            }
+          ]
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Gemeenten moeten de bijdrage aanvragen. Een eurobedrag per woning ontbreekt. Negatief betekent hogere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -15271,53 +15053,17 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een verandering van de doorlooptijd in jaren is niet gemeten. De geopende bronnen geven geen richting voor deze maatregel. Een nul zou een meting voorwenden. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -15338,12 +15084,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: stimuleren en een vrijwillige doorstroomhypotheek voegen geen gebod of aanvraag aan de vergunning toe."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: stimuleren en een vrijwillige doorstroomhypotheek voegen geen gebod of aanvraag aan de vergunning toe.",
           "bronnen": []
         },
         {
@@ -16652,27 +16398,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -16747,7 +16475,7 @@
             "formule2030": "mln30 * 1000000 / huishoudens",
             "formule2035": "mln35 * 1000000 / huishoudens"
           },
-          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect.",
+          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect. In 2035 is de uitgave nul omdat de looptijd tot en met 2034 loopt: dan ontbreekt het mechanisme van een uitgave.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -16985,79 +16713,27 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een sterker voorkeursrecht kan de grondfase verkorten. Een jaartal is niet gemeten. Positief betekent een kortere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Een ruimer voorkeursrecht voegt een procedure toe bij grondaankoop. Een eurobedrag per woning ontbreekt. Negatief betekent hogere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -18367,27 +18043,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -18726,27 +18384,10 @@
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Structurele uitvoeringsmiddelen en regie kunnen de behandeling verkorten. Een jaartal is niet gemeten. Positief betekent een kortere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -18975,12 +18616,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Een paspoort voegt geen woning toe en haalt er geen weg, zolang het de bouw niet aantoonbaar stillegt. Dat stilleggen is niet geraamd."
+              "Het mechanisme ontbreekt: een materialenpaspoort registreert materialen en voegt geen woning toe en haalt er geen weg. Een bouwstop hoort niet bij deze maatregel."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Een paspoort voegt geen woning toe en haalt er geen weg, zolang het de bouw niet aantoonbaar stillegt. Dat stilleggen is niet geraamd.",
+          "toelichting": "Het mechanisme ontbreekt: een materialenpaspoort registreert materialen en voegt geen woning toe en haalt er geen weg. Een bouwstop hoort niet bij deze maatregel.",
           "bronnen": []
         },
         {
@@ -19001,12 +18642,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen effect op het aantal opgeleverde woningen geraamd."
+              "Het mechanisme ontbreekt: het paspoort levert geen extra of minder opgeleverde woningen op."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen effect op het aantal opgeleverde woningen geraamd.",
+          "toelichting": "Het mechanisme ontbreekt: het paspoort levert geen extra of minder opgeleverde woningen op.",
           "bronnen": []
         },
         {
@@ -19027,12 +18668,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen mechanisme."
+              "Het mechanisme ontbreekt: het paspoort verandert niet wie waar woont en niet het aantal woningen, dus de overcrowding rate verandert niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen mechanisme.",
+          "toelichting": "Het mechanisme ontbreekt: het paspoort verandert niet wie waar woont en niet het aantal woningen, dus de overcrowding rate verandert niet.",
           "bronnen": []
         },
         {
@@ -19053,12 +18694,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen mechanisme."
+              "Het mechanisme ontbreekt: het paspoort verandert niet wie waar woont en niet het aantal woningen, dus de overcrowding rate van 20- tot 29-jarigen verandert niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen mechanisme.",
+          "toelichting": "Het mechanisme ontbreekt: het paspoort verandert niet wie waar woont en niet het aantal woningen, dus de overcrowding rate van 20- tot 29-jarigen verandert niet.",
           "bronnen": []
         },
         {
@@ -19079,12 +18720,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
+              "Het mechanisme ontbreekt: een materialenpaspoort voegt geen woningbouwplan toe en haalt er geen weg."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "toelichting": "Het mechanisme ontbreekt: een materialenpaspoort voegt geen woningbouwplan toe en haalt er geen weg.",
           "bronnen": []
         },
         {
@@ -19105,38 +18746,21 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een materialenpaspoort is geen stap in de doorlooptijd van plan tot oplevering."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een materialenpaspoort is geen stap in de doorlooptijd van plan tot oplevering.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Nieuwe informatieplicht voor alle gebouwen. Een eurobedrag per woning is niet gevonden. Negatief betekent hogere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -19294,79 +18918,28 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Woningbouw in kleine kernen weer mogelijk maken en een versnelde grote locatie kunnen de planvoorraad vergroten. Het percentage van de bouwopgave is niet doorgerekend. Positief betekent een hoger percentage. Klasse klein. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "De maatregel noemt het wegnemen van belemmeringen en het versnellen van een grote locatie. Een jaartal is niet gemeten. Positief betekent een kortere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Belemmeringen worden geschrapt. Een eurobedrag per woning ontbreekt. Positief betekent lagere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -19550,27 +19123,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -20664,27 +20219,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -20705,12 +20242,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een storting in een waarborgfonds wijzigt de procedure van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een storting in een waarborgfonds wijzigt de procedure van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -20731,12 +20268,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: een storting in een waarborgfonds voegt geen vergunningstap of gebod toe."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: een storting in een waarborgfonds voegt geen vergunningstap of gebod toe.",
           "bronnen": []
         },
         {
@@ -20783,7 +20320,7 @@
             "formule2030": "mln30 * 1000000 / huishoudens",
             "formule2035": "mln35 * 1000000 / huishoudens"
           },
-          "toelichting": "Geen saldo-effect. Maatschappelijke kosten 0. De schuld staat bij houdbaarheid.",
+          "toelichting": "Het mechanisme van maatschappelijke kosten ontbreekt: de storting is een financiele transactie zonder saldo-effect. De schuld staat bij houdbaarheid.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -22095,27 +21632,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -22205,15 +21724,35 @@
           "maatregel": "S17",
           "subdoel": "woningtekort",
           "factor": 0.5
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S57",
+          "subdoel": "woningtekort",
+          "factor": 0.8
         }
       ],
       "conflicteertMet": [
-        "S01",
-        "S07",
-        "S11",
-        "S42",
-        "S46",
-        "S57"
+        "S11"
       ],
       "groepseffecten": [
         {
@@ -22442,27 +21981,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -22483,12 +22004,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: het delen van het aankooprisico wijzigt de wettelijke doorlooptijd niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: het delen van het aankooprisico wijzigt de wettelijke doorlooptijd niet.",
           "bronnen": []
         },
         {
@@ -23856,27 +23377,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -23961,12 +23464,24 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S02",
-        "S46",
-        "S53"
+      "overlapMet": [
+        {
+          "maatregel": "S02",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S53",
+          "subdoel": "woningtekort",
+          "factor": 1
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -24200,53 +23715,18 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Een toets op de mix bij nieuwe afspraken kan de procedure verlengen. Een jaartal is niet gemeten. Negatief betekent een langere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -24456,79 +23936,28 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een bindende aanwijzing van locaties kan plannen toevoegen. Het percentage van de bouwopgave is niet doorgerekend. Positief betekent een hoger percentage. Klasse klein. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een bindende aanwijzing van locaties kan de locatiekeuze verkorten. Een jaartal is niet gemeten. Positief betekent een kortere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Een bindende aanwijzing en een rijksbouwbedrijf voegen afstemming toe. Een eurobedrag per woning ontbreekt. Negatief betekent hogere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -25638,27 +25067,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -25679,12 +25090,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een lager btw-tarief wijzigt de procedure van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een lager btw-tarief wijzigt de procedure van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -25705,12 +25116,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: een lager btw-tarief voegt geen vergunningstap of gebod toe."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: een lager btw-tarief voegt geen vergunningstap of gebod toe.",
           "bronnen": []
         },
         {
@@ -25965,53 +25376,17 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Schrappen van regels die de bouw beperken kan de procedure verkorten. Niet bouwen op natuur- of landbouwgrond kan de zoektocht naar een locatie verlengen. De netto richting is niet gegeven. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -26228,53 +25603,18 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Een wettelijke mixtoets kan de vergunning verlengen. Een jaartal is niet gemeten. Negatief betekent een langere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -26484,27 +25824,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -26525,12 +25847,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een belasting op grondwaarde wijzigt de procedureduur van plan tot oplevering niet. Het tempo-effect staat bij het woningtekort."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een belasting op grondwaarde wijzigt de procedureduur van plan tot oplevering niet. Het tempo-effect staat bij het woningtekort.",
           "bronnen": []
         },
         {
@@ -27647,27 +26969,10 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Het crisisplan noemt binnenstedelijke transformatie en grootschalige locaties. Dat kan de planvoorraad vergroten. Het percentage van de bouwopgave is niet doorgerekend. Positief betekent een hoger percentage. Klasse klein. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -27850,131 +27155,43 @@
         {
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "De jaarlijkse derving is niet vastgesteld. De 28 miljard is capaciteit van een pakket maatregelen, niet van deze vrijstelling alleen. Geen woningen aan deze ene vrijstelling gehangen. KL-SCR-3-004."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "De jaarlijkse derving is niet vastgesteld. De 28 miljard is capaciteit van een pakket maatregelen, niet van deze vrijstelling alleen. Geen woningen aan deze ene vrijstelling gehangen. KL-SCR-3-004.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "De jaarlijkse derving is niet vastgesteld en de 28 miljard is capaciteit van een pakket, niet van deze vrijstelling alleen. Meer fiscale ruimte kan de investeringscapaciteit van corporaties vergroten en het tekort verlagen, maar een afleiding in procentpunten zou een meting voorwenden. Positief betekent een lager tekort. Klasse klein. KL-SCR-3-004.",
           "bronnen": []
         },
         {
           "subdoel": "woningproductie",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Zelfde reden: geen jaarbedrag en geen exclusief volume."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Zelfde reden: geen jaarbedrag en geen exclusief volume.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Zonder jaarbedrag is geen volume af te leiden. De richting volgt de extra investeringsruimte, niet een gemeten oplevering. Positief betekent meer opgeleverde woningen. Klasse klein. KL-SCR-3-004.",
           "bronnen": []
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen volume dat aan deze vrijstelling alleen is toe te rekenen."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen volume dat aan deze vrijstelling alleen is toe te rekenen.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron koppelt deze vrijstelling aan de overcrowding rate. Een nul zou een meting voorwenden. KL-SCR-3-005.",
           "bronnen": []
         },
         {
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen volume dat aan deze vrijstelling alleen is toe te rekenen."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen volume dat aan deze vrijstelling alleen is toe te rekenen.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron koppelt deze vrijstelling aan de overcrowding rate van 20- tot 29-jarigen. Een nul zou een meting voorwenden. KL-SCR-3-005.",
           "bronnen": []
         },
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -27995,12 +27212,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een vrijstelling van een renteaftrekbeperking wijzigt de procedure van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een vrijstelling van een renteaftrekbeperking wijzigt de procedure van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -28021,12 +27238,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: de vrijstelling voegt geen vergunningstap of gebod toe."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: de vrijstelling voegt geen vergunningstap of gebod toe.",
           "bronnen": []
         },
         {
@@ -28068,12 +27285,12 @@
               }
             },
             "aannames": [
-              "Het bedrag is de omvang van de maatregel. Gedeeld door het aantal particuliere huishoudens. Belastingen en premies blijven buiten dit veld als de maatregel ze als overdracht behandelt."
+              "Het mechanisme van maatschappelijke kosten ontbreekt: de vrijstelling is een overdracht en telt niet mee (methodiek 4.4). De maatregel noemt geen aparte uitvoeringspost. De nul is die afwezigheid, niet een ontbrekende meting."
             ],
             "formule2030": "mln30 * 1000000 / huishoudens",
             "formule2035": "mln35 * 1000000 / huishoudens"
           },
-          "toelichting": "De vrijstelling is een overdracht. Een uitvoeringsbedrag is niet gevonden, daarom 0 en niet onbekend.",
+          "toelichting": "Het mechanisme van maatschappelijke kosten ontbreekt: de vrijstelling is een overdracht en telt niet mee (methodiek 4.4). De maatregel noemt geen aparte uitvoeringspost. De nul is die afwezigheid, niet een ontbrekende meting.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -28197,12 +27414,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "De maatregel verplaatst alleen de wettelijke plek van een beroepsregeling. De regeling zelf wordt hier niet ingevoerd of afgeschaft."
+              "Het mechanisme ontbreekt: de maatregel verplaatst alleen de wettelijke plek van een beroepsregeling. De regeling zelf wordt niet ingevoerd of afgeschaft."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De maatregel verplaatst alleen de wettelijke plek van een beroepsregeling. De regeling zelf wordt hier niet ingevoerd of afgeschaft.",
+          "toelichting": "Het mechanisme ontbreekt: de maatregel verplaatst alleen de wettelijke plek van een beroepsregeling. De regeling zelf wordt niet ingevoerd of afgeschaft.",
           "bronnen": []
         },
         {
@@ -28223,12 +27440,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen effect op oplevering."
+              "Het mechanisme ontbreekt: de oplevering verandert niet, omdat de beroepsregeling zelf niet wordt ingevoerd of afgeschaft."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen effect op oplevering.",
+          "toelichting": "Het mechanisme ontbreekt: de oplevering verandert niet, omdat de beroepsregeling zelf niet wordt ingevoerd of afgeschaft.",
           "bronnen": []
         },
         {
@@ -28249,12 +27466,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen mechanisme."
+              "Het mechanisme ontbreekt: zonder verandering van de voorraad of de toewijzing verandert de overcrowding rate niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen mechanisme.",
+          "toelichting": "Het mechanisme ontbreekt: zonder verandering van de voorraad of de toewijzing verandert de overcrowding rate niet.",
           "bronnen": []
         },
         {
@@ -28275,12 +27492,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen mechanisme."
+              "Het mechanisme ontbreekt: zonder verandering van de voorraad of de toewijzing verandert de overcrowding rate van 20- tot 29-jarigen niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen mechanisme.",
+          "toelichting": "Het mechanisme ontbreekt: zonder verandering van de voorraad of de toewijzing verandert de overcrowding rate van 20- tot 29-jarigen niet.",
           "bronnen": []
         },
         {
@@ -28301,12 +27518,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
+              "Het mechanisme ontbreekt: de maatregel verplaatst alleen de wettelijke plek van een beroepsregeling en wijzigt de plancapaciteit niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "toelichting": "Het mechanisme ontbreekt: de maatregel verplaatst alleen de wettelijke plek van een beroepsregeling en wijzigt de plancapaciteit niet.",
           "bronnen": []
         },
         {
@@ -28327,12 +27544,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: de beroepsregeling zelf verandert niet, alleen de wet waarin zij staat. De doorlooptijd blijft gelijk."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: de beroepsregeling zelf verandert niet, alleen de wet waarin zij staat. De doorlooptijd blijft gelijk.",
           "bronnen": []
         },
         {
@@ -28353,12 +27570,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: er komt geen nieuw gebod of een nieuwe aanvraag. De beroepsregeling wijzigt inhoudelijk niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: er komt geen nieuw gebod of een nieuwe aanvraag. De beroepsregeling wijzigt inhoudelijk niet.",
           "bronnen": []
         },
         {
@@ -28499,79 +27716,28 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een rijksgrondbank kan grond voor woningbouwplannen toevoegen. Het percentage van de bouwopgave is niet doorgerekend. Positief betekent een hoger percentage. Klasse klein. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een rijksgrondbank kan de grondfase verkorten. Een jaartal is niet gemeten. Positief betekent een kortere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Publieke grondverwerving voegt een aankoopprocedure toe. Een eurobedrag per woning ontbreekt. Negatief betekent hogere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -28814,53 +27980,17 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Afspraken over een congestievrije aansluiting kunnen vertraging wegnemen of juist een extra eis toevoegen. De netto richting is niet gegeven. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -28881,12 +28011,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: de maatregel noemt afspraken, geen nieuw wettelijk gebod of een nieuwe vergunningstap."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: de maatregel noemt afspraken, geen nieuw wettelijk gebod of een nieuwe vergunningstap.",
           "bronnen": []
         },
         {
@@ -29085,27 +28215,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -29366,53 +28478,17 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een verandering van de doorlooptijd in jaren is niet gemeten. De geopende bronnen geven geen richting voor deze maatregel. Een nul zou een meting voorwenden. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -29488,11 +28564,14 @@
           "maatregel": "S35",
           "subdoel": "woningtekort",
           "factor": 0.4
+        },
+        {
+          "maatregel": "S54",
+          "subdoel": "woningtekort",
+          "factor": 1
         }
       ],
-      "conflicteertMet": [
-        "S54"
-      ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -29673,53 +28752,17 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "De wijziging van de inbrengwaarde raakt de waardebepaling, niet vanzelf de duur van plan tot oplevering. Een jaartal is niet gemeten. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -29928,53 +28971,18 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Extra eisen aan alle nieuwbouw kunnen de procedure verlengen. Een jaartal is niet gemeten. Negatief betekent een langere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -30003,8 +29011,7 @@
         }
       ],
       "conflicteertMet": [
-        "S29",
-        "S47"
+        "S29"
       ],
       "groepseffecten": [
         {
@@ -31296,27 +30303,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -31401,14 +30390,34 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S05",
-        "S07",
-        "S12",
-        "S46",
-        "S50"
+      "overlapMet": [
+        {
+          "maatregel": "S05",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S50",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -32740,27 +31749,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -32835,7 +31826,7 @@
             "formule2030": "mln30 * 1000000 / huishoudens",
             "formule2035": "mln35 * 1000000 / huishoudens"
           },
-          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect.",
+          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect. In 2035 is de uitgave nul omdat de looptijd tot en met 2034 loopt: dan ontbreekt het mechanisme van een uitgave.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -32845,13 +31836,29 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S01",
-        "S23",
-        "S46",
-        "S57"
+      "overlapMet": [
+        {
+          "maatregel": "S01",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S57",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -33073,27 +32080,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -33114,12 +32103,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een hoger tarief op lege bouwpercelen wijzigt de procedureduur niet. Het tempo-effect staat bij het woningtekort."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een hoger tarief op lege bouwpercelen wijzigt de procedureduur niet. Het tempo-effect staat bij het woningtekort.",
           "bronnen": []
         },
         {
@@ -33377,79 +32366,26 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een verandering van de doorlooptijd in jaren is niet gemeten. De geopende bronnen geven geen richting voor deze maatregel. Een nul zou een meting voorwenden. KL-SCR-3-006.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Onderwijsinstellingen krijgen een nieuwe verantwoordelijkheid voor huisvesting. Een eurobedrag per woning ontbreekt. Negatief betekent hogere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -33605,54 +32541,30 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
-          "bronnen": []
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "De heffing kan een project vertragen als zij de grondwinst overtreft. CPB acht de rol van speculatie bij vertraging beperkt, daarom klasse klein. Negatief betekent een langere doorlooptijd. Een jaartal is niet gemeten. KL-SCR-3-006.",
+          "bronnen": [
+            {
+              "id": "SCR-3-002",
+              "citaat": "Flankerend grondbeleid is een no-regret-maatregel om het neerslaan van subsidies bij grondeigenaren",
+              "vindplaats": "Hoofdstuk 4, les 9"
+            },
+            {
+              "id": "SCR-3-002",
+              "citaat": "de rol van speculatie bij het vertragen van de woningbouw beperkt is",
+              "vindplaats": "Paragraaf 3.4, verwijzing naar Allers et al. 2024"
+            }
+          ]
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
@@ -35026,27 +33938,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -35131,22 +34025,75 @@
           ]
         }
       ],
-      "overlapMet": [],
+      "overlapMet": [
+        {
+          "maatregel": "S01",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S10",
+          "subdoel": "woningtekort",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S25",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S50",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S53",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S57",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        }
+      ],
       "conflicteertMet": [
-        "S01",
-        "S02",
-        "S05",
-        "S07",
-        "S10",
-        "S11",
-        "S12",
-        "S23",
-        "S25",
-        "S41",
-        "S42",
-        "S50",
-        "S53",
-        "S57"
+        "S11"
       ],
       "groepseffecten": [
         {
@@ -35375,53 +34322,18 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Een verplichte materiaaleis kan de procedure verlengen. Een jaartal is niet gemeten. Negatief betekent een langere doorlooptijd. Klasse klein. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -35455,8 +34367,7 @@
         }
       ],
       "conflicteertMet": [
-        "S29",
-        "S40"
+        "S29"
       ],
       "groepseffecten": [
         {
@@ -35647,27 +34558,9 @@
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Extra grootschalige locaties hebben vaak een lange aanloop. Of de gemiddelde doorlooptijd daalt, is niet gemeten. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -35688,12 +34581,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: aanwijzing van locaties voegt geen last per gerealiseerde woning toe aan de vergunningprocedure."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: aanwijzing van locaties voegt geen last per gerealiseerde woning toe aan de vergunningprocedure.",
           "bronnen": []
         },
         {
@@ -35895,27 +34788,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -35936,12 +34811,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: sturing op migratie wijzigt de doorlooptijd van een bouwplan niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: sturing op migratie wijzigt de doorlooptijd van een bouwplan niet.",
           "bronnen": []
         },
         {
@@ -35962,12 +34837,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: sturing op migratie voegt geen stap toe aan de bouw- of vergunningprocedure."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: sturing op migratie voegt geen stap toe aan de bouw- of vergunningprocedure.",
           "bronnen": []
         },
         {
@@ -35979,10 +34854,14 @@
           "bronnen": []
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S59"
+      "overlapMet": [
+        {
+          "maatregel": "S59",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -37257,27 +36136,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -37352,7 +36213,7 @@
             "formule2030": "mln30 * 1000000 / huishoudens",
             "formule2035": "mln35 * 1000000 / huishoudens"
           },
-          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect.",
+          "toelichting": "Maatschappelijke kosten per huishouden, gelijk aan het maatregelbedrag gedeeld door 8.474.674 huishoudens. Geen dubbeltelling met het tekorteffect. In 2035 is de uitgave nul omdat de looptijd tot en met 2034 loopt: dan ontbreekt het mechanisme van een uitgave.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -37367,15 +36228,34 @@
           "maatregel": "S28",
           "subdoel": "woningtekort",
           "factor": 0.5
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
         }
       ],
-      "conflicteertMet": [
-        "S05",
-        "S07",
-        "S12",
-        "S41",
-        "S46"
-      ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -38475,27 +37355,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -38516,12 +37378,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een fiscale herbestedingsreserve wijzigt de procedure van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een fiscale herbestedingsreserve wijzigt de procedure van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -38542,12 +37404,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: een fiscale reserve voegt geen vergunningstap of gebod toe."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: een fiscale reserve voegt geen vergunningstap of gebod toe.",
           "bronnen": []
         },
         {
@@ -38594,7 +37456,7 @@
             "formule2030": "mln30 * 1000000 / huishoudens",
             "formule2035": "mln35 * 1000000 / huishoudens"
           },
-          "toelichting": "Overdracht, maatschappelijke kosten 0.",
+          "toelichting": "Het mechanisme van maatschappelijke kosten ontbreekt: de reserve is een overdracht en telt niet mee.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -38609,11 +37471,14 @@
           "maatregel": "S22",
           "subdoel": "woningtekort",
           "factor": 0.35
+        },
+        {
+          "maatregel": "S09",
+          "subdoel": "woningtekort",
+          "factor": 1
         }
       ],
-      "conflicteertMet": [
-        "S09"
-      ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -39752,27 +38617,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -40868,54 +39715,29 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
-          "bronnen": []
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "CPB schrijft dat een tijdelijke subsidie de bouw naar voren kan halen, maar dat onduidelijk is of de Woningbouwimpuls dat deed. De Rekenkamer schrijft dat die impuls niet tot versnelling heeft geleid. Geen jaareffect. KL-SCR-3-006.",
+          "bronnen": [
+            {
+              "id": "SCR-3-002",
+              "citaat": "WBI zorgde mogelijk wel voor een versnelling van de woningbouw, maar het is onduidelijk of er uiteindelijk",
+              "vindplaats": "Inleiding"
+            },
+            {
+              "id": "SCR-3-004",
+              "citaat": "De Wbi heeft niet tot versnelling van woningbouw geleid.",
+              "vindplaats": "Samenvatting"
+            }
+          ]
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
@@ -40935,12 +39757,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt op de horizon: de regeling loopt tot en met 2029, dus in 2030 en 2035 is er geen aanvraag meer."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt op de horizon: de regeling loopt tot en met 2029, dus in 2030 en 2035 is er geen aanvraag meer.",
           "bronnen": []
         },
         {
@@ -40997,12 +39819,24 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S02",
-        "S25",
-        "S46"
+      "overlapMet": [
+        {
+          "maatregel": "S02",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S25",
+          "subdoel": "woningtekort",
+          "factor": 1
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -41182,53 +40016,17 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Een verandering van de doorlooptijd in jaren is niet gemeten. De geopende bronnen geven geen richting voor deze maatregel. Een nul zou een meting voorwenden. KL-SCR-3-006.",
           "bronnen": []
         },
         {
@@ -41299,11 +40097,14 @@
           "maatregel": "S24",
           "subdoel": "woningtekort",
           "factor": 0.5
+        },
+        {
+          "maatregel": "S38",
+          "subdoel": "woningtekort",
+          "factor": 1
         }
       ],
-      "conflicteertMet": [
-        "S38"
-      ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -41459,12 +40260,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Een streefgetal bouwt zelf geen woning. De instrumenten staan bij andere maatregelen. Anders zouden dezelfde woningen dubbel tellen."
+              "Het mechanisme ontbreekt: een streefgetal bouwt zelf geen woning. De instrumenten staan bij andere maatregelen. Anders zouden dezelfde woningen dubbel tellen."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Een streefgetal bouwt zelf geen woning. De instrumenten staan bij andere maatregelen. Anders zouden dezelfde woningen dubbel tellen.",
+          "toelichting": "Het mechanisme ontbreekt: een streefgetal bouwt zelf geen woning. De instrumenten staan bij andere maatregelen. Anders zouden dezelfde woningen dubbel tellen.",
           "bronnen": []
         },
         {
@@ -41485,12 +40286,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen extra oplevering boven de instrumenten."
+              "Het mechanisme ontbreekt: het streefgetal levert geen oplevering boven de andere maatregelen."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen extra oplevering boven de instrumenten.",
+          "toelichting": "Het mechanisme ontbreekt: het streefgetal levert geen oplevering boven de andere maatregelen.",
           "bronnen": []
         },
         {
@@ -41511,12 +40312,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen zelfstandig volume."
+              "Het mechanisme ontbreekt: het streefgetal heeft geen eigen volume, dus de overcrowding rate verandert niet door deze maatregel alleen."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen zelfstandig volume.",
+          "toelichting": "Het mechanisme ontbreekt: het streefgetal heeft geen eigen volume, dus de overcrowding rate verandert niet door deze maatregel alleen.",
           "bronnen": []
         },
         {
@@ -41537,12 +40338,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen zelfstandig volume."
+              "Het mechanisme ontbreekt: het streefgetal heeft geen eigen volume, dus de overcrowding rate van 20- tot 29-jarigen verandert niet door deze maatregel alleen."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen zelfstandig volume.",
+          "toelichting": "Het mechanisme ontbreekt: het streefgetal heeft geen eigen volume, dus de overcrowding rate van 20- tot 29-jarigen verandert niet door deze maatregel alleen.",
           "bronnen": []
         },
         {
@@ -41563,12 +40364,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
+              "Het mechanisme ontbreekt: een streefgetal legt zelf geen plannen vast. De plannen zitten in andere maatregelen, anders zouden zij dubbel tellen."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "toelichting": "Het mechanisme ontbreekt: een streefgetal legt zelf geen plannen vast. De plannen zitten in andere maatregelen, anders zouden zij dubbel tellen.",
           "bronnen": []
         },
         {
@@ -41589,12 +40390,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een streefgetal wijzigt de procedure van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een streefgetal wijzigt de procedure van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -41615,12 +40416,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen nieuwe aanvraag of gebod ten opzichte van de situatie zonder deze maatregel, en geen eurobedrag. KL-SCR-3-002."
+              "Het mechanisme ontbreekt: een streefgetal voegt geen aanvraag of gebod toe ten opzichte van de situatie zonder deze maatregel."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen nieuwe aanvraag of gebod ten opzichte van de situatie zonder deze maatregel, en geen eurobedrag. KL-SCR-3-002.",
+          "toelichting": "Het mechanisme ontbreekt: een streefgetal voegt geen aanvraag of gebod toe ten opzichte van de situatie zonder deze maatregel.",
           "bronnen": []
         },
         {
@@ -41803,27 +40604,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -41844,38 +40627,21 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een huisvestingsplicht voor werkgevers voegt geen stap toe aan de doorlooptijd van plan tot oplevering."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een huisvestingsplicht voor werkgevers voegt geen stap toe aan de doorlooptijd van plan tot oplevering.",
           "bronnen": []
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Werkgevers krijgen een nieuwe plicht om woonruimte te regelen. Een eurobedrag per woning ontbreekt. Negatief betekent hogere lasten. Klasse klein. KL-SCR-3-002.",
           "bronnen": []
         },
         {
@@ -43185,27 +41951,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Een bijdrage vergroot niet vanzelf de bruto plancapaciteit als percentage van de opgave. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -43290,13 +42038,29 @@
           ]
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S01",
-        "S23",
-        "S42",
-        "S46"
+      "overlapMet": [
+        {
+          "maatregel": "S01",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "woningtekort",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S46",
+          "subdoel": "woningtekort",
+          "factor": 0.6
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -43524,27 +42288,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -43565,12 +42311,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een heffingsbevoegdheid op leegstand wijzigt de procedureduur van plan tot oplevering niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een heffingsbevoegdheid op leegstand wijzigt de procedureduur van plan tot oplevering niet.",
           "bronnen": []
         },
         {
@@ -43777,27 +42523,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {
@@ -43818,12 +42546,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006."
+              "Het mechanisme ontbreekt: een migratieplafond wijzigt de doorlooptijd van een bouwplan niet."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen gemeten verandering van de doorlooptijd. KL-SCR-3-006.",
+          "toelichting": "Het mechanisme ontbreekt: een migratieplafond wijzigt de doorlooptijd van een bouwplan niet.",
           "bronnen": []
         },
         {
@@ -43844,12 +42572,12 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet."
+              "Het mechanisme ontbreekt: een migratieplafond voegt geen stap toe aan de bouw- of vergunningprocedure."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Geen eurobedrag per woning gevonden. KL-SCR-3-002. Zonder nieuw gebod is het effect op nul gezet.",
+          "toelichting": "Het mechanisme ontbreekt: een migratieplafond voegt geen stap toe aan de bouw- of vergunningprocedure.",
           "bronnen": []
         },
         {
@@ -43861,10 +42589,14 @@
           "bronnen": []
         }
       ],
-      "overlapMet": [],
-      "conflicteertMet": [
-        "S49"
+      "overlapMet": [
+        {
+          "maatregel": "S49",
+          "subdoel": "woningtekort",
+          "factor": 0.7
+        }
       ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -44056,27 +42788,9 @@
         {
           "subdoel": "plancapaciteit",
           "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": false,
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "Geen effect op het percentage plancapaciteit geraamd. KL-SCR-3-010.",
+          "soort": "indicatief",
+          "richting": "?",
+          "toelichting": "Geen bron rekent het effect op bruto plancapaciteit als percentage van de bouwopgave door. Gezocht in het CPB-rapport over woningbouwsubsidies, het Rekenkamerrapport over de Woningbouwimpuls en de monitor plancapaciteit. Een nul zou een meting voorwenden. KL-SCR-3-010.",
           "bronnen": []
         },
         {

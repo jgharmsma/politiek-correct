@@ -1,6 +1,6 @@
 {
   "thema": "wonen",
-  "versie": 5,
+  "versie": 6,
   "status": "goedgekeurd",
   "peildatum": "2026-10-30",
   "huishoudens": {
@@ -1530,6 +1530,108 @@
           "toelichting": "De symmetrische vrijheid-indicator (methodiek 4.1, H11.14). Telt niet mee: schaal null (H11.22). H11.20: D5 staat erop omdat de indicator de regeldruk zelf zou meten. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6). Doorlooptijd is niet als vervanger gebruikt."
         },
         {
+          "id": "ervaren-achterstelling-wonen",
+          "rol": "context",
+          "omschrijving": "Mensen ervaren bij wonen geen achterstelling ten opzichte van andere groepen",
+          "indicator": "Aandeel respondenten dat zich op het gebied van wonen achtergesteld voelt ten opzichte van andere groepen (SCP, Continu Onderzoek Burgerperspectieven)",
+          "eenheid": "% van de ondervraagden",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-628",
+              "citaat": "Het meest achtergesteld voelen mensen zich op het gebied van wonen (30%) en bij de vertegenwoordiging door de politiek (28%).",
+              "vindplaats": "Burgerperspectieven 2026 bericht 3, samenvatting pagina 4"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-628",
+                "citaat": "gevolgd door wonen (20%)",
+                "vindplaats": "samenvatting pagina 4. Dit is het aandeel dat zich bij wonen in het voordeel ziet, geen tweede indicator."
+              }
+            ],
+            "toelichting": "Context (4.2, 8.9). De enquête meet een beleving, geen toewijzing van woningen. Uit die beleving volgt geen scoringsrichting. Minder achterstelling is niet als doel vastgelegd. Het statistische woningtekort blijft het meetellende subdoel."
+          },
+          "huidig": {
+            "waarde": 30,
+            "jaar": 2026,
+            "bron": {
+              "id": "WON-628",
+              "citaat": "Het meest achtergesteld voelen mensen zich op het gebied van wonen (30%) en bij de vertegenwoordiging door de politiek (28%).",
+              "vindplaats": "samenvatting pagina 4. COB-LISS meting april 2026."
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null,
+            "toelichting": "Geen reeks en geen prognose. Een contextindicator heeft geen schaal nodig."
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "Telt niet mee. H11.38: context telt niet in het aantal meetellende subdoelen. SCP publiceert naast de 30% ook dat ongeveer 20% zich bij wonen in het voordeel ziet, en beschrijft verschillen naar opleiding, herkomst en partijvoorkeur. Die tekst is geen uitsplitsingstabel met een tweede score. Geen feitelijke bevoordeling vastgesteld."
+        },
+        {
+          "id": "woningtekort-regio",
+          "rol": "context",
+          "omschrijving": "De regionale spreiding van het statistische woningtekort is zichtbaar",
+          "indicator": "Statistisch woningtekort per woningmarktregio (ABF Primos, dezelfde definitie als het landelijke tekort), als band tussen de laagste en hoogste regio",
+          "eenheid": "% van de woningvoorraad per woningmarktregio",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-602",
+              "citaat": "De omvang van het statistisch woningtekort per woningmarktregio varieert in 2026 tussen 2,4% (Maastricht) en 6,4% (Den Haag).",
+              "vindplaats": "Primos-prognose 2026, paragraaf 3.5.3"
+            },
+            "aanvullend": [
+              {
+                "id": "WON-602",
+                "citaat": "geen enkele regio is het geraamde tekort momenteel lager dan het streefpercentage van 2%",
+                "vindplaats": "Primos-prognose 2026, paragraaf 3.5.3"
+              },
+              {
+                "id": "WON-602",
+                "citaat": "In 19 van de 31 woningmarktregio’s wordt het tekort op meer dan 4% geraamd.",
+                "vindplaats": "Primos-prognose 2026, paragraaf 3.5.3"
+              }
+            ],
+            "toelichting": "Context, geen extra regioscore. De landelijke indicator woningtekort telt mee op de ankerschaal. Een ongewogen gemiddelde van regio's zou die indicator dubbel tellen (H11.30). Geen richting per regio afgeleid."
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": 2026,
+            "bron": {
+              "id": "WON-602",
+              "citaat": "De omvang van het statistisch woningtekort per woningmarktregio varieert in 2026 tussen 2,4% (Maastricht) en 6,4% (Den Haag).",
+              "vindplaats": "paragraaf 3.5.3. Geen enkel landelijk getal. Daarom staat waarde leeg."
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "Telt niet mee. De band 2,4% tot 6,4% hoort bij dezelfde ABF-definitie als woningtekort. KL-WON-614: de bron koppelt die regionale percentages niet aan de woongroepen van het kader."
+        },
+        {
           "id": "maatschappelijke-kosten",
           "rol": "kosten",
           "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
@@ -1727,7 +1829,7 @@
         },
         {
           "id": "KL-WON-604",
-          "omschrijving": "Primos publiceert geen onzekerheidsband voor het tekortpercentage of voor de woningproductie. De tekst zegt dat de veronderstelling over stikstof, netcongestie en personeel te optimistisch kan zijn, en dat latente vraag van thuiswonende jongvolwassenen onderschat kan zijn. Laag en hoog bij de productie staan daarom gelijk aan het midden. Bij het tekort is de bovenkant 4,6 (geen daling). Een stijging boven 4,6 is niet uitgesloten en niet gekwantificeerd.",
+          "omschrijving": "Primos publiceert geen onzekerheidsband voor het tekortpercentage of voor de woningproductie. De tekst zegt dat de veronderstelling over stikstof, netcongestie en personeel te optimistisch kan zijn, en dat latente vraag van thuiswonende jongvolwassenen onderschat kan zijn. Laag en hoog bij de productie staan daarom gelijk aan het midden. Bij het tekort is de bovenkant 4,6 (geen daling). Een stijging boven 4,6 is niet uitgesloten en niet gekwantificeerd. De kamerbrief herhaalt die knelpunten en is geen tweede onafhankelijke meting. Een broninschatting van geraakt bouwvolume is geen gemeten uitgevallen productie.",
           "benodigdeData": "Een door ABF gepubliceerde band of scenario's voor het tekortpercentage en de productie in 2030 en 2035."
         },
         {
@@ -1786,6 +1888,16 @@
           "id": "KL-WON-612",
           "omschrijving": "CBS 86054NED splitst transformatie en woningsplitsing, maar pas vanaf 2020. De jaren 2020 tot en met 2024 zijn nader voorlopig. 2025 staat er nog niet in. Vijf jaren is minder dan 10 (H11.26). De tabel meldt bovendien dat late respons sloop tot en met 2023 overschat is. Daarom geen schaal op transformatie of splitsing, en geen apart subdoel naast de Primos-productie.",
           "benodigdeData": "Minstens 10 definitieve jaren met dezelfde afbakening van transformatie en splitsing, nadat de correctie op late respons sloop is verwerkt."
+        },
+        {
+          "id": "KL-WON-613",
+          "omschrijving": "Toegangslacune naast KL-WON-019. WoON meet een verhuiswens van thuiswonende jongeren, niet het aandeel met die wens dat binnen een vaste termijn geen zelfstandige woning vindt. KL-WON-019 maakt inwonenden zichtbaar als onderdeel van het huishouden waar ze wonen. Het totale thuiswoonaandeel is geen maat voor onvrijwilligheid. Thuiswonenden wonen ook bij huurders, niet alleen bij eigenaar-bewoners.",
+          "benodigdeData": "Een WoON- of CBS-uitsplitsing: aandeel thuiswonende jongeren met verhuiswens dat binnen een vaste termijn geen zelfstandige woning vindt, naar de woonsituatie van het huishouden waar ze wonen."
+        },
+        {
+          "id": "KL-WON-614",
+          "omschrijving": "De regionale tekortpercentages van Primos zijn niet vertaald naar de woongroepen van het kader. Een landelijk tekortpercentage toont de band tussen regio's niet. woningtekort-regio toont die band als context en telt niet mee. Er is geen extra regioscore.",
+          "benodigdeData": "Een bron die het statistische tekort per woningmarktregio koppelt aan de woongroepen, zonder de landelijke indicator dubbel te tellen."
         }
       ]
     },
@@ -2944,6 +3056,122 @@
           "toelichting": "De verplichte vrijheid-indicator (methodiek 4.1, H11.14). De eenheid is euro per jaar. Telt niet mee: geen waarde en schaal null (H11.22). H11.20: D5, omdat de indicator de regeldruk zelf zou meten. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6). De labelplicht voor huur is een gebod. De richting van dat gebod is omstreden en staat daarom niet op deze indicator. D5 blijft via de vrijheidscheck per maatregel meetellen."
         },
         {
+          "id": "niet-aangenaam-koel",
+          "rol": "context",
+          "omschrijving": "Huishoudens kunnen hun woning aangenaam koel houden",
+          "indicator": "Aandeel huishoudens dat de woning naar eigen zeggen niet aangenaam koel kan krijgen, zoals WoON dat uitspreekt naar koop en huur",
+          "eenheid": "% van de huishoudens in de genoemde groep",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-1222",
+              "citaat": "geeft een kwart aan dat de woning niet aangenaam is te koelen. Van de huurders is dat bijna de helft.",
+              "vindplaats": "WoON 2024, samenvatting. Zelfrapportage, geen bouwkundige keuring."
+            },
+            "aanvullend": [
+              {
+                "id": "WON-1222",
+                "citaat": "Van de huurders geeft de helft tot 60% aan de woning waarin zij wonen aangenaam te kunnen koelen.",
+                "vindplaats": "hoofdstuk woningkwaliteit, bij figuur 5.5"
+              },
+              {
+                "id": "WON-1222",
+                "citaat": "Dus voor 40% tot 50% van de huurders is dat niet het geval.",
+                "vindplaats": "zelfde passage, vervolgzin. Geen enkel totaal voor alle huishoudens uit de grafiekbalken."
+              }
+            ],
+            "toelichting": "Context. warm-wonen-lage-inkomens meet een andere vraag (voldoende warm, alleen onder 60% van de mediaan) en blijft ongewijzigd. Uit de enquête volgt geen scoringsrichting. Geen schaal (KL-WON-1216)."
+          },
+          "huidig": {
+            "waarde": null,
+            "jaar": 2024,
+            "bron": {
+              "id": "WON-1222",
+              "citaat": "geeft een kwart aan dat de woning niet aangenaam is te koelen. Van de huurders is dat bijna de helft.",
+              "vindplaats": "samenvatting. Een kwart geldt voor bewoners van een koopwoning, bijna de helft voor huurders. Geen landelijk totaal, daarom staat waarde leeg."
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "Telt niet mee. WoON koppelt hitte in de woning aan isolatie en ventilatie in het hoofdstuk over woningkwaliteit. Dit subthema gaat over de bestaande voorraad. De indicator toont de beleving en voegt geen score toe."
+        },
+        {
+          "id": "vocht-schimmel-klachten",
+          "rol": "context",
+          "omschrijving": "Huishoudens hebben geen klachten over vocht of schimmel in de woning",
+          "indicator": "Aandeel huishoudens dat naar eigen zeggen last heeft van vocht en/of schimmel, totaal en naar koop, corporatiehuur en private huur (WoON)",
+          "eenheid": "% van de huishoudens",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-1222",
+              "citaat": "Eén op de vijf huishoudens heeft naar eigen zeggen last van vocht en/of schimmel in de woning.",
+              "vindplaats": "WoON 2024, samenvatting. Zelfgerapporteerde klachten, geen bouwkundige keuring en geen vastgestelde gezondheidsschade."
+            },
+            "aanvullend": [
+              {
+                "id": "WON-1222",
+                "citaat": "Van de eigenaar-bewoners heeft 14% last van vocht en/of schimmel (in 2021 was dit 10%).",
+                "vindplaats": "bij figuur 5.6"
+              },
+              {
+                "id": "WON-1222",
+                "citaat": "de huurders van een corporatiewoning heeft 29% klachten (2021: 24%)",
+                "vindplaats": "bij figuur 5.6. De zin begint op de vorige regel met Van."
+              },
+              {
+                "id": "WON-1222",
+                "citaat": "een private huurwoning 31% (2021: 23%).",
+                "vindplaats": "bij figuur 5.6"
+              },
+              {
+                "id": "WON-1222",
+                "citaat": "Totaal 15% 20%",
+                "vindplaats": "tabel bij figuur 5.6, pagina 116, rij Totaal, kolommen 2021 en 2024"
+              }
+            ],
+            "toelichting": "Context. zware woondeprivatie vereist ook overbewoning en beperkt de inkomenspopulatie, en dekt deze klacht dus niet. Uit de enquête volgt geen scoringsrichting. Geen schaal (KL-WON-1217). WoON noemt isolatie en ventilatie als mogelijke samenhang, niet als bewezen oorzaak."
+          },
+          "huidig": {
+            "waarde": 20,
+            "jaar": 2024,
+            "bron": {
+              "id": "WON-1222",
+              "citaat": "Eén op de vijf huishoudens heeft naar eigen zeggen last van vocht en/of schimmel in de woning.",
+              "vindplaats": "samenvatting. Eén op de vijf is 20%. De tabelrij Totaal geeft 15% in 2021 en 20% in 2024."
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "Telt niet mee. De indicator staat bij verduurzaming van de voorraad omdat WoON de klacht in het hoofdstuk woningkwaliteit zet en een samenhang met minder stoken, minder ventileren en verder isoleren noemt als mogelijkheid. Eigenaren (14%) en huurders (29% corporatie, 31% privaat) zitten in dezelfde meting. Geen score naast warm-wonen-lage-inkomens."
+        },
+        {
           "id": "maatschappelijke-kosten",
           "rol": "kosten",
           "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
@@ -3176,6 +3404,21 @@
           "id": "KL-WON-1215",
           "omschrijving": "Op de Nederlandse schaal 2001-2025 ligt 11,8 onder P10 12,56. Dat is een historische Nederlandse vergelijking, geen positie tegenover andere EU-landen. Het rekenmodel bepaalt de weergave. Deze lacune legt geen score vast. Een weergave die op 0 tot 100 begrensd is, komt bij een waarde onder P10 op de bovenkant van de schaal uit. De reeks staat op het laagste punt van die 25 jaar. Verdere reductie blijft in de pakketkeuze meetellen, onbegrensd (H11.15).",
           "benodigdeData": "Geen andere schaal verzinnen. Als een EU-reeks van dezelfde klimaatsector verschijnt, kan een latere kaderversie de schaal vervangen. Tot die tijd blijft de beperking alleen Nederlandse vergelijking zichtbaar."
+        },
+        {
+          "id": "KL-WON-1216",
+          "omschrijving": "Niet aangenaam koel kunnen houden is gemeten in WoON 2024 en staat als contextindicator niet-aangenaam-koel. Een scoringsrichting, een vergelijkbare schaal en een basislijn ontbreken. De enquête levert die richting niet. warm-wonen-lage-inkomens blijft de warmtevraag onder 60% van de mediaan en is geen vervanger.",
+          "benodigdeData": "Een richtingbron die precies deze WoON-vraag draagt, een vergelijkbare reeks of anker, en een basislijn. Tot die tijd blijft de indicator context zonder schaal."
+        },
+        {
+          "id": "KL-WON-1217",
+          "omschrijving": "Klachten over vocht en/of schimmel zijn gemeten in WoON 2024 en staan als contextindicator vocht-schimmel-klachten. Het zijn zelfgerapporteerde klachten, geen bouwkundige keuring en geen vastgestelde gezondheidsschade. Een scoringsrichting, een vergelijkbare schaal en een basislijn ontbreken. De enquête levert die richting niet. zware woondeprivatie dekt deze klacht niet, omdat die ook overbewoning eist en de inkomenspopulatie beperkt.",
+          "benodigdeData": "Een richtingbron voor deze klacht, een reeks of anker, en een basislijn, als de indicator ooit moet meetellen. Tot die tijd context zonder schaal."
+        },
+        {
+          "id": "KL-WON-1218",
+          "omschrijving": "Keuzevrijheid bij een verduurzamingsplicht is niet hetzelfde als administratieve lasten in euro of uren. administratieve-lasten-verduurzaming meet die lasten niet (KL-WON-1207) en telt niet mee. Een partijpositie over geen nieuwe verplichting is geen meting van die keuze. D5 blijft via de vrijheidscheck per maatregel meetellen.",
+          "benodigdeData": "Een meting van de keuzebeperking door een verduurzamingsplicht, apart van euro of uren administratieve last, als die component een indicator moet worden. Tot die tijd deze lacune."
         }
       ]
     },
@@ -3745,6 +3988,47 @@
           "toelichting": "De symmetrische vrijheid-indicator (methodiek 4.1, H11.14). Telt niet mee: schaal null (H11.22). H11.20: D5 hoort bij de regeldruk zelf. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6)."
         },
         {
+          "id": "geluidsoverlast-woning",
+          "rol": "context",
+          "omschrijving": "Bewoners ervaren geen geluidsoverlast in de woning of woonomgeving",
+          "indicator": "Aandeel bewoners dat veel, een beetje of geen geluidsoverlast rapporteert (WoON, alle bewoners, niet beperkt tot sociale huur of dakloze mensen)",
+          "eenheid": "% van de bewoners",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": null,
+          "richtingOnderbouwing": {
+            "soort": null,
+            "bron": {
+              "id": "WON-1323",
+              "citaat": "Geluidsoverlast 7% 26% 66% 100%",
+              "vindplaats": "WoON 2024, figuur 5.16, rij Geluidsoverlast. Kolommen: veel overlast, een beetje, geen, totaal."
+            },
+            "toelichting": "Context. De tabel meet gerapporteerde hinder, geen vastgestelde bron of gezondheidsschade. Uit de enquête volgt geen scoringsrichting. Minder hinder is niet omstreden gemaakt door de vraag welk middel die hinder bestrijdt. Geen schaal (KL-WON-1315)."
+          },
+          "huidig": {
+            "waarde": 7,
+            "jaar": 2024,
+            "bron": {
+              "id": "WON-1323",
+              "citaat": "Geluidsoverlast 7% 26% 66% 100%",
+              "vindplaats": "figuur 5.16, pagina 119. Waarde 7 is de kolom veel overlast. 26% is een beetje, 66% geen. 7+26+66 is 99 door afronding."
+            }
+          },
+          "schaal": null,
+          "schaalAlternatief": null,
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": null,
+            "2035": null,
+            "methode": "standaardtrend",
+            "bron": null
+          },
+          "uitkomstdoelen": [],
+          "toelichting": "Telt niet mee. De meting gaat over alle bewoners. Ze staat bij dit subthema omdat woondeprivatie hier al de woningconditie meet, en geluid daar niet in zit. Geen aparte score."
+        },
+        {
           "id": "maatschappelijke-kosten",
           "rol": "kosten",
           "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
@@ -4046,6 +4330,33 @@
           "id": "KL-WON-1312",
           "omschrijving": "De richting van zware woondeprivatie steunt op de Lissabon-zin over adequate huisvesting voor iedereen en op de metadata die ilc_mdho06a aan SDG 11 koppelt. Geen wet en geen kamerbrief noemt dit percentage. Ierland ontbreekt in de doorsnede van 2023, dus de percentielen rusten op 26 landen. Veel landen, waaronder Nederland, hebben statusvlag e. Een planbureauprognose voor deze indicator is in de geopende bronnen niet gevonden. De Nederlandse reeks is geen schaal: na de breukvlag b in 2016 resteren vijf metingen, en sinds 2020 verschijnt de indicator elke drie jaar.",
           "benodigdeData": "Een bron die lager-beter uitspreekt voor precies ilc_mdho06a, als de toetser de Lissabon-koppeling te indirect vindt. Plus een jaar waarin Ierland weer een waarde heeft."
+        },
+        {
+          "id": "KL-WON-1313",
+          "omschrijving": "Geen meting van het aandeel oudere huishoudens met een woon- of toegankelijkheidsbeperking en een onvervulde passende woonwens. Groei van het aantal 75-plussers en een beleidsopgave van voor ouderen geschikte woningen meten dat aandeel niet. Een partijzin dat ouderen geen geschikte woning kunnen vinden is een positie, geen meting. In WoON 2024 is gezocht op beperking, toegankelijkheid en onvervulde passende woonwens. Gevonden is dat gezondheid en zorgbehoefte vaker een verhuismotief worden naarmate huishoudens ouder worden. Dat vult de indicator niet.",
+          "benodigdeData": "Een WoON- of CBS-uitsplitsing: aandeel oudere huishoudens met een woon- of toegankelijkheidsbeperking dat binnen een vaste termijn geen passende woning vindt.",
+          "bronnen": [
+            {
+              "id": "WON-1323",
+              "citaat": "Naarmate huishoudens ouder worden, wordt de gezondheid en de behoefte aan zorg vaker",
+              "vindplaats": "WoON 2024, verhuisredenen. De zin loopt door met een verhuismotief. Geen aandeel met een beperking en een onvervulde woonwens."
+            }
+          ]
+        },
+        {
+          "id": "KL-WON-1314",
+          "omschrijving": "urgentieregeling meet de verplichting een urgentieregeling te hebben, niet het aantal afwijzingen en niet het aandeel toewijzingen aan een groep. Een ombudsmancasus en een partijpositie over voorrang vullen die grootheden niet.",
+          "benodigdeData": "Een register of representatieve meting van afwijzingen op urgentie en van toewijzingsaandelen, met een vaste populatie."
+        },
+        {
+          "id": "KL-WON-1315",
+          "omschrijving": "Geluidsoverlast is gemeten in WoON 2024 en staat als contextindicator geluidsoverlast-woning. Een scoringsrichting, een vergelijkbare schaal en een basislijn ontbreken. De enquête levert die richting niet. Welk middel hinder bestrijdt, staat los van de vraag of de meting klopt.",
+          "benodigdeData": "Een richtingbron voor precies deze WoON-rij, een reeks of anker, en een basislijn, als de indicator ooit moet meetellen. Tot die tijd context zonder schaal."
+        },
+        {
+          "id": "KL-WON-1316",
+          "omschrijving": "Geen representatieve meting van woonproblemen van de CBS-groep institutioneel (zorginstellingen, opvang, detentie). Het MIND-panel van 2024 gaat over toegang tot beschermd wonen onder mensen die een vragenlijst invulden, niet over die hele groep. Beschermd wonen valt niet samen met institutionele huishoudens. EU-SILC sluit collectieve huishoudens in de regel uit (KL-WON-1305).",
+          "benodigdeData": "Een representatieve bevraging van bewoners van institutionele huishoudens over hun woonproblemen, of een eerlijke vaststelling dat zo'n meting ontbreekt."
         }
       ]
     }

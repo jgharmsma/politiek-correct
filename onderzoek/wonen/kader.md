@@ -210,3 +210,7 @@ Bron: Eurostat API, geraadpleegd 2026-10-31. H11.31: per reeks een URL gefilterd
 ## 8. Hergebruik startlijst v0.1
 
 Uit `docs/woningbeleid-bronnen-template.md` is alleen de Nationale Prestatieafspraken 2025-2035 (daar WON-012) hergebruikt. Die is in de vorige run geopend en heeft hier nummer WON-005. De overige bronnen uit de startlijst zijn portaal- of overzichtspagina's zonder citeerbare cijfers voor deze subdoelen, of koopkrachtmethodiek die pas in de inventaris of scoring nodig is. Ze zijn niet opgenomen.
+
+## Signaleringscheck (v1.9, 2026-11-02)
+
+De signaleringscheck (`signalering.json`, `signalering.md`, goedgekeurd in `signalering.toets-2.md`) legt vast welke problemen mensen en betrokkenen zelf noemen. Elk breed gedragen probleem is gekoppeld aan het kader. Daarvoor zijn contextindicatoren toegevoegd, die niet meetellen in de score: ervaren achterstelling bij wonen en het regionale woningtekort (woningbouw-aanbod), niet aangenaam koel kunnen wonen en klachten over vocht en schimmel (verduurzaming-woningvoorraad), en geluidsoverlast (dakloosheid-sociale-huur), plus kennislacunes waaronder passende woningen voor ouderen. Uitwerking per subthema in `<subthema>/kader-subthema.md`.

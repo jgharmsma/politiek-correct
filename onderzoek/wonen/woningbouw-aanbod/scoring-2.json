@@ -1497,8 +1497,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -2238,13 +2238,13 @@
           "aanname": true,
           "2030": {
             "waarde": -0.1569,
-            "laag": 0,
-            "hoog": -0.5493
+            "laag": -0.5493,
+            "hoog": 0
           },
           "2035": {
             "waarde": -0.2616,
-            "laag": 0,
-            "hoog": -0.9155
+            "laag": -0.9155,
+            "hoog": 0
           },
           "afleiding": {
             "variabelen": {
@@ -2965,8 +2965,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -4374,8 +4374,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -4907,8 +4907,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -5611,33 +5611,108 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": false,
+          "aanname": true,
           "2030": {
             "waarde": 0,
             "laag": 0,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.0012,
+            "laag": -0.0195,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "w2030": {
                 "waarde": 0,
                 "laag": 0,
                 "hoog": 0
+              },
+              "w2035": {
+                "waarde": 100,
+                "laag": 0,
+                "hoog": 1600
+              },
+              "tekortNu": {
+                "waarde": 4.6,
+                "laag": 4.6,
+                "hoog": 4.6,
+                "bron": {
+                  "id": "SCR-2-002",
+                  "citaat": "Dat is een tekort van 4,6% ten opzichte van de totale voorraad.",
+                  "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd, cijfers 2026"
+                }
+              },
+              "doel": {
+                "waarde": 2,
+                "laag": 2,
+                "hoog": 2,
+                "bron": {
+                  "id": "SCR-2-002",
+                  "citaat": "Als het tekort rond de 2% ligt, is er sprake van een acceptabele spanning op de woningmarkt.",
+                  "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd"
+                }
+              },
+              "extraNodig": {
+                "waarde": 213000,
+                "laag": 213000,
+                "hoog": 213000,
+                "bron": {
+                  "id": "SCR-2-002",
+                  "citaat": "Om dit niveau te bereiken zijn er op dit moment 213 duizend woningen extra nodig.",
+                  "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd. De zin volgt op een tekort rond de 2%."
+                }
               }
             },
             "aannames": [
-              "Geen verandering van het statistische tekort verondersteld. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+              "Het aantal extra woningen is geen bronwaarde. Laag is 0. Het CPB ziet het aanbod in een stijgende markt nauwelijks reageren en noemt subsidie dan nauwelijks zinvol. De elasticiteit van gereedgemelde woningen verschilt niet significant van nul. Het EIB rekent vijf tot tien jaar voor grootschalige nieuwbouw. Een besteding die structureel pas in 2037 op 0,2 miljard euro ligt, levert dan in 2035 nog geen grootschalige oplevering.",
+              "Midden is 100 extra woningen in de voorraad van 2035. Hoog is 1.600. Dat is een ruime aanname voor een eerder of kleinschaliger pad. De specificatie noemt het bedrag van 2035 niet, alleen 0 in 2030 en structureel 0,2 miljard euro in 2037.",
+              "213 duizend woningen brengen het tekort van 4,6 naar 2 procent. Die verhouding is de procentpunt per woning. De voorraad groeit, dus het procentpunt per woning wordt iets kleiner. Dat verschil is niet apart verwerkt.",
+              "2030 blijft 0. De specificatie zet de uitgave dan op 0,0. Dat is de gegeven uitgave, niet een ongemeten effect dat op nul is gezet.",
+              "Alleen de besteding telt. De heffingsprikkel, de lasten voor grondeigenaren en de regeldruk van de heffing horen bij S45."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "w2030 * (doel - tekortNu) / extraNodig",
+            "formule2035": "w2035 * (doel - tekortNu) / extraNodig"
           },
-          "bronnen": [],
-          "toelichting": "Geen verandering van het statistische tekort verondersteld. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "bronnen": [
+            {
+              "id": "SCR-2-002",
+              "citaat": "Dat is een tekort van 4,6% ten opzichte van de totale voorraad.",
+              "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd, cijfers 2026"
+            },
+            {
+              "id": "SCR-2-002",
+              "citaat": "Om dit niveau te bereiken zijn er op dit moment 213 duizend woningen extra nodig.",
+              "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd. De zin volgt op een tekort rond de 2%."
+            },
+            {
+              "id": "SCR-2-002",
+              "citaat": "Als het tekort rond de 2% ligt, is er sprake van een acceptabele spanning op de woningmarkt.",
+              "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd"
+            },
+            {
+              "id": "SCR-2-003",
+              "citaat": "Ongerichte woningbouwsubsidies zullen het woningaanbod maar beperkt vergroten.",
+              "vindplaats": "CPB, De effecten van subsidies op woningbouw, januari 2025, samenvatting"
+            },
+            {
+              "id": "SCR-2-003",
+              "citaat": "Subsidie ten behoeve van meer woningbouw is dan nauwelijks zinvol.",
+              "vindplaats": "CPB, De effecten van subsidies op woningbouw, januari 2025. De zin ervoor: het aanbod reageert bij een stijgende markt bijna niet op prijzen."
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "De elasticiteit van gereedgemelde woningen is het kleinst in absolute waarde en bovendien niet statistisch significant van nul verschillend.",
+              "vindplaats": "CPB-notitie Prijselasticiteit van het woningaanbod, 15 augustus 2017"
+            },
+            {
+              "id": "SCR-2-006",
+              "citaat": "Het duurt vijf tot tien jaar voordat een grootschalig nieuwbouwproject wordt gerealiseerd.",
+              "vindplaats": "EIB, Meer woningen door verbouw, juli 2024, kop Kortere doorlooptijden ten opzichte van nieuwbouw"
+            }
+          ],
+          "toelichting": "Alleen het effect van de besteding. De specificatie zet de uitgave op 0 in 2030 en structureel op 0,2 miljard euro in 2037. In 2030 is het effect 0 omdat de uitgave dan 0,0 is. In 2035 is een nul niet bewezen: het structurele jaar valt na 2035 en geen bron meet het voorraadeffect in dat jaar. Aanname, met ruime band. Onderkant 0 woningen. Midden 100 extra woningen. Bovenkant 1.600 woningen. 213 duizend woningen brengen 4,6 procent naar 2 procent (2,6 procentpunt). 100 woningen is dan min 0,0012 procentpunt, 1.600 woningen is min 0,0195 procentpunt. Laag is de grootste daling. Lasten, regeldruk en de prikkel van de heffing horen bij S45."
         },
         {
           "subdoel": "woningproductie",
@@ -5663,77 +5738,123 @@
               }
             },
             "aannames": [
-              "Geen verandering van de jaarproductie verondersteld. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+              "Geen verandering van de jaarproductie verondersteld. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
             ],
             "formule2030": "nul",
             "formule2035": "nul"
           },
           "bronnen": [],
-          "toelichting": "Geen verandering van de jaarproductie verondersteld. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "toelichting": "Geen verandering van de jaarproductie verondersteld. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": false,
+          "aanname": true,
           "2030": {
             "waarde": 0,
             "laag": 0,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.0001,
+            "laag": -0.0064,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "w2030": {
                 "waarde": 0,
                 "laag": 0,
                 "hoog": 0
+              },
+              "w2035": {
+                "waarde": 100,
+                "laag": 0,
+                "hoog": 1600
+              },
+              "obPerWoning": {
+                "waarde": -0.000001,
+                "laag": 0,
+                "hoog": -0.000004
               }
             },
             "aannames": [
-              "Geen mechanisme naar deze overbewoningsindicator. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+              "Het aantal extra woningen is dezelfde aanname als bij het woningtekort van deze besteding: 0 in 2030, en in 2035 midden 100, laag 0, hoog 1.600. De onderkant is 0 omdat de structurele jaargang in 2037 valt en grootschalige oplevering volgens het EIB vijf tot tien jaar duurt.",
+              "obPerWoning volgt niet uit een bron. De bron noemt meer woningdelers bij te weinig aanbod, niet deze Eurostat-graad. Midden is 0,01 procentpunt daling per 10.000 extra woningen. De grootste daling in de band is 0,04 procentpunt per 10.000 woningen. De andere kant is geen daling.",
+              "Alleen de besteding telt. Er is wel een mechanisme (meer woningen, minder woningdelers). De nul in 2035 was geen aangetoond ontbreken van dat mechanisme. Lasten, regeldruk en de prikkel van de heffing horen bij S45."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "w2030 * obPerWoning",
+            "formule2035": "w2035 * obPerWoning"
           },
-          "bronnen": [],
-          "toelichting": "Geen mechanisme naar deze overbewoningsindicator. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "bronnen": [
+            {
+              "id": "SCR-2-002",
+              "citaat": "Te weinig aanbod leidt tot meer woningdelers, langere wachttijden sociale huur, oververhitting en een opdrijvend prijseffect.",
+              "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd, toelichting bij een tekort boven en onder een evenwichtig niveau"
+            },
+            {
+              "id": "SCR-2-006",
+              "citaat": "Het duurt vijf tot tien jaar voordat een grootschalig nieuwbouwproject wordt gerealiseerd.",
+              "vindplaats": "EIB, Meer woningen door verbouw, juli 2024, kop Kortere doorlooptijden ten opzichte van nieuwbouw"
+            }
+          ],
+          "toelichting": "Alleen het effect van de besteding op deze overbewoningsindicator. Meer aanbod hangt volgens de bron samen met minder woningdelers. De graad zelf is niet gemeten, dus de stap per woning is een aanname en de band is ruim. In 2030 is het effect 0 omdat de uitgave dan 0,0 is. In 2035 is een nul niet bewezen: het structurele bedrag valt in 2037. Midden min 0,0001 procentpunt (100 woningen), laag min 0,0064 procentpunt (1.600 woningen maal de ruime kant), hoog 0. Laag is de grootste daling. De heffing zelf hoort bij S45."
         },
         {
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": false,
+          "aanname": true,
           "2030": {
             "waarde": 0,
             "laag": 0,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.0001,
+            "laag": -0.0064,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "w2030": {
                 "waarde": 0,
                 "laag": 0,
                 "hoog": 0
+              },
+              "w2035": {
+                "waarde": 100,
+                "laag": 0,
+                "hoog": 1600
+              },
+              "obPerWoning": {
+                "waarde": -0.000001,
+                "laag": 0,
+                "hoog": -0.000004
               }
             },
             "aannames": [
-              "Geen mechanisme naar deze overbewoningsindicator. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+              "Het aantal extra woningen is dezelfde aanname als bij het woningtekort van deze besteding: 0 in 2030, en in 2035 midden 100, laag 0, hoog 1.600. De onderkant is 0 omdat de structurele jaargang in 2037 valt en grootschalige oplevering volgens het EIB vijf tot tien jaar duurt.",
+              "obPerWoning volgt niet uit een bron. De bron noemt meer woningdelers bij te weinig aanbod, niet deze Eurostat-graad. Midden is 0,01 procentpunt daling per 10.000 extra woningen. De grootste daling in de band is 0,04 procentpunt per 10.000 woningen. De andere kant is geen daling.",
+              "Alleen de besteding telt. Er is wel een mechanisme (meer woningen, minder woningdelers). De nul in 2035 was geen aangetoond ontbreken van dat mechanisme. Lasten, regeldruk en de prikkel van de heffing horen bij S45."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "w2030 * obPerWoning",
+            "formule2035": "w2035 * obPerWoning"
           },
-          "bronnen": [],
-          "toelichting": "Geen mechanisme naar deze overbewoningsindicator. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "bronnen": [
+            {
+              "id": "SCR-2-002",
+              "citaat": "Te weinig aanbod leidt tot meer woningdelers, langere wachttijden sociale huur, oververhitting en een opdrijvend prijseffect.",
+              "vindplaats": "Volkshuisvesting Nederland, Het statistisch woningtekort uitgelegd, toelichting bij een tekort boven en onder een evenwichtig niveau"
+            },
+            {
+              "id": "SCR-2-006",
+              "citaat": "Het duurt vijf tot tien jaar voordat een grootschalig nieuwbouwproject wordt gerealiseerd.",
+              "vindplaats": "EIB, Meer woningen door verbouw, juli 2024, kop Kortere doorlooptijden ten opzichte van nieuwbouw"
+            }
+          ],
+          "toelichting": "Alleen het effect van de besteding op deze overbewoningsindicator. Meer aanbod hangt volgens de bron samen met minder woningdelers. De graad zelf is niet gemeten, dus de stap per woning is een aanname en de band is ruim. In 2030 is het effect 0 omdat de uitgave dan 0,0 is. In 2035 is een nul niet bewezen: het structurele bedrag valt in 2037. Midden min 0,0001 procentpunt (100 woningen), laag min 0,0064 procentpunt (1.600 woningen maal de ruime kant), hoog 0. Laag is de grootste daling. De heffing zelf hoort bij S45."
         },
         {
           "subdoel": "plancapaciteit",
@@ -5759,13 +5880,13 @@
               }
             },
             "aannames": [
-              "Deze maatregel voegt geen plancapaciteit toe en haalt er geen af. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+              "Deze maatregel voegt geen plancapaciteit toe en haalt er geen af. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
             ],
             "formule2030": "nul",
             "formule2035": "nul"
           },
           "bronnen": [],
-          "toelichting": "Deze maatregel voegt geen plancapaciteit toe en haalt er geen af. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "toelichting": "Deze maatregel voegt geen plancapaciteit toe en haalt er geen af. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
         },
         {
           "subdoel": "doorlooptijd-woningbouw",
@@ -5791,7 +5912,7 @@
               }
             },
             "aannames": [
-              "Geen aanwijzing dat de doorlooptijd van start tot oplevering verandert. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+              "Geen aanwijzing dat de doorlooptijd van start tot oplevering verandert. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
             ],
             "formule2030": "nul",
             "formule2035": "nul"
@@ -5803,7 +5924,7 @@
               "vindplaats": "EIB, Meer woningen door verbouw, 2024, paragraaf over doorlooptijd"
             }
           ],
-          "toelichting": "Geen aanwijzing dat de doorlooptijd van start tot oplevering verandert. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "toelichting": "Geen aanwijzing dat de doorlooptijd van start tot oplevering verandert. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
         },
         {
           "subdoel": "administratieve-lasten-woningbouw",
@@ -5829,13 +5950,13 @@
               }
             },
             "aannames": [
-              "Geen nieuwe procedurelast en geen schrapping die de last per woning in euro verandert. Een meting in euro per woning is niet gevonden. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+              "Geen nieuwe procedurelast en geen schrapping die de last per woning in euro verandert. Een meting in euro per woning is niet gevonden. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
             ],
             "formule2030": "nul",
             "formule2035": "nul"
           },
           "bronnen": [],
-          "toelichting": "Geen nieuwe procedurelast en geen schrapping die de last per woning in euro verandert. Een meting in euro per woning is niet gevonden. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "toelichting": "Geen nieuwe procedurelast en geen schrapping die de last per woning in euro verandert. Een meting in euro per woning is niet gevonden. De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
         },
         {
           "subdoel": "maatschappelijke-kosten",
@@ -5889,7 +6010,7 @@
               "vindplaats": "71486NED TypedDataSet, LeeftijdReferentiepersoon=10000, RegioS=NL01, Perioden=2026JJ00"
             }
           ],
-          "toelichting": "De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035. De heffing kan gemeenten eerder prikkelen. Dat moment is niet gegeven en niet ingevuld."
+          "toelichting": "De uitgave is 0 in 2030 en structureel 0,2 miljard in 2037, buiten de horizon. Daarom geen voorraadeffect in 2030 en 2035."
         }
       ],
       "overlapMet": [
@@ -5984,9 +6105,7 @@
           "factor": 0.45
         }
       ],
-      "conflicteertMet": [
-        "S45"
-      ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -6828,8 +6947,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -7597,8 +7716,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -10064,8 +10183,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -10831,8 +10950,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 2,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -10875,13 +10994,13 @@
           "aanname": true,
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": -0.0244
+            "laag": -0.0244,
+            "hoog": 0
           },
           "2035": {
             "waarde": -0.0366,
-            "laag": 0,
-            "hoog": -0.1831
+            "laag": -0.1831,
+            "hoog": 0
           },
           "afleiding": {
             "variabelen": {
@@ -11500,8 +11619,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -12369,8 +12488,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -12979,8 +13098,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -14379,8 +14498,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -15801,8 +15920,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -16779,8 +16898,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -17605,8 +17724,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -18626,8 +18745,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": -1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -19880,8 +19999,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -22662,8 +22781,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -24530,8 +24649,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": -1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -25281,8 +25400,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -27802,9 +27921,7 @@
           "factor": 0.45
         }
       ],
-      "conflicteertMet": [
-        "S10"
-      ],
+      "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
@@ -27916,8 +28033,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": -1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -27960,8 +28077,8 @@
           },
           "2035": {
             "waarde": -0.0244,
-            "laag": 0,
-            "hoog": -0.1953
+            "laag": -0.1953,
+            "hoog": 0
           },
           "afleiding": {
             "variabelen": {
@@ -29220,8 +29337,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": -1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -29725,8 +29842,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -30230,8 +30347,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 2,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -30994,8 +31111,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -32285,8 +32402,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         },
         {
           "uitkomstdoel": "D1",
@@ -32329,13 +32446,13 @@
           "aanname": true,
           "2030": {
             "waarde": -0.0098,
-            "laag": 0,
-            "hoog": -0.0195
+            "laag": -0.0195,
+            "hoog": 0
           },
           "2035": {
             "waarde": -0.0195,
-            "laag": 0,
-            "hoog": -0.0391
+            "laag": -0.0391,
+            "hoog": 0
           },
           "afleiding": {
             "variabelen": {
@@ -36437,8 +36554,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 2,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {
@@ -37037,8 +37154,8 @@
       "neveneffecten": [
         {
           "uitkomstdoel": "D4",
-          "score": 1,
-          "toelichting": "Toegang tot een woning. Het tekortsubdoel meet dit, maar telt niet mee omdat de schaal null is. Daarom blijft dit deel als neveneffect staan."
+          "score": 0,
+          "toelichting": "Het aanbod- of toegangseffect loopt al via het subdoel woningtekort. Dat subdoel heeft in kaderversie 5 een ankerschaal en telt mee, en meet D4 (H11.6). Er blijft geen deel over dat het tekort niet meet. Daarom score 0."
         }
       ],
       "checks": {

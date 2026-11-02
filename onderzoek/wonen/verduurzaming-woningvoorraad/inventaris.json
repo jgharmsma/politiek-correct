@@ -1,17 +1,21 @@
 {
   "thema": "wonen",
   "subthema": "verduurzaming-woningvoorraad",
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-10-31",
   "huidigBeleid": {
-    "omschrijving": "Peildatum 31 oktober 2026. Minderheidskabinet-Jetten (D66, VVD, CDA). De Tweede Kamer telt 17 fracties. PRO heeft 20 zetels. Keuzes in Kaart (oktober 2025) gebruikt nog de naam GroenLinks-PvdA. NSC heeft geen zetels en geen maatregel. Huidig en aangekondigd: ISDE, SVVE, SVOH, SAH, Warmtefonds, de uitgelopen specifieke uitkering voor lokale isolatie, de gemeentelijke energiearmoedepost die na 2028 op nul staat, NPLV-aanvulling 135 miljoen vanaf 2029, isolatie Groningen en Noord-Drenthe, NPLW-procesgeld, ontzorging van vve's, een kleine restregel van het isolatieprogramma, het einde van de salderingsderving na 2026, de aangekondigde labelnorm D voor huur per 1 januari 2029 (nog in voorhang), de aangekondigde hybride norm per 2029, de energielabelpunten in het WWS, staatsdeelneming in warmte binnen bestaande kaders, en de eerste EPBD-tranche. Het Nationaal Isolatieoffensief is de naam in de beleidsagenda. Een eigen begrotingsregel met dat woord en een bedrag is niet gevonden. Het geld zit in de genoemde posten. Directe huishouduitstoot hoort op uitstoot-huishoudens. Verschoven productie bij een warmtepomp of een warmtenet is eenmaal neveneffect D7 en gaat niet naar broeikasgas-index.",
+    "omschrijving": "Peildatum 31 oktober 2026. Minderheidskabinet-Jetten (D66, VVD, CDA). De Tweede Kamer telt 17 fracties. PRO heeft 20 zetels. Keuzes in Kaart (oktober 2025) gebruikt nog de naam GroenLinks-PvdA. NSC heeft geen zetels en geen maatregel. Huidig en aangekondigd: ISDE, SVVE, SVOH, SAH lopende vaststellingen, SAH warmteprojecten, Renovatieversneller, Energiehuis SCF, NIP soortenmanagement, Warmtefonds, de uitgelopen specifieke uitkering voor lokale isolatie, de gemeentelijke energiearmoedepost die na 2028 op nul staat, NPLV-aanvulling 135 miljoen vanaf 2029, isolatie Groningen en Noord-Drenthe inclusief uitvoering, ontzorging en de overige Nij Begun-regels die in 2030 nog een bedrag hebben, NPLW-procesgeld en de aparte uitvoeringsopdracht, ontzorging van vve's, een kleine restregel van het isolatieprogramma, het einde van de salderingsderving na 2026, de aangekondigde labelnorm D voor huur per 1 januari 2029 (nog in voorhang), de aangekondigde hybride norm per 2029, de energielabelpunten in het WWS, staatsdeelneming in warmte met de geboekte organisatiekosten en een apart onbekende overnameprijs, en de eerste EPBD-tranche. Het Nationaal Isolatieoffensief is de naam in de beleidsagenda. Een eigen begrotingsregel met dat woord en een bedrag is niet gevonden. Het geld zit in de genoemde posten. Directe huishouduitstoot hoort op uitstoot-huishoudens. Verschoven productie bij een warmtepomp of een warmtenet is eenmaal neveneffect D7 en gaat niet naar broeikasgas-index.",
     "maatregelIds": [
       "m-isde",
       "m-svve",
       "m-svoh",
       "m-sah",
+      "m-sah-warmteprojecten",
+      "m-renovatieversneller",
+      "m-energiehuis-scf",
       "m-warmtefonds",
       "m-nip-lokaal",
+      "m-nip-soorten",
       "m-energiearmoede-gemeenten",
       "m-nplv",
       "m-groningen-isolatie",
@@ -23,6 +27,7 @@
       "m-hybride-norm",
       "m-wws-energielabel",
       "m-warmtenet-staat",
+      "m-warmtenet-overname",
       "m-epbd-tranches"
     ],
     "bronnen": [
@@ -284,7 +289,7 @@
         "laag": 10,
         "hoog": 10,
         "kostenStatus": "bron",
-        "toelichting": "10.200 x € 1.000, afgerond 10 miljoen euro in 2030. Betaling van al toegekende subsidies. Geen aparte uitvoeringspost gevonden boven op de regel.",
+        "toelichting": "10.200 x € 1.000, afgerond 10 miljoen euro in 2030. Betaling van al toegekende subsidies. Geen aparte uitvoeringspost gevonden boven op deze regel. SAH warmteprojecten is een andere regel (38.500 in 2030) en staat in m-sah-warmteprojecten, niet in deze 10 miljoen.",
         "bronnen": [
           {
             "id": "WON-1502",
@@ -308,6 +313,194 @@
       },
       "dekking": {
         "omschrijving": "Gedekt op begroting VRO, artikel 2, deels via het Klimaatfonds.",
+        "eigen": true
+      }
+    },
+    {
+      "id": "m-sah-warmteprojecten",
+      "naam": "SAH warmteprojecten, subsidie voor aardgasvrije huurwoningen",
+      "omschrijving": "Aparte begrotingsregel naast de lopende SAH-vaststellingen van m-sah. Vanuit het Klimaat- en energiefonds is 77 miljoen beschikbaar voor de nieuwe SAH-openstelling, voor inpandige aanpassingen waarmee huurwoningen aardgasvrij worden. Openstelling 1 oktober 2026. In 2030 staat 38,5 miljoen. Niet dezelfde 10 miljoen als m-sah. Productie van warmte uit een net is neveneffect D7.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "Vanuit het Klimaat- en energiefonds is in totaal € 77 mln. beschikbaar waarmee vanuit de nieuwe SAH regeling subsidie kan worden verleend",
+            "vindplaats": "Artikel 2, toelichting SAH warmteprojecten"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "SAH warmteprojecten 0 15.000 23.500 0 0 38.500 0",
+            "vindplaats": "Artikel 2, subsidies, x € 1.000, 2025-2031. 38.500 is kolom 2030."
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 39,
+        "laag": 39,
+        "hoog": 39,
+        "kostenStatus": "bron",
+        "toelichting": "38.500 x € 1.000 = 38,5 miljoen euro in 2030, afgerond 39. Extra overheidsuitgave. De 77 miljoen is het totale fondsbedrag voor de openstelling, niet het jaar 2030. Niet optellen bij de 10 miljoen van m-sah.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "SAH warmteprojecten 0 15.000 23.500 0 0 38.500 0",
+            "vindplaats": "Artikel 2. 38.500 is kolom 2030."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 39,
+        "laag": 39,
+        "hoog": 39,
+        "toelichting": "Zelfde regel. 2026 is 15 miljoen, 2027 is 23,5 miljoen, 2028 en 2029 zijn 0, 2030 is 38,5 miljoen.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "SAH warmteprojecten 0 15.000 23.500 0 0 38.500 0",
+            "vindplaats": "Artikel 2"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Gedekt vanuit het Klimaat- en energiefonds, begroting VRO, artikel 2.",
+        "eigen": true
+      }
+    },
+    {
+      "id": "m-renovatieversneller",
+      "naam": "Renovatieversneller, procesondersteuning en opschaling",
+      "omschrijving": "Subsidie om verduurzaming van huurwoningen op te schalen via vraag- en aanbodbundeling. De resterende middelen horen bij Verbouwstromen, de subsidieregeling procesondersteuning opschaling renovatieprojecten (SPOR) en een subsidie voor een industriële aanpak van EFG-labels bij corporaties. In 2030 staat 2,35 miljoen. De corporatie-investering zelf zit niet in m-label-efg, omdat die daar niet additioneel is. Deze subsidie is de publieke procespost en telt hier eenmaal.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "Om de opschaling van de verduurzaming van (huur)woningen te bevorderen",
+            "vindplaats": "Artikel 2, toelichting Renovatieversneller"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "Renovatieversneller 31.837 20.136 13.627 11.341 3.150 2.350 0",
+            "vindplaats": "Artikel 2, subsidies, x € 1.000. 2.350 is kolom 2030."
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 2,
+        "laag": 2,
+        "hoog": 2,
+        "kostenStatus": "bron",
+        "toelichting": "2.350 x € 1.000 = 2,35 miljoen euro in 2030, afgerond 2. Extra overheidsuitgave. Geen tweede uitvoeringspost boven de regel gevonden. Niet aftrekken van de private labelinvestering.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "Renovatieversneller 31.837 20.136 13.627 11.341 3.150 2.350 0",
+            "vindplaats": "Artikel 2. 2.350 is kolom 2030."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 2,
+        "laag": 2,
+        "hoog": 2,
+        "toelichting": "Zelfde subsidie. 2031 is 0.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "Renovatieversneller 31.837 20.136 13.627 11.341 3.150 2.350 0",
+            "vindplaats": "Artikel 2"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Gedekt op begroting VRO, artikel 2.",
+        "eigen": true
+      }
+    },
+    {
+      "id": "m-energiehuis-scf",
+      "naam": "Energiehuis, Social Climate Fund",
+      "omschrijving": "Twee regels. Subsidie Energiehuis SCF: 3,8 miljoen per jaar van 2027 tot en met 2030. Bijdrage aan medeoverheden: lokale energiehulp voor huishoudens met een laag inkomen en hoge energielasten, in 2030 0,467 miljoen. Samen 4,267 miljoen, afgerond 4. De toelichting noemt voor 2027 42,7 miljoen aan de bijdrage. Dat jaar is niet het referentiejaar. Niet dezelfde post als de gemeentelijke energiearmoede die na 2028 op 0 staat.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "Het Social Climate Fund (SCF) is een Europees fonds waar Nederland een bijdrage voor aanvraagt voor de periode 2027-2032.",
+            "vindplaats": "Artikel 2, toelichting Energiehuis SCF"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "Ondersteuning huishoudens met laag besteedbaar inkomen en hoge energielasten via lokale uitvoering van het Energiehuis",
+            "vindplaats": "SiSa, korte duiding Energiehuis SCF"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 4,
+        "laag": 4,
+        "hoog": 4,
+        "kostenStatus": "bron",
+        "toelichting": "Subsidie 3.800 plus bijdrage aan medeoverheden 467, beide x € 1.000 in 2030, samen 4,267 miljoen, afgerond 4. Beide zijn overheidsuitgaven. Niet de 42,7 miljoen van 2027 nog eens.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "Energiehuis SCF 0 0 3.800 3.800 3.800 3.800 0",
+            "vindplaats": "Artikel 2, subsidies. 3.800 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Energiehuis SCF (Klimaat- en energiefonds) 0 156 42.747 976 467 467 467",
+            "vindplaats": "Artikel 2, bijdrage aan medeoverheden. 467 is kolom 2030. 42.747 is 2027."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 4,
+        "laag": 4,
+        "hoog": 4,
+        "toelichting": "Zelfde twee regels in 2030.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "Energiehuis SCF 0 0 3.800 3.800 3.800 3.800 0",
+            "vindplaats": "Artikel 2, subsidies"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Gedekt vanuit het Klimaat- en energiefonds en het Social Climate Fund, begroting VRO, artikel 2.",
         "eigen": true
       }
     },
@@ -439,6 +632,67 @@
       }
     },
     {
+      "id": "m-nip-soorten",
+      "naam": "NIP soortenmanagement, natuurinclusief isoleren",
+      "omschrijving": "Specifieke uitkering om soortenmanagementplannen te maken, zodat isoleren onder de Omgevingswet door kan gaan zonder beschermde diersoorten te doden. In 2030 staat 6 miljoen. De KEF-regel met dezelfde naam staat in 2030 op 0 en is niet opgeteld. Dit is uitvoering die isolatie mogelijk maakt, niet een tweede isolatiesubsidie naast het NIP dat in 2030 op 0 staat.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "Middelen voor inzet op versnelling natuurinclusief isoleren",
+            "vindplaats": "SiSa J117, korte duiding NIP Soortenmanagement"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "NIP (Soortenmanagement) 0 0 4.000 5.000 5.000 6.000 0",
+            "vindplaats": "Artikel 2, bijdrage aan medeoverheden, x € 1.000. 6.000 is kolom 2030."
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 6,
+        "laag": 6,
+        "hoog": 6,
+        "kostenStatus": "bron",
+        "toelichting": "6.000 x € 1.000 = 6 miljoen euro in 2030. Overheidsuitgave voor de plannen die isolatie mogelijk maken. De regel NIP (Soortenmanagement) Klimaat- en energiefonds is 0 in 2030 en telt niet mee.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "NIP (Soortenmanagement) 0 0 4.000 5.000 5.000 6.000 0",
+            "vindplaats": "Artikel 2. 6.000 is kolom 2030."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 6,
+        "laag": 6,
+        "hoog": 6,
+        "toelichting": "Zelfde uitkering. 2027 is 4 miljoen, 2028 en 2029 zijn 5 miljoen, 2031 is 0.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "NIP (Soortenmanagement) 0 0 4.000 5.000 5.000 6.000 0",
+            "vindplaats": "Artikel 2"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Gedekt op begroting VRO, artikel 2, regeling specifieke uitkering versnelling natuurinclusief isoleren.",
+        "eigen": true
+      }
+    },
+    {
       "id": "m-energiearmoede-gemeenten",
       "naam": "Ondersteuning aanpak energiearmoede via gemeenten",
       "omschrijving": "Bijdrage aan medeoverheden. 45 miljoen euro in 2026 en in 2027, 5 miljoen in 2028, daarna 0. De begroting splitst niet welk deel isolatie is en welk deel hulp bij de rekening. Overlap met klimaat-energie, subthema energierekening, als het om betalingsproblemen gaat. De directe uitstoot blijft hier. Referentie scorejaar 2030 is 0.",
@@ -553,8 +807,8 @@
     },
     {
       "id": "m-groningen-isolatie",
-      "naam": "Isolatie en ventilatie Groningen en Noord-Drenthe (Nij Begun)",
-      "omschrijving": "Rijksuitgave voor isolatie en ventilatie in het versterkingsgebied. De reeks blijft ook na 2026 hoog. Referentie 2030: 128 miljoen euro. Dit is regionale veiligheid en verduurzaming samen. Niet hetzelfde als de landelijke ISDE.",
+      "naam": "Verduurzaming Groningen en Noord-Drenthe (Nij Begun), inclusief uitvoering",
+      "omschrijving": "Rijksuitgaven voor isolatie en ventilatie in het versterkingsgebied, plus de aparte regels voor de uitvoeringsorganisatie, het ontzorgingsprogramma, de overige bijdrage aan medeoverheden, een subsidierest, innovatie en een bijdrage aan een ZBO. Referentie 2030 is de som van die regels, afgerond 143 miljoen euro. De wooncorporatieregel staat in 2027 op 76,8 miljoen en in 2030 op 0, en telt daarom niet mee in het jaarbedrag. Dit is regionale veiligheid en verduurzaming samen. Niet hetzelfde als de landelijke ISDE of als de landelijke ontzorging van vve's.",
       "herkomst": [
         {
           "soort": "kabinet",
@@ -572,29 +826,69 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 128,
-        "laag": 128,
-        "hoog": 128,
+        "mlnPerJaar": 143,
+        "laag": 143,
+        "hoog": 143,
         "kostenStatus": "bron",
-        "toelichting": "127.779 x € 1.000, afgerond 128 miljoen euro in 2030. Extra overheidsuitgave. Uitvoering van de regio zit in een andere regel (uitvoeringsorganisatie) en is hier niet nog eens bij geteld.",
-        "bronnen": [
-          {
-            "id": "WON-1502",
-            "citaat": "isolatie en ventilatie 232.535 135.361 141.140 129.721 127.998 127.779 103.928",
-            "vindplaats": "Artikel 2. 127.779 is kolom 2030."
-          }
-        ]
-      },
-      "budgettair": {
-        "mlnPerJaar": 128,
-        "laag": 128,
-        "hoog": 128,
-        "toelichting": "Zelfde rijksuitgave.",
+        "toelichting": "Som van de kolom 2030, bedragen x € 1.000: isolatie en ventilatie 127.779, uitvoeringsorganisatie 5.015, ontzorgingsprogramma 3.501, overige bijdrage aan medeoverheden 4.478, subsidie 1.000, innovatie 500, bijdrage ZBO 750. Totaal 143.023, afgerond 143 miljoen euro. Elke regel eenmaal. De SiSa-regels die isolatie plus uitvoering (132,79 miljoen) en ontzorging plus overige ondersteuning bundelen, zijn dezelfde euro's en zijn niet nog eens opgeteld. Wooncorporaties 0 in 2030. De toelichting noemt daarnaast jaarlijks 5 miljoen voor de uitvoeringsorganisatie. Dat is de regel van 5.015, niet een bedrag erbovenop.",
         "bronnen": [
           {
             "id": "WON-1502",
             "citaat": "Verduurzaming Groningen en Noord-Drenthe isolatie en ventilatie 232.535 135.361 141.140 129.721 127.998 127.779 103.928",
-            "vindplaats": "Artikel 2"
+            "vindplaats": "Artikel 2. 127.779 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Verduurzaming Groningen en Noord-Drenthe uitvoeringsorganisatie 5.000 11.215 5.015 5.015 5.015 5.015 5.015",
+            "vindplaats": "Artikel 2. 5.015 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Verduurzaming Groningen en Noord-Drenthe ontzorgingsprogramma 3.000 3.001 3.501 3.501 3.501 3.501 3.501",
+            "vindplaats": "Artikel 2. 3.501 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Verduurzaming Groningen en Noord-Drenthe 13.732 9.651 6.038 6.503 5.679 4.478 33.259",
+            "vindplaats": "Artikel 2, bijdrage aan medeoverheden, de regel naast isolatie, ontzorging en uitvoering. 4.478 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Tevens is ook budget beschikbaar voor de uitvoeringsorganisatie, jaarlijks € 5 mln.",
+            "vindplaats": "Toelichting isolatie en ventilatie"
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Ontzorgingsprogramma en overige ondersteuning gemeenten en provincie",
+            "vindplaats": "SiSa, korte duiding. Dezelfde ondersteuning als de regels 3.501 en 4.478, niet een extra bedrag."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 143,
+        "laag": 143,
+        "hoog": 143,
+        "toelichting": "Zelfde som. Wooncorporaties is 76.750 in 2025-2027 en 0 in 2030, en zit niet in dit jaarbedrag.",
+        "bronnen": [
+          {
+            "id": "WON-1502",
+            "citaat": "Verduurzaming Groningen en Noord-Drenthe Wooncorperaties 76.750 76.750 76.750 0 0 0 0",
+            "vindplaats": "Artikel 2. 2030 is 0. De spelling Wooncorperaties staat zo in de tabel."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Verduurzaming Groningen en Noord-Drenthe 324 669 1.000 1.000 1.000 1.000 1.000",
+            "vindplaats": "Artikel 2, subsidies. 1.000 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Verduurzaming Groningen en Noord-Drenthe innovatie 0 0 500 500 500 500 500",
+            "vindplaats": "Artikel 2, subsidies. 500 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Verduurzaming Groningen en Noord-Drenthe 273 780 750 750 750 750 694",
+            "vindplaats": "Artikel 2, bijdrage aan ZBO's. 750 is kolom 2030."
           }
         ]
       },
@@ -606,7 +900,7 @@
     {
       "id": "m-nplw",
       "naam": "Nationaal Programma Lokale Warmtetransitie, bijdrage aan gemeenten",
-      "omschrijving": "Gemeenten stellen uiterlijk eind 2027 warmteprogramma's vast. De rijksbijdrage voor het programma is 9 miljoen euro per jaar van 2027 tot en met 2030 en 0 in 2031. Dat is procesgeld, niet de aanleg van het net. De aanleg zelf zit niet in dit bedrag. Productie van warmte is neveneffect D7.",
+      "omschrijving": "Gemeenten stellen uiterlijk eind 2027 warmteprogramma's vast. De rijksbijdrage aan regio's is 9 miljoen euro per jaar van 2027 tot en met 2030. Daarnaast staat een opdracht voor de uitvoering van het programma, in 2030 2,023 miljoen. Samen afgerond 11 miljoen. Dat is procesgeld en uitvoering, niet de aanleg van het net. De aanleg zelf zit niet in dit bedrag. Productie van warmte is neveneffect D7.",
       "herkomst": [
         {
           "soort": "kabinet",
@@ -625,6 +919,15 @@
             "citaat": "Nationaal Programma Lokale Warmtetransitie 16.149 9.285 9.000 9.000 9.000 9.000 0",
             "vindplaats": "Artikel 2, bijdrage aan medeoverheden, x € 1.000, 2025-2031"
           }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Begroting VRO 2027",
+          "bron": {
+            "id": "WON-1502",
+            "citaat": "Voor de uitvoering van het Programma is jaarlijks € 2 mln. beschikbaar tot en met 2030.",
+            "vindplaats": "Artikel 2, toelichting NPLW, opdrachten"
+          }
         }
       ],
       "onderdeelHuidigBeleid": true,
@@ -633,29 +936,39 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 9,
-        "laag": 9,
-        "hoog": 9,
+        "mlnPerJaar": 11,
+        "laag": 11,
+        "hoog": 11,
         "kostenStatus": "bron",
-        "toelichting": "9 miljoen euro per jaar in 2027-2030. Het bedrag is de bijdrage zelf, inclusief de gemeentelijke inzet die het Rijk betaalt. Geen tweede uitvoeringspost.",
+        "toelichting": "Twee regels, eenmaal opgeteld. Bijdrage aan medeoverheden 9.000 in 2030. Opdrachten 2.023 in 2030. Samen 11,023 miljoen, afgerond 11. De toelichting noemt voor de uitvoering jaarlijks 2 miljoen tot en met 2030. Het tabelgetal 2.023 is het jaarbedrag. Niet nog een derde uitvoeringspost.",
         "bronnen": [
           {
             "id": "WON-1502",
             "citaat": "Nationaal Programma Lokale Warmtetransitie 16.149 9.285 9.000 9.000 9.000 9.000 0",
-            "vindplaats": "Artikel 2. Vanaf 2027 viermaal 9.000."
+            "vindplaats": "Artikel 2, bijdrage aan medeoverheden. Vanaf 2027 viermaal 9.000."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Nationaal Programma Lokale Warmtetransitie 2.058 2.208 2.284 2.024 2.023 2.023 0",
+            "vindplaats": "Artikel 2, opdrachten. 2.023 is kolom 2030."
+          },
+          {
+            "id": "WON-1502",
+            "citaat": "Voor de uitvoering van het Programma is jaarlijks € 2 mln. beschikbaar tot en met 2030.",
+            "vindplaats": "Toelichting NPLW"
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 9,
-        "laag": 9,
-        "hoog": 9,
-        "toelichting": "Zelfde bijdrage.",
+        "mlnPerJaar": 11,
+        "laag": 11,
+        "hoog": 11,
+        "toelichting": "Zelfde twee regels. 9 miljoen SPUK plus 2,023 miljoen uitvoering, afgerond 11.",
         "bronnen": [
           {
             "id": "WON-1502",
-            "citaat": "Nationaal Programma Lokale Warmtetransitie 16.149 9.285 9.000 9.000 9.000 9.000 0",
-            "vindplaats": "Artikel 2"
+            "citaat": "Nationaal Programma Lokale Warmtetransitie 2.058 2.208 2.284 2.024 2.023 2.023 0",
+            "vindplaats": "Artikel 2, opdrachten"
           }
         ]
       },
@@ -841,7 +1154,7 @@
     {
       "id": "m-label-efg",
       "naam": "Minimum label D voor huurwoningen per 1 januari 2029",
-      "omschrijving": "Ontwerpbesluit, op de peildatum in voorhang bij beide Kamers. Daarna nog advies van de Raad van State. Het kabinet wil het eind 2026 in het Besluit bouwwerken leefomgeving. Verhuurders moeten huurwoningen met label E, F of G uiterlijk 1 januari 2029 op minimaal D hebben. Corporaties spraken dat al af voor 2028. Het besluit noemt hun investering daarom gepercipieerd en niet additioneel. Private verhuurders: 1.798 miljoen euro totale investering in het scenario inwerkingtreding 2028, prijs na inflatie. Subsidies gemiddeld 25 procent zitten niet in dat bedrag. Coalitie: labels C en D per 2040 uitfaseren. Dat latere doel heeft in het ontwerpbesluit nog geen investeringsbedrag. Onderzoek naar de vorm staat in de begroting. Overlap met betaalbaarheid-huur, maatregel m-huurverlaging-slecht-label: dat is de huurprijs, dit is de prestatie-eis. De huurkorting van GroenLinks-PvdA en de automatische verlaging van de SP zijn varianten van de prijs, niet van deze eis.",
+      "omschrijving": "Ontwerpbesluit, op de peildatum in voorhang bij beide Kamers. Daarna nog advies van de Raad van State. Het kabinet wil het eind 2026 in het Besluit bouwwerken leefomgeving. Verhuurders moeten huurwoningen met label E, F of G uiterlijk 1 januari 2029 op minimaal D hebben. Corporaties spraken dat al af voor 2028. Het besluit noemt hun investering en hun naleving daarom gepercipieerd en niet additioneel. Alleen de private populatie telt hier, scenario 2028: investering 1.798 miljoen euro en naleving 77,719 miljoen euro. Het totaal van 91 miljoen naleving telt corporaties mee en is niet gebruikt. Subsidies gemiddeld 25 procent zitten niet in het investeringsbedrag en zijn al geboekt bij m-svoh en m-isde. Die aftrek vervalt als een pakket die subsidies schrapt. Coalitie: labels C en D per 2040 uitfaseren. Dat latere doel heeft in het ontwerpbesluit nog geen investeringsbedrag. Overlap met betaalbaarheid-huur, maatregel m-huurverlaging-slecht-label: daar zit ook een schatting van deze uitgelokte isolatie-investering. Bij samenvoeging telt die investering eenmaal, hier bij de prestatie-eis. De huurkorting van GroenLinks-PvdA en de automatische verlaging van de SP zijn varianten van de prijs, niet van deze eis.",
       "herkomst": [
         {
           "soort": "kabinet",
@@ -886,12 +1199,22 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 82,
-        "laag": 41,
-        "hoog": 164,
+        "mlnPerJaar": 91,
+        "laag": 45,
+        "hoog": 182,
         "kostenStatus": "geschat",
-        "toelichting": "Bron: private investering scenario 2028 is 1.798 miljoen euro, eenmalig. Nalevingskosten (offerte, planning, controle) scenario 2028: 91 miljoen, eenmalig, boven op de investering. Gemeentelijke handhaving: het besluit noemt een aanvraag bij het Klimaatfonds zonder eurobedrag in de geopende tekst. Aanname handhaving 10 miljoen per jaar, band 5 tot 20. Aanname: de eenmalige bedragen uitsmeren over 20 jaar, omdat de levensduur niet in het besluit staat. 75 procent van 1.798, omdat het besluit gemiddeld 25 procent subsidie noemt die niet in het investeringsbedrag zit en die al bij SVOH en ISDE staat. (0,75 x 1798 + 91) / 20 + 10 = 82. Band helft tot dubbele: 41 tot 164. Die band dekt ook een uitsmeerperiode van ongeveer 10 tot 40 jaar. Corporatie-investering niet meegeteld. Energiebesparing in euro staat niet als totaal in het besluit en is niet afgetrokken.",
+        "toelichting": "Zelfde additionele populatie voor investering en naleving: private verhuurders, scenario 2028. 2027 en 2028 zijn alternatieve invoeringsscenario's, geen optelsom. Private investering 1.798,186 miljoen. Private naleving 77,719 miljoen (€ 77.718.814), niet 91,108 miljoen. Corporatie-investering 330 miljoen en corporatienaleving 13,389 miljoen zijn niet additioneel vanwege de NPA en zijn niet meegenomen. Gemiddeld 25 procent subsidie zit niet in de investering en staat al bij m-svoh en m-isde. Aftrek alleen in een pakket dat die subsidies houdt. Aanname: eenmalige bedragen uitsmeren over 20 jaar. (0,75 x 1798,186 + 77,719) / 20 = 71,3. Bestuurlijke lasten: Sira raamt 39,4 miljoen in totaal, met de piek in 2029 en 2030. Dat is geen vast jaarbedrag. Aanname: ongeveer de helft, 20 miljoen, valt in 2030 en de andere helft in 2029. 71,3 + 20 = 91. Band 45 tot 182, omdat de post door de aannames geschat is. De band dekt ook een andere verdeling van de 39,4 miljoen over de piekjaren. Na 2030 noemt één scenario circa 19 miljoen in totaal. De reservering van 29 miljoen in het Klimaatfonds hoort bij die latere lasten, niet bij een tweede jaarbedrag 2030. Energiebesparing in euro is niet als totaal afgetrokken. Nieuwe energielabels zijn geen plicht en zijn niet opgeteld.",
         "bronnen": [
+          {
+            "id": "WON-1508",
+            "citaat": "€ 1.798.186.233",
+            "vindplaats": "Tabel totale investeringskosten, private verhuurders, scenario 2028."
+          },
+          {
+            "id": "WON-1508",
+            "citaat": "€ 77.718.814",
+            "vindplaats": "Tabel regeldruk, private verhuurders, scenario 2028, paragraaf 5.1.3."
+          },
           {
             "id": "WON-1508",
             "citaat": "Gemiddeld is bij deze subsidies uit te gaan van 25%",
@@ -899,27 +1222,42 @@
           },
           {
             "id": "WON-1508",
-            "citaat": "€ 91.108.114",
-            "vindplaats": "Tabel regeldruk uitvoering, totaal scenario 2028."
+            "citaat": "39,4 miljoen euro",
+            "vindplaats": "Paragraaf 5.2. Sira, totaal bestuurlijke lasten, piek in 2029 en 2030."
+          },
+          {
+            "id": "WON-1508",
+            "citaat": "Voor corporaties leidt deze regelgeving daardoor tot gepercipieerde kosten en in elk geval niet tot additionele investeringskosten.",
+            "vindplaats": "Paragraaf 5.1.4"
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 10,
-        "laag": 5,
-        "hoog": 20,
-        "toelichting": "Alleen de geraamde gemeentelijke handhaving. De private investering is geen rijksuitgave. De 25 procent subsidie staat bij SVOH en ISDE.",
+        "mlnPerJaar": 20,
+        "laag": 10,
+        "hoog": 40,
+        "toelichting": "Alleen de geraamde bestuurlijke lasten in 2030. Aanname 20 miljoen, ongeveer de helft van de Sira-totaalraming van 39,4 miljoen, band 10 tot 40. De private investering is geen rijksuitgave. De 25 procent subsidie staat bij m-svoh en m-isde. De reservering van 29 miljoen dekt een scenario van circa 19 miljoen na 2030, niet deze 20 miljoen nog eens.",
         "bronnen": [
           {
             "id": "WON-1508",
-            "citaat": "Omdat adequaat toezicht en handhaving mogelijk meer middelen vraagt",
+            "citaat": "39,4 miljoen euro",
             "vindplaats": "Paragraaf 5.2"
+          },
+          {
+            "id": "WON-1508",
+            "citaat": "een reservering van 29 miljoen euro",
+            "vindplaats": "Paragraaf 5.2, Klimaatfonds, lasten na 2030"
+          },
+          {
+            "id": "WON-1508",
+            "citaat": "ca 19 miljoen euro",
+            "vindplaats": "Paragraaf 5.2, één scenario na 2030"
           }
         ]
       },
       "dekking": {
-        "omschrijving": "Geen eigen dekking in de geopende bron. Doorrekenen met de twee standaarddekkingen: generieke lastenverzwaring naar draagkracht en generieke uitgavenverlaging (methodiek 4.4).",
-        "eigen": false
+        "omschrijving": "Het besluit zegt dat voor de bestuurlijke lasten van 39,4 miljoen middelen beschikbaar zijn, en reserveert 29 miljoen in het Klimaatfonds voor mogelijke lasten na 2030. De private investering is geen rijksuitgave. De subsidie-overlap van 25 procent is gedekt via m-svoh en m-isde.",
+        "eigen": true
       }
     },
     {
@@ -970,22 +1308,54 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
-        "kostenStatus": "onbekend",
-        "toelichting": "Gezocht in het nieuwsbericht, het coalitieakkoord, de begroting VRO en de fiches in Keuzes in Kaart. Geen aanschafprijs, geen aantal ketelvervangingen en geen uitvoeringsbedrag. De ISDE is een tegemoetkoming, geen kostprijs, en staat al bij m-isde. Zonder die prijzen is de orde van de verplichte meerkosten niet te schatten zonder een zelf gekozen prijs. Daarom onbekend, niet 0. Het nieuwsbericht noemt gemiddeld 65 procent minder gas en ruim 30 procent minder CO2 van de woning. Dat zijn effectzinnen voor de scorer, geen euro's.",
-        "bronnen": []
+        "mlnPerJaar": 1350,
+        "laag": 675,
+        "hoog": 2700,
+        "kostenStatus": "geschat",
+        "toelichting": "Gezocht buiten de aankondiging: Milieu Centraal geeft een eenheidsprijs, Installatie.nl een leveringsvolume 2024, de begroting geen aparte normpost. Een hybride warmtepomp van 4 kW kost ongeveer 6.200 euro inclusief installatie bij een bestaande ketel, en ongeveer 8.300 euro met een nieuwe ketel. Subsidie op die pagina: 2.125 euro. Die subsidie zit al in m-isde (347 miljoen in 2030) en is hier niet afgetrokken. Het ISDE-budget dekt niet 2.125 euro op elke extra pomp. Aanname meerkosten bij ketelvervanging: 6.200 euro, omdat de nieuwe ketel er in het pad zonder norm ook komt. 8.300 euro is de bovenkant als dat niet zo is. Volume: fabrikanten leverden in 2024 434.000 cv-ketels aan de groothandel, en 110.000 warmtepompen. Dat is geen woningvervangingscijfer voor 2030 en geen uitsplitsing naar hybride of warmtenet. Aanname: de helft van 434.000 is in 2030 een additionele woningvervanging buiten de warmtenetuitzondering en boven de pompen die er toch komen. 0,5 x 434.000 x 6.200 = 1.345 miljoen. Publieke uitvoering: geen begrotingsregel gevonden. Aanname 5 miljoen, de orde van een kleine uitvoeringsopdracht, niet een gemeten bedrag. Totaal 1.350. Band 675 tot 2.700. De band loopt van ongeveer een kwart tot het volle leveringsvolume maal 6.200. Energiebesparing in euro is niet afgetrokken. Het nieuwsbericht noemt 65 procent minder gas. Dat is een effectzin voor de scorer, geen euro.",
+        "bronnen": [
+          {
+            "id": "WON-1524",
+            "citaat": "De kosten voor een hybride warmtepomp (4 kW) met buitenunit zijn zo'n € 6.200.",
+            "vindplaats": "Kop kosten, inclusief installatie"
+          },
+          {
+            "id": "WON-1524",
+            "citaat": "Met een nieuwe cv-ketel erbij kost een hybride warmtepomp ongeveer € 8.300.",
+            "vindplaats": "Zelfde alinea"
+          },
+          {
+            "id": "WON-1524",
+            "citaat": "€ 2.125",
+            "vindplaats": "Tabel prijs en subsidie, bij bestaande en bij nieuwe cv-ketel"
+          },
+          {
+            "id": "WON-1525",
+            "citaat": "Het afgelopen jaar leverden cv-ketel fabrikanten 434.000 toestellen aan de groothandel.",
+            "vindplaats": "Installatie.nl, 30 januari 2025, cijfers 2024 van de Vereniging Duurzame Warmte"
+          },
+          {
+            "id": "WON-1525",
+            "citaat": "110.000 warmtepompen",
+            "vindplaats": "Zelfde artikel, levering 2024"
+          }
+        ]
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
-        "toelichting": "Geen rijksuitgave in de geopende stukken. De norm legt de aanschaf bij de eigenaar. ISDE blijft een aparte post.",
-        "bronnen": []
+        "mlnPerJaar": 5,
+        "laag": 2,
+        "hoog": 10,
+        "toelichting": "Aanname publieke uitvoering 5 miljoen, band 2 tot 10. Geen regel in de begroting VRO of KGG voor deze nog niet vastgestelde norm. De aanschaf van 1.345 miljoen ligt bij de eigenaar en staat niet in dit budgettaire bedrag. ISDE blijft m-isde.",
+        "bronnen": [
+          {
+            "id": "WON-1506",
+            "citaat": "Het kabinet wil dat huiseigenaren vanaf 2029 overstappen op een slimme en hybride warmtepomp, bij vervanging van de cv-ketel.",
+            "vindplaats": "Eerste alinea. Geen eurobedrag in dit bericht."
+          }
+        ]
       },
       "dekking": {
-        "omschrijving": "Geen eigen dekking in de geopende bron. Doorrekenen met de twee standaarddekkingen: generieke lastenverzwaring naar draagkracht en generieke uitgavenverlaging (methodiek 4.4).",
+        "omschrijving": "De aanschaf ligt bij de eigenaar. Het geraamde publieke uitvoeringsdeel van 5 miljoen heeft geen begrotingsregel. Dat deel doorrekenen met de twee standaarddekkingen. ISDE blijft een aparte post.",
         "eigen": false
       }
     },
@@ -1052,8 +1422,8 @@
     },
     {
       "id": "m-warmtenet-staat",
-      "naam": "Staatsdeelneming in warmtebedrijven, binnen bestaande kaders",
-      "omschrijving": "Het coalitieakkoord: de overheid is bereid private warmtebedrijven over te nemen en in nieuwe netten te participeren, binnen de huidige financiële kaders, om de uitrol te versnellen en betaalbaar te houden. Geen apart aankoopbedrag in de geopende tekst. Productie van stadswarmte blijft buiten de directe huishoudreeks en telt eenmaal als neveneffect D7. Overlap met de SP-variant, die drie genoemde bedrijven wil overnemen en de marktwerking wil stoppen. Dat is een andere omvang.",
+      "naam": "Nationale Deelneming Warmte, organisatie en geboekte kapitaalstorting",
+      "omschrijving": "Het coalitieakkoord: de overheid is bereid private warmtebedrijven over te nemen en in nieuwe netten te participeren, binnen de huidige financiële kaders. Die zin begrenst de financiering en bewijst geen kosteloosheid. Geboekt op de KGG-begroting: een organisatiesubsidie van 4 miljoen in 2030, en kapitaalstortingen van 21 miljoen in 2026 en 40 miljoen in 2027, 0 in 2030. De storting is een vermogenstransactie en telt niet integraal als maatschappelijke kost. Een aankoopprijs boven die stortingen staat apart in m-warmtenet-overname en blijft onbekend. Productie van stadswarmte blijft buiten de directe huishoudreeks en telt eenmaal als neveneffect D7. De investeringssubsidie warmtenetten en WarmtelinQ zijn netaanleg op dezelfde begroting en zijn hier niet de deelneming. Overlap met de SP-variant, die drie genoemde bedrijven wil overnemen. Dat is een andere omvang en vervangt deze post in p-publieke-warmte, niet ernaast.",
       "herkomst": [
         {
           "soort": "kabinet",
@@ -1063,6 +1433,15 @@
             "citaat": "staatsdeelneming binnen de huidige financiële kaders private warmtebedrijven over te nemen",
             "vindplaats": "Hoofdstuk klimaat en energie"
           }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Begroting KGG 2027",
+          "bron": {
+            "id": "WON-1503",
+            "citaat": "Dit betreft de subsidie aan de Nationale Deelneming Warmte.",
+            "vindplaats": "Artikel 31, toelichting organisatiesubsidie"
+          }
         }
       ],
       "onderdeelHuidigBeleid": true,
@@ -1071,35 +1450,105 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
+        "mlnPerJaar": 4,
+        "laag": 4,
+        "hoog": 4,
         "kostenStatus": "bron",
-        "toelichting": "De tekst zegt binnen de huidige financiële kaders. Er is geen extra bedrag. Een aankoopprijs die al in een bestaande post zit, is hier niet nog eens geraamd. Onbekend zou passen als de zin geen kader noemde. De zin noemt het kader wel.",
+        "toelichting": "Organisatiesubsidie kolom 2030: 4.000 x € 1.000 = 4 miljoen. De toelichting noemt personeelskosten voor de opbouw van de organisatie. Dat is een overheidsuitgave en telt als maatschappelijke kost. Kapitaalstorting: 21.000 in 2026 en 40.000 in 2027, 0 in 2028-2031. Een vermogenstransactie is niet integraal maatschappelijke kost en zit niet in dit jaarbedrag. De coalitiezin binnen de huidige kaders is geen bewijs dat de organisatie 0 kost. De onbekende meerprijs van een overname staat in m-warmtenet-overname en is hier niet op 0 gezet.",
         "bronnen": [
+          {
+            "id": "WON-1503",
+            "citaat": "Subsidie Nationale Deelneming Warmte 0 5.000 7.000 5.000 5.000 4.000 0",
+            "vindplaats": "Artikel 31, x € 1.000, 2025-2031. 4.000 is kolom 2030."
+          },
+          {
+            "id": "WON-1503",
+            "citaat": "ondersteund voor bijvoorbeeld personeelskosten in het kader van de opbouw van de organisatie.",
+            "vindplaats": "Toelichting subsidie Nationale Deelneming Warmte"
+          },
+          {
+            "id": "WON-1503",
+            "citaat": "Kapitaalstorting Nationale Deelneming Warmte 0 21.000 40.000 0 0 0 0",
+            "vindplaats": "Artikel 31. 21.000 is 2026, 40.000 is 2027, daarna 0."
+          },
           {
             "id": "WON-1501",
             "citaat": "binnen de huidige financiële kaders",
-            "vindplaats": "Zelfde zin"
+            "vindplaats": "Coalitieakkoord, p. 25. Begrenst de financiering, geen bewijs van kosteloosheid."
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "toelichting": "Geen extra rijksbedrag in de geopende zin.",
+        "mlnPerJaar": 4,
+        "laag": 4,
+        "hoog": 4,
+        "toelichting": "Kasuitgave 2030 is de subsidie van 4 miljoen. De kapitaalstorting is 0 in 2030. In 2026 en 2027 staat zij wel op de begroting, als vermogen, en is hier niet nog eens bij 2030 opgeteld.",
         "bronnen": [
           {
-            "id": "WON-1501",
-            "citaat": "binnen de huidige financiële kaders private warmtebedrijven over te nemen",
-            "vindplaats": "Coalitieakkoord"
+            "id": "WON-1503",
+            "citaat": "Dit betreft de kapitaalstorting in de opgerichte Nationale Deelneming Warmte.",
+            "vindplaats": "Artikel 31, toelichting vermogen"
           }
         ]
       },
       "dekking": {
-        "omschrijving": "Binnen bestaande financiële kaders, volgens het akkoord. Geen nieuwe dekking gevonden.",
+        "omschrijving": "Gedekt op begroting Klimaat en Groene Groei, artikel 31. De organisatiesubsidie en de kapitaalstorting zijn de bestaande kaders. Geen nieuwe dekking voor een meerprijs. Die meerprijs is onbekend en staat apart.",
         "eigen": true
+      }
+    },
+    {
+      "id": "m-warmtenet-overname",
+      "naam": "Overnameprijs private warmtebedrijven boven de geboekte kapitaalstorting",
+      "omschrijving": "Het coalitieakkoord noemt de bereidheid private warmtebedrijven over te nemen binnen de huidige financiële kaders. De geboekte organisatie en de kapitaalstorting staan in m-warmtenet-staat. Een koopprijs daarboven staat niet in de geopende begroting. Die prijs blijft onbekend en is niet op 0 gezet. Zelfde bewijsstandaard als de SP-overname van drie genoemde bedrijven. In p-publieke-warmte vervangt de SP-variant beide kabinetsdelen. Niet allebei.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Coalitieakkoord",
+          "bron": {
+            "id": "WON-1501",
+            "citaat": "private warmtebedrijven over te nemen",
+            "vindplaats": "Hoofdstuk klimaat en energie, p. 25"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Begroting KGG 2027",
+          "bron": {
+            "id": "WON-1503",
+            "citaat": "Kapitaalstorting Nationale Deelneming Warmte 0 21.000 40.000 0 0 0 0",
+            "vindplaats": "Artikel 31. Dit is de geboekte storting, niet een aparte koopprijs in 2030."
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": null,
+        "laag": null,
+        "hoog": null,
+        "kostenStatus": "onbekend",
+        "toelichting": "Gezocht in het coalitieakkoord en in artikel 31. De kapitaalstorting is 0 in 2030 en is als vermogen al bij m-warmtenet-staat genoemd. Een koopprijs van private bedrijven boven die storting is niet gevonden. De orde daarvan is niet te schatten zonder een zelf gekozen ondernemingswaarde. Onbekend, niet 0. De organisatiesubsidie van 4 miljoen blijft op m-warmtenet-staat staan.",
+        "bronnen": [
+          {
+            "id": "WON-1501",
+            "citaat": "binnen de huidige financiële kaders",
+            "vindplaats": "p. 25. Kader, geen koopprijs."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": null,
+        "laag": null,
+        "hoog": null,
+        "toelichting": "Geen extra kasbedrag in 2030 boven de subsidie en de storting die bij m-warmtenet-staat staan.",
+        "bronnen": []
+      },
+      "dekking": {
+        "omschrijving": "Geen dekking gevonden voor een meerprijs boven de geboekte storting. Onbekende opbrengst is geen dekking. Doorrekenen met de twee standaarddekkingen zodra een prijs bekend is.",
+        "eigen": false
       }
     },
     {
@@ -1136,8 +1585,14 @@
         "laag": null,
         "hoog": null,
         "kostenStatus": "onbekend",
-        "toelichting": "De IPLO-pagina noemt geen eurobedrag voor de tranche. De huurnorm heeft een eigen raming. Een restbedrag voor de andere EPBD-artikelen is in deze run niet gevonden. Daarom onbekend, niet 0.",
-        "bronnen": []
+        "toelichting": "Gezocht op de IPLO-pagina en in de begrotingstabellen van VRO artikel 2 en KGG artikel 31. De concrete euroregels voor de voorraad staan bij hun eigen maatregelen. Een restbedrag voor de overige EPBD-artikelen is daar niet gevonden. De orde van dat restant is niet te schatten zonder de artikelen uit elkaar te trekken. Onbekend, niet 0.",
+        "bronnen": [
+          {
+            "id": "WON-1513",
+            "citaat": "Het 1 e deel van de nieuwe regels van de EPBD IV gaat gelden vanaf 29 mei 2026.",
+            "vindplaats": "Kop 2026: 1e tranche. Geen eurobedrag."
+          }
+        ]
       },
       "budgettair": {
         "mlnPerJaar": null,
@@ -1283,8 +1738,19 @@
         "laag": null,
         "hoog": null,
         "kostenStatus": "onbekend",
-        "toelichting": "Het fiche en het ontwerpbesluit geven investeringsbedragen tot label D, niet van D naar C of naar de isolatiestandaard. Zonder die meerprijs is de orde van het meerdere niet te schatten. Onbekend, niet 0.",
-        "bronnen": []
+        "toelichting": "Gezocht in het fiche en in het ontwerpbesluit. De eenheidsprijzen daar lopen tot label D (E 8.100, F 11.000, G 14.100 euro, prijspeil 2024), niet van D naar C en niet naar de isolatiestandaard. Die prijzen meten een andere stap. Zonder meerprijs en zonder aantal woningen dat na D nog verder moet, is de orde van het meerdere niet te schatten. Onbekend, niet 0 en niet het EFG-bedrag nog eens.",
+        "bronnen": [
+          {
+            "id": "WON-1508",
+            "citaat": "E € 8.100",
+            "vindplaats": "Tabel investeringskosten per label naar D, prijspeil 2024. De tabel stopt bij D."
+          },
+          {
+            "id": "WON-1507",
+            "citaat": "GroenLinks-PvdA verplicht dat vanaf 2032 alle huurwoningen, uitgezonderd monumenten, minimaal energielabel C hebben",
+            "vindplaats": "Fiche GL-PvdA_202. Geen euro."
+          }
+        ]
       },
       "budgettair": {
         "mlnPerJaar": null,
@@ -1319,23 +1785,55 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
-        "kostenStatus": "onbekend",
-        "toelichting": "Geen prijs en geen volume in Keuzes in Kaart. Onbekend, niet 0.",
-        "bronnen": []
+        "mlnPerJaar": 174,
+        "laag": 87,
+        "hoog": 348,
+        "kostenStatus": "geschat",
+        "toelichting": "Gezocht buiten het fiche. Techniek Nederland: gemiddeld ongeveer 500 euro per woning, en ongeveer 80 procent van 7 miljoen woningen is niet optimaal ingesteld. Het fiche noemt prijs noch volume. De plicht geldt bij vervanging of onderhoud, niet als een eenmalige aanpak van de hele voorraad in één jaar. Voorraad maal prijs zou 0,8 x 7 miljoen x 500 = 2.800 miljoen eenmalig zijn. Dat bedrag is niet als jaarlast 2030 geboekt. Jaarvolume: 434.000 cv-ketels geleverd aan de groothandel in 2024. Aanname: het aandeel van 80 procent geldt ook voor die stroom, en een eenmaal ingeregelde installatie kost niet elk onderhoudsjaar opnieuw 500 euro. 0,8 x 434.000 x 500 = 174 miljoen per jaar. Band 87 tot 348. De bovenkant dekt een snellere inhaalslag via onderhoud. De onderkant dekt een kleiner aandeel dat de inregeling nog mist. Formeel bestaat bij nieuwe ketels al een inregelplicht, maar hetzelfde paper zegt dat die in offertes weinig wordt meegenomen. De basis bevat die kost dus niet. Een campagne van ongeveer 5 miljoen voor tienduizenden huishoudens in energiearmoede is een ander plan en is niet als deze norm geboekt. Gasbesparing van 7 tot 15 procent staat in het paper zonder eurototaal en is niet afgetrokken.",
+        "bronnen": [
+          {
+            "id": "WON-1523",
+            "citaat": "De kosten voor waterzijdig inregelen bedragen met ongeveer € 80,- per radiator in totaal gemiddeld zo'n € 500,-.",
+            "vindplaats": "Position paper, p. 3"
+          },
+          {
+            "id": "WON-1523",
+            "citaat": "Bij zo'n 80% van de 7 miljoen woningen in Nederland is de cv-installatie niet optimaal ingesteld.",
+            "vindplaats": "Position paper, p. 3"
+          },
+          {
+            "id": "WON-1523",
+            "citaat": "Bij het installeren van nieuwe ketels hebben installateurs en loodgieters formeel de verplichting om de installatie goed in te regelen",
+            "vindplaats": "Position paper, p. 3"
+          },
+          {
+            "id": "WON-1525",
+            "citaat": "Het afgelopen jaar leverden cv-ketel fabrikanten 434.000 toestellen aan de groothandel.",
+            "vindplaats": "Volume-aanknopingspunt 2024, geen 2030-raming"
+          },
+          {
+            "id": "WON-1507",
+            "citaat": "GroenLinks-PvdA verplicht dat warmte-installaties bij vervanging of onderhoud waterzijdig worden ingeregeld.",
+            "vindplaats": "Fiche GL-PvdA_204. Geen prijs en geen volume."
+          }
+        ]
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
-        "toelichting": "Geen rijksuitgave in het fiche.",
-        "bronnen": []
+        "mlnPerJaar": 0,
+        "laag": 0,
+        "hoog": 0,
+        "toelichting": "Geen rijksuitgave in het fiche. De 174 miljoen is private naleving bij vervanging of onderhoud. De ongeveer 5 miljoen in het position paper is een aparte campagne voor een deelgroep en hoort niet bij deze verplichting.",
+        "bronnen": [
+          {
+            "id": "WON-1523",
+            "citaat": "Er is ongeveer €5 miljoen nodig is om dit grootschalig op te pakken",
+            "vindplaats": "Position paper, plan voor huishoudens in energiearmoede. De zin staat zo in de tekst, met 'nodig is'. Niet deze norm."
+          }
+        ]
       },
       "dekking": {
-        "omschrijving": "Geen eigen dekking in de geopende bron. Doorrekenen met de twee standaarddekkingen: generieke lastenverzwaring naar draagkracht en generieke uitgavenverlaging (methodiek 4.4).",
-        "eigen": false
+        "omschrijving": "Geen rijksuitgave. De kost ligt bij de eigenaar of de installateur bij vervanging of onderhoud.",
+        "eigen": true
       }
     },
     {
@@ -1424,8 +1922,14 @@
         "laag": null,
         "hoog": null,
         "kostenStatus": "onbekend",
-        "toelichting": "Het ontwerpbesluit geeft een scenario 2028 voor de hele private investering. Dat bedrag hoort bij de kabinetsnorm als die in 2028 zou ingaan, niet als meerkosten van een jaar verschil boven op 2029. De meerkosten van alleen het jaar zijn niet uitgesplitst. Onbekend, niet 0 en niet het volle investeringsbedrag.",
-        "bronnen": []
+        "toelichting": "Gezocht in het fiche en in de twee invoeringsscenario's van het ontwerpbesluit. Private investering 2.188,908 miljoen bij 2027 en 1.798,186 miljoen bij 2028. Dat zijn alternatieven voor de hele voorraad die dan nog resteert, geen meerkosten van één jaar eerder boven op de kabinetsdatum 2029. Het verschil tussen de scenario's is daarom niet als jaarlast geboekt. Onbekend, niet 0 en niet het volle investeringsbedrag nog eens.",
+        "bronnen": [
+          {
+            "id": "WON-1508",
+            "citaat": "€ 2.188.908.314",
+            "vindplaats": "Tabel totale investeringskosten, private verhuurders, scenario 2027. Alternatief scenario, geen optelling bij 2028."
+          }
+        ]
       },
       "budgettair": {
         "mlnPerJaar": null,
@@ -1464,8 +1968,19 @@
         "laag": null,
         "hoog": null,
         "kostenStatus": "onbekend",
-        "toelichting": "Geen prijs per dak en geen aantal geschikte daken in het fiche. Onbekend, niet 0.",
-        "bronnen": []
+        "toelichting": "Gezocht in het fiche en in het position paper van Techniek Nederland. Dat paper noemt 4 miljoen daken zonder panelen, zonder prijs per dak en zonder de uitzondering voor daken die functioneel, technisch of economisch niet haalbaar zijn. Die zin prijst de D66-plicht niet. Geen eenheidsprijs gevonden die op geschikte daken is afgebakend. Onbekend, niet 0.",
+        "bronnen": [
+          {
+            "id": "WON-1523",
+            "citaat": "4 miljoen daken waar nog geen zonnepanelen op liggen",
+            "vindplaats": "Position paper. Potentieel, geen prijs en geen afbakening van geschikte daken."
+          },
+          {
+            "id": "WON-1507",
+            "citaat": "D66 verplicht het installeren en benutten van zonne-energiesystemen op geschikte daken, tenzij dit functioneel, technisch of economisch niet haalbaar is.",
+            "vindplaats": "Fiche D66_335. Geen euro."
+          }
+        ]
       },
       "budgettair": {
         "mlnPerJaar": null,
@@ -1617,8 +2132,14 @@
         "laag": null,
         "hoog": null,
         "kostenStatus": "onbekend",
-        "toelichting": "Geen investeringsbedrag voor de stap van D naar beter in het fiche of in het ontwerpbesluit. Onbekend, niet het EFG-bedrag nog eens.",
-        "bronnen": []
+        "toelichting": "Gezocht in CU_308 en in het ontwerpbesluit. De prijzen tot label D horen bij de kabinetsnorm en bij m-label-efg. De extra stap, label D eruit in 2030 en daarna de isolatiestandaard bij renovatie, heeft geen eenheidsprijs en geen aantal in de geopende bronnen. Onbekend, niet het EFG-bedrag nog eens.",
+        "bronnen": [
+          {
+            "id": "WON-1507",
+            "citaat": "Energielabels E, F, en G worden uitgefaseerd per 2028 en energielabel D per 2030.",
+            "vindplaats": "Fiche CU_308. Geen investeringsbedrag."
+          }
+        ]
       },
       "budgettair": {
         "mlnPerJaar": null,
@@ -1666,8 +2187,19 @@
         "laag": null,
         "hoog": null,
         "kostenStatus": "onbekend",
-        "toelichting": "Volume van verhuizingen per jaar staat niet in het fiche of in het ontwerpbesluit. De eenheidsprijzen tot label D zijn er wel, maar zonder volume wordt het een zelf gekozen omzet. Onbekend, niet 0.",
-        "bronnen": []
+        "toelichting": "Gezocht naar een transactievolume en een passende eenheidsprijs. CBS meldt voor het tweede kwartaal van 2026 bijna 59 duizend verkochte bestaande koopwoningen. Dat is één kwartaal, geen jaartotaal en geen aandeel met een slecht label. Het ontwerpbesluit noemt 19,5 procent EFG van 4,6 miljoen koopwoningen. Dat is de voorraad, niet het aandeel van de verkopen. De eenheidsprijzen tot label D zijn een zwaardere stap dan beter dan G in 2027. Die ankers prijzen deze plicht niet. Een vermenigvuldiging zou een zelf gekozen omzet zijn. Onbekend, niet 0.",
+        "bronnen": [
+          {
+            "id": "WON-1526",
+            "citaat": "In het tweede kwartaal van 2026 werden bijna 59 duizend",
+            "vindplaats": "CBS-nieuws 5 oktober 2026. Eén kwartaal. Het woord bestaande is in de HTML gesplitst en is daarom niet in het citaat opgenomen."
+          },
+          {
+            "id": "WON-1508",
+            "citaat": "Van de 4.6 miljoen koopwoningen, heeft circa 19,5% koopwoningen een laag energielabel EFG.",
+            "vindplaats": "Voetnoot. Voorraad, niet het aantal verkopen per jaar."
+          }
+        ]
       },
       "budgettair": {
         "mlnPerJaar": null,
@@ -1736,7 +2268,7 @@
     {
       "id": "m-volt-renovatie",
       "naam": "CO2-neutraal bij renovatie vanaf 2035 (Volt)",
-      "omschrijving": "Nieuwe gebouwen vanaf 2030 evenveel duurzame energie als het gebouwgebonden verbruik, en gebouwgebonden CO2-uitstoot nul. Vanaf 2035 ook bestaande bouw bij renovatie. Het fiche waarschuwt dat strenge renovatie-eisen hoge investeringen vergen. Geen eurobedrag.",
+      "omschrijving": "Nieuwe gebouwen vanaf 2030 evenveel duurzame energie als het gebouwgebonden verbruik, en gebouwgebonden CO2-uitstoot nul. Vanaf 2035 ook bestaande bouw bij renovatie. Het fiche waarschuwt dat strenge renovatie-eisen hoge investeringen vergen. Geen eurobedrag. Conflict met m-cu-weii: beide zijn een norm bij renovatie, met een andere grootheid en een andere ingangsdatum. Een pakket kiest één renovatie-eis.",
       "herkomst": [
         {
           "soort": "partij",
@@ -1758,14 +2290,80 @@
         "laag": null,
         "hoog": null,
         "kostenStatus": "onbekend",
-        "toelichting": "Geen prijs en geen renovatievolume in het fiche. Onbekend, niet 0.",
-        "bronnen": []
+        "toelichting": "Gezocht in Volt_294 en in het ontwerpbesluit. Geen renovatievolume en geen prijs voor gebouwgebonden CO2-neutraal. De eenheidsprijzen tot label D meten een andere norm. Zonder die twee grootheden is de orde niet te schatten. Onbekend, niet 0. Overlap met m-cu-weii is een conflict van renovatie-eisen, geen reden om deze post weg te laten.",
+        "bronnen": [
+          {
+            "id": "WON-1507",
+            "citaat": "Vanaf 2035 geldt deze norm ook voor bestaande bouw bij renovaties.",
+            "vindplaats": "Fiche Volt_294. Geen euro."
+          }
+        ]
       },
       "budgettair": {
         "mlnPerJaar": null,
         "laag": null,
         "hoog": null,
         "toelichting": "Geen rijksbedrag. De last ligt bij de eigenaar die renoveert.",
+        "bronnen": []
+      },
+      "dekking": {
+        "omschrijving": "Geen eigen dekking in de geopende bron. Doorrekenen met de twee standaarddekkingen: generieke lastenverzwaring naar draagkracht en generieke uitgavenverlaging (methodiek 4.4).",
+        "eigen": false
+      }
+    },
+    {
+      "id": "m-cu-weii",
+      "naam": "Norm werkelijk gebouwgebonden energiegebruik na renovatie vanaf 2028 (ChristenUnie)",
+      "omschrijving": "Vanaf 2028 moeten gebouwen na renovatie voldoen aan de Paris-proof-norm van de WEii, het werkelijke energiegebruik, gedifferentieerd naar gebruiksfunctie. Dat is geen energielabel en geen herhaling van m-volt-renovatie, dat vanaf 2035 gebouwgebonden CO2-uitstoot nul zet. Ook niet de biobased-materiaalnorm, die bij woningbouw-aanbod als m-cu-biobased staat. Het fiche zegt dat strenge renovatie-eisen hoge investeringen vergen en minder ingrijpende renovaties hinderen. Geen eurobedrag. Conflict met m-volt-renovatie: een pakket kiest één renovatie-eis. Gedeeltelijke overlap met de labelnorm waar een renovatie van een slechte huurwoning beide zou raken. De labelplicht op een datum en deze eis bij renovatie zijn niet hetzelfde instrument.",
+      "herkomst": [
+        {
+          "soort": "partij",
+          "naam": "ChristenUnie",
+          "bron": {
+            "id": "WON-1507",
+            "citaat": "De ChristenUnie stelt de verplichting in dat vanaf 2028 gebouwen na renovatie moeten voldoen aan de Paris proof norm",
+            "vindplaats": "Fiche CU_315, p. 277"
+          }
+        },
+        {
+          "soort": "partij",
+          "naam": "ChristenUnie",
+          "bron": {
+            "id": "WON-1507",
+            "citaat": "Strenge normen voor renovaties vereisen hoge investeringen",
+            "vindplaats": "Zelfde fiche"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": null,
+        "laag": null,
+        "hoog": null,
+        "kostenStatus": "onbekend",
+        "toelichting": "Gezocht in CU_315, in het ontwerpbesluit en in de begroting VRO. Het fiche noemt hoge investeringen zonder euro, zonder renovatievolume en zonder meerprijs per gebruiksfunctie. De eenheidsprijzen tot label D meten een labelstap, niet de WEii. Een Paris-proof-eis bij renovatie is daarmee niet in orde van grootte te schatten zonder een zelf gekozen renovatiegraad en een zelf gekozen meerprijs. Onbekend, niet 0. Het ontbreken van een bedrag is geen reden om de optie weg te laten.",
+        "bronnen": [
+          {
+            "id": "WON-1507",
+            "citaat": "Strenge normen voor renovaties vereisen hoge investeringen",
+            "vindplaats": "CU_315. Geen bedrag."
+          },
+          {
+            "id": "WON-1508",
+            "citaat": "E € 8.100",
+            "vindplaats": "Prijzen tot label D. Andere grootheid dan de WEii."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": null,
+        "laag": null,
+        "hoog": null,
+        "toelichting": "Geen rijksbedrag in het fiche. De last ligt bij wie renoveert.",
         "bronnen": []
       },
       "dekking": {
@@ -1798,7 +2396,7 @@
         "laag": 2050,
         "hoog": 8200,
         "kostenStatus": "geschat",
-        "toelichting": "Aanname eenheidsprijs 11.000 euro, de F-naar-D prijs in het ontwerpbesluit op prijspeil 2024 (11.000 euro). E is 8.100, G is 14.100. Niet elke slecht geïsoleerde woning is F. 1,5 miljoen x 11.000 = 16,5 miljard euro eenmalig. Uitsmeren over 2027-2030, vier jaar: 4.125 miljoen per jaar, afgerond 4.100. Band helft tot dubbele. Wie betaalt, staat niet in het programma. Dit is de orde van de investering, niet een begrotingsregel. Energiebesparing niet afgetrokken: het programma noemt megatonnen zonder euro.",
+        "toelichting": "Aanname eenheidsprijs 11.000 euro, de F-naar-D prijs in het ontwerpbesluit op prijspeil 2024 (11.000 euro). E is 8.100, G is 14.100. Niet elke slecht geïsoleerde woning is F. 1,5 miljoen x 11.000 = 16,5 miljard euro eenmalig. Uitsmeren over 2027-2030, vier uitvoeringsjaren: 4.125 miljoen per jaar, afgerond 4.100. Band helft tot dubbele. Wie betaalt, staat niet in het programma. Dit is de orde van de investering, niet een begrotingsregel. De labelnorm smeert een eenmalige investering over twintig gebruiksjaren. Dat is een andere boekingsbasis. Voor scoring dezelfde basis kiezen. Energiebesparing niet afgetrokken: het programma noemt megatonnen zonder euro. De 25 procent subsidie bij de labelnorm hoort bij m-svoh en m-isde en is hier niet nog eens afgetrokken.",
         "bronnen": [
           {
             "id": "WON-1508",
@@ -2643,8 +3241,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2656,9 +3258,10 @@
         "m-hybride-norm",
         "m-wws-energielabel",
         "m-warmtenet-staat",
+        "m-warmtenet-overname",
         "m-epbd-tranches"
       ],
-      "toelichting": "Alle maatregelen met onderdeelHuidigBeleid. Subsidies niet optellen bij de private netto-investering van m-label-efg voor het deel dat het ontwerpbesluit op 25 procent subsidie raamt. Het Isolatieoffensief heeft geen eigen bedrag naast deze posten."
+      "toelichting": "Alle maatregelen met onderdeelHuidigBeleid. Subsidies niet optellen bij de private netto-investering van m-label-efg voor het deel dat het ontwerpbesluit op 25 procent subsidie raamt, zolang m-svoh en m-isde in het pakket blijven. SAH-vaststellingen en SAH-warmteprojecten zijn twee regels. Groningen is één post met de deelregels zichtbaar. De overnameprijs boven de kapitaalstorting blijft onbekend en verschuift de pakketkeuze niet (H11.46). Het Isolatieoffensief heeft geen eigen bedrag naast deze posten."
     },
     {
       "id": "p-subsidie-zwaarder",
@@ -2668,8 +3271,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2681,6 +3288,7 @@
         "m-hybride-norm",
         "m-wws-energielabel",
         "m-warmtenet-staat",
+        "m-warmtenet-overname",
         "m-epbd-tranches",
         "m-gl-wijkaanpak",
         "m-cu-nip",
@@ -2698,37 +3306,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-nplw",
-        "m-ontzorgen-vve",
-        "m-nip-rest",
-        "m-saldering-einde",
-        "m-hybride-norm",
-        "m-wws-energielabel",
-        "m-warmtenet-staat",
-        "m-epbd-tranches",
-        "m-cu-huur-d",
-        "m-cu-koop-label",
-        "m-gl-label-c",
-        "m-volt-renovatie",
-        "m-d66-label-2028"
-      ],
-      "toelichting": "De kabinetsnorm label D is vervangen door de strengere partijvarianten, niet ernaast gezet. De hybride norm blijft. Kosten van de strengere normen zijn deels onbekend."
-    },
-    {
-      "id": "p-sociaal",
-      "naam": "Volume-aanpak en huurkoppeling",
-      "maatregelIds": [
-        "m-isde",
-        "m-svve",
-        "m-svoh",
-        "m-sah",
-        "m-warmtefonds",
-        "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2740,6 +3323,43 @@
         "m-hybride-norm",
         "m-wws-energielabel",
         "m-warmtenet-staat",
+        "m-warmtenet-overname",
+        "m-epbd-tranches",
+        "m-cu-huur-d",
+        "m-cu-koop-label",
+        "m-gl-label-c",
+        "m-volt-renovatie",
+        "m-cu-weii",
+        "m-d66-label-2028"
+      ],
+      "toelichting": "De geprijsde kabinetsnorm label D blijft erin. De strengere varianten hebben deels onbekende kosten en blijven daardoor op de huidige stand (H11.46). Ze vervangen de basis pas wanneer ze zelf een kostenband hebben. Waar ze dezelfde woningen een andere eindnorm geven, zijn ze een conflict met m-label-efg, geen tweede investering ernaast. m-cu-weii en m-volt-renovatie zijn één renovatiekeuze: niet allebei. De hybride norm blijft."
+    },
+    {
+      "id": "p-sociaal",
+      "naam": "Volume-aanpak en huurkoppeling",
+      "maatregelIds": [
+        "m-isde",
+        "m-svve",
+        "m-svoh",
+        "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-warmtefonds",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-nplv",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-label-efg",
+        "m-hybride-norm",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-warmtenet-overname",
         "m-epbd-tranches",
         "m-sp-isolatie",
         "m-sp-huur-automatisch",
@@ -2756,8 +3376,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2769,6 +3393,7 @@
         "m-hybride-norm",
         "m-wws-energielabel",
         "m-warmtenet-staat",
+        "m-warmtenet-overname",
         "m-epbd-tranches",
         "m-pvdd-2030",
         "m-d66-dak-zon",
@@ -2785,8 +3410,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2797,6 +3426,7 @@
         "m-label-efg",
         "m-wws-energielabel",
         "m-warmtenet-staat",
+        "m-warmtenet-overname",
         "m-epbd-tranches",
         "m-vvd-lease"
       ],
@@ -2810,8 +3440,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2821,6 +3455,7 @@
         "m-saldering-einde",
         "m-wws-energielabel",
         "m-warmtenet-staat",
+        "m-warmtenet-overname",
         "m-epbd-tranches",
         "m-pvv-geen-warmtepomp",
         "m-fvd-warmtepomp-vrij",
@@ -2831,7 +3466,7 @@
         "m-ja21-fonds",
         "m-fvd-stop-voorraad"
       ],
-      "toelichting": "Normen eruit. De afwijzingen van de norm niet stapelen als drie aparte kosten. De fondsombuigingen hebben een onbekend woningdeel en verschuiven de pakketkeuze daarom niet (H11.46)."
+      "toelichting": "Normen eruit. De afwijzingen van de warmtepompplicht zijn dezelfde afwezigheid en een conflict, geen drie kostenposten (H11.45). m-fvd-stop-voorraad is een ruimere stop. De fondsombuigingen hebben een onbekend woningdeel en verschuiven de pakketkeuze daarom niet (H11.46). De geboekte warmte-organisatie blijft. De onbekende overnameprijs ook, en telt niet mee zolang zij onbekend is."
     },
     {
       "id": "p-publieke-warmte",
@@ -2841,8 +3476,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2856,7 +3495,7 @@
         "m-epbd-tranches",
         "m-sp-warmte-publiek"
       ],
-      "toelichting": "De kabinetsdeelneming binnen bestaande kaders is vervangen door de SP-overname. Niet allebei."
+      "toelichting": "De kabinetsdeelneming, de organisatiesubsidie van 4 miljoen en de onbekende meerprijs boven de kapitaalstorting zijn vervangen door de SP-overname. Niet allebei."
     },
     {
       "id": "p-prijsprikkel",
@@ -2866,8 +3505,12 @@
         "m-svve",
         "m-svoh",
         "m-sah",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-warmtefonds",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-nplv",
         "m-groningen-isolatie",
@@ -2879,12 +3522,13 @@
         "m-hybride-norm",
         "m-wws-energielabel",
         "m-warmtenet-staat",
+        "m-warmtenet-overname",
         "m-epbd-tranches",
         "m-gl-huurkorting",
         "m-gl-waterzijdig",
         "m-pvdd-huur-na-isolatie"
       ],
-      "toelichting": "Twee huurprijsvarianten niet allebei uitvoeren. De uitvoering een keer. De prestatie-eis blijft de kabinetsnorm."
+      "toelichting": "Twee huurprijsvarianten niet allebei uitvoeren. De uitvoering een keer. De prestatie-eis blijft de kabinetsnorm. Waterzijdig inregelen is een aparte private naleving bij vervanging of onderhoud, niet een tweede labelinvestering."
     }
   ],
   "steelman": [
@@ -2942,7 +3586,7 @@
     {
       "stroming": "christendemocratisch",
       "geenStandpunt": false,
-      "kernargument": "De plicht om bij ketelvervanging een hybride pomp te plaatsen hoort samen met geld: een half miljard in het klimaatfonds voor de gebouwde omgeving, een groter isolatieprogramma, en bij koop een plicht die ingaat na verhuizing, niet op een willekeurige dag voor elke bewoner.",
+      "kernargument": "De plicht om bij ketelvervanging een hybride pomp te plaatsen hoort samen met geld: een half miljard in het klimaatfonds voor de gebouwde omgeving, een groter isolatieprogramma, en bij koop een plicht die ingaat na verhuizing, niet op een willekeurige dag voor elke bewoner. Vanaf 2028 geldt na renovatie een norm op het werkelijke gebouwgebonden energiegebruik, Paris proof volgens de WEii, gedifferentieerd naar gebruiksfunctie. Dat is een andere eis dan het energielabel.",
       "bronnen": [
         {
           "id": "WON-1507",
@@ -2953,6 +3597,11 @@
           "id": "WON-1507",
           "citaat": "binnen twee jaar na verhuizing",
           "vindplaats": "CU_310"
+        },
+        {
+          "id": "WON-1507",
+          "citaat": "Paris proof norm van de Werkelijk Energiegebruik intensiteit indicator (WEii)",
+          "vindplaats": "CU_315, p. 277"
         }
       ]
     },
@@ -3035,7 +3684,7 @@
     {
       "naam": "ChristenUnie",
       "zetels": 3,
-      "positie": "Isolatieprogramma plus 0,2 miljard in 2030. Huur: EFG in 2028 en label D in 2030. Koop: na verhuizing beter dan G, later F en E. Hybride pomp. Extra infra waaronder warmtenetten."
+      "positie": "Isolatieprogramma plus 0,2 miljard in 2030. Huur: EFG in 2028 en label D in 2030. Koop: na verhuizing beter dan G, later F en E. Hybride pomp. Extra infra waaronder warmtenetten. Vanaf 2028 na renovatie een WEii-norm, Paris proof, gedifferentieerd naar gebruiksfunctie (CU_315). Geen euro in dat fiche."
     },
     {
       "naam": "DENK",
@@ -3079,13 +3728,13 @@
       "id": "m-huurverlaging-slecht-label",
       "inventaris": "betaalbaarheid-huur",
       "hier": "m-gl-huurkorting, m-sp-huur-automatisch, m-pvdd-huur-na-isolatie",
-      "toelichting": "Zelfde prijskoppeling van huur en slecht label, andere route en andere percentages. DENK noemt een huurstop, maar de isolatiekoppeling is niet als doorlopende zin citeerbaar."
+      "toelichting": "Zelfde prijskoppeling van huur en slecht label, andere route en andere percentages. Daar boekt m-huurverlaging-slecht-label ook een schatting van de uitgelokte isolatie-investering naar label D, inclusief een gasbesparing in euro. Hier staat die investering eenmaal bij m-label-efg, zonder die gasbesparing af te trekken, en staat bij de huurvarianten alleen de uitvoering. Bij samenvoeging de investering niet twee keer, de besparing niet twee keer, en de huurverschuiving nergens als maatschappelijke kost. DENK noemt een huurstop, maar de isolatiekoppeling is niet als doorlopende zin citeerbaar."
     },
     {
       "id": "m-cu-biobased",
       "inventaris": "woningbouw-aanbod",
       "hier": "niet opnieuw opgenomen",
-      "toelichting": "CU_317, aandeel biobased isolatiemateriaal, staat al bij het aanbod. Hier niet een tweede keer."
+      "toelichting": "CU_317, aandeel biobased isolatiemateriaal, staat al bij het aanbod. Hier niet een tweede keer. CU_315, de WEii-norm na renovatie, staat hier wel, als m-cu-weii, omdat die de bestaande voorraad bij renovatie raakt en geen materiaalaandeel is."
     },
     {
       "id": "m-netcongestie",
@@ -3116,6 +3765,12 @@
       "inventaris": "klimaat-energie/netcongestie",
       "hier": "m-hybride-norm, m-d66-batterijen, m-cu-warmtenetten",
       "toelichting": "Slimme pompen, batterijen en infra. Het elektriciteitsdeel niet twee keer begroten."
+    },
+    {
+      "id": "m-atad-corporaties",
+      "inventaris": "woningbouw-aanbod",
+      "hier": "niet opnieuw opgenomen",
+      "toelichting": "De ATAD-vrijstelling vergroot de investeringsruimte van corporaties en kan verduurzaming raken. De fiscale boeking staat daar. Hier geen tweede derving. De corporatie-investering voor labels E, F en G is in m-label-efg al buiten de additionele kosten gelaten vanwege de Nationale Prestatieafspraken."
     }
   ]
 }

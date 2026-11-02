@@ -182,6 +182,54 @@ test("een conflict binnen het huidige beleid blokkeert geen alternatief (H6.2 re
   assert.deepEqual([...r.voorstel.maatregelIds].sort(), ["h1", "h2", "nieuw"]);
 });
 
+test("overlap trekt een effect hoogstens één keer af, ook bij meerdere overlappende paren (v1.10)", () => {
+  const d = dossier(
+    [
+      { id: "h1", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "h2", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "h3", onderdeelHuidigBeleid: true, kosten: gratis },
+    ],
+    [
+      maatregel("h1", 10),
+      maatregel("h2", 10),
+      maatregel("h3", 10, { overlapMet: [{ maatregel: "h1", subdoel: "aanbod", factor: 1 }, { maatregel: "h2", subdoel: "aanbod", factor: 1 }] }),
+    ]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.geschrapt, []);
+});
+
+test("een conflict uit één van drie runs sluit niets uit; een meerderheid wel (v1.10)", () => {
+  const ms = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    { id: "c", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const run = (nummer: number, conflict: boolean) => ({
+    run: { nummer, soort: "normaal" as const },
+    maatregelen: [maatregel("a", 0), maatregel("b", 10, conflict ? { conflicteertMet: ["c"] } : {}), maatregel("c", 8)],
+  });
+  const maak = (vlaggen: boolean[]): Dossier => ({ ...dossier(ms, []), scoringen: vlaggen.map((v, n) => run(n + 1, v)) });
+  const een = berekenSubthema(kader, maak([true, false, false]), opties);
+  assert.ok(een.voorstel.maatregelIds.includes("b") && een.voorstel.maatregelIds.includes("c"));
+  const twee = berekenSubthema(kader, maak([true, true, false]), opties);
+  assert.ok(!(twee.voorstel.maatregelIds.includes("b") && twee.voorstel.maatregelIds.includes("c")));
+});
+
+test("een maatregel met dekking uit een ander instrument komt alleen samen met dat instrument in het pakket (v1.10)", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "besteding", onderdeelHuidigBeleid: false, kosten: gratis, dekking: { eigen: true, vereist: ["heffing"] } },
+      { id: "heffing", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("besteding", 20), maatregel("heffing", -50)]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.ok(!r.voorstel.maatregelIds.includes("besteding"));
+  assert.ok(r.uitgesloten.some((u) => u.reden === "dekking: besteding vereist heffing"));
+});
+
 test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstellen", () => {
   const d = dossier(
     [

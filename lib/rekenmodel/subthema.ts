@@ -151,11 +151,12 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const beschermd = [...groepen, ...(extra && extra.teltMeeVoorHardeRegel !== false ? extra.groepen : [])];
 
   // Samenvatten over runs: groepseffecten (mediaan), juridische strijdigheid (meerderheid, gelijk = strijdig),
-  // conflicten (vereniging), overlap (hoogste factor), neveneffecten (mediaan per doel).
+  // conflicten (meerderheid van de runs, v1.10), overlap (hoogste factor), neveneffecten (mediaan per doel).
   const groepNetto = new Map<string, Map<string, number>>();
   const inkomenLaag = new Map<string, number>();
   const strijdig = new Set<string>();
   const conflicten = new Set<string>();
+  const conflictRuns = new Map<string, Set<number | string>>();
   const overlap = new Map<string, number>();
   const neven = new Map<string, Map<string, number>>();
   const sleutel = (a: string, b: string) => [a, b].sort().join("|");
@@ -185,7 +186,10 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
         waarschuwingen.push(`Maatregel ${id} ontbreekt in run ${r.run.nummer}.`);
         continue;
       }
-      for (const c of m.conflicteertMet ?? []) conflicten.add(sleutel(id, c));
+      for (const c of m.conflicteertMet ?? []) {
+        const k = sleutel(id, c);
+        conflictRuns.set(k, (conflictRuns.get(k) ?? new Set()).add(r.run.nummer));
+      }
       for (const o of m.overlapMet ?? []) {
         const k = `${sleutel(id, o.maatregel)}|${o.subdoel}`;
         overlap.set(k, Math.max(overlap.get(k) ?? 0, Math.max(0, Math.min(1, o.factor))));
@@ -206,6 +210,10 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     }
     neven.set(id, perUitkomst);
   }
+  // Een conflict telt als een meerderheid van de normale runs het noemt; een los conflict uit één run is ruis (v1.10).
+  for (const [k, rs] of conflictRuns) if (rs.size * 2 > runs.length) conflicten.add(k);
+  // Een maatregel die voor zijn dekking een ander instrument nodig heeft, mag alleen samen met dat instrument (v1.10).
+  const vereist = new Map(dossier.maatregelen.map((m) => [m.id, (m.dekking?.vereist ?? []).filter((x) => x !== m.id)]));
 
   // Trekkingen (gemeenschappelijk voor alle pakketten, zodat verschillen zuiver zijn).
   const rng = maakRng(seed);
@@ -231,14 +239,24 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     nevenU.push(ids.map(() => rng() * 2 * NEVENEFFECT_PUNTEN_PER_STAP));
   }
 
+  /** Trekt hoogstens `grootte` af van wat er van effect k nog over is, met het teken van dat effect. */
+  function aftrek(rest: number[], k: number, grootte: number): number {
+    const d = Math.sign(rest[k]) * Math.min(grootte, Math.abs(rest[k]));
+    rest[k] -= d;
+    return d;
+  }
+
   function effectSom(i: number, set: string[], s: number, h: number): number {
     const waarden = set.map((id) => eff[i][idx.get(id)!][s][h]);
     let som = waarden.reduce((a, b) => a + b, 0);
+    // Elk effect wordt over alle paren samen hoogstens één keer volledig afgetrokken (v1.10); anders keert
+    // meervoudige overlap het teken om en lijkt schrappen van een gunstige maatregel een verbetering.
+    const rest = [...waarden];
     for (let a = 0; a < set.length; a++)
       for (let b = a + 1; b < set.length; b++) {
         const f = overlap.get(`${sleutel(set[a], set[b])}|${subdoelen[s].id}`);
         if (!f) continue;
-        som -= f * (Math.abs(waarden[a]) < Math.abs(waarden[b]) ? waarden[a] : waarden[b]);
+        som -= aftrek(rest, Math.abs(waarden[a]) < Math.abs(waarden[b]) ? a : b, f * Math.min(Math.abs(waarden[a]), Math.abs(waarden[b])));
       }
     return som;
   }
@@ -270,6 +288,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     paarOverlap.set(paar, Math.max(paarOverlap.get(paar) ?? 0, f));
   }
   function nevenSom(i: number, set: string[]): number {
+    const rest = new Map<string, number[]>();
     const w = set.map((id) => {
       const u = nevenU[i][idx.get(id)!];
       return new Map([...neven.get(id)!].map(([doel, score]) => [doel, score * u]));
@@ -281,7 +300,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
         if (!f) continue;
         for (const [doel, wa] of w[a]) {
           const wb = w[b].get(doel);
-          if (wb !== undefined && wa * wb > 0) som -= f * (Math.abs(wa) < Math.abs(wb) ? wa : wb);
+          if (wb === undefined || wa * wb <= 0) continue;
+          if (!rest.has(doel)) rest.set(doel, w.map((m) => m.get(doel) ?? 0));
+          som -= aftrek(rest.get(doel)!, Math.abs(wa) < Math.abs(wb) ? a : b, f * Math.min(Math.abs(wa), Math.abs(wb)));
         }
       }
     return som;
@@ -327,6 +348,10 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   function redenVan(set: string[]): string | null {
     const zelfdeAlsHuidig = set.length === huidigLijst.length && set.every((id) => huidig.has(id));
     if (zelfdeAlsHuidig) return null;
+    for (const id of set) {
+      const mist = vereist.get(id)?.find((x) => !set.includes(x));
+      if (mist) return `dekking: ${id} vereist ${mist}`;
+    }
     const nieuwStrijdig = set.find((id) => strijdig.has(id) && !huidig.has(id));
     if (nieuwStrijdig) return `strijdig met hoger recht: ${nieuwStrijdig}`;
     for (let a = 0; a < set.length; a++)

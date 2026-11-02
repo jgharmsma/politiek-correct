@@ -5,7 +5,7 @@
     "soort": "normaal",
     "model": "grok-4.7",
     "datum": "2026-11-02",
-    "instructieHash": ""
+    "instructieHash": "ff6357f540a41946f47c113388f672d7b43a0eb0969c7badab14d9109dd1be81"
   },
   "maatregelen": [
     {
@@ -1719,8 +1719,13 @@
             "laag": -0.3,
             "hoog": 0.2
           },
-          "toelichting": "769 miljoen is ongeveer 6 procent van de renteaftrek van 12,1 miljard. Het effect op de jongerenrate ligt binnen de ruis.",
+          "toelichting": "Het mechanisme ontbreekt. De rate telt bij eigenaren de hypotheekrente na belastingvoordeel, niet de eenmalige financieringskosten. 769 miljoen op die post verandert de indicator niet. De nul is geen gemeten nuleffect. De band dekt een ongemeten omweg via de prijs.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "In veel gevallen zijn de effecten van maatregelen niet lineair.",
@@ -1741,7 +1746,7 @@
               }
             },
             "aannames": [
-              "769 miljoen is ongeveer 6 procent van de renteaftrek van 12,1 miljard. Het effect op de jongerenrate ligt binnen de ruis."
+              "Het mechanisme ontbreekt. De rate telt bij eigenaren de hypotheekrente na belastingvoordeel, niet de eenmalige financieringskosten. 769 miljoen op die post verandert de indicator niet. De nul is geen gemeten nuleffect. De band dekt een ongemeten omweg via de prijs."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -3448,7 +3453,7 @@
           "soort": "indicatief",
           "klasse": "middel",
           "richting": "positief",
-          "toelichting": "Indicatief op de prijsindex: middel en positief (lagere prijs). Geen percentage gevonden dat precies deze grens dekt.",
+          "toelichting": "Dit is het effect van de versnelde afbouw boven de NHG-grens ten opzichte van de bestaande aftrek, niet het effect van de aftrek zelf. Indicatief op de prijsindex: middel en positief (lagere prijs). Geen percentage gevonden dat precies deze grens dekt.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -4530,8 +4535,13 @@
             "laag": -0.2,
             "hoog": 0.2
           },
-          "toelichting": "De resterende Hillen-aftrek betreft eigenaren met geen of weinig schuld, zelden 20-29 jaar onder 60% van de mediaan.",
+          "toelichting": "Het mechanisme ontbreekt. De resterende aftrek geldt eigenaren met geen of geringe schuld. De rate telt hypotheekrente na belastingvoordeel, niet de belasting over een forfait bij weinig schuld. De groep 20-29 onder 60% van de mediaan valt daar vrijwel buiten. De nul is geen gemeten nuleffect. De band dekt de zeldzame overlap.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "De huizenprijzen in 2021 liggen ten gevolge van deze maatregel 1,8% lager dan in het basispad.",
@@ -4552,7 +4562,7 @@
               }
             },
             "aannames": [
-              "De resterende Hillen-aftrek betreft eigenaren met geen of weinig schuld, zelden 20-29 jaar onder 60% van de mediaan."
+              "Het mechanisme ontbreekt. De resterende aftrek geldt eigenaren met geen of geringe schuld. De rate telt hypotheekrente na belastingvoordeel, niet de belasting over een forfait bij weinig schuld. De groep 20-29 onder 60% van de mediaan valt daar vrijwel buiten. De nul is geen gemeten nuleffect. De band dekt de zeldzame overlap."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -4592,7 +4602,7 @@
               }
             },
             "aannames": [
-              "K4: min 1,8 procent prijs in 2021 bij afschaffing van de toenmalige regeling. De resterende post is kleiner. Aanname: ongeveer een derde van dat prijseffect blijft in 2030 over en de helft daarvan in 2035."
+              "Dit is het effect van de resterende aflopende aftrek ten opzichte van de situatie zonder die aftrek, niet het effect van de afbouw. K4 meet afschaffing: de huizenprijzen liggen daardoor 1,8% lager. Ongeveer een derde van het tegengestelde effect (plus 0,6 procent) blijft in 2030 over, en de helft daarvan in 2035. Aanname."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -4614,7 +4624,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, hoofdstuk 2, uitgangspunten doorrekening"
             }
           ],
-          "toelichting": "K4: min 1,8 procent prijs in 2021 bij afschaffing van de toenmalige regeling. De resterende post is kleiner. Aanname: ongeveer een derde van dat prijseffect blijft in 2030 over en de helft daarvan in 2035."
+          "toelichting": "Dit is het effect van de resterende aflopende aftrek ten opzichte van de situatie zonder die aftrek, niet het effect van de afbouw. K4 meet afschaffing: de huizenprijzen liggen daardoor 1,8% lager. Ongeveer een derde van het tegengestelde effect (plus 0,6 procent) blijft in 2030 over, en de helft daarvan in 2035. Aanname."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -5135,7 +5145,7 @@
             "laag": -0.3,
             "hoog": 0.2
           },
-          "toelichting": "Een aandeel betaalbare koop in nieuwbouw verlaagt de prijs van die nieuwbouw niet de Eurostat-rate van zittende jongeren.",
+          "toelichting": "Geen bron meet een nuleffect. De maatregel wijzigt de nieuwbouwmix, niet de maandlast van huishoudens die al in de rate zitten, behalve bij instroom die niet is gemeten. De nul is het midden van een aannameband, geen afleiding uit een bron.",
           "bronnen": [],
           "afleiding": {
             "variabelen": {
@@ -5151,7 +5161,7 @@
               }
             },
             "aannames": [
-              "Een aandeel betaalbare koop in nieuwbouw verlaagt de prijs van die nieuwbouw niet de Eurostat-rate van zittende jongeren."
+              "Geen bron meet een nuleffect. De maatregel wijzigt de nieuwbouwmix, niet de maandlast van huishoudens die al in de rate zitten, behalve bij instroom die niet is gemeten. De nul is het midden van een aannameband, geen afleiding uit een bron."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -5606,7 +5616,7 @@
               }
             },
             "aannames": [
-              "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. 5 tot 6 miljard per jaar, niet onafhankelijk getoetst. Dat is ruim een derde van een volledige opbrengst rond 15 miljard. Het eindbeeld heeft geen bedrag. De 2035-fractie 0,55 is een aanname."
+              "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. 5 tot 6 miljard per jaar, niet onafhankelijk getoetst. Dat is ruim een derde van een volledige opbrengst rond 15 miljard. Het eindbeeld heeft geen bedrag. De 2035-fractie 0,55 is een aanname."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -5638,7 +5648,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, paragraaf 3.3, bij K1, betaalrisico eigenaren"
             }
           ],
-          "toelichting": "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. 5 tot 6 miljard per jaar, niet onafhankelijk getoetst. Dat is ruim een derde van een volledige opbrengst rond 15 miljard. Het eindbeeld heeft geen bedrag. De 2035-fractie 0,55 is een aanname."
+          "toelichting": "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. 5 tot 6 miljard per jaar, niet onafhankelijk getoetst. Dat is ruim een derde van een volledige opbrengst rond 15 miljard. Het eindbeeld heeft geen bedrag. De 2035-fractie 0,55 is een aanname."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -7305,7 +7315,7 @@
             "laag": -0.2,
             "hoog": 0.2
           },
-          "toelichting": "Voorrang herverdeelt de toewijzing, niet de landelijke woonlast.",
+          "toelichting": "Geen bron meet een nuleffect. Voorrang herverdeelt wie een woning krijgt. Het mechanisme op het landelijke niveau van de rate is niet aangetoond en de richting evenmin. De nul is het midden van een aannameband.",
           "bronnen": [],
           "afleiding": {
             "variabelen": {
@@ -7321,7 +7331,7 @@
               }
             },
             "aannames": [
-              "Voorrang herverdeelt de toewijzing, niet de landelijke woonlast."
+              "Geen bron meet een nuleffect. Voorrang herverdeelt wie een woning krijgt. Het mechanisme op het landelijke niveau van de rate is niet aangetoond en de richting evenmin. De nul is het midden van een aannameband."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -7361,13 +7371,13 @@
               }
             },
             "aannames": [
-              "Indicatief prijs: geen richting die boven de ruis uitkomt. Klasse klein is niet gezet. Numerieke band rond nul."
+              "Geen bron meet een nuleffect. Toewijzingsvoorrang kan de prijs van bestaande koopwoningen beide kanten op sturen. De nul is het midden van een aannameband van ongeveer 1 procent, geen indicatieve klasse en geen gemeten nul."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
           },
           "bronnen": [],
-          "toelichting": "Indicatief prijs: geen richting die boven de ruis uitkomt. Klasse klein is niet gezet. Numerieke band rond nul."
+          "toelichting": "Geen bron meet een nuleffect. Toewijzingsvoorrang kan de prijs van bestaande koopwoningen beide kanten op sturen. De nul is het midden van een aannameband van ongeveer 1 procent, geen indicatieve klasse en geen gemeten nul."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -8330,7 +8340,7 @@
             "laag": -0.3,
             "hoog": 0.4
           },
-          "toelichting": "Indexatie van de norm met het loon voorkomt dat de maximale hypotheek achter het loon aan daalt. Het effect op de overburden-rate is niet gemeten.",
+          "toelichting": "Geen bron meet een nuleffect. Indexatie met het loon houdt de maximale lening in de pas met het inkomen. Of de rate van jongeren onder 60% van de mediaan daardoor stijgt of daalt, is niet gemeten. De nul is het midden van een aannameband.",
           "bronnen": [
             {
               "id": "SCR-3-004",
@@ -8352,7 +8362,7 @@
               }
             },
             "aannames": [
-              "Indexatie van de norm met het loon voorkomt dat de maximale hypotheek achter het loon aan daalt. Het effect op de overburden-rate is niet gemeten."
+              "Geen bron meet een nuleffect. Indexatie met het loon houdt de maximale lening in de pas met het inkomen. Of de rate van jongeren onder 60% van de mediaan daardoor stijgt of daalt, is niet gemeten. De nul is het midden van een aannameband."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -8938,7 +8948,7 @@
               }
             },
             "aannames": [
-              "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. In 2030 is een derde afgeschaft, in twaalf jaar naar nul. In 2035 is driekwart van de looptijd verstreken (start 2027)."
+              "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. In 2030 is een derde afgeschaft, in twaalf jaar naar nul. In 2035 is driekwart van de looptijd verstreken (start 2027)."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -8970,7 +8980,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, paragraaf 3.3, bij K1, betaalrisico eigenaren"
             }
           ],
-          "toelichting": "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. In 2030 is een derde afgeschaft, in twaalf jaar naar nul. In 2035 is driekwart van de looptijd verstreken (start 2027)."
+          "toelichting": "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. In 2030 is een derde afgeschaft, in twaalf jaar naar nul. In 2035 is driekwart van de looptijd verstreken (start 2027)."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -10140,7 +10150,7 @@
               }
             },
             "aannames": [
-              "Prijzen: plus 1,2 procent in het korte beeld van K5 en plus 0,7 procent structureel (subsidievoet plus 1,2 procentpunt bij K5, tabel 3.3). Toegepast op 2030 en 2035."
+              "Dit is de verhoging van het maximale aftrektarief naar 52 procent ten opzichte van een lager maximum, niet het effect van de hele aftrek. K5: plus 1,2 procent prijs in 2021 en plus 0,7 procent structureel bij een subsidievoet die 1,2 procentpunt hoger ligt. Toegepast op 2030 en 2035. Aanname."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -10172,7 +10182,7 @@
               "vindplaats": "CPB, Modelbeschrijving het CPB-woningprijsmodel, augustus 2023, prijsvergelijking"
             }
           ],
-          "toelichting": "Prijzen: plus 1,2 procent in het korte beeld van K5 en plus 0,7 procent structureel (subsidievoet plus 1,2 procentpunt bij K5, tabel 3.3). Toegepast op 2030 en 2035."
+          "toelichting": "Dit is de verhoging van het maximale aftrektarief naar 52 procent ten opzichte van een lager maximum, niet het effect van de hele aftrek. K5: plus 1,2 procent prijs in 2021 en plus 0,7 procent structureel bij een subsidievoet die 1,2 procentpunt hoger ligt. Toegepast op 2030 en 2035. Aanname."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -11260,7 +11270,7 @@
           "soort": "indicatief",
           "klasse": "klein",
           "richting": "positief",
-          "toelichting": "Indicatief prijs: klein en positief (iets lagere gemiddelde prijs).",
+          "toelichting": "Dit is het effect van het afschaffen van de aftrek voor zeer dure woningen ten opzichte van de bestaande aftrek, niet het effect van de aftrek zelf. Indicatief prijs: klein en positief (iets lagere gemiddelde prijs). K1 is alleen een richtingsanker.",
           "bronnen": [
             {
               "id": "SCR-3-001",
@@ -11722,8 +11732,14 @@
             "laag": -0.1,
             "hoog": 0.1
           },
-          "toelichting": "Budget 3 miljoen. Geen meetbaar effect op de jongerenrate.",
-          "bronnen": [],
+          "toelichting": "Het mechanisme ontbreekt. Rente op een restschuld na verkoop is geen maandlast van de woning waarin het huishouden woont. De rate telt hypotheekrente op de bewoonde woning, na belastingvoordeel. Een budget van 3 miljoen verandert dat niet. De nul is geen gemeten nuleffect. De band is de ongemeten rest.",
+          "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            }
+          ],
           "afleiding": {
             "variabelen": {
               "v30": {
@@ -11738,7 +11754,7 @@
               }
             },
             "aannames": [
-              "Budget 3 miljoen. Geen meetbaar effect op de jongerenrate."
+              "Het mechanisme ontbreekt. Rente op een restschuld na verkoop is geen maandlast van de woning waarin het huishouden woont. De rate telt hypotheekrente op de bewoonde woning, na belastingvoordeel. Een budget van 3 miljoen verandert dat niet. De nul is geen gemeten nuleffect. De band is de ongemeten rest."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -12202,8 +12218,13 @@
             "laag": -0.3,
             "hoog": 0.3
           },
-          "toelichting": "De overdrachtsbelasting is een transactiebelasting, geen jaarlijkse woonlast in de Eurostat-rate. Het effect loopt via de prijs en is klein voor deze rate.",
+          "toelichting": "Het mechanisme in de indicator ontbreekt. Overdrachtsbelasting is een eenmalige aankoopbelasting, geen maandlast en geen hypotheekrente na belastingvoordeel. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten omweg via de prijs.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "Op korte termijn ligt de prijs van een gemiddelde koopwoning ook 3,2% hoger, structureel is dit 1,5%.",
@@ -12224,7 +12245,7 @@
               }
             },
             "aannames": [
-              "De overdrachtsbelasting is een transactiebelasting, geen jaarlijkse woonlast in de Eurostat-rate. Het effect loopt via de prijs en is klein voor deze rate."
+              "Het mechanisme in de indicator ontbreekt. Overdrachtsbelasting is een eenmalige aankoopbelasting, geen maandlast en geen hypotheekrente na belastingvoordeel. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten omweg via de prijs."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -12789,8 +12810,13 @@
             "laag": -0.2,
             "hoog": 0.3
           },
-          "toelichting": "Een hogere garantiegrens verlaagt de rente iets voor kopers net boven de oude grens. De jongerenrate beweegt daardoor niet meetbaar.",
+          "toelichting": "Geen bron meet een nuleffect. Een hogere garantiegrens kan de rente voor kopers net boven de oude grens iets verlagen, en de rate telt hypotheekrente na belastingvoordeel. Of die kopers in de groep 20-29 onder 60% van de mediaan vallen, is niet gepubliceerd. De nul is het midden van een aannameband, geen meting.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "Prijseffecten concentreren zich bij woningen beneden de NHG-kostengrens.",
@@ -12811,7 +12837,7 @@
               }
             },
             "aannames": [
-              "Een hogere garantiegrens verlaagt de rente iets voor kopers net boven de oude grens. De jongerenrate beweegt daardoor niet meetbaar."
+              "Geen bron meet een nuleffect. Een hogere garantiegrens kan de rente voor kopers net boven de oude grens iets verlagen, en de rate telt hypotheekrente na belastingvoordeel. Of die kopers in de groep 20-29 onder 60% van de mediaan vallen, is niet gepubliceerd. De nul is het midden van een aannameband, geen meting."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -13883,7 +13909,7 @@
             "laag": -0.1,
             "hoog": 0.1
           },
-          "toelichting": "Het fonds is voor middeninkomens, niet voor de Eurostat-groep onder 60% van de mediaan.",
+          "toelichting": "Het mechanisme ontbreekt voor deze indicator. Het fonds is voor koopstarters met een middeninkomen, niet voor personen onder 60% van de mediaan. Geen bron meet een nuleffect op een andere groep. De band dekt een eventuele uitstraling.",
           "bronnen": [],
           "afleiding": {
             "variabelen": {
@@ -13899,7 +13925,7 @@
               }
             },
             "aannames": [
-              "Het fonds is voor middeninkomens, niet voor de Eurostat-groep onder 60% van de mediaan."
+              "Het mechanisme ontbreekt voor deze indicator. Het fonds is voor koopstarters met een middeninkomen, niet voor personen onder 60% van de mediaan. Geen bron meet een nuleffect op een andere groep. De band dekt een eventuele uitstraling."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -13939,13 +13965,13 @@
               }
             },
             "aannames": [
-              "Prijs van bestaande koopwoningen: de nieuwbouwkorting raakt de prijsindex van bestaande woningen nauwelijks. Aanname min 0,1 procent in 2030 en 0 in 2035."
+              "Prijs van bestaande koopwoningen: de nieuwbouwkorting raakt de prijsindex van bestaande woningen nauwelijks. Aanname min 0,1 procent in 2030. In 2035 ontbreekt het mechanisme: de stortingsreeks stopt in 2034 en voortzetting is niet genoemd, dus de uitgave is 0. Dat is geen gemeten prijseffect van nul over de hele horizon."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
           },
           "bronnen": [],
-          "toelichting": "Prijs van bestaande koopwoningen: de nieuwbouwkorting raakt de prijsindex van bestaande woningen nauwelijks. Aanname min 0,1 procent in 2030 en 0 in 2035."
+          "toelichting": "Prijs van bestaande koopwoningen: de nieuwbouwkorting raakt de prijsindex van bestaande woningen nauwelijks. Aanname min 0,1 procent in 2030. In 2035 ontbreekt het mechanisme: de stortingsreeks stopt in 2034 en voortzetting is niet genoemd, dus de uitgave is 0. Dat is geen gemeten prijseffect van nul over de hele horizon."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -14361,7 +14387,7 @@
             "laag": -0.4,
             "hoog": 0.4
           },
-          "toelichting": "Verkoop van sociale huur aan de zittende huurder wijzigt de samenstelling van de voorraad. Het effect op de jongerenrate is niet gemeten.",
+          "toelichting": "Geen bron meet een nuleffect. Verkoop aan de zittende huurder wijzigt de samenstelling van de voorraad. De richting voor de jongerenrate is niet bepaald. De nul is het midden van een aannameband.",
           "bronnen": [],
           "afleiding": {
             "variabelen": {
@@ -14377,7 +14403,7 @@
               }
             },
             "aannames": [
-              "Verkoop van sociale huur aan de zittende huurder wijzigt de samenstelling van de voorraad. Het effect op de jongerenrate is niet gemeten."
+              "Geen bron meet een nuleffect. Verkoop aan de zittende huurder wijzigt de samenstelling van de voorraad. De richting voor de jongerenrate is niet bepaald. De nul is het midden van een aannameband."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -14417,13 +14443,13 @@
               }
             },
             "aannames": [
-              "Prijs bestaande koopwoningen: extra aanbod van sociale huur die te koop komt kan de prijs drukken, extra kopers kunnen haar verhogen. Band rond nul, geen centrale richting die de toets draagt. Hier als afgeleid rond nul."
+              "Geen bron meet een nuleffect. Extra aanbod kan de prijs drukken en extra kopers kunnen haar verhogen. De nul is het midden van een aannameband, geen afleiding uit een gemeten nul."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
           },
           "bronnen": [],
-          "toelichting": "Prijs bestaande koopwoningen: extra aanbod van sociale huur die te koop komt kan de prijs drukken, extra kopers kunnen haar verhogen. Band rond nul, geen centrale richting die de toets draagt. Hier als afgeleid rond nul."
+          "toelichting": "Geen bron meet een nuleffect. Extra aanbod kan de prijs drukken en extra kopers kunnen haar verhogen. De nul is het midden van een aannameband, geen afleiding uit een gemeten nul."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -14823,8 +14849,14 @@
             "laag": -0.3,
             "hoog": 0.3
           },
-          "toelichting": "Geen fondsvolume. Geen meting.",
-          "bronnen": [],
+          "toelichting": "Geen bron meet een nuleffect. Het fondsvolume ontbreekt. Een kleiner te financieren deel zou de hypotheekrente en daarmee de rate verlagen, maar zonder volume is de orde niet te bepalen. De nul is het midden van een aannameband, geen meting.",
+          "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            }
+          ],
           "afleiding": {
             "variabelen": {
               "v30": {
@@ -14839,7 +14871,7 @@
               }
             },
             "aannames": [
-              "Geen fondsvolume. Geen meting."
+              "Geen bron meet een nuleffect. Het fondsvolume ontbreekt. Een kleiner te financieren deel zou de hypotheekrente en daarmee de rate verlagen, maar zonder volume is de orde niet te bepalen. De nul is het midden van een aannameband, geen meting."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -15258,7 +15290,7 @@
             "laag": -0.3,
             "hoog": 0.3
           },
-          "toelichting": "Geen uitgewerkt product. Geen effect geraamd.",
+          "toelichting": "Het mechanisme ontbreekt voor deze indicator. Het instrument richt zich op oudere eigenaar-bewoners, niet op personen van 20 tot 29 jaar. Geen bron meet een nuleffect. De band dekt een ongemeten doorstroming naar de jongerengroep.",
           "bronnen": [],
           "afleiding": {
             "variabelen": {
@@ -15274,7 +15306,7 @@
               }
             },
             "aannames": [
-              "Geen uitgewerkt product. Geen effect geraamd."
+              "Het mechanisme ontbreekt voor deze indicator. Het instrument richt zich op oudere eigenaar-bewoners, niet op personen van 20 tot 29 jaar. Geen bron meet een nuleffect. De band dekt een ongemeten doorstroming naar de jongerengroep."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -15314,13 +15346,13 @@
               }
             },
             "aannames": [
-              "Prijs: geen teken. Afgeleid rond nul met een band van 1 procentpunt."
+              "Geen bron meet een nuleffect. Een product waarmee ouderen woningbezit verzilveren heeft geen uitgewerkte vorm en geen vast teken voor de prijs van bestaande koopwoningen. De nul is het midden van een aannameband van ongeveer 1 procent."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
           },
           "bronnen": [],
-          "toelichting": "Prijs: geen teken. Afgeleid rond nul met een band van 1 procentpunt."
+          "toelichting": "Geen bron meet een nuleffect. Een product waarmee ouderen woningbezit verzilveren heeft geen uitgewerkte vorm en geen vast teken voor de prijs van bestaande koopwoningen. De nul is het midden van een aannameband van ongeveer 1 procent."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -15726,8 +15758,14 @@
             "laag": -0.4,
             "hoog": 0.4
           },
-          "toelichting": "Geen doorrekening. Een tariefwijziging bij aankoop zit niet in de jaarlijkse rate.",
-          "bronnen": [],
+          "toelichting": "Het mechanisme in de indicator ontbreekt. Een tarief van de overdrachtsbelasting is een eenmalige aankoopbelasting, geen maandlast en geen hypotheekrente na belastingvoordeel. Er is geen doorrekening en geen bron die een nuleffect meet. De band is de ongemeten omweg via de prijs.",
+          "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            }
+          ],
           "afleiding": {
             "variabelen": {
               "v30": {
@@ -15742,7 +15780,7 @@
               }
             },
             "aannames": [
-              "Geen doorrekening. Een tariefwijziging bij aankoop zit niet in de jaarlijkse rate."
+              "Het mechanisme in de indicator ontbreekt. Een tarief van de overdrachtsbelasting is een eenmalige aankoopbelasting, geen maandlast en geen hypotheekrente na belastingvoordeel. Er is geen doorrekening en geen bron die een nuleffect meet. De band is de ongemeten omweg via de prijs."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -16275,7 +16313,7 @@
               }
             },
             "aannames": [
-              "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Afschaffing in vier jaar is in 2030 rond. In 2035 blijft de aftrek weg. Het structurele prijseffect is kleiner dan de eerste schok, zoals bij defiscaliseren."
+              "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Afschaffing in vier jaar is in 2030 rond. In 2035 blijft de aftrek weg. Het structurele prijseffect is kleiner dan de eerste schok, zoals bij defiscaliseren."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -16307,7 +16345,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, paragraaf 3.3, bij K1, betaalrisico eigenaren"
             }
           ],
-          "toelichting": "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Afschaffing in vier jaar is in 2030 rond. In 2035 blijft de aftrek weg. Het structurele prijseffect is kleiner dan de eerste schok, zoals bij defiscaliseren."
+          "toelichting": "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Afschaffing in vier jaar is in 2030 rond. In 2035 blijft de aftrek weg. Het structurele prijseffect is kleiner dan de eerste schok, zoals bij defiscaliseren."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -17339,8 +17377,13 @@
             "laag": -0.2,
             "hoog": 0.3
           },
-          "toelichting": "Spiegel van de aftrek van financieringskosten. Klein.",
+          "toelichting": "Het mechanisme ontbreekt, ook bij de afschaffing. Eenmalige financieringskosten zitten niet in de rate, die bij eigenaren de hypotheekrente na belastingvoordeel telt. Dit is het effect van de afschaffing ten opzichte van de bestaande aftrek: geen jaarlast in de indicator, niet een klein spiegelbeeld van de aftrek. De nul is geen gemeten nuleffect. De band is de ongemeten rest.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "Maatregelen hebben vaak een symmetrisch effect.",
@@ -17361,7 +17404,7 @@
               }
             },
             "aannames": [
-              "Spiegel van de aftrek van financieringskosten. Klein."
+              "Het mechanisme ontbreekt, ook bij de afschaffing. Eenmalige financieringskosten zitten niet in de rate, die bij eigenaren de hypotheekrente na belastingvoordeel telt. Dit is het effect van de afschaffing ten opzichte van de bestaande aftrek: geen jaarlast in de indicator, niet een klein spiegelbeeld van de aftrek. De nul is geen gemeten nuleffect. De band is de ongemeten rest."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -17896,8 +17939,14 @@
             "laag": -0.3,
             "hoog": 0.4
           },
-          "toelichting": "De vrijstelling is een eenmalige belastinguitgave voor kopers onder 35, niet de jaarlast van jongeren onder 60% van de mediaan.",
-          "bronnen": [],
+          "toelichting": "Het mechanisme in de indicator ontbreekt. De vrijstelling is een eenmalige overdrachtsbelasting voor kopers onder 35, geen hypotheekrente na belastingvoordeel en geen maandlast. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten omweg via de prijs.",
+          "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            }
+          ],
           "afleiding": {
             "variabelen": {
               "v30": {
@@ -17912,7 +17961,7 @@
               }
             },
             "aannames": [
-              "De vrijstelling is een eenmalige belastinguitgave voor kopers onder 35, niet de jaarlast van jongeren onder 60% van de mediaan."
+              "Het mechanisme in de indicator ontbreekt. De vrijstelling is een eenmalige overdrachtsbelasting voor kopers onder 35, geen hypotheekrente na belastingvoordeel en geen maandlast. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten omweg via de prijs."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -18446,8 +18495,13 @@
             "laag": -0.15,
             "hoog": 0.15
           },
-          "toelichting": "Versnelde afschaffing van Hillen raakt bijna geen jongeren onder 60% van de mediaan.",
+          "toelichting": "Het mechanisme ontbreekt. Versnelde afschaffing van de aftrek bij geen of geringe schuld wijzigt de hypotheekrente in de rate niet. Dit is het effect van de versnelling ten opzichte van de aflopende regeling, niet het effect van een renteaftrek. De groep 20-29 onder 60% van de mediaan valt vrijwel buiten die schuldvorm. De nul is geen gemeten nuleffect. De band dekt de zeldzame overlap.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "De huizenprijzen in 2021 liggen ten gevolge van deze maatregel 1,8% lager dan in het basispad.",
@@ -18468,7 +18522,7 @@
               }
             },
             "aannames": [
-              "Versnelde afschaffing van Hillen raakt bijna geen jongeren onder 60% van de mediaan."
+              "Het mechanisme ontbreekt. Versnelde afschaffing van de aftrek bij geen of geringe schuld wijzigt de hypotheekrente in de rate niet. Dit is het effect van de versnelling ten opzichte van de aflopende regeling, niet het effect van een renteaftrek. De groep 20-29 onder 60% van de mediaan valt vrijwel buiten die schuldvorm. De nul is geen gemeten nuleffect. De band dekt de zeldzame overlap."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -18480,9 +18534,9 @@
           "soort": "afgeleid",
           "aanname": true,
           "2030": {
-            "waarde": -1.1698,
-            "laag": -2.3397,
-            "hoog": -0.5849
+            "waarde": -0.8774,
+            "laag": -1.7548,
+            "hoog": -0.4387
           },
           "2035": {
             "waarde": -0.4387,
@@ -18497,9 +18551,9 @@
                 "hoog": 146.23
               },
               "prijs30": {
-                "waarde": -0.8,
-                "laag": -1.6,
-                "hoog": -0.4
+                "waarde": -0.6,
+                "laag": -1.2,
+                "hoog": -0.3
               },
               "prijs35": {
                 "waarde": -0.3,
@@ -18508,7 +18562,7 @@
               }
             },
             "aannames": [
-              "Spiegel van het resterende Hillen-effect. In 2035 is het verschil met het basispad kleiner."
+              "Dit is het effect van de versnelde afschaffing ten opzichte van de resterende aflopende aftrek, niet het effect van de oorspronkelijke Wet Hillen en niet het effect van de aftrek zelf. K4 meet volledige afschaffing: 1,8% lagere prijzen in 2021 en structureel 0,8%. De resterende aftrek staat op ongeveer een derde daarvan (plus 0,6 procent in 2030). De spiegel daarvan is min 0,6 procent in 2030. In 2035 is het verschil met het basispad kleiner (min 0,3 procent), omdat de aflopende regeling dan zelf al lager ligt. Aanname."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -18530,7 +18584,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, hoofdstuk 2, uitgangspunten doorrekening"
             }
           ],
-          "toelichting": "Spiegel van het resterende Hillen-effect. In 2035 is het verschil met het basispad kleiner."
+          "toelichting": "Dit is het effect van de versnelde afschaffing ten opzichte van de resterende aflopende aftrek, niet het effect van de oorspronkelijke Wet Hillen en niet het effect van de aftrek zelf. K4 meet volledige afschaffing: 1,8% lagere prijzen in 2021 en structureel 0,8%. De resterende aftrek staat op ongeveer een derde daarvan (plus 0,6 procent in 2030). De spiegel daarvan is min 0,6 procent in 2030. In 2035 is het verschil met het basispad kleiner (min 0,3 procent), omdat de aflopende regeling dan zelf al lager ligt. Aanname."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -19553,8 +19607,14 @@
             "laag": -0.1,
             "hoog": 0.1
           },
-          "toelichting": "41 miljoen, terugkoop onder voorwaarden. Geen effect op de jongerenrate geraamd.",
-          "bronnen": [],
+          "toelichting": "Het mechanisme in de indicator ontbreekt. De vrijstelling bij terugkoop is een eenmalige overdrachtsbelasting, geen hypotheekrente na belastingvoordeel. 41 miljoen verandert de maandlast in de rate niet. De nul is geen gemeten nuleffect. De band is de ongemeten rest.",
+          "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            }
+          ],
           "afleiding": {
             "variabelen": {
               "v30": {
@@ -19569,7 +19629,7 @@
               }
             },
             "aannames": [
-              "41 miljoen, terugkoop onder voorwaarden. Geen effect op de jongerenrate geraamd."
+              "Het mechanisme in de indicator ontbreekt. De vrijstelling bij terugkoop is een eenmalige overdrachtsbelasting, geen hypotheekrente na belastingvoordeel. 41 miljoen verandert de maandlast in de rate niet. De nul is geen gemeten nuleffect. De band is de ongemeten rest."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -20030,8 +20090,13 @@
             "laag": -0.3,
             "hoog": 0.3
           },
-          "toelichting": "Een tariefkorting bij aankoop zit niet in de jaarlijkse overburden-rate.",
+          "toelichting": "Het mechanisme in de indicator ontbreekt. De korting is een lager tarief van de overdrachtsbelasting bij aankoop, geen hypotheekrente na belastingvoordeel. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten omweg via de prijs.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "Op korte termijn ligt de prijs van een gemiddelde koopwoning ook 3,2% hoger, structureel is dit 1,5%.",
@@ -20052,7 +20117,7 @@
               }
             },
             "aannames": [
-              "Een tariefkorting bij aankoop zit niet in de jaarlijkse overburden-rate."
+              "Het mechanisme in de indicator ontbreekt. De korting is een lager tarief van de overdrachtsbelasting bij aankoop, geen hypotheekrente na belastingvoordeel. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten omweg via de prijs."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -20581,7 +20646,7 @@
             "laag": -0.2,
             "hoog": 0.25
           },
-          "toelichting": "Schrappen van een zelfbewoningsplicht vergroot de ruimte om te verhuren. Geen meting op de rate.",
+          "toelichting": "Geen bron meet een nuleffect. Schrappen van een zelfbewoningsplicht vergroot de ruimte om te verhuren. De richting voor de jongerenrate is niet gemeten. De nul is het midden van een aannameband.",
           "bronnen": [
             {
               "id": "SCR-3-003",
@@ -20603,7 +20668,7 @@
               }
             },
             "aannames": [
-              "Schrappen van een zelfbewoningsplicht vergroot de ruimte om te verhuren. Geen meting op de rate."
+              "Geen bron meet een nuleffect. Schrappen van een zelfbewoningsplicht vergroot de ruimte om te verhuren. De richting voor de jongerenrate is niet gemeten. De nul is het midden van een aannameband."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -21648,7 +21713,7 @@
               }
             },
             "aannames": [
-              "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Zelfde twaalfjaarspad als een afbouw tot nul, in 2030 33 procent. Nieuw afgesloten hypotheken worden ontzien. Dat verandert de timing per huishouden, niet het gekozen prijsanker."
+              "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Zelfde twaalfjaarspad als een afbouw tot nul, in 2030 33 procent. Nieuw afgesloten hypotheken worden ontzien. Dat verandert de timing per huishouden, niet het gekozen prijsanker."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -21680,7 +21745,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, paragraaf 3.3, bij K1, betaalrisico eigenaren"
             }
           ],
-          "toelichting": "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Zelfde twaalfjaarspad als een afbouw tot nul, in 2030 33 procent. Nieuw afgesloten hypotheken worden ontzien. Dat verandert de timing per huishouden, niet het gekozen prijsanker."
+          "toelichting": "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Zelfde twaalfjaarspad als een afbouw tot nul, in 2030 33 procent. Nieuw afgesloten hypotheken worden ontzien. Dat verandert de timing per huishouden, niet het gekozen prijsanker."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -22217,7 +22282,7 @@
             "laag": -0.15,
             "hoog": 0.2
           },
-          "toelichting": "Een smallere bescherming laat iets meer verhuur toe. Geen meting op de rate.",
+          "toelichting": "Geen bron meet een nuleffect. Een smallere opkoopbescherming laat iets meer verhuur toe. De richting voor de jongerenrate is niet gemeten. De nul is het midden van een aannameband.",
           "bronnen": [
             {
               "id": "SCR-3-003",
@@ -22239,7 +22304,7 @@
               }
             },
             "aannames": [
-              "Een smallere bescherming laat iets meer verhuur toe. Geen meting op de rate."
+              "Geen bron meet een nuleffect. Een smallere opkoopbescherming laat iets meer verhuur toe. De richting voor de jongerenrate is niet gemeten. De nul is het midden van een aannameband."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -22757,8 +22822,13 @@
             "laag": -0.2,
             "hoog": 0.3
           },
-          "toelichting": "Herstel van Hillen bevoordeelt afgeloste eigenaren, niet de jongerenrate.",
+          "toelichting": "Het mechanisme ontbreekt. Herstel van de aftrek bij geen of geringe schuld bevoordeelt afgeloste eigenaren. De rate telt hypotheekrente na belastingvoordeel, niet die aftrek. Dit is het effect van het herstel ten opzichte van de aflopende regeling. De nul is geen gemeten nuleffect. De band dekt de zeldzame overlap met de jongerengroep.",
           "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            },
             {
               "id": "SCR-3-001",
               "citaat": "De huizenprijzen in 2021 liggen ten gevolge van deze maatregel 1,8% lager dan in het basispad.",
@@ -22789,7 +22859,7 @@
               }
             },
             "aannames": [
-              "Herstel van Hillen bevoordeelt afgeloste eigenaren, niet de jongerenrate."
+              "Het mechanisme ontbreekt. Herstel van de aftrek bij geen of geringe schuld bevoordeelt afgeloste eigenaren. De rate telt hypotheekrente na belastingvoordeel, niet die aftrek. Dit is het effect van het herstel ten opzichte van de aflopende regeling. De nul is geen gemeten nuleffect. De band dekt de zeldzame overlap met de jongerengroep."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -22801,14 +22871,14 @@
           "soort": "afgeleid",
           "aanname": true,
           "2030": {
-            "waarde": 2.6321,
-            "laag": 1.3161,
-            "hoog": 5.2643
+            "waarde": 1.7548,
+            "laag": 0.8774,
+            "hoog": 3.5095
           },
           "2035": {
-            "waarde": 1.1698,
-            "laag": 0.5849,
-            "hoog": 2.3397
+            "waarde": 0.7312,
+            "laag": 0.3656,
+            "hoog": 1.4623
           },
           "afleiding": {
             "variabelen": {
@@ -22818,18 +22888,18 @@
                 "hoog": 146.23
               },
               "prijs30": {
-                "waarde": 1.8,
-                "laag": 0.9,
-                "hoog": 3.6
+                "waarde": 1.2,
+                "laag": 0.6,
+                "hoog": 2.4
               },
               "prijs35": {
-                "waarde": 0.8,
-                "laag": 0.4,
-                "hoog": 1.6
+                "waarde": 0.5,
+                "laag": 0.25,
+                "hoog": 1
               }
             },
             "aannames": [
-              "Symmetrie van K4: plus 1,8 procent kort en plus 0,8 procent structureel (tabel: min 1,8 en min 0,8 bij afschaffing)."
+              "Dit is het effect van volledig herstel ten opzichte van de resterende aflopende aftrek, niet het effect van de aftrek zelf ten opzichte van nul. K4: afschaffing geeft 1,8% lagere prijzen in 2021 en structureel 0,8%, dus de volle regeling ten opzichte van afschaffing is plus 1,8 en plus 0,8. De resterende aftrek is plus 0,6 in 2030 en plus 0,3 in 2035. Het herstel is het verschil: plus 1,2 procent in 2030 en plus 0,5 procent in 2035. Aanname, band de helft tot het dubbele."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -22851,7 +22921,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, hoofdstuk 2, uitgangspunten doorrekening"
             }
           ],
-          "toelichting": "Symmetrie van K4: plus 1,8 procent kort en plus 0,8 procent structureel (tabel: min 1,8 en min 0,8 bij afschaffing)."
+          "toelichting": "Dit is het effect van volledig herstel ten opzichte van de resterende aflopende aftrek, niet het effect van de aftrek zelf ten opzichte van nul. K4: afschaffing geeft 1,8% lagere prijzen in 2021 en structureel 0,8%, dus de volle regeling ten opzichte van afschaffing is plus 1,8 en plus 0,8. De resterende aftrek is plus 0,6 in 2030 en plus 0,3 in 2035. Het herstel is het verschil: plus 1,2 procent in 2030 en plus 0,5 procent in 2035. Aanname, band de helft tot het dubbele."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -23412,7 +23482,7 @@
               }
             },
             "aannames": [
-              "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Vijftien jaar, 4,4 miljard van 14,0 miljard in 2030 en circa 8,8 miljard in 2035 volgens de lineaire aanname in het sjabloon."
+              "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Vijftien jaar, 4,4 miljard van 14,0 miljard in 2030 en circa 8,8 miljard in 2035 volgens de lineaire aanname in het sjabloon."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -23444,7 +23514,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, paragraaf 3.3, bij K1, betaalrisico eigenaren"
             }
           ],
-          "toelichting": "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Vijftien jaar, 4,4 miljard van 14,0 miljard in 2030 en circa 8,8 miljard in 2035 volgens de lineaire aanname in het sjabloon."
+          "toelichting": "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Vijftien jaar, 4,4 miljard van 14,0 miljard in 2030 en circa 8,8 miljard in 2035 volgens de lineaire aanname in het sjabloon."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -23986,8 +24056,14 @@
             "laag": -0.1,
             "hoog": 0.1
           },
-          "toelichting": "39 miljoen. Geen meetbaar effect op de jongerenrate.",
-          "bronnen": [],
+          "toelichting": "Geen bron meet een nuleffect. De aftrek van erfpacht, opstal en beklemming is 39 miljoen. Of die periodieke betaling na de aftrek in de rate telt, staat niet in de definitie, die hypotheekrente wel netto van belastingvoordeel noemt. De nul is het midden van een kleine aannameband, geen gemeten nul.",
+          "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            }
+          ],
           "afleiding": {
             "variabelen": {
               "v30": {
@@ -24002,7 +24078,7 @@
               }
             },
             "aannames": [
-              "39 miljoen. Geen meetbaar effect op de jongerenrate."
+              "Geen bron meet een nuleffect. De aftrek van erfpacht, opstal en beklemming is 39 miljoen. Of die periodieke betaling na de aftrek in de rate telt, staat niet in de definitie, die hypotheekrente wel netto van belastingvoordeel noemt. De nul is het midden van een kleine aannameband, geen gemeten nul."
             ],
             "formule2030": "v30",
             "formule2035": "v35"
@@ -24534,7 +24610,7 @@
               }
             },
             "aannames": [
-              "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Dertig jaar, 13 procent afgeschaft in 2030. In 2035 ligt het begrotingspad in het sjabloon rond 4,3 miljard van 14,7 miljard."
+              "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Dertig jaar, 13 procent afgeschaft in 2030. In 2035 ligt het begrotingspad in het sjabloon rond 4,3 miljard van 14,7 miljard."
             ],
             "formule2030": "niveau * prijs30 / 100",
             "formule2035": "niveau * prijs35 / 100"
@@ -24566,7 +24642,7 @@
               "vindplaats": "CPB/PBL, Kansrijk woonbeleid, 2016, paragraaf 3.3, bij K1, betaalrisico eigenaren"
             }
           ],
-          "toelichting": "Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Dertig jaar, 13 procent afgeschaft in 2030. In 2035 ligt het begrotingspad in het sjabloon rond 4,3 miljard van 14,7 miljard."
+          "toelichting": "Effect van de afbouw ten opzichte van de bestaande renteaftrek, niet van de aftrek zelf. Prijsanker: defiscaliseren in Kansrijk woonbeleid geeft op korte termijn 6,5% lagere huizenprijzen en structureel een kleine 4%. Volledige afschaffing van alleen de renteaftrek haalt de renteaftrek weg en laat het eigenwoningforfait staan, dus de netto lastenstijging is niet gelijk aan defiscaliseren. Het aandeel dat in het jaar is afgeschaft, schaalt dat anker. Het CPB zegt dat effecten niet lineair zijn. De index verandert met het prijspercentage maal de basislijn 146,23, bij gelijk verondersteld mediaan inkomen. Dat inkomenseffect is een aanname. Dertig jaar, 13 procent afgeschaft in 2030. In 2035 ligt het begrotingspad in het sjabloon rond 4,3 miljard van 14,7 miljard."
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -25103,8 +25179,14 @@
             "laag": -0.15,
             "hoog": 0.15
           },
-          "toelichting": "Eén procentpunt voor niet-zelfbewoners. Geen jaarlast van jongeren onder de mediaan.",
-          "bronnen": [],
+          "toelichting": "Het mechanisme in de indicator ontbreekt. Eén procentpunt overdrachtsbelasting voor niet-zelfbewoners is een eenmalige aankoopbelasting, geen hypotheekrente na belastingvoordeel van jongeren onder de mediaan. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten rest.",
+          "bronnen": [
+            {
+              "id": "SCR-3-006",
+              "citaat": "For homeowners, the housing cost calculation includes mortgage interest payments net of any tax relief, and gross of housing benefits (i.e., housing benefits should not be subtracted from the total housing cost).",
+              "vindplaats": "Eurostat Statistics Explained, Glossary: Housing cost overburden rate. Laatst bewerkt 21 mei 2025."
+            }
+          ],
           "afleiding": {
             "variabelen": {
               "v30": {
@@ -25119,7 +25201,7 @@
               }
             },
             "aannames": [
-              "Eén procentpunt voor niet-zelfbewoners. Geen jaarlast van jongeren onder de mediaan."
+              "Het mechanisme in de indicator ontbreekt. Eén procentpunt overdrachtsbelasting voor niet-zelfbewoners is een eenmalige aankoopbelasting, geen hypotheekrente na belastingvoordeel van jongeren onder de mediaan. De nul volgt uit die definitie, niet uit een bron die een nuleffect meet. De band is de ongemeten rest."
             ],
             "formule2030": "v30",
             "formule2035": "v35"

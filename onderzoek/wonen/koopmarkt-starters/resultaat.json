@@ -5,30 +5,30 @@
   "seed": 20261030,
   "nu": 0.29029582526957126,
   "huidigBeleid": {
-    "p10": 0.11842975681410228,
-    "p50": 2.2024690546961727,
-    "p90": 5.110921131648777
+    "p10": 0.17395487026572376,
+    "p50": 2.1196127435180387,
+    "p90": 4.86734426036001
   },
   "aiVoorstel": {
-    "p10": 2.9479671088538666,
-    "p50": 14.298938364639817,
-    "p90": 26.85816021279846
+    "p10": 0.49895916612885904,
+    "p50": 4.034230200053738,
+    "p90": 11.704456621384992
   },
   "verschil": {
-    "p10": 29.568325422504618,
-    "p50": 37.15718834606514,
-    "p90": 45.114644619069054
+    "p10": 15.754905031985581,
+    "p50": 21.210147735115548,
+    "p90": 26.239480670768476
   },
   "verschilAantoonbaar": true,
   "beleidsscore": {
-    "p10": 41.81392845764369,
-    "p50": 51.506773475783405,
-    "p90": 62.14011755718096
+    "p10": 57.96398810894842,
+    "p50": 67.34941468541396,
+    "p90": 76.0192491784198
   },
   "achterstand": {
-    "p10": 37.85988244281904,
-    "p50": 48.493226524216595,
-    "p90": 58.18607154235631
+    "p10": 23.980750821580205,
+    "p50": 32.65058531458604,
+    "p90": 42.03601189105159
   },
   "voorstel": {
     "maatregelIds": [
@@ -38,18 +38,9 @@
       "m-nfbk",
       "m-nhg",
       "m-opkoop-lokaal",
-      "m-ovb-naar-7",
-      "m-hra-4-volt",
-      "m-hillen-af",
-      "m-ovb-vrijstelling-weg-volt",
-      "m-financieringskosten-af-ja21"
+      "m-ovb-naar-7"
     ],
-    "toegevoegd": [
-      "m-hra-4-volt",
-      "m-hillen-af",
-      "m-ovb-vrijstelling-weg-volt",
-      "m-financieringskosten-af-ja21"
-    ],
+    "toegevoegd": [],
     "geschrapt": [
       "m-erfpacht-aftrek",
       "m-financieringskosten-aftrek",
@@ -63,9 +54,9 @@
     ]
   },
   "kostenPerHuishouden": {
-    "p10": -2.698805540741293,
-    "p50": -1.8885703583211295,
-    "p90": -1.2964052596524185
+    "p10": -2.8843478879284827,
+    "p50": -2.092359831204887,
+    "p90": -1.5068017629474233
   },
   "breedte": {
     "positief": 0.3436504448378644,
@@ -103,14 +94,14 @@
       "id": "overbelasting-jong-laag",
       "nu": 0,
       "huidigBeleid": {
-        "p10": 0.23685951362820457,
-        "p50": 4.404938109392345,
-        "p90": 10.221842263297553
+        "p10": 0.3479097405314475,
+        "p50": 4.2392254870360775,
+        "p90": 9.73468852072002
       },
       "aiVoorstel": {
         "p10": 0,
-        "p50": 1.8814725861609995,
-        "p90": 7.551217911646961
+        "p50": 3.104699285880827,
+        "p90": 8.97855926922707
       }
     },
     {
@@ -122,13 +113,13 @@
         "p90": 0
       },
       "aiVoorstel": {
-        "p10": 3.0695245012879853,
-        "p50": 25.9278554990155,
-        "p90": 51.09975068566904
+        "p10": 0,
+        "p50": 3.2425962640609245,
+        "p90": 18.30777242110852
       }
     }
   ],
-  "robuust": true,
+  "robuust": false,
   "gevoeligheid": [
     {
       "variant": "schaal P25-P75",
@@ -137,15 +128,9 @@
         "m-ewf-huidig",
         "m-leennormen",
         "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21"
+        "m-nhg"
       ],
-      "overlap": 1,
+      "overlap": 0.8181818181818182,
       "beter": true
     },
     {
@@ -157,11 +142,7 @@
         "m-nfbk",
         "m-nhg",
         "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21"
+        "m-ovb-naar-7"
       ],
       "overlap": 1,
       "beter": true
@@ -172,28 +153,27 @@
         "m-nfbk",
         "m-leennormen",
         "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
         "m-restschuld-renteaftrek",
+        "m-startersvrijstelling",
         "m-doorstroomhypotheek",
         "m-nhg",
-        "m-hra-4-volt",
-        "m-ewf-huidig",
-        "m-hillen-af",
-        "m-ovb-2-fvd",
+        "m-ewf-ja21",
         "m-ovb-terugkoop"
       ],
-      "overlap": 0.5,
+      "overlap": 0.3076923076923077,
       "beter": true
     }
   ],
   "controle": {
-    "voorzichtig": 42.13415730517661,
-    "verwacht": 48.29647947318969
+    "voorzichtig": 27.348313978217657,
+    "verwacht": 32.87354078729443
   },
   "bewijs": {
-    "aandeelGekwantificeerd": 0.34265734265734266,
+    "aandeelGekwantificeerd": 0.3367003367003367,
     "label": "gemiddeld"
   },
-  "aantalPakkettenBekeken": 178,
+  "aantalPakkettenBekeken": 212,
   "kandidaten": [
     {
       "maatregelIds": [
@@ -203,13 +183,10 @@
         "m-nfbk",
         "m-nhg",
         "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
+        "m-ovb-naar-7"
       ],
-      "voorzichtig": 41.21838380819123,
-      "verwacht": 48.63489522860341
+      "voorzichtig": 26.693829098367136,
+      "verwacht": 32.65058531458604
     },
     {
       "maatregelIds": [
@@ -220,118 +197,24 @@
         "m-nhg",
         "m-opkoop-lokaal",
         "m-ovb-naar-7",
-        "m-restschuld-renteaftrek",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
-      ],
-      "voorzichtig": 41.1854333407956,
-      "verwacht": 48.6106322776423
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-erfpacht-aftrek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
-      ],
-      "voorzichtig": 41.19109928345327,
-      "verwacht": 48.584034234865555
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-erfpacht-aftrek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-restschuld-renteaftrek",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
-      ],
-      "voorzichtig": 41.1753871606781,
-      "verwacht": 48.56342656167409
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-ovb-terugkoop"
-      ],
-      "voorzichtig": 41.08525836990422,
-      "verwacht": 48.52222637691587
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-restschuld-renteaftrek",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
-      ],
-      "voorzichtig": 41.07346614205,
-      "verwacht": 48.49849170571489
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21",
         "m-restschuld-renteaftrek"
       ],
-      "voorzichtig": 41.22019225102781,
-      "verwacht": 48.49533486937287
+      "voorzichtig": 26.66587250738336,
+      "verwacht": 32.630374588994194
     },
     {
       "maatregelIds": [
         "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
         "m-ewf-huidig",
         "m-leennormen",
         "m-nfbk",
         "m-nhg",
         "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21"
+        "m-ovb-naar-7"
       ],
-      "voorzichtig": 41.24019253925375,
-      "verwacht": 48.493226524216595
+      "voorzichtig": 26.65125545088805,
+      "verwacht": 32.58604293964916
     },
     {
       "maatregelIds": [
@@ -343,69 +226,10 @@
         "m-nhg",
         "m-opkoop-lokaal",
         "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
+        "m-restschuld-renteaftrek"
       ],
-      "voorzichtig": 41.07559503397148,
-      "verwacht": 48.47887796268982
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-erfpacht-aftrek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-restschuld-renteaftrek",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
-      ],
-      "voorzichtig": 41.06447727868997,
-      "verwacht": 48.45462376965591
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-erfpacht-aftrek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21"
-      ],
-      "voorzichtig": 41.19087796459219,
-      "verwacht": 48.4542299670171
-    },
-    {
-      "maatregelIds": [
-        "m-doorstroomhypotheek",
-        "m-erfpacht-aftrek",
-        "m-ewf-huidig",
-        "m-leennormen",
-        "m-nfbk",
-        "m-nhg",
-        "m-opkoop-lokaal",
-        "m-ovb-naar-7",
-        "m-restschuld-renteaftrek",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21"
-      ],
-      "voorzichtig": 41.16344286063988,
-      "verwacht": 48.44914653010752
+      "voorzichtig": 26.605497339686952,
+      "verwacht": 32.56905514678206
     },
     {
       "maatregelIds": [
@@ -416,14 +240,40 @@
         "m-nhg",
         "m-opkoop-lokaal",
         "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21",
         "m-ovb-terugkoop"
       ],
-      "voorzichtig": 41.190165638939675,
-      "verwacht": 48.41288765000782
+      "voorzichtig": 26.599751837105735,
+      "verwacht": 32.52898952399477
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-ovb-terugkoop",
+        "m-restschuld-renteaftrek"
+      ],
+      "voorzichtig": 26.56045943578546,
+      "verwacht": 32.5101651726799
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-ovb-terugkoop"
+      ],
+      "voorzichtig": 26.548535914403846,
+      "verwacht": 32.447791922442114
     },
     {
       "maatregelIds": [
@@ -436,14 +286,22 @@
         "m-opkoop-lokaal",
         "m-ovb-naar-7",
         "m-ovb-terugkoop",
-        "m-restschuld-renteaftrek",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt",
-        "m-financieringskosten-af-ja21"
+        "m-restschuld-renteaftrek"
       ],
-      "voorzichtig": 41.07352120283368,
-      "verwacht": 48.34254269293737
+      "voorzichtig": 26.516433647518905,
+      "verwacht": 32.423501747252104
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-ovb-naar-7"
+      ],
+      "voorzichtig": 26.453373483795165,
+      "verwacht": 32.33308015230556
     },
     {
       "maatregelIds": [
@@ -453,12 +311,84 @@
         "m-nfbk",
         "m-nhg",
         "m-ovb-naar-7",
-        "m-hra-4-volt",
-        "m-hillen-af",
-        "m-ovb-vrijstelling-weg-volt"
+        "m-restschuld-renteaftrek"
       ],
-      "voorzichtig": 41.180542680590854,
-      "verwacht": 48.29424054038048
+      "voorzichtig": 26.399699951355803,
+      "verwacht": 32.29272689264441
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-ovb-naar-7",
+        "m-restschuld-renteaftrek"
+      ],
+      "voorzichtig": 26.380129061511315,
+      "verwacht": 32.22446187172112
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-financieringskosten-aftrek"
+      ],
+      "voorzichtig": 26.187881120312078,
+      "verwacht": 32.16031906732964
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-restschuld-renteaftrek",
+        "m-financieringskosten-aftrek"
+      ],
+      "voorzichtig": 26.15871504258371,
+      "verwacht": 32.122345675181734
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-ovb-naar-7",
+        "m-ovb-terugkoop",
+        "m-restschuld-renteaftrek"
+      ],
+      "voorzichtig": 26.25970571324705,
+      "verwacht": 32.12188389619887
+    },
+    {
+      "maatregelIds": [
+        "m-doorstroomhypotheek",
+        "m-erfpacht-aftrek",
+        "m-ewf-huidig",
+        "m-financieringskosten-aftrek",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-restschuld-renteaftrek"
+      ],
+      "voorzichtig": 26.113698947017156,
+      "verwacht": 32.07782400910196
     }
   ],
   "uitgesloten": [
@@ -503,7 +433,6 @@
         "m-opkoop-leefbaarheid",
         "m-hra-12-d66",
         "m-ewf-grens-d66",
-        "m-hillen-af",
         "m-doorstroomhypotheek",
         "m-nhg"
       ],
@@ -548,10 +477,8 @@
         "m-restschuld-renteaftrek",
         "m-opkoop-leefbaarheid",
         "m-hra-4-volt",
-        "m-ewf-af-volt",
         "m-ovb-vrijstelling-weg-volt",
         "m-box3-volt",
-        "m-hillen-af",
         "m-doorstroomhypotheek",
         "m-nhg"
       ],
@@ -575,7 +502,6 @@
         "m-opkoop-leefbaarheid",
         "m-ovb-af-ja21",
         "m-ewf-ja21",
-        "m-financieringskosten-af-ja21",
         "m-doorstroomhypotheek",
         "m-nhg"
       ],
@@ -605,9 +531,9 @@
     }
   ],
   "waarschuwingen": [
-    "Kosten onbekend, stand vast op huidig beleid: m-doorstroomhypotheek, m-kooprecht-vvd, m-koopwet-vvd, m-leennorm-sgp, m-lokale-binding-bbb, m-ltv-90, m-nhg, m-startersfonds-gl, m-studieschuld-garantie-volt, m-studieschuld-maatwerk-gl, m-studieschuld-niet, m-zelfbewoning-weg-vvd."
+    "Kosten onbekend, stand vast op huidig beleid: m-doorstroomhypotheek, m-kooprecht-vvd, m-koopwet-vvd, m-leennorm-sgp, m-lokale-binding-bbb, m-ltv-90, m-nhg, m-startersfonds-gl, m-studieschuld-garantie-volt, m-studieschuld-maatwerk-gl, m-studieschuld-niet."
   ],
-  "berekend": "2026-11-02T18:51:43.197Z",
+  "berekend": "2026-11-02T20:11:25.028Z",
   "kaderVersie": 6,
   "concept": true
 }

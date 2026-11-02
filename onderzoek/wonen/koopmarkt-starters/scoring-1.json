@@ -5,7 +5,7 @@
     "soort": "normaal",
     "model": "Grok 4.7",
     "datum": "2026-11-02",
-    "instructieHash": ""
+    "instructieHash": "ff6357f540a41946f47c113388f672d7b43a0eb0969c7badab14d9109dd1be81"
   },
   "maatregelen": [
     {
@@ -57,7 +57,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de wijziging van het forfait ten opzichte van de bestaande forfaitregeling, niet het forfait zelf."
         },
         {
           "2030": {
@@ -120,7 +121,8 @@
               "citaat": "Doordat de vraag naar (dure) woningen omlaaggaat, dalen de huizenprijzen met 1,0% in 2025.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K1"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de wijziging van het forfait ten opzichte van de bestaande forfaitregeling, niet het forfait zelf."
         },
         {
           "2030": {
@@ -516,18 +518,19 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de verplaatsing vanuit de bestaande box-1-behandeling, niet de renteaftrek op zich en niet een restpost bovenop het apart afschaffen van aftrek en forfait."
         },
         {
           "2030": {
-            "waarde": -5.34,
-            "laag": -14.623,
-            "hoog": -1.408
+            "waarde": -12.64,
+            "laag": -20.034,
+            "hoog": -5.016
           },
           "2035": {
-            "waarde": -10.141,
+            "waarde": -15.971,
             "laag": -26.321,
-            "hoog": -1.91
+            "hoog": -8.7
           },
           "subdoel": "prijs-inkomen",
           "basis": "zonder-deze-maatregel",
@@ -542,9 +545,9 @@
                 "hoog": 146.23
               },
               "p30": {
-                "waarde": -0.04,
-                "laag": -0.1,
-                "hoog": -0.015,
+                "waarde": -0.09,
+                "laag": -0.137,
+                "hoog": -0.04,
                 "bron": {
                   "id": "SCR-1-001",
                   "citaat": "Door een lagere vraag naar woningen dalen de huizenprijzen in 2025 met 13,7% ten opzichte van het basispad.",
@@ -552,23 +555,23 @@
                 }
               },
               "p35": {
-                "waarde": -0.08,
+                "waarde": -0.12,
                 "laag": -0.18,
-                "hoog": -0.03
+                "hoog": -0.08
               },
               "y30": {
-                "waarde": -0.0036,
-                "laag": -0.0054,
+                "waarde": -0.0039,
+                "laag": -0.0059,
                 "hoog": 0
               },
               "y35": {
-                "waarde": -0.0114,
-                "laag": -0.0172,
+                "waarde": -0.0121,
+                "laag": -0.0218,
                 "hoog": 0
               }
             },
             "aannames": [
-              "K5 geeft min 13,7% en K4 min 10,3% voor verplaatsing naar box 3 inclusief het einde van de box-1-behandeling en een grote vrijstelling. Deze post staat in het sjabloon naast de aftrek en het forfait. Aanname: marginaal min 4% in 2030 en min 8% in 2035, band ruim, omdat 23,4 miljard structureel zwaarder is dan K5 en het pad langzaam ingroeit."
+              "Verandering ten opzichte van de bestaande box-1-behandeling, niet een marginale rest naast aparte afschaffing van aftrek en forfait. K5: min 13,7 procent prijs in 2025, structurele lastenverzwaring 3,8 miljard, waarbij forfait en aftrek vervallen. Aanname prijs min 9 procent in 2030 en min 12 procent in 2035, omdat 3,4 miljard in 2030 in de orde van K3 en K5 ligt en 23,4 miljard structureel niet lineair doorwerkt. Inkomensnoemer: 60 procent van 3,4 miljard in 2030 en van 13 miljard in 2035, gedeeld door 8.474.674 huishoudens en een mediaan van 61.000 en 76.000 euro. Hoge kant 2035 gebruikt 23,4 miljard."
             ],
             "formule2030": "basis * ((1 + p30) / (1 + y30) - 1)",
             "formule2035": "basis * ((1 + p35) / (1 + y35) - 1)"
@@ -588,8 +591,14 @@
               "id": "SCR-1-001",
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
+            },
+            {
+              "id": "SCR-1-001",
+              "citaat": "lastenverzwaring 3,8 mld euro",
+              "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K5"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de verplaatsing vanuit de bestaande box-1-behandeling (forfait en renteaftrek komen te vervallen), niet de aftrek zelf en niet een restpost bovenop het apart afschaffen van die regelingen. Anker K5: min 13,7 procent huizenprijs in 2025 bij zo'n verplaatsing, structurele lastenverzwaring 3,8 miljard. Deze vormgeving levert 3,4 miljard op in 2030 en 23,4 miljard structureel. Aanname voor de prijs: min 9 procent in 2030 (band min 13,7 tot min 4) en min 12 procent in 2035 (band min 18 tot min 8). De 23,4 miljard is niet lineair opgeschaald. De inkomensnoemer gebruikt 60 procent van het budget."
         },
         {
           "2030": {
@@ -852,7 +861,7 @@
         {
           "maatregel": "S11",
           "subdoel": "prijs-inkomen",
-          "factor": 0.25
+          "factor": 0.8
         },
         {
           "maatregel": "S11",
@@ -862,7 +871,7 @@
         {
           "maatregel": "S17",
           "subdoel": "prijs-inkomen",
-          "factor": 0.25
+          "factor": 0.8
         },
         {
           "maatregel": "S17",
@@ -872,7 +881,7 @@
         {
           "maatregel": "S20",
           "subdoel": "prijs-inkomen",
-          "factor": 0.2
+          "factor": 0.8
         },
         {
           "maatregel": "S20",
@@ -882,7 +891,7 @@
         {
           "maatregel": "S31",
           "subdoel": "prijs-inkomen",
-          "factor": 0.25
+          "factor": 0.8
         },
         {
           "maatregel": "S31",
@@ -892,7 +901,7 @@
         {
           "maatregel": "S41",
           "subdoel": "prijs-inkomen",
-          "factor": 0.25
+          "factor": 0.8
         },
         {
           "maatregel": "S41",
@@ -902,7 +911,7 @@
         {
           "maatregel": "S44",
           "subdoel": "prijs-inkomen",
-          "factor": 0.25
+          "factor": 0.8
         },
         {
           "maatregel": "S44",
@@ -912,12 +921,22 @@
         {
           "maatregel": "S46",
           "subdoel": "prijs-inkomen",
-          "factor": 0.25
+          "factor": 0.8
         },
         {
           "maatregel": "S46",
           "subdoel": "toegang-koopstarter",
           "factor": 0.25
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "prijs-inkomen",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S15",
+          "subdoel": "prijs-inkomen",
+          "factor": 0.8
         }
       ],
       "conflicteertMet": [],
@@ -1062,7 +1081,8 @@
               "citaat": "daardoor is de daling van de huizenprijzen ook beperkt (0,2% in 2025).",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K8"
             }
-          ]
+          ],
+          "toelichting": "Wie al woont, ziet zijn lopende lening niet veranderen. Teken voor de jongerenrate onbekend."
         },
         {
           "subdoel": "prijs-inkomen",
@@ -1372,33 +1392,46 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.15
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.2,
+                "hoog": 0.15
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Maandelijkse teller volgens de Eurostat-glossary. Eenmalige financieringskosten en de aftrek daarvan zitten daar niet in. Band dekt een klein indirect effect. Geen gemeten nuleffect."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "positief",
+          "toelichting": "De rate telt maandelijkse woonlasten. De aftrek van eenmalige financieringskosten zit niet in die teller. Een indirect effect via prijs of inkomen is niet gemeten. Centraal 0 met een kleine band is een aanname, geen bron die een nuleffect meet."
         },
         {
           "2030": {
@@ -1461,7 +1494,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Dit is het effect van de aftrek van financieringskosten zelf, niet van het afschaffen ervan. 769 miljoen is klein tegenover de renteaftrek. Aanname: ongeveer 0,4% hogere prijs, orde van het budget ten opzichte van een aftrek die bij 6% prijs hoort."
         },
         {
           "2030": {
@@ -1787,27 +1821,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.3,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "Woningen boven 1 miljoen vallen buiten huishoudens onder 60% van de mediaan. Geen mechanisme naar deze rate."
+              "Verandering van de schijfgrens, niet het forfait zelf. Geen gepubliceerde kruising met deze rate. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Het effect is de lagere schijfgrens ten opzichte van het bestaande forfait, niet het forfait zelf. Woningen boven 1 miljoen vallen vrijwel buiten huishoudens onder 60 procent van de mediaan, maar die kruising is niet gepubliceerd en een doorwerking via de prijs is niet uitgesloten. Geen bron meet een nuleffect. Centraal 0 met een kleine band is een aanname."
         },
         {
           "2030": {
@@ -1870,7 +1912,8 @@
               "citaat": "Doordat de vraag naar (dure) woningen omlaaggaat, dalen de huizenprijzen met 1,0% in 2025.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K1"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de lagere schijfgrens ten opzichte van het bestaande forfait, niet het forfait zelf."
         },
         {
           "2030": {
@@ -2276,7 +2319,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Dit is het effect van het forfait zelf, niet van het afschaffen ervan. De rate betreft personen van 20 tot 29 jaar onder 60% van de mediaan, alle woonvormen. De kruising met eigenaar en hypotheek is niet gepubliceerd. Centraal 0. De band dekt een kleine indirecte huur- of inkomensbeweging. Het forfait zit bij eigenaren, niet specifiek bij jongeren onder 60% van de mediaan."
         },
         {
           "2030": {
@@ -2339,7 +2383,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Dit is het effect van het forfait zelf, niet van het afschaffen ervan. Het forfait is een belasting op de eigen woning en dempt de prijs. K3 schaft forfait en aftrek samen af (min 8,8%). Aanname voor het forfait alleen: min 2% prijs (band 0,8 tot 4), spiegel van afschaffing. Opbrengst 3,4 miljard verlaagt het besteedbaar inkomen."
         },
         {
           "2030": {
@@ -2746,7 +2791,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de versnelde afbouw boven de NHG-grens ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -2814,7 +2860,8 @@
               "citaat": "De afbouw van de hypotheekrenteaftrek dempt de huizenprijsstijging, de mate waarin hangt af van het tempo waarin dit gebeurt.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025, samenvatting"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de versnelde afbouw boven de NHG-grens ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -3191,33 +3238,46 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.6
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.6
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.2,
+                "hoog": 0.6
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Afschaffing ten opzichte van de bestaande vrijstellingen en het verlaagde tarief. Maandelijkse teller bevat de eenmalige heffing niet. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "negatief",
+          "toelichting": "Het effect is het afschaffen van het verlaagde tarief en de vrijstellingen ten opzichte van die bestaande regelingen, niet het tarief zelf. De rate telt maandelijkse lasten, niet de eenmalige overdrachtsbelasting. Een indirect effect via prijs en huur is mogelijk en niet gemeten. Centraal 0 met band is een aanname."
         },
         {
           "2030": {
@@ -3280,7 +3340,8 @@
               "citaat": "De maatregel leidt tot een stijging van de vraag naar woningen, waardoor de huizenprijzen stijgen met 2,4% in 2025 en structureel met 1,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie W1"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van het verlaagde tarief en de vrijstellingen ten opzichte van die bestaande regelingen, niet het tarief zelf."
         },
         {
           "2030": {
@@ -3609,27 +3670,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "Hillen geldt bij geen of geringe schuld. Jongeren onder 60% van de mediaan hebben die positie zelden."
+              "Resterende aflopende aftrek, niet een extra afschaffing. Overlap met deze rate niet gemeten. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Het effect op deze rate is de nog resterende, aflopende Hillen-aftrek ten opzichte van geen aftrek. De wettelijke daling zit in het pad van de maatregel. Hillen geldt bij geen of geringe schuld. Overlap met personen van 20 tot 29 jaar onder 60 procent van de mediaan is niet gemeten. Geen bron meet een nuleffect. De band is een aanname."
         },
         {
           "2030": {
@@ -3692,7 +3761,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de nog resterende, aflopende Hillen-aftrek ten opzichte van geen aftrek. De wettelijke daling zit in het pad. Dit is niet een extra afschaffing."
         },
         {
           "2030": {
@@ -4066,7 +4136,8 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Verschuiving van geld naar betaalbare koop en het schrappen van andere eisen. Geen volume. De prijsindex bestaande koopwoningen kan beide kanten op. Centraal 0 is een aanname."
         },
         {
           "2030": {
@@ -4402,7 +4473,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw boven 600.000 euro en daarna de verdere afbouw, ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -4480,7 +4552,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw boven 600.000 euro en daarna de verdere afbouw, ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -4903,7 +4976,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van het forfait ten opzichte van het bestaande forfait, niet het forfait zelf."
         },
         {
           "2030": {
@@ -4966,7 +5040,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van het forfait ten opzichte van het bestaande forfait, niet het forfait zelf."
         },
         {
           "2030": {
@@ -5362,7 +5437,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de nieuwe schijven ten opzichte van het bestaande forfait, niet het forfait zelf."
         },
         {
           "2030": {
@@ -5425,7 +5501,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de nieuwe schijven ten opzichte van het bestaande forfait, niet het forfait zelf."
         },
         {
           "2030": {
@@ -5800,32 +5877,41 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Herverdeling van wie een woning krijgt. De rate van wie al woont verandert niet meetbaar. Band rond 0."
         },
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.4,
+            "hoog": 0.4
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.4,
+            "hoog": 0.4
           },
           "subdoel": "prijs-inkomen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": false,
+          "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.4,
+                "hoog": 0.4
+              }
+            },
             "aannames": [
-              "Voorrang bij toewijzing verandert niet het aantal woningen en niet de leencapaciteit. Geen prijseffect verondersteld."
+              "Geen direct mechanisme naar de index van bestaande koopwoningen. Spillover niet gemeten. Band kruist nul."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Voorrang bij toewijzing van nieuwbouw wijzigt het aantal bestaande koopwoningen en de leencapaciteit niet. De indicator is de prijsindex van bestaande koopwoningen. Een doorwerking via de vraag is niet uitgesloten en niet gemeten. Centraal 0 met een band is een aanname, geen nuleffect uit een bron."
         },
         {
           "2030": {
@@ -6172,7 +6258,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van het forfait ten opzichte van het bestaande forfait, niet het forfait zelf."
         },
         {
           "2030": {
@@ -6235,7 +6322,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van het forfait ten opzichte van het bestaande forfait, niet het forfait zelf."
         },
         {
           "2030": {
@@ -6599,27 +6687,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.4,
+            "hoog": 0.5
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.4,
+            "hoog": 0.5
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.4,
+                "hoog": 0.5
+              }
+            },
             "aannames": [
-              "De jaarlijkse aanpassing volgt het loon. Geen directe wijziging van de woonlast van arme jongeren."
+              "Geen directe wijziging van de woonlast in deze rate. Indirect effect niet gemeten. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "negatief",
+          "toelichting": "De jaarlijkse aanpassing laat de leennorm de lonen volgen. Dat wijzigt de maandelijkse woonlast van arme jongeren niet rechtstreeks. Een indirect effect via leencapaciteit en prijs is niet gemeten. Centraal 0 met band is een aanname, geen nuleffect uit een bron."
         },
         {
           "2030": {
@@ -7029,7 +7125,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw in twaalf jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -7107,7 +7204,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw in twaalf jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -7546,7 +7644,8 @@
               "citaat": "Een verlaging van de maximale LTV zorgt ervoor dat een deel van de huishoudens langer moet sparen om hun gewenste woning te kunnen kopen.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K7"
             }
-          ]
+          ],
+          "toelichting": "Minder mensen kopen. Wie koopt, leent minder. Effect op de arme jongerenrate niet gemeten. Centraal 0."
         },
         {
           "2030": {
@@ -7923,27 +8022,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.05,
+            "hoog": 0.25
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.05,
+            "hoog": 0.25
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.05,
+                "hoog": 0.25
+              }
+            },
             "aannames": [
-              "De hoogste schijf begint ver boven het inkomen van huishoudens onder 60% van de mediaan."
+              "Alleen het verschil met het bestaande maximum in de hoogste schijf. Geen gemeten effect op deze rate. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "negatief",
+          "toelichting": "Het effect is de verhoging van het maximale aftrektarief in de hoogste schijf van 37,56 naar 52 procent ten opzichte van het bestaande maximum, niet de hele aftrek. Die schijf ligt boven het inkomen van huishoudens onder 60 procent van de mediaan. Een doorwerking via de prijs is niet uitgesloten en niet gemeten. De band is een aanname."
         },
         {
           "2030": {
@@ -8006,7 +8113,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de verhoging van het maximale tarief van 37,56 naar 52 procent ten opzichte van het bestaande maximum, niet de hele aftrek."
         },
         {
           "2030": {
@@ -8412,7 +8520,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Dit is het effect van de renteaftrek zelf, niet van een afbouw. De rate betreft personen van 20 tot 29 jaar onder 60% van de mediaan, alle woonvormen. De kruising met eigenaar en hypotheek is niet gepubliceerd. Centraal 0. De band dekt een kleine indirecte huur- of inkomensbeweging. De aftrek verlaagt de lasten van eigenaren met een hypotheek. Het effect op arme jongeren is niet gekruist gemeten."
         },
         {
           "2030": {
@@ -8480,7 +8589,8 @@
               "citaat": "Bij de maatregelen is geen rekening gehouden met een terugsluis van de budgettaire effecten.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, noot bij tabel 2.1"
             }
-          ]
+          ],
+          "toelichting": "Dit is het effect van de renteaftrek zelf, niet van een afbouw. Bijdrage van de aftrek zelf, spiegelbeeld van volledige afschaffing: plus 6% prijs (band 3 tot 12%), zelfde anker K3. Het teken van het inkomen is omgekeerd: de aftrek verhoogt het besteedbaar inkomen."
         },
         {
           "2030": {
@@ -8909,27 +9019,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.25,
+            "hoog": 0.05
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.25,
+            "hoog": 0.05
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.25,
+                "hoog": 0.05
+              }
+            },
             "aannames": [
-              "Zeer dure woningen vallen buiten huishoudens onder 60% van de mediaan."
+              "Afschaffing alleen voor zeer dure woningen. Geen gemeten nuleffect op deze rate. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Het effect is het afschaffen van de aftrek voor zeer dure woningen ten opzichte van de bestaande aftrek, niet de aftrek voor de overige woningen. Die woningen vallen vrijwel buiten deze rate. De kruising is niet gepubliceerd. De band dekt een kleine indirecte prijsbeweging en is een aanname."
         },
         {
           "2030": {
@@ -8992,7 +9110,8 @@
               "citaat": "Doordat de vraag naar (dure) woningen omlaaggaat, dalen de huizenprijzen met 1,0% in 2025.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K1"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van de aftrek voor zeer dure woningen ten opzichte van de bestaande aftrek, niet de aftrek voor de overige woningen."
         },
         {
           "2030": {
@@ -9362,52 +9481,74 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.05,
+            "hoog": 0.05
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.05,
+            "hoog": 0.05
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": false,
+          "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.05,
+                "hoog": 0.05
+              }
+            },
             "aannames": [
-              "Restschuld na verkoop betreft een kleine groep, niet de jongerenrate."
+              "Budget 3 miljoen. Groep na verkoop overlapt deze rate nauwelijks. Geen gemeten nuleffect. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            }
+          ],
+          "richting": "positief",
+          "toelichting": "Dit is het effect van de aftrek van restschuldrente zelf. Het budget is 3 miljoen euro. De rate gaat over maandelijkse woonlasten van arme jongeren, niet over die kleine groep na verkoop. Een nuleffect is niet gemeten. De band is een aanname rond een verwaarloosbaar effect."
         },
         {
           "2030": {
-            "waarde": 0,
+            "waarde": 0.02,
             "laag": 0,
-            "hoog": 0
+            "hoog": 0.06
           },
           "2035": {
-            "waarde": 0,
+            "waarde": 0.02,
             "laag": 0,
-            "hoog": 0
+            "hoog": 0.06
           },
           "subdoel": "prijs-inkomen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": false,
+          "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0.02,
+                "laag": 0,
+                "hoog": 0.06
+              }
+            },
             "aannames": [
-              "Budget 3 miljoen. Te klein voor een meetbaar effect op de prijsindex."
+              "Schaal ten opzichte van 769 miljoen en ongeveer 0,4 procent prijs in deze run. 3 miljoen geeft een orde van 0,02 indexpunt. Band 0 tot 0,06. Geen gemeten nuleffect."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "negatief",
+          "toelichting": "Dit is het effect van de aftrek zelf, niet van een afschaffing. Het budget is 3 miljoen euro. Tegenover de aftrek van financieringskosten van 769 miljoen, die in deze run op ongeveer 0,4 procent prijs is gezet, is de orde enkele honderdsten van een indexpunt. Geen bron meet dit effect of een nuleffect. Centraal 0,02 met band 0 tot 0,06 is een aanname."
         },
         {
           "2030": {
@@ -9741,33 +9882,46 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.8
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.8
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.3,
+                "hoog": 0.8
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Afschaffing ten opzichte van de bestaande heffing. Maandelijkse teller bevat de heffing niet. Band voor een indirect effect is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "negatief",
+          "toelichting": "Het effect is het afschaffen van de overdrachtsbelasting ten opzichte van de bestaande heffing, niet de heffing zelf. De rate telt maandelijkse lasten, niet de eenmalige heffing. Het prijseffect staat bij prijs-inkomen. De doorwerking naar deze rate is niet gemeten. De band is een aanname."
         },
         {
           "2030": {
@@ -9830,7 +9984,8 @@
               "citaat": "De maatregel leidt tot een stijging van de vraag naar woningen, waardoor de huizenprijzen stijgen met 2,4% in 2025 en structureel met 1,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie W1"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van de overdrachtsbelasting ten opzichte van de bestaande heffing, niet de heffing zelf."
         },
         {
           "2030": {
@@ -10157,27 +10312,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.3,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "De premie is vrijwillig en eenmalig. Geen mechanisme naar de maandelijkse rate van arme jongeren."
+              "Geen eenmalige premie in de maandelijkse teller. Klein mogelijk rente-effect niet gemeten. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "De premie is eenmalig en vrijwillig. De rate telt maandelijkse lasten. Een iets lagere hypotheekrente voor een deel van de kopers kan de rate raken, maar jongeren onder 60 procent van de mediaan hebben die lening zelden. Niet gemeten. De band is een aanname, geen nuleffect uit een bron."
         },
         {
           "subdoel": "prijs-inkomen",
@@ -10817,52 +10980,73 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.15,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "De doelgroep is een middeninkomen, niet jongeren onder 60% van de mediaan. Het volume is klein tegenover de populatie."
+              "Doelgroep is een middeninkomen. Geen gemeten effect op deze rate. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Het fonds richt zich op een middeninkomen, niet op jongeren onder 60 procent van de mediaan. Het volume is klein tegenover die populatie. Een indirect effect is niet gemeten. De band is een aanname, geen nuleffect uit een bron."
         },
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.4,
+            "hoog": 0.2
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "subdoel": "prijs-inkomen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v30": {
+                "waarde": 0,
+                "laag": -0.4,
+                "hoog": 0.2
+              },
+              "v35": {
+                "waarde": 0,
+                "laag": -0.15,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "De indicator is de prijsindex van bestaande koopwoningen. Enkele duizenden nieuwbouwwoningen onder de marktprijs, eerder 164 miljoen voor ongeveer 3.900 woningen, bewegen die index niet meetbaar."
+              "Geen directe opname in de index van bestaande koopwoningen. Spillover niet gemeten. 2035 smaller omdat de reeks in 2034 stopt."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v30",
+            "formule2035": "v35"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "De indicator is de prijsindex van bestaande koopwoningen. Nieuwbouw onder de marktprijs zit daar niet rechtstreeks in. Een verschuiving van vraag is niet gemeten. In 2035 loopt de storting af, dus de band is dan smaller. Centraal 0 met band is een aanname, geen nuleffect uit een bron."
         },
         {
           "2030": {
@@ -11228,7 +11412,8 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Verkoop van sociale huur aan de zittende huurder haalt woningen uit de huurvoorraad en zet ze niet als vrije markttransactie in de prijsindex. Zonder volume en korting is het teken onbekend. Centraal 0."
         },
         {
           "2030": {
@@ -11544,7 +11729,8 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Doelgroep is een koopstarter, niet specifiek onder 60% van de mediaan. Centraal 0."
         },
         {
           "subdoel": "prijs-inkomen",
@@ -11840,27 +12026,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.3,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "Geen direct mechanisme naar de woonlast van arme jongeren."
+              "Geen directe woonlast van deze groep. Indirect aanbodeffect niet gemeten. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Een product waarmee ouderen woningvermogen verzilveren wijzigt de woonlast van arme jongeren niet rechtstreeks. Meer aanbod kan de prijs en daarna de huur raken. Dat is niet gemeten. De band is een aanname, geen nuleffect uit een bron."
         },
         {
           "2030": {
@@ -11893,7 +12087,8 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Als ouderen doorstromen, komt aanbod van bestaande woningen vrij en kan de prijsindex dalen. Zonder gekozen product is ook een nul mogelijk. Centraal 0, band naar een lichte daling."
         },
         {
           "2030": {
@@ -12185,33 +12380,46 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.5
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.5
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.2,
+                "hoog": 0.5
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Verandering ten opzichte van de bestaande tarieven. Maandelijkse teller bevat de heffing niet. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "negatief",
+          "toelichting": "Het effect is het tarief van 2 procent voor alle kopers en de ruimere startersvrijstelling ten opzichte van de bestaande tarieven en vrijstelling. De rate telt maandelijkse lasten, niet de eenmalige belasting. Indirect via de prijs is niet gemeten. De band is een aanname."
         },
         {
           "2030": {
@@ -12274,7 +12482,8 @@
               "citaat": "De maatregel leidt tot een stijging van de vraag naar woningen, waardoor de huizenprijzen stijgen met 2,4% in 2025 en structureel met 1,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie W1"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het tarief van 2 procent en de ruimere startersvrijstelling ten opzichte van de bestaande tarieven en vrijstelling."
         },
         {
           "2030": {
@@ -12637,7 +12846,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afschaffing in vier jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -12715,7 +12925,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afschaffing in vier jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -13156,7 +13367,8 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Wie daardoor meer leent, heeft hogere rente. Of dat mensen onder 60% van de mediaan zijn, is onbekend. Band naar een lichte verslechtering."
         },
         {
           "subdoel": "prijs-inkomen",
@@ -13437,33 +13649,46 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.2,
+                "hoog": 0.2
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Afschaffing ten opzichte van de bestaande aftrek. Niet in de maandelijkse teller. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "positief",
+          "toelichting": "Het effect is het afschaffen van de aftrek van eenmalige financieringskosten ten opzichte van die bestaande aftrek, niet de aftrek zelf. Die post zit niet in de maandelijkse teller van de rate. Indirect via de prijs is niet gemeten. De band is een aanname."
         },
         {
           "2030": {
@@ -13526,7 +13751,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Het effect is het afschaffen van de aftrek van financieringskosten ten opzichte van die bestaande aftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -13852,33 +14078,46 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.4
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.4
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.15,
+                "hoog": 0.4
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Vrijstelling zelf, eenmalig, niet in de maandelijkse teller. Band voor een indirect effect is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "negatief",
+          "toelichting": "Dit is het effect van de startersvrijstelling zelf. De vrijstelling is een eenmalige aankoopbelasting en zit niet in de maandelijkse teller van de rate. Indirect via de prijs is niet gemeten. De band is een aanname, geen nuleffect uit een bron."
         },
         {
           "2030": {
@@ -13941,7 +14180,8 @@
               "citaat": "De maatregel leidt tot een stijging van de vraag naar woningen, waardoor de huizenprijzen stijgen met 2,4% in 2025 en structureel met 1,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie W1"
             }
-          ]
+          ],
+          "toelichting": "Dit is het effect van de startersvrijstelling zelf, niet van het afschaffen ervan. De vrijstelling is een deel van de overdrachtsbelasting. W1 geeft 1,8% prijs bij afschaffen van de hele 2%. Aanname: de vrijstelling alleen kapitaliseert voor ongeveer 0,6% in de prijsindex, band 0,2 tot 1,2. Derving 804 miljoen."
         },
         {
           "2030": {
@@ -14292,27 +14532,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.15
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.15
+              }
+            },
             "aannames": [
-              "Hillen betreft eigenaren met weinig schuld, niet de jongerenrate."
+              "Eerdere afschaffing ten opzichte van de aflopende regeling. Geen gemeten nuleffect op deze rate. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Het effect is de eerdere afschaffing van de resterende Hillen-aftrek ten opzichte van de aflopende regeling, niet de aftrek zelf. Hillen raakt eigenaren met weinig schuld, niet deze jongerenrate als groep. De overlap is niet gemeten. De band is een aanname."
         },
         {
           "2030": {
@@ -14375,7 +14623,8 @@
               "citaat": "Hierdoor dalen de woningprijzen in 2025 met 8,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie K3"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de eerdere afschaffing van de resterende Hillen-aftrek ten opzichte van de aflopende regeling, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -14740,7 +14989,8 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Hogere leningen kunnen de rente verhogen. Of dat de arme jongerenrate raakt, is onbekend."
         },
         {
           "subdoel": "prijs-inkomen",
@@ -15021,58 +15271,79 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Eenmalige vrijstelling, 41 miljoen. Niet in de maandelijkse teller. Geen gemeten nuleffect. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "positief",
+          "toelichting": "Dit is het effect van de vrijstelling bij terugkoop zelf. De vrijstelling is eenmalig en zit niet in de maandelijkse teller. Het budget is 41 miljoen euro. Een nuleffect is niet gemeten. De band is een aanname."
         },
         {
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": 0.04,
+            "laag": 0.01,
+            "hoog": 0.12
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": 0.04,
+            "laag": 0.01,
+            "hoog": 0.12
           },
           "subdoel": "prijs-inkomen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0.04,
+                "laag": 0.01,
+                "hoog": 0.12
+              }
+            },
             "aannames": [
-              "41 miljoen is te klein voor een meetbaar effect op de prijsindex."
+              "Schaal 41 tegenover 804 miljoen en ongeveer 0,6 procent prijs in deze run. Centraal 0,04 indexpunt, band 0,01 tot 0,12."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "negatief",
+          "toelichting": "Dit is het effect van de vrijstelling zelf. 41 miljoen euro is ongeveer een twintigste van de startersvrijstelling van 804 miljoen, die in deze run op ongeveer 0,6 procent prijs is gezet. De orde is enkele honderdsten van een indexpunt. Geen bron meet dit effect of een nuleffect. De band is een aanname."
         },
         {
           "2030": {
@@ -15392,33 +15663,46 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.6
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.6
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.3,
+                "hoog": 0.6
+              }
+            },
             "aannames": [
-              "De rate gaat over maandelijkse woonlasten. Deze maatregel wijzigt een eenmalige aankoopbelasting of een post die daarin niet meetelt."
+              "Het tarief zelf, niet een afschaffing. Niet in de maandelijkse teller. Band voor een indirect effect is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
           "bronnen": [
             {
               "id": "SCR-1-003",
               "citaat": "monthly expenses associated with the right to live in a dwelling",
               "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
+            },
+            {
+              "id": "SCR-1-003",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Glossary: Housing cost overburden rate"
             }
-          ]
+          ],
+          "richting": "negatief",
+          "toelichting": "Dit is het effect van het bestaande 2-procenttarief voor zelfbewoners, niet van een tariefwijziging. De rate telt maandelijkse lasten, niet de eenmalige heffing. Het prijseffect staat apart. De doorwerking naar deze rate is niet gemeten. De band is een aanname."
         },
         {
           "2030": {
@@ -15481,7 +15765,8 @@
               "citaat": "De maatregel leidt tot een stijging van de vraag naar woningen, waardoor de huizenprijzen stijgen met 2,4% in 2025 en structureel met 1,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie W1"
             }
-          ]
+          ],
+          "toelichting": "Dit is het effect van het bestaande 2-procenttarief, niet van een verlaging of afschaffing. Het 2%-tarief is een lastenverlichting van 5,3 miljard tegenover het algemene tarief. W1 geeft structureel plus 1,8% bij het schrappen van 2%. Aanname: het bestaan van het verlaagde tarief houdt de prijs ongeveer 2% hoger dan een algemeen tarief, band 1 tot 3,5."
         },
         {
           "2030": {
@@ -15854,7 +16139,8 @@
             "formule2030": "v",
             "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "toelichting": "Meer verhuur kan de huur drukken, meer vraag kan de prijs verhogen. Teken onbekend."
         },
         {
           "subdoel": "prijs-inkomen",
@@ -16511,7 +16797,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw in twaalf jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -16589,7 +16876,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw in twaalf jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -17323,27 +17611,35 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.15
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.15
+              }
+            },
             "aannames": [
-              "Hillen geldt bij weinig schuld. Nauwelijks overlap met arme jongeren."
+              "Herstel ten opzichte van de aflopende regeling. Overlap met deze rate niet gemeten. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "negatief",
+          "toelichting": "Het effect is het herstel van de volle Hillen-aftrek ten opzichte van de aflopende regeling, niet de aftrek op zich als die al volledig zou bestaan. Overlap met arme jongeren is klein en niet gemeten. De band is een aanname, geen nuleffect uit een bron."
         },
         {
           "subdoel": "prijs-inkomen",
@@ -17732,7 +18028,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de versmalling van de grondslag ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -17810,7 +18107,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de versmalling van de grondslag ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -18201,52 +18499,68 @@
         {
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "subdoel": "overbelasting-jong-laag",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.1
+              }
+            },
             "aannames": [
-              "Erfpacht betreft een deel van de eigenaren, niet de jongerenrate als groep."
+              "Aftrek zelf, 39 miljoen. Geen gemeten overlap met deze rate. Band is een aanname."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "toelichting": "Dit is het effect van de aftrek van erfpacht, opstal en beklemming zelf. Die geldt voor een deel van de eigenaren, niet voor de jongerenrate als groep. Het budget is 39 miljoen euro. Een nuleffect is niet gemeten. De band is een aanname."
         },
         {
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": 0.03,
+            "laag": 0.01,
+            "hoog": 0.08
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": 0.03,
+            "laag": 0.01,
+            "hoog": 0.08
           },
           "subdoel": "prijs-inkomen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "afleiding": {
-            "variabelen": {},
+            "variabelen": {
+              "v": {
+                "waarde": 0.03,
+                "laag": 0.01,
+                "hoog": 0.08
+              }
+            },
             "aannames": [
-              "39 miljoen is te klein voor een meetbaar effect op de prijsindex."
+              "Schaal 39 tegenover 769 miljoen en ongeveer 0,4 procent prijs in deze run. Centraal 0,03 indexpunt, band 0,01 tot 0,08."
             ],
-            "formule2030": "0",
-            "formule2035": "0"
+            "formule2030": "v",
+            "formule2035": "v"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "negatief",
+          "toelichting": "Dit is het effect van de aftrek zelf. 39 miljoen euro tegenover 769 miljoen financieringskosten, in deze run ongeveer 0,4 procent prijs, geeft een orde van enkele honderdsten van een indexpunt. Geen bron meet dit effect of een nuleffect. De band is een aanname."
         },
         {
           "2030": {
@@ -18640,7 +18954,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw in dertig jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -18718,7 +19033,8 @@
               "citaat": "Voor koopstarters is het effect op woonlasten beperkt, omdat de afschaffing deels gecompenseerd wordt door lagere woningprijzen.",
               "vindplaats": "CPB, Keuzes in Kaart 2027-2030, oktober 2025"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de afbouw in dertig jaar ten opzichte van de bestaande renteaftrek, niet de aftrek zelf."
         },
         {
           "2030": {
@@ -19174,7 +19490,8 @@
               "citaat": "De maatregel leidt tot een stijging van de vraag naar woningen, waardoor de huizenprijzen stijgen met 2,4% in 2025 en structureel met 1,8% ten opzichte van het basispad.",
               "vindplaats": "CPB, Kansrijk woonbeleid update 2020, beleidsoptie W1"
             }
-          ]
+          ],
+          "toelichting": "Het effect is de verlaging van 8 naar 7 procent ten opzichte van het bestaande tarief voor niet-zelfbewoners, niet het tarief zelf."
         },
         {
           "2030": {

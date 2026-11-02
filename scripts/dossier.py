@@ -58,6 +58,9 @@ for mid in ids:
         "herkomst": m.get("herkomst", []),
     })
 
+kader = json.load(open(f"{D}/../kader.json", encoding="utf8"))
+gi = kader["groepsindeling"]
+alleGroepen = {g["id"] for g in gi["groepen"] + (gi.get("extraIndeling") or {}).get("groepen", [])}
 runs, soorten = [], Counter()
 for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel.json"]:
     r = lees(f)
@@ -70,6 +73,10 @@ for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel
         m["conflicteertMet"] = [c for c in (sleutel.get(c, c) for c in m.get("conflicteertMet") or []) if c not in samengevoegd]
         for e in m.get("effecten", []):
             soorten[e.get("soort") + ("+aanname" if e.get("aanname") else "")] += 1
+    for m in r["maatregelen"]:
+        mist = alleGroepen - {g["groep"] for g in m.get("groepseffecten", [])}
+        if mist:
+            print(f"WAARSCHUWING {f}: {m['id']} mist groepseffect voor {sorted(mist)} (telt als 0, H11.34)")
     runs.append(r)
 
 pakketten = [{"id": p["id"], "maatregelIds": [x for x in p["maatregelIds"] if x in ids]} for p in pakketbron]

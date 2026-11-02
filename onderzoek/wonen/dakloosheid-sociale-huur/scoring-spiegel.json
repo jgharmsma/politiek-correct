@@ -130,31 +130,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Afschaffen van de huisvestingstaak verschuift gezinnen van statushouders tussen een opvanglocatie en een particuliere woning. EU-SILC telt alleen particuliere huishoudens, en alleen wie overbewoond woont en daarnaast een gebrek heeft. Een gezin dat in de opvang blijft, valt buiten de indicator. Een gezin dat bij anderen intrekt, kan de indicator verhogen. De richting is niet vastgesteld. Midden 0 met een band is een aanname, geen gemeten nuleffect en geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.12,
+                "hoog": 0.12
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Afschaffen van de huisvestingstaak verschuift gezinnen van statushouders tussen een opvanglocatie en een particuliere woning. EU-SILC telt alleen particuliere huishoudens, en alleen wie overbewoond woont en daarnaast een gebrek heeft. Een gezin dat in de opvang blijft, valt buiten de indicator. Een gezin dat bij anderen intrekt, kan de indicator verhogen. De richting is niet vastgesteld. Midden 0 met een band is een aanname, geen gemeten nuleffect en geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -968,17 +990,27 @@
         {
           "maatregel": "S24",
           "subdoel": "huisuitzettingen-corporaties",
-          "factor": 0.8
+          "factor": 0.9
         },
         {
           "maatregel": "S24",
           "subdoel": "dakloze-mensen",
-          "factor": 0.8
+          "factor": 0.9
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "zware-woondeprivatie-laag",
+          "factor": 0.9
         },
         {
           "maatregel": "S24",
           "subdoel": "zware-woondeprivatie-kinderen",
-          "factor": 0.8
+          "factor": 0.9
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "maatschappelijke-kosten",
+          "factor": 0.9
         },
         {
           "maatregel": "S20",
@@ -992,7 +1024,17 @@
         },
         {
           "maatregel": "S20",
+          "subdoel": "zware-woondeprivatie-laag",
+          "factor": 0.65
+        },
+        {
+          "maatregel": "S20",
           "subdoel": "zware-woondeprivatie-kinderen",
+          "factor": 0.65
+        },
+        {
+          "maatregel": "S20",
+          "subdoel": "maatschappelijke-kosten",
           "factor": 0.65
         },
         {
@@ -1189,62 +1231,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Een huisvestingsrecht zonder procedure, termijn of budget noemt geen ingreep in de woning. Als het recht toch een woning afdwingt, kan dat mensen uit een overbewoonde woning met een gebrek halen of hen in een ontoereikende woning plaatsen. EU-SILC meet dat alleen bij particuliere huishoudens. De omvang is niet gemeten. De band is een aanname rond een klein negatief midden, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.03,
+            "laag": -0.2,
+            "hoog": 0.05
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.03,
+            "laag": -0.2,
+            "hoog": 0.05
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.2,
+                "hoog": 0.05
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Een huisvestingsrecht zonder procedure, termijn of budget noemt geen ingreep in de woning. Als het recht toch een woning afdwingt, kan dat mensen uit een overbewoonde woning met een gebrek halen of hen in een ontoereikende woning plaatsen. EU-SILC meet dat alleen bij particuliere huishoudens. De omvang is niet gemeten. De band is een aanname rond een klein negatief midden, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Hetzelfde recht kan gezinnen met kinderen een woning geven of hen in een krappe particuliere woning laten. EU-SILC telt kinderen in particuliere huishoudens alleen mee als de woning overbewoond is en een gebrek heeft. Opvang en een papieren recht zonder verhuizing vallen erbuiten. De omvang is niet gemeten. Kleine negatieve aanname met een band tot boven nul.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.15,
+            "hoog": 0.05
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.15,
+            "hoog": 0.05
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.15,
+                "hoog": 0.05
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Hetzelfde recht kan gezinnen met kinderen een woning geven of hen in een krappe particuliere woning laten. EU-SILC telt kinderen in particuliere huishoudens alleen mee als de woning overbewoond is en een gebrek heeft. Opvang en een papieren recht zonder verhuizing vallen erbuiten. De omvang is niet gemeten. Kleine negatieve aanname met een band tot boven nul."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -1601,62 +1687,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Schrappen van het zelfredzaamheidscriterium laat meer mensen toe tot de opvang. Opvang is een collectief huishouden en valt buiten EU-SILC. Wie vanuit een overbewoonde particuliere woning met een gebrek naar de opvang gaat, verlaat de indicator. Wie van de straat komt, stond er niet in. De richting is niet vastgesteld. Midden 0 met een band is een aanname, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.1
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Schrappen van het zelfredzaamheidscriterium laat meer mensen toe tot de opvang. Opvang is een collectief huishouden en valt buiten EU-SILC. Wie vanuit een overbewoonde particuliere woning met een gebrek naar de opvang gaat, verlaat de indicator. Wie van de straat komt, stond er niet in. De richting is niet vastgesteld. Midden 0 met een band is een aanname, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Het criterium geldt ook voor gezinnen met kinderen die opvang vragen. Kinderen in een collectieve opvang vallen buiten EU-SILC. Kinderen die daardoor een overbewoonde particuliere woning met een gebrek verlaten, of juist niet, kunnen de indicator wel bewegen. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.08
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.08
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.1,
+                "hoog": 0.08
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Het criterium geldt ook voor gezinnen met kinderen die opvang vragen. Kinderen in een collectieve opvang vallen buiten EU-SILC. Kinderen die daardoor een overbewoonde particuliere woning met een gebrek verlaten, of juist niet, kunnen de indicator wel bewegen. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -2648,31 +2778,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Een verbod op uitzetting wegens huurachterstand houdt gezinnen vaker in de eigen woning. Daarmee daalt de kans dat kinderen in een overbewoonde woning met een gebrek belanden of bij anderen intrekken. EU-SILC meet die toestand alleen in particuliere huishoudens. De omvang is niet gemeten. Kleine negatieve aanname, band tot nul, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.12,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.12,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.12,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Een verbod op uitzetting wegens huurachterstand houdt gezinnen vaker in de eigen woning. Daarmee daalt de kans dat kinderen in een overbewoonde woning met een gebrek belanden of bij anderen intrekken. EU-SILC meet die toestand alleen in particuliere huishoudens. De omvang is niet gemeten. Kleine negatieve aanname, band tot nul, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -3169,31 +3321,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De rijksuitkering is bedoeld voor uitstroom naar een woning en voor preventie. Dat kan kinderen uit een ontoereikende particuliere woning halen. De opvang zelf telt in EU-SILC niet mee, omdat collectieve huishoudens buiten de populatie vallen. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.15,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "De rijksuitkering is bedoeld voor uitstroom naar een woning en voor preventie. Dat kan kinderen uit een ontoereikende particuliere woning halen. De opvang zelf telt in EU-SILC niet mee, omdat collectieve huishoudens buiten de populatie vallen. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -3645,31 +3819,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De extra bijdrage is voor woningen voor aandachtsgroepen, onder wie dakloze mensen en uitstromers uit opvang. Een deel van die huishoudens heeft kinderen. Een woning die niet overbewoond is en geen gebrek heeft, verlaagt de kinderindicator alleen voor zover het gezin zo'n woning verlaat. Het bedrag is niet gesplitst naar gezinnen. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.15,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "De extra bijdrage is voor woningen voor aandachtsgroepen, onder wie dakloze mensen en uitstromers uit opvang. Een deel van die huishoudens heeft kinderen. Een woning die niet overbewoond is en geen gebrek heeft, verlaagt de kinderindicator alleen voor zover het gezin zo'n woning verlaat. Het bedrag is niet gesplitst naar gezinnen. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -4059,62 +4255,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Een hoger aandeel sociale huur in nieuwe corporatieprojecten vergroot de kans dat mensen een overbewoonde woning met een gebrek verlaten. EU-SILC telt die combinatie, niet het aantal nieuwe woningen zelf. De omvang is niet gemeten. Kleine negatieve aanname, band tot nul, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.04,
+            "laag": -0.2,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.04,
+            "laag": -0.2,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.04,
+                "laag": -0.2,
                 "hoog": 0
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Een hoger aandeel sociale huur in nieuwe corporatieprojecten vergroot de kans dat mensen een overbewoonde woning met een gebrek verlaten. EU-SILC telt die combinatie, niet het aantal nieuwe woningen zelf. De omvang is niet gemeten. Kleine negatieve aanname, band tot nul, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Meer sociale huur in nieuwe projecten kan gezinnen met kinderen uit een overbewoonde woning met een gebrek halen. EU-SILC meet kinderen in particuliere huishoudens alleen bij die combinatie van overbewoning en gebrek. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.15,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Meer sociale huur in nieuwe projecten kan gezinnen met kinderen uit een overbewoonde woning met een gebrek halen. EU-SILC meet kinderen in particuliere huishoudens alleen bij die combinatie van overbewoning en gebrek. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -4487,31 +4727,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De verplichte urgentieregeling wijst bestaande woningen toe, ook aan andere wettelijke categorieën dan alleen gezinnen. Wie een woning krijgt, kan een overbewoonde particuliere woning met een gebrek verlaten. EU-SILC meet die toestand, niet de wachttijd. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.04,
+            "laag": -0.2,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.04,
+            "laag": -0.2,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.04,
+                "laag": -0.2,
                 "hoog": 0
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "De verplichte urgentieregeling wijst bestaande woningen toe, ook aan andere wettelijke categorieën dan alleen gezinnen. Wie een woning krijgt, kan een overbewoonde particuliere woning met een gebrek verlaten. EU-SILC meet die toestand, niet de wachttijd. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
@@ -4963,62 +5225,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Voorrang op nationaliteit herverdeelt dezelfde sociale huur. De ene groep kan een overbewoonde woning met een gebrek verlaten, de andere kan erin blijven of bij anderen intrekken. EU-SILC meet het landelijke aandeel in particuliere huishoudens, niet de ruil. De richting is niet vastgesteld. Midden 0 met een band is een aanname, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.2,
+                "hoog": 0.2
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Voorrang op nationaliteit herverdeelt dezelfde sociale huur. De ene groep kan een overbewoonde woning met een gebrek verlaten, de andere kan erin blijven of bij anderen intrekken. EU-SILC meet het landelijke aandeel in particuliere huishoudens, niet de ruil. De richting is niet vastgesteld. Midden 0 met een band is een aanname, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Nationaliteitsvoorrang verschuift woningen tussen gezinnen. Kinderen van de ene groep kunnen een ontoereikende woning verlaten terwijl kinderen van de andere groep erin terechtkomen of bij anderen intrekken. Het netto percentage is niet gemeten. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Nationaliteitsvoorrang verschuift woningen tussen gezinnen. Kinderen van de ene groep kunnen een ontoereikende woning verlaten terwijl kinderen van de andere groep erin terechtkomen of bij anderen intrekken. Het netto percentage is niet gemeten. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -5481,62 +5787,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Einde aan voorrang voor statushouders, met behoud van de taakstelling en van urgentie, herverdeelt een deel van de toewijzing. Netto effect op overbewoning met een gebrek in particuliere huishoudens is niet gemeten. Midden 0 met een band is een aanname, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Einde aan voorrang voor statushouders, met behoud van de taakstelling en van urgentie, herverdeelt een deel van de toewijzing. Netto effect op overbewoning met een gebrek in particuliere huishoudens is niet gemeten. Midden 0 met een band is een aanname, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Zonder voorrang wachten statushoudersgezinnen langer, tenzij urgentie blijft. Andere gezinnen kunnen eerder een woning krijgen. Beide bewegingen kunnen de kinderindicator tegenover elkaar in zetten. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.12,
+                "hoog": 0.12
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Zonder voorrang wachten statushoudersgezinnen langer, tenzij urgentie blijft. Andere gezinnen kunnen eerder een woning krijgen. Beide bewegingen kunnen de kinderindicator tegenover elkaar in zetten. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -6045,62 +6395,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De huisvestingstaak wijst corporatiewoningen toe aan vergunninghouders. Dat kan hun overbewoning verlagen en die van andere woningzoekenden verhogen, bijvoorbeeld als die bij anderen intrekken. EU-SILC telt alleen de combinatie van overbewoning en een gebrek in een particulier huishouden. Het netto percentage is niet gemeten. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "De huisvestingstaak wijst corporatiewoningen toe aan vergunninghouders. Dat kan hun overbewoning verlagen en die van andere woningzoekenden verhogen, bijvoorbeeld als die bij anderen intrekken. EU-SILC telt alleen de combinatie van overbewoning en een gebrek in een particulier huishouden. Het netto percentage is niet gemeten. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De taak huisvest ook gezinnen met kinderen, en verdringt mogelijk andere gezinnen in de wachtrij. Kinderen in een opvanglocatie vallen buiten EU-SILC. Kinderen in een particuliere woning alleen als die overbewoond is en een gebrek heeft. Netto richting niet vastgesteld. Midden 0 met een band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.12,
+                "hoog": 0.12
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "De taak huisvest ook gezinnen met kinderen, en verdringt mogelijk andere gezinnen in de wachtrij. Kinderen in een opvanglocatie vallen buiten EU-SILC. Kinderen in een particuliere woning alleen als die overbewoond is en een gebrek heeft. Netto richting niet vastgesteld. Midden 0 met een band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -6514,62 +6908,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Tijdelijke huisvesting tot een definitieve woning, met Housing First waar dat niet in de bouw zit, brengt mensen naar een particuliere woning. Wie daarmee een overbewoonde woning met een gebrek verlaat, daalt in de indicator. De opvang zelf telt niet mee. Het aantal plaatsen ontbreekt. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.03,
+            "laag": -0.15,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.15,
                 "hoog": 0
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Tijdelijke huisvesting tot een definitieve woning, met Housing First waar dat niet in de bouw zit, brengt mensen naar een particuliere woning. Wie daarmee een overbewoonde woning met een gebrek verlaat, daalt in de indicator. De opvang zelf telt niet mee. Het aantal plaatsen ontbreekt. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Begeleiding naar een woning kan kinderen uit een overbewoonde particuliere woning met een gebrek halen. Zolang het huishouden in collectieve opvang zit, ziet EU-SILC het niet. Volume ontbreekt. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.12,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.12,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.12,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Begeleiding naar een woning kan kinderen uit een overbewoonde particuliere woning met een gebrek halen. Zolang het huishouden in collectieve opvang zit, ziet EU-SILC het niet. Volume ontbreekt. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -6938,62 +7376,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Einde aan slaapzalen raakt een collectieve voorziening buiten EU-SILC. Het doel dat niemand in 2030 op straat slaapt, loopt via een woning. Alleen als die stap een overbewoonde woning met een gebrek vervangt of voorkomt, beweegt de indicator. De omvang is niet gemeten. Kleine aanname, band tot iets boven nul, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.12,
+            "hoog": 0.02
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.12,
+            "hoog": 0.02
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.12,
+                "hoog": 0.02
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Einde aan slaapzalen raakt een collectieve voorziening buiten EU-SILC. Het doel dat niemand in 2030 op straat slaapt, loopt via een woning. Alleen als die stap een overbewoonde woning met een gebrek vervangt of voorkomt, beweegt de indicator. De omvang is niet gemeten. Kleine aanname, band tot iets boven nul, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Een eigen kamer in de opvang zit niet in de kinderindicator. Een vervolgwoning wel, als kinderen daar overbewoond wonen met een gebrek, of juist zo'n woning verlaten. De omvang is niet gemeten. Kleine aanname met een band aan beide kanten van een licht negatief midden, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.1,
+            "hoog": 0.02
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.1,
+            "hoog": 0.02
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.1,
+                "hoog": 0.02
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Een eigen kamer in de opvang zit niet in de kinderindicator. Een vervolgwoning wel, als kinderen daar overbewoond wonen met een gebrek, of juist zo'n woning verlaten. De omvang is niet gemeten. Kleine aanname met een band aan beide kanten van een licht negatief midden, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -7446,31 +7928,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Omzetten van tijdelijke opvang in een huurcontract plaatst mensen in een particuliere woning. Kinderen in die huishoudens kunnen daardoor een overbewoonde woning met een gebrek verlaten. De opvang zelf zit niet in EU-SILC. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.1,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.1,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.1,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Omzetten van tijdelijke opvang in een huurcontract plaatst mensen in een particuliere woning. Kinderen in die huishoudens kunnen daardoor een overbewoonde woning met een gebrek verlaten. De opvang zelf zit niet in EU-SILC. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -7865,62 +8369,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Kleinschalige afgelegen woningen zijn particuliere woningen voor een kleine groep. Zijn ze niet overbewoond en zonder gebrek, dan voegen ze mensen toe die niet in de teller zitten. Ontbreken voorzieningen of is de woning te klein, dan kunnen ze de indicator verhogen. Aantal en kwaliteit zijn niet genoemd. Midden 0 met een smalle band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.08
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.08
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.08,
+                "hoog": 0.08
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Kleinschalige afgelegen woningen zijn particuliere woningen voor een kleine groep. Zijn ze niet overbewoond en zonder gebrek, dan voegen ze mensen toe die niet in de teller zitten. Ontbreken voorzieningen of is de woning te klein, dan kunnen ze de indicator verhogen. Aantal en kwaliteit zijn niet genoemd. Midden 0 met een smalle band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De woningen zijn bedoeld voor mensen die door hun gedrag niet in een gewone woning kunnen wonen. Een kind in zo'n huishouden kan meeverhuizen naar een particuliere woning die wel of niet overbewoond is en een gebrek heeft. Dat pad is klein en niet gemeten. Midden 0 met een smalle band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.05,
+            "hoog": 0.05
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.05,
+            "hoog": 0.05
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.05,
+                "hoog": 0.05
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "De woningen zijn bedoeld voor mensen die door hun gedrag niet in een gewone woning kunnen wonen. Een kind in zo'n huishouden kan meeverhuizen naar een particuliere woning die wel of niet overbewoond is en een gebrek heeft. Dat pad is klein en niet gemeten. Midden 0 met een smalle band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -8278,62 +8826,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Geen voorrang voor statushouders, ook niet via urgentie, herverdeelt dezelfde voorraad. De ene groep kan een overbewoonde woning met een gebrek verlaten, de andere kan er langer in blijven of bij anderen intrekken. Het landelijke percentage is niet gemeten. Midden 0 met een band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.2,
+                "hoog": 0.2
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Geen voorrang voor statushouders, ook niet via urgentie, herverdeelt dezelfde voorraad. De ene groep kan een overbewoonde woning met een gebrek verlaten, de andere kan er langer in blijven of bij anderen intrekken. Het landelijke percentage is niet gemeten. Midden 0 met een band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Zonder urgentievoorrang voor statushouders verschuiven woningen tussen gezinnen. Kinderen aan de ene kant kunnen een ontoereikende woning verlaten, kinderen aan de andere kant kunnen erin terechtkomen. Netto niet gemeten. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Zonder urgentievoorrang voor statushouders verschuiven woningen tussen gezinnen. Kinderen aan de ene kant kunnen een ontoereikende woning verlaten, kinderen aan de andere kant kunnen erin terechtkomen. Netto niet gemeten. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -8803,62 +9395,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Gratis slaapplaatsen met een eigen kamer zijn opvang. Collectieve huishoudens vallen buiten EU-SILC. De indicator beweegt alleen als mensen daardoor een overbewoonde particuliere woning met een gebrek verlaten, of juist niet bij anderen intrekken. De richting is niet vastgesteld. Midden 0 met een band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.08
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.08
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.1,
+                "hoog": 0.08
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Gratis slaapplaatsen met een eigen kamer zijn opvang. Collectieve huishoudens vallen buiten EU-SILC. De indicator beweegt alleen als mensen daardoor een overbewoonde particuliere woning met een gebrek verlaten, of juist niet bij anderen intrekken. De richting is niet vastgesteld. Midden 0 met een band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Een slaapplaats met een eigen kamer haalt kinderen niet vanzelf uit een particuliere woning die overbewoond is en een gebrek heeft. Wel kan een gezin daardoor stoppen met bij anderen inwonen, of juist de eigen ontoereikende woning verlaten voor de opvang en zo uit de indicator verdwijnen. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.06
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.06
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.08,
+                "hoog": 0.06
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Een slaapplaats met een eigen kamer haalt kinderen niet vanzelf uit een particuliere woning die overbewoond is en een gebrek heeft. Wel kan een gezin daardoor stoppen met bij anderen inwonen, of juist de eigen ontoereikende woning verlaten voor de opvang en zo uit de indicator verdwijnen. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -9562,7 +10198,17 @@
         },
         {
           "maatregel": "S02",
+          "subdoel": "zware-woondeprivatie-laag",
+          "factor": 0.65
+        },
+        {
+          "maatregel": "S02",
           "subdoel": "zware-woondeprivatie-kinderen",
+          "factor": 0.65
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "maatschappelijke-kosten",
           "factor": 0.65
         },
         {
@@ -9592,7 +10238,17 @@
         },
         {
           "maatregel": "S24",
+          "subdoel": "zware-woondeprivatie-laag",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S24",
           "subdoel": "zware-woondeprivatie-kinderen",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "maatschappelijke-kosten",
           "factor": 0.6
         }
       ],
@@ -9785,62 +10441,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Een briefadres en een loket veranderen het gebrek of het aantal kamers van een woning niet direct. Een adres kan uitkeringen openen en daarmee samenwonen uit nood verminderen. Dat pad naar minder overbewoning met een gebrek is niet gemeten. Midden 0 met een smalle band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.05
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.05
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.08,
+                "hoog": 0.05
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Een briefadres en een loket veranderen het gebrek of het aantal kamers van een woning niet direct. Een adres kan uitkeringen openen en daarmee samenwonen uit nood verminderen. Dat pad naar minder overbewoning met een gebrek is niet gemeten. Midden 0 met een smalle band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Kinderen in een particulier huishouden komen alleen in de indicator als de woning overbewoond is en een gebrek heeft. Een briefadres wijzigt die woning niet direct. Een indirect pad via een uitkering en een eigen woning is mogelijk en niet gemeten. Midden 0 met een smalle band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.06,
+            "hoog": 0.04
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.06,
+            "hoog": 0.04
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.06,
+                "hoog": 0.04
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Kinderen in een particulier huishouden komen alleen in de indicator als de woning overbewoond is en een gebrek heeft. Een briefadres wijzigt die woning niet direct. Een indirect pad via een uitkering en een eigen woning is mogelijk en niet gemeten. Midden 0 met een smalle band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -10214,62 +10914,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Terugdraaien van aangescherpte voorrang voor statushouders herverdeelt de toewijzing van dezelfde voorraad. Het netto effect op overbewoning met een gebrek is niet gemeten. Midden 0 met een band is een aanname, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Terugdraaien van aangescherpte voorrang voor statushouders herverdeelt de toewijzing van dezelfde voorraad. Het netto effect op overbewoning met een gebrek is niet gemeten. Midden 0 met een band is een aanname, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Meer of minder voorrang verschuift woningen tussen gezinnen met kinderen. EU-SILC ziet alleen de particuliere woning die overbewoond is en een gebrek heeft. De richting van het landelijke percentage is niet vastgesteld. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.12,
+                "hoog": 0.12
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Meer of minder voorrang verschuift woningen tussen gezinnen met kinderen. EU-SILC ziet alleen de particuliere woning die overbewoond is en een gebrek heeft. De richting van het landelijke percentage is niet vastgesteld. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -10701,31 +11445,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Meer groepen met urgentie, onder wie mensen uit de opvang, jeugdzorg en de vrouwenopvang, krijgen eerder een woning uit dezelfde voorraad. Dat kan een overbewoonde woning met een gebrek vervangen, en elders de wachttijd verlengen. De omvang is niet gemeten. Kleine negatieve aanname, band tot iets boven nul, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.03,
+            "laag": -0.15,
+            "hoog": 0.02
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.03,
+            "laag": -0.15,
+            "hoog": 0.02
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.15,
+                "hoog": 0.02
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Meer groepen met urgentie, onder wie mensen uit de opvang, jeugdzorg en de vrouwenopvang, krijgen eerder een woning uit dezelfde voorraad. Dat kan een overbewoonde woning met een gebrek vervangen, en elders de wachttijd verlengen. De omvang is niet gemeten. Kleine negatieve aanname, band tot iets boven nul, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
@@ -11270,31 +12036,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Voorkomen van uitzetting bij betalingsachterstand houdt gezinnen vaker in de woning. Kinderen komen daardoor minder snel in een overbewoonde woning met een gebrek, of bij anderen terecht. EU-SILC meet die toestand alleen in particuliere huishoudens. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.1,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.1,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.1,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Voorkomen van uitzetting bij betalingsachterstand houdt gezinnen vaker in de woning. Kinderen komen daardoor minder snel in een overbewoonde woning met een gebrek, of bij anderen terecht. EU-SILC meet die toestand alleen in particuliere huishoudens. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -11503,17 +12291,27 @@
         {
           "maatregel": "S02",
           "subdoel": "huisuitzettingen-corporaties",
-          "factor": 0.8
+          "factor": 0.9
         },
         {
           "maatregel": "S02",
           "subdoel": "dakloze-mensen",
-          "factor": 0.8
+          "factor": 0.9
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "zware-woondeprivatie-laag",
+          "factor": 0.9
         },
         {
           "maatregel": "S02",
           "subdoel": "zware-woondeprivatie-kinderen",
-          "factor": 0.8
+          "factor": 0.9
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "maatschappelijke-kosten",
+          "factor": 0.9
         },
         {
           "maatregel": "S06",
@@ -11542,7 +12340,17 @@
         },
         {
           "maatregel": "S20",
+          "subdoel": "zware-woondeprivatie-laag",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S20",
           "subdoel": "zware-woondeprivatie-kinderen",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S20",
+          "subdoel": "maatschappelijke-kosten",
           "factor": 0.6
         },
         {
@@ -11724,62 +12532,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Pilots zonder aantal woningen en zonder genoemde bevoegdheid kunnen de woningtoestand veranderen, maar de richting is niet te bepalen. EU-SILC beweegt alleen bij overbewoning plus een gebrek in een particulier huishouden. Midden 0 met een band is een aanname, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.12
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.12,
+                "hoog": 0.12
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Pilots zonder aantal woningen en zonder genoemde bevoegdheid kunnen de woningtoestand veranderen, maar de richting is niet te bepalen. EU-SILC beweegt alleen bij overbewoning plus een gebrek in een particulier huishouden. Midden 0 met een band is een aanname, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Een pilot kan gezinnen wel of niet in een overbewoonde woning met een gebrek laten. Zonder volume is geen richting te onderbouwen. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.1,
+                "hoog": 0.1
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Een pilot kan gezinnen wel of niet in een overbewoonde woning met een gebrek laten. Zonder volume is geen richting te onderbouwen. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -12125,62 +12977,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Flexwoningen en het later beëindigen van voorrang kunnen overbewoning verminderen, maar een te kleine of sobere woning kan de combinatie van overbewoning en een gebrek ook in stand houden. Het netto percentage is niet gemeten. Midden 0 met een brede band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.2
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.2,
+                "hoog": 0.2
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Flexwoningen en het later beëindigen van voorrang kunnen overbewoning verminderen, maar een te kleine of sobere woning kan de combinatie van overbewoning en een gebrek ook in stand houden. Het netto percentage is niet gemeten. Midden 0 met een brede band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Flexwoningen en een tijdelijke voorrangsregeling raken gezinnen met kinderen aan beide kanten: eerder een woning, of langer wachten tot het alternatief er is. EU-SILC telt alleen de ontoereikende particuliere woning. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Flexwoningen en een tijdelijke voorrangsregeling raken gezinnen met kinderen aan beide kanten: eerder een woning, of langer wachten tot het alternatief er is. EU-SILC telt alleen de ontoereikende particuliere woning. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -12635,31 +13531,58 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Standaard urgentie voor dakloze mensen geeft huishoudens eerder een woning. Kinderen in die huishoudens staan niet in de CBS-schatting van 18 tot 65 jaar, maar wel in deze indicator als zij in een particuliere woning wonen die overbewoond is en een gebrek heeft. Een passende woning verlaagt dat aandeel. De omvang is niet gemeten. Kleine negatieve aanname, band tot iets boven nul, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.03,
+            "laag": -0.15,
+            "hoog": 0.02
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.03,
+            "laag": -0.15,
+            "hoog": 0.02
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.03,
+                "laag": -0.15,
+                "hoog": 0.02
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Standaard urgentie voor dakloze mensen geeft huishoudens eerder een woning. Kinderen in die huishoudens staan niet in de CBS-schatting van 18 tot 65 jaar, maar wel in deze indicator als zij in een particuliere woning wonen die overbewoond is en een gebrek heeft. Een passende woning verlaagt dat aandeel. De omvang is niet gemeten. Kleine negatieve aanname, band tot iets boven nul, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "Dit CBS-onderzoek richt zich op de populatie dakloze mensen van 18 tot 65 jaar.",
+              "vindplaats": "CBS-methode bij de schatting, alinea over de populatie."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -13021,31 +13944,48 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De uitkering voor opvang loopt tot en met 2028 en zit in 2030 en 2035 niet meer in de maatregel. De CBS-schatting gaat over 18 tot 65 jaar en telt zowel de openbare ruimte als de noodopvang mee, dus een verschuiving daartussen verandert het aantal niet. Structurele 24-uursopvang valt buiten de schatting, maar die plekken vervallen mee met de uitkering. Een kleine nawerking in 2030 blijft mogelijk en is niet gemeten. Midden 0 met een band is een aanname, geen gemeten nuleffect en geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.3,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.3,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "Geen mechanisme naar het geschatte aantal dakloze mensen van 18 tot 65 jaar. De nul is niet apart gemeten."
+              "De uitkering voor opvang loopt tot en met 2028 en zit in 2030 en 2035 niet meer in de maatregel. De CBS-schatting gaat over 18 tot 65 jaar en telt zowel de openbare ruimte als de noodopvang mee, dus een verschuiving daartussen verandert het aantal niet. Structurele 24-uursopvang valt buiten de schatting, maar die plekken vervallen mee met de uitkering. Een kleine nawerking in 2030 blijft mogelijk en is niet gemeten. Midden 0 met een band is een aanname, geen gemeten nuleffect en geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-002",
+              "citaat": "Dit CBS-onderzoek richt zich op de populatie dakloze mensen van 18 tot 65 jaar.",
+              "vindplaats": "CBS-methode bij de schatting, alinea over de populatie."
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "Mensen die voor langere tijd en structureel (op 24-uurs basis) verblijven in de maatschappelijke opvang, zoals sociale pensions, de vrouwenopvang of begeleid wonen vallen niet onder de schatting.",
+              "vindplaats": "CBS-methode, vergelijking met ETHOS-light."
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "Dit zijn mensen zonder vaste verblijfplaats die slapen in de openbare ruimte (de open lucht of in overdekte openbare ruimten, zoals portieken, fietsenstallingen, stations, winkelcentra of een auto), of binnen slapen in de noodopvang (dag- en nachtopvang, passantenverblijven van de maatschappelijke opvang en crisisopvang)",
+              "vindplaats": "Zelfde alinea. Straat en noodopvang zitten allebei in de schatting."
+            }
+          ]
         },
         {
           "subdoel": "huisuitzettingen-corporaties",
@@ -13083,62 +14023,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De middelen zijn voor opvang en stoppen na 2028. Opvang is een collectief huishouden en valt buiten EU-SILC. In 2030 en 2035 loopt de uitkering niet meer. Een nawerking op een particuliere woning die overbewoond is en een gebrek heeft, is mogelijk en niet gemeten. Midden 0 met een smalle band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.05
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.05
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.08,
+                "hoog": 0.05
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "De middelen zijn voor opvang en stoppen na 2028. Opvang is een collectief huishouden en valt buiten EU-SILC. In 2030 en 2035 loopt de uitkering niet meer. Een nawerking op een particuliere woning die overbewoond is en een gebrek heeft, is mogelijk en niet gemeten. Midden 0 met een smalle band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Kinderen van de doelgroep komen alleen in de indicator als zij in 2030 of 2035 in een overbewoonde particuliere woning met een gebrek wonen. De opvang zelf telt niet mee en de uitkering is dan gestopt. Een nawerking is mogelijk en niet gemeten. Midden 0 met een smalle band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.06,
+            "hoog": 0.04
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.06,
+            "hoog": 0.04
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.06,
+                "hoog": 0.04
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Kinderen van de doelgroep komen alleen in de indicator als zij in 2030 of 2035 in een overbewoonde particuliere woning met een gebrek wonen. De opvang zelf telt niet mee en de uitkering is dan gestopt. Een nawerking is mogelijk en niet gemeten. Midden 0 met een smalle band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -13485,62 +14469,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Het actieplan noemt niet welke onderdelen strenger of ruimer worden. Een aanscherping kan de toestand van particuliere woningen raken, de richting niet. EU-SILC beweegt alleen bij overbewoning plus een gebrek. Midden 0 met een band is een aanname, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.1
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Het actieplan noemt niet welke onderdelen strenger of ruimer worden. Een aanscherping kan de toestand van particuliere woningen raken, de richting niet. EU-SILC beweegt alleen bij overbewoning plus een gebrek. Midden 0 met een band is een aanname, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Zonder genoemd onderdeel is niet te zeggen of kinderen vaker of minder vaak in een overbewoonde woning met een gebrek wonen. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.08
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.08
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.12,
+                "hoog": 0.08
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Zonder genoemd onderdeel is niet te zeggen of kinderen vaker of minder vaak in een overbewoonde woning met een gebrek wonen. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -13897,62 +14925,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Tien regio's regelen woonvormen voor dakloze mensen met een Wlz-indicatie. Een instelling valt buiten EU-SILC. Een woonvorm in een particuliere woning kan overbewoning met een gebrek verminderen, of bij een krappe of gebrekkige woning vergroten. Aantal plaatsen ontbreekt. Kleine aanname, band aan beide kanten van een licht negatief midden, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.1,
+            "hoog": 0.04
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.1,
+            "hoog": 0.04
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.1,
+                "hoog": 0.04
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Tien regio's regelen woonvormen voor dakloze mensen met een Wlz-indicatie. Een instelling valt buiten EU-SILC. Een woonvorm in een particuliere woning kan overbewoning met een gebrek verminderen, of bij een krappe of gebrekkige woning vergroten. Aantal plaatsen ontbreekt. Kleine aanname, band aan beide kanten van een licht negatief midden, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De maatregel gaat over mensen met een Wlz-indicatie, niet over de woningtoestand van kinderen als groep. Een kind in het huishouden van een cliënt kan wel meeverhuizen naar een particuliere woning. Dat pad is klein en niet gemeten. Midden 0 met een smalle band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.06,
+            "hoog": 0.04
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.06,
+            "hoog": 0.04
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.06,
+                "hoog": 0.04
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "De maatregel gaat over mensen met een Wlz-indicatie, niet over de woningtoestand van kinderen als groep. Een kind in het huishouden van een cliënt kan wel meeverhuizen naar een particuliere woning. Dat pad is klein en niet gemeten. Midden 0 met een smalle band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -14311,62 +15383,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Sobere flexwoningen en het schrappen van voorrang en de taakstelling werken tegengesteld. Extra woningen kunnen overbewoning verlagen. Een sobere of te kleine woning en een langere wachttijd kunnen de combinatie van overbewoning en een gebrek verhogen. Het netto percentage is niet gemeten. Midden 0 met een brede band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.25,
+            "hoog": 0.2
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.25,
+            "hoog": 0.2
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.25,
+                "hoog": 0.2
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Sobere flexwoningen en het schrappen van voorrang en de taakstelling werken tegengesteld. Extra woningen kunnen overbewoning verlagen. Een sobere of te kleine woning en een langere wachttijd kunnen de combinatie van overbewoning en een gebrek verhogen. Het netto percentage is niet gemeten. Midden 0 met een brede band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Flexwoningen en het einde van de taakstelling raken gezinnen met kinderen aan beide kanten. EU-SILC telt alleen de particuliere woning die overbewoond is en een gebrek heeft. Opvanglocaties vallen erbuiten. Richting niet vastgesteld. Midden 0 met een brede band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.15
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.2,
+            "hoog": 0.15
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.2,
+                "hoog": 0.15
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Flexwoningen en het einde van de taakstelling raken gezinnen met kinderen aan beide kanten. EU-SILC telt alleen de particuliere woning die overbewoond is en een gebrek heeft. Opvanglocaties vallen erbuiten. Richting niet vastgesteld. Midden 0 met een brede band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -14912,31 +16028,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Vroegsignalering van schulden is bedoeld om huisuitzetting te voorkomen. Gezinnen blijven dan vaker in de eigen woning in plaats van in een overbewoonde woning met een gebrek of bij anderen. EU-SILC meet die toestand alleen in particuliere huishoudens. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.1,
             "hoog": 0
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
+            "waarde": -0.02,
+            "laag": -0.1,
             "hoog": 0
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.1,
                 "hoog": 0
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Vroegsignalering van schulden is bedoeld om huisuitzetting te voorkomen. Gezinnen blijven dan vaker in de eigen woning in plaats van in een overbewoonde woning met een gebrek of bij anderen. EU-SILC meet die toestand alleen in particuliere huishoudens. De omvang is niet gemeten. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -15365,62 +16503,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Vrijwillige terugkeer haalt werkloze arbeidsmigranten uit Nederland. Stonden zij in een overbewoonde particuliere woning met een gebrek, dan daalt de indicator. Een deel woont niet in zo'n woning, of in een collectieve voorziening die EU-SILC niet telt. Kleine negatieve aanname, band tot iets boven nul, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.12,
+            "hoog": 0.02
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.12,
+            "hoog": 0.02
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.12,
+                "hoog": 0.02
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "Vrijwillige terugkeer haalt werkloze arbeidsmigranten uit Nederland. Stonden zij in een overbewoonde particuliere woning met een gebrek, dan daalt de indicator. Een deel woont niet in zo'n woning, of in een collectieve voorziening die EU-SILC niet telt. Kleine negatieve aanname, band tot iets boven nul, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Kinderen die meetrekken bij terugkeer, verlaten een particuliere woning als zij die hadden. Alleen een overbewoonde woning met een gebrek telt in de indicator. Het aantal kinderen is niet genoemd. Kleine negatieve aanname, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.1,
+            "hoog": 0.02
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.1,
+            "hoog": 0.02
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.1,
+                "hoog": 0.02
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Kinderen die meetrekken bij terugkeer, verlaten een particuliere woning als zij die hadden. Alleen een overbewoonde woning met een gebrek telt in de indicator. Het aantal kinderen is niet genoemd. Kleine negatieve aanname, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -15794,62 +16976,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De uitkering bekostigt maatschappelijke opvang. Structurele opvang is een collectief huishouden en valt buiten EU-SILC. De indicator beweegt alleen via de particuliere woning die mensen daardoor wel of niet delen, en alleen als die woning overbewoond is en een gebrek heeft. De richting is niet vastgesteld. Midden 0 met een band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.15,
+            "hoog": 0.1
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.15,
+                "hoog": 0.1
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "De uitkering bekostigt maatschappelijke opvang. Structurele opvang is een collectief huishouden en valt buiten EU-SILC. De indicator beweegt alleen via de particuliere woning die mensen daardoor wel of niet delen, en alleen als die woning overbewoond is en een gebrek heeft. De richting is niet vastgesteld. Midden 0 met een band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Kinderen in de maatschappelijke opvang vallen buiten EU-SILC. Kinderen die door de opvang niet bij anderen in een overbewoonde woning met een gebrek hoeven te wonen, of juist hun particuliere woning verlaten, kunnen de indicator wel bewegen. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.08
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.12,
+            "hoog": 0.08
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.12,
+                "hoog": 0.08
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Kinderen in de maatschappelijke opvang vallen buiten EU-SILC. Kinderen die door de opvang niet bij anderen in een overbewoonde woning met een gebrek hoeven te wonen, of juist hun particuliere woning verlaten, kunnen de indicator wel bewegen. Richting niet vastgesteld. Midden 0 met een band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -16256,62 +17482,106 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De beweging van beschermd wonen naar een beschermd thuis haalt mensen uit een instelling, buiten EU-SILC, naar een woning die wel meetelt. Is die woning niet overbewoond en zonder gebrek, dan daalt het percentage licht doordat de noemer groeit met mensen die niet in de teller zitten. Is zij krap of gebrekkig, dan stijgt de teller. Midden licht negatief, brede band, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.04,
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.04,
+            "laag": -0.3,
+            "hoog": 0.1
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.04,
+                "laag": -0.3,
+                "hoog": 0.1
               }
             },
             "aannames": [
-              "EU-SILC telt particuliere huishoudens. Dit instrument verandert die woningtoestand niet aantoonbaar. Nul is een aanname."
+              "De beweging van beschermd wonen naar een beschermd thuis haalt mensen uit een instelling, buiten EU-SILC, naar een woning die wel meetelt. Is die woning niet overbewoond en zonder gebrek, dan daalt het percentage licht doordat de noemer groeit met mensen die niet in de teller zitten. Is zij krap of gebrekkig, dan stijgt de teller. Midden licht negatief, brede band, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zware-woondeprivatie-kinderen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "Beschermd thuis kan een huishouden met kinderen in een particuliere woning plaatsen. EU-SILC telt hen alleen mee bij overbewoning plus een gebrek. De instelling zelf niet. Het aandeel huishoudens met kinderen is niet genoemd. Kleine negatieve aanname met een band tot boven nul, geen bronwaarde.",
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.12,
+            "hoog": 0.06
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.02,
+            "laag": -0.12,
+            "hoog": 0.06
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+              "x": {
+                "waarde": -0.02,
+                "laag": -0.12,
+                "hoog": 0.06
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "Beschermd thuis kan een huishouden met kinderen in een particuliere woning plaatsen. EU-SILC telt hen alleen mee bij overbewoning plus een gebrek. De instelling zelf niet. Het aandeel huishoudens met kinderen is niet genoemd. Kleine negatieve aanname met een band tot boven nul, geen bronwaarde."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",
@@ -16727,31 +17997,53 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
+          "toelichting": "De aanpak richt zich op tehuizen voor ouderen, mensen met een zorgbehoefte, dakloze mensen en verwarde personen. Een tehuis als instelling valt buiten EU-SILC. Kinderen zijn niet de doelgroep. Een kind in een huishouden dat naar een particuliere woning gaat, kan wel meetellen als die woning overbewoond is en een gebrek heeft. Midden 0 met een smalle band, geen gemeten nuleffect.",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.05
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.08,
+            "hoog": 0.05
           },
           "afleiding": {
             "variabelen": {
-              "nul": {
+              "x": {
                 "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "laag": -0.08,
+                "hoog": 0.05
               }
             },
             "aannames": [
-              "Geen aantoonbaar mechanisme naar het aandeel kinderen in een overbewoonde woning met een gebrek."
+              "De aanpak richt zich op tehuizen voor ouderen, mensen met een zorgbehoefte, dakloze mensen en verwarde personen. Een tehuis als instelling valt buiten EU-SILC. Kinderen zijn niet de doelgroep. Een kind in een huishouden dat naar een particuliere woning gaat, kan wel meetellen als die woning overbewoond is en een gebrek heeft. Midden 0 met een smalle band, geen gemeten nuleffect."
             ],
-            "formule2030": "nul",
-            "formule2035": "nul"
+            "formule2030": "x",
+            "formule2035": "x"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-010",
+              "citaat": "percentage of population living in the dwelling which is considered as overcrowded",
+              "vindplaats": "Eurostat Glossary: Severe housing deprivation rate, eerste zin. De indicator vereist overbewoning."
+            },
+            {
+              "id": "SCR-S-010",
+              "citaat": "Housing deprivation is a measure of poor amenities and is calculated by referring to those households with a leaking roof, no bath/shower and no indoor toilet, or a dwelling considered too dark.",
+              "vindplaats": "Zelfde glossary, tweede alinea. Daarnaast is een gebrek nodig: lekkage, geen bad of douche en geen binnentoilet, of te donker."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "The reference population includes all private households and their current members who are residing in the territory of the countries at the time of the data collection.",
+              "vindplaats": "Eurostat, Income and living conditions, Information on data, alinea Reference population."
+            },
+            {
+              "id": "SCR-S-011",
+              "citaat": "Persons living in collective households or institutions are excluded from the target population.",
+              "vindplaats": "Zelfde pagina, de zin direct na de omschrijving van de reference population."
+            }
+          ]
         },
         {
           "subdoel": "zoektijd-corporatie",

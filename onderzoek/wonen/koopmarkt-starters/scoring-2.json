@@ -445,38 +445,43 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "2030": {
-            "waarde": -17.55,
-            "laag": -23.4,
-            "hoog": -11.7
+            "waarde": -11.7,
+            "laag": -20.47,
+            "hoog": -2.92
           },
           "2035": {
-            "waarde": -19.01,
+            "waarde": -14.62,
             "laag": -23.4,
-            "hoog": -14.62
+            "hoog": -5.85
           },
           "afleiding": {
             "variabelen": {
               "pct2030": {
-                "waarde": -12,
-                "laag": -16,
-                "hoog": -8
+                "waarde": -8,
+                "laag": -14,
+                "hoog": -2
               },
               "pct2035": {
-                "waarde": -13,
+                "waarde": -10,
                 "laag": -16,
-                "hoog": -10
+                "hoog": -4
               }
             },
             "aannames": [
-              "2020 K4 (vrijstelling tot de gemiddelde koopwoning) geeft min 10,3 procent in 2025. K5 (algemene vrijstelling) geeft min 13,7 procent. K6, een ander instrument, geeft min 14,0 procent. Deze maatregel noemt geen vrijstelling ter grootte van de gemiddelde woning en belast de waardestijging bij verkoop. Het midden ligt daarom tussen K4 en K5. De band tot min 16 is een aanname omdat het structurele budget veel groter is dan het 2025-effect en de vorm afwijkt.",
+              "Dit is de verplaatsing ten opzichte van de bestaande box 1-behandeling, niet het effect van de hypotheekrenteaftrek. K4 geeft min 10,3 procent in 2025 en K5 min 13,7 procent, maar beide schaffen het eigenwoningforfait en de aftrek van kosten in box 1 af. Deze maatregel houdt hypotheekrente en onderhoud aftrekbaar en belast de waardestijging bij verkoop. K6 geeft min 14,0 procent bij een structurele lastenverzwaring van 20,5 miljard en houdt een aftrek in stand, maar is een forfaitverhoging en geen box 3. Het sjabloon noemt 3,4 miljard in 2030 en 23,4 miljard structureel. Aanname: 2030 midden min 8 procent, band min 14 tot min 2. 2035 midden min 10 procent, band min 16 tot min 4. Geen lineaire schaling en geen midden tussen K4 en K5.",
               "Het procentuele prijseffect wordt vermenigvuldigd met 146,23, het midden van de basislijn van de prijs-inkomenindex in het subthemakader voor 2030 en 2035. Het inkomen in de index blijft op dat basispad. Een prijsmutatie ten opzichte van een basispad is geen nominale daling ten opzichte van nu."
             ],
             "formule2030": "pct2030 / 100 * 146.23",
             "formule2035": "pct2035 / 100 * 146.23"
           },
           "aanname": true,
-          "toelichting": "Verplaatsing naar box 3 verlaagt de subsidie op de eigen woning sterker dan een tariefstap in box 1.",
+          "toelichting": "Verplaatsing naar box 3 ten opzichte van de bestaande box 1-behandeling. De rente blijft aftrekbaar, dus dit is niet het effect van het afschaffen van de aftrek. K4 en K5 schaffen die aftrek af en zijn niet het midden.",
           "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "de aftrekbaarheid van kosten van de eigen woning",
+              "vindplaats": "CPB, Kansrijk woonbeleid update, juni 2020, beleidsoptie K4"
+            },
             {
               "id": "SCR-2-001",
               "citaat": "dalen de huizenprijzen in 2025 met 10,3% ten opzichte van het basispad",
@@ -494,6 +499,11 @@
             },
             {
               "id": "SCR-2-001",
+              "citaat": "structurele lastenverzwaring 20,5 mld euro",
+              "vindplaats": "CPB, Kansrijk woonbeleid update, juni 2020, beleidsoptie K6"
+            },
+            {
+              "id": "SCR-2-001",
               "citaat": "Een prijsdaling ten opzichte van het basispad hoeft niet te betekenen dat de prijzen dalen ten opzichte van het huidige niveau.",
               "vindplaats": "CPB, Kansrijk woonbeleid update, juni 2020, inleiding koopsector"
             }
@@ -507,7 +517,7 @@
           "klasse": "groot",
           "richting": "negatief",
           "aanname": true,
-          "toelichting": "Eurostat telt voor eigenaren met een hypotheek de rente na belastingvoordeel, niet de aflossing. De renteaftrek in box 1 vervalt voor het deel dat naar box 3 gaat. De netto rentelast van eigenaren met schuld stijgt.",
+          "toelichting": "Eurostat telt voor eigenaren met een hypotheek de rente na belastingvoordeel, niet de aflossing. De rente en het onderhoud blijven aftrekbaar. De jaarlijkse heffing op de woningwaarde en de vermogenswinstbelasting bij verkoop verhogen de last ten opzichte van de bestaande box 1-behandeling. Klasse groot volgt de structurele opbrengst in het sjabloon, niet een quote-meting.",
           "bronnen": [
             {
               "id": "SCR-2-004",
@@ -5399,23 +5409,37 @@
           "soort": "afgeleid",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.5,
+            "hoog": 0.5
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.5,
+            "hoog": 0.5
           },
           "afleiding": {
-            "variabelen": {},
-            "aannames": [],
-            "formule2030": "0",
-            "formule2035": "0"
+            "variabelen": {
+              "pp": {
+                "waarde": 0,
+                "laag": -0.5,
+                "hoog": 0.5
+              }
+            },
+            "aannames": [
+              "Geen kruising van leeftijd, armoede en woonsituatie. De band van min 0,5 tot plus 0,5 procentpunt is een aanname voor een onbekend volume boven de al mogelijke 50 procent, niet een bronwaarde."
+            ],
+            "formule2030": "pp",
+            "formule2035": "pp"
           },
-          "aanname": false,
-          "toelichting": "Geen landelijk effect op de woonquote. Lokaal verschuift wie de woning krijgt.",
-          "bronnen": []
+          "aanname": true,
+          "toelichting": "De indicator meet het aandeel jongeren onder 60 procent van de mediaan met woonlasten boven 40 procent van het inkomen, niet wie een woning toegewezen krijgt. Lokaal verschuift de toewijzing. Urgentie kan de jong-laag-groep helpen, voorrang voor een beroep of lokale binding kan haar verdringen. Er is geen meting. Midden 0 is geen gemeten nul.",
+          "bronnen": [
+            {
+              "id": "SCR-2-004",
+              "citaat": "the percentage of the population living in households where the total housing costs",
+              "vindplaats": "Eurostat, Statistics Explained, glossary Housing cost overburden rate, bewerkt 21 mei 2025"
+            }
+          ]
         },
         {
           "subdoel": "prijs-inkomen",
@@ -5423,23 +5447,43 @@
           "soort": "afgeleid",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -2.19,
+            "hoog": 2.19
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -2.19,
+            "hoog": 2.19
           },
           "afleiding": {
-            "variabelen": {},
-            "aannames": [],
-            "formule2030": "0",
-            "formule2035": "0"
+            "variabelen": {
+              "pct2030": {
+                "waarde": 0,
+                "laag": -1.5,
+                "hoog": 1.5
+              },
+              "pct2035": {
+                "waarde": 0,
+                "laag": -1.5,
+                "hoog": 1.5
+              }
+            },
+            "aannames": [
+              "2016: bij maatregelen anders dan box 3 en defiscaliseren is het structurele prijseffect maximaal 1,5 procentpunt. Deze voorrangsregel zit niet in die set. De grens is een aanname voor de uitersten van een indirect effect, geen meting. Het midden is 0 omdat de richting niet is vastgesteld.",
+              "Het procentuele prijseffect wordt vermenigvuldigd met 146,23, het midden van de basislijn van de prijs-inkomenindex in het subthemakader voor 2030 en 2035. Het inkomen in de index blijft op dat basispad. Een prijsmutatie ten opzichte van een basispad is geen nominale daling ten opzichte van nu."
+            ],
+            "formule2030": "pct2030 / 100 * 146.23",
+            "formule2035": "pct2035 / 100 * 146.23"
           },
-          "aanname": false,
-          "toelichting": "Een andere voorrangsregel bij toewijzing verandert de landelijke prijsindex niet. Het is een verdeling van dezelfde woningen.",
-          "bronnen": []
+          "aanname": true,
+          "toelichting": "De maatregel verandert wie een nieuwbouwwoning toegewezen krijgt. Een direct prijsinstrument ontbreekt. Een indirect effect via uitwijk naar de bestaande voorraad is niet gemeten en de verhoging boven 50 procent heeft geen volume. Midden 0 is geen gemeten nul. De band gebruikt 1,5 procentpunt als aangenomen uiterste en rekent die om naar de index.",
+          "bronnen": [
+            {
+              "id": "SCR-2-005",
+              "citaat": "maximaal 1,5%-punt hoger of lager",
+              "vindplaats": "CPB en PBL, Kansrijk woonbeleid, 2016, samenvatting koopmaatregelen"
+            }
+          ]
         },
         {
           "subdoel": "overbelasting-eigenaren-hypotheek",
@@ -8889,23 +8933,37 @@
           "soort": "afgeleid",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "afleiding": {
-            "variabelen": {},
-            "aannames": [],
-            "formule2030": "0",
-            "formule2035": "0"
+            "variabelen": {
+              "pp": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.1
+              }
+            },
+            "aannames": [
+              "Geen kruising van leeftijd, armoede en woonsituatie. Een post van 3 miljoen euro is geen bron voor een exacte nul. De band van min 0,1 tot plus 0,1 procentpunt is een aanname, ruim tegenover de post, en geen meting."
+            ],
+            "formule2030": "pp",
+            "formule2035": "pp"
           },
-          "aanname": false,
-          "toelichting": "Een post van 3 miljoen raakt de landelijke quote van jongeren onder 60 procent van de mediaan niet.",
-          "bronnen": []
+          "aanname": true,
+          "toelichting": "De aftrek verlaagt de rente na belastingvoordeel voor voormalige eigenaren met een restschuld. Jongeren onder 60 procent van de mediaan vallen daar zelden onder. Een budget van 3 miljoen euro is geen gemeten nuleffect op de landelijke quote. Midden 0 is een aanname.",
+          "bronnen": [
+            {
+              "id": "SCR-2-004",
+              "citaat": "mortgage interest payments net of any tax relief",
+              "vindplaats": "Eurostat, Statistics Explained, glossary Housing cost overburden rate, bewerkt 21 mei 2025"
+            }
+          ]
         },
         {
           "subdoel": "prijs-inkomen",
@@ -12378,7 +12436,7 @@
             "formule2035": "pct2035 / 100 * 146.23"
           },
           "aanname": true,
-          "toelichting": "Volledige afschaffing zonder terugsluis. Het anker is defiscaliseren, dat ook het forfait raakt.",
+          "toelichting": "Dit is het effect van de volledige afschaffing ten opzichte van de bestaande aftrek, niet het effect van de aftrek zelf. Geen terugsluis. Het anker is defiscaliseren, dat ook het forfait raakt, daarom is de band ruimer dan de aftrek alleen.",
           "bronnen": [
             {
               "id": "SCR-2-001",
@@ -14853,23 +14911,37 @@
           "soort": "afgeleid",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "afleiding": {
-            "variabelen": {},
-            "aannames": [],
-            "formule2030": "0",
-            "formule2035": "0"
+            "variabelen": {
+              "pp": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.1
+              }
+            },
+            "aannames": [
+              "De eenmalige heffing is geen maandelijkse woonlast. De band van min 0,1 tot plus 0,1 procentpunt is een aanname voor een indirect kanaal, niet een bronwaarde. 41 miljoen euro levert geen gemeten nuleffect."
+            ],
+            "formule2030": "pp",
+            "formule2035": "pp"
           },
-          "aanname": false,
-          "toelichting": "41 miljoen raakt de landelijke quote niet.",
-          "bronnen": []
+          "aanname": true,
+          "toelichting": "De vrijstelling is een eenmalige overdrachtsbelasting bij terugkoop. De woonquote telt maandelijkse woonlasten, dus de vrijstelling zit niet in de teller. Een indirect effect via de prijs is bij 41 miljoen euro niet gemeten. Midden 0 is geen gemeten nul.",
+          "bronnen": [
+            {
+              "id": "SCR-2-004",
+              "citaat": "Housing costs refer to the monthly expenses associated with the right to live in a dwelling.",
+              "vindplaats": "Eurostat, Statistics Explained, glossary Housing cost overburden rate, bewerkt 21 mei 2025"
+            }
+          ]
         },
         {
           "subdoel": "prijs-inkomen",
@@ -18286,22 +18358,30 @@
           "soort": "afgeleid",
           "2030": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "2035": {
             "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "laag": -0.1,
+            "hoog": 0.1
           },
           "afleiding": {
-            "variabelen": {},
-            "aannames": [],
-            "formule2030": "0",
-            "formule2035": "0"
+            "variabelen": {
+              "pp": {
+                "waarde": 0,
+                "laag": -0.1,
+                "hoog": 0.1
+              }
+            },
+            "aannames": [
+              "Geen kruising van leeftijd, armoede en woonsituatie. Een post van 39 miljoen euro is geen bron voor een exacte nul. De band van min 0,1 tot plus 0,1 procentpunt is een aanname, ruim tegenover de post, en geen meting."
+            ],
+            "formule2030": "pp",
+            "formule2035": "pp"
           },
-          "aanname": false,
-          "toelichting": "39 miljoen raakt de landelijke quote niet.",
+          "aanname": true,
+          "toelichting": "De aftrek geldt voor periodieke betalingen van erfpacht, opstal of beklemming. Jongeren onder 60 procent van de mediaan hebben die grondslag zelden. 39 miljoen euro is geen meting van een nuleffect op de landelijke quote. Midden 0 is een aanname.",
           "bronnen": []
         },
         {
@@ -20061,6 +20141,10 @@
     {
       "id": "KL-SCR2-08",
       "omschrijving": "2016 begrenst het structurele prijseffect van koopmaatregelen anders dan box 3 en defiscaliseren op 1,5 procentpunt. Waar een budgetverhouding daar overheen gaat, is dat als band gemeld en niet als puntmeting gebruikt."
+    },
+    {
+      "id": "KL-SCR2-09",
+      "omschrijving": "S14, S22, S37 en S45 stonden op overbelasting-jong-laag op een exacte nul zonder bron die een nuleffect meet. S14 prijs-inkomen ook. Die nullen zijn een aanname met band. Een meting van het effect op de quote of op de prijsindex ontbreekt."
     }
   ]
 }

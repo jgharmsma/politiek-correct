@@ -141,7 +141,9 @@ async function main() {
       if (fout) regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "url-fout", detail: `${bron.url}: ${fout}` });
       else if (!tekst || normaliseer(tekst).length < 200)
         regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "niet-leesbaar", detail: `${bron.url} (te weinig tekst, mogelijk dynamische pagina)` });
-      else if (normaliseer(tekst).includes(normaliseer(ref.citaat))) {
+      // Een koppelteken aan een regeleinde kan een afbreekstreepje zijn (samenvoegen) of een echt koppelteken
+      // ("CO2-equivalenten"); probeer beide lezingen van de bron.
+      else if (normaliseer(tekst).includes(normaliseer(ref.citaat)) || normaliseer(tekst.replace(/-\s*\n\s*/g, "-")).includes(normaliseer(ref.citaat))) {
         // Methodiek H11.31: een kaal getal moet eenduidig zijn in de bron.
         const kaal = normaliseer(ref.citaat);
         if (/^[-+]?[\d.,\s%]+$/.test(kaal)) {

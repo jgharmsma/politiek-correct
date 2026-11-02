@@ -1,6 +1,6 @@
 {
   "thema": "wonen",
-  "versie": 3,
+  "versie": 4,
   "status": "goedgekeurd",
   "peildatum": "2026-10-30",
   "huishoudens": {
@@ -3068,8 +3068,43 @@
               "vindplaats": "85616NED, Persoonskenmerken=T009002, Perioden=2024JJ00. Status voorlopig (WON-1304)."
             }
           },
-          "schaal": null,
-          "schaalAlternatief": null,
+          "schaal": {
+            "p10": 0,
+            "p90": 85.8,
+            "basis": "anker",
+            "jaar": 2024,
+            "bron": {
+              "id": "WON-1307",
+              "citaat": "review progress towards the eradication of homelessness by 2030",
+              "vindplaats": "Lisbon Declaration, 21 juni 2021, p. 4. Uitbanning is het optimum 0 (H11.50). Bij lager-beter is dat p10. De verklaring noemt de CBS-indicator niet. Markering: gemeten tegen een vast ankerpunt, geen Europese vergelijking."
+            },
+            "aanvullend": [
+              {
+                "id": "WON-1307",
+                "citaat": "WE agree to launch together the European Platform on Combatting Homelessness and to work towards the ending of homelessness by 2030",
+                "vindplaats": "p. 4. Handtekeningenlijst: Europese Commissie (Nicolas Schmit), voorzitter EMPL-commissie Europees Parlement, Comité van de Regio's, EESC, 27 lidstaten en Europese maatschappelijke organisaties. Nederland: Paul Blokhuis. Geen kabinetsdoel alleen."
+              },
+              {
+                "id": "WON-1307",
+                "citaat": "Paul Blokhuis",
+                "vindplaats": "Handtekeningenlijst, kop Netherlands, functie State Secretary for Health, Welfare and Sport, p. 12."
+              },
+              {
+                "id": "WON-1307",
+                "citaat": "State Secretary for Health, Welfare and Sport",
+                "vindplaats": "Zelfde handtekening, Nederland."
+              },
+              {
+                "id": "WON-1301",
+                "citaat": "\"DaklozeMensen_1\":33.0",
+                "vindplaats": "p90 is 85,8: bovenkant van de basislijn 2035 (H11.50). Metingen na de breuk max 33,0 (2024). Hoog 2030 is 61,8. Berekening paragraaf 4.3, met WON-1302 en WON-1303. De nieuwsreeks 2009-2024 (WON-1306) staat naast elkaar, met een gat in 2019. Geen jaartotaal daaruit vervangt 85,8."
+              }
+            ]
+          },
+          "schaalAlternatief": {
+            "p25": 21.45,
+            "p75": 64.35
+          },
           "politiekDoel": {
             "waarde": 0,
             "soort": "kabinet",
@@ -3118,7 +3153,7 @@
             "D1",
             "D4"
           ],
-          "toelichting": "Telt niet mee: schaal null (H11.22, H11.26). H11.20: het aantal meet het ontbreken van een woning (D4) en bestaanszekerheid (D1), niet de gezondheid (D2). H11.21: dit is de groep die buiten een woning staat. De schatting dekt niet iedereen die dakloos is (KL-WON-1301). Geen EU-schaal van dezelfde grootheid."
+          "toelichting": "Telt mee op een ankerschaal (H11.50, methodiek v1.8). p10 is 0: uitbanning (ending, eradication) in de Lissabon-verklaring, onderschreven door de Commissie, het Europees Parlement via de EMPL-voorzitter, het Comité van de Regio's, het EESC, 27 lidstaten waaronder Nederland (Paul Blokhuis) en Europese maatschappelijke organisaties. p90 is 85,8: de bovenkant van de basislijn 2035, hoger dan de metingen na de breuk. Geen EU-schaal en geen tien meetjaren met dezelfde definitie (H11.22, H11.26). Markering: gemeten tegen een vast ankerpunt, geen Europese vergelijking. De kamerbrief vertaalt de verklaring als nul en blijft het politieke doel, geen anker op zich. Het actieplan spreekt zelf van fors terugdringen en koppelt dat aan beëindigen (WON-1353, KL-WON-1301). H11.20: D4 en D1, niet D2. H11.21: dit is de groep buiten een woning. De schatting dekt niet iedereen (KL-WON-1301). Drie metingen na de breuk, niet korter dan drie. Het optimum is 0, dus de ankers liggen niet minder dan 10% van het optimum uit elkaar. De basislijn heeft een band. schaalAlternatief zet beide ankers een kwart naar binnen: 21,45 en 64,35. Dat zijn geen EU-percentielen."
         },
         {
           "id": "huisuitzettingen-corporaties",
@@ -3194,7 +3229,7 @@
             "D1",
             "D4"
           ],
-          "toelichting": "Telt niet mee: schaal null (H11.22, H11.26). H11.36: voetnoot 1 raakt de vergelijkbaarheid tussen jaren en telt als reeksbreuk. Geen breukjaar in de bron, en geen willekeurig breukjaar gekozen. De actuele schatting 1.300 in 2024 blijft de huidige waarde. H11.20: D1 en D4, want de indicator meet het verlies van de woning, niet de last van wie blijft en niet de gezondheid. Omdat het subdoel niet meetelt, zet dat geen score. Alleen corporaties. Vonnissen zijn geen indicator. KL-WON-1310."
+          "toelichting": "Telt niet mee: schaal null. H11.50: geen bron of brede consensus noemt een getalsoptimum. Lissabon zegt uitzettingen voorkomen waar dat kan, niet dat het aantal nul is. Het actieplan herhaalt zoveel mogelijk voorkomen en niemand uitzetten zonder hulp, en dat het aantal daalt (WON-1353). Dat is een kabinetsplan zonder getal. De monitor schrijft dat een uitzetting soms onvermijdelijk is (WON-1327). De titel 'Naar nul huisuitzettingen' staat als meer info onder het actieplan en is geen anker. H11.36: voetnoot 1 blijft een reeksbreuk zonder vergelijkbaar venster, dus geen basislijnband (H11.27-28). Zonder die band en zonder drie vergelijkbare metingen zou een ankerschaal ook bij een optimum null blijven. De actuele schatting 1.300 in 2024 blijft de huidige waarde. H11.20: D1 en D4, want de indicator meet het verlies van de woning, niet de last van wie blijft en niet de gezondheid. Alleen corporaties. Vonnissen zijn geen indicator. KL-WON-1310."
         },
         {
           "id": "zware-woondeprivatie-laag",
@@ -3402,7 +3437,7 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "Telt niet mee. Dit is de toegangsmeting die bij betaalbaarheid van de huur ontbrak: tijd tot een corporatiewoning, niet de woonlast van wie er al woont. H11.20: D4, want het meet de zoektocht, niet de last van een zittende huurder. De meting dekt alleen geslaagde verhuizers (KL-WON-1302). De kop boven de figuur van 2024 noemt 29 maanden; de zin en de tabelregel Totaal noemen 28. De waarde is 28. WoON 2021 geeft 27 maanden voor dezelfde grootheid. Twee golven geven nog geen schaal."
+          "toelichting": "Telt niet mee. Schaal blijft null. H11.50: geen bron of brede consensus noemt een getalsoptimum voor deze WoON-zoektijd. Lissabon en het actieplan gaan over de duur in noodopvang, niet over de zoektijd van geslaagde verhuizers (WON-1307, WON-1353). Kamerbrief en actieplan noemen zoektijd of wachttijd niet. RIGO noemt geen optimum en zegt dat één landelijk cijfer voor inschrijftijd of zoekduur onderzoeksmatig onmogelijk is (WON-1324). Twee metingen: 27 en 28 maanden. H11.26: het WoON verschijnt om de vier jaar, een standaardtrend vraagt minstens zes metingen over minstens vijftien jaar. H11.27-28 geven daarom geen basislijn. Een reeks korter dan drie metingen zonder basislijnband houdt de schaal ook bij een optimum null. Een subdoel zonder basislijn telt niet mee. Dit blijft de toegangsmeting die bij betaalbaarheid van de huur ontbrak: tijd tot een corporatiewoning, niet de woonlast van wie er al woont. H11.20: D4. De meting dekt alleen geslaagde verhuizers (KL-WON-1302). De kop boven de figuur van 2024 noemt 29 maanden; de zin en de tabelregel Totaal noemen 28. De waarde is 28."
         },
         {
           "id": "corporatievoorraad",
@@ -3593,9 +3628,19 @@
       "kennislacunes": [
         {
           "id": "KL-WON-1301",
-          "omschrijving": "Het aantal dakloze mensen heeft geen schaal. StatLine 85616NED begint in 2022, de cijfers zijn voorlopig, en 2025 stond op 31 oktober 2026 nog niet in de tabel terwijl de toelichting publicatie eind 2025 of begin 2026 aankondigde. Drie metingen na de breuk is minder dan vijf, dus het midden is geen verandering. Er is geen EU-27-reeks van dezelfde CBS-grootheid. De schatting geldt voor 18 tot 65 jaar en alleen voor mensen die in de gebruikte registers kunnen voorkomen. Uitgeprocedeerde asielzoekers, mensen die illegaal verblijven, 18-minners en 65-plussers vallen erbuiten. Langdurig verblijf in de maatschappelijke opvang, uitstroom uit een instelling (ETHOS-categorie 4) en dreigende huisuitzetting vallen erbuiten. De nieuwsreeks 2009-2024 is niet aan de StatLine-reeks geplakt: 2019 ontbreekt en de methode geldt sinds 2022.",
-          "benodigdeData": "Minstens vijf vergelijkbare jaren na 2022 in 85616NED, of tien jaren met dezelfde definitie, of een EU-27-reeks van hetzelfde aantal. Plus een schatting voor kinderen, 65-plussers en mensen die niet in de registers voorkomen.",
+          "omschrijving": "Het aantal dakloze mensen telt mee op een ankerschaal van 0 tot 85,8 duizend (H11.50), niet op een EU-schaal of een Nederlandse reeks van tien jaar. 0 is de uitbanning uit de Lissabon-verklaring (ending, eradication), onderschreven door EU-instellingen, 27 lidstaten en Europese maatschappelijke organisaties. De kamerbrief vertaalt dat als nul en blijft een kabinetsmarkering, geen anker op zich. Het actieplan spreekt van fors en structureel terugdringen en koppelt dat aan beëindigen in 2030. StatLine 85616NED begint in 2022, de cijfers zijn voorlopig, en 2025 stond op 31 oktober 2026 nog niet in de tabel terwijl de toelichting publicatie eind 2025 of begin 2026 aankondigde. Op 2 november 2026 gaf de gefilterde aanvraag voor 2025 nog geen rij. Drie metingen na de breuk is minder dan vijf, dus het midden is geen verandering. Er is geen EU-27-reeks van dezelfde CBS-grootheid. De schatting geldt voor 18 tot 65 jaar en alleen voor mensen die in de gebruikte registers kunnen voorkomen. Uitgeprocedeerde asielzoekers, mensen die illegaal verblijven, 18-minners en 65-plussers vallen erbuiten. Langdurig verblijf in de maatschappelijke opvang, uitstroom uit een instelling (ETHOS-categorie 4) en dreigende huisuitzetting vallen erbuiten. De nieuwsreeks 2009-2024 is niet aan de StatLine-reeks geplakt: 2019 ontbreekt en de methode geldt sinds 2022. Voor het anker telt de bovenkant van de basislijn, omdat die hoger is dan de meting van 2024.",
+          "benodigdeData": "De ankerschaal blijft zolang er geen tien vergelijkbare jaren of een EU-27-reeks van hetzelfde aantal is. Plus een schatting voor kinderen, 65-plussers en mensen die niet in de registers voorkomen.",
           "bronnen": [
+            {
+              "id": "WON-1353",
+              "citaat": "fors en structureel terug te dringen, waarmee aangesloten wordt bij de Verklaring van Lissabon",
+              "vindplaats": "Nationaal Actieplan Dakloosheid, ambitie. De zin erna noemt beëindigen in 2030. Geen anker: het plan is een kabinetsdocument. De verklaring zelf is het anker."
+            },
+            {
+              "id": "WON-1354",
+              "citaat": "\"value\":[",
+              "vindplaats": "85616NED, T009002, 2025JJ00, opgevraagd 2 november 2026. Na de haak volgt geen datarij."
+            },
             {
               "id": "WON-1304",
               "citaat": "Status van de cijfers: voorlopig",
@@ -3640,9 +3685,19 @@
         },
         {
           "id": "KL-WON-1302",
-          "omschrijving": "De zoektijd tot een corporatiewoning telt niet mee. WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar al verhuisd zijn: 28 maanden naar een corporatiewoning. WoON 2021 noemt voor dezelfde grootheid 27 maanden. Twee golven zijn nog geen schaal (H11.22, H11.26). Wie nog zoekt, zit er niet in. De kop van de figuur van 2024 noemt 29 maanden; de zin en de tabel noemen 28. Het WoON verschijnt om de vier jaar. RIGO schrijft dat een landelijk cijfer voor de gemiddelde inschrijftijd of zoekduur onderzoeksmatig onmogelijk is, omdat de verdeelsystemen niet vergelijkbaar zijn. Dat is een andere grootheid dan de WoON-zoektijd van geslaagde verhuizers. Er is geen EU-27 van de WoON-grootheid. De richtingbronnen gaan over dakloosheid voorkomen en verblijf in opvang, niet over deze zoektijd. Omdat het subdoel niet meetelt, zet dat geen score. Voor een meetellende versie verdient een bron over deze zoektijd de voorkeur. H11.21: naast de woondeprivatie van mensen die al een woning hebben blijft deze toegang zichtbaar, zonder schaal (H11.6).",
-          "benodigdeData": "Een reeks van minstens tien metingen van dezelfde actieve zoektijd, inclusief mensen die nog zoeken, of een EU-27 van die grootheid. Een landelijke inschrijftijd is volgens RIGO geen vervanging.",
+          "omschrijving": "De zoektijd tot een corporatiewoning telt niet mee. De schaal blijft null. H11.50: geen bron of brede consensus noemt een getalsoptimum voor de WoON-zoektijd van geslaagde verhuizers. De Lissabon-verklaring en het actieplan noemen de duur in nood- of tussenvoorzieningen, niet deze zoektijd en niet een aantal maanden. Kamerbrief en actieplan bevatten de woorden zoektijd en wachttijd niet. WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar al verhuisd zijn: 28 maanden naar een corporatiewoning. WoON 2021 noemt voor dezelfde grootheid 27 maanden. Twee golven zijn korter dan drie metingen en geen tien meetjaren (H11.22, H11.26). Het WoON verschijnt om de vier jaar, dus een standaardtrend zou minstens zes metingen over minstens vijftien jaar vragen. H11.27-28 geven daarom geen basislijn. Zonder basislijnband blijft een ankerschaal ook bij een optimum null. Wie nog zoekt, zit er niet in. De kop van de figuur van 2024 noemt 29 maanden; de zin en de tabel noemen 28. RIGO schrijft dat een landelijk cijfer voor de gemiddelde inschrijftijd of zoekduur onderzoeksmatig onmogelijk is, omdat de verdeelsystemen niet vergelijkbaar zijn. Dat is een andere grootheid dan de WoON-zoektijd van geslaagde verhuizers en geen optimum. Er is geen EU-27 van de WoON-grootheid. H11.21: naast de woondeprivatie van mensen die al een woning hebben blijft deze toegang zichtbaar, zonder schaal (H11.6).",
+          "benodigdeData": "Een bron die een getalsoptimum noemt voor precies deze WoON-zoektijd, plus een reeks van minstens zes metingen over minstens vijftien jaar of tien metingen, zodat een basislijnband volgens H11.26-27 kan. Een landelijke inschrijftijd is volgens RIGO geen vervanging. Nul maanden als anker zou een optimum verzinnen.",
           "bronnen": [
+            {
+              "id": "WON-1353",
+              "citaat": "Niemand verblijft langer in een nood- of tussenvoorziening dan strikt noodzakelijk is voor een succesvolle doorstroom naar een duurzame stabiele huisvestingsoplossing.",
+              "vindplaats": "Nationaal Actieplan, doelstelling 2 bij de Lissabon-ambitie. Geen aantal maanden. Niet de WoON-zoektijd van geslaagde verhuizers. Strikt noodzakelijk is geen getalsoptimum."
+            },
+            {
+              "id": "WON-1307",
+              "citaat": "no one lives in emergency or transitional accommodation longer than is required for successful move-on to a permanent housing solution",
+              "vindplaats": "Lisbon Declaration, p. 4. Zelfde beperking: opvangduur, niet de WoON-zoektijd."
+            },
             {
               "id": "WON-1323",
               "citaat": "Gemiddelde actieve zoektijd corporatiewoning 29 maanden",
@@ -3765,9 +3820,34 @@
         },
         {
           "id": "KL-WON-1310",
-          "omschrijving": "De schaal van huisuitzettingen-corporaties is null. De monitor publiceert tien sectorramingen van daadwerkelijke huisuitzettingen, 2015-2024. De actuele schatting 1.300 in 2024 blijft de huidige waarde. Het zijn schattingen uit een enquête, geen register. Een register is niet vereist. Voetnoot 1 zegt dat wisselende enquêtedeelnemers verschillen kunnen veroorzaken bij de doorrekening naar de sector in de verschillende jaren. H11.36: dat voorbehoud raakt de vergelijkbaarheid tussen jaren en telt als reeksbreuk, ook zonder breukvlag en ook al vergelijkt de monitor de jaren zelf. De bron noemt geen breukjaar en geen deelreeks waarvan de deelnemers gelijk zijn gebleven. Een breukjaar kiezen zou willekeurig zijn. Daardoor is geen reeks van tien vergelijkbare metingen te onderbouwen (H11.22, H11.26). De omvang van het samenstellingseffect is onbekend en hoeft niet exact te worden gekwantificeerd. Er is geen trend en geen basislijn op deze labels. Eerdere jaargangen zijn in deze ronde niet apart geopend. Deze editie noemt geen definitiewijziging en wijst zelf geen vergelijkbaar deelvenster aan. Wat verder ontbreekt: uitzettingen door andere verhuurders dan corporaties, en een reeks van uitstroom uit de opvang naar een zelfstandige woning. Een daling bij alleen corporaties kan ook een verschuiving naar een andere verhuurder zijn. Het aandeel van de 1.300 huishoudens dat ook in de deprivatiepopulatie of in de CBS-daklozentelling valt, is niet gekruist. Uitstroom uit een instelling valt buiten de CBS-daklozenschatting.",
-          "benodigdeData": "Broninformatie die een deelreeks aanwijst waarvan de deelnemers vergelijkbaar zijn, zodat een schaal alsnog kan worden onderbouwd zonder een willekeurig breukjaar. Geen registereis en geen eis om het samenstellingseffect exact te kwantificeren. Een reeks van daadwerkelijke huisuitzettingen buiten de corporatiesector, met dezelfde definitie, als de indicator alle verhuurders moet dekken. Een reeks van uitstroom uit de opvang naar een zelfstandige woning.",
+          "omschrijving": "De schaal van huisuitzettingen-corporaties blijft null. H11.50: geen bron of brede consensus noemt een getalsoptimum. Lissabon zegt uitzettingen voorkomen waar dat kan en niemand uitzetten zonder hulp naar een passende woning. Het Nationaal Actieplan neemt die zin over als zoveel mogelijk voorkomen en schrijft dat men zich ervoor inzet dat het aantal daalt. Geen van beide noemt nul of een ander getal als optimum. De Aedes-monitor schrijft dat een uitzetting soms onvermijdelijk is. Een brochure met de titel Naar nul huisuitzettingen staat als meer info onder het actieplan en is geen wet, geen meetbron en geen brede consensus. Een kabinetsdoel alleen zou ook geen anker zijn. De monitor publiceert tien sectorramingen van daadwerkelijke huisuitzettingen, 2015-2024. De actuele schatting 1.300 in 2024 blijft de huidige waarde. Het zijn schattingen uit een enquête, geen register. Een register is niet vereist. Voetnoot 1 zegt dat wisselende enquêtedeelnemers verschillen kunnen veroorzaken bij de doorrekening naar de sector in de verschillende jaren. H11.36: dat voorbehoud raakt de vergelijkbaarheid tussen jaren en telt als reeksbreuk, ook zonder breukvlag en ook al vergelijkt de monitor de jaren zelf. De bron noemt geen breukjaar en geen deelreeks waarvan de deelnemers gelijk zijn gebleven. Een breukjaar kiezen zou willekeurig zijn. Daardoor is geen reeks van tien vergelijkbare metingen te onderbouwen (H11.22, H11.26) en is geen standaardtrend te berekenen (H11.27-28). Zonder basislijnband en zonder drie vergelijkbare metingen zou de ankerschaal ook bij een optimum null blijven. De omvang van het samenstellingseffect is onbekend en hoeft niet exact te worden gekwantificeerd. Eerdere jaargangen zijn in deze ronde niet apart geopend. Deze editie noemt geen definitiewijziging en wijst zelf geen vergelijkbaar deelvenster aan. Wat verder ontbreekt: uitzettingen door andere verhuurders dan corporaties, en een reeks van uitstroom uit de opvang naar een zelfstandige woning. Een daling bij alleen corporaties kan ook een verschuiving naar een andere verhuurder zijn. Het aandeel van de 1.300 huishoudens dat ook in de deprivatiepopulatie of in de CBS-daklozentelling valt, is niet gekruist. Uitstroom uit een instelling valt buiten de CBS-daklozenschatting.",
+          "benodigdeData": "Een bron die een getalsoptimum noemt voor precies het aantal daadwerkelijke huisuitzettingen door corporaties (wet, meetbron of brede consensus, niet alleen een kabinet of een brochure). Daarnaast broninformatie die een deelreeks aanwijst waarvan de deelnemers vergelijkbaar zijn, zodat een basislijnband volgens H11.27 kan. Geen registereis en geen eis om het samenstellingseffect exact te kwantificeren. Een reeks van daadwerkelijke huisuitzettingen buiten de corporatiesector, met dezelfde definitie, als de indicator alle verhuurders moet dekken. Een reeks van uitstroom uit de opvang naar een zelfstandige woning.",
           "bronnen": [
+            {
+              "id": "WON-1307",
+              "citaat": "evictions should be prevented whenever possible",
+              "vindplaats": "Lisbon Declaration, p. 4. De zin gaat verder: nobody is evicted without assistance for an appropriate housing solution. Geen nul en geen ander getal."
+            },
+            {
+              "id": "WON-1353",
+              "citaat": "Huisuitzettingen worden zoveel mogelijk voorkomen en niemand wordt uitgezet zonder hulp voor een passende duurzame huisvestingsoplossing.",
+              "vindplaats": "Nationaal Actieplan, doelstelling 4. Kabinetsplan, geen getalsoptimum."
+            },
+            {
+              "id": "WON-1353",
+              "citaat": "dat het aantal huisuitzettingen daalt",
+              "vindplaats": "Paragraaf 2.2.7. Richting omlaag, geen streefgetal."
+            },
+            {
+              "id": "WON-1353",
+              "citaat": "Naar nul huisuitzettingen",
+              "vindplaats": "Paragraaf 2.2.7, regel Meer info, titel van een brochure van Eropaf en Movisie. Geen doelstelling van het actieplan en geen anker."
+            },
+            {
+              "id": "WON-1327",
+              "citaat": "Woningcorporaties zetten zich altijd in om een huisuitzetting te voorkomen, maar soms is dit uiteindelijk onvermijdelijk.",
+              "vindplaats": "Aedes corporatiemonitor 2025, pagina 1. De meetbron noemt geen nulpunt."
+            },
             {
               "id": "WON-1327",
               "citaat": "In 2024 werden zo'n 1.300 huishoudens noodgedwongen uit hun huis gezet, 100 meer dan het jaar ervoor.",

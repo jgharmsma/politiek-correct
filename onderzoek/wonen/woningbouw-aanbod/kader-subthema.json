@@ -1,8 +1,8 @@
 {
   "id": "woningbouw-aanbod",
   "naam": "Woningbouw en aanbod",
-  "versie": 5,
-  "status": "goedgekeurd",
+  "versie": 6,
+  "status": "concept",
   "subdoelen": [
     {
       "id": "woningtekort",
@@ -471,6 +471,102 @@
       "toelichting": "De symmetrische vrijheid-indicator (methodiek 4.1, H11.14). Telt niet mee: schaal null (H11.22). H11.20: D5 staat erop omdat de indicator de regeldruk zelf zou meten. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6). Doorlooptijd is niet als vervanger gebruikt."
     },
     {
+      "id": "ervaren-achterstelling-wonen",
+      "rol": "context",
+      "omschrijving": "Mensen ervaren bij wonen geen achterstelling ten opzichte van andere groepen",
+      "indicator": "Aandeel respondenten dat zich op het gebied van wonen achtergesteld voelt ten opzichte van andere groepen (SCP, Continu Onderzoek Burgerperspectieven)",
+      "eenheid": "% van de ondervraagden",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-628",
+          "citaat": "Het meest achtergesteld voelen mensen zich op het gebied van wonen (30%) en bij de vertegenwoordiging door de politiek (28%).",
+          "vindplaats": "Burgerperspectieven 2026 bericht 3, samenvatting pagina 4"
+        },
+        "aanvullend": [
+          {
+            "id": "WON-628",
+            "citaat": "gevolgd door wonen (20%)",
+            "vindplaats": "samenvatting pagina 4. Dit is het aandeel dat zich bij wonen in het voordeel ziet, geen tweede indicator."
+          }
+        ],
+        "toelichting": "Context (4.2, 8.9). De enquête meet een beleving, geen toewijzing van woningen. Uit die beleving volgt geen scoringsrichting. Minder achterstelling is niet als doel vastgelegd. Het statistische woningtekort blijft het meetellende subdoel."
+      },
+      "huidig": {
+        "waarde": 30,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-628",
+          "citaat": "Het meest achtergesteld voelen mensen zich op het gebied van wonen (30%) en bij de vertegenwoordiging door de politiek (28%).",
+          "vindplaats": "samenvatting pagina 4. COB-LISS meting april 2026."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null,
+        "toelichting": "Geen reeks en geen prognose. Een contextindicator heeft geen schaal nodig."
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Telt niet mee. H11.38: context telt niet in het aantal meetellende subdoelen. SCP publiceert naast de 30% ook dat ongeveer 20% zich bij wonen in het voordeel ziet, en beschrijft verschillen naar opleiding, herkomst en partijvoorkeur. Die tekst is geen uitsplitsingstabel met een tweede score. Geen feitelijke bevoordeling vastgesteld."
+    },
+    {
+      "id": "woningtekort-regio",
+      "rol": "context",
+      "omschrijving": "De regionale spreiding van het statistische woningtekort is zichtbaar",
+      "indicator": "Statistisch woningtekort per woningmarktregio (ABF Primos, dezelfde definitie als het landelijke tekort), als band tussen de laagste en hoogste regio",
+      "eenheid": "% van de woningvoorraad per woningmarktregio",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-602",
+          "citaat": "De omvang van het statistisch woningtekort per woningmarktregio varieert in 2026 tussen 2,4% (Maastricht) en 6,4% (Den Haag).",
+          "vindplaats": "Primos-prognose 2026, paragraaf 3.5.3"
+        },
+        "aanvullend": [
+          {
+            "id": "WON-602",
+            "citaat": "geen enkele regio is het geraamde tekort momenteel lager dan het streefpercentage van 2%",
+            "vindplaats": "Primos-prognose 2026, paragraaf 3.5.3"
+          },
+          {
+            "id": "WON-602",
+            "citaat": "In 19 van de 31 woningmarktregio’s wordt het tekort op meer dan 4% geraamd.",
+            "vindplaats": "Primos-prognose 2026, paragraaf 3.5.3"
+          }
+        ],
+        "toelichting": "Context, geen extra regioscore. De landelijke indicator woningtekort telt mee op de ankerschaal. Een ongewogen gemiddelde van regio's zou die indicator dubbel tellen (H11.30). Geen richting per regio afgeleid."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-602",
+          "citaat": "De omvang van het statistisch woningtekort per woningmarktregio varieert in 2026 tussen 2,4% (Maastricht) en 6,4% (Den Haag).",
+          "vindplaats": "paragraaf 3.5.3. Geen enkel landelijk getal. Daarom staat waarde leeg."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Telt niet mee. De band 2,4% tot 6,4% hoort bij dezelfde ABF-definitie als woningtekort. KL-WON-614: de bron koppelt die regionale percentages niet aan de woongroepen van het kader."
+    },
+    {
       "id": "maatschappelijke-kosten",
       "rol": "kosten",
       "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
@@ -665,7 +761,7 @@
     },
     {
       "id": "KL-WON-604",
-      "omschrijving": "Primos publiceert geen onzekerheidsband voor het tekortpercentage of voor de woningproductie. De tekst zegt dat de veronderstelling over stikstof, netcongestie en personeel te optimistisch kan zijn, en dat latente vraag van thuiswonende jongvolwassenen onderschat kan zijn. Laag en hoog bij de productie staan daarom gelijk aan het midden. Bij het tekort is de bovenkant 4,6 (geen daling). Een stijging boven 4,6 is niet uitgesloten en niet gekwantificeerd.",
+      "omschrijving": "Primos publiceert geen onzekerheidsband voor het tekortpercentage of voor de woningproductie. De tekst zegt dat de veronderstelling over stikstof, netcongestie en personeel te optimistisch kan zijn, en dat latente vraag van thuiswonende jongvolwassenen onderschat kan zijn. Laag en hoog bij de productie staan daarom gelijk aan het midden. Bij het tekort is de bovenkant 4,6 (geen daling). Een stijging boven 4,6 is niet uitgesloten en niet gekwantificeerd. De kamerbrief herhaalt die knelpunten en is geen tweede onafhankelijke meting. Een broninschatting van geraakt bouwvolume is geen gemeten uitgevallen productie.",
       "benodigdeData": "Een door ABF gepubliceerde band of scenario's voor het tekortpercentage en de productie in 2030 en 2035."
     },
     {
@@ -724,6 +820,16 @@
       "id": "KL-WON-612",
       "omschrijving": "CBS 86054NED splitst transformatie en woningsplitsing, maar pas vanaf 2020. De jaren 2020 tot en met 2024 zijn nader voorlopig. 2025 staat er nog niet in. Vijf jaren is minder dan 10 (H11.26). De tabel meldt bovendien dat late respons sloop tot en met 2023 overschat is. Daarom geen schaal op transformatie of splitsing, en geen apart subdoel naast de Primos-productie.",
       "benodigdeData": "Minstens 10 definitieve jaren met dezelfde afbakening van transformatie en splitsing, nadat de correctie op late respons sloop is verwerkt."
+    },
+    {
+      "id": "KL-WON-613",
+      "omschrijving": "Toegangslacune naast KL-WON-019. WoON meet een verhuiswens van thuiswonende jongeren, niet het aandeel met die wens dat binnen een vaste termijn geen zelfstandige woning vindt. KL-WON-019 maakt inwonenden zichtbaar als onderdeel van het huishouden waar ze wonen. Het totale thuiswoonaandeel is geen maat voor onvrijwilligheid. Thuiswonenden wonen ook bij huurders, niet alleen bij eigenaar-bewoners.",
+      "benodigdeData": "Een WoON- of CBS-uitsplitsing: aandeel thuiswonende jongeren met verhuiswens dat binnen een vaste termijn geen zelfstandige woning vindt, naar de woonsituatie van het huishouden waar ze wonen."
+    },
+    {
+      "id": "KL-WON-614",
+      "omschrijving": "De regionale tekortpercentages van Primos zijn niet vertaald naar de woongroepen van het kader. Een landelijk tekortpercentage toont de band tussen regio's niet. woningtekort-regio toont die band als context en telt niet mee. Er is geen extra regioscore.",
+      "benodigdeData": "Een bron die het statistische tekort per woningmarktregio koppelt aan de woongroepen, zonder de landelijke indicator dubbel te tellen."
     }
   ]
 }

@@ -1,71 +1,56 @@
 # Signaleringscheck Wonen
 
-Status: concept. Peildatum: 2026-11-02. Methodiek v1.9, paragraaf 8.9 en H11.51. Bronnen: `bronnen-signalering.json` (WON-SIG-001 tot en met WON-SIG-022). Het rekenmodel leest dit bestand niet. Signalen zijn geen bewijs voor het effect van een maatregel en bepalen geen schaal of richting.
+Status: concept. Peildatum: 2026-11-02. Methodiek v1.10, paragraaf 8.9 en H11.51. Bronnen: `bronnen-signalering.json` (WON-SIG-001 tot en met WON-SIG-026). Het rekenmodel leest dit bestand niet. Signalen zijn geen bewijs voor het effect van een maatregel en bepalen geen schaal of richting.
+
+Kaderverwijzing: wat meetelt, staat in `kader.json` versie 5, status goedgekeurd. Nieuwe contextindicatoren en kennislacunes staan in het subthemakader met status concept en zijn nog niet in dat themakader samengevoegd. Een contextindicator heeft geen schaal en telt niet mee. Uit een enquête is geen richting afgeleid.
 
 ## Conclusie
 
-Van de 27 problemen zijn er 17 breed en 10 een signaal. Vier brede problemen vallen samen met een subdoel dat meetelt: de woonlasten van mensen onder 60% van de mediaan (29,9%), de woonlasten van huurders tegen marktprijs (39,5%), het niet warm kunnen houden van de woning in die lage-inkomensgroep (21,3%, naast een andere TNO-meting van 6% energiearmoede), en de hoge woningprijs als belangrijkste belemmering om een woning te vinden (gekoppeld aan de prijs-inkomenindex). Acht andere brede problemen staan wel in het kader, maar tellen niet mee omdat de schaal leeg is of de rol context of kennislacune is: het tekort van 4,6%, de productie onder 100.000, de doorlooptijd, de zoektijd naar een corporatiewoning, thuiswonende jongeren, dakloosheid, de regionale spreiding en stikstof en netcongestie. Vijf brede problemen hebben koppeling `geen`: ervaren achterstelling bij wonen (30%), lagere tevredenheid onder huurders, koelte in de woning, passende woningen voor ouderen, en geluidsoverlast. Die vijf vragen een kaderaanvulling of een kennislacune. De startpunten van de eigenaar over productie, tekort en de onrendabele top kloppen in de geopende bronnen, met één nuance: 2% in de loop van 2034 is het scenario van 100.000 woningen per jaar, niet de centrale Primos-prognose.
+Van de 28 records zijn er 12 breed en 16 een signaal. Zes brede problemen vallen samen met een subdoel dat in het goedgekeurde kader meetelt: het woningtekort van 4,6% (ankerschaal), de hoge woningprijs als belemmering (alleen de koopindicator, de huurkant zit bij een ander subdoel), woonlasten onder 60% van de mediaan (29,9%), woonlasten bij huur tegen marktprijs (39,5%), niet warm kunnen houden in die inkomensgroep (21,3%, naast een andere TNO-meting) en 33 duizend dakloze mensen van 18 tot 65 jaar (ankerschaal). Eén breed probleem staat in het goedgekeurde kader en telt niet mee: de zoektijd naar een corporatiewoning, schaal null. Vijf brede problemen hebben een nieuwe contextindicator in een concept-subthemakader en tellen niet mee: ervaren achterstelling, koelte, de regionale spreiding van het tekort, vocht en schimmel, en geluidsoverlast. Geen breed probleem heeft nog koppeling `geen`.
 
-## Startpunten van de eigenaar
-
-De lijst uit de algemene zoekopdracht is geen bron. Dit is wat de geopende stukken zeggen.
-
-- Nieuwbouw 2025: CBS telt 69.189 nieuwbouwwoningen, 18.343 overige toevoegingen (splitsing, verbouw, functiewijziging) en een woningbouwsaldo van 79.910 (WON-SIG-001, WON-SIG-002). Primos noemt voor 2025 79.979 woningen in de eigen definitie, die nieuwbouw en productie anderszins samenneemt (WON-SIG-003). Beide liggen onder 100.000. De circa 69.000 is de CBS-nieuwbouw, niet de Primos-definitie waarmee het doel van 100.000 is geformuleerd.
-- Tekort: 4,6% in 2026, 213.000 woningen om op 2% te komen (WON-SIG-003, WON-SIG-004).
-- Evenwicht rond 2%: bij een gemiddelde productie van 100.000 per jaar in de loop van 2034 (WON-SIG-003, WON-SIG-004). De centrale prognose rekent met gemiddeld 89.400 woningen per jaar in de periode tot en met 2034. Die brengt het tekort niet in 2034 naar 2%.
-- Onrendabele top: het IPO noemt meer dan 50% van de woningen, veelal 10.000 tot 35.000 euro per woning, en meer dan 1,6 miljard euro per jaar (WON-SIG-006). Dat is een signaal (P-04), gekoppeld aan KL-WON-609. Het telt niet mee.
-- Raad van State: de nieuwspagina van 26 oktober 2026 is in deze run gelezen. De Afdeling advisering schrijft dat de complexe betaalbaarheidseisen in het ontwerpbesluit de uitvoerbaarheid niet ten goede komen, en adviseert het besluit niet te nemen tenzij het is aangepast. De site geeft het bronscript HTTP 403 (Cloudflare). Daarom staat er geen bron-id. De doorlooptijd en de ambtelijke capaciteit staan wel in het register (P-05) en tellen niet mee.
-- Schaarste sociale huur: 28 maanden actieve zoektijd naar een corporatiewoning in de lopende tekst, 29 maanden in de figuurkop, 9 maanden naar een private huurwoning (WON-SIG-007, P-06). Het subdoel telt niet mee. Een schone zin over het aandeel middenhuur is in de tweekolomslayout niet als citaat gehaald.
+Een tevredenheidscijfer, een verhuiswens, productie onder een kabinetsdoel, een procesduur, bouwknelpunten zonder gemeten uitval en de groei van het aantal ouderen zijn geen brede problemen. Vocht en schimmel wel: WoON 2024 meet de klacht bij één op de vijf huishoudens.
 
 ## Brede problemen die meetellen
 
 | Id | Probleem | Koppeling | Telt mee |
 |---|---|---|---|
-| P-07 | Hoge prijs als belangrijkste belemmering om een woning te vinden | `prijs-inkomen` | ja |
+| P-02 | Tekort 4,6% in 2026 | `woningtekort` | ja, ankerschaal, kader.json versie 5 |
+| P-07 | Hoge prijs als belangrijkste belemmering | `prijs-inkomen`, plus `overbelasting-huur-marktprijs` en KL-WON-018 | ja, de koopindicator dekt niet de hele zin |
 | P-10 | 29,9% woonlastenoverbelasting onder 60% mediaan | `overbelasting-lage-inkomens` | ja |
 | P-11 | 39,5% bij huur tegen marktprijs | `overbelasting-huur-marktprijs` | ja |
-| P-12 | 21,3% kan de woning niet warm houden; TNO: 6% energiearmoede | `warm-wonen-lage-inkomens` | ja, alleen de Eurostat-cel |
+| P-12 | 21,3% kan de woning niet warm houden | `warm-wonen-lage-inkomens` | ja, alleen de Eurostat-cel |
+| P-14 | 33 duizend dakloze mensen van 18 tot 65 jaar | `dakloze-mensen` | ja, ankerschaal, kader.json versie 5 |
 
-P-11 is niet vastgesteld als de vrije sector (KL-WON-003). P-10 is niet het eerste kwintiel (KL-WON-020). P-12: de TNO-definitie van 6% van alle huishoudens, met de grootste tekorten in slechte woningen en koopwoningen, zit niet in het subdoel. TNO noemt de cijfers voor 2025 voorlopig.
+P-02: 2% is een markering, niet 100 op de schaal. 2% in de loop van 2034 hoort bij 100.000 woningen per jaar, niet bij de centrale prognose. P-11 is niet vastgesteld als de vrije sector of als de groep zonder huurtoeslag (KL-WON-003). P-10 is niet het eerste kwintiel (KL-WON-020). P-12: TNO noemt voorlopig 503.000 huishoudens en 6%. Dat is een andere definitie en wordt niet opgeteld. P-14: leeftijden buiten 18 tot 65 jaar en niet-registreerbare mensen blijven buiten de schatting.
 
-## Brede problemen die het kader noemt en die niet meetellen
+## Brede problemen die het kader toont en die niet meetellen
 
 | Id | Probleem | Koppeling | Waarom het niet meetelt |
 |---|---|---|---|
-| P-02 | Tekort 4,6%; 2% in 2034 alleen bij 100.000 per jaar | `woningtekort` | schaal null |
-| P-03 | Productie onder 100.000 | `woningproductie` | context, middel, schaal null |
-| P-05 | 10 jaar tot oplevering, 27 maanden na de vergunning, ambtelijke capaciteit | `doorlooptijd-woningbouw` | context, schaal null |
-| P-06 | 28 maanden zoeken naar een corporatiewoning, 9 naar private huur | `zoektijd-corporatie` | schaal null |
-| P-08 | 60% van de thuiswonende jongeren wil een zelfstandige woning | `KL-WON-019` | geen eigen groep; toegang-huurwoning telt niet mee |
-| P-14 | 33 duizend dakloze mensen van 18 tot 65 jaar | `dakloze-mensen` | schaal null |
-| P-19 | Tekort van 2,4% in Maastricht tot 6,4% in Den Haag; krimp alleen in Maastricht | `woningtekort` | het landelijke subdoel telt niet mee en verbergt de spreiding |
-| P-22 | Stikstof en netcongestie, meer dan 30% van de bouw geraakt door het net | `woningproductie` | context, schaal null |
+| P-01 | 30% voelt zich bij wonen achtergesteld | `ervaren-achterstelling-wonen` | context, concept versie 6 woningbouw, geen richting uit de enquête |
+| P-06 | 28 maanden zoeken naar een corporatiewoning, alleen geslaagde verhuizers | `zoektijd-corporatie` | schaal null, KL-WON-1302 en KL-WON-018 |
+| P-13 | Woning niet aangenaam koel | `niet-aangenaam-koel` | context, concept versie 2 verduurzaming, KL-WON-1216 |
+| P-19 | Tekort van 2,4% tot 6,4% per regio | `woningtekort-regio` | context, geen extra regioscore, KL-WON-614. Het landelijke tekort telt mee via P-02 |
+| P-24 | Vocht en/of schimmel, één op de vijf huishoudens | `vocht-schimmel-klachten` | context, concept versie 2 verduurzaming, KL-WON-1217 |
+| P-26 | Geluidsoverlast, 7% veel en 26% een beetje | `geluidsoverlast-woning` | context, concept versie 3 dakloosheid, KL-WON-1315 |
 
-P-04, de onrendabele top, is een signaal bij dezelfde lacune (KL-WON-609) en telt evenmin mee. P-15 en P-21 hangen aan `urgentieregeling` (context). P-16 hangt aan `huisuitzettingen-corporaties` (schaal null). P-20 hangt aan de groep `particuliere-verhuurders`. P-27 hangt aan `administratieve-lasten-verduurzaming` (schaal null).
-
-## Brede problemen met koppeling geen
-
-Dit zijn materiële gaten als de toetser ze als breed gedragen erkent (H11.47b, 8.9). Voorstel per probleem, zonder de scores te wijzigen:
-
-1. **P-01, ervaren achterstelling.** Voeg een context-indicator toe: aandeel dat zich bij wonen achtergesteld voelt, bron het SCP Continu Onderzoek Burgerperspectieven (30% in 2026). Geen rol doel. De vraag wie achtergesteld is, is politiek geladen. Het woningtekort dekt deze beleving niet.
-2. **P-09, tevredenheid.** Kennislacune: WoON meet 84% (zeer) tevreden, 93% bij eigenaar-bewoners en ongeveer twee derde bij huurders, maar het kader heeft geen subdoel en geen reeks die een schaal haalt. Rol context zodra een reeks er is.
-3. **P-13, koelen.** Kennislacune: bijna de helft van de huurders kan de woning volgens WoON niet aangenaam koelen. `warm-wonen-lage-inkomens` meet warmte, niet hitte.
-4. **P-18, ouderen.** Kennislacune: aandeel oudere huishoudens zonder een woning die zij passend noemen. De 43% groei van 75-plussers en de opgave van 290.000 woningen zijn een demografische raming en een beleidsgetal, geen meting van dat aandeel.
-5. **P-26, geluidsoverlast.** Kennislacune op basis van WoON-figuur 5.16 (rij geluid: 7% veel, 26% een beetje, 66% geen). Nog geen meetellend doel: de afweging met andere belangen is niet vastgelegd.
+P-24 is zelfrapportage, geen bouwkundige keuring. De Woonbond telt meldingen bij haar meldpunten (een op de vier in de tweede helft van 2024), geen bevolkingsprevalentie. Het SP-programma is een positie.
 
 ## Signalen
 
-Tien signalen: onrendabele top (P-04), urgentie in één ombudsmancasus (P-15), ongeveer 1.300 huisuitzettingen (P-16), meer bouwkundige onderzoeken bij de Huurcommissie (P-17), rendement van verhuurders (P-20), voorrang van statushouders als wat partijen en sommige respondenten noemen (P-21, geen toewijzingscijfer), leegstand door speculatie (P-23), schimmel als programmapunt (P-24), niet-ingeschreven arbeidsmigranten (P-25), en geen nieuwe verduurzamingsplicht voor eigenaren (P-27). Een signaal zonder koppeling is een verbeterpunt, geen materiële fout. P-17, P-23, P-24 en P-25 hebben koppeling `geen`. Voor P-25 is een kennislacune redelijk zodra de CBS-Migrantenmonitor zelf is geopend: Primos noemt 273.400 niet-ingeschreven arbeidsmigranten en zegt tegelijk dat woningdelen het tekort kan overschatten.
+Zestien signalen. Productie onder 100.000 (P-03) blijft context bij `woningproductie`. Het beschikbaarheidsprobleem is P-02. Onrendabele top (P-04) bij KL-WON-609. Doorlooptijd en capaciteit (P-05) bij `doorlooptijd-woningbouw`. De 60%-wens van thuiswonenden (P-08) bij KL-WON-613. Tevredenheid (P-09) is geen probleem en houdt koppeling `geen`. Urgentie in één casus (P-15) en voorrang als partijpositie (P-21) bij KL-WON-1314. Ongeveer 1.300 huisuitzettingen (P-16) bij `huisuitzettingen-corporaties`. Meer bouwkundige onderzoeken (P-17) en leegstand als partijclaim (P-23) houden koppeling `geen`. Passende ouderenwoning (P-18) bij KL-WON-1313. Rendement en box 3 (P-20) bij de groep `particuliere-verhuurders`. Stikstof en netcongestie (P-22) bij `woningproductie` en KL-WON-604. Niet-ingeschreven arbeidsmigranten (P-25) zijn niet de restgroep. Geen nieuwe verduurzamingsplicht (P-27) bij KL-WON-1218. Het MIND-panel over beschermd wonen (P-28) bij KL-WON-1316.
 
-## Dunne opbrengst
+Een signaal zonder koppeling is een verbeterpunt. P-09, P-17, P-23 en P-25 hebben koppeling `geen`.
 
-- **Institutioneel.** Geen enquête onder bewoners van instellingen. De ombudsmancasus gaat over een eigenaar die zijn huis dreigt te verliezen, niet over een instelling. Primos noemt uitstroom uit instellingen alleen als mogelijke onderschatting van de vraag.
-- **Overig-particulier.** Geen meting van deze restgroep. P-25 raakt mensen die niet in de BRP staan en dus niet in deze groep vallen.
-- **Particuliere verhuurders.** Alleen de VVD. Vastgoed Belang is niet geopend: na de eerste SearXNG-ronde gaven de zoekmachines geen treffers meer (DuckDuckGo-captcha, andere engines opgeschort).
-- **Woonfraude.** Geen rapport van een toezichthouder of de Huurcommissie over fraude. De PVV noemt illegale onderverhuur. Dat is niet als apart probleem gezet, omdat er geen tweede brontype en geen meting is.
-- **Christendemocratisch en sociaal-liberaal** leverden wel teksten (CDA over het dorp, D66 over jongeren en ouderen), maar geen aparte meting naast Primos en WoON.
-- **Middenhuur als voorraadcijfer** is in WoON zichtbaar, maar de zin is in de tweekolomslayout niet als citaat gebruikt.
+## Dunne opbrengst, na gerichte heropening
+
+- **Institutioneel.** Geopend: MIND Platform, rapport toegang beschermd wonen, 24 oktober 2024 (WON-SIG-025). Van de respondenten vond een deel geen geschikte plek. Dat is een panel, geen steekproef van de CBS-groep. Geen enquête van bewoners van zorginstellingen, opvang en detentie samen.
+- **Overig-particulier.** Geopend: CBS-longread Inkomen 2025 (WON-SIG-026). De inkomenscijfers gaan over personen in particuliere huishoudens met inkomen. Geen woonprobleem van de restgroep. Niet-ingeschreven arbeidsmigranten vallen er niet in. De Migrantenmonitor is niet geopend.
+- **Huurders.** Geopend: Woonbond, 24 februari 2025 (WON-SIG-023). Vocht en schimmel waren in de tweede helft van 2024 het meest gemelde probleem bij de meldpunten, een op de vier meldingen. Dat ondersteunt P-24 en is geen prevalentie.
+- **Particuliere verhuurders.** Geopend: Vastgoed Belang, 30 september 2026 (WON-SIG-024). De vereniging noemt een hogere box-3-belastingdruk van ruim 31,2 procent. Dat is haar positie over een voorgenomen heffing, geen gemeten rendement. De VVD-zin blijft een partijpositie (P-20).
+- **Ouderen.** In WoON 2024 staat dat gezondheid en zorgbehoefte vaker een verhuismotief worden naarmate huishoudens ouder worden. Een aandeel met een beperking en een onvervulde passende woonwens staat er niet (KL-WON-1313).
+- **Raad van State.** De nieuwspagina van 26 oktober 2026 heeft geen bron-id. Het eerdere bronscript kreeg HTTP 403. De claim is daarom niet herhaald. Het advies over beroepsprocedures uit 2024 blijft een kaderbron (WON-620) en staat niet als nieuw signaleringscitaat.
 
 ## Wat de zoektocht verder liet zien
 
-De lokale SearXNG leverde de eerste officiële URL's (Primos, kamerbrief, SCP, Huurcommissie, WoON, TNO, Raad van State). Daarna blokkeerden de zoekmachines. Verdere stukken zijn rechtstreeks geopend: CBS, Eurostat, IPO, partijprogramma's via het documentatiecentrum van de Rijksuniversiteit Groningen, Aedes en de Nationale ombudsman. Elke bron in het register is in deze run geopend. Partijteksten zijn standpunten, geen feiten. Waar een pdf twee kolommen heeft, is alleen een aaneengesloten fragment geciteerd.
+De eerste SearXNG-ronde op Woonbond gaf geen treffers: Brave, DuckDuckGo en Google CSE reageerden niet. Een tweede ronde leverde de organisatiepagina's wel. Partijteksten blijven standpunten. Waar een pdf twee kolommen heeft, is alleen een aaneengesloten fragment geciteerd.

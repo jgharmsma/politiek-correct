@@ -1,6 +1,15 @@
 # Woningbouw en aanbod (kader, concept)
 
-Peildatum: 2026-10-31. Ankerbijwerking: 2026-11-02. Status: concept. Kaderversie 5. Versie 4 bekeek de ankerschaal en hield de schaal op null, omdat 2% een politieke afweging is. Versie 5 past de verduidelijking natuurlijke ondergrens toe. De goedgekeurde tekst hoort bij themakader versie 3. Bronnen: `bronnen-kader.json` (WON-601 tot en met WON-627). `onderzoek/wonen/kader.json` is niet gewijzigd.
+Peildatum: 2026-10-31. Ankerbijwerking: 2026-11-02. Signaleringherstel: 2026-11-02. Status: concept. Kaderversie 6. Versie 4 bekeek de ankerschaal en hield de schaal op null, omdat 2% een politieke afweging is. Versie 5 past de verduidelijking natuurlijke ondergrens toe. Versie 6 voegt alleen twee contextindicatoren en twee kennislacunes toe. Bestaande subdoelen, schalen, richtingen en groepen zijn niet gewijzigd. Bronnen: `bronnen-kader.json` (WON-601 tot en met WON-628). `onderzoek/wonen/kader.json` versie 5, status goedgekeurd, is niet gewijzigd.
+
+## Aanvulling na de signaleringstoets
+
+Twee contextindicatoren, rol context, zonder schaal en zonder richting uit een enquête. Ze tellen niet mee (H11.38).
+
+- `ervaren-achterstelling-wonen`: aandeel dat zich bij wonen achtergesteld voelt, 30% in de SCP-meting van april 2026 (WON-628). Daarnaast ziet 20% zich bij wonen in het voordeel. Geen toewijzingscijfer.
+- `woningtekort-regio`: dezelfde ABF-definitie als `woningtekort`, band 2,4% (Maastricht) tot 6,4% (Den Haag) in 2026 (WON-602, par. 3.5.3). Geen extra regioscore. Het landelijke tekort blijft het meetellende subdoel.
+
+KL-WON-613 is de ontbrekende vervolgmeting bij de verhuiswens van thuiswonenden, naast KL-WON-019. KL-WON-614 is de ontbrekende vertaling van regionale tekorten naar woongroepen. KL-WON-604 noemt erbij dat de kamerbrief geen tweede onafhankelijke meting is en dat geraakt bouwvolume geen uitgevallen productie is.
 
 Methode: `docs/methodiek.md` v1.9, vooral 4.2 en H11.50 met de verduidelijking natuurlijke ondergrens, naast de eerdere regels uit hoofdstuk 11. Formaat: `onderzoek/README.md`.
 

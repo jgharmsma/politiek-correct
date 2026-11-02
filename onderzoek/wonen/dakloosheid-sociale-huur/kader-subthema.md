@@ -2,7 +2,7 @@
 
 Peildatum 31 oktober 2026. Methodiek v1.6. Status concept. Dit bestand hoort bij `kader-subthema.json` en `bronnen-kader.json`. Het vervangt het subthema niet in `onderzoek/wonen/kader.json`.
 
-Twee subdoelen tellen mee: zware woondeprivatie van mensen onder 60% van de mediaan, en zware woondeprivatie van personen onder 18. Beide hebben een EU-schaal over 26 landen in 2023 (Ierland ontbreekt) en een richting uit de Lissabon-verklaring over adequate huisvesting, niet uit een wet die het percentage noemt. Het aantal dakloze mensen (33,0 duizend op 1 januari 2024, politiek doel 0) en de actieve zoektijd naar een corporatiewoning (28 maanden, alleen geslaagde verhuizers) meten de kern, maar hebben geen schaal en tellen niet mee. De corporatievoorraad en de urgentieregeling zijn context. De vrijheid-indicator en het kostensubdoel hebben geen gemeten waarde.
+Drie subdoelen tellen mee: zware woondeprivatie van mensen onder 60% van de mediaan, zware woondeprivatie van personen onder 18, en het aantal daadwerkelijke huisuitzettingen door corporaties. De twee deprivatie-indicatoren hebben een EU-schaal over 26 landen in 2023 (Ierland ontbreekt) en een richting uit de Lissabon-verklaring over adequate huisvesting, niet uit een wet die het percentage noemt. De huisuitzettingen hebben een Nederlandse schaal over tien jaar (2015-2024) en een richting uit de Lissabon-zin over het voorkomen van uitzettingen. Een subthemascore meet daarmee zware woondeprivatie van mensen die al een woning hebben, plus uitzettingen in de corporatiesector. Het aantal dakloze mensen (33,0 duizend op 1 januari 2024, politiek doel 0), wachtende woningzoekenden en uitstroom uit de opvang krijgen geen kwantitatieve score. De actieve zoektijd naar een corporatiewoning (28 maanden in 2024, 27 maanden in 2021, alleen geslaagde verhuizers) heeft evenmin een schaal. De corporatievoorraad en de urgentieregeling zijn context. De vrijheid-indicator en het kostensubdoel hebben geen gemeten waarde.
 
 ## 1. Verkenning
 
@@ -16,13 +16,13 @@ Eurostat meet zware woondeprivatie (ilc_mdho06a): een overbewoonde woning met mi
 
 Onder mensen met een inkomen onder 60% van de mediaan was het aandeel in Nederland in 2023 5,4%, statusvlag e (WON-1311). Bij personen onder 18 was het 2,2%, ook vlag e (WON-1314). In de EU-doorsnede van 2023 ontbreekt Ierland. De percentielen rusten op 26 landen.
 
-WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar al zijn verhuisd. Naar een corporatiewoning was dat gemiddeld 28 maanden (WON-1323). De kop van de figuur zegt 29 maanden. De tabelregel Totaal zegt 28, en voor een private huurwoning 9. RIGO (26 mei 2025) schrijft dat een landelijk cijfer voor de gemiddelde inschrijftijd of zoekduur onderzoeksmatig onmogelijk is, omdat de verdeelsystemen verschillen (WON-1324). Dat is een andere grootheid dan de WoON-zoektijd van geslaagde verhuizers.
+WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar al zijn verhuisd. Naar een corporatiewoning was dat gemiddeld 28 maanden (WON-1323). De kop van de figuur zegt 29 maanden. De tabelregel Totaal zegt 28, en voor een private huurwoning 9. WoON 2021 noemt voor dezelfde grootheid 27 maanden (WON-1351). Twee golven zijn geen tien meetjaren en geen zes metingen over minstens vijftien jaar. RIGO (26 mei 2025) schrijft dat een landelijk cijfer voor de gemiddelde inschrijftijd of zoekduur onderzoeksmatig onmogelijk is, omdat de verdeelsystemen verschillen (WON-1324). Dat is een andere grootheid dan de WoON-zoektijd van geslaagde verhuizers. De richting van de zoektijd steunt op teksten over dakloosheid voorkomen en verblijf in opvang. Dat is indirect voor deze WoON-grootheid. Omdat de zoektijd niet meetelt, zet dat geen score.
 
-De Autoriteit woningcorporaties schrijft op 29 januari 2026 dat corporaties 2,4 miljoen huishoudens huisvesten en dat het huidige aandeel corporatiewoningen 27% is (WON-1321). Om dat aandeel te houden zijn meer investeringen nodig dan de Nationale Prestatieafspraken. Corporaties wijzen rond de 180.000 woningen per jaar toe (186.000 in 2023 en 2024). De Aw schrijft dat de Wet versterking regie niet per 1 januari 2026 in werking trad en naar verwachting op 1 juli 2026 zou treden. Of dat is gebeurd, is in de geopende bronnen niet vastgesteld.
+De Autoriteit woningcorporaties schrijft op 29 januari 2026 dat corporaties 2,4 miljoen huishoudens huisvesten en dat het huidige aandeel corporatiewoningen 27% is (WON-1321). Om dat aandeel te houden zijn meer investeringen nodig dan de Nationale Prestatieafspraken. Corporaties wijzen rond de 180.000 woningen per jaar toe (186.000 in 2023 en 2024). De Aw schrijft dat de Wet versterking regie niet per 1 januari 2026 in werking trad en naar verwachting op 1 juli 2026 zou treden. Stb. 2026, 157 van 24 juni 2026 laat de wet grotendeels op 1 juli 2026 in werking treden (WON-1352). Het artikellid dat gemeenten verplicht een huisvestingsverordening vast te stellen, treedt op die datum nog niet in. Het tijdstip waarop aan de urgentieregeling moet zijn voldaan, wordt naar verwachting bepaald op 1 januari 2028. Dat is nog een verwachting, geen al vastgesteld koninklijk besluit.
 
-De memorie introduceert een verplichting voor elke gemeente om een huisvestingsverordening met een urgentieregeling vast te stellen (WON-1322). Dat is een gebod. Een bedrag of urental administratieve lasten van die regeling staat er niet in.
+De memorie introduceert een verplichting voor elke gemeente om een huisvestingsverordening met een urgentieregeling vast te stellen (WON-1322). Dat is een gebod. Een bedrag of urental administratieve lasten van die regeling staat er niet in. De contextrol blijft: de verplichting is er in de wet, het moment waarop elke gemeente haar moet hebben vastgesteld nog niet.
 
-Aedes schat uit een enquête onder meer dan 120 corporaties, doorgerekend naar de sector, dat in 2024 zo'n 1.300 huishoudens noodgedwongen hun huis uit moesten (WON-1327). De tekstlaag geeft geen volledige reeks exacte jaartotalen. Een reeks van uitstroom uit de opvang naar een zelfstandige woning is in de geopende bronnen niet gevonden.
+Aedes schat uit een enquête onder meer dan 120 corporaties, samen 50% van de corporatiewoningen, doorgerekend naar de sector, dat in 2024 zo'n 1.300 huishoudens noodgedwongen hun huis uit moesten, 100 meer dan het jaar ervoor (WON-1327). Een uitzetting is alleen mogelijk na een uitspraak van een rechter. De grafiek 2 op pagina 1 labelt tien sectorramingen van daadwerkelijke uitzettingen, 2015 tot en met 2024: 5.550, 4.800, 3.700, 3.000, 2.350, 1.700, 1.400, 1.200, 1.200 en 1.300. De hogere labels in dezelfde grafiek zijn vonnissen, geen uitzettingen. In 2024 daalden de vonnissen naar 4.400. Circa 30% van de vonnissen leidde tot een uitzetting: 1.300 op 4.400 is 30%. De voetnoot zegt dat niet elk jaar dezelfde corporaties meedoen, zodat bij de doorrekening naar de sector verschillen tussen jaren kunnen ontstaan. Dat voorbehoud is beoordeeld in paragraaf 4.6. Een reeks van uitstroom uit de opvang naar een zelfstandige woning is in de geopende bronnen niet gevonden. Uitzettingen door andere verhuurders dan corporaties staan niet in deze monitor.
 
 Het aandeel mensen onder 60% mediaan met een achterstand op huur of hypotheek was in Nederland in 2025 7,1% (WON-1328). Alle 27 EU-landen hebben in dat jaar een waarde. De Lissabon-zin over huisuitzettingen noemt dit percentage niet. Het is daarom geen subdoel (H11.25).
 
@@ -43,26 +43,29 @@ Methodiek v1.6 laat realistische schattingen toe met een ruime band en benoemde 
 Hoe de punten nu zijn opgelost:
 
 - Het gebod blijft context (`urgentieregeling`). Ernaast staat `administratieve-lasten-urgentie` met richting lager-beter volgens H11.14, zonder verzonnen bedrag (KL-WON-1304).
-- Twee subdoelen tellen mee, allebei met een EU-schaal en een bron die de richting draagt. Het zijn niet het aantal dakloze mensen en niet de zoektijd. Die twee blijven in het kader, met schaal null, omdat een schaal verzinnen de toets van ronde 3 niet oplost.
+- In die versie telden twee subdoelen mee, allebei met een EU-schaal en een bron die de richting draagt. Het waren niet het aantal dakloze mensen en niet de zoektijd. Die twee blijven in het kader, met schaal null, omdat een schaal verzinnen de toets van ronde 3 niet oplost. De herstelronde hieronder voegt de huisuitzettingen als derde meetellend subdoel toe.
 - De zoektijd is de WoON-grootheid: actieve zoektijd in maanden van huishoudens die in de afgelopen twee jaar naar een corporatiewoning zijn verhuisd. Waarde 28. Geen "definitie nog vast te stellen".
 - De richting van het aantal dakloze mensen is consensus, op de kamerbrief die het aantal tot nul noemt. Soort kabinet voor het politieke doel 0. Geen parlement, geen memorie.
+
+Herstelronde 1 van de nieuwe versie (2 november 2026) beoordeelt de tien Aedes-ramingen alsnog. De tekstlaag van grafiek 2 bevat de jaartotalen. Een register is niet vereist. De reeks krijgt een schaal. De voetnoot over wisselende deelnemers blijft een kennislacune over de omvang van dat effect, niet een eis om een register.
 
 ## 3. Subdoelen
 
 | Id | Rol | Telt mee | Waarde | Schaal |
 | --- | --- | --- | --- | --- |
 | dakloze-mensen | doel | nee | 33,0 duizend (2024, voorlopig) | null |
+| huisuitzettingen-corporaties | doel | ja | 1.300 huishoudens (2024) | NL, 10 jaar |
 | zware-woondeprivatie-laag | verdeling | ja | 5,4% (2023, vlag e) | EU, 26 landen |
 | zware-woondeprivatie-kinderen | doel | ja | 2,2% (2023, vlag e) | EU, 26 landen |
-| zoektijd-corporatie | doel | nee | 28 maanden (2024) | null |
+| zoektijd-corporatie | doel | nee | 28 maanden (2024); 27 in 2021 | null |
 | corporatievoorraad | context | nee | 27% (rapport 2026) | null |
 | urgentieregeling | context | nee | geen | null |
 | administratieve-lasten-urgentie | vrijheid | nee | geen | null |
 | maatschappelijke-kosten | kosten | nee, wel in de pakketkeuze | rekenmodel | null |
 
-H11.38: kosten en context tellen niet mee voor de grens van 2 tot 5. Er zijn twee meetellende subdoelen. Dat is het minimum.
+H11.38: kosten en context tellen niet mee voor de grens van 2 tot 5. Er zijn drie meetellende subdoelen. Dat ligt binnen 2 tot 5.
 
-H11.20. Zware woondeprivatie meet de toestand van een woning die er al is: alleen D1, niet D4 en niet D2. Het aantal dakloze mensen meet het ontbreken van een woning: D1 en D4. De zoektijd meet de zoektocht van wie een corporatiewoning heeft gevonden: D4. De voorraad is een middel en heeft geen uitkomstdoel. De vrijheid-indicator heeft D5. Kosten hebben D8 en D1, en sluiten neveneffecten niet uit.
+H11.20. Zware woondeprivatie meet de toestand van een woning die er al is: alleen D1, niet D4 en niet D2. Overbewoning hoort bij die definitie en raakt de meetlat van woningbouw-aanbod, maar het is niet hetzelfde kenmerk als het aantal nieuw gebouwde woningen. Het aantal dakloze mensen meet het ontbreken van een woning: D1 en D4. Huisuitzettingen meten het verlies van een corporatiewoning: D1 en D4, niet de last van wie blijft. De zoektijd meet de zoektocht van wie een corporatiewoning heeft gevonden: D4. De voorraad is een middel en heeft geen uitkomstdoel. De vrijheid-indicator heeft D5. Kosten hebben D8 en D1, en sluiten neveneffecten niet uit.
 
 H11.30 en H11.33. De twee deprivatie-indicatoren meten hetzelfde kenmerk van verschillende groepen. De overlap is 14,8% van de kleinste groep (paragraaf 4). Beide blijven meetellen.
 
@@ -126,32 +129,71 @@ Bevolking op 1 januari 2025: 18.044.027 (WON-1319). Som van de enkelvoudige leef
 
 Aandeel van de personen onder de 60%-grens dat jonger dan 18 is: (0,109 x 3.293.205) / (0,134 x 18.044.027) = 14,8%. De kleinste groep is de groep onder de inkomensgrens (13,4% tegen 18,3%). 14,8% is minder dan de helft.
 
-Aannames, benoemd: de januaribevolking is niet de SILC-populatie, en de deprivatie is van 2023 terwijl het armoederisico van 2025 is. Het gat tot 50% is groot. Beide subdoelen blijven meetellen. De hoofdagent zet 14,8% als overlapaanwijzing in het sjabloon (H11.33).
+Aannames, benoemd: de januaribevolking is niet de SILC-populatie, en de deprivatie is van 2023 terwijl het armoederisico van 2025 is. Bij het sjabloon verdient een SILC-populatie uit 2023 de voorkeur. Het gat tot 50% is groot. Beide subdoelen blijven meetellen. De hoofdagent zet 14,8% als overlapaanwijzing in het sjabloon (H11.33).
+
+Huisuitzettingen meten een ander kenmerk dan woondeprivatie: een verwijdering na een vonnis, niet een overbewoonde woning met een gebrek. Een kruistabel ontbreekt. 1.300 huishoudens tegenover een deprivatiepopulatie in de orde van 130.000 personen (5,4% van 13,4% van 18.044.027) laat zien dat de grotere groep niet voor de helft uit uitgezette huishoudens bestaat. Het aandeel van de 1.300 dat ook in de deprivatie of in de CBS-daklozentelling valt, is onbekend (KL-WON-1310). H11.30 maakt daarom geen van beide context.
 
 ### 4.5 Zoektijd, voorraad, kosten
 
-Zoektijd: een meting, 28 maanden. Geen trend. De Aw noteert dat het WoON om de vier jaar verschijnt (WON-1321).
+Zoektijd: 28 maanden in 2024 en 27 maanden in 2021. Twee metingen. Geen trend en geen schaal. De Aw noteert dat het WoON om de vier jaar verschijnt (WON-1321).
 
 Voorraad: context, geen trend. 27% is de huidige stand in de zin van de Aw, zonder aparte peildatum. Niet de dekkingsratio, die in hetzelfde rapport ook op 27% staat.
 
 Kosten: score 50 bij de kosten van het huidige beleid, 50 punten per 500 euro per huishouden per jaar, begrensd op 0 en 100 (H11.1). Noemer 8.474.674 particuliere huishoudens op 1 januari 2026 (WON-1326). De waarde vult het rekenmodel.
 
+### 4.6 Huisuitzettingen corporaties
+
+Definitie (WON-1327): een daadwerkelijke huisuitzetting, alleen mogelijk na een uitspraak van de rechter. De enquête onder meer dan 120 corporaties (50% van de corporatiewoningen) is doorgerekend naar de sector. Vonnissen zijn een andere reeks. In 2024: 4.400 vonnissen en 1.300 uitzettingen, circa 30%.
+
+Labels uitzettingen, grafiek 2, gekoppeld op jaarkolom. Het lagere label is de uitzetting.
+
+| Jaar | Uitzettingen |
+| --- | --- |
+| 2015 | 5.550 |
+| 2016 | 4.800 |
+| 2017 | 3.700 |
+| 2018 | 3.000 |
+| 2019 | 2.350 |
+| 2020 | 1.700 |
+| 2021 | 1.400 |
+| 2022 | 1.200 |
+| 2023 | 1.200 |
+| 2024 | 1.300 |
+
+De zin "100 meer dan het jaar ervoor" bevestigt 1.200 in 2023 en 1.300 in 2024. "Met 10% toe" rondt die stap af: 100 op 1.200 is 8%. De reeks gebruikt de labels, niet de afgeronde 10%.
+
+Tien metingen, dezelfde definitie in deze editie. H11.22 en H11.26: dat is een Nederlandse schaal. Het label in het JSON-veld blijft `nl-25jaar`. De tekst noemt 10 jaar, niet 25 (H11.16). Geen EU-27 van deze sectorschatting. Eerdere jaargangen zijn niet apart geopend. Deze editie noemt geen definitiewijziging.
+
+Percentielen, PERCENTILE.INC, n = 10. Gesorteerd: 1.200, 1.200, 1.300, 1.400, 1.700, 2.350, 3.000, 3.700, 4.800, 5.550. P10 = 1.200. P25 = 1.325. P75 = 3.525. P90 = 4.875. Nederland 1.300 ligt tussen P10 en P25.
+
+H11.36. Voetnoot 1: doordat niet elk jaar dezelfde corporaties meedoen, kunnen er verschillen ontstaan bij het doorberekenen naar sectorniveau. Dat voorbehoud is genoemd. Het telt niet als reeksbreuk. De monitor trekt de vergelijkbaarheid niet in, wijst geen breukjaar aan en vergelijkt de jaren zelf ("jarenlang daalde", "100 meer"). Een voorlopig cijfer of een mogelijke samenstellingsfout is iets anders dan een ingetrokken vergelijking. De omvang van het samenstellingseffect is onbekend (KL-WON-1310). Kleine stappen, zoals 1.200 naar 1.300, kunnen daardoor deels samenstelling zijn. De schaal beschrijft de gepubliceerde ramingen.
+
+OLS met het kalenderjaar als x. Helling -40.700 / 82,5 = -493,333 huishoudens per jaar. Laatste meting 1.300 in 2024. Onbegrensd: 1.300 + 6 x helling = -1.660 in 2030, en 1.300 + 11 x helling = -4.126,667 in 2035. Gemeten bereik: 1.200 tot 5.550. H11.23: het midden wordt begrensd op 1.200. H11.27: de band loopt van geen verandering (1.300) tot de verandering maal 1,5, binnen het fysieke bereik. Die onderkant valt onder 0 en wordt 0. Hoog is 1.300 in 2030 en in 2035. Laag is 0. Midden is 1.200. Plafond 2,4 miljoen huishoudens (WON-1321). Dat plafond bindt niet.
+
+Geen planbureauprognose. Geen politiek getalsdoel: Lissabon zegt uitzettingen voorkomen waar dat kan (WON-1307), niet dat het aantal nul is.
+
+De indicator dekt alleen corporaties. Een verschuiving naar een andere verhuurder, of een kleinere corporatievoorraad, kan het aantal laten dalen zonder dat minder mensen hun huis verliezen. Particuliere uitzettingen en uitstroom uit de opvang blijven ontbreken.
+
+Orde van grootte van de overlap met woondeprivatie, geen kruistabel: 0,054 x 0,134 x 18.044.027 = 130.567 personen. Dat gebruikt de deprivatie van 2023, het armoederisico van 2025 en de januaribevolking van 2025. 1.300 huishoudens is ongeveer 1% van die personen. De helft van de grotere groep wordt niet gehaald. Het aandeel van de kleinere groep dat ook gedepriveerd woont, is onbekend.
+
 ## 5. Groepen, vrijheid, bovenkant
 
 De groepsindeling en de extra indeling in `kader.json` zijn niet gewijzigd. Eigenaar-bewoner, huur met huurtoeslag, huur zonder huurtoeslag, institutioneel, dak-en-thuisloos en overig-particulier blijven de groepen. Dak-en-thuisloos is de groep van 18 tot 65 jaar. Kinderen en 65-plussers die dakloos zijn, zitten daar niet in (KL-WON-1311). Sociale huurders zijn geen eigen groep. Inwonende woningzoekenden zijn geen eigen groep. Dat melden, niet repareren in dit bestand.
 
-De urgentieregeling is een gebod (H11.14). De richting ervan is omstreden, dus context, zonder D5. De vrijheid-indicator meet de administratieve lasten bij een gelijke kans op een woning. Lager is beter. Er is geen euro of uur gevonden. Het subdoel telt niet mee.
+De urgentieregeling is een gebod (H11.14). De richting ervan is omstreden, dus context, zonder D5. De wet is grotendeels op 1 juli 2026 in werking getreden. De plicht om de verordening met urgentieregeling te hebben vastgesteld, hangt aan een later tijdstip, naar verwachting 1 januari 2028 (WON-1352). De vrijheid-indicator meet de administratieve lasten bij een gelijke kans op een woning. Lager is beter. Er is geen euro of uur gevonden. Het subdoel telt niet mee.
 
 De bovenkant (een zeer ruime of zeer zekere woonsituatie) heeft geen bron die de richting draagt (KL-WON-1308). Er is geen subdoel van gemaakt.
 
 ## 6. Wat volledig is en wat niet
 
-Volledig genoeg om te toetsen: de verkenning op primaire bronnen, twee meetellende subdoelen met percentielen en trend, het aantal dakloze mensen met politiek doel en een eerlijke schaal null, een gedefinieerde zoektijd zonder schaal, de voorraad als middel, de urgentieregeling als context, een vrijheid-indicator zonder verzonnen getal, het kostensubdoel, de kennislacunes, en per afkeurpunt van kaderversie 1 hoe het is opgelost.
+Volledig genoeg om te toetsen: de verkenning op primaire bronnen, drie meetellende subdoelen met percentielen en trend, het aantal dakloze mensen met politiek doel en een eerlijke schaal null, een gedefinieerde zoektijd zonder schaal, de tien huisuitzettingsramingen met schaal en genoemd voorbehoud, de voorraad als middel, de urgentieregeling als context, een vrijheid-indicator zonder verzonnen getal, het kostensubdoel, de kennislacunes, en per afkeurpunt van kaderversie 1 hoe het is opgelost.
 
 Niet volledig, en ook niet als volledig gepresenteerd:
 
-- Er is geen score van dakloosheid zelf. Drie voorlopige jaren en geen EU-reeks van dezelfde grootheid.
-- Er is geen score van de toegang tot sociale huur. De zoektijd dekt alleen wie al een corporatiewoning vond. Wachtlijsten, uitstroom uit de opvang en huisuitzettingen hebben geen reeks van tien vergelijkbare metingen.
-- De richting van de woondeprivatie noemt het Eurostat-percentage niet. De koppeling loopt via adequate huisvesting en de SDG-metadata. KL-WON-1312 legt dat bloot.
-- Of de Wet versterking regie na 1 juli 2026 in werking is getreden, is niet vastgesteld.
+- Een subthemascore meet zware woondeprivatie van mensen die al gehuisvest zijn, en daadwerkelijke uitzettingen door corporaties. Dakloosheid zelf, wachtende woningzoekenden en uitstroom uit de opvang krijgen geen kwantitatieve score. Dat is een databeperking (H11.21). Er wordt geen schaal voor die drie verzonnen.
+- Er is geen score van de toegang tot sociale huur. De zoektijd dekt alleen wie al een corporatiewoning vond: 27 maanden in 2021 en 28 maanden in 2024. Twee golven zijn geen schaal. De richtingbron gaat over dakloosheid en opvang, niet over deze zoektijd.
+- Huisuitzettingen dekken de corporatiesector. De voetnoot laat open hoeveel van de verschillen tussen jaren uit wisselende deelnemers komt. Andere verhuurders en de uitstroom uit de opvang ontbreken (KL-WON-1310). Er is geen registereis.
+- De richting van de woondeprivatie noemt het Eurostat-percentage niet. De koppeling loopt via adequate huisvesting en de SDG-metadata. KL-WON-1312 legt dat bloot. Overbewoning in die indicator is een ander kenmerk dan het aanbod van nieuwbouw.
+- De overlap van de twee deprivatie-indicatoren gebruikt andere populaties en jaren. Een SILC-populatie van 2023 zou nauwkeuriger zijn. De afstand tot 50% blijft groot.
+- De wet is grotendeels op 1 juli 2026 in werking getreden. De plicht voor elke gemeente om de urgentieregeling te hebben vastgesteld, staat op een later tijdstip, naar verwachting 1 januari 2028.
 - 2025 van de daklozentelling stond op de peildatum niet in StatLine, tegen de aankondiging in de tabeltoelichting in.

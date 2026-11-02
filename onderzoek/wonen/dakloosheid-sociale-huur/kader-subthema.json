@@ -1,7 +1,7 @@
 {
   "id": "dakloosheid-sociale-huur",
   "naam": "Dakloosheid en sociale huur",
-  "status": "afgekeurd",
+  "status": "concept",
   "subdoelen": [
     {
       "id": "dakloze-mensen",
@@ -83,6 +83,80 @@
       "toelichting": "Telt niet mee: schaal null (H11.22, H11.26). H11.20: het aantal meet het ontbreken van een woning (D4) en bestaanszekerheid (D1), niet de gezondheid (D2). H11.21: dit is de groep die buiten een woning staat. De schatting dekt niet iedereen die dakloos is (KL-WON-1301). Geen EU-schaal van dezelfde grootheid."
     },
     {
+      "id": "huisuitzettingen-corporaties",
+      "rol": "doel",
+      "omschrijving": "Zo weinig mogelijk huishoudens worden door een woningcorporatie daadwerkelijk uit hun huis gezet",
+      "indicator": "Aantal huishoudens dat na een rechterlijke uitspraak daadwerkelijk door een woningcorporatie uit de woning is gezet, sectorschatting uit de Aedes-enquête",
+      "eenheid": "huishoudens per jaar",
+      "bereik": { "min": 0, "max": 2400000 },
+      "richting": "lager-beter",
+      "richtingOnderbouwing": {
+        "soort": "consensus",
+        "bron": {
+          "id": "WON-1307",
+          "citaat": "evictions should be prevented whenever possible",
+          "vindplaats": "Lisbon Declaration, 21 juni 2021. De zin gaat over huisuitzetting. Zij noemt het Aedes-aantal niet. Geen wet (H11.25)."
+        },
+        "toelichting": "Lager-beter volgt uit de oproep huisuitzettingen te voorkomen waar dat kan. Dat is geen doel van nul: de monitor schrijft dat een uitzetting soms onvermijdelijk is. Geen politiek getalsdoel."
+      },
+      "huidig": {
+        "waarde": 1300,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1327",
+          "citaat": "In 2024 werden zo'n 1.300 huishoudens noodgedwongen uit hun huis gezet, 100 meer dan het jaar ervoor.",
+          "vindplaats": "Aedes corporatiemonitor 2025, pagina 1. Het grafieklabel van 2024 is 1.300. De 100 meer bevestigt 1.200 in 2023. De zin 'met 10% toe' rondt die stap af: 100 op 1.200 is 8%."
+        }
+      },
+      "schaal": {
+        "p10": 1200,
+        "p90": 4875,
+        "basis": "nl-25jaar",
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1327",
+          "citaat": "5.550 5.200 4.800 4.400 4.800 4.400 5.000 3.700 3.000 2.350 1.700 1.400 1.300 1.200 1.200",
+          "vindplaats": "Grafiek 2, pagina 1, tekstlaag na samenvoegen van witruimte. 5.000 is de as, geen jaar. Per jaarkolom is het lagere label de uitzetting en het hogere het vonnis. Uitzettingen 2015-2024: 5.550, 4.800, 3.700, 3.000, 2.350, 1.700, 1.400, 1.200, 1.200, 1.300. Schaal over 10 jaar, niet over 25. P10 1.200, P25 1.325, P75 3.525, P90 4.875. Alleen Nederlandse vergelijking."
+        }
+      },
+      "schaalAlternatief": { "p25": 1325, "p75": 3525 },
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": { "waarde": 1200, "laag": 0, "hoog": 1300 },
+        "2035": { "waarde": 1200, "laag": 0, "hoog": 1300 },
+        "methode": "standaardtrend",
+        "bron": {
+          "id": "WON-1327",
+          "citaat": "Jarenlang daalde zowel het aantal vonnissen als daadwerkelijke huisuitzettingen.",
+          "vindplaats": "Pagina 5. OLS over de tien uitzettingslabels 2015-2024: helling -40700/82,5 = -493,333 huishoudens per jaar. Onbegrensd -1.660 in 2030 en -4.126,667 in 2035. Gemeten bereik 1.200 tot 5.550. Midden begrensd op 1.200 (H11.23). Band van geen verandering (1.300) tot trend maal 1,5, vloer 0 (H11.27)."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1327",
+            "citaat": "Een uitzetting is alleen mogelijk na een uitspraak van een rechter.",
+            "vindplaats": "Pagina 1. Definitie van de reeks: daadwerkelijke uitzetting, niet het vonnis. In 2024 leidde circa 30% van de vonnissen tot een uitzetting; de vonnissen daalden naar 4.400."
+          },
+          {
+            "id": "WON-1327",
+            "citaat": "Doordat niet elk jaar dezelfde corporaties deelnemen aan de enquête, kunnen er verschillen ontstaan bij het doorberekenen naar sectorniveau in de verschillende jaren.",
+            "vindplaats": "Voetnoot 1, pagina 1. H11.36: genoemd, niet als reeksbreuk. De monitor trekt de vergelijkbaarheid niet in en vergelijkt de jaren zelf. De omvang van het samenstellingseffect is onbekend (KL-WON-1310)."
+          },
+          {
+            "id": "WON-1327",
+            "citaat": "De resultaten van de enquête zijn vervolgens doorberekend voor de hele corporatiesector.",
+            "vindplaats": "Pagina 1. Meer dan 120 corporaties, samen 50% van de corporatiewoningen. Schatting, geen register."
+          },
+          {
+            "id": "WON-1321",
+            "citaat": "Corporaties huisvesten 2,4 miljoen huishoudens.",
+            "vindplaats": "Staat van de corporatiesector 2026. Plafond van het bereik is 2,4 miljoen. De band 0 tot 1.300 blijft daarbinnen."
+          }
+        ]
+      },
+      "uitkomstdoelen": ["D1", "D4"],
+      "toelichting": "Telt mee. Tien metingen, 2015-2024, dezelfde definitie (H11.22, H11.26). Het label nl-25jaar noemt in de tekst 10 jaar (H11.16). Geen EU-27 van deze sectorschatting. H11.20: D1 en D4, want het meet het verlies van de woning, niet de last van wie blijft en niet de gezondheid. H11.30: ander kenmerk dan zware woondeprivatie. Alleen corporaties. Een verschuiving naar een andere verhuurder of een kleinere voorraad kan het aantal laten dalen zonder dat minder mensen hun huis verliezen. Vonnissen zijn geen indicator. De voetnoot over wisselende deelnemers staat in KL-WON-1310."
+    },
+    {
       "id": "zware-woondeprivatie-laag",
       "rol": "verdeling",
       "omschrijving": "Mensen met een laag inkomen wonen niet in een ernstig ontoereikende woning",
@@ -144,7 +218,7 @@
         }
       },
       "uitkomstdoelen": ["D1"],
-      "toelichting": "Telt mee. H11.20: alleen D1. De indicator meet de toestand van een woning die er al is, niet de toegang (D4) en niet de gezondheid (D2). Het is niet het aantal dakloze mensen. H11.22: de schaal is de EU-doorsnede 2023, niet een Nederlandse reeks van 10 jaar. H11.16: vijf metingen na de breuk van 2016, dus standaardtrend, midden begrensd op het gemeten maximum. H11.27: band van geen verandering (5,4) tot trend maal 1,5 (8,3 en 10,3). H11.33: overlap met de kinderindicator is 14,8% van de kleinste groep (KL-WON-1307). 2021 en 2022 zijn niet gepubliceerd (WON-1309)."
+      "toelichting": "Telt mee. H11.20: alleen D1. De indicator meet de toestand van een woning die er al is, niet de toegang (D4) en niet de gezondheid (D2). Het is niet het aantal dakloze mensen. Overbewoning is een voorwaarde en raakt daarmee de meetlat van woningbouw-aanbod. Het blijft een ander kenmerk: de staat van een bestaande woning, niet het aantal nieuw gebouwde woningen. H11.22: de schaal is de EU-doorsnede 2023, niet een Nederlandse reeks van 10 jaar. H11.16: vijf metingen na de breuk van 2016, dus standaardtrend, midden begrensd op het gemeten maximum. H11.27: band van geen verandering (5,4) tot trend maal 1,5 (8,3 en 10,3). H11.33: overlap met de kinderindicator is 14,8% van de kleinste groep (KL-WON-1307). 2021 en 2022 zijn niet gepubliceerd (WON-1309)."
     },
     {
       "id": "zware-woondeprivatie-kinderen",
@@ -225,7 +299,7 @@
             "vindplaats": "Lisbon Declaration. Dit gaat over verblijf in opvang, niet over de WoON-zoektijd van mensen die al verhuisd zijn."
           }
         ],
-        "toelichting": "Lager-beter voor een zoektijd tot een woning volgt uit het principe dat een thuis de voorkeur heeft boven opvang. Geen wet noemt deze WoON-grootheid. De indicator telt niet mee, omdat de schaal null is."
+        "toelichting": "Lager-beter voor een zoektijd tot een woning volgt uit het principe dat een thuis de voorkeur heeft boven opvang. De bronnen gaan over dakloosheid voorkomen en over verblijf in opvang, niet over de WoON-zoektijd van geslaagde verhuizers. Dat is indirect. Geen wet noemt deze WoON-grootheid. De indicator telt niet mee, omdat de schaal null is. Voor een meetellende versie is een bron nodig die lager-beter zegt over deze zoektijd zelf (KL-WON-1302)."
       },
       "huidig": {
         "waarde": 28,
@@ -243,11 +317,15 @@
         "2030": null,
         "2035": null,
         "methode": "standaardtrend",
-        "bron": null,
-        "toelichting": "Een meting. Het WoON verschijnt om de vier jaar. Geen tien meetjaren en geen EU-27 van dezelfde grootheid (H11.22, H11.26)."
+        "bron": {
+          "id": "WON-1351",
+          "citaat": "gemiddeld 27 maanden actief op zoek naar hun huidige woning.",
+          "vindplaats": "Kernpublicatie WoON 2021, hoofdstuk 4. De zin ervoor noemt huurders die de afgelopen twee jaar naar een corporatiewoning verhuisden. pdftotext zet de linkerkolom op de regel erboven. Zelfde grootheid als WoON 2024."
+        },
+        "toelichting": "Twee metingen: 27 maanden in 2021 (WON-1351) en 28 maanden in 2024 (WON-1323). Twee golven zijn geen tien meetjaren en geen zes metingen over minstens 15 jaar (H11.22, H11.26). Geen EU-27 van dezelfde grootheid. Geen trend op twee punten. 2030 en 2035 blijven leeg."
       },
       "uitkomstdoelen": ["D4"],
-      "toelichting": "Telt niet mee. Dit is de toegangsmeting die bij betaalbaarheid van de huur ontbrak: tijd tot een corporatiewoning, niet de woonlast van wie er al woont. H11.20: D4, want het meet de zoektocht, niet de last van een zittende huurder. De meting dekt alleen geslaagde verhuizers (KL-WON-1302). De kop boven de figuur noemt 29 maanden; de zin en de tabelregel Totaal noemen 28. De waarde is 28."
+      "toelichting": "Telt niet mee. Dit is de toegangsmeting die bij betaalbaarheid van de huur ontbrak: tijd tot een corporatiewoning, niet de woonlast van wie er al woont. H11.20: D4, want het meet de zoektocht, niet de last van een zittende huurder. De meting dekt alleen geslaagde verhuizers (KL-WON-1302). De kop boven de figuur van 2024 noemt 29 maanden; de zin en de tabelregel Totaal noemen 28. De waarde is 28. WoON 2021 geeft 27 maanden voor dezelfde grootheid. Twee golven geven nog geen schaal."
     },
     {
       "id": "corporatievoorraad",
@@ -324,15 +402,30 @@
             "id": "WON-1321",
             "citaat": "Alle gemeenten moeten een huisvestingsverordening opstellen, inclusief een urgentieregeling",
             "vindplaats": "Zelfde rapport. De Aw schrijft dit als iets dat de wet moet gaan doen."
+          },
+          {
+            "id": "WON-1352",
+            "citaat": "Dit inwerkingtredingsbesluit regelt dat de Wet versterking regie volkshuisvesting (hierna: de wet) grotendeels op 1 juli 2026 in werking treedt.",
+            "vindplaats": "Stb. 2026, 157, nota van toelichting, 24 juni 2026."
+          },
+          {
+            "id": "WON-1352",
+            "citaat": "Artikel II, onderdeel B, tweede lid, van de wet treedt nog niet in werking omdat dit samenhangt met de verplichting tot het vaststellen van een urgentieregeling als onderdeel van de huisvestingsverordening.",
+            "vindplaats": "Stb. 2026, 157. Dit lid verplicht het vaststellen van de verordening. Het treedt op 1 juli 2026 nog niet in."
+          },
+          {
+            "id": "WON-1352",
+            "citaat": "Dit tijdstip wordt voor deze verplichtingen naar verwachting bepaald op 1 januari 2028.",
+            "vindplaats": "Stb. 2026, 157. Verwachting, geen al vastgesteld koninklijk besluit voor die datum."
           }
         ],
-        "toelichting": "H11.14: een gebod heeft geen breed gedragen richting op de regeling zelf. Meer of minder urgentie is politiek omstreden. Daarom context, zonder D5. De vrijheid zit in administratieve-lasten-urgentie."
+        "toelichting": "H11.14: een gebod heeft geen breed gedragen richting op de regeling zelf. Meer of minder urgentie is politiek omstreden. Daarom context, zonder D5. De vrijheid zit in administratieve-lasten-urgentie. Stb. 2026, 157 laat de wet grotendeels op 1 juli 2026 in werking treden. Het artikellid dat gemeenten verplicht een huisvestingsverordening vast te stellen, treedt dan nog niet in werking. Het tijdstip voor de urgentieregeling wordt naar verwachting 1 januari 2028 (WON-1352)."
       },
       "huidig": {
         "waarde": null,
         "jaar": null,
         "bron": null,
-        "toelichting": "Geen percentage gemeenten met een werkende regeling in de geopende bronnen. De memorie beschrijft de verplichting. Op 29 januari 2026 was de wet nog niet in werking."
+        "toelichting": "Geen percentage gemeenten met een werkende regeling. De memorie beschrijft de verplichting. Op 29 januari 2026 verwachtte de Aw inwerkingtreding op 1 juli 2026. Die datum klopt voor het grootste deel van de wet (WON-1352). De verplichting om een huisvestingsverordening met urgentieregeling vast te stellen moet op een later, nog bij koninklijk besluit te bepalen tijdstip zijn ingevuld, naar verwachting 1 januari 2028."
       },
       "schaal": null,
       "schaalAlternatief": null,
@@ -462,7 +555,7 @@
     },
     {
       "id": "KL-WON-1302",
-      "omschrijving": "De zoektijd tot een corporatiewoning telt niet mee. WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar al verhuisd zijn: 28 maanden naar een corporatiewoning. Wie nog zoekt, zit er niet in. De kop van de figuur noemt 29 maanden; de zin en de tabel noemen 28. Het WoON verschijnt om de vier jaar, dus geen tien meetjaren. RIGO schrijft dat een landelijk cijfer voor de gemiddelde inschrijftijd of zoekduur onderzoeksmatig onmogelijk is, omdat de verdeelsystemen niet vergelijkbaar zijn. Dat is een andere grootheid dan de WoON-zoektijd van geslaagde verhuizers. Er is geen EU-27 van de WoON-grootheid. H11.21: de meetellende subdoelen meten mensen die al een woning hebben. Dit toegangssubdoel bestaat, maar telt niet mee (H11.6).",
+      "omschrijving": "De zoektijd tot een corporatiewoning telt niet mee. WoON 2024 meet de actieve zoektijd van huishoudens die in de afgelopen twee jaar al verhuisd zijn: 28 maanden naar een corporatiewoning. WoON 2021 noemt voor dezelfde grootheid 27 maanden. Twee golven zijn nog geen schaal (H11.22, H11.26). Wie nog zoekt, zit er niet in. De kop van de figuur van 2024 noemt 29 maanden; de zin en de tabel noemen 28. Het WoON verschijnt om de vier jaar. RIGO schrijft dat een landelijk cijfer voor de gemiddelde inschrijftijd of zoekduur onderzoeksmatig onmogelijk is, omdat de verdeelsystemen niet vergelijkbaar zijn. Dat is een andere grootheid dan de WoON-zoektijd van geslaagde verhuizers. Er is geen EU-27 van de WoON-grootheid. De richtingbronnen gaan over dakloosheid voorkomen en verblijf in opvang, niet over deze zoektijd. Omdat het subdoel niet meetelt, zet dat geen score. Voor een meetellende versie verdient een bron over deze zoektijd de voorkeur. H11.21: naast de woondeprivatie van mensen die al een woning hebben blijft deze toegang zichtbaar, zonder schaal (H11.6).",
       "benodigdeData": "Een reeks van minstens tien metingen van dezelfde actieve zoektijd, inclusief mensen die nog zoeken, of een EU-27 van die grootheid. Een landelijke inschrijftijd is volgens RIGO geen vervanging.",
       "bronnen": [
         {
@@ -484,6 +577,11 @@
           "id": "WON-1324",
           "citaat": "Het is onderzoeksmatig onjuist en daarmee onmogelijk om één landelijk cijfer te berekenen dat bijvoorbeeld de gemiddelde inschrijftijd of zoekduur uitdrukt.",
           "vindplaats": "RIGO, 26 mei 2025, methode woonruimteverdeling"
+        },
+        {
+          "id": "WON-1351",
+          "citaat": "gemiddeld 27 maanden actief op zoek naar hun huidige woning.",
+          "vindplaats": "Kernpublicatie WoON 2021, hoofdstuk 4. Zelfde grootheid als de 28 maanden van WoON 2024. Twee metingen, geen schaal."
         }
       ]
     },
@@ -533,7 +631,7 @@
     },
     {
       "id": "KL-WON-1307",
-      "omschrijving": "Zware woondeprivatie van mensen onder 60% mediaan en van personen onder 18 overlappen gedeeltelijk. Op 1 januari 2025 telde Nederland 18.044.027 inwoners. De som van de leeftijden 0 tot en met 17 is 3.293.205 (18,3%). Het armoederisico 2025 is 13,4% totaal en 10,9% onder 18. Daaruit is 14,8% van de personen onder de 60%-grens jonger dan 18. Dat is minder dan de helft van de kleinste groep, dus beide subdoelen blijven meetellen (H11.33). De leeftijdssom is de bevolking op 1 januari, niet de SILC-populatie. De deprivatie is van 2023 en het armoederisico van 2025. Het verschil met 50% is groot genoeg om de conclusie te houden.",
+      "omschrijving": "Zware woondeprivatie van mensen onder 60% mediaan en van personen onder 18 overlappen gedeeltelijk. Op 1 januari 2025 telde Nederland 18.044.027 inwoners. De som van de leeftijden 0 tot en met 17 is 3.293.205 (18,3%). Het armoederisico 2025 is 13,4% totaal en 10,9% onder 18. Daaruit is 14,8% van de personen onder de 60%-grens jonger dan 18. Dat is minder dan de helft van de kleinste groep, dus beide subdoelen blijven meetellen (H11.33). De leeftijdssom is de bevolking op 1 januari, niet de SILC-populatie. De deprivatie is van 2023 en het armoederisico van 2025. Bij het latere sjabloon verdient een SILC-populatie uit 2023 de voorkeur. Het verschil met 50% is groot genoeg om de conclusie te houden.",
       "benodigdeData": "Een door Eurostat gepubliceerde kruising van leeftijd en armoederisico in personen, op de SILC-populatie van hetzelfde jaar als de deprivatie, als de overlap bij het scoren exact moet zijn.",
       "bronnen": [
         {
@@ -582,18 +680,28 @@
     },
     {
       "id": "KL-WON-1310",
-      "omschrijving": "Huisuitzettingen en uitstroom uit de opvang naar een zelfstandige woning hebben geen schaal. Aedes publiceert een enquête onder meer dan 120 corporaties, doorgerekend naar de sector, en schrijft dat in 2024 zo'n 1.300 huishoudens noodgedwongen hun huis uit moesten. De grafiek loopt van 2015 tot 2024, maar de tekstlaag geeft geen volledige reeks van exacte jaartotalen. In de kamerbrief, het CBS-nieuws, de Aw, WoON en RIGO is geen reeks van tien vergelijkbare metingen van uitstroom uit de opvang naar een woning gevonden. Uitstroom uit een instelling is bij het CBS geen onderdeel van de daklozenschatting.",
-      "benodigdeData": "Een registerreeks van minstens tien jaren huisuitzettingen met dezelfde definitie, en een reeks van uitstroom uit de opvang naar een zelfstandige woning.",
+      "omschrijving": "De tien Aedes-sectorramingen van daadwerkelijke huisuitzettingen, 2015-2024, zijn de schaal van huisuitzettingen-corporaties. Het zijn schattingen uit een enquête, geen register. Een register is niet vereist (H11.22, H11.26). De voetnoot zegt dat wisselende enquêtedeelnemers verschillen kunnen veroorzaken bij de doorrekening naar de sector. H11.36: dat voorbehoud is genoemd en niet als reeksbreuk gebruikt. De monitor trekt de vergelijkbaarheid niet in, noemt geen breukjaar en vergelijkt de jaren zelf (100 meer dan het jaar ervoor, jarenlange daling). De omvang van het samenstellingseffect is onbekend. Een stap van 1.200 naar 1.300 kan daardoor deels samenstelling zijn. De schaal beschrijft de gepubliceerde ramingen. Eerdere jaargangen van de monitor zijn in deze ronde niet apart geopend. Deze editie noemt geen definitiewijziging. Wat ontbreekt: uitzettingen door andere verhuurders dan corporaties, en een reeks van uitstroom uit de opvang naar een zelfstandige woning. Een daling bij alleen corporaties kan ook een verschuiving naar een andere verhuurder zijn. Het aandeel van de 1.300 huishoudens dat ook in de deprivatiepopulatie of in de CBS-daklozentelling valt, is niet gekruist. Het kenmerk verschilt van woondeprivatie (H11.30). Uitstroom uit een instelling valt buiten de CBS-daklozenschatting.",
+      "benodigdeData": "De omvang van het verschil dat ontstaat doordat niet elk jaar dezelfde corporaties meedoen. Een reeks van daadwerkelijke huisuitzettingen buiten de corporatiesector, met dezelfde definitie, als de indicator alle verhuurders moet dekken. Een reeks van uitstroom uit de opvang naar een zelfstandige woning. Geen registereis voor de corporatiereeks die er al is.",
       "bronnen": [
         {
           "id": "WON-1327",
           "citaat": "In 2024 werden zo'n 1.300 huishoudens noodgedwongen uit hun huis gezet, 100 meer dan het jaar ervoor.",
-          "vindplaats": "Aedes corporatiemonitor 2025. Schatting uit een enquête, geen registercijfer."
+          "vindplaats": "Aedes corporatiemonitor 2025, pagina 1. Grafieklabel 2024 is 1.300. Geen register."
+        },
+        {
+          "id": "WON-1327",
+          "citaat": "Doordat niet elk jaar dezelfde corporaties deelnemen aan de enquête, kunnen er verschillen ontstaan bij het doorberekenen naar sectorniveau in de verschillende jaren.",
+          "vindplaats": "Voetnoot 1. H11.36: voorbehoud genoemd, vergelijkbaarheid niet ingetrokken."
         },
         {
           "id": "WON-1327",
           "citaat": "De resultaten van de enquête zijn vervolgens doorberekend voor de hele corporatiesector.",
-          "vindplaats": "Aedes, inleiding. Meer dan 120 corporaties, samen 50% van de corporatiewoningen."
+          "vindplaats": "Pagina 1. Meer dan 120 corporaties, samen 50% van de corporatiewoningen."
+        },
+        {
+          "id": "WON-1305",
+          "citaat": "Het CBS-onderzoek richt zich niet op mensen die uitstromen uit een instelling (categorie 4) en mensen die te maken krijgen met dreigende huisuitzetting.",
+          "vindplaats": "CBS-methodepagina. Uitstroom en dreigende uitzetting vallen buiten de daklozenschatting."
         }
       ]
     },

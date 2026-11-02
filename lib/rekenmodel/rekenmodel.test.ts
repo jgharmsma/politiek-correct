@@ -169,6 +169,19 @@ test("harde regels: strijdig recht, conflicten en sterke achteruitgang van kwets
   assert.ok(r.voorstel.maatregelIds.includes("b"));
 });
 
+test("een conflict binnen het huidige beleid blokkeert geen alternatief (H6.2 regel 4)", () => {
+  const d = dossier(
+    [
+      { id: "h1", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "h2", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "nieuw", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("h1", 30, { conflicteertMet: ["h2"] }), maatregel("h2", 30), maatregel("nieuw", 20)]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual([...r.voorstel.maatregelIds].sort(), ["h1", "h2", "nieuw"]);
+});
+
 test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstellen", () => {
   const d = dossier(
     [

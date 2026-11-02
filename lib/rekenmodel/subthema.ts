@@ -331,7 +331,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     if (nieuwStrijdig) return `strijdig met hoger recht: ${nieuwStrijdig}`;
     for (let a = 0; a < set.length; a++)
       for (let b = a + 1; b < set.length; b++)
-        if (conflicten.has(sleutel(set[a], set[b]))) return `conflict: ${set[a]} en ${set[b]}`;
+        // H6.2 regel 4: een conflict tussen twee maatregelen die al allebei huidig beleid zijn, is een gegeven; het voorstel mag geen nieuw conflict toevoegen.
+        if (conflicten.has(sleutel(set[a], set[b])) && !(huidig.has(set[a]) && huidig.has(set[b]))) return `conflict: ${set[a]} en ${set[b]}`;
     const kwetsbaar = groepsVerschil(set, beschermd).find((g) => g.netto <= -2 && beschermd.find((x) => x.id === g.groep)?.kwetsbaar);
     if (kwetsbaar) return `kwetsbare groep ${kwetsbaar.groep} gaat er sterk op achteruit`;
     // Methodiek H11.13: de laagste inkomensgroep geldt altijd als kwetsbaar.

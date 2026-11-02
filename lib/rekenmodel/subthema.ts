@@ -465,12 +465,15 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   // Bewijskwaliteit: aandeel direct gemeten of afgeleide effecten bij de maatregelen die het voorstel verandert.
   const veranderd = new Set([...beste.filter((id) => !huidig.has(id)), ...huidigLijst.filter((id) => !beste.includes(id))]);
   const bekeken = veranderd.size ? veranderd : new Set(ids);
+  const meetellend = new Set(subdoelen.map((sd) => sd.id));
   let gekwantificeerd = 0;
   let effectenTotaal = 0;
   for (const r of runs)
     for (const m of r.maatregelen)
       if (bekeken.has(m.id))
         for (const e of m.effecten) {
+          // Alleen effecten op meetellende subdoelen (geen kostenrij of context) bepalen het bewijslabel (v1.10).
+          if (!meetellend.has(e.subdoel)) continue;
           effectenTotaal++;
           if (telAlsBewijs(e)) gekwantificeerd++;
         }

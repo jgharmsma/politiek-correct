@@ -267,6 +267,19 @@ test("een afgeleid effect zonder variabele met bron telt niet als bewijs (v1.10)
   assert.equal(telAlsBewijs({ ...metBron, aanname: true } as never), false);
 });
 
+test("een effect op het kostensubdoel telt niet mee voor het bewijslabel (v1.10)", () => {
+  const kostenrij = { subdoel: "kosten", soort: "afgeleid" as const, afleiding: { variabelen: { k: { waarde: 5, laag: 5, hoog: 5, bron: { id: "X-001" } } }, formule2030: "k", formule2035: "k" } };
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0, { effecten: [] }), maatregel("b", 10, { effecten: [{ subdoel: "aanbod", soort: "indicatief", klasse: "middel", richting: "positief" }, kostenrij as never] })]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.equal(r.bewijs.aandeelGekwantificeerd, 0);
+});
+
 test("een vangnet in het pakket kan sterke achteruitgang van kwetsbaren herstellen", () => {
   const d = dossier(
     [

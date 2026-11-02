@@ -1,6 +1,6 @@
 # Verduurzaming woningvoorraad (kader, concept)
 
-Peildatum: 2026-10-31. Herstelronde 1: 2026-11-02. Status: concept. Dit bestand hoort bij `kader-subthema.json` en `bronnen-kader.json` (WON-1201 tot en met WON-1221, plus WON-1251). `onderzoek/wonen/kader.json` en `onderzoek/klimaat-energie` zijn niet gewijzigd.
+Peildatum: 2026-10-31. Herstelronde 2: 2026-11-02. Status: concept. Dit bestand hoort bij `kader-subthema.json` en `bronnen-kader.json` (WON-1201 tot en met WON-1221, plus WON-1251). `onderzoek/wonen/kader.json` en `onderzoek/klimaat-energie` zijn niet gewijzigd.
 
 Methode: `docs/methodiek.md` v1.6, hoofdstuk 4 en hoofdstuk 11 punten 1 tot en met 46. Formaat: `onderzoek/README.md`.
 
@@ -8,7 +8,7 @@ Methode: `docs/methodiek.md` v1.6, hoofdstuk 4 en hoofdstuk 11 punten 1 tot en m
 
 De kern is of de bestaande woningvoorraad snel genoeg zuiniger wordt. Daaromheen staan vier discussies: de energieprestatie van woningen (labels, isolatie), de norm voor huurwoningen, de energiearmoede, en het tempo tegenover het klimaatdoel voor de gebouwde omgeving. Subsidies (ISDE, SVOH, SVVE, lokale isolatie) zijn het middel. De uitkomst is lagere directe uitstoot en een woning die mensen met een laag inkomen warm kunnen houden.
 
-**Uitstoot.** De klimaatsector gebouwde omgeving is huishoudens plus diensten (WON-1212, WON-1215). In 2025 is de uitstoot 16,3 megaton CO2-equivalent, voorlopig en niet voor het weer gecorrigeerd (WON-1213, WON-1215). Ongeveer 70 procent van het aardgas in die sector gaat naar huishoudens. De CO2 komt nagenoeg volledig uit aardgas. Stroom en stadswarmte tellen bij de sector waar ze worden opgewekt, niet hier.
+**Uitstoot.** De klimaatsector gebouwde omgeving is huishoudens plus diensten (WON-1212, WON-1215). In 2025 is de uitstoot 16,3 megaton CO2-equivalent, voorlopig en niet voor het weer gecorrigeerd (WON-1213, WON-1215). Ongeveer 70 procent van het aardgas in die sector gaat naar huishoudens. De CO2 komt nagenoeg volledig uit aardgas. Stroom en stadswarmte staan in de registratie bij de sector waar ze worden opgewekt, niet in deze huishoudreeks (WON-1215). Het productiedeel van een woningmaatregel telt in de pakketafweging mee via de klimaatcheck.
 
 Het deel particulier huishouden (SBI T) is 11,8 megaton in 2025, eveneens voorlopig (WON-1208, WON-1211). Dat is de woningkant. 11,8 van 16,3 is 72 procent.
 
@@ -24,19 +24,19 @@ Voorgenomen beleid: huurwoningen met label E, F of G uiterlijk 1 januari 2029 na
 
 **Energiearmoede.** Onder mensen met een inkomen onder 60 procent van de mediaan kan 21,3 procent de woning in 2025 niet voldoende warm houden (WON-1201). Dat percentage is die inkomenspopulatie, niet alle energiearmoede. In 2016 was dat 7,9 procent, met een reeksbreukvlag, en in 2023 21,6 procent (WON-1203, WON-1204). De Energiewet neemt als uitgangspunt dat energiearmoede wordt tegengegaan en spreekt van terugdringen (WON-1206). De wet noemt deze Eurostat-vraag niet. De EPAH-leaflet van de Commissie noemt de indicator een zelfbeoordeling van de energiearmoedesituatie (WON-1207). Dezelfde leaflet noemt de grenzen: de warmtebehoefte is subjectief en verschilt tussen landen, regio's en huishoudens, de indicator geeft geen oorzaken, en de ja-nee-uitkomst meet geen intensiteit of frequentie.
 
-**Afbakening Klimaat en energie.** De betalingsachterstand op de energierekening is het subthema energierekening in dat thema. Die indicator komt hier niet terug. Wat hier meetelt is de directe uitstoot van huishoudens en het warm kunnen houden van de woning. De nationale broeikasgasindex van `co2-reductie` bevat die directe tonnen wel. De boekingsregel hieronder houdt ze uit een tweede score. Stroom voor een warmtepomp en warmte uit een warmtenet zitten niet in de huishoudreeks (WON-1215, KL-WON-1213).
+**Afbakening Klimaat en energie.** De betalingsachterstand op de energierekening is het subthema energierekening in dat thema. Die indicator komt hier niet terug. Wat hier meetelt is de directe uitstoot van huishoudens en het warm kunnen houden van de woning. De nationale broeikasgasindex van `co2-reductie` bevat die directe tonnen wel. De boekingsregel hieronder houdt ze uit een tweede score. Stroom voor een warmtepomp en warmte uit een warmtenet zitten niet in de huishoudreeks (WON-1215). Dat productiedeel telt in de pakketafweging wel mee, via de klimaatcheck, en wordt elders niet opnieuw beoordeeld (KL-WON-1213).
 
-### Toerekenregel (bindend, over te nemen door de hoofdagent)
+### Toerekenregel (bindend voor scoring)
 
 Het veld `toerekenregel` in `kader-subthema.json` is leidend. Kort:
 
 1. Het effect van een woningmaatregel op de directe huishouduitstoot, in megaton, gaat alleen naar `uitstoot-huishoudens` in Wonen. Dat is het effect tegen dezelfde situatie zonder de maatregel (methodiek 5.3).
 2. Dezelfde tonnen krijgen geen effect op `broeikasgas-index` in Klimaat en energie. Overlapfactor 1 op dat gemeenschappelijke deel (H11.45), zodat het netto eenmaal telt. Maatregelen die dat directe effect overbodig maken, zijn een conflict.
-3. Een warmtepomp of een aansluiting op stadswarmte verlaagt de directe reeks ook als uitstoot verschuift. Die daling blijft op `uitstoot-huishoudens`. De uitstoot van elektriciteitsproductie en van warmteproductie voor stadsverwarming boekt alleen Klimaat en energie, bij de sector waar de productie plaatsvindt (WON-1215).
-4. Het nationale netto-effect is de som van het directe deel (alleen Wonen) en het productiedeel (alleen Klimaat en energie). Dat netto-effect komt niet nog eens op de nationale index.
-5. Een neveneffect D7 in dit subthema herhaalt de directe tonnen niet (H11.6). `uitstoot-gebouwde-omgeving` is context en krijgt ze ook niet nog eens.
+3. Een warmtepomp of een aansluiting op stadswarmte verlaagt de directe reeks ook als uitstoot verschuift. Die daling blijft op `uitstoot-huishoudens`. Het productiedeel hoort niet in die reeks. De KEV rekent de uitstoot van elektriciteitsproductie en van warmteproductie voor stadsverwarming toe aan de sector waar de productie plaatsvindt (WON-1215). Dat is de registratie. In de pakketafweging van Wonen telt dat deel eenmaal mee via de klimaatcheck, het neveneffect D7 (methodiek 5.5, H11.6). Een indicator van alleen die productiesector ontbreekt. Het deel gaat daar niet heen.
+4. Dezelfde veroorzaakte effecten worden elders niet opnieuw beoordeeld. De directe tonnen niet nog eens op `broeikasgas-index`. Het productiedeel uit de klimaatcheck evenmin, en niet in een ander dossier. Er is geen derde boeking van een nationaal netto-effect.
+5. De klimaatcheck herhaalt de directe tonnen niet. Zij neemt het productiedeel mee, het deel buiten het subdoel. De scorer schrijft dat in de toelichting (H11.6). Hetzelfde deel komt niet ook in een apart neveneffect D7. `uitstoot-gebouwde-omgeving` is context en krijgt de huishoudtonnen niet nog eens.
 
-De grootte van het productiedeel per maatregel is nog geen KEV-megaton. De scorer zoekt, schat daarna met een ruime band, of zet de grootte op onbekend. De plek staat vast. `onderzoek/klimaat-energie` is in deze ronde niet gewijzigd.
+De grootte van het productiedeel per maatregel is nog geen KEV-megaton. De scorer zoekt eerst een direct gemeten of afgeleid effect (H11.41). Ontbreekt die bron, dan is de klimaatcheck onderbouwd indicatief: richting en grootteklasse, score op de schaal -2 tot +2, met de gezochte bronnen in de toelichting (methodiek 5.3). `onderzoek/klimaat-energie` is in deze ronde niet gewijzigd.
 
 **Groepen.** De indeling in `kader.json` blijft. Bewoners van een slecht geïsoleerde woning vallen in een bestaande woongroep. Een eigen groep zou mensen dubbel tellen (KL-WON-1212).
 

@@ -125,6 +125,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Uitslag toetsen ronde 1 (2-11):** inventaris woningbouw afgekeurd (5 punten: bestaand beleid en bedragen, PvdD-instrumenten, uitvoeringskosten grondwaardebelasting, planbaten, JA21-kosten); koopmarkt afgekeurd op één omschrijving (startersvrijstelling), door de hoofdagent hersteld; verduurzaming afgekeurd (begrenzing trend 2035, toerekenregel met Klimaat). Toets dakloosheid wordt door het doorstuurscript opnieuw ingediend. **Loopt** (`onderzoek/runner/2026-11-02-wonen-herstel-1.jsonl`): herstel woningbouw-inventaris en verduurzaming door Harvey, hertoets koopmarkt door Codex.
 
+**Ronde 2 (2-11):** koopmarkt-starters **goedgekeurd** (nog overnemen in kader.json, daarna inventaris en scoring); publiekstekst huur **goedgekeurd** (ronde 3); dakloosheid afgekeurd op één punt (huisuitzettingsreeks Aedes ten onrechte afgewezen), herstel bij Harvey (`2026-11-02-dakloosheid-herstel-1.jsonl`). Doorstuurscript wacht nu per leverancier op een vrij slot (Codex max 3, Cursor/Harvey max 6).
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

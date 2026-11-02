@@ -2,7 +2,7 @@
 # Hulpscript voor onderzoekstaken in de Specialist Runner (Homelab3, als jgharmsma).
 #
 #   scripts/runner.sh status                 alle PolitiekCorrect-taken: id, status, model, titel
-#   scripts/runner.sh doorstuur <wachtrij>   taken uit een .jsonl-bestand één voor één starten, alleen op Grok
+#   scripts/runner.sh doorstuur <wachtrij>   taken uit een .jsonl-bestand één voor één starten, alleen op de verwachte leverancier en pas bij een vrij slot
 #
 # Het bearer-token wordt alleen gelezen, nooit getoond. Zie AGENTS.md voor de regels.
 set -euo pipefail
@@ -23,11 +23,12 @@ for t in json.load(sys.stdin)["tasks"]:
 '
 }
 
-vrije_grok_plekken() {
+# Vrije plekken bij een leverancier (cursor = Grok/Harvey, limiet 6; codex limiet 3).
+vrije_plekken() {
   curl -s "$API/health" -H "$(auth)" | python3 -c '
 import sys, json
-c = json.load(sys.stdin)["providers"]["cursor"]
-print(c["limit"] - c["active"] - c["queued"])'
+c = json.load(sys.stdin)["providers"][sys.argv[1]]
+print(c["limit"] - c["active"] - c["queued"])' "$1"
 }
 
 doorstuur() {
@@ -39,7 +40,7 @@ doorstuur() {
     # Verwachte leverancier: prefix van devModel (bijv. codex:...), anders cursor (Grok/Cursor-modellen).
     verwacht=$(echo "$regel" | python3 -c 'import sys, json, re; m=re.match(r"^(codex|claude-biz|claude|openrouter|cursor):", json.load(sys.stdin).get("devModel") or ""); print(m.group(1) if m else "cursor")')
     for poging in $(seq 1 40); do
-      [ "$verwacht" = "cursor" ] && while [ "$(vrije_grok_plekken)" -lt 1 ]; do sleep 60; done
+      while [ "$(vrije_plekken "$verwacht")" -lt 1 ]; do sleep 60; done
       id=$(curl -s -X POST "$API/tasks" -H "$(auth)" -H "Content-Type: application/json" -d "$regel" |
         python3 -c 'import sys, json; print(json.load(sys.stdin).get("id", ""))')
       sleep 90

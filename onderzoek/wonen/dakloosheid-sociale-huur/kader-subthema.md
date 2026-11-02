@@ -1,6 +1,12 @@
 # Dakloosheid en sociale huur: kader subthema
 
-Peildatum 31 oktober 2026. Kaderversie 2, bijgewerkt op 2 november 2026 naar methodiek v1.8 (ankerschaal). Status concept. Dit bestand hoort bij `kader-subthema.json` en `bronnen-kader.json`. Het vervangt het subthema niet in `onderzoek/wonen/kader.json`.
+Peildatum 31 oktober 2026. Kaderversie 3, bijgewerkt op 2 november 2026. Versie 2 zette de ankerschaal. Versie 3 voegt alleen een contextindicator en vier kennislacunes toe. Bestaande subdoelen, schalen, richtingen en groepen zijn niet gewijzigd. Status concept. Dit bestand hoort bij `kader-subthema.json` en `bronnen-kader.json`. Het vervangt het subthema niet in `onderzoek/wonen/kader.json` (versie 5, status goedgekeurd).
+
+## Aanvulling na de signaleringstoets
+
+`geluidsoverlast-woning` is context, zonder schaal en zonder richting uit de enquête. WoON-figuur 5.16: 7% veel, 26% een beetje, 66% geen (WON-1323). De rij geldt voor bewoners in het onderzoek, niet alleen voor sociale huur of dakloze mensen. De indicator telt niet mee (KL-WON-1315).
+
+KL-WON-1313 vraagt het aandeel oudere huishoudens met een woon- of toegankelijkheidsbeperking en een onvervulde passende woonwens. KL-WON-1314 scheidt afwijzingen en toewijzingsaandelen van de verplichting een urgentieregeling te hebben. KL-WON-1316: geen representatieve woonmeting van de groep institutioneel. Het MIND-panel over beschermd wonen vult die meting niet.
 
 Drie subdoelen tellen mee: het aantal dakloze mensen op een ankerschaal, zware woondeprivatie van mensen onder 60% van de mediaan, en zware woondeprivatie van personen onder 18. De twee deprivatie-indicatoren hebben een EU-schaal over 26 landen in 2023 (Ierland ontbreekt) en een richting uit de Lissabon-verklaring over adequate huisvesting, niet uit een wet die het percentage noemt. Het aantal dakloze mensen (33,0 duizend op 1 januari 2024) telt mee tussen uitbanning (0) en de bovenkant van de basislijn (85,8 duizend). Markering: gemeten tegen een vast ankerpunt, geen Europese vergelijking. Het politieke doel 0 uit de kamerbrief blijft een markering. Het aantal daadwerkelijke huisuitzettingen door corporaties houdt de actuele schatting 1.300 huishoudens in 2024, zonder schaal: geen bron noemt een getalsoptimum, en het deelnemersvoorbehoud raakt de vergelijkbaarheid tussen jaren (H11.36, H11.50, paragraaf 4.6). De actieve zoektijd naar een corporatiewoning (28 maanden in 2024, 27 maanden in 2021, alleen geslaagde verhuizers) blijft zonder schaal: geen getalsoptimum en geen basislijn (paragraaf 4.5). Wachtende woningzoekenden en uitstroom uit de opvang krijgen geen kwantitatieve score. De corporatievoorraad en de urgentieregeling zijn context. De vrijheid-indicator en het kostensubdoel hebben geen gemeten waarde.
 

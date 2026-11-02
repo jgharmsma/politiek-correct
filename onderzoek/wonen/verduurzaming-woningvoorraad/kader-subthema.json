@@ -1,7 +1,8 @@
 {
   "id": "verduurzaming-woningvoorraad",
   "naam": "Verduurzaming woningvoorraad",
-  "status": "goedgekeurd",
+  "versie": 2,
+  "status": "concept",
   "subdoelen": [
     {
       "id": "warm-wonen-lage-inkomens",
@@ -344,6 +345,116 @@
       "toelichting": "De verplichte vrijheid-indicator (methodiek 4.1, H11.14). De eenheid is euro per jaar. Telt niet mee: geen waarde en schaal null (H11.22). H11.20: D5, omdat de indicator de regeldruk zelf zou meten. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6). De labelplicht voor huur is een gebod. De richting van dat gebod is omstreden en staat daarom niet op deze indicator. D5 blijft via de vrijheidscheck per maatregel meetellen."
     },
     {
+      "id": "niet-aangenaam-koel",
+      "rol": "context",
+      "omschrijving": "Huishoudens kunnen hun woning aangenaam koel houden",
+      "indicator": "Aandeel huishoudens dat de woning naar eigen zeggen niet aangenaam koel kan krijgen, zoals WoON dat uitspreekt naar koop en huur",
+      "eenheid": "% van de huishoudens in de genoemde groep",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1222",
+          "citaat": "geeft een kwart aan dat de woning niet aangenaam is te koelen. Van de huurders is dat bijna de helft.",
+          "vindplaats": "WoON 2024, samenvatting. Zelfrapportage, geen bouwkundige keuring."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1222",
+            "citaat": "Van de huurders geeft de helft tot 60% aan de woning waarin zij wonen aangenaam te kunnen koelen.",
+            "vindplaats": "hoofdstuk woningkwaliteit, bij figuur 5.5"
+          },
+          {
+            "id": "WON-1222",
+            "citaat": "Dus voor 40% tot 50% van de huurders is dat niet het geval.",
+            "vindplaats": "zelfde passage, vervolgzin. Geen enkel totaal voor alle huishoudens uit de grafiekbalken."
+          }
+        ],
+        "toelichting": "Context. warm-wonen-lage-inkomens meet een andere vraag (voldoende warm, alleen onder 60% van de mediaan) en blijft ongewijzigd. Uit de enquête volgt geen scoringsrichting. Geen schaal (KL-WON-1216)."
+      },
+      "huidig": {
+        "waarde": null,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1222",
+          "citaat": "geeft een kwart aan dat de woning niet aangenaam is te koelen. Van de huurders is dat bijna de helft.",
+          "vindplaats": "samenvatting. Een kwart geldt voor bewoners van een koopwoning, bijna de helft voor huurders. Geen landelijk totaal, daarom staat waarde leeg."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Telt niet mee. WoON koppelt hitte in de woning aan isolatie en ventilatie in het hoofdstuk over woningkwaliteit. Dit subthema gaat over de bestaande voorraad. De indicator toont de beleving en voegt geen score toe."
+    },
+    {
+      "id": "vocht-schimmel-klachten",
+      "rol": "context",
+      "omschrijving": "Huishoudens hebben geen klachten over vocht of schimmel in de woning",
+      "indicator": "Aandeel huishoudens dat naar eigen zeggen last heeft van vocht en/of schimmel, totaal en naar koop, corporatiehuur en private huur (WoON)",
+      "eenheid": "% van de huishoudens",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1222",
+          "citaat": "Eén op de vijf huishoudens heeft naar eigen zeggen last van vocht en/of schimmel in de woning.",
+          "vindplaats": "WoON 2024, samenvatting. Zelfgerapporteerde klachten, geen bouwkundige keuring en geen vastgestelde gezondheidsschade."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1222",
+            "citaat": "Van de eigenaar-bewoners heeft 14% last van vocht en/of schimmel (in 2021 was dit 10%).",
+            "vindplaats": "bij figuur 5.6"
+          },
+          {
+            "id": "WON-1222",
+            "citaat": "de huurders van een corporatiewoning heeft 29% klachten (2021: 24%)",
+            "vindplaats": "bij figuur 5.6. De zin begint op de vorige regel met Van."
+          },
+          {
+            "id": "WON-1222",
+            "citaat": "een private huurwoning 31% (2021: 23%).",
+            "vindplaats": "bij figuur 5.6"
+          },
+          {
+            "id": "WON-1222",
+            "citaat": "Totaal 15% 20%",
+            "vindplaats": "tabel bij figuur 5.6, pagina 116, rij Totaal, kolommen 2021 en 2024"
+          }
+        ],
+        "toelichting": "Context. zware woondeprivatie vereist ook overbewoning en beperkt de inkomenspopulatie, en dekt deze klacht dus niet. Uit de enquête volgt geen scoringsrichting. Geen schaal (KL-WON-1217). WoON noemt isolatie en ventilatie als mogelijke samenhang, niet als bewezen oorzaak."
+      },
+      "huidig": {
+        "waarde": 20,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1222",
+          "citaat": "Eén op de vijf huishoudens heeft naar eigen zeggen last van vocht en/of schimmel in de woning.",
+          "vindplaats": "samenvatting. Eén op de vijf is 20%. De tabelrij Totaal geeft 15% in 2021 en 20% in 2024."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Telt niet mee. De indicator staat bij verduurzaming van de voorraad omdat WoON de klacht in het hoofdstuk woningkwaliteit zet en een samenhang met minder stoken, minder ventileren en verder isoleren noemt als mogelijkheid. Eigenaren (14%) en huurders (29% corporatie, 31% privaat) zitten in dezelfde meting. Geen score naast warm-wonen-lage-inkomens."
+    },
+    {
       "id": "maatschappelijke-kosten",
       "rol": "kosten",
       "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
@@ -573,6 +684,21 @@
       "id": "KL-WON-1215",
       "omschrijving": "Op de Nederlandse schaal 2001-2025 ligt 11,8 onder P10 12,56. Dat is een historische Nederlandse vergelijking, geen positie tegenover andere EU-landen. Het rekenmodel bepaalt de weergave. Deze lacune legt geen score vast. Een weergave die op 0 tot 100 begrensd is, komt bij een waarde onder P10 op de bovenkant van de schaal uit. De reeks staat op het laagste punt van die 25 jaar. Verdere reductie blijft in de pakketkeuze meetellen, onbegrensd (H11.15).",
       "benodigdeData": "Geen andere schaal verzinnen. Als een EU-reeks van dezelfde klimaatsector verschijnt, kan een latere kaderversie de schaal vervangen. Tot die tijd blijft de beperking alleen Nederlandse vergelijking zichtbaar."
+    },
+    {
+      "id": "KL-WON-1216",
+      "omschrijving": "Niet aangenaam koel kunnen houden is gemeten in WoON 2024 en staat als contextindicator niet-aangenaam-koel. Een scoringsrichting, een vergelijkbare schaal en een basislijn ontbreken. De enquête levert die richting niet. warm-wonen-lage-inkomens blijft de warmtevraag onder 60% van de mediaan en is geen vervanger.",
+      "benodigdeData": "Een richtingbron die precies deze WoON-vraag draagt, een vergelijkbare reeks of anker, en een basislijn. Tot die tijd blijft de indicator context zonder schaal."
+    },
+    {
+      "id": "KL-WON-1217",
+      "omschrijving": "Klachten over vocht en/of schimmel zijn gemeten in WoON 2024 en staan als contextindicator vocht-schimmel-klachten. Het zijn zelfgerapporteerde klachten, geen bouwkundige keuring en geen vastgestelde gezondheidsschade. Een scoringsrichting, een vergelijkbare schaal en een basislijn ontbreken. De enquête levert die richting niet. zware woondeprivatie dekt deze klacht niet, omdat die ook overbewoning eist en de inkomenspopulatie beperkt.",
+      "benodigdeData": "Een richtingbron voor deze klacht, een reeks of anker, en een basislijn, als de indicator ooit moet meetellen. Tot die tijd context zonder schaal."
+    },
+    {
+      "id": "KL-WON-1218",
+      "omschrijving": "Keuzevrijheid bij een verduurzamingsplicht is niet hetzelfde als administratieve lasten in euro of uren. administratieve-lasten-verduurzaming meet die lasten niet (KL-WON-1207) en telt niet mee. Een partijpositie over geen nieuwe verplichting is geen meting van die keuze. D5 blijft via de vrijheidscheck per maatregel meetellen.",
+      "benodigdeData": "Een meting van de keuzebeperking door een verduurzamingsplicht, apart van euro of uren administratieve last, als die component een indicator moet worden. Tot die tijd deze lacune."
     }
   ]
 }

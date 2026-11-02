@@ -1,6 +1,15 @@
 # Verduurzaming woningvoorraad (kader, concept)
 
-Peildatum: 2026-10-31. Herstelronde 2: 2026-11-02. Status: concept. Dit bestand hoort bij `kader-subthema.json` en `bronnen-kader.json` (WON-1201 tot en met WON-1221, plus WON-1251). `onderzoek/wonen/kader.json` en `onderzoek/klimaat-energie` zijn niet gewijzigd.
+Peildatum: 2026-10-31. Herstelronde 2: 2026-11-02. Signaleringherstel: 2026-11-02. Status: concept. Kaderversie 2. Het goedgekeurde bestand had geen versieveld. Deze aanvulling is versie 2. Bestaande subdoelen, schalen, richtingen en groepen zijn niet gewijzigd. Bronnen: `bronnen-kader.json` (WON-1201 tot en met WON-1222, plus WON-1251). `onderzoek/wonen/kader.json` en `onderzoek/klimaat-energie` zijn niet gewijzigd.
+
+## Aanvulling na de signaleringstoets
+
+Twee contextindicatoren, rol context, zonder schaal en zonder richting uit een enquête. Ze tellen niet mee.
+
+- `niet-aangenaam-koel`: WoON 2024, een kwart van de bewoners van een koopwoning en bijna de helft van de huurders (WON-1222). Geen landelijk totaal uit de grafiek. `warm-wonen-lage-inkomens` blijft de andere vraag.
+- `vocht-schimmel-klachten`: één op de vijf huishoudens, 14% koop, 29% corporatiehuur, 31% private huur (WON-1222). Zelfgerapporteerde klachten. De tabelrij totaal is 15% in 2021 en 20% in 2024.
+
+KL-WON-1216 en KL-WON-1217 leggen vast dat richting, vergelijkbare schaal en basislijn ontbreken. KL-WON-1218 scheidt keuzevrijheid bij een verduurzamingsplicht van administratieve euro's (KL-WON-1207).
 
 Methode: `docs/methodiek.md` v1.6, hoofdstuk 4 en hoofdstuk 11 punten 1 tot en met 46. Formaat: `onderzoek/README.md`.
 

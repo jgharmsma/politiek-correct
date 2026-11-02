@@ -1,8 +1,8 @@
 {
   "id": "dakloosheid-sociale-huur",
   "naam": "Dakloosheid en sociale huur",
-  "versie": 2,
-  "status": "goedgekeurd",
+  "versie": 3,
+  "status": "concept",
   "subdoelen": [
     {
       "id": "dakloze-mensen",
@@ -500,6 +500,44 @@
       "toelichting": "De symmetrische vrijheid-indicator (methodiek 4.1, H11.14). Telt niet mee: schaal null (H11.22). H11.20: D5 hoort bij de regeldruk zelf. Omdat het subdoel niet meetelt, is dat deel nog niet via een subdoel gemeten (H11.6)."
     },
     {
+      "id": "geluidsoverlast-woning",
+      "rol": "context",
+      "omschrijving": "Bewoners ervaren geen geluidsoverlast in de woning of woonomgeving",
+      "indicator": "Aandeel bewoners dat veel, een beetje of geen geluidsoverlast rapporteert (WoON, alle bewoners, niet beperkt tot sociale huur of dakloze mensen)",
+      "eenheid": "% van de bewoners",
+      "bereik": { "min": 0, "max": 100 },
+      "richting": null,
+      "richtingOnderbouwing": {
+        "soort": null,
+        "bron": {
+          "id": "WON-1323",
+          "citaat": "Geluidsoverlast 7% 26% 66% 100%",
+          "vindplaats": "WoON 2024, figuur 5.16, rij Geluidsoverlast. Kolommen: veel overlast, een beetje, geen, totaal."
+        },
+        "toelichting": "Context. De tabel meet gerapporteerde hinder, geen vastgestelde bron of gezondheidsschade. Uit de enquête volgt geen scoringsrichting. Minder hinder is niet omstreden gemaakt door de vraag welk middel die hinder bestrijdt. Geen schaal (KL-WON-1315)."
+      },
+      "huidig": {
+        "waarde": 7,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1323",
+          "citaat": "Geluidsoverlast 7% 26% 66% 100%",
+          "vindplaats": "figuur 5.16, pagina 119. Waarde 7 is de kolom veel overlast. 26% is een beetje, 66% geen. 7+26+66 is 99 door afronding."
+        }
+      },
+      "schaal": null,
+      "schaalAlternatief": null,
+      "politiekDoel": null,
+      "basislijn": {
+        "2030": null,
+        "2035": null,
+        "methode": "standaardtrend",
+        "bron": null
+      },
+      "uitkomstdoelen": [],
+      "toelichting": "Telt niet mee. De meting gaat over alle bewoners. Ze staat bij dit subthema omdat woondeprivatie hier al de woningconditie meet, en geluid daar niet in zit. Geen aparte score."
+    },
+    {
       "id": "maatschappelijke-kosten",
       "rol": "kosten",
       "omschrijving": "Maatschappelijke kosten van het beleid (methodiek 4.4)",
@@ -798,6 +836,33 @@
       "id": "KL-WON-1312",
       "omschrijving": "De richting van zware woondeprivatie steunt op de Lissabon-zin over adequate huisvesting voor iedereen en op de metadata die ilc_mdho06a aan SDG 11 koppelt. Geen wet en geen kamerbrief noemt dit percentage. Ierland ontbreekt in de doorsnede van 2023, dus de percentielen rusten op 26 landen. Veel landen, waaronder Nederland, hebben statusvlag e. Een planbureauprognose voor deze indicator is in de geopende bronnen niet gevonden. De Nederlandse reeks is geen schaal: na de breukvlag b in 2016 resteren vijf metingen, en sinds 2020 verschijnt de indicator elke drie jaar.",
       "benodigdeData": "Een bron die lager-beter uitspreekt voor precies ilc_mdho06a, als de toetser de Lissabon-koppeling te indirect vindt. Plus een jaar waarin Ierland weer een waarde heeft."
+    },
+    {
+      "id": "KL-WON-1313",
+      "omschrijving": "Geen meting van het aandeel oudere huishoudens met een woon- of toegankelijkheidsbeperking en een onvervulde passende woonwens. Groei van het aantal 75-plussers en een beleidsopgave van voor ouderen geschikte woningen meten dat aandeel niet. Een partijzin dat ouderen geen geschikte woning kunnen vinden is een positie, geen meting. In WoON 2024 is gezocht op beperking, toegankelijkheid en onvervulde passende woonwens. Gevonden is dat gezondheid en zorgbehoefte vaker een verhuismotief worden naarmate huishoudens ouder worden. Dat vult de indicator niet.",
+      "benodigdeData": "Een WoON- of CBS-uitsplitsing: aandeel oudere huishoudens met een woon- of toegankelijkheidsbeperking dat binnen een vaste termijn geen passende woning vindt.",
+      "bronnen": [
+        {
+          "id": "WON-1323",
+          "citaat": "Naarmate huishoudens ouder worden, wordt de gezondheid en de behoefte aan zorg vaker",
+          "vindplaats": "WoON 2024, verhuisredenen. De zin loopt door met een verhuismotief. Geen aandeel met een beperking en een onvervulde woonwens."
+        }
+      ]
+    },
+    {
+      "id": "KL-WON-1314",
+      "omschrijving": "urgentieregeling meet de verplichting een urgentieregeling te hebben, niet het aantal afwijzingen en niet het aandeel toewijzingen aan een groep. Een ombudsmancasus en een partijpositie over voorrang vullen die grootheden niet.",
+      "benodigdeData": "Een register of representatieve meting van afwijzingen op urgentie en van toewijzingsaandelen, met een vaste populatie."
+    },
+    {
+      "id": "KL-WON-1315",
+      "omschrijving": "Geluidsoverlast is gemeten in WoON 2024 en staat als contextindicator geluidsoverlast-woning. Een scoringsrichting, een vergelijkbare schaal en een basislijn ontbreken. De enquête levert die richting niet. Welk middel hinder bestrijdt, staat los van de vraag of de meting klopt.",
+      "benodigdeData": "Een richtingbron voor precies deze WoON-rij, een reeks of anker, en een basislijn, als de indicator ooit moet meetellen. Tot die tijd context zonder schaal."
+    },
+    {
+      "id": "KL-WON-1316",
+      "omschrijving": "Geen representatieve meting van woonproblemen van de CBS-groep institutioneel (zorginstellingen, opvang, detentie). Het MIND-panel van 2024 gaat over toegang tot beschermd wonen onder mensen die een vragenlijst invulden, niet over die hele groep. Beschermd wonen valt niet samen met institutionele huishoudens. EU-SILC sluit collectieve huishoudens in de regel uit (KL-WON-1305).",
+      "benodigdeData": "Een representatieve bevraging van bewoners van institutionele huishoudens over hun woonproblemen, of een eerlijke vaststelling dat zo'n meting ontbreekt."
     }
   ]
 }

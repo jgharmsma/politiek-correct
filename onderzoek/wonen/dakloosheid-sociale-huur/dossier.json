@@ -1,9 +1,9 @@
 {
   "thema": "wonen",
   "subthema": "dakloosheid-sociale-huur",
-  "versie": 2,
+  "versie": 3,
   "status": "concept",
-  "toelichting": "Versie 2 na dossiertoets ronde 1: herstelde blinde runs en inventaris (H11.52d-e, kosten).",
+  "toelichting": "Versie 3 na dossiertoets ronde 1: herstelde runs (nullen, overlap uitzettingsverbod, groepseffect particuliere verhuurders) en inventaris (opvangkosten taakstelling, H11.52d).",
   "kostenOnbekend": [
     "m-nad-aanscherpen-sgp",
     "m-pilots-gemeente-gl",
@@ -1823,6 +1823,38 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Een verbod op huisuitzetting om een financiële reden sluit voor deze eigenaren de rechterlijke ontbinding af wanneer de huurder de tegenprestatie niet voldoet. Uithuisplaatsing door jeugdzorg raakt deze groep niet. De onbetaalde tegenprestatie blijft een vordering en is een overdracht ten laste van deze eigenaren. Woningcorporaties en bv's of nv's vallen buiten deze groep. De incidentie bij verhuurders is aan de huurderskant al gescoord. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting. De score is een stap omlaag: alleen huurrelaties met deze grond worden geraakt, de woning blijft van de eigenaar, en het aandeel huurders met een achterstand bij deze eigenaren is niet gemeten.",
+              "bronnen": [
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Natuurlijke personen"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Woningcorporaties zijn woningbouwverenigingen en woningbouwstichtingen die bij Koninklijk Besluit zijn erkend als instellingen die uitsluitend werkzaam zijn in het belang van de volkshuisvesting.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Woningcorporatie"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier bedrijfsmatige verhuurders met als rechtspersoon BV of NV.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie BV's en NV's"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "De huurder is verplicht de tegenprestatie op de overeengekomen wijze en tijdstippen te voldoen.",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 3, artikel 212"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 4, artikel 231, lid 1"
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -2218,6 +2250,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De maatregel noemt geen procedure, geen termijn en geen betalingsplicht voor particuliere eigenaren. Er is geen incidentie naar deze groep. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
               "bronnen": []
             }
           ],
@@ -2658,6 +2696,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De maatregel schrapt een toetredingscriterium voor de opvang. Dat is collectieve opvang. De incidentie landt bij dak-en-thuisloos en institutioneel. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
               "bronnen": []
             }
           ],
@@ -3101,6 +3145,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Wettelijke voorrang bij sociale huur herverdeelt toewijzingen door corporaties. De incidentie noemt corporaties en landt bij dak-en-thuisloos en huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -3625,6 +3675,38 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Ontruiming door particuliere verhuurders blijft alleen mogelijk bij een misdrijf. Bij een betaalachterstand vervalt de route van artikel 231 Boek 7. De onbetaalde tegenprestatie blijft een vordering en is een overdracht ten laste van deze eigenaren. Woningcorporaties en bv's of nv's vallen buiten deze groep. De incidentie bij verhuurders is aan de huurderskant al gescoord. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting. De score is een stap omlaag: alleen huurrelaties met deze grond worden geraakt, de woning blijft van de eigenaar, en het aandeel huurders met een achterstand bij deze eigenaren is niet gemeten.",
+              "bronnen": [
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Natuurlijke personen"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Woningcorporaties zijn woningbouwverenigingen en woningbouwstichtingen die bij Koninklijk Besluit zijn erkend als instellingen die uitsluitend werkzaam zijn in het belang van de volkshuisvesting.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Woningcorporatie"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier bedrijfsmatige verhuurders met als rechtspersoon BV of NV.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie BV's en NV's"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "De huurder is verplicht de tegenprestatie op de overeengekomen wijze en tijdstippen te voldoen.",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 3, artikel 212"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 4, artikel 231, lid 1"
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -4098,6 +4180,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De rijksuitkering voor de aanpak van dakloosheid loopt via gemeenten. De incidentie landt bij dak-en-thuisloos. Een huurcontract met deze eigenaren hoort er niet bij. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht. Het inkomen van deze eigenaren is niet gemeten, dus die last blijft bij de inkomensindeling en verschuift deze groepsscore niet. Standaarddekking b verlaagt andere uitgaven. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -4457,6 +4545,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De rijksbijdrage voor huisvesting van aandachtsgroepen loopt via gemeenten en corporaties. De incidentie landt bij dak-en-thuisloos en huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht. Het inkomen van deze eigenaren is niet gemeten, dus die last blijft bij de inkomensindeling en verschuift deze groepsscore niet. Standaarddekking b verlaagt andere uitgaven. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -4919,6 +5013,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Het verplichte aandeel sociale huur geldt voor corporatieprojecten. De incidentie noemt corporaties en landt bij huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -5272,6 +5372,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De extra urgentiecategorie geldt in de gemeentelijke regeling voor sociale huur. De incidentie noemt gemeenten en landt bij dak-en-thuisloos en huur-met-huurtoeslag. De woning is een herverdeling van die voorraad. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -5756,6 +5862,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Voorrang in de sociale huur wijzigt op nationaliteit. De incidentie noemt gemeenten en landt bij huur-met-huurtoeslag en dak-en-thuisloos. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -6242,6 +6354,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De voorrang voor statushouders in de wachtrij voor sociale huur stopt. De incidentie noemt gemeenten en landt bij huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -6730,6 +6848,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De wettelijke huisvestingstaak voor vergunninghouders ligt bij gemeenten. De incidentie landt bij huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -7205,6 +7329,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De maatregel is begeleiding tot definitieve huisvesting. De incidentie noemt gemeenten en landt bij dak-en-thuisloos. Een contract met deze eigenaren is niet genoemd. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -7671,6 +7801,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Het einde aan slaapzalen geldt in de maatschappelijke opvang. De incidentie landt bij dak-en-thuisloos en institutioneel. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht. Het inkomen van deze eigenaren is niet gemeten, dus die last blijft bij de inkomensindeling en verschuift deze groepsscore niet. Standaarddekking b verlaagt andere uitgaven. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -8120,6 +8256,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Tijdelijke opvang wordt omgezet in huurcontracten met begeleiding. De incidentie noemt gemeenten en landt bij dak-en-thuisloos en huur-met-huurtoeslag. Een verhuurder die natuurlijk persoon is, is niet genoemd. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht. Het inkomen van deze eigenaren is niet gemeten, dus die last blijft bij de inkomensindeling en verschuift deze groepsscore niet. Standaarddekking b verlaagt andere uitgaven. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -8567,6 +8709,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Extra kleinschalige woningen voor begeleid wonen hebben geen volume en geen aandeel van deze eigenaren. De incidentie noemt gemeenten en landt bij dak-en-thuisloos. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -9005,6 +9153,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Voorrang voor statushouders in de sociale huur, ook via urgentie, vervalt. De incidentie noemt gemeenten en landt bij huur-met-huurtoeslag en dak-en-thuisloos. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -9466,6 +9620,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Gratis slaapplaatsen in elke gemeente zijn opvang. De incidentie landt bij dak-en-thuisloos. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
               "bronnen": []
             }
           ],
@@ -10004,6 +10164,38 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Huisuitzetting mag pas als er een alternatieve woning is. Tot dat moment kan deze eigenaar de huur op een financiële grond niet via artikel 231 Boek 7 laten eindigen. De alternatieve woning is in de incidentie een taak van gemeenten en landt bij dak-en-thuisloos en huur-met-huurtoeslag. De onbetaalde tegenprestatie blijft een vordering en is een overdracht ten laste van deze eigenaren. Woningcorporaties en bv's of nv's vallen buiten deze groep. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting. De score is een stap omlaag: alleen huurrelaties met deze grond worden geraakt, de woning blijft van de eigenaar, en het aandeel huurders met een achterstand bij deze eigenaren is niet gemeten.",
+              "bronnen": [
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Natuurlijke personen"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Woningcorporaties zijn woningbouwverenigingen en woningbouwstichtingen die bij Koninklijk Besluit zijn erkend als instellingen die uitsluitend werkzaam zijn in het belang van de volkshuisvesting.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Woningcorporatie"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier bedrijfsmatige verhuurders met als rechtspersoon BV of NV.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie BV's en NV's"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "De huurder is verplicht de tegenprestatie op de overeengekomen wijze en tijdstippen te voldoen.",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 3, artikel 212"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 4, artikel 231, lid 1"
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -10459,6 +10651,12 @@
                   "vindplaats": "CBS-nieuwsbericht, 28 januari 2025, openingsalinea"
                 }
               ]
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Briefadres en loketten wijzigen de registratie. De incidentie landt bij dak-en-thuisloos en overig-particulier. De huurrelatie van deze eigenaren wijzigt niet. Het budgettaire totaal is onbekend door extra toeslagen. Die toeslagen landen bij de groepen in de incidentie. Er is geen dekkingsscore voor deze eigenaren.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -10935,6 +11133,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De voorrangsregels voor statushouders in de sociale huur worden ruimer. De incidentie noemt gemeenten en landt bij huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -11299,6 +11503,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Bredere urgentiecategorieën herverdelen sociale huur. De incidentie noemt gemeenten en landt bij dak-en-thuisloos, huur-met-huurtoeslag en institutioneel. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -11848,6 +12058,38 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Huisuitzetting bij betalingsachterstand wordt voorkomen, onder meer met betalingsregelingen. Deze eigenaar verliest daarmee de route van artikel 231 Boek 7 voor die grond. Een regeling kan een deel van de tegenprestatie alsnog innen. De onbetaalde tegenprestatie blijft een vordering en is een overdracht ten laste van deze eigenaren. Woningcorporaties en bv's of nv's vallen buiten deze groep. De incidentie bij verhuurders is aan de huurderskant al gescoord. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting. De score is een stap omlaag: alleen huurrelaties met deze grond worden geraakt, de woning blijft van de eigenaar, en het aandeel huurders met een achterstand bij deze eigenaren is niet gemeten.",
+              "bronnen": [
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Natuurlijke personen"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Woningcorporaties zijn woningbouwverenigingen en woningbouwstichtingen die bij Koninklijk Besluit zijn erkend als instellingen die uitsluitend werkzaam zijn in het belang van de volkshuisvesting.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie Woningcorporatie"
+                },
+                {
+                  "id": "SCR-1-011",
+                  "citaat": "Het betreft hier bedrijfsmatige verhuurders met als rechtspersoon BV of NV.",
+                  "vindplaats": "CBS 86288NED, TableInfos, Description, definitie BV's en NV's"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "De huurder is verplicht de tegenprestatie op de overeengekomen wijze en tijdstippen te voldoen.",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 3, artikel 212"
+                },
+                {
+                  "id": "SCR-1-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, titel 4, afdeling 4, artikel 231, lid 1"
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -12261,6 +12503,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Pilots geven gemeenten een grotere rol in sociale huisvesting. Volume en inhoud ontbreken. De incidentie noemt gemeenten en landt bij huur-met-huurtoeslag. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -12667,6 +12915,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De voorrang voor statushouders in de sociale huur blijft tot er een alternatief is. De incidentie noemt gemeenten en landt bij huur-met-huurtoeslag. Een contract met deze eigenaren is niet genoemd. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
               "bronnen": []
             }
           ],
@@ -13132,6 +13386,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Standaard urgentie voor dakloze mensen herverdeelt toewijzingen door corporaties. De incidentie noemt corporaties en landt bij dak-en-thuisloos en huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
               "bronnen": []
             }
           ],
@@ -13613,6 +13873,12 @@
               "score": "0",
               "toelichting": "EU-burgers zonder voorzieningen kunnen buiten de daklozentelling en buiten de inkomensstatistiek vallen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De opvangmiddelen voor dakloze EU-burgers lopen tot en met 2028. De incidentie noemt gemeenten en landt bij dak-en-thuisloos. Op de horizon 2030 en 2035 is het budget 0. Er is geen dekkingslast.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -14038,6 +14304,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Het actieplan noemt geen instrument dat deze eigenaren bindt of betaalt. Er is geen incidentie. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
               "bronnen": []
             }
           ],
@@ -14483,6 +14755,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Samenwerking in tien regio's geldt voor mensen met een Wlz-indicatie. De incidentie noemt zorgkantoren en landt bij dak-en-thuisloos en institutioneel. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -14907,6 +15185,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De huisvestingstaak en de voorrang voor statushouders vervallen. Flexwoningen hebben geen aantal. De incidentie noemt gemeenten en landt bij huur-met-huurtoeslag. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
               "bronnen": []
             }
           ],
@@ -15425,6 +15709,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De incidentie legt de signalen bij verhuurders en de opvolging bij huurders met schulden. Een wijziging van de huurinkomsten van deze eigenaren is niet gemeten. Geen eigen dekking. Het budget van 20 miljoen euro per jaar is te klein voor een min via dekking a, in lijn met de inkomensscore. Dekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -15870,6 +16160,12 @@
                   "vindplaats": "CBS-nieuwsbericht, 28 januari 2025, alinea herkomst"
                 }
               ]
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De maatregel ondersteunt vrijwillige terugkeer van werkloze arbeidsmigranten. De incidentie noemt gemeenten en landt bij dak-en-thuisloos. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht en staat bij de inkomenseffecten. Het budget is klein, dus die last verschuift deze groepsscore niet. Standaarddekking b verlaagt andere voorzieningen. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -16360,6 +16656,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De uitkering is voor maatschappelijke opvang door centrumgemeenten. De incidentie landt bij dak-en-thuisloos en institutioneel. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht. Het inkomen van deze eigenaren is niet gemeten, dus die last blijft bij de inkomensindeling en verschuift deze groepsscore niet. Standaarddekking b verlaagt andere uitgaven. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -16789,6 +17091,12 @@
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De uitkering is voor beschermd wonen en de beweging naar beschermd thuis. De incidentie landt bij institutioneel, dak-en-thuisloos en huur-met-huurtoeslag. Geen eigen dekking. Standaarddekking a is lastenverzwaring naar draagkracht. Het inkomen van deze eigenaren is niet gemeten, dus die last blijft bij de inkomensindeling en verschuift deze groepsscore niet. Standaarddekking b verlaagt andere uitgaven. De huurinkomsten van deze eigenaren blijven buiten die korting.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -17210,6 +17518,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen afzonderlijk effect voor deze groep vastgesteld.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De brede aanpak voor tehuizen noemt geen plaatsen, geen prijs en geen rol voor deze eigenaren. De incidentie noemt zorgaanbieders en landt bij institutioneel en dak-en-thuisloos. De kosten zijn onbekend, dus er is geen ingevulde dekking, zoals bij de inkomenseffecten.",
               "bronnen": []
             }
           ],
@@ -17835,6 +18149,33 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 1.2 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Het verbod op huisuitzetting om een financiële reden sluit de rechterlijke beëindiging bij wanbetaling. Artikel 231 lid 1 geldt voor een huurovereenkomst van een gebouwde onroerende zaak en maakt geen onderscheid naar corporatie of natuurlijk persoon. Onbetaalde huur die niet meer via uitzetting kan worden afgedwongen, is een overdracht van deze eigenaren naar de huurder. Een aantal uitzettingen bij natuurlijke personen is niet geopend. Daarom een enkele min.",
+              "bronnen": [
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "Ontbinding van een huurovereenkomst met betrekking tot een gebouwde onroerende zaak alsmede een woonwagen in de zin van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026. De zin loopt daarna door via verwijzingen naar artikel 235, 236 en 236a."
+                },
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter, behoudens in het geval van lid 2 en van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026."
+                },
+                {
+                  "id": "SCR-2-013",
+                  "citaat": "\"EigenarenHuurwoningen_1\":375890",
+                  "vindplaats": "86288NED, EigenarenVanHuurwoningen=Totaal natuurlijke personen (A069685), Perioden=2024JJ00 (1 januari 2024), kolom EigenarenHuurwoningen_1."
+                },
+                {
+                  "id": "SCR-2-014",
+                  "citaat": "Totaal aantal natuurlijke personen met huurwoningen in eigendom. Natuurlijke personen zijn mensen die in het recht als rechtssubject zijn erkend en daarmee drager zijn van wettelijke rechten en plichten. Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "86288NED, categorie EigenarenVanHuurwoningen, code A069685, veld Description."
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -18243,6 +18584,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -18613,6 +18960,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -19065,6 +19418,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.9 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -19617,6 +19976,33 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 1.2 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. De maatregel laat uitzetting door particuliere verhuurders alleen nog toe bij criminele activiteiten. Wanbetaling valt dan buiten de ontbinding wegens een tekortkoming uit artikel 231 lid 1. Onbetaalde huur blijft een overdracht van deze eigenaren naar de huurder. BV's en corporaties horen niet bij deze groep. Een aantal uitzettingen bij natuurlijke personen is niet geopend. Daarom een enkele min.",
+              "bronnen": [
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "Ontbinding van een huurovereenkomst met betrekking tot een gebouwde onroerende zaak alsmede een woonwagen in de zin van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026. De zin loopt daarna door via verwijzingen naar artikel 235, 236 en 236a."
+                },
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter, behoudens in het geval van lid 2 en van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026."
+                },
+                {
+                  "id": "SCR-2-013",
+                  "citaat": "\"EigenarenHuurwoningen_1\":375890",
+                  "vindplaats": "86288NED, EigenarenVanHuurwoningen=Totaal natuurlijke personen (A069685), Perioden=2024JJ00 (1 januari 2024), kolom EigenarenHuurwoningen_1."
+                },
+                {
+                  "id": "SCR-2-014",
+                  "citaat": "Totaal aantal natuurlijke personen met huurwoningen in eigendom. Natuurlijke personen zijn mensen die in het recht als rechtssubject zijn erkend en daarmee drager zijn van wettelijke rechten en plichten. Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "86288NED, categorie EigenarenVanHuurwoningen, code A069685, veld Description."
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -20060,6 +20446,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 6.5 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -20465,6 +20857,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 23.6 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -20912,6 +21310,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.6 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -21338,6 +21742,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.7 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -21790,6 +22200,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.5 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -22244,6 +22660,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.5 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -22687,6 +23109,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.9 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -23095,6 +23523,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -23548,6 +23982,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 4.7 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -24003,6 +24443,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 3.5 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -24403,6 +24849,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -24863,6 +25315,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.5 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -25254,6 +25712,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -25778,6 +26242,33 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 1.2 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Het verbod dekt elke huisuitzetting zonder alternatieve woning, dus ook die door een natuurlijk persoon met huurwoningen. De rechterlijke ontbinding bij een tekortkoming van de huurder wordt uitgesteld tot er een andere woning is. Huurderving in die periode is een overdracht van deze eigenaren naar de huurder. Een aantal uitzettingen bij natuurlijke personen is niet geopend. Daarom een enkele min.",
+              "bronnen": [
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "Ontbinding van een huurovereenkomst met betrekking tot een gebouwde onroerende zaak alsmede een woonwagen in de zin van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026. De zin loopt daarna door via verwijzingen naar artikel 235, 236 en 236a."
+                },
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter, behoudens in het geval van lid 2 en van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026."
+                },
+                {
+                  "id": "SCR-2-013",
+                  "citaat": "\"EigenarenHuurwoningen_1\":375890",
+                  "vindplaats": "86288NED, EigenarenVanHuurwoningen=Totaal natuurlijke personen (A069685), Perioden=2024JJ00 (1 januari 2024), kolom EigenarenHuurwoningen_1."
+                },
+                {
+                  "id": "SCR-2-014",
+                  "citaat": "Totaal aantal natuurlijke personen met huurwoningen in eigendom. Natuurlijke personen zijn mensen die in het recht als rechtssubject zijn erkend en daarmee drager zijn van wettelijke rechten en plichten. Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "86288NED, categorie EigenarenVanHuurwoningen, code A069685, veld Description."
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -26209,6 +26700,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "De uitvoeringskosten zijn klein per huishouden. Extra uitkeringen zijn een overdracht met onbekend volume. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -26651,6 +27148,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.5 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -27099,6 +27602,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.7 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -27660,6 +28169,33 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "-",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 1.2 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. De maatregel moet huisuitzetting bij betalingsachterstand voorkomen, ook bij verhuurders die natuurlijke personen zijn. Dat beperkt de rechterlijke route bij wanbetaling. De tekst schrapt niet elke financiële uitzetting wettelijk. Onbetaalde huur is een overdracht van deze eigenaren naar de huurder. Een aantal uitzettingen bij natuurlijke personen is niet geopend. Daarom een enkele min.",
+              "bronnen": [
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "Ontbinding van een huurovereenkomst met betrekking tot een gebouwde onroerende zaak alsmede een woonwagen in de zin van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026. De zin loopt daarna door via verwijzingen naar artikel 235, 236 en 236a."
+                },
+                {
+                  "id": "SCR-2-012",
+                  "citaat": "op de grond dat de huurder tekortgeschoten is in de nakoming van zijn verplichtingen, kan slechts geschieden door de rechter, behoudens in het geval van lid 2 en van",
+                  "vindplaats": "Burgerlijk Wetboek Boek 7, artikel 231 lid 1, geldig op 1 januari 2026."
+                },
+                {
+                  "id": "SCR-2-013",
+                  "citaat": "\"EigenarenHuurwoningen_1\":375890",
+                  "vindplaats": "86288NED, EigenarenVanHuurwoningen=Totaal natuurlijke personen (A069685), Perioden=2024JJ00 (1 januari 2024), kolom EigenarenHuurwoningen_1."
+                },
+                {
+                  "id": "SCR-2-014",
+                  "citaat": "Totaal aantal natuurlijke personen met huurwoningen in eigendom. Natuurlijke personen zijn mensen die in het recht als rechtssubject zijn erkend en daarmee drager zijn van wettelijke rechten en plichten. Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "86288NED, categorie EigenarenVanHuurwoningen, code A069685, veld Description."
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -28055,6 +28591,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -28439,6 +28981,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -28881,6 +29429,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.7 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -29308,6 +29862,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Op de horizon geen budgettair beslag, dus geen van de twee standaarddekkingen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -29697,6 +30257,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -30067,6 +30633,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -30470,6 +31042,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -30979,6 +31557,23 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 2.4 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. De meldplicht bij huurachterstand geldt al voor elke verhuurder van een woning, dus ook voor natuurlijke personen met huurwoningen. Deze maatregel vergroot de gemeentelijke opvolging. Een extra inkomenseffect voor deze eigenaren is niet gemeten.",
+              "bronnen": [
+                {
+                  "id": "SCR-2-015",
+                  "citaat": "De verhuurder van een tot bewoning bestemde onroerende zaak verstrekt als er achterstand is in het betalen van de huur de contactgegevens van de huurder en de hoogte van de achterstand aan het college voor schuldhulpverlening, als hij:",
+                  "vindplaats": "Besluit gemeentelijke schuldhulpverlening, artikel 2, geldig op 1 januari 2026."
+                },
+                {
+                  "id": "SCR-2-014",
+                  "citaat": "Totaal aantal natuurlijke personen met huurwoningen in eigendom. Natuurlijke personen zijn mensen die in het recht als rechtssubject zijn erkend en daarmee drager zijn van wettelijke rechten en plichten. Het betreft hier particuliere eigenaren.",
+                  "vindplaats": "86288NED, categorie EigenarenVanHuurwoningen, code A069685, veld Description."
+                }
+              ]
             }
           ],
           "inkomenseffecten": {
@@ -31430,6 +32025,12 @@
               "score": "?",
               "toelichting": "Arbeidsmigranten kunnen ook buiten de daklozenschatting vallen. Onduidelijk of zij in de restgroep zitten.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 0.9 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -31866,6 +32467,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 45.4 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],
@@ -32311,6 +32918,12 @@
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
               "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Geen eigen dekking in de maatregel. Standaarddekking is lasten naar draagkracht of generieke uitgavenverlaging. Het sjabloonbedrag is ongeveer 237.2 euro per huishouden per jaar. Onder ongeveer 25 euro per huishouden per jaar blijft het inkomenseffect van de dekking op 0. De baten staan bij de groepen die de maatregel raakt. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
+              "bronnen": []
             }
           ],
           "inkomenseffecten": {
@@ -32703,6 +33316,12 @@
               "groep": "overig-particulier",
               "score": "0",
               "toelichting": "Geen materieel effect op deze groep gevonden in de geopende bronnen.",
+              "bronnen": []
+            },
+            {
+              "groep": "particuliere-verhuurders",
+              "score": "0",
+              "toelichting": "Budgettair beslag onbekend. Welke groep de standaarddekking zou betalen is daardoor niet te verdelen. Geen afzonderlijk effect op natuurlijke personen met huurwoningen in eigendom: het instrument wijst hun geen plicht, verbod of betaling toe.",
               "bronnen": []
             }
           ],

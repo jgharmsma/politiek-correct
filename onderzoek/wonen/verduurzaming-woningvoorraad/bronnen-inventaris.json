@@ -1,6 +1,6 @@
 {
   "thema": "wonen",
-  "toelichting": "Bronnen van de inventaris verduurzaming-woningvoorraad, ID's WON-1501 en hoger. Door de hoofdagent samen te voegen met onderzoek/wonen/bronnen.json. Dezelfde URL kan eerder een lager ID hebben. Dit bestand gebruikt alleen de nieuwe ID's. WON-1507 is het CPB-rapport Keuzes in Kaart. Citaten van partijbedragen zijn de voorstellen zoals het CPB ze heeft geboekt, geen aanbeveling van het CPB. Bij enkele partij-PDF's lopen twee kolommen in de tekstlaag door elkaar. Alleen aaneengesloten stukken zijn geciteerd. WON-1510: het voorblad noemt juli 2026, geen dag. Het datumveld is 1 juli. WON-1511: het voorblad noemt december 2025, geen dag. Het datumveld is 1 december. WON-1512: het voorblad noemt april 2025. Het datumveld is 1 april. WON-1513: de pagina noemt geen publicatiedag. Het datumveld is de controledatum van het kader (31 oktober 2026). WON-1523 tot en met WON-1526 zijn in de herstelronde toegevoegd. Horizonboeking v1.10 (2 november 2026) heropent WON-1502, WON-1503, WON-1505, WON-1507 en WON-1508 voor de kolommen 2030 en 2031 en voor de KiK-zinnen over 2035 en 2036. Geen nieuw ID. WON-1523 en WON-1525 zijn branchebronnen voor eenheidsprijs en volume, geen planbureau. WON-1524 is een eigen kostenraming van Milieu Centraal.",
+  "toelichting": "Bronnen van de inventaris verduurzaming-woningvoorraad, ID's WON-1501 en hoger. Door de hoofdagent samen te voegen met onderzoek/wonen/bronnen.json. Dezelfde URL kan eerder een lager ID hebben. Dit bestand gebruikt alleen de nieuwe ID's. WON-1507 is het CPB-rapport Keuzes in Kaart. Citaten van partijbedragen zijn de voorstellen zoals het CPB ze heeft geboekt, geen aanbeveling van het CPB. Bij enkele partij-PDF's lopen twee kolommen in de tekstlaag door elkaar. Alleen aaneengesloten stukken zijn geciteerd. WON-1510: het voorblad noemt juli 2026, geen dag. Het datumveld is 1 juli. WON-1511: het voorblad noemt december 2025, geen dag. Het datumveld is 1 december. WON-1512: het voorblad noemt april 2025. Het datumveld is 1 april. WON-1513: de pagina noemt geen publicatiedag. Het datumveld is de controledatum van het kader (31 oktober 2026). WON-1523 tot en met WON-1526 zijn in de herstelronde toegevoegd. Horizonboeking v1.10 (2 november 2026) heropent WON-1502, WON-1503, WON-1505, WON-1507 en WON-1508 voor de kolommen 2030 en 2031 en voor de KiK-zinnen over 2035 en 2036. WON-1527 tot en met WON-1530 zijn op 2 november 2026 toegevoegd voor het volume van de hybride norm, de gas- en stroomprijs en de directe emissiefactor. WON-1527: het colofon noemt 2026 zonder dag. Het datumveld is 1 september, de maand in het bestandspad. WON-1523 en WON-1525 zijn branchebronnen voor eenheidsprijs en volume, geen planbureau. WON-1524 is een eigen kostenraming van Milieu Centraal. WON-1530 is de landelijke emissiefactorenlijst, geen planbureau.",
   "bronnen": [
     {
       "id": "WON-1501",
@@ -310,6 +310,54 @@
       "datum": "2026-10-05",
       "categorie": "statistiek",
       "type": "rapport",
+      "betrouwbaarheid": "hoog",
+      "dekking": "nationaal",
+      "gecontroleerd": "2026-11-02"
+    },
+    {
+      "id": "WON-1527",
+      "titel": "Klimaat- en Energieverkenning 2026",
+      "url": "https://www.pbl.nl/system/files/document/2026-09/pbl-2026-klimaat-en-energieverkenning-2026-6050.pdf",
+      "uitgever": "PBL, TNO, CBS en RIVM",
+      "datum": "2026-09-01",
+      "categorie": "wetenschap",
+      "type": "rapport",
+      "betrouwbaarheid": "hoog",
+      "dekking": "nationaal",
+      "gecontroleerd": "2026-11-02"
+    },
+    {
+      "id": "WON-1528",
+      "titel": "Eindverbruikersprijzen aardgas en elektriciteit, CBS 85666NED, totaalprijs exclusief btw en belastingen, 2025",
+      "url": "https://opendata.cbs.nl/ODataApi/odata/85666NED/TypedDataSet?$filter=Prijscomponenten%20eq%20%27A047656%27%20and%20Belastingen%20eq%20%27A047661%27%20and%20Perioden%20eq%20%272025JJ00%27&$select=Perioden,k_569Tot5687M3_2,k_25Tot5MWh_11",
+      "uitgever": "CBS",
+      "datum": "2025-12-31",
+      "categorie": "statistiek",
+      "type": "dataset",
+      "betrouwbaarheid": "hoog",
+      "dekking": "nationaal",
+      "gecontroleerd": "2026-11-02"
+    },
+    {
+      "id": "WON-1529",
+      "titel": "Datadefinitie CBS 85666NED, verbruiksklassen huishoudens aardgas en elektriciteit",
+      "url": "https://opendata.cbs.nl/ODataApi/odata/85666NED/DataProperties",
+      "uitgever": "CBS",
+      "datum": "2025-12-31",
+      "categorie": "statistiek",
+      "type": "dataset",
+      "betrouwbaarheid": "hoog",
+      "dekking": "nationaal",
+      "gecontroleerd": "2026-11-02"
+    },
+    {
+      "id": "WON-1530",
+      "titel": "CO2-emissiefactor aardgas (G-gas), 2025",
+      "url": "https://co2emissiefactoren.nl/factoren/2025/27/135/brandstoffen-energieopwekking-gasvormige-brandstoffen-aardgas-g-gas/",
+      "uitgever": "CO2-emissiefactoren, RVO en Rijkswaterstaat",
+      "datum": "2025-01-01",
+      "categorie": "wetenschap",
+      "type": "dataset",
       "betrouwbaarheid": "hoog",
       "dekking": "nationaal",
       "gecontroleerd": "2026-11-02"

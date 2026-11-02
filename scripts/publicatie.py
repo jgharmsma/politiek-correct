@@ -7,6 +7,7 @@ lib/data/publicatie/<thema>-<subthema>.json. Rekent niets opnieuw: alle getallen
 medianen van de drie normale scoringsruns (zoals het rekenmodel ze gebruikt, H11.40).
 """
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -54,7 +55,7 @@ def maatregel(mid, actie):
 
 uit = {
     "thema": thema, "subthema": subthema, "naam": st.get("naam"), "peildatum": res.get("berekend"),
-    "kaderVersie": res.get("kaderVersie"), "methodiek": "1.6",
+    "kaderVersie": res.get("kaderVersie"), "methodiek": re.search(r"\(v([\d.]+)\)", open(R / "docs" / "methodiek.md", encoding="utf8").readline()).group(1),
     "beleidsscore": res["beleidsscore"], "bewijs": res["bewijs"], "nuEuropa": res["nu"],
     "huidigBeleid": res["huidigBeleid"], "aiVoorstel": res["aiVoorstel"], "verschilAantoonbaar": res["verschilAantoonbaar"],
     "robuust": res["robuust"], "gevoeligheid": res["gevoeligheid"], "controle": res["controle"],

@@ -129,6 +129,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Herstel ronde 1 klaar (2-11):** samengevoegd, bronscript ok (4854/4858, 4 bekende niet-leesbare CBS-URL's). Koopmarkt-starters overgenomen in kader.json en kader.md (status nu: huur, woningbouw en koopmarkt goedgekeurd). **Loopt** (`2026-11-02-wonen-ronde-2.jsonl`): inventaris koopmarkt-starters (Harvey, WON-1401+), hertoets inventaris woningbouw, hertoets kaders verduurzaming en dakloosheid (Codex).
 
+**Ronde 2 uitslag (2-11):** alle drie opnieuw afgekeurd op kleine, echte fouten: woningbouw-inventaris 4 boekingsfouten (restant realisatiestimulans 2030, JA21 dubbele aftrek, uitvoering Duitse variant, uitvoering in budgettair saldo grondheffingen); verduurzaming: verschoven productie-uitstoot zonder boekingsplaats (route: D7-neveneffect); dakloosheid: H11.36 niet toegepast op Aedes-voorbehoud (route: schaal null + lacune). Inventaris koopmarkt klaar (40 maatregelen, 27 bron, 13 onbekend, 0 geschat), bronscript 4996/5000 ok. **Loopt** (`2026-11-02-wonen-herstel-2.jsonl`): laatste herstelronde (2 van 2) voor de drie door Harvey, toets inventaris koopmarkt door Codex.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.

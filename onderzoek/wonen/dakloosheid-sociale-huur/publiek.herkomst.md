@@ -8,6 +8,12 @@ Niet herhaald, omdat de pagina ze zelf toont: beleidsscore, marge, bewijslabel, 
 
 `afwijking` heeft alleen `m-urgentie-wet`. De sleutel `m-bw-integratie` is verwijderd: de pagina toont `afwijking` alleen bij `wijzigingen`, en deze maatregel staat in `buitenBeoordeling`. `ijkpunt.json` zet haar nog op geschrapt en `overeenstemming` nee. Dat bestand is in deze herstelronde niet gewijzigd.
 
+`resultaat.json` (berekend 2026-11-03T08:24:56) heeft nog geen veld `uitsplitsing`. De verdeling is nagelopen met de functie `uitsplitsing` in `lib/rekenmodel/subthema.ts`, op `resultaat.json` `voorstel.maatregelIds`. Dat is dezelfde functie als `scripts/reken.ts`. Uitkomst: totaal 10,075072763380476, gelijk aan `achterstand.p50`; meetcijfers 0; kosten 0; bijeffecten gelijk aan het totaal. Het midden van de achterstand komt dus geheel uit bijeffecten. `kostenPerHuishouden.p50` is positief: de kosten per huishouden zijn hoger. De tekst noemt die getallen niet, omdat de pagina ze toont zodra het veld in de publicatie staat.
+
+De gewichten hieronder zijn medianen over de drie normale runs in `dossier.json`. Ontbreekt een score in een run, dan telt die als 0. Een controle overschrijft een neveneffect op hetzelfde doel: vrijheid en regeldruk op D5, klimaat op D7, houdbaarheid op D8. Toegevoegde maatregelen tellen mee zoals gescoord. Bij de geschrapte voorrangsregeling keren de tekens om.
+
+Alle tekstvelden samen zijn 9.500 tekens. Een paar eerder goedgekeurde zinnen zijn daarvoor korter, zonder een getal weg te laten. De som "ongeveer een derde" bij geluid staat niet meer als zin; 7 en 26 procent staan er nog.
+
 ## vraag, situatie, kernzin
 
 - Wachten op een sociale huurwoning, dakloosheid, slechte woning, vooruitgang en inleveren: `onderzoek/wonen/kader.json`, subthema `dakloosheid-sociale-huur`, en de subdoelen zoektijd, voorrang, huisuitzettingen, dakloze mensen en zware woondeprivatie. De vraag legt geen beleidsdoel in de zin.
@@ -41,7 +47,7 @@ Klasse, omschrijving en koppeling: `onderzoek/wonen/signalering.json`.
 - P-14. 33 duizend op 1 januari 2024, 18 tot 65 jaar. "Bijna 27 duizend" in de omschrijving is hier 26,6 duizend, uit `kader.json` `dakloze-mensen.basislijn` (2022). Kinderen en 65-plussers: omschrijving. Telt mee tegen nul, niet tegen andere landen: koppelingstoelichting (schaal anker, geen Europese vergelijking) en `politiekDoel` 0.
 - P-06. 28 maanden in 2024, alleen wie in de afgelopen twee jaar naar een corporatiewoning verhuisde: `kader.json` `zoektijd-corporatie.huidig` en `signalering.json` P-06. Kop noemt 29 maanden: dezelfde toelichting in het kader. Private huur negen maanden: omschrijving P-06. Telt niet mee: schaal null, twee metingen (27 en 28 maanden), alleen geslaagde verhuizers (`KL-WON-1302`). "Weinig metingen" is die twee metingen.
 - P-16. Stijging van 10 procent tot ongeveer 1300 in 2024. Bronzin "zo'n 1.300"; in de tekst zonder duizendtalpunt. Enquête, doorgerekend naar de sector: omschrijving P-16. Telt niet mee omdat niet elk jaar dezelfde corporaties meedoen: `kader.json` basislijn `huisuitzettingen-corporaties` en schaal null.
-- P-26. 7, 26 en 66 procent, jaar 2024: `kader.json` `geluidsoverlast-woning.huidig`. Ongeveer een derde is 7 plus 26, zoals de omschrijving van P-26. Alle bewoners. Telt niet mee: rol context, geen richting uit de enquête.
+- P-26. 7, 26 en 66 procent, jaar 2024: `kader.json` `geluidsoverlast-woning.huidig`. 7 plus 26 is ongeveer een derde, zoals de omschrijving van P-26. Die som staat niet apart in de tekst. Alle bewoners. Telt niet mee: rol context, geen richting uit de enquête.
 - P-28. 31 van de 79 en 46 van de 87: omschrijving. Geen jaartal bij het vragenlijstvenster, daarom ook niet in de tekst. Geen meting van alle bewoners van instellingen: koppelingstoelichting (`KL-WON-1316`).
 
 ## watHetKabinetDoet
@@ -68,8 +74,8 @@ Sleutels: vier toevoegingen en de schrapping uit `publicatie.wijzigingen`, plus 
 ### m-fi-huurcontract
 
 - Huurcontract met begeleiding, eerst een woning: `instrument`. "Het raakt dakloze mensen in opvang, gemeenten en organisaties die begeleiden" is de doelgroep, niet een zin dat zij de maatregel "uitvoeren".
-- Het voorstel noemt niet waar de woningen vandaan komen: `instrument` en `omvang` noemen geen voorraad of nieuwbouw.
-- Geen Nederlands aantal; in het buitenland meer dan 3000 appartementen: `instrument.omvang` ("meer dan 3.000"). In de tekst zonder duizendtalpunt.
+- Het voorstel noemt niet waar de woningen vandaan komen, en geen Nederlands aantal: `instrument` en `omvang` noemen geen voorraad of nieuwbouw.
+- In het buitenland meer dan 3000 appartementen: `instrument.omvang` ("meer dan 3.000"). In de tekst zonder duizendtalpunt.
 - Geschat 30 (15 tot 60): `kosten`.
 
 ### m-briefadres-volt
@@ -122,22 +128,22 @@ Alleen `m-urgentie-wet`, omdat `ijkpunt.json` `overeenstemming` daar "nee" is en
 Aantallen: `publicatie.groepen`. Richting van het pakket: `publicatie.breedte.perGroep`. Netto 2 is "het meest", netto 1 is vooruit, netto 0 is "veranderen niet".
 
 - dak-en-thuisloos: 33000, in de tekst 33 duizend, netto 2. Reden in de tekst: huurcontract (publicatie netto 2), briefadres (netto 1), uitzettingsverbod (netto 1) en terugkeer (netto 1). Het schrappen van voorrang haalt een plus weg. De scores zijn begrensd op 2.
-- huur-met-huurtoeslag: 2443800, ongeveer 2,4 miljoen, netto 2. Niet iedereen: het verbod helpt wie door geldproblemen uit huis dreigt te worden gezet. Ongeveer 1300 in 2024 bij corporaties: `kader.json` `huisuitzettingen-corporaties.huidig` 1300 (WON-1327). Minder verdringing: schrappen van `m-urgentie-wet` keert de min voor deze groep om (`dossier.json`: "Voorrang verdringt andere zoekenden in de sociale huur").
+- huur-met-huurtoeslag: 2443800, ongeveer 2,4 miljoen, netto 2. De zin is volledig: zij gaan ook vooruit. Niet iedereen: het verbod helpt alleen wie dreigt te worden uitgezet. Ongeveer 1300 in 2024 bij corporaties: `kader.json` `huisuitzettingen-corporaties.huidig` 1300 (WON-1327). Minder verdringing: schrappen van `m-urgentie-wet` keert de min voor deze groep om (`dossier.json`: "Voorrang verdringt andere zoekenden in de sociale huur").
 - huur-zonder-huurtoeslag: 3722300, ongeveer 3,7 miljoen, netto 1. Die plus staat op het uitzettingsverbod.
-- institutioneel: 289000, ongeveer 290 duizend, netto 1. "Ook opvang en detentie" is de groepsnaam "zorginstellingen, opvang, detentie e.d.". De opvang is dan geen verblijf meer: `dossier.json` bij `m-fi-huurcontract`, "De opvangplaats verdwijnt als institutioneel verblijf."
+- institutioneel: 289000, ongeveer 290 duizend, netto 1. "Ook opvang en detentie" is de groepsnaam "zorginstellingen, opvang, detentie e.d.". "Volgens de berekening" en "een deel van de opvang een gewone huurwoning wordt": het netto 1 is de mediaan. Run 1: "De opvangplaats verdwijnt als institutioneel verblijf." Run 2: score 0, geen materieel effect. Run 3: "De tijdelijke voorziening verliest bewoners aan zelfstandige huur." Alle drie bij `m-fi-huurcontract`, groep `institutioneel`.
 - eigenaar-bewoner: 11341200, ongeveer 11,3 miljoen, netto 0.
 - overig-particulier: 113642, ongeveer 114 duizend. In de tekst "mensen zonder waargenomen inkomen", de groepsnaam "zonder waargenomen inkomen of buiten de armoedestatistiek". Netto 0.
 - particuliere-verhuurders: 375890, ongeveer 380 duizend. Niet in `breedte.perGroep`. Op het uitzettingsverbod netto -1. "De percentages hierboven tellen hen niet mee" volgt uit `extraGroepen` en uit de groepsnaam van eigenaar-bewoners (particuliere verhuurders die zelf in een koopwoning wonen zitten daar al).
 
 - Twee kanten van schrappen: dakloze gezinnen achteruit, andere zoekenden en vooral huurtoeslag vooruit. Per saldo beide netto 2: `breedte.perGroep`.
-- Geen eigen dekking bij de vier toevoegingen: `dossier` `dekking.omschrijving` ("generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging"). In de tekst: hogere belastingen naar draagkracht of lagere uitgaven elders. Wie dat betaalt of daarvan afhankelijk is, staat niet als aparte woongroep in `breedte.perGroep`.
+- Geen eigen dekking bij de vier toevoegingen: `dossier` `dekking.omschrijving` ("generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging"). In de tekst: wie meer belasting betaalt of van een uitgave elders afhankelijk is, levert in. Die personen staan niet als aparte woongroep in `breedte.perGroep`. De kostenalinea herhaalt die dekking niet.
 
 ## kosten
 
 - 30 (15 tot 60), 8 (4 tot 16), 10 (5 tot 20) en 8 (4 tot 16): `dossier` `kosten` van `m-fi-huurcontract`, `m-briefadres-volt`, `m-uitzetting-financieel-pvdd` en `m-terugkeer-cda`. "Geschat, geen bronbedrag": alle vier `kostenStatus` geschat. `inventaris.json` noemt een aanname omdat het programma of de bron geen bedrag geeft.
 - De haakjes zijn `laag` en `hoog`. `zekerheid` legt uit dat die ruimte de onzekerheid is.
 - Begrotingseffect briefadres leeg: `m-briefadres-volt.budgettair` null. Reden: `dekking` ("Het extra beroep op toeslagen en uitkeringen is niet geraamd").
-- Geen eigen dekking: `dekking` van die vier, zoals hierboven.
+- Geen eigen dekking staat bij wie merkt iets, niet nog eens in deze alinea: `dekking` van die vier, zoals hierboven.
 - Voorrang, aangenomen 6 (3 tot 12), valt weg: `m-urgentie-wet.kosten` en `resultaat.json` `voorstel.geschrapt`.
 - Beschermd wonen ongeveer 2,0 miljard per jaar vanaf 2027 telt niet mee in de kosten van het voorstel: `m-bw-integratie` staat in `publicatie.buitenBeoordeling`, niet in `wijzigingen`. De pagina toont de kosten per huishouden zonder deze post.
 
@@ -150,8 +156,17 @@ Aantallen: `publicatie.groepen`. Richting van het pakket: `publicatie.breedte.pe
 - Tien woonzorgproeven, kosten onbekend, daarom geen besparing: `dossier` `m-wlz-pilots` (`kostenStatus` onbekend) en `resultaat.json` `waarschuwingen` (stand vast op huidig beleid).
 - Huisvestingstaak 186 tot 804 miljoen euro lagere kosten per jaar: `m-taakstelling.kosten` laag -804 en hoog -186. Het midden -396 staat bij het kabinet.
 
+### Bijeffecten
+
+- Het grootste deel van de voorsprong komt uit bijeffecten. Kosten per huishouden zijn hoger. Dat zijn inschattingen, geen metingen: de uitsplitsing hierboven (bijeffecten gelijk aan het totaal, meetcijfers 0, kosten 0) en `kostenPerHuishouden.p50` positief. De scores in de runs zijn richtingen op een schaal van min 2 tot plus 2, geen meting.
+- Zwaarst, gezondheid, netto +2. Stabieler wonen: `m-fi-huurcontract` neveneffect D2, score 1 in alle drie de runs. Minder uithuisplaatsing: `m-uitzetting-financieel-pvdd` neveneffect D2, score 1 in run 2 en 3, afwezig in run 1, mediaan 1.
+- Zwaarst, inkomen, netto +2. Woning houden: hetzelfde uitzettingsverbod, neveneffect D1, score 1 in alle drie de runs (het deel dat niet al in het aantal dakloze mensen zit). Toeslagen via briefadres: `m-briefadres-volt` neveneffect D1, score 1 in alle drie de runs.
+- De controles wegen minder. Voorrang schrappen en een soepeler briefadres wegen positief, het uitzettingsverbod negatief voor verhuurders: controle vrijheid en regeldruk (D5). `m-urgentie-wet` score -1 in alle drie de runs, bij schrappen +1. `m-briefadres-volt` scores 1, -1 en 1, mediaan 1. `m-uitzetting-financieel-pvdd` scores -1, -1 en -2, mediaan -1. Netto van deze drie: +1.
+- Huurcontract zonder dekking weegt negatief: controle houdbaarheid (D8, overheidsfinanciën later) bij `m-fi-huurcontract`, scores -1, -1 en 0, mediaan -1. Klimaat (D7) is 0 op de maatregelen die veranderen en weegt niet mee.
+- Een langer wachten voor andere zoekenden (neveneffect D4 bij `m-urgentie-wet`, scores -1, -1 en 0, mediaan -1, bij schrappen +1) weegt minder dan gezondheid en inkomen. Dat staat bij wie merkt iets als minder verdringing, niet nog eens bij de zwaarste bijeffecten.
+
 ## totstandkoming
 
-- Kader, inventaris en dossier goedgekeurd: `kader.json` subthema `dakloosheid-sociale-huur.status`, `inventaris.json` `status`, `dossier.json` `status`. Wat het onderdeel meet, het politieke doel, het huidige beleid en de andere voorstellen staan in die drie bestanden.
+- Kader, inventaris en dossier goedgekeurd: `kader.json` subthema `dakloosheid-sociale-huur.status`, `inventaris.json` `status`, `dossier.json` `status`. De tekst herhaalt niet meer wat die bestanden bevatten. Wat het onderdeel meet, het politieke doel, het huidige beleid en de andere voorstellen staan daar wel.
 - Drie beoordelingen en een vierde in andere woorden: `dossier.json` `scoringen[].run.soort` (drie keer normaal, een keer spiegel).
 - De pagina noemt zelf dat het rekenmodel het voorstel koos en volgens welke methodiekversie. Die zinnen staan daarom niet in de tekst.

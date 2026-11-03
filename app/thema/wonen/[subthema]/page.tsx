@@ -128,7 +128,9 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
             {s.verschilAantoonbaar
               ? ""
               : s.controle && s.controle.voorzichtig > 0
-                ? "Op de cijfers die we meten, is het verschil tussen het voorstel en het huidige beleid niet met voldoende zekerheid aan te tonen. De voorsprong van het voorstel komt vooral uit lagere kosten of uit bijeffecten, zoals minder regels."
+                ? `Op de cijfers die we meten, is het verschil tussen het voorstel en het huidige beleid niet met voldoende zekerheid aan te tonen. De voorsprong van het voorstel komt vooral ${
+                    !s.uitsplitsing ? "uit kosten of bijeffecten" : s.uitsplitsing.bijeffecten >= s.uitsplitsing.kosten ? "uit bijeffecten op andere doelen" : "uit lagere kosten"
+                  }.`
                 : "Het verschil tussen het voorstel en het huidige beleid is niet met voldoende zekerheid aan te tonen."}
           </Tekst>
           <Tekst>

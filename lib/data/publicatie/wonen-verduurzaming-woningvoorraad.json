@@ -1,0 +1,1108 @@
+{
+  "thema": "wonen",
+  "subthema": "verduurzaming-woningvoorraad",
+  "naam": "Verduurzaming woningvoorraad",
+  "peildatum": "2026-11-03T08:23:46.667Z",
+  "kaderVersie": 6,
+  "methodiek": "1.11",
+  "beleidsscore": {
+    "p10": 81.58753724572111,
+    "p50": 86.94093693938709,
+    "p90": 92.25720439186281
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "nuEuropa": 72.65170407315046,
+  "huidigBeleid": {
+    "p10": 54.0592733174909,
+    "p50": 60.32551894659458,
+    "p90": 68.18333556438935
+  },
+  "aiVoorstel": {
+    "p10": 54.746416499826495,
+    "p50": 61.902251079236024,
+    "p90": 70.0244350778962
+  },
+  "verschilAantoonbaar": false,
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-svve",
+        "m-svoh",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-warmtefonds",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-nplv",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-label-efg",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-epbd-tranches",
+        "m-warmtenet-overname",
+        "m-gl-wijkaanpak",
+        "m-gl-huurkorting",
+        "m-d66-batterijen",
+        "m-sp-isolatie"
+      ],
+      "overlap": 0.8571428571428571,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel warm-wonen-lage-inkomens",
+      "voorstel": [
+        "m-svve",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-nplv",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-label-efg",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-epbd-tranches",
+        "m-warmtenet-overname",
+        "m-sp-isolatie",
+        "m-d66-batterijen",
+        "m-pvdd-huur-na-isolatie"
+      ],
+      "overlap": 0.45454545454545453,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel uitstoot-huishoudens",
+      "voorstel": [
+        "m-svve",
+        "m-svoh",
+        "m-sah-warmteprojecten",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-warmtefonds",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-nplv",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-label-efg",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-epbd-tranches",
+        "m-warmtenet-overname",
+        "m-gl-huurkorting",
+        "m-d66-batterijen",
+        "m-cu-nip"
+      ],
+      "overlap": 0.7142857142857143,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 9.021562126021234,
+    "verwacht": 12.416927701038464
+  },
+  "kostenPerHuishouden": {
+    "p10": -69.19808981971924,
+    "p50": -14.411048488196261,
+    "p90": 32.87199066557417
+  },
+  "breedte": {
+    "positief": 0.9757207039960336,
+    "negatief": 0,
+    "neutraal": 0.02427929600396635,
+    "perGroep": [
+      {
+        "groep": "eigenaar-bewoner",
+        "netto": 2
+      },
+      {
+        "groep": "huur-met-huurtoeslag",
+        "netto": 2
+      },
+      {
+        "groep": "huur-zonder-huurtoeslag",
+        "netto": 1
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "dak-en-thuisloos",
+        "netto": 0
+      },
+      {
+        "groep": "overig-particulier",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "warm-wonen-lage-inkomens",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de personen onder 60% mediaan",
+      "indicator": "Aandeel personen onder 60 procent van het mediane equivalente inkomen dat de woning niet voldoende warm kan houden (zelfrapportage, EU-SILC)",
+      "huidig": {
+        "waarde": 21.3,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1201",
+          "citaat": "21.3",
+          "vindplaats": "ilc_mdes01, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+        }
+      },
+      "nu": 45.30340814630092,
+      "huidigBeleid": {
+        "p10": 8.12020142055621,
+        "p50": 20.71636134779765,
+        "p90": 36.36667112877871
+      },
+      "aiVoorstel": {
+        "p10": 9.606020188723338,
+        "p50": 23.804502158472058,
+        "p90": 40.048870155792414
+      }
+    },
+    {
+      "id": "uitstoot-huishoudens",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "megaton CO2-equivalent per jaar",
+      "indicator": "Directe broeikasgasuitstoot van de klimaatsector particulier huishouden (CBS 85669NED, SBI-sectie T, totaal broeikasgassen)",
+      "huidig": {
+        "waarde": 11.8,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1208",
+          "citaat": "11.8",
+          "vindplaats": "85669NED, klimaatsector 1050010, emissie T001372, 2025JJ00. Voorlopig (WON-1211)."
+        }
+      },
+      "nu": 100,
+      "huidigBeleid": {
+        "p10": 100,
+        "p50": 100,
+        "p90": 100
+      },
+      "aiVoorstel": {
+        "p10": 100,
+        "p50": 100,
+        "p90": 100
+      }
+    },
+    {
+      "id": "uitstoot-gebouwde-omgeving",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "megaton CO2-equivalent per jaar",
+      "indicator": "Directe broeikasgasuitstoot van de klimaatsector gebouwde omgeving (huishoudens plus dienstensector, CBS 85669NED)",
+      "huidig": {
+        "waarde": 16.3,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1213",
+          "citaat": "16.3",
+          "vindplaats": "85669NED, klimaatsector A050127, 2025JJ00. Zelfde getal als de KEV."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1215",
+            "citaat": "uit op 16,3 megaton CO2-equivalenten",
+            "vindplaats": "KEV 2026, paragraaf 4.3. Voorlopige cijfers. De KEV corrigeert dit cijfer niet voor het weer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "efg-labels",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de woningen met een geldig label",
+      "indicator": "Aandeel woningen met een geldig energielabel E, F of G, onder de woningen die een geldig label hebben",
+      "huidig": {
+        "waarde": null,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1218",
+          "citaat": "Het aandeel van de energie-onzuinige labels E, F en G liep terug van 25% in 2010 naar minder dan 14% in 2024.",
+          "vindplaats": "CLO-indicator energielabels, peildatum 31 december 2024. Minder dan 14 is geen puntwaarde. Alleen woningen met een geldig label."
+        },
+        "toelichting": "Geen puntwaarde. Het CLO schrijft minder dan 14 procent van de gelabelde woningen, en dat dit niet de hele voorraad is (KL-WON-1208)."
+      }
+    },
+    {
+      "id": "administratieve-lasten-verduurzaming",
+      "naam": null,
+      "rol": "vrijheid",
+      "eenheid": "euro per jaar",
+      "indicator": "Administratieve lasten in euro per jaar voor eigenaren en verhuurders door de energieprestatie-eisen voor bestaande woningen, bij gelijk blijvende energieprestatie en uitstoot",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null,
+        "toelichting": "Geen bedrag. De KEV noemt normering, subsidie en handhaving, niet een last in euro of uren."
+      }
+    },
+    {
+      "id": "niet-aangenaam-koel",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de huishoudens in de genoemde groep",
+      "indicator": "Aandeel huishoudens dat de woning naar eigen zeggen niet aangenaam koel kan krijgen, zoals WoON dat uitspreekt naar koop en huur",
+      "huidig": {
+        "waarde": null,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1222",
+          "citaat": "geeft een kwart aan dat de woning niet aangenaam is te koelen. Van de huurders is dat bijna de helft.",
+          "vindplaats": "samenvatting. Een kwart geldt voor bewoners van een koopwoning, bijna de helft voor huurders. Geen landelijk totaal, daarom staat waarde leeg."
+        }
+      }
+    },
+    {
+      "id": "vocht-schimmel-klachten",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de huishoudens",
+      "indicator": "Aandeel huishoudens dat naar eigen zeggen last heeft van vocht en/of schimmel, totaal en naar koop, corporatiehuur en private huur (WoON)",
+      "huidig": {
+        "waarde": 20,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1222",
+          "citaat": "Eén op de vijf huishoudens heeft naar eigen zeggen last van vocht en/of schimmel in de woning.",
+          "vindplaats": "samenvatting. Eén op de vijf is 20%. De tabelrij Totaal geeft 15% in 2021 en 20% in 2024."
+        }
+      }
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "eigenaar-bewoner",
+      "naam": "Eigenaar-bewoners (inclusief inwonenden en particuliere verhuurders die zelf in een koopwoning wonen)",
+      "aantalPersonen": 11341200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-met-huurtoeslag",
+      "naam": "Huurders met huurtoeslag (corporatie en particulier)",
+      "aantalPersonen": 2443800,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-zonder-huurtoeslag",
+      "naam": "Huurders zonder huurtoeslag (corporatie, gereguleerd particulier, middenhuur en vrije sector)",
+      "aantalPersonen": 3722300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens (zorginstellingen, opvang, detentie e.d.)",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "dak-en-thuisloos",
+      "naam": "Dakloze mensen (CBS-schatting, 18 tot 65 jaar)",
+      "aantalPersonen": 33000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-particulier",
+      "naam": "Overige inwoners in particuliere huishoudens zonder waargenomen inkomen of buiten de armoedestatistiek",
+      "aantalPersonen": 113642,
+      "kwetsbaar": true
+    },
+    {
+      "id": "particuliere-verhuurders",
+      "naam": "Natuurlijke personen met huurwoningen in eigendom",
+      "aantalPersonen": 375890,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [
+    "particuliere-verhuurders"
+  ],
+  "wijzigingen": [
+    {
+      "id": "m-sp-isolatie",
+      "actie": "toevoegen",
+      "naam": "1,5 miljoen slecht geïsoleerde woningen aanpakken tot 2030 (SP)",
+      "instrument": {
+        "instrument": "Nationaal isolatieprogramma om 1,5 miljoen slecht geïsoleerde woningen aan te pakken tot 2030, voor huur en koop.",
+        "doelgroep": "Eigenaren en huurders van slecht geïsoleerde woningen.",
+        "omvang": "1,5 miljoen woningen; geen eurobedrag genoemd en niet genoemd wie betaalt. Overlap met S20 en S28: niet dezelfde euro twee keer als een pakket ze samen bevat. Dit is een resultaatvolume, geen extra jaarbedrag voor de overheid.",
+        "looptijd": "Tot 2030, uitvoering in 2027 tot en met 2030."
+      },
+      "kosten": {
+        "waarde": 257,
+        "laag": 40,
+        "hoog": 825
+      },
+      "kostenStatus": "geschat",
+      "budgettair": null,
+      "effecten": [
+        {
+          "subdoel": "warm-wonen-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-huishoudens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-gebouwde-omgeving",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "efg-labels",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-verduurzaming",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-aangenaam-koel",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "vocht-schimmel-klachten",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel voegt een resultaatvolume toe: 1,5 miljoen slecht geïsoleerde huur- en koopwoningen tot 2030. Het programma noemt geen bedrag en geen instrument. CPB en TNO (september 2024) rekenen isolatie tot de isolatiestandaard voor woningen van voor 1992, niet dit volume van 1,5 miljoen. In het basisscenario is het mediane inkomenseffect 1,3 procent voor zittende corporatiehuurders en licht negatief voor woningbezitters en particuliere huurders. Zonder stimuleringsbeleid zijn de inkomenseffecten veel minder gunstig. Ongeveer 15 procent van de eigenaren en particuliere huurders gaat er meer dan 1 procent op achteruit. Comfort en minder kwetsbaarheid voor een hogere energieprijs zijn niet in dat inkomenseffect opgenomen. Of energiearmoede daalt, hangt af van de balans van kosten en opbrengsten. De maatschappelijke rekening in die studie is 21 miljard euro subsidie als alle particuliere woningen van voor 1992 die nog niet aan de standaard voldoen worden geïsoleerd, plus 16 miljard euro bij corporaties. Dat is een grotere voorraad dan 1,5 miljoen woningen. TNO en CBS schatten 510 duizend energiearme huishoudens in 2024 (6,1 procent). Lage energetische kwaliteit komt volgens hen grofweg overeen met label D, E, F of G. Het aantal isolatiemaatregelen neemt sinds 2016 toe. De KEV beschrijft de lokale isolatieaanpak als gericht op slecht geïsoleerde woningen van huishoudens in energiearmoede of met een risico daarop. Het IBO (2023) noemt isolatie tot ten minste de isolatiestandaard wenselijk voor uitstoot, het energiesysteem en wooncomfort. De concrete aanbeveling is normering van de uitfasering van lagere labels bij koop, op een transactiemoment. Dat is een ander instrument dan een ongespecificeerd volume. Geen bron rekent deze 1,5 miljoen woningen door."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-gl-huurkorting",
+      "actie": "toevoegen",
+      "naam": "Huurkorting als een huurwoning de labelnorm mist (GroenLinks-PvdA)",
+      "instrument": {
+        "instrument": "Huurkorting als een huurwoning de energielabelnorm niet haalt: vanaf 2029 15 procent bij label E, F of G en vanaf 2034 40 procent; bij label D 15 procent vanaf 2032 en 25 procent vanaf 2034; vanaf 2034 ook 15 procent als de isolatiestandaard niet is gehaald.",
+        "doelgroep": "Huurders en verhuurders van huurwoningen.",
+        "omvang": "De korting is een overdracht van verhuurder naar huurder. Overlap met S30: zelfde prijsthema, andere percentages en ander ingangsmoment. Niet dezelfde maatregel als de prestatie-eis S49.",
+        "looptijd": "Vanaf 2029, oplopend tot 2034."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 4,
+        "hoog": 16
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 8,
+        "laag": 4,
+        "hoog": 16
+      },
+      "effecten": [
+        {
+          "subdoel": "warm-wonen-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-huishoudens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-gebouwde-omgeving",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "efg-labels",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-verduurzaming",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-aangenaam-koel",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vocht-schimmel-klachten",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 2
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": -2
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "Het voorstel voegt een huurkorting toe als een huurwoning de labelnorm mist: 15 procent vanaf 2029 en 40 procent vanaf 2034 bij label E, F of G, 15 procent vanaf 2032 en 25 procent vanaf 2034 bij label D, en vanaf 2034 15 procent als de isolatiestandaard niet is gehaald. De korting is een overdracht van verhuurder naar huurder. Het PBL (9 juni 2020) beschrijft de split incentive: de lagere energierekening en het extra comfort komen bij de huurder terecht, en dat geeft de verhuurder een prikkel om niet vergaand te verduurzamen. Hetzelfde rapport zegt dat energieprestatiepunten in het woningwaarderingsstelsel de maximale huur verhogen en de investering zo deels terugverdiend kan worden, met als keerzijde een hogere huur en, in sommige gevallen, een route naar de vrije sector. Dat is een ander instrument. Het voorstel houdt de punten in het woningwaarderingsstelsel (m-wws-energielabel) en voegt daar een korting bij een gemiste norm aan toe. Geen geopende bron raamt het effect van deze percentages op uitstoot, energiearmoede of de investering. Een advies van de Afdeling advisering over deze korting is niet gevonden."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-d66-batterijen",
+      "actie": "toevoegen",
+      "naam": "Middelen zodat zonnestroom meer zelf wordt gebruikt, waaronder thuisbatterijen (D66)",
+      "instrument": {
+        "instrument": "Middelen om zelf opgewekte zonnestroom meer zelf te gebruiken, waaronder thuisbatterijen, als intensivering van de verduurzaming van de gebouwde omgeving.",
+        "doelgroep": "Huishoudens met zonnepanelen en netbeheerders.",
+        "omvang": "Cumulatief 1 miljard euro in 2027 tot en met 2030, waarvan 0,4 miljard euro in 2030. De tekst noemt thuisbatterijen, niet isolatie.",
+        "looptijd": "2027 tot en met 2030; daarna geen bedrag."
+      },
+      "kosten": {
+        "waarde": 200,
+        "laag": 200,
+        "hoog": 200
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 200,
+        "laag": 200,
+        "hoog": 200
+      },
+      "effecten": [
+        {
+          "subdoel": "warm-wonen-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-huishoudens",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-gebouwde-omgeving",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "efg-labels",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-verduurzaming",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-aangenaam-koel",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vocht-schimmel-klachten",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "nee",
+        "toelichting": "Het voorstel voegt middelen toe zodat opgewekte zonnestroom meer zelf wordt gebruikt, zoals thuisbatterijen. Keuzes in Kaart boekt 0,4 miljard euro in 2030. CE Delft en Witteveen+Bos (december 2023) bevelen aan geen subsidie in te stellen op thuis- en buurtbatterijen voor CO2-reductie of tegen netcongestie. Een positieve businesscase zou een aanschafsubsidie van 40 tot 80 procent vergen. De wereldwijde emissies van productie en recycling zijn naar hun verwachting groter dan de CO2-reductie in de Nederlandse elektriciteitssector. Met het toenmalige beleid verhogen deze batterijen de piekbelasting, doordat ze op energiemarkten handelen. DNV (23 januari 2025, voor TKI/RVO) schrijft dat de verdienmodellen verhogen van eigen verbruik en energiearbitrage bij de toenmalige prijzen niet genoeg inkomsten genereren om de thuisbatterij terug te verdienen. De twee zinnen staan in de pdf in kolommen en zijn hier als twee aaneengesloten fragmenten geciteerd. Bij een penetratie van 2,5 procent kan handel op de passieve onbalansmarkt congestie geven. Inzet voor meer eigen verbruik van zonnestroom heeft volgens dezelfde alinea geen negatieve impact. De zin loopt in de pdf door na de paginakop. Geen bron raamt een effect op de directe aardgasuitstoot van huishoudens, op energiearmoede of op warm wonen. De KEV beoordeelt dit budget niet. Het einde van de saldering blijft een aparte maatregel in het voorstel. CE Delft beveelt dat einde aan en koppelt daar geen batterijsubsidie aan."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-hybride-norm",
+      "actie": "schrappen",
+      "naam": "Norm slimme hybride warmtepomp bij vervanging van de cv-ketel, vanaf 2029",
+      "instrument": {
+        "instrument": "Verplichting dat bij vervanging van de cv-ketel vanaf 2029 een slimme hybride warmtepomp wordt geplaatst (volgens een vastgelegde norm om het elektriciteitsnet te ontzien), voor woningen die niet op een warmtenet zijn of worden aangesloten.",
+        "doelgroep": "Woningeigenaren die hun cv-ketel vervangen, en installateurs.",
+        "omvang": "Aanname: de helft van 434.000 per jaar geleverde cv-ketels (217.000 woningen) is in 2030 een extra vervanging buiten de warmtenetuitzondering, boven op de warmtepompen die er ook zonder verplichting komen; 6.200 euro per woning bruto. Er is geen vastgesteld aantal.",
+        "looptijd": "Vanaf 2029; een eindjaar is niet genoemd."
+      },
+      "kosten": {
+        "waarde": 244,
+        "laag": 5,
+        "hoog": 1225
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 5,
+        "laag": 2,
+        "hoog": 10
+      },
+      "effecten": [
+        {
+          "subdoel": "warm-wonen-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-huishoudens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-gebouwde-omgeving",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "efg-labels",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-verduurzaming",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "niet-aangenaam-koel",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vocht-schimmel-klachten",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": -1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": -1
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel schrapt de norm dat vanaf 2029 bij vervanging van de cv-ketel een slimme hybride warmtepomp de standaard wordt, buiten woningen die op een warmtenet zijn of worden aangesloten. De KEV 2026 neemt die norm mee als aanvullend beleid. In de gebouwde omgeving is zij het grootste effect van dat aanvullende beleid voor 2040. Mede daardoor ligt de geraamde uitstoot dan meer dan 1 megaton CO2-equivalenten onder het basispad. In paragraaf 4.3 is de extra reductie van al het aanvullende beleid in 2040 circa 1 megaton, en in 2030 circa 0,3 megaton. Die 0,3 megaton is niet alleen deze norm. Uitwerking en handhaving zijn nog niet bekend. De bandbreedte rekent daarom ook met geen extra warmtepompen. De norm geldt alleen waar een warmtenet niet de meest geschikte oplossing is, en een volledig elektrische pomp voldoet ook. Het IBO van 2023 beoordeelt deze norm van 2029 niet. Zijn aanbeveling is normering van slechte labels en isolatie tot de standaard, plus een hogere energiebelasting op aardgas. Een advies van de Afdeling advisering over deze norm is niet gevonden. De norm is op 7 oktober 2026 aangekondigd en op de peildatum nog geen vastgesteld besluit. Schrappen wijkt af van de 2040-toerekening in de KEV en sluit aan bij de mogelijkheid dat de norm geen extra pompen oplevert."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-isde",
+      "actie": "schrappen",
+      "naam": "Investeringssubsidie duurzame energie en energiebesparing (ISDE)",
+      "instrument": {
+        "instrument": "Subsidie voor zonneboilers, (hybride) warmtepompen, isolatie, ventilatie, aansluiting op een warmtenet en elektrische kookplaten. Deelname is vrijwillig.",
+        "doelgroep": "Huishoudens en woningeigenaren die deze voorzieningen aanschaffen.",
+        "omvang": "Geraamd budget van 499 miljoen euro voor 2027; de raming daalt van 523 miljoen euro in 2025 naar 347 miljoen euro in 2030. Zonnepanelen staan niet in de opsomming van voorzieningen.",
+        "looptijd": "Doorlopend tot en met 2030; voor 2035 is geen budget genoemd."
+      },
+      "kosten": {
+        "waarde": 177,
+        "laag": 88.5,
+        "hoog": 354
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 177,
+        "laag": 88.5,
+        "hoog": 354
+      },
+      "effecten": [
+        {
+          "subdoel": "warm-wonen-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-huishoudens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-gebouwde-omgeving",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "efg-labels",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-verduurzaming",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-aangenaam-koel",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "vocht-schimmel-klachten",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "nee",
+        "toelichting": "Het voorstel schrapt de Investeringssubsidie duurzame energie en energiebesparing. CE Delft en SEO (maart 2025) evalueren 2019-2023 en bevelen aan de regeling zoveel mogelijk te continueren, omdat zij een significante bijdrage levert aan verduurzaming en CO2-reductie. De bruto reductie is 663 kiloton CO2 per jaar. Hard additioneel is 17 procent, 95 kiloton per jaar. Met zachte additionaliteit is dat 63 procent, 334 kiloton. 37 procent zou ook zonder de ISDE zijn gedaan. Bruto kost een ton 94 euro. Netto is dat 147 euro bij harde en zachte additionaliteit samen, en 552 euro als alleen de harde telt. Spouwmuur- en vloerisolatie zijn relatief doelmatig, de zonneboiler niet. De evaluatie zegt daarom te overwegen subsidies voor maatregelen met een lage doelmatigheid te verlagen of te stoppen, niet de hele regeling. De KEV zet voor 2026 tot en met 2030 2,2 miljard euro ISDE in het basispad. De lagere uitstoot ten opzichte van de KEV 2025 komt vooral door extra subsidiebudget voor woningeigenaren, waarmee meer isolatie en warmtepompen worden gesubsidieerd. Daarvan is circa 790 miljoen euro voortzetting van de isolatiesubsidies binnen de ISDE. Die bedragen zijn het budget, niet een aparte megaton voor het schrappen van de reeks van 347 miljoen euro in 2030. Schrappen van de hele regeling wijkt af van de aanbeveling om haar te continueren."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-sah",
+      "actie": "schrappen",
+      "naam": "Stimuleringsregeling aardgasvrije huurwoningen (SAH), lopende vaststellingen",
+      "instrument": {
+        "instrument": "Subsidie voor isoleren en aardgasvrij maken van huurwoningen, ook bij aansluiting op een warmtenet; hier alleen de vaststelling van reeds toegekende subsidies.",
+        "doelgroep": "Verhuurders van huurwoningen.",
+        "omvang": "10,2 miljoen euro in 2030 (afgerond 10 miljoen euro); in 2027 is 22,8 miljoen euro beschikbaar en voor 2031 geeft de tabel ongeveer 43 miljoen euro (42,5).",
+        "looptijd": "Afwikkeling van lopende subsidies; een kasschuif noemt alleen 2030 en 2031."
+      },
+      "kosten": {
+        "waarde": 5.1,
+        "laag": 5.1,
+        "hoog": 26.35
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 5.1,
+        "laag": 5.1,
+        "hoog": 26.35
+      },
+      "effecten": [
+        {
+          "subdoel": "warm-wonen-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-huishoudens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "uitstoot-gebouwde-omgeving",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "efg-labels",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-verduurzaming",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-aangenaam-koel",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "vocht-schimmel-klachten",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel schrapt de begrotingsregel voor vaststellingen van lopende SAH-subsidies. De nieuwe openstelling, m-sah-warmteprojecten, blijft in het pakket. De invoeringstoets van RVO is een vroege praktijktest, geen doorrekening van uitstoot of energiearmoede. Betrokkenen noemen een duidelijk versnellend effect: de businesscase kwam makkelijker rond en projecten kwamen in een stroomversnelling. De regeling lijkt in grote mate te werken zoals bedoeld. Er zijn geen grote problemen voor de doelgroep vastgesteld. Wel wordt de realisatietermijn van vijf jaar krap, ook met een jaar uitstel, vooral bij grote projecten. De aanbeveling is om met die vertraging om te gaan, niet om toegekende subsidies niet vast te stellen. Een aparte CE Delft-evaluatie van de SAH is in deze run niet gevonden. De toets beoordeelt de regeling zoals die vanaf 2020 liep, niet het schrappen van de kasreeks voor al toegekende subsidies en niet de openstelling die het voorstel houdt."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    }
+  ],
+  "aantalMaatregelen": 53,
+  "aantalPakketten": 170,
+  "uitgesloten": 2,
+  "buitenBeoordeling": [],
+  "publiek": null
+}

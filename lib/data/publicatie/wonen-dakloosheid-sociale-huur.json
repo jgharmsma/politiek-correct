@@ -1,0 +1,1083 @@
+{
+  "thema": "wonen",
+  "subthema": "dakloosheid-sociale-huur",
+  "naam": "Dakloosheid en sociale huur",
+  "peildatum": "2026-11-03T08:24:56.382Z",
+  "kaderVersie": 6,
+  "methodiek": "1.11",
+  "beleidsscore": {
+    "p10": 85.32759816300967,
+    "p50": 89.92492723661952,
+    "p90": 94.67679890303103
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "nuEuropa": 81.33199635069492,
+  "huidigBeleid": {
+    "p10": 64.37344389294189,
+    "p50": 69.63941136858546,
+    "p90": 74.01537336898001
+  },
+  "aiVoorstel": {
+    "p10": 64.43053254851986,
+    "p50": 69.85633361994253,
+    "p90": 74.19725951329848
+  },
+  "verschilAantoonbaar": false,
+  "robuust": true,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-fi-huurcontract",
+        "m-nad-55",
+        "m-briefadres-volt",
+        "m-bw-integratie",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots",
+        "m-uitzetting-financieel-pvdd",
+        "m-dumo-opvang",
+        "m-terugkeer-cda",
+        "m-taakstelling",
+        "m-vroegsignalering",
+        "m-eu-opvang-13"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel dakloze-mensen",
+      "voorstel": [
+        "m-nad-55",
+        "m-briefadres-volt",
+        "m-bw-integratie",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots",
+        "m-uitzetting-financieel-pvdd",
+        "m-dumo-opvang",
+        "m-taakstelling",
+        "m-terugkeer-cda"
+      ],
+      "overlap": 0.5714285714285714,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel zware-woondeprivatie-laag",
+      "voorstel": [
+        "m-fi-huurcontract",
+        "m-nad-55",
+        "m-briefadres-volt",
+        "m-bw-integratie",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots",
+        "m-uitzetting-financieel-pvdd",
+        "m-dumo-opvang",
+        "m-taakstelling",
+        "m-terugkeer-cda",
+        "m-vroegsignalering",
+        "m-eu-opvang-13"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel zware-woondeprivatie-kinderen",
+      "voorstel": [
+        "m-fi-huurcontract",
+        "m-nad-55",
+        "m-briefadres-volt",
+        "m-bw-integratie",
+        "m-voorrang-tot-flex",
+        "m-wlz-pilots",
+        "m-uitzetting-financieel-pvdd",
+        "m-dumo-opvang",
+        "m-taakstelling",
+        "m-terugkeer-cda",
+        "m-vroegsignalering",
+        "m-eu-opvang-13"
+      ],
+      "overlap": 1,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 6.872459975864766,
+    "verwacht": 9.935191815156323
+  },
+  "kostenPerHuishouden": {
+    "p10": 5.365152676662362,
+    "p50": 6.844930412557639,
+    "p90": 8.658280750607737
+  },
+  "breedte": {
+    "positief": 0.36159621983953355,
+    "negatief": 0,
+    "neutraal": 0.6384037801604664,
+    "perGroep": [
+      {
+        "groep": "eigenaar-bewoner",
+        "netto": 0
+      },
+      {
+        "groep": "huur-met-huurtoeslag",
+        "netto": 2
+      },
+      {
+        "groep": "huur-zonder-huurtoeslag",
+        "netto": 1
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 1
+      },
+      {
+        "groep": "dak-en-thuisloos",
+        "netto": 2
+      },
+      {
+        "groep": "overig-particulier",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "dakloze-mensen",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "x 1.000 personen",
+      "indicator": "Geschat aantal dakloze mensen van 18 tot 65 jaar op 1 januari (CBS, registers plus bijschatting)",
+      "huidig": {
+        "waarde": 33.0,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1301",
+          "citaat": "\"DaklozeMensen_1\":33.0",
+          "vindplaats": "85616NED, Persoonskenmerken=T009002, Perioden=2024JJ00. Status voorlopig (WON-1304)."
+        }
+      },
+      "nu": 61.53846153846154,
+      "huidigBeleid": {
+        "p10": 33.50411464992093,
+        "p50": 46.63034202291199,
+        "p90": 56.25377989717831
+      },
+      "aiVoorstel": {
+        "p10": 34.67278006523703,
+        "p50": 48.24095544316504,
+        "p90": 58.056266065277626
+      }
+    },
+    {
+      "id": "huisuitzettingen-corporaties",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "huishoudens per jaar",
+      "indicator": "Aantal huishoudens dat na een rechterlijke uitspraak daadwerkelijk door een woningcorporatie uit de woning is gezet, sectorschatting uit de Aedes-enquête",
+      "huidig": {
+        "waarde": 1300,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1327",
+          "citaat": "In 2024 werden zo'n 1.300 huishoudens noodgedwongen uit hun huis gezet, 100 meer dan het jaar ervoor.",
+          "vindplaats": "Aedes corporatiemonitor 2025, pagina 1. Actuele schatting. Het grafieklabel van 2024 is 1.300. De stap ten opzichte van het jaar ervoor valt onder voetnoot 1 en is geen vergelijkbare reeks (H11.36)."
+        }
+      }
+    },
+    {
+      "id": "zware-woondeprivatie-laag",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de personen onder 60% mediaan",
+      "indicator": "Aandeel personen onder 60% van het mediane equivalente inkomen in een overbewoonde woning met minstens een gebrek (lekkage, geen bad of douche en geen binnentoilet, of te donker)",
+      "huidig": {
+        "waarde": 5.4,
+        "jaar": 2023,
+        "bron": {
+          "id": "WON-1311",
+          "citaat": "5.4",
+          "vindplaats": "ilc_mdho06a, unit=PC, rskpovth=B_60, age=TOTAL, sex=T, geo=NL, time=2023. Statusvlag e (geschat)."
+        }
+      },
+      "nu": 86.12244897959182,
+      "huidigBeleid": {
+        "p10": 67.5042404259265,
+        "p50": 75.52032192732582,
+        "p90": 81.34047949342433
+      },
+      "aiVoorstel": {
+        "p10": 66.95799033135278,
+        "p50": 75.16752443769983,
+        "p90": 81.2406085332054
+      }
+    },
+    {
+      "id": "zware-woondeprivatie-kinderen",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "% van de personen jonger dan 18 jaar",
+      "indicator": "Aandeel personen jonger dan 18 jaar in een overbewoonde woning met minstens een gebrek (lekkage, geen bad of douche en geen binnentoilet, of te donker)",
+      "huidig": {
+        "waarde": 2.2,
+        "jaar": 2023,
+        "bron": {
+          "id": "WON-1314",
+          "citaat": "2.2",
+          "vindplaats": "ilc_mdho06a, unit=PC, rskpovth=TOTAL, age=Y_LT18, sex=T, geo=NL, time=2023. Statusvlag e."
+        }
+      },
+      "nu": 96.33507853403141,
+      "huidigBeleid": {
+        "p10": 81.00603835071327,
+        "p50": 88.0126178232756,
+        "p90": 93.1803167192596
+      },
+      "aiVoorstel": {
+        "p10": 80.6021635542102,
+        "p50": 87.22858924162396,
+        "p90": 92.89995061832539
+      }
+    },
+    {
+      "id": "zoektijd-corporatie",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "maanden",
+      "indicator": "Gemiddelde actieve zoektijd in maanden van huishoudens die in de afgelopen twee jaar zijn verhuisd naar een corporatiewoning",
+      "huidig": {
+        "waarde": 28,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1323",
+          "citaat": "corporatiewoning 28 maanden actief op zoek naar hun huidige woning.",
+          "vindplaats": "WoON 2024, tekst bij figuur 4.6. De zin staat in twee kolommen; dit fragment is aaneengesloten. Alleen huishoudens die al verhuisd zijn."
+        }
+      }
+    },
+    {
+      "id": "corporatievoorraad",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de woningvoorraad",
+      "indicator": "Aandeel corporatiewoningen in de totale woningvoorraad",
+      "huidig": {
+        "waarde": 27,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-1321",
+          "citaat": "op de huidige 27% te houden",
+          "vindplaats": "Staat van de corporatiesector 2026, 29 januari 2026. De zin noemt geen aparte peildatum. Niet de dekkingsratio, die in hetzelfde rapport ook 27% is."
+        }
+      }
+    },
+    {
+      "id": "urgentieregeling",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "geen",
+      "indicator": "Verplichting voor gemeenten om een huisvestingsverordening vast te stellen met een urgentieregeling",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null,
+        "toelichting": "Geen percentage gemeenten met een werkende regeling. De memorie beschrijft de verplichting. Op 29 januari 2026 verwachtte de Aw inwerkingtreding op 1 juli 2026. Die datum klopt voor het grootste deel van de wet (WON-1352). De verplichting om een huisvestingsverordening met urgentieregeling vast te stellen moet op een later, nog bij koninklijk besluit te bepalen tijdstip zijn ingevuld, naar verwachting 1 januari 2028."
+      }
+    },
+    {
+      "id": "administratieve-lasten-urgentie",
+      "naam": null,
+      "rol": "vrijheid",
+      "eenheid": "euro per jaar",
+      "indicator": "Administratieve lasten van de urgentieregeling voor gemeenten en woningzoekenden, bij een gelijke kans op een woning",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null,
+        "toelichting": "De memorie noemt verlichting van administratieve lasten voor het wetsvoorstel als geheel, niet een bedrag of urental voor de urgentieregeling."
+      }
+    },
+    {
+      "id": "geluidsoverlast-woning",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de bewoners",
+      "indicator": "Aandeel bewoners dat veel, een beetje of geen geluidsoverlast rapporteert (WoON, alle bewoners, niet beperkt tot sociale huur of dakloze mensen)",
+      "huidig": {
+        "waarde": 7,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1323",
+          "citaat": "Geluidsoverlast 7% 26% 66% 100%",
+          "vindplaats": "figuur 5.16, pagina 119. Waarde 7 is de kolom veel overlast. 26% is een beetje, 66% geen. 7+26+66 is 99 door afronding."
+        }
+      }
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "eigenaar-bewoner",
+      "naam": "Eigenaar-bewoners (inclusief inwonenden en particuliere verhuurders die zelf in een koopwoning wonen)",
+      "aantalPersonen": 11341200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-met-huurtoeslag",
+      "naam": "Huurders met huurtoeslag (corporatie en particulier)",
+      "aantalPersonen": 2443800,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-zonder-huurtoeslag",
+      "naam": "Huurders zonder huurtoeslag (corporatie, gereguleerd particulier, middenhuur en vrije sector)",
+      "aantalPersonen": 3722300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens (zorginstellingen, opvang, detentie e.d.)",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "dak-en-thuisloos",
+      "naam": "Dakloze mensen (CBS-schatting, 18 tot 65 jaar)",
+      "aantalPersonen": 33000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-particulier",
+      "naam": "Overige inwoners in particuliere huishoudens zonder waargenomen inkomen of buiten de armoedestatistiek",
+      "aantalPersonen": 113642,
+      "kwetsbaar": true
+    },
+    {
+      "id": "particuliere-verhuurders",
+      "naam": "Natuurlijke personen met huurwoningen in eigendom",
+      "aantalPersonen": 375890,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [
+    "particuliere-verhuurders"
+  ],
+  "wijzigingen": [
+    {
+      "id": "m-fi-huurcontract",
+      "actie": "toevoegen",
+      "naam": "Tijdelijke opvang omzetten naar huurcontracten, Fins model",
+      "instrument": {
+        "instrument": "Tijdelijke opvangvoorzieningen omzetten in huurcontracten met begeleiding, op basis van Housing First: huisvesting als basisrecht, eerst een woning, daarna diensten.",
+        "doelgroep": "Dakloze mensen in tijdelijke opvang, gemeenten en begeleidende organisaties.",
+        "omvang": "Geen Nederlands aantal genoemd; in het buitenland zijn meer dan 3.000 appartementen aan dakloze mensen toegewezen.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 30,
+        "laag": 15,
+        "hoog": 60
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 30,
+        "laag": 15,
+        "hoog": 60
+      },
+      "effecten": [
+        {
+          "subdoel": "dakloze-mensen",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "huisuitzettingen-corporaties",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-laag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zoektijd-corporatie",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "corporatievoorraad",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "urgentieregeling",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-urgentie",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "geluidsoverlast-woning",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 1
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 2
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "ja",
+        "toelichting": "Het voorstel zet tijdelijke opvang om naar huisvesting met een huurcontract, naar het Finse voorbeeld. De internationale review van het Finse programma (ministerie van Milieu, 10 februari 2015) stelt dat de blijvende daling van langdurige dakloosheid op nationaal niveau is bereikt, met een zorgvuldig opgezette samenwerking. Met voldoende en goed gerichte steun kan ook voor langdurig dakloze mensen in de moeilijkste positie vaste huisvesting worden gegarandeerd. Het voorwoord noemt het tegengaan van dakloosheid menselijk gerechtvaardigd en financieel doelmatig. De grootste opgave is meer betaalbare huurwoningen, vooral in de regio Helsinki. Dakloosheid hangt ook af van ander sociaal beleid. Een actuele opgave is de sterke stijging van dakloze mensen met een migratieachtergrond. De RVS beschrijft het omvormen van opvanglocaties tot appartementen als deel van die strategie en noemt winst op gezondheid. Het nadeel is concentratie van huishoudens met meerdere problemen. De zinnen zijn in de tekstlaag door de kolommen afgebroken. Significant (31 oktober 2025) noemt de overgang van opvang naar wonen dringend nodig en beveelt integrale financiering aan naar het voorbeeld van Denemarken en Finland. Met het huidige tempo wordt het doel van geen dakloze mensen in 2030 niet gehaald. Trimbos meet bij deelnemers die al een Housing First-woning kregen: 83 procent is sindsdien niet opnieuw dakloos geweest, en van 639 deelnemers woont 73 procent nog in de eerste woning. Het principe is een eigen huurcontract. Het SCP (september 2026) schrijft dat internationale studies Housing First een effectieve en efficiënte aanpak noemen, en dat een langer verblijf in de opvang de situatie verslechtert. Geen bron rekent een Nederlandse ombouw van de opvang naar huurcontracten door. De 83 en 73 procent gaan over deelnemers, niet over de landelijke voorraad."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-briefadres-volt",
+      "actie": "toevoegen",
+      "naam": "Soepele briefadressen en loketten",
+      "instrument": {
+        "instrument": "Versoepelen van het briefadres en inrichten van loketten voor onder meer dakloze mensen en statushouders, omdat een briefadres nodig is voor voorzieningen.",
+        "doelgroep": "Dakloze mensen, statushouders en gemeenten.",
+        "omvang": "Geen aantal loketten en geen aantal personen genoemd.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 4,
+        "hoog": 16
+      },
+      "kostenStatus": "geschat",
+      "budgettair": null,
+      "effecten": [
+        {
+          "subdoel": "dakloze-mensen",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "huisuitzettingen-corporaties",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zoektijd-corporatie",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "corporatievoorraad",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "urgentieregeling",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-urgentie",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "geluidsoverlast-woning",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 1
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "ja",
+        "toelichting": "Het voorstel voegt soepelere briefadressen en loketten toe voor onder meer dakloze mensen. De Nationale ombudsman (1 november 2016) oordeelt dat burgers altijd ingeschreven moeten kunnen worden, omdat alleen dan de toegang tot voorzieningen ontstaat. Ontbreekt een woonadres, dan hoort een briefadres. Aan het loket moet het beginsel gelden dat de burger niet van het kastje naar de muur gaat. Het rapport is van voor de wettelijke briefadresplicht per 1 januari 2022 en evalueert die plicht niet. Het SCP (september 2025) beschrijft economische daklozen nog wel als mensen zonder postadres die daardoor niet met de overheid kunnen corresponderen en bijvoorbeeld geen zorgverzekering of uitkering hebben. De RVS (april 2020) noemt een briefadres een ingang tot een uitkering en een zorgverzekering. Het citaat eindigt op de komma: de zin gaat in de tekstlaag niet direct verder, omdat de kolommen door elkaar staan. Geen bron raamt het effect van deze loketten op de CBS-daklozentelling of op de toeslagen die daardoor extra worden uitgekeerd."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-uitzetting-financieel-pvdd",
+      "actie": "toevoegen",
+      "naam": "Verbod op huisuitzetting en uithuisplaatsing om financiële redenen",
+      "instrument": {
+        "instrument": "Verbod op huisuitzetting en uithuisplaatsing om financiële redenen.",
+        "doelgroep": "Huurders en gezinnen met financiële problemen, verhuurders, gemeenten en jeugdzorg.",
+        "omvang": "Alle huisuitzettingen en uithuisplaatsingen met een financiële grond.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 10,
+        "laag": 5,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 10,
+        "laag": 5,
+        "hoog": 20
+      },
+      "effecten": [
+        {
+          "subdoel": "dakloze-mensen",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "huisuitzettingen-corporaties",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zoektijd-corporatie",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "corporatievoorraad",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "urgentieregeling",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-urgentie",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "geluidsoverlast-woning",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 1
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": -1
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel verbiedt huisuitzetting en uithuisplaatsing om financiële redenen. De RVS noemt huisuitzetting een route naar dakloosheid. In de tekstlaag staat dat het bij 80 procent van de huisuitzettingen bij corporaties om achterstallige huur gaat. Het woord ervoor staat op de vorige regel van de andere kolom. Sinds het Stedelijk Kompas is de ambitie om huisuitzetting te voorkomen. De zin gaat in de volgende kolomregel verder met schulden en een aanpak waarbij de woning behouden blijft. Die woorden staan in de tekstlaag niet direct achter dit citaat. Een huisuitzetting kost de corporatie volgens de RVS tussen 5.000 en 10.000 euro. Het Trimbos-instituut schrijft dat een huisuitzetting nooit tot dakloosheid zou mogen leiden, maar passende herhuisvesting elders zou moeten zijn. Dat is een andere woning, niet een verbod om de huidige woning te verlaten. Als enige vereiste noemt Trimbos dat de huurovereenkomst wordt nageleefd. In de tekstlaag staat door een afgebroken regel een spatie in dat woord. Geen bron evalueert een wettelijk verbod op de financiële uitzettingsgrond, of het effect daarvan op huurderving en op andere woningzoekenden."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-terugkeer-cda",
+      "actie": "toevoegen",
+      "naam": "Vrijwillige terugkeer van werkloze arbeidsmigranten tegen dakloosheid",
+      "instrument": {
+        "instrument": "Extra ondersteuning van vrijwillige terugkeer van werkloze arbeidsmigranten, samen met EU-landen van herkomst, om dak- en thuisloosheid te voorkomen.",
+        "doelgroep": "Werkloze arbeidsmigranten, gemeenten en EU-landen van herkomst.",
+        "omvang": "Geen budget en geen aantal personen genoemd.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 4,
+        "hoog": 16
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 8,
+        "laag": 4,
+        "hoog": 16
+      },
+      "effecten": [
+        {
+          "subdoel": "dakloze-mensen",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "huisuitzettingen-corporaties",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zoektijd-corporatie",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "corporatievoorraad",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "urgentieregeling",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-urgentie",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "geluidsoverlast-woning",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 1
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel ondersteunt vrijwillige terugkeer van werkloze arbeidsmigranten extra, samen met landen van herkomst, om dakloosheid te voorkomen. Het plan van aanpak kwetsbare dakloze EU-burgers (september 2022) intensiveert de inzet op werk of terugkeer. Voor EU-burgers die langer dan een halfjaar werkloos of dakloos zijn en geen reële kans op werk hebben, bestaat al lokale hulp bij terugkeer. Sinds 2012 zijn zo'n 4.500 mensen vrijwillig gerepatrieerd. De Dienst Terugkeer en Vertrek helpt bij vrijwillige terugkeer als het verblijfsrecht is beëindigd. In de tabel staat dat vrijwillige terugkeer altijd de voorkeur behoeft voor een EU-burger zonder rechtmatig verblijf en zonder reële kans op een baan. De rest van die zin staat in de tekstlaag na de kolom met de opdrachtnemer. Langdurige nachtopvang houdt de problemen in stand. Het plan is kabinetsbeleid, geen effectmeting, en raamt niet wat extra terugkeer doet met de CBS-daklozentelling. Het zegt zelf dat het advies van het Aanjaagteam dak- en thuisloosheid buiten beschouwing liet. Dat aanjaagteam (30 oktober 2020) beveelt aan het arbeidscontract en het huurcontract los te koppelen, zodat verlies van werk niet ook verlies van huisvesting is, en meer huisvesting in Nederland. Het voorwoord noemt arbeidsmigranten die op straat dakloos eindigden als misstand die moet stoppen. De RVS-route remigratie gaat over mensen die naar Nederland terugkeren en hier dakloos worden. Dat is een andere beweging dan vertrek van werkloze arbeidsmigranten."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-urgentie-wet",
+      "actie": "schrappen",
+      "naam": "Verplichte urgentieregeling, inclusief dakloze gezinnen",
+      "instrument": {
+        "instrument": "Wettelijke verplichting voor elke gemeenteraad om een urgentieregeling vast te stellen met wettelijke categorieën, aangevuld met gezinnen met minderjarige kinderen zonder vaste verblijfplaats.",
+        "doelgroep": "Gemeenten, woningzoekenden met urgentie en dakloze gezinnen met minderjarige kinderen.",
+        "omvang": "Verplichting voor alle gemeenten; naar verwachting vastgesteld per 1 januari 2028.",
+        "looptijd": "Verplicht naar verwachting vanaf 1 januari 2028; daarna doorlopend."
+      },
+      "kosten": {
+        "waarde": 6,
+        "laag": 3,
+        "hoog": 12
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 6,
+        "laag": 3,
+        "hoog": 12
+      },
+      "effecten": [
+        {
+          "subdoel": "dakloze-mensen",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "huisuitzettingen-corporaties",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-laag",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "zoektijd-corporatie",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "corporatievoorraad",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "urgentieregeling",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-urgentie",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "geluidsoverlast-woning",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 1
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": {
+        "overeenstemming": "nee",
+        "toelichting": "Het voorstel schrapt de verplichte urgentieregeling, inclusief dakloze gezinnen met minderjarige kinderen. Het IBO Huursector beschrijft dat het wetsvoorstel gemeenten verplicht een urgentieregeling te hebben met landelijke categorieën, onder meer uitstroom uit beschermd wonen en uit de jeugdzorg. Die mensen hebben direct hulp nodig. Lange wachtlijsten werken voor hen niet. Landelijk gaat 16 procent van de woningen naar urgenten. Harmonisatie van voorrangsregels perkt de beleidsvrijheid van gemeenten flink in. Het IBO zet dat bij een aanvullende maatregel, niet als advies om de verplichte regeling te schrappen. RIGO noemt snellere huisvesting van urgenten als een doel van de huisvestingsverordening. Soms wordt het schrappen van een urgente groep overwogen. In een systeem steeg daarna het aantal aanvragen wegens dreigende dakloosheid. De gesprekspartners zeggen ook dat urgente groepen niet voor niets voorrang nodig hebben. Significant schrijft dat de wet aanleiding moet geven tot afspraken over wie prioriteit krijgt, en dat gemeenten mensen die dreigen dakloos te worden kunnen toevoegen. Een andere toedeling van woningen is nodig om Wonen Eerst te laten werken. De Afdeling advisering (advies 3 december 2025, Staatscourant 29 januari 2026) noemt de verplichte voorrang voor dakloze gezinnen met minderjarige kinderen als een van de amendementen. De novelle wijzigt dat onderdeel niet. De Afdeling geeft de mening van de minister weer dat nadere afbakening de uitvoerbaarheid verbetert, en maakt zelf geen opmerkingen over de inhoud van de novelle. Wel noemt zij het wetgevingsproces rond de amendementen onzorgvuldig. Zij adviseert de novelle in te dienen. Het advies meet het effect op dakloosheid of op de wachttijd van andere zoekenden niet. Geen bron beveelt aan de verplichte regeling in te trekken."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    }
+  ],
+  "aantalMaatregelen": 35,
+  "aantalPakketten": 102,
+  "uitgesloten": 7,
+  "buitenBeoordeling": [
+    {
+      "id": "m-bw-integratie",
+      "naam": "Integratie-uitkering beschermd wonen",
+      "thema": "zorg",
+      "reden": "De integratie-uitkering betaalt begeleiding en wonen voor mensen met een psychische of psychosociale hulpvraag (Wmo), op weg van beschermd wonen naar een beschermd thuis. De post is breder dan de daklozentelling; het grootste deel dient zorg en begeleiding, die het kader dakloosheid niet meet."
+    }
+  ],
+  "publiek": null
+}

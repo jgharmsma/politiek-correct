@@ -1,5 +1,5 @@
 // Rekent een thema door: leest kader.json en elk <subthema>/dossier.json en schrijft <subthema>/resultaat.json.
-// Gebruik: npm run reken -- <thema> [--concept]   (--concept rekent ook niet-goedgekeurde bestanden, alleen voor de pilot)
+// Gebruik: npm run reken -- <thema> [<subthema>] [--concept]   (--concept rekent ook niet-goedgekeurde bestanden, alleen voor de pilot)
 
 import fs from "node:fs";
 import path from "node:path";
@@ -11,6 +11,7 @@ if (!thema) {
   process.exit(1);
 }
 const concept = vlaggen.includes("--concept");
+const alleen = vlaggen.find((v) => !v.startsWith("--"));
 const map = path.join(process.cwd(), "onderzoek", thema);
 const kader = JSON.parse(fs.readFileSync(path.join(map, "kader.json"), "utf8")) as Kader;
 if (kader.status !== "goedgekeurd" && !concept) {
@@ -19,6 +20,7 @@ if (kader.status !== "goedgekeurd" && !concept) {
 }
 
 for (const st of kader.subthemas) {
+  if (alleen && st.id !== alleen) continue;
   const dossierPad = path.join(map, st.id, "dossier.json");
   if (!fs.existsSync(dossierPad)) continue;
   const dossier = JSON.parse(fs.readFileSync(dossierPad, "utf8")) as Dossier;

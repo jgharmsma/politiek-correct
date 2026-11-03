@@ -1,0 +1,1881 @@
+{
+  "thema": "wonen",
+  "subthema": "koopmarkt-starters",
+  "naam": "Koopmarkt en starters",
+  "peildatum": "2026-11-03T08:17:49.381Z",
+  "kaderVersie": 6,
+  "methodiek": "1.11",
+  "beleidsscore": {
+    "p10": 65.84089351085025,
+    "p50": 73.46290558031242,
+    "p90": 81.00893652320417
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "nuEuropa": 0.29029582526957126,
+  "huidigBeleid": {
+    "p10": 0.17395487026572376,
+    "p50": 2.1196127435180387,
+    "p90": 4.86734426036001
+  },
+  "aiVoorstel": {
+    "p10": 0,
+    "p50": 3.077133467052705,
+    "p90": 9.235228280131434
+  },
+  "verschilAantoonbaar": true,
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-restschuld-renteaftrek",
+        "m-hra-4-volt"
+      ],
+      "overlap": 0.75,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel overbelasting-jong-laag",
+      "voorstel": [
+        "m-doorstroomhypotheek",
+        "m-ewf-huidig",
+        "m-leennormen",
+        "m-nfbk",
+        "m-nhg",
+        "m-opkoop-lokaal",
+        "m-ovb-naar-7",
+        "m-hra-4-volt"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel prijs-inkomen",
+      "voorstel": [
+        "m-nfbk",
+        "m-leennormen",
+        "m-financieringskosten-aftrek",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-startersvrijstelling",
+        "m-doorstroomhypotheek",
+        "m-nhg",
+        "m-ewf-ja21"
+      ],
+      "overlap": 0.35714285714285715,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 21.91087946721509,
+    "verwacht": 27.188758180558978
+  },
+  "kostenPerHuishouden": {
+    "p10": -0.6220847576181686,
+    "p50": -0.37717067794852444,
+    "p90": -0.19284270109788249
+  },
+  "breedte": {
+    "positief": 0.1361984004629787,
+    "negatief": 0.6320702591581693,
+    "neutraal": 0.23173134037885204,
+    "perGroep": [
+      {
+        "groep": "eigenaar-bewoner",
+        "netto": -2
+      },
+      {
+        "groep": "huur-met-huurtoeslag",
+        "netto": 2
+      },
+      {
+        "groep": "huur-zonder-huurtoeslag",
+        "netto": 0
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "dak-en-thuisloos",
+        "netto": 0
+      },
+      {
+        "groep": "overig-particulier",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "overbelasting-jong-laag",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de personen van 20 tot 29 jaar onder 60% van de mediaan",
+      "indicator": "Housing cost overburden rate van personen van 20 tot 29 jaar in een huishouden onder 60% van het mediane equivalente inkomen",
+      "huidig": {
+        "waarde": 61.0,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1101",
+          "citaat": "61.0",
+          "vindplaats": "ilc_lvho07a, geo=NL, time=2025, unit=PC, age=Y20-29, sex=T, rskpovth=B_60"
+        }
+      },
+      "nu": 0,
+      "huidigBeleid": {
+        "p10": 0.3479097405314475,
+        "p50": 4.2392254870360775,
+        "p90": 9.73468852072002
+      },
+      "aiVoorstel": {
+        "p10": 0,
+        "p50": 2.673517694411811,
+        "p90": 8.340977140263531
+      }
+    },
+    {
+      "id": "prijs-inkomen",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "index, 2015=100",
+      "indicator": "Index van de prijsindex bestaande koopwoningen ten opzichte van het mediaan besteedbaar inkomen van particuliere huishoudens, 2015=100",
+      "huidig": {
+        "waarde": 135.28,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1112",
+          "citaat": "137.7",
+          "vindplaats": "85773NED, PrijsindexVerkoopprijzen_1, 2024JJ00, 2020=100. Index 2024 = (137,7 / 69,5) / (47,6 / 32,5) x 100 = 135,28. Inkomen 2025 ontbreekt, dus het laatste gemeenschappelijke jaar is 2024."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1113",
+            "citaat": "69.5",
+            "vindplaats": "85773NED, PrijsindexVerkoopprijzen_1, 2015JJ00. Basisjaar van de verhoudingsindex."
+          },
+          {
+            "id": "WON-1115",
+            "citaat": "47.6",
+            "vindplaats": "84493NED, MediaanInkomen_5, bestanddeel A047979 besteedbaar inkomen, kenmerk 1050010 particuliere huishoudens, 2024JJ00. Eenheid 1 000 euro (WON-1120). Voorlopig (WON-1119)."
+          },
+          {
+            "id": "WON-1116",
+            "citaat": "32.5",
+            "vindplaats": "84493NED, zelfde selectie, 2015JJ00. Eenheid 1 000 euro."
+          },
+          {
+            "id": "WON-1120",
+            "citaat": "1 000 euro",
+            "vindplaats": "DataProperties, Key MediaanInkomen_5, Unit."
+          },
+          {
+            "id": "WON-1119",
+            "citaat": "De cijfers voor 2024 zijn voorlopig.",
+            "vindplaats": "84493NED, tabeltoelichting. 2011 tot en met 2023 zijn definitief. Geen melding dat 2024 een andere definitie heeft. H11.36: genoemd, niet als reeksbreuk behandeld. KL-WON-1108."
+          }
+        ]
+      },
+      "nu": 0.5805916505391425,
+      "huidigBeleid": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      },
+      "aiVoorstel": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 13.766358529252395
+      }
+    },
+    {
+      "id": "overbelasting-eigenaren-hypotheek",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de bevolking in een eigen woning met hypotheek",
+      "indicator": "Housing cost overburden rate van eigenaren met een hypotheek of woninglening (Eurostat tenure OWN_L)",
+      "huidig": {
+        "waarde": 1.1,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1108",
+          "citaat": "1.1",
+          "vindplaats": "ilc_lvho07c, geo=NL, time=2025, unit=PC, tenure=OWN_L"
+        }
+      }
+    },
+    {
+      "id": "toegang-koopstarter",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de verkochte woningen",
+      "indicator": "Aandeel verkochte woningen dat met alleen een hypotheek te financieren is bij een gegeven bruto-inkomen",
+      "huidig": {
+        "waarde": null,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1121",
+          "citaat": "De onderzoeksperiode loopt van 2020 tot en met het 1e halfjaar van 2025.",
+          "vindplaats": "Kadaster, afbakening. Geen landelijke waarde. De regionale percentages staan bij de richting."
+        }
+      }
+    },
+    {
+      "id": "aandeel-starters",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de transacties",
+      "indicator": "Aandeel koopstarters in het aantal woningtransacties, eerste aankoop, zonder combi-starters",
+      "huidig": {
+        "waarde": null,
+        "jaar": 2025,
+        "bron": {
+          "id": "WON-1121",
+          "citaat": "De onderzoeksperiode loopt van 2020 tot en met het 1e halfjaar van 2025.",
+          "vindplaats": "Geen puntwaarde. De tekst zegt bijna 42% in 2025, bij een periode tot en met het eerste halfjaar."
+        }
+      }
+    },
+    {
+      "id": "leennormen",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "norm, geen enkel getal",
+      "indicator": "Jaarlijkse financieringslastnormen en de daarbij horende maximale hypotheek, zoals vastgesteld voor het komende jaar",
+      "huidig": {
+        "waarde": null,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-1122",
+          "citaat": "Daarbij staan betaalbaarheid, hanteerbaarheid en robuustheid centraal.",
+          "vindplaats": "Nibud-advies zoals de minister het weergeeft. Geen eurobedrag van de norm in deze waarde."
+        }
+      }
+    },
+    {
+      "id": "hypotheekrenteaftrek",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de aftrekbare rente",
+      "indicator": "Maximaal aftrektarief van de hypotheekrente in de hoogste belastingschijf na tariefsaanpassing",
+      "huidig": {
+        "waarde": 37.56,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-1123",
+          "citaat": "beperkt tot 37,56%",
+          "vindplaats": "Belastingdienst. Alleen de hoogste schijf, boven € 78.426 inkomen uit werk en woning zonder aftrekposten."
+        }
+      }
+    },
+    {
+      "id": "startersvrijstelling",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "euro woningwaarde",
+      "indicator": "Woningwaardegrens van de startersvrijstelling, naast de leeftijds- en bewoningseisen",
+      "huidig": {
+        "waarde": 555000,
+        "jaar": 2026,
+        "bron": {
+          "id": "WON-1124",
+          "citaat": "niet hoger zijn dan € 555.000",
+          "vindplaats": "Belastingdienst. De pagina noemt € 555.000 als grens. Een hoger bedrag voor een later jaar staat op deze pagina niet."
+        }
+      }
+    },
+    {
+      "id": "vermogensverhouding-leeftijd",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "verhouding van medianen",
+      "indicator": "Verhouding van het mediaan totaal vermogen van huishoudens met een hoofdkostwinner van 25 tot 35 jaar tot dat van huishoudens met een hoofdkostwinner van 65 jaar of ouder",
+      "huidig": {
+        "waarde": 0.052,
+        "jaar": 2024,
+        "bron": {
+          "id": "WON-1126",
+          "citaat": "13.9",
+          "vindplaats": "83834NED, MediaanVermogen_4, vermogensbestanddeel T001126, kenmerk A025342, 2024JJ00. 13,9 / 265,8 = 0,052. Stand 1 januari 2024. Eenheid 1 000 euro."
+        },
+        "aanvullend": [
+          {
+            "id": "WON-1127",
+            "citaat": "265.8",
+            "vindplaats": "Zelfde tabel, kenmerk A025359, 65 jaar of ouder, 2024JJ00."
+          }
+        ]
+      }
+    },
+    {
+      "id": "administratieve-lasten-hypotheek",
+      "naam": null,
+      "rol": "vrijheid",
+      "eenheid": "euro of uren per aanvraag",
+      "indicator": "Administratieve lasten van de hypotheeknormen en de aanvraag, in euro of uren, bij gelijkblijvende bescherming tegen onverantwoorde leningen",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null,
+        "toelichting": "Geen waarde. De kamerbrief noemt de normen en de taxatiepraktijk, niet een bedrag of urental administratieve lasten."
+      }
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "eigenaar-bewoner",
+      "naam": "Eigenaar-bewoners (inclusief inwonenden en particuliere verhuurders die zelf in een koopwoning wonen)",
+      "aantalPersonen": 11341200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-met-huurtoeslag",
+      "naam": "Huurders met huurtoeslag (corporatie en particulier)",
+      "aantalPersonen": 2443800,
+      "kwetsbaar": false
+    },
+    {
+      "id": "huur-zonder-huurtoeslag",
+      "naam": "Huurders zonder huurtoeslag (corporatie, gereguleerd particulier, middenhuur en vrije sector)",
+      "aantalPersonen": 3722300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens (zorginstellingen, opvang, detentie e.d.)",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "dak-en-thuisloos",
+      "naam": "Dakloze mensen (CBS-schatting, 18 tot 65 jaar)",
+      "aantalPersonen": 33000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-particulier",
+      "naam": "Overige inwoners in particuliere huishoudens zonder waargenomen inkomen of buiten de armoedestatistiek",
+      "aantalPersonen": 113642,
+      "kwetsbaar": true
+    },
+    {
+      "id": "particuliere-verhuurders",
+      "naam": "Natuurlijke personen met huurwoningen in eigendom",
+      "aantalPersonen": 375890,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [
+    "particuliere-verhuurders"
+  ],
+  "wijzigingen": [
+    {
+      "id": "m-hra-4-volt",
+      "actie": "toevoegen",
+      "naam": "Hypotheekrenteaftrek in vier jaar afschaffen (Volt)",
+      "instrument": {
+        "instrument": "Afschaffen van de aftrek van hypotheekrente in vier jaar.",
+        "doelgroep": "Eigenaar-bewoners met een hypotheek.",
+        "omvang": "Opbrengst voor de schatkist 16,0 miljard euro in 2030 en 14,0 miljard euro structureel. De doorrekening telt dit als eigen post naast het afschaffen van het eigenwoningforfait en het verplaatsen van de eigen woning naar box 3: niet salderen met die twee, wel optellen binnen dezelfde combinatie.",
+        "looptijd": "Vier jaar tot nul; eindbeeld structureel."
+      },
+      "kosten": {
+        "waarde": 1,
+        "laag": 0.5,
+        "hoog": 3
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -14999,
+        "laag": -15999.5,
+        "hoog": -14997
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": -2
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": "m-hra-huidig",
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-erfpacht-aftrek",
+      "actie": "schrappen",
+      "naam": "Aftrek periodieke betalingen voor erfpacht, opstal en beklemming",
+      "instrument": {
+        "instrument": "Aftrek van periodieke betalingen voor erfpacht, opstal en beklemming van de eigen woning in de inkomstenbelasting.",
+        "doelgroep": "Eigenaar-bewoners met een woning op erfpacht, opstal of beklemming.",
+        "omvang": "Budgettair belang 39 miljoen euro in 2027 (37 in 2026, 35 in 2025), buiten het bedrag voor de rente-aftrek.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 39,
+        "laag": 19.5,
+        "hoog": 78
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "Het voorstel schrapt de aftrek van periodieke betalingen voor erfpacht, opstal en beklemming. De bouwsteen Belasten van vermogen (1 mei 2020) noemt die aftrek alleen in een noot: zij zit in de tabelregel van de hypotheekrenteaftrek, samen met de bijleenregeling en de dertigjaarstermijn. Het citaat eindigt midden in de noot, op het woord fiscale. De volgende regel noemt de aflossingseis. Er is geen apart oordeel over prijzen, starters, de woningmarkt, de overheidsfinanciën of het tempo. Kansrijk woonbeleid (2016 en 2020), Keuzes in Kaart, het IBO Vermogensverdeling, DNB, de VROM-raad en de Rli concluderen niet over het schrappen van deze post alleen. De noot is geen aanbeveling om de post in één keer te schrappen."
+      },
+      "vervangt": null,
+      "afbouwJaren": 10
+    },
+    {
+      "id": "m-financieringskosten-aftrek",
+      "actie": "schrappen",
+      "naam": "Aftrek financieringskosten eigen woning",
+      "instrument": {
+        "instrument": "Aftrek van eenmalige financieringskosten van de eigenwoningschuld in de inkomstenbelasting.",
+        "doelgroep": "Eigenaar-bewoners met een hypotheek.",
+        "omvang": "Alle eenmalige financieringskosten van de eigenwoningschuld; budgettair belang 769 miljoen euro in 2027 (747 in 2026, 727 in 2025). Zelfstandige regeling, buiten het bedrag voor de rente-aftrek.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 769,
+        "laag": 384.5,
+        "hoog": 1538
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "Het voorstel schrapt de aftrek van eenmalige financieringskosten van de eigenwoningschuld. De bouwsteen telt die post mee in de expliciete stimulans, samen met het saldo van hypotheekrenteaftrek en eigenwoningforfait en de overdrachtsbelasting, structureel circa 2 miljard euro per jaar. Dezelfde paragraaf zegt dat vraagstimulering bij een krappe markt tot hogere huizenprijzen en hogere hypotheekschulden leidt. Dat oordeel gaat over de stimulans als geheel, niet over deze post apart en niet over abrupt of geleidelijk. Het citaat stopt bij 2 miljard. Het woord euro staat op de volgende regel. Keuzes in Kaart boekt de afschaffing door JA21 als 0,7 miljard euro lastenverzwaring voor gezinnen. Dat is de boeking van een partijvoorstel, geen CPB-oordeel over prijzen of starters. Geen geopende bron raamt het effect van het schrappen van alleen deze aftrek."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-hillen-rest",
+      "actie": "schrappen",
+      "naam": "Resterende aftrek bij geen of geringe eigenwoningschuld (Wet Hillen)",
+      "instrument": {
+        "instrument": "Aflopende aftrek voor eigenaar-bewoners met geen of een geringe eigenwoningschuld (Wet Hillen), die wettelijk wordt afgebouwd.",
+        "doelgroep": "Eigenaar-bewoners met geen of een geringe eigenwoningschuld.",
+        "omvang": "Aftrek van 297 miljoen euro in 2027 (339 in 2026, 382 in 2025); de daling is de wettelijke afbouw.",
+        "looptijd": "Aflopend; de wettelijke afbouw loopt door tot 2048."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 219.214,
+        "laag": 84.75,
+        "hoog": 297
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel schrapt de resterende aftrek bij geen of geringe eigenwoningschuld. Het eigenwoningforfait blijft in het voorstel staan. Kansrijk 2016 rekent afschaffing van de Wet Hillen in vier jaar vanaf 2018. De huizenprijzen liggen in 2021 daardoor 1,8 procent lager dan in het basispad. De structurele effecten zijn beperkt, omdat iets meer dan 20 procent van de huishoudens de vrijstelling gebruikt. De geraakte huishoudens kunnen aanzienlijk stijgende netto woonlasten krijgen. Het citaat daarover stopt bij stijgende: het paginanummer 60 staat in de tekstlaag tussen stijgende en netto woonlasten. Huishoudens zonder hypotheek tellen in de meeste gevallen 0,75 procent van de WOZ-waarde bij hun inkomen. De opbrengst op korte termijn is ex ante 0,5 miljard euro, structureel 0,1 procent bbp aan doelmatigheid en aan het budget. Kansrijk 2020 beschrijft het basispad als een afbouw van 3,33 procentpunt per jaar naar 0 procent in 2048. Dat is de wettelijke afbouw, geen oordeel over het schrappen van de rest. In beleidsoptie K6, het eigenwoningforfait optrekken naar de gemiddelde hypotheekrente, gaat de Wet Hillen versneld weg met 10 procentpunt per jaar tot 0 procent in 2030. Dat pad hoort bij een ander eindbeeld dan alleen de rest schrappen. De bouwsteen zegt dat de invoering van de regeling-Hillen niet doelmatig was, en dat de regeling vanzelf vervalt als hypotheekrenteaftrek en eigenwoningforfait tot 2030 zijn uitgefaseerd. Het voorstel haalt de rest weg en laat het forfait staan. De richting, de aftrek laten eindigen, sluit aan bij K4 en bij het oordeel dat de invoering niet doelmatig was. Het tempo wijkt af: de bronnen gebruiken een pad van vier jaar of van 10 procentpunt per jaar, of laten de regeling meelopen tot 2048. Geen bron rekent het in één keer schrappen van alleen de resterende aftrek, bij een blijvend forfait van 0,35 procent."
+      },
+      "vervangt": null,
+      "afbouwJaren": 10
+    },
+    {
+      "id": "m-hra-huidig",
+      "actie": "schrappen",
+      "naam": "Hypotheekrenteaftrek, aftrektarief gekoppeld aan de tweede schijf",
+      "instrument": {
+        "instrument": "Aftrek van de rente over de eigenwoningschuld in de inkomstenbelasting, met een maximaal aftrektarief in de hoogste schijf dat gekoppeld is aan het tarief van de tweede schijf (37,56 procent in 2026, 38,16 procent in 2027).",
+        "doelgroep": "Eigenaar-bewoners met een hypotheek.",
+        "omvang": "Alle eigenwoningschuld; budgettair belang 12.123 miljoen euro in 2027 (10.698 in 2026, 9.408 in 2025). De aftrek van financieringskosten (769), van erfpacht, opstal en beklemming (39) en van restschuldrente (3) zit niet in dit bedrag.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 10,
+        "laag": 5,
+        "hoog": 25
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 12127,
+        "laag": 6063.5,
+        "hoog": 24256
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 2
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel schrapt de hypotheekrenteaftrek. Er komt geen afbouwpad bij: voorstel.toegevoegd is leeg. Het eigenwoningforfait blijft. De geopende bronnen ondersteunen een kleinere subsidie op de eigen woning. Kansrijk 2016 laat bij een extra verlaging van het aftrektarief met 0,5 procentpunt per jaar naar 30 procent de huizenprijzen structureel 1 procent dalen. De doelmatigheidswinst is 0,1 procent bbp. De bouwsteen en het IBO zien de subsidie als prijsopdrijvend en als vergroting van het verschil tussen eigenaar-bewoners en huurders. Het IBO zet in pakket C een hoger eigenwoningforfait en een lagere hypotheekrenteaftrek. Keuzes in Kaart schrijft dat afbouw de huizenprijsstijging dempt, en dat de mate afhangt van het tempo. Bij een afbouw in twaalf jaar stijgen de woonlasten van woningbezitters met een hypotheek. Voor koopstarters is het effect beperkt, omdat lagere prijzen een deel compenseren. Dat gaat over partijpakketten, niet over dit voorstel. Het tempo wijkt af. Kansrijk 2016 koppelt een grote prijsschok op korte termijn aan varianten die de subsidie substantieel verlagen, en zegt dat bij invoering over dertig jaar een belangrijk deel van het effect pas later zichtbaar is. Maatregel K6b, de woning in dertig jaar naar box 3 zonder vrijstelling, geeft in 2021 een prijs die 15,8 procent lager ligt dan het basispad. Dat is niet het schrappen van alleen de renteaftrek. Kansrijk 2020 bouwt het aftrektarief bij defiscalisering af met 5 procentpunt per jaar naar 0 procent in 2030, samen met het eigenwoningforfait. De prijzen liggen in 2025 dan 8,8 procent lager. De reden voor die invulling is een geleidelijke aanpassing. De bouwsteen stelt hetzelfde pad van 5 procentpunt per jaar voor, tot 2030, en daarna een stapsgewijze overheveling van tien jaar, met zo min mogelijk schokken. DNB Analyse (2021) zet als ingrediënt dat fiscale voordelen voor eigenwoningbezit geleidelijk verder worden afgebouwd. Voorwaarde in de doorgerekende varianten is een invoering over twintig jaar en terugsluis. Noot 8 zegt dat het CPB geen prijsdaling becijferde, maar een 10 procent lagere groei tegenover een trend van circa 15 procent. Het voorblad zegt dat de zienswijzen van de auteurs zijn en niet noodzakelijk het officiële standpunt van DNB. De VROM-raad (2010) schrijft dat de hervorming altijd gefaseerd moet verlopen om negatieve markteffecten te mijden, en dat de hypotheekrenteaftrek stapsgewijs kan worden aangepast. De Rli (2015) koppelt het advies over de hypotheekrenteaftrek aan de onhoudbaarheid van het systeem en aan een lange transitiefase. Die twee citaten zijn fragmenten: de tekstlaag mengt twee kolommen. Keuzes in Kaart laat zien dat een snelle afbouw samen met belasting van de woningwaarde in box 3 bij Volt de koopprijzen ten opzichte van 2026 doet dalen. Het voorstel belast de woning niet in box 3 en bouwt niet af. Het haalt de aftrek weg en laat het forfait staan. De richting van een kleinere subsidie sluit aan. Het ontbreken van een pad, en het laten staan van het forfait, wijkt af."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-opkoop-leefbaarheid",
+      "actie": "schrappen",
+      "naam": "Opkoopbescherming beperken tot leefbaarheid, met een verkende WOZ-bovengrens",
+      "instrument": {
+        "instrument": "Beperking van het doel van de opkoopbescherming tot leefbaarheid: gemeenten moeten onderbouwen waarom de bescherming in een wijk nodig is, en de bescherming geldt alleen voor woningen met een WOZ-waarde tot het gemeentelijk gemiddelde.",
+        "doelgroep": "Gemeenten met opkoopbescherming, kopers van woningen en beleggers.",
+        "omvang": "Alle gemeenten die opkoopbescherming toepassen (ongeveer 70). De WOZ-bovengrens is een verkende variant; een wetsvoorstel zou eind 2026 in consultatie gaan. Dit is een andere variant dan de gemeentelijke regeling zelf, dan landelijke uitbreiding en dan volledige afschaffing.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 1,
+        "laag": 0.5,
+        "hoog": 4
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 1,
+        "laag": 0.5,
+        "hoog": 4
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": -1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 1
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "Het voorstel schrapt de aangekondigde beperking van de opkoopbescherming tot leefbaarheid, met een onderbouwing per wijk en een verkende WOZ-grens op het gemeentelijk gemiddelde. De gemeentelijke opkoopbescherming zelf blijft in het voorstel (m-opkoop-lokaal). DNB Analyse bespreekt dat bestaande instrument, niet de beperking. Gemeenten moeten volgens DNB voorzichtig zijn met instrumenten die het huuraanbod beperken. Minder nieuwe huurwoningen doen de huurprijzen eerder stijgen. Noot 18 noemt de opkoopbescherming als voorbeeld: de nieuwe aanwas van vrije huur daalt naar verwachting, en koopstarters zien hun kans in die wijken groeien. De noot noemt het begrijpelijk dat gemeenten uitwassen willen voorkomen. SEO noemt de opkoopbescherming als zwaarder niet-financieel instrument dan de startersvrijstelling, omdat aankoop voor verhuur wordt uitgesloten, en alleen in gekozen gebieden en prijssegmenten. Het citaat stopt bij voor. De zin loopt door op de volgende pagina met verhuur uitsluit. SEO evalueert de beperking tot leefbaarheid niet. Kansrijk woonbeleid, Keuzes in Kaart, het IBO Vermogensverdeling, de bouwsteen en de Rli concluderen niet over die beperking. Daarom is de overeenstemming onbekend, ook al is het oordeel van DNB over de bestaande bescherming gemengd."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-ovb-2",
+      "actie": "schrappen",
+      "naam": "Verlaagd tarief overdrachtsbelasting van 2 procent voor woningen die de koper zelf bewoont",
+      "instrument": {
+        "instrument": "Verlaagd tarief van 2 procent overdrachtsbelasting voor wie een woning koopt en er zelf gaat wonen, voor zover de vrijstelling voor starters niet geldt.",
+        "doelgroep": "Kopers die zelf in de woning gaan wonen en niet onder de vrijstelling voor starters vallen.",
+        "omvang": "Budgettair belang 5.279 miljoen euro in 2027 (5.799 in 2026, 7.992 in 2025). Dat is de derving ten opzichte van het algemene tarief, niet de kasopbrengst van de 2 procent.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 2,
+        "laag": 1,
+        "hoog": 6
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 5281,
+        "laag": 2640.5,
+        "hoog": 10564
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 2
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "nee",
+        "toelichting": "Het voorstel schrapt het verlaagde tarief van 2 procent voor wie de woning zelf bewoont. De startersvrijstelling en de terugkoopvrijstelling worden in hetzelfde voorstel ook geschrapt. Het algemene tarief voor wie de woning niet zelf bewoont blijft, inclusief de stap van 8 naar 7 procent. Schrappen van het 2-procenttarief verhoogt de belasting voor eigenaar-bewoners. De geopende bronnen die de overdrachtsbelasting zelf beoordelen, rekenen het afschaffen of verlagen van de belasting, dus een lagere last. Kansrijk 2016 schaft de belasting op bestaande woningen in één keer af en koppelt dat aan 2 procentpunt minder vermogensrisico. Kansrijk 2020 schaft de belasting op woningen vanaf 2022 af. De huizenprijzen stijgen daardoor met 2,4 procent in 2025, omdat de vraag toeneemt. De doelmatigheid daalt in het model met 0,1 procent bbp, omdat de belasting andere subsidies tegengaat. Zonder die andere subsidies zou afschaffen volgens het CPB juist doelmatiger zijn. Het voorstel schrapt de hypotheekrenteaftrek wel, maar vervangt het 2-procenttarief niet door afschaffing van de belasting. Noot 30 zegt dat een onderscheid tussen starters en niet-starters, of tussen verhuurders en eigenaar-bewoners, niet is meegenomen omdat dat niet of nauwelijks uitvoerbaar zou zijn. Dat is 2020, vóór de invoering van de differentiatie. SEO stelt vast dat de positie van doorstromers, de groep met het 2-procenttarief, ongewijzigd is gebleven. De bouwsteen wil de belasting afschaffen zodat starters niet meer 2 procent extra spaargeld meebrengen, als onderdeel van een pakket dat de netto-stimulans per saldo afbouwt. De VROM-raad wil de belasting in een aantal jaren afschaffen en werkt met geleidelijkheid en tussenstappen. Geen bron beveelt aan het lage tarief voor eigenaar-bewoners te schrappen en hen onder het algemene tarief te brengen."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-ovb-terugkoop",
+      "actie": "schrappen",
+      "naam": "Vrijstelling overdrachtsbelasting bij terugkoop van woningen onder voorwaarden",
+      "instrument": {
+        "instrument": "Vrijstelling van overdrachtsbelasting bij terugkoop van woningen onder voorwaarden.",
+        "doelgroep": "Verkopers en kopers bij terugkoop van een woning onder voorwaarden.",
+        "omvang": "Budgettair belang 41 miljoen euro in 2027 (46 in 2026, 56 in 2025). De voorwaarden en de doelgroep zijn niet nader beschreven; niet de vrijstelling voor starters.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 41,
+        "laag": 20.5,
+        "hoog": 82
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "indicatief",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "Het voorstel schrapt de vrijstelling van overdrachtsbelasting bij terugkoop van woningen onder voorwaarden. SEO noemt de invoering in het Belastingplan 2022 als context bij de evaluatie van de differentiatie. Er is geen oordeel over doeltreffendheid, prijzen, starters, de begroting of het tempo. Kansrijk woonbeleid (2016 en 2020), Keuzes in Kaart, het IBO Vermogensverdeling, de bouwsteen, DNB en de Rli concluderen niet over deze vrijstelling."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    },
+    {
+      "id": "m-restschuld-renteaftrek",
+      "actie": "schrappen",
+      "naam": "Aftrek rente en kosten van een restschuld na verkoop van de eigen woning",
+      "instrument": {
+        "instrument": "Aftrek van rente en kosten van een restschuld na verkoop van de eigen woning in de inkomstenbelasting.",
+        "doelgroep": "Voormalige eigenaar-bewoners met een restschuld na verkoop.",
+        "omvang": "Budgettair belang 3 miljoen euro in 2027 (4 in 2026, 5 in 2025), buiten het bedrag voor de rente-aftrek.",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 3,
+        "laag": 0,
+        "hoog": 6
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 0
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": {
+        "overeenstemming": "onbekend",
+        "toelichting": "Het voorstel schrapt de aftrek van rente en kosten van een restschuld na verkoop van de eigen woning. De bouwsteen zet de post in tabel 5.1. De kolommen van die tabel zijn in de tekstlaag niet één doorlopende zin. Daarom is het jaartal in de structurele kolom niet als citaat gebruikt en niet als aanbeveling gelezen. Geen geopende bron concludeert over het effect van deze aftrek op prijzen, starters, de woningmarkt of de overheidsfinanciën, en geen bron vergelijkt abrupt schrappen met een pad. Kansrijk 2016 gebruikt het woord restschuld voor het risico dat een woning onder water staat. Dat is een ander begrip dan deze aftrekpost."
+      },
+      "vervangt": null,
+      "afbouwJaren": 10
+    },
+    {
+      "id": "m-startersvrijstelling",
+      "actie": "schrappen",
+      "naam": "Startersvrijstelling overdrachtsbelasting tot 555.000 euro",
+      "instrument": {
+        "instrument": "Vrijstelling van overdrachtsbelasting voor kopers van 18 tot 35 jaar bij een woning tot 555.000 euro, op voorwaarde dat de koper de vrijstelling niet eerder gebruikte en zelf in de woning gaat wonen.",
+        "doelgroep": "Kopers van 18 tot 35 jaar die zelf in de woning gaan wonen.",
+        "omvang": "Budgettair belang 804 miljoen euro in 2027 (761 in 2026, 691 in 2025). Wie niet aan de vrijstelling voldoet en zelf gaat wonen, betaalt 2 procent (aparte maatregel).",
+        "looptijd": "Doorlopend; geen einddatum genoemd."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 804,
+        "laag": 402,
+        "hoog": 1608
+      },
+      "effecten": [
+        {
+          "subdoel": "overbelasting-jong-laag",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "prijs-inkomen",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "overbelasting-eigenaren-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "toegang-koopstarter",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "aandeel-starters",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "leennormen",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "hypotheekrenteaftrek",
+          "soorten": [
+            "afgeleid",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "startersvrijstelling",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "vermogensverhouding-leeftijd",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "administratieve-lasten-hypotheek",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "maatschappelijke-kosten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "eigenaar-bewoner",
+          "netto": 1
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "netto": -1
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "netto": 0
+        },
+        {
+          "groep": "overig-particulier",
+          "netto": 0
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": {
+        "overeenstemming": "gemengd",
+        "toelichting": "Het voorstel schrapt de startersvrijstelling in de overdrachtsbelasting. SEO evalueerde in augustus 2024 de differentiatie van 2021 en de tariefsverhoging van 2023, in opdracht van Financiën en Volkshuisvesting en Ruimtelijke Ordening. De differentiatie als geheel is doeltreffend: starters kochten meer in wijken met veel concurrentie met beleggers, beleggers kochten minder. De verbetering komt vooral door minder transacties van beleggers en in mindere mate door de vrijstelling. Een aanvullende analyse geeft een indicatie dat de vrijstelling de positie van starters tegenover doorstromers niet heeft verbeterd. SEO noemt die aanwijzing indicatief, omdat de wijkindeling de uitkomst gevoelig maakt. De vrijstelling is deels doelmatig. Het voordeel komt in grote mate terecht bij koopstarters met een gemiddeld hoger inkomen. De woningwaardegrens en het hoofdverblijf zijn lastig te handhaven. Een prijsopdrijvend effect van de extra betalingscapaciteit van 2 procent is volgens de literatuur plausibel. In de eigen prijsanalyse vindt SEO geen bewijs, en SEO vindt die analyse niet doorslaggevend omdat het causale effect niet te identificeren is. SEO kan niet vaststellen of hetzelfde aantal starterstransacties was bereikt zonder de vrijstelling en met alleen een hogere heffing voor beleggers. Kansrijk 2020 heeft een onderscheid tussen starters en niet-starters niet doorgerekend, omdat dat toen niet of nauwelijks uitvoerbaar leek. Geen bron beveelt aan de vrijstelling in één keer te schrappen, en geen bron vergelijkt een afbouwpad met directe afschaffing. Schrappen sluit aan bij de zwakke eigen bijdrage tegenover doorstromers, de hogere inkomens en het plausibele prijseffect. Het wijkt af van de vaststelling dat de differentiatie als geheel, waarvan de vrijstelling deel is, doeltreffend was."
+      },
+      "vervangt": null,
+      "afbouwJaren": null
+    }
+  ],
+  "aantalMaatregelen": 43,
+  "aantalPakketten": 179,
+  "uitgesloten": 6,
+  "buitenBeoordeling": [],
+  "publiek": null
+}

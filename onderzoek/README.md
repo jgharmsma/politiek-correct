@@ -253,3 +253,31 @@ Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid 
 ## dossier.json (hoofdagent)
 
 Samenvoeging van `sjabloon.json`, alle `scoring-*.json` en de herkomst uit `inventaris.json`, met `status` en `versie`. Scores (schaalpunten, banden, pakketkeuze, gevoeligheid, breedte) staan hier niet in: die berekent `lib/rekenmodel/`.
+
+## publiek.json (methodiek 8.6 en H10, laag 1 en 2)
+
+Publiekstaal per subthema. `scripts/publicatie.py` neemt het bestand ongewijzigd op als veld `publiek` in `lib/data/publicatie/<thema>-<subthema>.json`; de subthemapagina toont het naast de berekende getallen. Getallen die de pagina zelf uit de publicatiedata haalt (beleidsscore, marge, bewijslabel, aantal maatregelen en pakketten, breedte, kosten per huishouden), herhaalt de tekst niet.
+
+```json
+{
+  "subthema": "betaalbaarheid-huur",
+  "naam": "Betaalbaarheid van de huur",
+  "vraag": "Eén of twee zinnen: waar gaat dit subthema over, als vraag aan de lezer.",
+  "situatie": "Laag 1: één zin over de huidige situatie van de kernindicatoren (H10, situatie en beleid niet verwarren).",
+  "kernzin": "Laag 1: één zin wie er het meest op vooruitgaat en wie inlevert.",
+  "watWeMeten": ["Alinea's: de echte cijfers in hun eigen eenheid, het politieke doel, en wat niet gemeten wordt en wat dat betekent."],
+  "watMensenErvaren": [{ "probleem": "Breed gedragen probleem uit signalering.json (P-nummer in `id`)", "id": "P-01", "inBerekening": "Waar het in de berekening zit, of dat het niet meetelt en waarom." }],
+  "watHetKabinetDoet": ["Alinea: het huidige beleid in gewone taal."],
+  "maatregelen": { "m-id": { "naam": "Korte naam zonder jargon", "tekst": "Wat de maatregel doet, voor wie en hoeveel; trouw aan instrument, doelgroep en omvang in dossier.json." } },
+  "afwijking": { "m-id": "Bij elke maatregel met ijkpunt 'nee': waarom het voorstel anders uitkomt dan de planbureaus (methodiek 4.3)." },
+  "wieMerktIets": ["Alinea's: wie gaat erop vooruit en wie levert in, even zichtbaar."],
+  "kosten": ["Alinea: maatschappelijke kosten en het effect op de overheidsbegroting, en hoe dat gedekt wordt."],
+  "zekerheid": [{ "titel": "Kort", "tekst": "Kanttekening: bewijs, robuustheid, wat niet gemeten is." }],
+  "totstandkoming": "Alinea: hoe dit subthema is onderzocht, gescoord en getoetst."
+}
+```
+
+- `maatregelen` bevat elke toegevoegde, geschrapte en bevroren maatregel (`wijzigingen` en `buitenBeoordeling` in de publicatiedata). Partijnamen staan er niet in (6.4: geen stemhulp).
+- Afbouw (H11.55) en vervanging (H11.52e) toont de pagina zelf bij de maatregel; de tekst mag ze uitleggen.
+- Elk getal komt uit de publicatiedata, `dossier.json`, `inventaris.json`, `ijkpunt.json`, `kader.json` of `signalering.json`. `publiek.herkomst.md` noemt per getal en per feitelijke uitspraak het bestand en veld, zodat de toetser (controle 9) het kan naleggen.
+- Taal: gewone woorden (B1), geen oordelende woorden (8.6), geen em dash.

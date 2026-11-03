@@ -2,9 +2,10 @@
 """Zet een goedgekeurd subthema om naar sitedata (methodiek H10, laag 1-3).
 
 Gebruik: python3 scripts/publicatie.py <thema> <subthema>
-Leest onderzoek/<thema>/kader.json en onderzoek/<thema>/<subthema>/{dossier,resultaat,ijkpunt}.json en schrijft
+Leest onderzoek/<thema>/kader.json en onderzoek/<thema>/<subthema>/{dossier,resultaat,ijkpunt,publiek}.json en schrijft
 lib/data/publicatie/<thema>-<subthema>.json. Rekent niets opnieuw: alle getallen komen uit resultaat.json of zijn
 medianen van de drie normale scoringsruns (zoals het rekenmodel ze gebruikt, H11.40).
+publiek.json (publiekstaal, methodiek 8.6 en H10) wordt ongewijzigd meegenomen als veld `publiek`.
 """
 import json
 import re
@@ -33,6 +34,9 @@ def per_run(mid):
     return [next(x for x in r["maatregelen"] if x["id"] == mid) for r in normaal]
 
 
+afbouw = {a["id"]: a["jaren"] for a in res["voorstel"].get("afgebouwd", [])}
+
+
 def maatregel(mid, actie):
     m, runs = maatregelen[mid], per_run(mid)
     # Alleen de soort bewijs per subdoel; effectgroottes staan in verschillende eenheden (indicatief = deel van de schaal)
@@ -50,6 +54,9 @@ def maatregel(mid, actie):
         "effecten": effecten, "groepen": groep,
         "laagsteInkomens": statistics.median([WAARDE[(r.get("inkomenseffecten") or {}).get("laag", "0")] for r in runs]),
         "ijkpunt": {"overeenstemming": ij["overeenstemming"], "toelichting": ij.get("toelichting")} if ij else None,
+        "vervangt": m.get("vervangt"),
+        # H11.55: geschrapte regeling die wordt afgebouwd, met de termijn in jaren (anders None: direct).
+        "afbouwJaren": afbouw.get(mid) if actie == "schrappen" else None,
     }
 
 
@@ -66,6 +73,13 @@ uit = {
     "wijzigingen": [maatregel(i, "toevoegen") for i in res["voorstel"]["toegevoegd"]] + [maatregel(i, "schrappen") for i in res["voorstel"]["geschrapt"]],
     "aantalMaatregelen": len(maatregelen), "aantalPakketten": res.get("aantalPakkettenBekeken"),
     "uitgesloten": len(res.get("uitgesloten", [])),
+    # H11.54: maatregelen buiten de beoordeling, met het thema waar ze bij horen.
+    "buitenBeoordeling": [
+        {"id": i, "naam": maatregelen[i].get("naam"), "thema": (maatregelen[i].get("doelBuitenSubthema") or {}).get("thema"),
+         "reden": (maatregelen[i].get("doelBuitenSubthema") or {}).get("reden")}
+        for i in res.get("buitenBeoordeling", [])
+    ],
+    "publiek": lees(D / "publiek.json") if (D / "publiek.json").exists() else None,
 }
 doel = R / "lib" / "data" / "publicatie" / f"{thema}-{subthema}.json"
 doel.parent.mkdir(parents=True, exist_ok=True)

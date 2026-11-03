@@ -124,7 +124,11 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
             {bs.p50 >= 99.5
               ? "We vonden geen pakket dat met voldoende zekerheid beter is dan het huidige beleid. Dat betekent niet dat het beleid perfect is."
               : `Het huidige beleid zit ongeveer ${fmt(100 - bs.p50)} punten onder het beste pakket dat de AI vond. Bij 100 hadden we geen alternatief gevonden dat met voldoende zekerheid beter is.`}{" "}
-            {s.verschilAantoonbaar ? "" : "Het verschil tussen het voorstel en het huidige beleid is niet met voldoende zekerheid aan te tonen."}
+            {s.verschilAantoonbaar
+              ? ""
+              : s.controle && s.controle.voorzichtig > 0
+                ? "Op de cijfers die we meten, is het verschil tussen het voorstel en het huidige beleid niet met voldoende zekerheid aan te tonen. De voorsprong van het voorstel komt vooral uit lagere kosten of uit bijeffecten, zoals minder regels."
+                : "Het verschil tussen het voorstel en het huidige beleid is niet met voldoende zekerheid aan te tonen."}
           </Tekst>
           <Tekst>
             <strong style={{ color: "var(--foreground)" }}>Hoe het nu gaat:</strong> {p.situatie}
@@ -254,7 +258,7 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
             <li>
               · <strong style={{ color: "var(--foreground)" }}>{s.controle.voorzichtig > 0 ? "Geen toevalstreffer." : "Mogelijk toeval."}</strong>{" "}
               {s.controle.voorzichtig > 0
-                ? "Opnieuw doorgerekend met nieuwe trekkingen blijft het voorstel beter dan het huidige beleid."
+                ? "Opnieuw doorgerekend met nieuwe trekkingen blijft het voorstel als geheel beter dan het huidige beleid, met kosten en bijeffecten meegeteld."
                 : "Opnieuw doorgerekend met nieuwe trekkingen is het voorstel niet met voldoende zekerheid beter."}
             </li>
           ) : null}

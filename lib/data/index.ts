@@ -13,11 +13,13 @@ export interface HomepageThema {
   status: ThemaOnderzoeksstatus;
   // Link naar de v0.1-proefversie, zolang die nog niet vervangen is.
   archiefSlug?: string;
+  // Gepubliceerde themapagina (methodiek v1.1 en later).
+  pagina?: string;
 }
 
 // De 14 thema's uit docs/methodiek.md hoofdstuk 3. Status volgt onderzoek/<thema>/.
 const THEMAS: HomepageThema[] = [
-  { slug: "wonen", naam: "Wonen", status: "in-onderzoek", archiefSlug: "woningbeleid", subthemas: ["Betaalbaarheid huur", "Woningbouw en aanbod", "Koopmarkt en starters", "Grond en ruimte", "Verduurzaming", "Dakloosheid en sociale huur"] },
+  { slug: "wonen", naam: "Wonen", status: "gepubliceerd", pagina: "/thema/wonen", subthemas: ["Betaalbaarheid huur", "Woningbouw en aanbod", "Koopmarkt en starters", "Verduurzaming", "Dakloosheid en sociale huur"] },
   { slug: "bestaanszekerheid", naam: "Bestaanszekerheid en sociale zekerheid", status: "nog-niet-geanalyseerd", subthemas: ["Minimuminkomen en armoede", "Toeslagen", "Schulden", "Arbeidsongeschiktheid", "AOW en ouderen"] },
   { slug: "economie", naam: "Economie, werk en belastingen", status: "nog-niet-geanalyseerd", subthemas: ["Belastingen en lastendruk", "Arbeidsmarkt en flexwerk", "Ondernemerschap en regeldruk", "Pensioenen", "Concurrentiepositie"] },
   { slug: "zorg", naam: "Zorg", status: "nog-niet-geanalyseerd", subthemas: ["Toegankelijkheid en wachttijden", "Kosten en eigen risico", "Ggz", "Ouderenzorg", "Preventie"] },

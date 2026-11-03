@@ -111,7 +111,7 @@ const BEPERKINGEN: string[] = [
   "Valt het onderzoeksmodel tijdelijk uit, dan neemt een ander model het werk over. Welk model elk stuk onderzoek heeft gedaan, staat in het dossier.",
   "Effecten van beleid in de toekomst zijn schattingen. Elke score heeft daarom een marge. Is het verschil kleiner dan de marge, dan staat er dat het verschil niet aantoonbaar is.",
   "Sommige keuzes zijn niet neutraal te maken, bijvoorbeeld dat elke persoon even zwaar telt. Die keuzes staan allemaal benoemd in de methodiek.",
-  "Dit is een concept. Er zijn nog geen analyses volgens deze werkwijze gepubliceerd.",
+  "Wonen is het eerste thema dat volgens deze werkwijze is gepubliceerd. De scores zijn voorlopig: een groot deel van de effecten is een onderbouwde inschatting, geen meting.",
 ];
 
 function Kaart({ rol }: { rol: Rol }) {

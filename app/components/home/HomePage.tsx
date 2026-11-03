@@ -60,7 +60,13 @@ function ThemaKaart({ thema, index }: { thema: HomepageThema; index: number }) {
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
           {thema.subthemas.join(" · ")}
         </p>
-        {thema.archiefSlug ? (
+        {thema.pagina ? (
+          <div className="mt-auto pt-4">
+            <Link href={thema.pagina} className="text-sm font-semibold text-link">
+              Bekijk de analyse →
+            </Link>
+          </div>
+        ) : thema.archiefSlug ? (
           <div className="mt-auto pt-4">
             <Link href={`/thema/${thema.archiefSlug}`} className="text-sm font-semibold text-link">
               Bekijk proefversie v0.1 →
@@ -183,15 +189,15 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
               <p className="text-sm mt-1 opacity-90">thema&apos;s</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">1</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">{themas.filter((t) => t.status === "in-onderzoek").length}</p>
               <p className="text-sm mt-1 opacity-90">in onderzoek</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">0</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">{themas.filter((t) => t.status === "gepubliceerd").length}</p>
               <p className="text-sm mt-1 opacity-90">gepubliceerd</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">v1.2</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">v1.11</p>
               <p className="text-sm mt-1 opacity-90">methodiek</p>
             </div>
           </div>

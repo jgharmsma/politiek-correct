@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/methodiek" },
 };
 
-// Houd deze pagina gelijk met docs/methodiek.md (v1.4). Gewone taal; het jargon staat alleen in het volledige document.
-const VERSIE = "1.6";
-const VASTGESTELD = "31 oktober 2026";
+// Houd deze pagina gelijk met docs/methodiek.md (v1.11). Gewone taal; het jargon staat alleen in het volledige document.
+const VERSIE = "1.11";
+const VASTGESTELD = "3 november 2026";
 
 const NAV: { href: string; label: string }[] = [
   { href: "#stappen", label: "Stappen" },
@@ -80,13 +80,23 @@ const HARDE_REGELS: { titel: string; tekst: string }[] = [
     titel: "Geen tegenstrijdigheden",
     tekst: "Maatregelen in één voorstel mogen elkaar niet tegenspreken.",
   },
+  {
+    titel: "Afbouwen, niet afpakken",
+    tekst:
+      "Schrapt het voorstel een regeling waarop mensen langlopende verplichtingen hebben gebaseerd, zoals een hypotheek of een erfpachtcontract, dan wordt die geleidelijk afgebouwd, standaard in tien jaar. Dat kost het voorstel een deel van zijn winst, en dat is bewust.",
+  },
+  {
+    titel: "Niet schrappen wat we niet meten",
+    tekst:
+      "Dient een maatregel vooral een doel van een ander thema, zoals zorg en begeleiding, dan blijft hij staan zoals hij is. We zien hier alleen wat hij kost en niet wat hij oplevert, dus mogen we er niet over oordelen.",
+  },
 ];
 
 const WAARBORGEN: { titel: string; tekst: string }[] = [
   {
     titel: "Verschillende makers",
     tekst:
-      "Het onderzoek wordt gedaan door een AI van xAI, de controle door een AI van OpenAI, en de regie door een AI van Anthropic. Zo is de kans kleiner dat ze dezelfde fouten maken.",
+      "Het onderzoek wordt gedaan door een AI van xAI, de controle door een AI van OpenAI, en de regie door een AI van Anthropic. Zo is de kans kleiner dat ze dezelfde fouten maken. Bij Wonen deed een apart Claude-model (Anthropic) een deel van de controles, toen het tegoed bij OpenAI op was. Welk model elke controle deed, staat in het dossier.",
   },
   {
     titel: "Bronnen worden in code nagelopen",
@@ -124,6 +134,11 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
       "Bestaat er geen raming, dan schatten we met een ruime marge en zeggen we erbij dat het een schatting is. De controleur keurt af om fouten, niet omdat iets onzeker is.",
   },
   {
+    titel: "Wat mensen zelf ervaren",
+    tekst:
+      "Per thema zoeken we welke problemen mensen en organisaties van alle kanten zelf noemen, en of ons onderzoek die ziet. Zo'n controle verandert de score niet, maar een probleem dat breed gevoeld wordt en nergens in de berekening zit, moet eerst een plek krijgen.",
+  },
+  {
     titel: "Hangt het af van een keuze?",
     tekst:
       "We rekenen alles opnieuw door met andere redelijke instellingen. Wisselt dan het beste voorstel, dan noemen we geen winnaar maar laten we zien waar het van afhangt.",
@@ -143,6 +158,7 @@ const WAARDEKEUZES: string[] = [
   "Een voorstel zonder eigen dekking rekenen we door met zowel hogere lasten als bezuinigen elders.",
   "Een realistische schatting met een ruime marge is beter dan geen oordeel. Daarom krijgt elk goedgekeurd onderzoek een score, ook als een deel van de effecten of kosten geschat is. Bij zwak bewijs heet het een voorlopige score, en we laten zien wat er geschat is.",
   "Klimaat, vrijheid en regeldruk, houdbaarheid en kwetsbaarheid worden bij elke maatregel apart gecontroleerd.",
+  "Wie op een regeling heeft gebouwd, krijgt tijd: het voorstel bouwt zo'n regeling af in plaats van haar direct af te schaffen.",
 ];
 
 const NIET: { titel: string; tekst: string }[] = [
@@ -507,7 +523,8 @@ export default function MethodiekPagina() {
                 "Er is altijd een doel dat laat zien hoe het mensen met een laag inkomen vergaat, en een doel voor de kosten. Gaat een maatregel over geboden of verboden, dan meten we ook de regeldruk. Bestaan er na grondig zoeken geen cijfers per inkomen, dan zeggen we dat erbij, en blijven de laagste inkomens beschermd door de harde regels.",
                 "Meten we alleen de onderkant, bijvoorbeeld hoeveel leerlingen laag presteren, dan kijken we ook naar de bovenkant, of zeggen we dat die ontbreekt.",
                 "Meten de doelen alleen hoe het gaat met mensen die ergens al gebruik van maken, zoals zittende huurders, dan kijken we ook naar wie er nog buiten staat, zoals woningzoekenden.",
-                "Zijn er geen Europese cijfers, dan vergelijken we Nederland met zichzelf over de afgelopen jaren. Dat telt alleen mee als er minstens tien vergelijkbare metingen zijn; anders staat het erbij als kennislacune.",
+                "Zijn er geen Europese cijfers, dan vergelijken we Nederland met zichzelf over de afgelopen jaren. Dat telt alleen mee als er minstens tien vergelijkbare metingen zijn.",
+                "Is er ook die reeks niet, maar wel een duidelijk beste waarde met een bron, dan loopt de meetlat van die waarde tot de slechtste gemeten of verwachte waarde. Bij het woningtekort is de beste waarde geen tekort, bij dakloosheid niemand dakloos. Lukt ook dat niet, dan staat het erbij als kennislacune.",
                 "We tellen de uitkomst, niet het middel. Niet hoeveel zonnepanelen er zijn, maar hoeveel uitstoot er overblijft. Zo krijgt elke route naar hetzelfde resultaat een eerlijke kans.",
               ]}
             />

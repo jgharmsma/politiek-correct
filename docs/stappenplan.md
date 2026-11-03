@@ -147,6 +147,8 @@ Daarna: herberekenen, dossiertoets ronde 2.
 
 **Stand 2-11 nacht: alle vijf dossiers Wonen goedgekeurd** (woningbouw ronde 3, koopmarkt ronde 3, dakloosheid ronde 2, verduurzaming ronde 3; huur eerder). Ijkpunt planbureaus klaar voor woningbouw (envelop gemengd, Wet regie nee), koopmarkt (richting renteaftrek ja, tempo en ovb-2% nee) en dakloosheid (beschermd wonen en urgentiewet nee); verduurzaming loopt. Codex zonder tegoed sinds ca. 18:30; toetsen door Sonnet-subagent (één tegelijk). Drie blinde werkmappen (politiek-correct-blind, -blind-2, -blind-3, ACL als de eerste). Rekenmodel en gereedschap na de toetsen aangepast (alles onder v1.10, met tests, 29 totaal): overlap per effect één keer, conflict bij meerderheid, dekkingseis, kosten op horizon, afschaffing gelijk aan schrappen (52d), variant vervangt huidig (52e), indicatief met ? telt 0 (was NaN, raakte ook live huur), bewijslabel telt alleen afgeleid uit variabele met bron op meetellende subdoelen, dossier.py waarschuwt bij ontbrekend groepseffect, bronnencheck per subthema en met afbreekstreepjes. Concept-uitkomsten: woningbouw 93 niet aantoonbaar; koopmarkt 67 aantoonbaar (renteaftrek en 8 andere fiscale regelingen schrappen), niet robuust; dakloosheid 82 niet aantoonbaar (schrapt beschermd wonen 2 mld en urgentiewet); verduurzaming 87 niet aantoonbaar, niet robuust; bewijslabel overal zwak. Huur herberekend 78 (live 80). **Wacht op eigenaar:** vaststelling v1.10; keuze bewijslabel (alles voorlopig); keuze over maatregelen waarvan het doel buiten het subthema ligt (beschermd wonen) en over overgangsschade (direct schrappen tegenover afbouwen); houdbaarheid D8 mechanisch uit budget. **Daarna:** publiekstekst per subthema met toets, themascore Wonen, herpublicatie huur.
 
+**Stand 3-11: methodiek v1.10 vastgesteld door de eigenaar.** Ijkpunt verduurzaming klaar (48 bronnen ok): ISDE schrappen en thuisbatterijen toevoegen wijken af van de planbureaus (nee), isolatieprogramma, hybride-norm en SAH gemengd, huurkorting bij slecht label onbekend. Daarmee hebben alle vijf subthema's een goedgekeurd dossier en een ijkpunt. Laatste herberekening (355ea53): verduurzaming 83. **Wacht op eigenaar:** keuze bewijslabel, doel buiten het subthema (beschermd wonen), overgangsschade.
+
 ## Werkwijze per stap
 
 1. **Runner-taak klaar:** `git diff --name-only main...task/<id>` (mag alleen `onderzoek/<thema>/` raken), dan `git merge --no-edit task/<id>`, push.
@@ -173,6 +175,7 @@ Daarna: herberekenen, dossiertoets ronde 2.
 | Datum | Besluit |
 |---|---|
 | 2026-10-30 | Methodiek v1.1 vastgesteld |
+| 2026-11-03 | Methodiek v1.10 vastgesteld (rekenregels H11.52-53, bewijs alleen uit variabele met bron, kosten op horizon) |
 | 2026-10-31 | Onderzoeker draait als Harvey (Grok 4.7) in de Specialist Runner; `agent-exec` heeft ACL op deze repo |
 | 2026-10-31 | Toetser: Sonnet voor kaders, Opus voor inventarissen, dossiers en publiekstekst |
 | 2026-10-31 | Methodiek v1.2 vastgesteld (H11.1-31, waardekeuzes H9.10-12) |

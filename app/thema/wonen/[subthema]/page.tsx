@@ -138,7 +138,7 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
             <Tekst>
               <strong style={{ color: "var(--foreground)" }}>Waar de punten vandaan komen:</strong> ongeveer{" "}
               {fmt(s.uitsplitsing.meetcijfers)} uit de cijfers die we meten, {fmt(s.uitsplitsing.kosten)} uit kosten en{" "}
-              {fmt(s.uitsplitsing.bijeffecten)} uit bijeffecten, zoals regeldruk, uitstoot of inkomen. Bijeffecten zijn inschattingen
+              {fmt(s.uitsplitsing.bijeffecten)} uit bijeffecten op andere doelen, zoals regeldruk of inkomen. Bijeffecten zijn inschattingen
               van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
             </Tekst>
           ) : null}
@@ -189,7 +189,7 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
           adviesraden en het buitenland, en bekeek {fmt(s.aantalPakketten)} combinaties. Hieronder staat de combinatie die met een
           voorzichtige schatting het beste uitkwam. De overige maatregelen van het huidige beleid blijven staan.
           {schrappen.some((w) => w.afbouwJaren)
-            ? " Regelingen waarop mensen langlopende verplichtingen hebben gebaseerd, zoals een hypotheek, worden niet in één keer geschrapt maar geleidelijk afgebouwd."
+            ? " Regelingen waarop mensen langlopende verplichtingen hebben gebaseerd, worden niet in één keer geschrapt maar geleidelijk afgebouwd. Bij de maatregel staat in hoeveel jaar."
             : ""}
         </Tekst>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">

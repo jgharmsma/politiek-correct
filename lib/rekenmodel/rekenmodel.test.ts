@@ -488,3 +488,52 @@ test("H11.45: overlap kort alleen neveneffecten op hetzelfde uitkomstdoel", () =
   const waarde = (r: ReturnType<typeof berekenSubthema>) => r.kandidaten.find((k) => k.maatregelIds.join() === "a,b")!.verwacht;
   assert.equal(waarde(berekenSubthema(kader, dossier(maatregelen, met), opties)), waarde(berekenSubthema(kader, dossier(maatregelen, los), opties)));
 });
+
+test("v1.11: een maatregel met hoofddoel buiten het subthema blijft staan, ook als hij hier alleen kost", () => {
+  const zorg = { id: "zorg", onderdeelHuidigBeleid: true, kosten: { waarde: 2000 } };
+  const scoring = [maatregel("a", 0), maatregel("zorg", 0)];
+  const zonder = berekenSubthema(kader, dossier([{ id: "a", onderdeelHuidigBeleid: true, kosten: gratis }, zorg], scoring), opties);
+  assert.ok(zonder.voorstel.geschrapt.includes("zorg"));
+  const met = berekenSubthema(
+    kader,
+    dossier([{ id: "a", onderdeelHuidigBeleid: true, kosten: gratis }, { ...zorg, doelBuitenSubthema: { reden: "zorg en begeleiding" } }], scoring),
+    opties
+  );
+  assert.ok(!met.voorstel.geschrapt.includes("zorg"));
+  assert.deepEqual(met.buitenBeoordeling, ["zorg"]);
+  // Een variant die de bevroren maatregel vervangt, is ook bevroren.
+  const variant = berekenSubthema(
+    kader,
+    dossier(
+      [
+        { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+        { ...zorg, doelBuitenSubthema: { reden: "zorg en begeleiding" } },
+        { id: "zorg-goedkoop", onderdeelHuidigBeleid: false, kosten: { waarde: -1500 }, vervangt: "zorg" },
+      ],
+      [...scoring, maatregel("zorg-goedkoop", 0)]
+    ),
+    opties
+  );
+  assert.ok(!variant.voorstel.geschrapt.includes("zorg"));
+  assert.ok(!variant.voorstel.toegevoegd.includes("zorg-goedkoop"));
+});
+
+test("v1.11: een geschrapte regeling met afbouw telt in 2030 en 2035 nog voor het deel dat niet is afgebouwd", () => {
+  const scoring = [maatregel("a", 0), maatregel("aftrek", -10)];
+  const regeling = (extra = {}): DossierMaatregel[] => [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "aftrek", onderdeelHuidigBeleid: true, kosten: gratis, ...extra },
+  ];
+  const direct = berekenSubthema(kader, dossier(regeling(), scoring), opties);
+  const afbouw = berekenSubthema(kader, dossier(regeling({ afbouw: { reden: "hypotheek" } }), scoring), opties);
+  assert.ok(direct.voorstel.geschrapt.includes("aftrek"));
+  assert.deepEqual(direct.voorstel.afgebouwd, []);
+  assert.ok(afbouw.voorstel.geschrapt.includes("aftrek"));
+  assert.deepEqual(afbouw.voorstel.afgebouwd, [{ id: "aftrek", jaren: 10 }]);
+  // 10 jaar vanaf 2026: 40% afgebouwd in 2030 en 90% in 2035, gemiddeld 65% van de winst.
+  const verhouding = afbouw.verschil.p50 / direct.verschil.p50;
+  assert.ok(verhouding > 0.6 && verhouding < 0.7, `verhouding ${verhouding}`);
+  const lang = berekenSubthema(kader, dossier(regeling({ afbouw: { reden: "wet", jaren: 30 } }), scoring), opties);
+  assert.ok(lang.verschil.p50 < afbouw.verschil.p50);
+  assert.throws(() => berekenSubthema(kader, dossier(regeling({ afbouw: { reden: "x", jaren: 0 } }), scoring), opties));
+});

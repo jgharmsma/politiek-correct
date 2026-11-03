@@ -117,6 +117,10 @@ export interface DossierMaatregel {
   vervangt?: string;
   // vereist: instrumenten die voor de eigen dekking in hetzelfde pakket moeten zitten (v1.10).
   dekking?: { eigen: boolean; omschrijving?: string; vereist?: string[] };
+  // Hoofddoel ligt buiten het subthema: blijft in de stand van het huidige beleid (v1.11, H11.54).
+  doelBuitenSubthema?: { reden: string; thema?: string; bron?: BronRef };
+  // Regeling waarop mensen langlopende verplichtingen baseren: bij schrappen afbouw vanaf 2027 (v1.11, H11.55).
+  afbouw?: { reden: string; jaren?: number; bron?: BronRef };
 }
 
 export interface Dossier {

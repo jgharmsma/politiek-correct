@@ -3,7 +3,8 @@
 
 Gebruik: python3 scripts/dossier.py onderzoek/<thema>/<subthema> <versie> [toelichting]
 
-Neemt per maatregel over: kosten met kostenStatus (4.4, v1.6), budgettair, dekking (inventaris) en de neutrale
+Neemt per maatregel over: kosten met kostenStatus (4.4, v1.6), budgettair, dekking, doelBuitenSubthema en afbouw
+(inventaris, H11.54-55) en de neutrale
 instrumentvelden uit het sjabloon, zodat het gescoorde instrument uit het dossier zelf te reconstrueren is.
 Zet S-nummers in de runs om naar maatregel-ID's. Wijzigt geen scoringsbestanden.
 Een maatregel met `zelfdeAlsSchrappen` (H11.52d) valt weg: het rekenmodel bekijkt het schrappen van die huidige
@@ -54,6 +55,8 @@ for mid in ids:
         "budgettair": band(m.get("budgettair")),
         "dekking": m.get("dekking"),
         **({"vervangt": m["vervangt"]} if m.get("vervangt") else {}),
+        **({"doelBuitenSubthema": m["doelBuitenSubthema"]} if m.get("doelBuitenSubthema") else {}),
+        **({"afbouw": m["afbouw"]} if m.get("afbouw") else {}),
         "instrument": {v: s.get(v) for v in ("instrument", "doelgroep", "omvang", "looptijd")},
         "herkomst": m.get("herkomst", []),
     })

@@ -24,6 +24,9 @@ export const NEVENEFFECT_PUNTEN_PER_STAP = 2;
 export const VOLLEDIG_ZOEKEN_MAX = 10;
 /** Voorzichtige schatting: dit percentiel van de verbetering ten opzichte van huidig beleid. */
 export const VOORZICHTIG_PERCENTIEL = 0.2;
+/** Afbouw van een geschrapte regeling (H11.55): lineair vanaf dit jaar, standaard over zoveel jaar. */
+export const AFBOUW_VANAF = 2026;
+export const AFBOUW_STANDAARD_JAREN = 10;
 
 const CHECK_DOEL = { klimaat: "D7", vrijheidRegeldruk: "D5", houdbaarheid: "D8" } as const;
 
@@ -44,6 +47,8 @@ export interface Pakket {
   maatregelIds: string[];
   toegevoegd: string[];
   geschrapt: string[];
+  /** Geschrapte regelingen die worden afgebouwd, met de afbouwtermijn in jaren (H11.55). */
+  afgebouwd: { id: string; jaren: number }[];
 }
 
 export interface SubthemaResultaat {
@@ -74,6 +79,8 @@ export interface SubthemaResultaat {
   /** Per geldig pakket: voorzichtige (P20) en verwachte (P50) verbetering ten opzichte van huidig beleid. */
   kandidaten: { maatregelIds: string[]; voorzichtig: number; verwacht: number }[];
   uitgesloten: { maatregelIds: string[]; reden: string }[];
+  /** Maatregelen waarvan het hoofddoel buiten het subthema ligt; vast op huidig beleid (H11.54). */
+  buitenBeoordeling: string[];
   waarschuwingen: string[];
 }
 
@@ -236,6 +243,27 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     const extra = set.map((id) => vervangt.get(id)).filter((h): h is string => !!h && !set.includes(h));
     return extra.length ? [...set, ...new Set(extra)] : set;
   };
+  // H11.55 (v1.11): een geschrapte regeling met afbouw telt per horizon nog voor het deel dat nog niet is afgebouwd.
+  const afbouwJaren = new Map(
+    dossier.maatregelen
+      .filter((m) => m.afbouw && m.onderdeelHuidigBeleid)
+      .map((m) => {
+        const jaren = m.afbouw!.jaren ?? AFBOUW_STANDAARD_JAREN;
+        if (!(jaren > 0)) throw new Error(`Maatregel ${m.id}: afbouw.jaren moet groter dan 0 zijn (${jaren})`);
+        return [m.id, jaren];
+      })
+  );
+  const afbouwRest = new Map(
+    [...afbouwJaren].map(([id, jaren]) => [id, HORIZONNEN.map((h) => 1 - Math.min(1, (Number(h) - AFBOUW_VANAF) / jaren))])
+  );
+  const VOL = HORIZONNEN.map(() => 1);
+  /** Maatregelen die in de berekening meetellen, met hun gewicht per horizon. */
+  const gewogen = (voorstelSet: string[]): [string, number[]][] => {
+    const set = rekenSet(voorstelSet);
+    const rest = [...afbouwRest].filter(([id]) => !set.includes(id));
+    return [...set.map((id): [string, number[]] => [id, VOL]), ...rest];
+  };
+  const gemiddeldGewicht = (w: number[]) => w.reduce((a, b) => a + b, 0) / w.length;
 
   // Trekkingen (gemeenschappelijk voor alle pakketten, zodat verschillen zuiver zijn).
   const rng = maakRng(seed);
@@ -269,8 +297,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   }
 
   function effectSom(i: number, voorstelSet: string[], s: number, h: number): number {
-    const set = rekenSet(voorstelSet);
-    const waarden = set.map((id) => eff[i][idx.get(id)!][s][h]);
+    const lijst = gewogen(voorstelSet);
+    const set = lijst.map(([id]) => id);
+    const waarden = lijst.map(([id, w]) => eff[i][idx.get(id)!][s][h] * w[h]);
     let som = waarden.reduce((a, b) => a + b, 0);
     // Elk effect wordt over alle paren samen hoogstens één keer volledig afgetrokken (v1.10); anders keert
     // meervoudige overlap het teken om en lijkt schrappen van een gunstige maatregel een verbetering.
@@ -299,7 +328,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     });
   }
 
-  const totaalKosten = (i: number, set: string[]) => rekenSet(set).reduce((a, id) => a + kost[i][idx.get(id)!], 0);
+  const totaalKosten = (i: number, set: string[]) =>
+    gewogen(set).reduce((a, [id, w]) => a + kost[i][idx.get(id)!] * gemiddeldGewicht(w), 0);
   const kostenPerHh = (i: number, set: string[]) =>
     ((totaalKosten(i, set) - totaalKosten(i, huidigLijst)) * 1e6) / kader.huishoudens.aantal;
 
@@ -311,10 +341,11 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     paarOverlap.set(paar, Math.max(paarOverlap.get(paar) ?? 0, f));
   }
   function nevenSom(i: number, voorstelSet: string[]): number {
-    const set = rekenSet(voorstelSet);
+    const lijst = gewogen(voorstelSet);
+    const set = lijst.map(([id]) => id);
     const rest = new Map<string, number[]>();
-    const w = set.map((id) => {
-      const u = nevenU[i][idx.get(id)!];
+    const w = lijst.map(([id, g]) => {
+      const u = nevenU[i][idx.get(id)!] * gemiddeldGewicht(g);
       return new Map([...neven.get(id)!].map(([doel, score]) => [doel, score * u]));
     });
     let som = w.reduce((a, m) => a + [...m.values()].reduce((x, y) => x + y, 0), 0);
@@ -359,16 +390,23 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     kandidaten = [huidigLijst, ...dossier.pakketten.map((p) => p.maatregelIds)];
   }
   // H11.46 (v1.6): maatregelen met onbekende kosten blijven in elk pakket in de stand van het huidige beleid.
+  // H11.54 (v1.11): net zo voor maatregelen waarvan het hoofddoel buiten het subthema ligt.
   const kostenOnbekend = new Set(dossier.maatregelen.filter((m) => m.kostenStatus === "onbekend").map((m) => m.id));
-  if (kostenOnbekend.size) {
+  const buitenBeoordeling = dossier.maatregelen.filter((m) => m.doelBuitenSubthema).map((m) => m.id);
+  // Een variant van een bevroren maatregel (H11.52e) is ook bevroren; anders zou de variant hem alsnog wijzigen.
+  const bevroren = new Set([...kostenOnbekend, ...buitenBeoordeling]);
+  for (const [v, h] of vervangt) if (bevroren.has(h)) bevroren.add(v);
+  if (bevroren.size) {
     const vast = (set: string[]) => [
-      ...set.filter((id) => !kostenOnbekend.has(id)),
-      ...huidigLijst.filter((id) => kostenOnbekend.has(id)),
+      ...set.filter((id) => !bevroren.has(id)),
+      ...huidigLijst.filter((id) => bevroren.has(id)),
     ];
     const uniek = new Map(kandidaten.map(vast).map((k) => [[...k].sort().join("|"), k]));
     kandidaten = [...uniek.values()];
-    waarschuwingen.push(`Kosten onbekend, stand vast op huidig beleid: ${[...kostenOnbekend].join(", ")}.`);
   }
+  if (kostenOnbekend.size) waarschuwingen.push(`Kosten onbekend, stand vast op huidig beleid: ${[...kostenOnbekend].join(", ")}.`);
+  if (buitenBeoordeling.length)
+    waarschuwingen.push(`Hoofddoel buiten het subthema, stand vast op huidig beleid: ${buitenBeoordeling.join(", ")}.`);
   const uitgesloten: { maatregelIds: string[]; reden: string }[] = [];
   function redenVan(set: string[]): string | null {
     const zelfdeAlsHuidig = set.length === huidigLijst.length && set.every((id) => huidig.has(id));
@@ -428,7 +466,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       let verbeterd = false;
       const vertrek = beste;
       for (const id of ids) {
-        if (kostenOnbekend.has(id)) continue;
+        if (bevroren.has(id)) continue;
         const set = vertrek.includes(id) ? vertrek.filter((x) => x !== id) : [...vertrek, id];
         const k = [...set].sort().join("|");
         if (gezien.has(k)) continue;
@@ -495,6 +533,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       maatregelIds: beste,
       toegevoegd: beste.filter((id) => !huidig.has(id)),
       geschrapt: huidigLijst.filter((id) => !beste.includes(id)),
+      afgebouwd: huidigLijst
+        .filter((id) => !beste.includes(id) && afbouwRest.has(id) && !rekenSet(beste).includes(id))
+        .map((id) => ({ id, jaren: afbouwJaren.get(id)! })),
     },
     kostenPerHuishouden: verdeling(Array.from({ length: N }, (_, i) => kostenPerHh(i, beste))),
     breedte: { positief: aandeel((n) => n > 0), negatief: aandeel((n) => n < 0), neutraal: aandeel((n) => n === 0), perGroep },
@@ -511,6 +552,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     aantalPakkettenBekeken: kandidaatScores.length,
     kandidaten: [...kandidaatScores].sort((a, b) => b.verwacht - a.verwacht).slice(0, 15),
     uitgesloten,
+    buitenBeoordeling,
     waarschuwingen: [...new Set(waarschuwingen)],
   };
 

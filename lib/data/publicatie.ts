@@ -49,6 +49,8 @@ export interface SubthemaPublicatie {
   peildatum: string;
   methodiek: string;
   beleidsscore: Band;
+  /** Mediane achterstand en het deel uit meetcijfers, kosten en bijeffecten (rekenmodel uitsplitsing). */
+  uitsplitsing?: { totaal: number; meetcijfers: number; kosten: number; bijeffecten: number } | null;
   bewijs: { aandeelGekwantificeerd: number; label: string };
   nuEuropa: number | null;
   verschilAantoonbaar: boolean;

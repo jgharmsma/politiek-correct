@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { rekenFormule } from "./expressie";
-import { berekenSubthema, schaalScore, telAlsBewijs } from "./subthema";
+import { berekenSubthema, schaalScore, telAlsBewijs, uitsplitsing } from "./subthema";
 import { Dossier, DossierMaatregel, Kader, ScoringMaatregel } from "./types";
 
 const kader: Kader = {
@@ -536,4 +536,20 @@ test("v1.11: een geschrapte regeling met afbouw telt in 2030 en 2035 nog voor he
   const lang = berekenSubthema(kader, dossier(regeling({ afbouw: { reden: "wet", jaren: 30 } }), scoring), opties);
   assert.ok(lang.verschil.p50 < afbouw.verschil.p50);
   assert.throws(() => berekenSubthema(kader, dossier(regeling({ afbouw: { reden: "x", jaren: 0 } }), scoring), opties));
+});
+
+test("uitsplitsing: zonder neveneffecten en kosten blijft alleen het deel uit de meetcijfers over", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: { waarde: -400 } },
+    ],
+    [maatregel("a", 0), maatregel("b", 0, { neveneffecten: [{ uitkomstdoel: "D5", score: 1 }] })]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.toegevoegd, ["b"]);
+  const u = uitsplitsing(kader, d, r.voorstel.maatregelIds, opties);
+  assert.ok(Math.abs(u.meetcijfers) < 0.5, `meetcijfers ${u.meetcijfers}`);
+  assert.ok(u.kosten > 0 && u.bijeffecten > 0);
+  assert.ok(Math.abs(u.meetcijfers + u.kosten + u.bijeffecten - u.totaal) < 1e-9);
 });

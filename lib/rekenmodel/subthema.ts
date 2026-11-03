@@ -590,3 +590,26 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
 
   return resultaat;
 }
+
+/**
+ * Waar de achterstand vandaan komt (H10, uitleg bij de beleidsscore): het gekozen pakket opnieuw doorgerekend
+ * zonder neveneffecten en checks, en daarna ook zonder kosten. De verschillen in mediane achterstand zijn het deel
+ * uit bijeffecten en uit kosten; de rest komt uit de meetcijfers (subdoelen). Verandert de keuze niet.
+ */
+export function uitsplitsing(
+  kader: Kader,
+  dossier: Dossier,
+  voorstel: string[],
+  opties: Opties = {}
+): { totaal: number; meetcijfers: number; kosten: number; bijeffecten: number } {
+  const opt: Opties = { ...opties, gevoeligheid: false, controle: false, vastPakket: voorstel };
+  const ach = (d: Dossier) => berekenSubthema(kader, d, opt).achterstand.p50;
+  const zonderNeven: Dossier = structuredClone(dossier);
+  for (const r of zonderNeven.scoringen) for (const m of r.maatregelen) { m.neveneffecten = []; m.checks = {}; }
+  const zonderKosten: Dossier = structuredClone(zonderNeven);
+  for (const m of zonderKosten.maatregelen) m.kosten = { waarde: 0 };
+  const totaal = ach(dossier);
+  const a = ach(zonderNeven);
+  const b = ach(zonderKosten);
+  return { totaal, meetcijfers: b, kosten: a - b, bijeffecten: totaal - a };
+}

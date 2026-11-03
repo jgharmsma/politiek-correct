@@ -3,7 +3,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { berekenSubthema, Dossier, Kader } from "../lib/rekenmodel";
+import { berekenSubthema, Dossier, Kader, uitsplitsing } from "../lib/rekenmodel";
 
 const [thema, ...vlaggen] = process.argv.slice(2);
 if (!thema) {
@@ -29,7 +29,8 @@ for (const st of kader.subthemas) {
     continue;
   }
   const r = berekenSubthema(kader, dossier);
-  const uit = { ...r, berekend: new Date().toISOString(), kaderVersie: kader.versie, concept: kader.status !== "goedgekeurd" || dossier.status !== "goedgekeurd" };
+  const u = uitsplitsing(kader, dossier, r.voorstel.maatregelIds);
+  const uit = { ...r, uitsplitsing: u, berekend: new Date().toISOString(), kaderVersie: kader.versie, concept: kader.status !== "goedgekeurd" || dossier.status !== "goedgekeurd" };
   fs.writeFileSync(path.join(map, st.id, "resultaat.json"), JSON.stringify(uit, null, 2) + "\n");
   const f = (v: { p10: number; p50: number; p90: number }) => `${v.p50.toFixed(0)} (${v.p10.toFixed(0)}-${v.p90.toFixed(0)})`;
   console.log(

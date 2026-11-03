@@ -89,7 +89,8 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
   const bs = s.beleidsscore;
   const toevoegen = s.wijzigingen.filter((w) => w.actie === "toevoegen");
   const schrappen = s.wijzigingen.filter((w) => w.actie === "schrappen");
-  const afwijkend = s.wijzigingen.filter((w) => w.ijkpunt?.overeenstemming === "nee");
+  // Uitlegplicht (4.3): elke maatregel met ijkpunt "nee", en elke andere waarvoor de tekst uitlegt waarom het voorstel afwijkt.
+  const afwijkend = s.wijzigingen.filter((w) => w.ijkpunt?.overeenstemming === "nee" || p.afwijking[w.id]);
   const voorlopig = s.bewijs.label === "zwak";
 
   return (
@@ -133,6 +134,14 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
           <Tekst>
             <strong style={{ color: "var(--foreground)" }}>Hoe het nu gaat:</strong> {p.situatie}
           </Tekst>
+          {s.uitsplitsing && s.uitsplitsing.totaal >= 0.5 ? (
+            <Tekst>
+              <strong style={{ color: "var(--foreground)" }}>Waar de punten vandaan komen:</strong> ongeveer{" "}
+              {fmt(s.uitsplitsing.meetcijfers)} uit de cijfers die we meten, {fmt(s.uitsplitsing.kosten)} uit kosten en{" "}
+              {fmt(s.uitsplitsing.bijeffecten)} uit bijeffecten, zoals regeldruk, uitstoot of inkomen. Bijeffecten zijn inschattingen
+              van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
+            </Tekst>
+          ) : null}
           {voorlopig ? (
             <Tekst>
               Het is een <strong style={{ color: "var(--foreground)" }}>voorlopige</strong> score. Van de effecten van de maatregelen
@@ -227,7 +236,8 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
         <Blok titel="Waar we anders uitkomen dan de planbureaus">
           <Tekst>
             We hebben het voorstel naast de conclusies van planbureaus en adviesraden gelegd. Op {afwijkend.length}{" "}
-            {afwijkend.length === 1 ? "punt" : "punten"} komen we anders uit. Dat verandert de berekening niet, maar je moet het weten.
+            {afwijkend.length === 1 ? "punt" : "punten"} komen we geheel of deels anders uit. Dat verandert de berekening niet, maar je
+            moet het weten.
           </Tekst>
           <ul className="space-y-3">
             {afwijkend.map((w) => (

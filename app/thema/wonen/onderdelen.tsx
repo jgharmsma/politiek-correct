@@ -10,7 +10,11 @@ export const GROEP: Record<string, string> = {
   "particuliere-verhuurders": "Particuliere verhuurders",
 };
 
-export const fmt = (n: number, d = 0) => n.toLocaleString("nl-NL", { maximumFractionDigits: d, minimumFractionDigits: d });
+export const fmt = (n: number, d = 0) => {
+  // Afronden vóór opmaak, zodat -0,3 niet als "-0" verschijnt.
+  const r = Math.round(n * 10 ** d) / 10 ** d;
+  return (Object.is(r, -0) ? 0 : r).toLocaleString("nl-NL", { maximumFractionDigits: d, minimumFractionDigits: d });
+};
 
 export function Blok({ titel, children }: { titel: string; children: React.ReactNode }) {
   return (

@@ -212,8 +212,9 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
 
       <Blok titel="Wat het kost">
         <Tekst>
-          Maatschappelijke kosten van het voorstel: ongeveer {fmt(s.kostenPerHuishouden.p50)} euro per huishouden per jaar (
-          {fmt(s.kostenPerHuishouden.p10)} tot {fmt(s.kostenPerHuishouden.p90)}). Een negatief bedrag is een besparing.
+          {Math.abs(s.kostenPerHuishouden.p50) < 0.5
+            ? "Maatschappelijke kosten van het voorstel: vrijwel gelijk aan het huidige beleid, minder dan 1 euro per huishouden per jaar."
+            : `Maatschappelijke kosten van het voorstel: ongeveer ${fmt(Math.abs(s.kostenPerHuishouden.p50))} euro per huishouden per jaar ${s.kostenPerHuishouden.p50 < 0 ? "minder" : "meer"} dan het huidige beleid (marge ${fmt(s.kostenPerHuishouden.p10)} tot ${fmt(s.kostenPerHuishouden.p90)}; een negatief bedrag is een besparing).`}
         </Tekst>
         <Alineas teksten={p.kosten} />
       </Blok>

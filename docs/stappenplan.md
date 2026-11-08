@@ -161,6 +161,15 @@ Daarna: herberekenen, dossiertoets ronde 2.
 4. **Afgekeurd:** herstelronde via Harvey met het toetsrapport als opdracht. Maximaal twee herstelrondes; daarna wordt een subthema niet gepubliceerd.
 5. **Structurele punten** die in meerdere kaders terugkomen: eerst methodiek of instructie aanpassen, dan pas nieuwe taken starten. Methodiekwijzigingen laat de eigenaar vaststellen.
 
+## Waarom Wonen hoog scoort (analyse 2026-11-08)
+
+Aanleiding: een externe beoordeling noemt het woonbeleid "matig tot zwak", terwijl Wonen een beleidsscore van 84 heeft. De situatie is in beide gelijk; de vraag was of de methode de score kunstmatig hoog houdt.
+
+- **Beslisregel getoetst, niet de oorzaak.** Kiezen op het midden (P50) in plaats van de voorzichtige schatting (P20) verandert vier van vijf subthema's niet (koopmarkt 73 naar 64). Bijeffecten halveren (1 in plaats van 2 punten per stap) verhoogt de scores juist (huur 88, koopmarkt 81, woningbouw 95).
+- **Oorzaak 1: bevroren maatregelen.** 70 van de 233 maatregelen hebben `kostenStatus` onbekend en blijven daardoor in de stand van het huidige beleid (H11.46). Bij woningbouw 27 van 60, waaronder de hefbomen uit het publieke debat: procedures versnellen, industrieel bouwen, grondbeleid, netcongestie, betaalmix. Verduurzaming 21 van 53, koopmarkt 11 van 43, dakloosheid 11 van 35, huur 0.
+- **Oorzaak 2: alle effecten klein.** Bij woningbouw zijn 271 van de 275 gerichte indicatieve effecten "klein" (2% van de schaal), bij bevroren en vrije maatregelen gelijk. Geen enkele maatregel geldt als echte hefboom, dus geen alternatief komt ver van het huidige beleid af en de score blijft hoog. Ook is bij alle vijf subthema's 0% van de beslissende effecten gemeten of afgeleid.
+- **Conclusie:** het gat zit in het onderzoek (kosten van de bevroren maatregelen, en afgeleide effecten in woningen of personen voor de grote hefbomen), niet in de strengheid. Een disclaimer lost het niet op.
+
 ## Volgende stappen
 
 1. **Herstelrondes afronden** (hierboven) en hertoetsen.

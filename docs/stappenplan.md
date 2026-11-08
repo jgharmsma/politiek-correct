@@ -170,6 +170,13 @@ Aanleiding: een externe beoordeling noemt het woonbeleid "matig tot zwak", terwi
 - **Oorzaak 2: alle effecten klein.** Bij woningbouw zijn 271 van de 275 gerichte indicatieve effecten "klein" (2% van de schaal), bij bevroren en vrije maatregelen gelijk. Geen enkele maatregel geldt als echte hefboom, dus geen alternatief komt ver van het huidige beleid af en de score blijft hoog. Ook is bij alle vijf subthema's 0% van de beslissende effecten gemeten of afgeleid.
 - **Conclusie:** het gat zit in het onderzoek (kosten van de bevroren maatregelen, en afgeleide effecten in woningen of personen voor de grote hefbomen), niet in de strengheid. Een disclaimer lost het niet op.
 
+**Vervolg, woningbouw eerst** (voorbereid, nog niet gestart):
+
+1. Inventaris aanvullen door Harvey: kosten van de 27 bevroren maatregelen en hoogstens 8 ontbrekende hefbomen (financieringstekort, capaciteit gemeenten, netcongestie, stikstof en procedures, bouwcapaciteit). Opdracht: `onderzoek/runner/2026-11-08-woningbouw-hefbomen.jsonl`.
+2. Toets van de inventaris (Sonnet-subagent), alleen de gewijzigde maatregelen.
+3. Sjabloon bijwerken met de nieuwe kandidaten en de gewijzigde en nieuwe maatregelen opnieuw blind laten scoren (drie runs en een spiegelrun). In de blinde opdracht expliciet: een maatregel die het aantal woningen verandert, krijgt een afgeleid effect via extra woningen naar procentpunt tekort (voorraad ongeveer 8,2 miljoen, dus 1 procentpunt is ongeveer 82.000 woningen). Indicatief alleen als er aantoonbaar geen bron voor het aantal woningen is.
+4. Dossier, bronscript, rekenen, en pas daarna publiceren. Gaat de score niet omlaag, dan is dat een uitkomst en geen fout.
+
 ## Volgende stappen
 
 1. **Herstelrondes afronden** (hierboven) en hertoetsen.

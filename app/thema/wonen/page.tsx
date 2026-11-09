@@ -36,8 +36,10 @@ export default function WonenPagina() {
         </h1>
         <Tekst>
           Huur, nieuwbouw, kopen, verduurzamen en dakloosheid. Per onderdeel zocht de AI uit hoe het nu gaat, wat het kabinet
-          doet en welke combinatie van maatregelen volgens de cijfers het meeste oplevert. De beleidsscore zegt hoe dicht het
-          huidige beleid bij die combinatie zit. Het zegt niet hoe goed het in Nederland gaat: dat staat hieronder eerst.
+          doet en welke combinatie van maatregelen volgens de cijfers het meeste oplevert. Per onderdeel tonen we hoeveel ruimte er
+          is voor beter beleid: hoeveel beter die combinatie uitpakt dan het huidige beleid. Onderdelen die nog volgens de oude
+          regels zijn berekend, tonen tijdelijk een beleidsscore van 0 tot 100. Geen van beide getallen zegt hoe goed het in
+          Nederland gaat: dat staat hieronder eerst.
         </Tekst>
       </header>
 
@@ -103,7 +105,7 @@ export default function WonenPagina() {
             </p>
           </Kaart>
           <div className="md:col-span-2">
-            <LeesRuimte />
+            <LeesRuimte thema />
           </div>
         </section>
       ) : null}
@@ -120,7 +122,7 @@ export default function WonenPagina() {
               gunstig voor. Zolang de onderdelen verschillend zijn berekend, middelen we ze niet tot één getal.
             </p>
           </Kaart>
-          <LeesRuimte />
+          <LeesRuimte thema />
         </section>
       ) : null}
 
@@ -142,14 +144,19 @@ export default function WonenPagina() {
                     </span>
                   </span>
                 ) : (
-                  <span className="text-3xl font-bold" style={{ color: "var(--subtle)" }}>
-                    {fmt(s.beleidsscore.p50)}
+                  <span className="text-right">
+                    <span className="block text-2xl font-bold" style={{ color: "var(--subtle)" }}>
+                      {fmt(s.beleidsscore.p50)}
+                    </span>
+                    <span className="block text-xs" style={{ color: "var(--subtle)" }}>
+                      oude beleidsscore, van 100
+                    </span>
                   </span>
                 )}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {s.maat === "som" ? <Label>{DUIDING[s.duiding ?? "geen"]}</Label> : <Label>oude berekening, wordt herzien</Label>}
-                <Label>{s.verschilAantoonbaar ? "verschil aantoonbaar" : "verschil niet aantoonbaar"}</Label>
+                <Label>{s.verschilAantoonbaar ? "op de meetcijfers aantoonbaar" : "op de meetcijfers niet aantoonbaar"}</Label>
                 <Label>{s.robuust ? "robuust" : "gevoelig voor keuzes"}</Label>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
@@ -169,6 +176,7 @@ export default function WonenPagina() {
         {nogNiet.length ? (
           <Tekst>Nog niet gepubliceerd: {nogNiet.map((s) => s.naam).join(", ")}. Die tellen nog niet mee in de score.</Tekst>
         ) : null}
+        <div className="pt-2" />
         <Tekst>
           Grond en ruimte is geen apart onderdeel: het tekort en de bouwtijd die daarbij horen, zijn dezelfde cijfers als bij
           woningbouw. Grondbeleid zit daar als maatregel in.
@@ -177,9 +185,10 @@ export default function WonenPagina() {
 
       <Blok titel="Hoe lees je dit">
         <Tekst>
-          100 betekent: we vonden geen combinatie van maatregelen die met voldoende zekerheid beter is dan het huidige beleid. Dat
-          is iets anders dan perfect beleid. Een lage score betekent dat er volgens de cijfers een betere combinatie bestaat. De
-          AI is geen partij en vergelijkt alleen met het huidige kabinetsbeleid.{" "}
+          Bij de ruimte voor beter beleid betekent 0 dat we geen combinatie van maatregelen vonden die met voldoende zekerheid
+          beter is dan het huidige beleid; hoe hoger het getal, hoe meer beter beleid er volgens de cijfers bestaat. Bij de oude
+          beleidsscore van 0 tot 100 is het omgekeerd: 100 betekent geen beter beleid gevonden. Geen van beide betekent perfect
+          beleid. De AI is geen partij en vergelijkt alleen met het huidige kabinetsbeleid.{" "}
           <Link href="/methodiek" className="text-link">
             Zo rekenen we
           </Link>

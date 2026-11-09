@@ -23,6 +23,13 @@ export async function generateMetadata({ params }: { params: Promise<{ subthema:
   };
 }
 
+/** Verschil per doel in de eigen eenheid (v1.13): richting uit de waarde, beter of slechter uit de score. */
+function verschilTekst(score: number, waarde: number, eenheid: string): string {
+  if (Math.abs(score) < 0.5) return "Door het voorstel: vrijwel geen verschil.";
+  const maat = eenheid.startsWith("%") ? "procentpunt" : eenheid;
+  return `Door het voorstel: ${fmt(Math.abs(waarde), Math.abs(waarde) < 10 ? 1 : 0)} ${maat} ${waarde < 0 ? "lager" : "hoger"}, ${score > 0 ? "beter" : "slechter"}.`;
+}
+
 const PLANBUREAU: Record<string, string> = { ja: "zelfde richting", nee: "andere conclusie", gemengd: "gemengd", onbekend: "geen oordeel gevonden" };
 const teken = (n: number) => (n > 0 ? "vooruit" : n < 0 ? "achteruit" : "geen verschil");
 
@@ -96,7 +103,15 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
   // v1.13: ruimte voor beter beleid (som) als hoofdgetal; oudere berekeningen houden de beleidsscore.
   const som = s.maat === "som";
   const ach = s.achterstand;
-  const eenheid = (w: number, e: string) => `${fmt(w, Math.abs(w) < 10 ? 1 : 0)}${e.startsWith("%") ? "" : " "}${e}`;
+  // Wat de punten vooral draagt (H10, v1.13): het grootste deel van de uitsplitsing.
+  const drager = s.uitsplitsing
+    ? [
+        ["de meetcijfers", s.uitsplitsing.meetcijfers],
+        ["lagere kosten", s.uitsplitsing.kosten],
+        ["bijeffecten op andere doelen", s.uitsplitsing.bijeffecten],
+      ].sort((a, b) => (b[1] as number) - (a[1] as number))[0][0]
+    : null;
+  const eenheid = (w: number, e: string) => `${fmt(w, Math.abs(w) < 100 ? 1 : 0)}${e.startsWith("%") ? "" : " "}${e}`;
 
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
@@ -139,6 +154,11 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
                 {fmt(d.aiVoorstel.p50)}
                 {d.waardeVoorstel != null ? ` (${eenheid(d.waardeVoorstel, d.eenheid)})` : ""}.
               </p>
+              {d.waardeVoorstel != null && d.waardeHuidigBeleid != null ? (
+                <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
+                  {verschilTekst(d.aiVoorstel.p50 - d.huidigBeleid.p50, d.waardeVoorstel - d.waardeHuidigBeleid, d.eenheid)}
+                </p>
+              ) : null}
               <p className="mt-auto text-xs" style={{ color: "var(--subtle)" }}>
                 Schaal 0 tot 100, {meetlatUitleg(d.schaalBasis)}.
               </p>
@@ -161,11 +181,19 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
                 punten
               </span>
             </p>
-            <p className="font-semibold" style={{ color: "var(--foreground)" }}>
-              {DUIDING[s.duiding ?? "geen"]}
-            </p>
+            {s.duiding ? (
+              <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+                {DUIDING[s.duiding]}
+              </p>
+            ) : null}
+            {drager && ach.p50 > 0.5 ? (
+              <p className="text-sm mb-1" style={{ color: "var(--muted)" }}>
+                vooral door {drager}
+                {s.verschilAantoonbaar ? "" : "; op de meetcijfers alleen niet aantoonbaar"}
+              </p>
+            ) : null}
             <p className="text-sm" style={{ color: "var(--muted)" }}>
-              marge {fmt(ach.p10)} tot {fmt(ach.p90)}, opgeteld over {s.onderdelen} onderdelen
+              marge {fmt(ach.p10)} tot {fmt(ach.p90)}, opgeteld over doelen, kosten en bijeffecten
             </p>
           </Kaart>
         ) : (

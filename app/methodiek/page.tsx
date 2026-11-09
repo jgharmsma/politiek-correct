@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/methodiek" },
 };
 
-// Houd deze pagina gelijk met docs/methodiek.md (v1.11). Gewone taal; het jargon staat alleen in het volledige document.
+// Houd deze pagina gelijk met docs/methodiek.md (v1.13). Gewone taal; het jargon staat alleen in het volledige document.
 const VERSIE = "1.13";
 const VASTGESTELD = "9 november 2026";
 
@@ -303,13 +303,13 @@ export default function MethodiekPagina() {
                 Ruimte voor beter beleid (marge 31 tot 51): duidelijk beter beleid gevonden
               </p>
             </div>
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm" style={{ color: "var(--muted)" }}>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm max-w-sm" style={{ color: "var(--muted)" }}>
               {[
-                ["0", "geen aantoonbaar beter beleid"],
-                ["onder 10", "klein verschil"],
-                ["10 tot 25", "beperkt beter beleid"],
-                ["25 tot 50", "duidelijk beter beleid"],
-                ["50 of meer", "veel beter beleid"],
+                ["0", "geen aantoonbaar beter beleid gevonden"],
+                ["onder 10", "klein verschil met het beste gevonden beleid"],
+                ["10 tot 25", "beperkt beter beleid gevonden"],
+                ["25 tot 50", "duidelijk beter beleid gevonden"],
+                ["50 of meer", "veel beter beleid gevonden"],
               ].map(([g, w]) => (
                 <div key={g} className="contents">
                   <dt className="font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>

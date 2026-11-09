@@ -614,6 +614,9 @@ test("v1.13: duiding op de voorzichtige achterstand, geen bij een niet geslaagde
   assert.equal(duidingVan(-1), "geen");
   assert.equal(duidingVan(5), "klein");
   assert.equal(duidingVan(10), "beperkt");
+  assert.equal(duidingVan(0), "geen");
+  assert.equal(duidingVan(24.9), "beperkt");
+  assert.equal(duidingVan(25), "duidelijk");
   assert.equal(duidingVan(34), "duidelijk");
   assert.equal(duidingVan(50), "veel");
 });

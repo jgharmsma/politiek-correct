@@ -120,21 +120,21 @@ export const DUIDING: Record<string, string> = {
 };
 
 /** Uitleg bij de ruimte voor beter beleid (v1.13): wat een punt is en hoe de duiding werkt. */
-export function LeesRuimte() {
+export function LeesRuimte({ thema = false }: { thema?: boolean }) {
   return (
-    <Kaart>
+    <Kaart className="space-y-2">
       <p className="font-semibold" style={{ color: "var(--foreground)" }}>
         Hoe je de ruimte voor beter beleid leest
       </p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
         Het getal zegt hoeveel beter het beste alternatief dat we konden onderbouwen uitpakt dan het huidige beleid, opgeteld over
-        de doelen van dit onderdeel. Eén punt is één punt op de meetlat van één doel. Ter vergelijking: een klein effect op één doel
+        de doelen {thema ? "van een onderdeel" : "van dit onderdeel"}, de kosten en de bijeffecten. Eén punt is één punt op de meetlat van één doel. Ter vergelijking: een klein effect op één doel
         is 2 punten, een groot effect 10, en 100 euro per huishouden per jaar ook 10. 0 betekent dat we geen beter beleid vonden; dat
         is iets anders dan perfect beleid. Hoe het gaat, staat bij &quot;Hoe het ervoor staat&quot;.
       </p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-        De woorden volgen vaste grenzen op de voorzichtige schatting: onder 10 een klein verschil, 10 tot 25 beperkt, 25 tot 50
-        duidelijk en vanaf 50 veel beter beleid. Voor veel maatregelen bestaat geen doorrekening van een planbureau. Dan schatten we
+        De woorden volgen vaste grenzen op de voorzichtige schatting: onder 10 klein verschil, 10 tot 25 beperkt beter beleid, 25
+        tot 50 duidelijk beter beleid en vanaf 50 veel beter beleid. Voor veel maatregelen bestaat geen doorrekening van een planbureau. Dan schatten we
         richting en grootte zelf, zo eerlijk mogelijk en met een marge: hoe breder de marge, hoe minder zeker.
       </p>
     </Kaart>
@@ -144,7 +144,7 @@ export function LeesRuimte() {
 /** Eén vaste uitleg over schatten en onzekerheid, in plaats van een bewijslabel bij elk getal (v1.11.1). */
 export function LeesUitleg({ herzien = false }: { herzien?: boolean }) {
   return (
-    <Kaart>
+    <Kaart className="space-y-2">
       <p className="font-semibold" style={{ color: "var(--foreground)" }}>
         Hoe je de beleidsscore leest
       </p>

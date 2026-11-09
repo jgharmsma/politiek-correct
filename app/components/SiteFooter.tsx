@@ -17,7 +17,7 @@ export default function SiteFooter() {
           ]}
         />
         <p className="text-xs" style={{ color: "var(--subtle)" }}>
-          {new Date().getFullYear()} PolitiekCorrect.com. Eerste thema gepubliceerd: Wonen (voorlopige scores).
+          {new Date().getFullYear()} PolitiekCorrect.com. Eerste thema gepubliceerd: Wonen.
         </p>
       </div>
     </footer>

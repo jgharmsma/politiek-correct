@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getWonenAlle, getWonenSubthemas, themaScore } from "@/lib/data/publicatie";
-import { Blok, fmt, Kaart, Label, Tekst } from "./onderdelen";
+import { getWonenAlle, getWonenSubthemas, standSubdoelen, themaScore } from "@/lib/data/publicatie";
+import { Blok, fmt, Kaart, Label, LeesUitleg, standWoord, SUBDOEL, Tekst } from "./onderdelen";
 
 // Themapagina Wonen (methodiek H10, laag 1). Themascore = gemiddelde van de gepubliceerde subthema's (4.3).
 
@@ -18,7 +18,8 @@ export default function WonenPagina() {
   const gepubliceerd = getWonenSubthemas();
   const nogNiet = getWonenAlle().filter((s) => !s.publiek);
   const score = themaScore(gepubliceerd);
-  const voorlopig = gepubliceerd.some((s) => s.bewijs.label === "zwak");
+  const meetpunten = gepubliceerd.flatMap(standSubdoelen);
+  const slecht = meetpunten.filter((d) => d.nu < 20).length;
 
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
@@ -32,15 +33,34 @@ export default function WonenPagina() {
         <Tekst>
           Huur, nieuwbouw, kopen, verduurzamen en dakloosheid. Per onderdeel zocht de AI uit hoe het nu gaat, wat het kabinet
           doet en welke combinatie van maatregelen volgens de cijfers het meeste oplevert. De beleidsscore zegt hoe dicht het
-          huidige beleid bij die combinatie zit. Het zegt niet hoe goed het in Nederland gaat: dat staat er steeds apart bij.
+          huidige beleid bij die combinatie zit. Het zegt niet hoe goed het in Nederland gaat: dat staat hieronder eerst.
         </Tekst>
       </header>
 
+      <Blok titel="Hoe het ervoor staat">
+        <Tekst>
+          Op {slecht} van de {meetpunten.length} meetpunten staat Nederland er slecht voor, met minder dan 20 van de 100: bij de
+          zwakste landen van Europa, ver van het doel of bij de slechtste jaren. Per onderdeel staat welke meetlat we gebruiken.
+        </Tekst>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
+          {meetpunten.map((d) => (
+            <p key={d.id} className="flex items-baseline justify-between gap-3 text-sm" style={{ color: "var(--muted)" }}>
+              <span>
+                <strong style={{ color: "var(--foreground)" }}>{SUBDOEL[d.id] ?? d.id}</strong>: {standWoord(d.nu, d.schaalBasis)}
+              </span>
+              <span className="font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>
+                {fmt(d.nu)}
+              </span>
+            </p>
+          ))}
+        </div>
+      </Blok>
+
       {score ? (
-        <section className="grid gap-4 md:grid-cols-3">
+        <section className="grid gap-4 md:grid-cols-3 md:items-start">
           <Kaart className="md:col-span-1">
             <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-              {voorlopig ? "Voorlopige beleidsscore Wonen" : "Beleidsscore Wonen"}
+              Beleidsscore Wonen
             </p>
             <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
               {fmt(score.p50)}
@@ -55,12 +75,7 @@ export default function WonenPagina() {
               {fmt(100 - score.p50)} punten liggen ten opzichte van het beste pakket dat de AI per onderdeel vond. De marge is het
               gemiddelde van de marges per onderdeel.
             </Tekst>
-            {voorlopig ? (
-              <Tekst>
-                De score is <strong style={{ color: "var(--foreground)" }}>voorlopig</strong>: bij elk onderdeel is een groot deel van
-                de effecten een onderbouwde inschatting, geen meting. Per onderdeel staat wat geschat is.
-              </Tekst>
-            ) : null}
+            <LeesUitleg />
           </div>
         </section>
       ) : null}
@@ -78,7 +93,6 @@ export default function WonenPagina() {
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <Label>bewijs {s.bewijs.label}</Label>
                 <Label>{s.verschilAantoonbaar ? "verschil aantoonbaar" : "verschil niet aantoonbaar"}</Label>
                 <Label>{s.robuust ? "robuust" : "gevoelig voor keuzes"}</Label>
               </div>

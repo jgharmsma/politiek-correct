@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getWonenSubthema, getWonenSubthemas, SubthemaPublicatie, Wijziging } from "@/lib/data/publicatie";
-import { Alineas, Blok, fmt, GROEP, Kaart, Label, Tekst } from "../onderdelen";
+import { getWonenSubthema, getWonenSubthemas, standSubdoelen, SubthemaPublicatie, Wijziging } from "@/lib/data/publicatie";
+import { Alineas, Blok, fmt, GROEP, Kaart, Label, LeesUitleg, meetlatUitleg, standWoord, SUBDOEL, Tekst } from "../onderdelen";
 
 // Subthemapagina (methodiek H10, laag 2). Getallen uit lib/data/publicatie/wonen-<subthema>.json (scripts/publicatie.py),
 // teksten uit het veld `publiek` (onderzoek/wonen/<subthema>/publiek.json, getoetst door de toetser, controle 9).
@@ -91,7 +91,8 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
   const schrappen = s.wijzigingen.filter((w) => w.actie === "schrappen");
   // Uitlegplicht (4.3): elke maatregel met ijkpunt "nee", en elke andere waarvoor de tekst uitlegt waarom het voorstel afwijkt.
   const afwijkend = s.wijzigingen.filter((w) => w.ijkpunt?.overeenstemming === "nee" || p.afwijking[w.id]);
-  const voorlopig = s.bewijs.label === "zwak";
+  const stand = standSubdoelen(s);
+  const gemeten = s.bewijs.aandeelGekwantificeerd;
 
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
@@ -108,16 +109,47 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
         <Tekst>{p.vraag}</Tekst>
       </header>
 
-      <section className="grid gap-4 md:grid-cols-3">
+      <Blok titel="Hoe het ervoor staat">
+        <Tekst>{p.situatie}</Tekst>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {stand.map((d) => (
+            <Kaart key={d.id} className="flex h-full flex-col gap-2">
+              <p className="font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
+                {SUBDOEL[d.id] ?? d.indicator}
+              </p>
+              <p className="flex items-baseline gap-2">
+                <span className="text-4xl font-bold" style={{ color: "var(--foreground)" }}>
+                  {fmt(d.nu)}
+                </span>
+                <span className="text-sm" style={{ color: "var(--muted)" }}>
+                  van 100: {standWoord(d.nu, d.schaalBasis)}
+                </span>
+              </p>
+              <div className="h-2 rounded-full" style={{ background: "var(--card-border)" }} aria-hidden>
+                <div className="h-2 rounded-full" style={{ width: `${Math.max(2, Math.min(100, d.nu))}%`, background: "var(--foreground)" }} />
+              </div>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                {d.huidig?.waarde != null ? `Gemeten: ${fmt(d.huidig.waarde, Number.isInteger(d.huidig.waarde) ? 0 : 1)}${d.eenheid.startsWith("%") ? "" : " "}${d.eenheid}${d.huidig.jaar ? ` (${d.huidig.jaar})` : ""}. ` : ""}
+                Met het huidige beleid in 2030 en 2035: {fmt(d.huidigBeleid.p50)}. Met het voorstel: {fmt(d.aiVoorstel.p50)}.
+              </p>
+              <p className="mt-auto text-xs" style={{ color: "var(--subtle)" }}>
+                Schaal 0 tot 100, {meetlatUitleg(d.schaalBasis)}.
+              </p>
+            </Kaart>
+          ))}
+        </div>
+      </Blok>
+
+      <section className="grid gap-4 md:grid-cols-3 md:items-start">
         <Kaart className="md:col-span-1">
           <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-            {voorlopig ? "Voorlopige beleidsscore" : "Beleidsscore"}
+            Beleidsscore
           </p>
           <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
             {fmt(bs.p50)}
           </p>
           <p className="text-sm" style={{ color: "var(--muted)" }}>
-            marge {fmt(bs.p10)} tot {fmt(bs.p90)} · bewijs <strong style={{ color: "var(--foreground)" }}>{s.bewijs.label}</strong>
+            hoe dicht het huidige beleid bij het beste gevonden alternatief zit · marge {fmt(bs.p10)} tot {fmt(bs.p90)}
           </p>
         </Kaart>
         <div className="space-y-3 md:col-span-2">
@@ -133,9 +165,6 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
                   }.`
                 : "Het verschil tussen het voorstel en het huidige beleid is niet met voldoende zekerheid aan te tonen."}
           </Tekst>
-          <Tekst>
-            <strong style={{ color: "var(--foreground)" }}>Hoe het nu gaat:</strong> {p.situatie}
-          </Tekst>
           {s.uitsplitsing && s.uitsplitsing.totaal >= 0.5 ? (
             <Tekst>
               <strong style={{ color: "var(--foreground)" }}>Waar de punten vandaan komen:</strong> ongeveer{" "}
@@ -144,14 +173,7 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
               van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
             </Tekst>
           ) : null}
-          {voorlopig ? (
-            <Tekst>
-              Het is een <strong style={{ color: "var(--foreground)" }}>voorlopige</strong> score. Van de effecten van de maatregelen
-              die veranderen, is {fmt(s.bewijs.aandeelGekwantificeerd * 100)}% uit onderzoek afgeleid zonder eigen aanname. De rest is
-              een onderbouwde inschatting van richting en grootte. Lees wat hieronder staat als een richting, niet als een precieze
-              voorspelling.
-            </Tekst>
-          ) : null}
+          <LeesUitleg />
         </div>
       </section>
 
@@ -261,10 +283,10 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
       <Blok titel="Hoe zeker is dit">
         <ul className="space-y-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
           <li>
-            · <strong style={{ color: "var(--foreground)" }}>Bewijs {s.bewijs.label}.</strong>{" "}
-            {voorlopig
-              ? "Er zijn weinig directe metingen van deze effecten. Een deel is berekend uit onderzoek met benoemde aannames, de rest is een inschatting van richting en grootte."
-              : "Een groot deel van de effecten is gemeten of uit onderzoek afgeleid."}
+            · <strong style={{ color: "var(--foreground)" }}>Gemeten en geschat.</strong>{" "}
+            {gemeten > 0
+              ? `Van de effecten van de maatregelen die veranderen, is ${fmt(gemeten * 100)}% gemeten of zonder eigen aanname uit onderzoek afgeleid. De rest is een onderbouwde schatting van richting en grootte, met een marge.`
+              : "Voor de maatregelen die veranderen, bestaat geen directe meting van het effect. Het zijn onderbouwde schattingen van richting en grootte, deels berekend uit onderzoek met benoemde aannames, met een marge."}
           </li>
           {s.controle ? (
             <li>

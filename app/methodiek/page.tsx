@@ -156,7 +156,7 @@ const WAARDEKEUZES: string[] = [
   "Geld heeft een prijs: 500 euro extra kosten per huishouden per jaar, samen ongeveer 4 miljard euro, weegt even zwaar als een flinke achteruitgang op één doel.",
   "Belastingen, premies en toeslagen tellen niet als kosten of opbrengst: het is geld dat van de ene groep naar de andere gaat. Wat telt, is wie erop vooruitgaat, wie inlevert en wat het betekent voor later. Zo weegt een belastingverhoging even zwaar als een even grote verlaging.",
   "Een voorstel zonder eigen dekking rekenen we door met zowel hogere lasten als bezuinigen elders.",
-  "Een realistische schatting met een ruime marge is beter dan geen oordeel. Daarom krijgt elk goedgekeurd onderzoek een score, ook als een deel van de effecten of kosten geschat is. Bij zwak bewijs heet het een voorlopige score, en we laten zien wat er geschat is.",
+  "Een realistische schatting met een ruime marge is beter dan geen oordeel. Daarom krijgt elk goedgekeurd onderzoek een score, ook als een deel van de effecten of kosten geschat is. Bij elke score leggen we uit wat geschat is, en de marge laat zien hoe zeker we zijn.",
   "Klimaat, vrijheid en regeldruk, houdbaarheid en kwetsbaarheid worden bij elke maatregel apart gecontroleerd.",
   "Wie op een regeling heeft gebouwd, krijgt tijd: het voorstel bouwt zo'n regeling af in plaats van haar direct af te schaffen.",
 ];
@@ -342,11 +342,10 @@ export default function MethodiekPagina() {
               meetlat.
             </p>
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-              Bij elke score staat hoe hard het bewijs is: <strong style={{ color: "var(--foreground)" }}>sterk</strong>,{" "}
-              <strong style={{ color: "var(--foreground)" }}>gemiddeld</strong> of{" "}
-              <strong style={{ color: "var(--foreground)" }}>zwak</strong>, afhankelijk van hoeveel effecten gemeten of uit
-              onderzoek afgeleid zijn. Is het bewijs zwak, dan noemen we het een voorlopige score en laten we zien welke
-              effecten en kosten geschat zijn.
+              Voor veel maatregelen bestaat geen doorrekening van een planbureau. Dan schatten we richting en grootte van het
+              effect zelf, met een marge. Bij elk onderwerp staat welk deel van de effecten gemeten is en welk deel geschat, en
+              hoe breed de marge is. Een hoge beleidsscore betekent dat we nog geen aantoonbaar beter beleid vonden, niet dat het
+              goed gaat. Daarom staat bij elk onderwerp eerst hoe het ervoor staat.
             </p>
           </div>
         </Kaart>

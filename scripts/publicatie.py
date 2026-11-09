@@ -67,7 +67,7 @@ uit = {
     "huidigBeleid": res["huidigBeleid"], "aiVoorstel": res["aiVoorstel"], "verschilAantoonbaar": res["verschilAantoonbaar"],
     "robuust": res["robuust"], "gevoeligheid": res["gevoeligheid"], "controle": res["controle"],
     "kostenPerHuishouden": res["kostenPerHuishouden"], "breedte": res["breedte"],
-    "subdoelen": [{**{k: sd.get(k) for k in ("id", "naam", "rol", "eenheid", "indicator", "huidig")}, **next((x for x in res["subdoelen"] if x["id"] == sd["id"]), {})} for sd in st["subdoelen"]],
+    "subdoelen": [{**{k: sd.get(k) for k in ("id", "naam", "rol", "eenheid", "indicator", "huidig")}, "schaalBasis": (sd.get("schaal") or {}).get("basis"), **next((x for x in res["subdoelen"] if x["id"] == sd["id"]), {})} for sd in st["subdoelen"]],
     "groepen": [{k: g.get(k) for k in ("id", "naam", "aantalPersonen", "kwetsbaar")} for g in groepen],
     "extraGroepen": [g["id"] for g in (gi.get("extraIndeling") or {}).get("groepen", [])],
     "wijzigingen": [maatregel(i, "toevoegen") for i in res["voorstel"]["toegevoegd"]] + [maatregel(i, "schrappen") for i in res["voorstel"]["geschrapt"]],

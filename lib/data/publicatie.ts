@@ -42,6 +42,20 @@ export interface Wijziging {
   afbouwJaren?: number | null;
 }
 
+export interface SubdoelPublicatie {
+  id: string;
+  rol: string;
+  eenheid: string;
+  indicator: string;
+  huidig: { waarde: number | null; jaar: number } | null;
+  /** Meetlat (4.2): eu27, anker (vast ijkpunt) of nl-25jaar (Nederland in eerdere jaren). */
+  schaalBasis: string | null;
+  /** Posities op de meetlat 0-100; alleen bij subdoelen die meetellen. */
+  nu?: number | null;
+  huidigBeleid?: Band;
+  aiVoorstel?: Band;
+}
+
 export interface SubthemaPublicatie {
   thema: string;
   subthema: string;
@@ -57,6 +71,7 @@ export interface SubthemaPublicatie {
   robuust: boolean | null;
   controle: { voorzichtig: number; verwacht: number } | null;
   kostenPerHuishouden: Band;
+  subdoelen: SubdoelPublicatie[];
   breedte: { positief: number; negatief: number; neutraal: number };
   groepen: { id: string; naam: string; aantalPersonen: number; kwetsbaar: boolean }[];
   wijzigingen: Wijziging[];
@@ -82,6 +97,13 @@ export function getWonenSubthemas(): SubthemaPublicatie[] {
 
 export function getWonenSubthema(id: string): SubthemaPublicatie | undefined {
   return getWonenSubthemas().find((s) => s.subthema === id);
+}
+
+/** Subdoelen met een positie op de meetlat: die bepalen de stand van zaken (methodiek H10, v1.11.1). */
+export function standSubdoelen(s: SubthemaPublicatie): (SubdoelPublicatie & { nu: number; huidigBeleid: Band; aiVoorstel: Band })[] {
+  return s.subdoelen.filter((d): d is SubdoelPublicatie & { nu: number; huidigBeleid: Band; aiVoorstel: Band } =>
+    typeof d.nu === "number" && !!d.huidigBeleid && !!d.aiVoorstel
+  );
 }
 
 /** Themascore: gemiddelde van de subthema's met gelijke gewichten (4.3), per kengetal van de band. */

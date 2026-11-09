@@ -63,3 +63,64 @@ export function Kaart({ children, className = "" }: { children: React.ReactNode;
     </div>
   );
 }
+
+/** Korte publieksnaam per meetellend subdoel; de volledige definitie staat in het veld indicator. */
+export const SUBDOEL: Record<string, string> = {
+  woningtekort: "Woningtekort",
+  "overbewoning-lage-inkomens": "Te krap wonen, lage inkomens",
+  "overbewoning-jongvolwassenen": "Te krap wonen, twintigers",
+  "overbelasting-lage-inkomens": "Te hoge woonlasten, lage inkomens",
+  "overbelasting-huur-marktprijs": "Te hoge woonlasten, huurders tegen marktprijs",
+  "overbelasting-jong-laag": "Te hoge woonlasten, twintigers met een laag inkomen",
+  "prijs-inkomen": "Huizenprijs tegenover inkomen",
+  "warm-wonen-lage-inkomens": "Huis niet warm genoeg, lage inkomens",
+  "uitstoot-huishoudens": "Uitstoot van huishoudens",
+  "dakloze-mensen": "Dakloosheid",
+  "zware-woondeprivatie-laag": "Krappe woning met gebreken, lage inkomens",
+  "zware-woondeprivatie-kinderen": "Krappe woning met gebreken, kinderen",
+};
+
+const MEETLAT: Record<string, { uitleg: string; woorden: [string, string, string, string, string] }> = {
+  eu27: {
+    uitleg: "vergeleken met de EU-landen",
+    woorden: ["bij de zwakste landen van Europa", "onder het Europese midden", "rond het Europese midden", "boven het Europese midden", "bij de beste landen van Europa"],
+  },
+  anker: {
+    uitleg: "vergeleken met een vast doel",
+    woorden: ["ver van het doel", "nog niet bij het doel", "nog niet bij het doel", "nog niet bij het doel", "dicht bij het doel"],
+  },
+  "nl-25jaar": {
+    uitleg: "vergeleken met Nederland in eerdere jaren",
+    woorden: ["bij de slechtste jaren", "slechter dan meestal", "rond het gemiddelde", "beter dan meestal", "bij de beste jaren"],
+  },
+};
+
+const MEETLAT_ONBEKEND = { uitleg: "op een vaste schaal", woorden: ["laag", "laag", "rond het midden", "hoog", "hoog"] as [string, string, string, string, string] };
+
+/** Stand in woorden: 0-100 in vijf even brede stappen op de meetlat van het subdoel. */
+export function standWoord(score: number, basis: string | null): string {
+  const m = MEETLAT[basis ?? ""] ?? MEETLAT_ONBEKEND;
+  return m.woorden[Math.min(4, Math.max(0, Math.floor(score / 20)))];
+}
+
+export function meetlatUitleg(basis: string | null): string {
+  return (MEETLAT[basis ?? ""] ?? MEETLAT_ONBEKEND).uitleg;
+}
+
+/** Eén vaste uitleg over schatten en onzekerheid, in plaats van een bewijslabel bij elk getal (v1.11.1). */
+export function LeesUitleg() {
+  return (
+    <Kaart>
+      <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+        Hoe je de beleidsscore leest
+      </p>
+      <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+        De beleidsscore zegt hoe dicht het huidige beleid zit bij het beste alternatief dat we konden onderbouwen. Een hoge score
+        betekent dat we nog geen aantoonbaar beter beleid vonden, niet dat het goed gaat. Hoe het gaat, staat bij &quot;Hoe het
+        ervoor staat&quot;. Voor veel maatregelen bestaat geen doorrekening van een planbureau. Dan schatten we richting en grootte van
+        het effect zelf, met een marge: hoe breder de marge, hoe minder zeker. Maatregelen waarvan we de kosten niet konden schatten,
+        laten we voorlopig staan zoals ze zijn. Daardoor kan de score het huidige beleid gunstiger voorstellen dan het is.
+      </p>
+    </Kaart>
+  );
+}

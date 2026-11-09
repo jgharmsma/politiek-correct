@@ -237,3 +237,7 @@ Twee kandidaten uit de hefbomenronde blijven, met aangepaste bedragen. Uitvoerin
 
 - Uurprijs bij materialenpaspoort en verkoop corporaties gecorrigeerd naar 50 euro per uur (80.000 euro per fte-jaar bij 1.600 uur): 32,8 en -2,2 miljoen euro.
 - `p-expert-4` zonder de Wet regie volkshuisvesting; de IPO-raming staat alleen bij de ramingen hierboven, niet in de pakkettoelichting.
+
+## Afbouw na dossiertoets 7 (hoofdagent, 2026-11-09)
+
+- `m-realisatiestimulans` en `m-wet-regie` krijgen `afbouw` (H11.55, standaard 10 jaar). De realisatiestimulans betaalt in 2030 voor projecten die op de toezegging zijn gestart; voor de Wet regie hebben gemeenten en provincies vaste uitvoeringscapaciteit opgebouwd op een structurele bijdrage. Schrapt het voorstel een van beide, dan rekent het model met afbouw in plaats van directe afschaffing.

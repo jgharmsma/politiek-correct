@@ -51,7 +51,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Pad 1 miljard in 2030 en 0,2 miljard daarna. 2030 telt een kwart van de lichting van 2030, 2035 de lichting van 2030 plus twee jaar van 0,2 miljard. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.014 onder de drempel valt.",
+          "toelichting": "Pad 1 miljard in 2030 en 0,2 miljard daarna. 2030 telt een kwart van de lichting van 2030, 2035 de lichting van 2030 plus twee jaar van 0,2 miljard. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.014 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -72,6 +72,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -513,7 +523,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.008 onder de drempel valt.",
+          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.008 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -534,6 +544,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -1002,44 +1022,29 @@
         },
         {
           "2030": {
-            "waarde": -0.353,
-            "laag": -0.706,
-            "hoog": -0.088
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": -0.794,
-            "laag": -1.588,
-            "hoog": -0.199
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": -0.353,
-                "laag": -0.706,
-                "hoog": -0.088,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.794,
-                "laag": -1.588,
-                "hoog": -0.199,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Aanname uit het kostenscenario: 6.100 verkopen per jaar, waarvan de helft nu niet wordt vervangen. De verkochte woning blijft bestaan en de vervanging is extra voorraad. Band een kwart tot het volle aantal verkopen. Geen geopende bron voor het verkoopcijfer.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -1391,24 +1396,56 @@
           "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
-          "richting": "negatief",
-          "richtingOnzeker": true,
-          "toelichting": "Eenvoudiger verkoop kan het sociale aanbod verkleinen. De woning blijft in de voorraad, dus het tekort als aantal woningen verandert niet. De krapte bij lage inkomens kan toenemen. Orde klein, richting alleen uit het mechanisme.",
-          "bronnen": []
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
-          "richting": "?",
-          "richtingOnzeker": false,
-          "toelichting": "Kopers kunnen starters zijn, dan daalt de krapte bij jongvolwassenen. Tegelijk verdwijnt een sociale woning. Beide richtingen zijn aannemelijk.",
-          "bronnen": []
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -1728,7 +1765,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Het budget van circa 1,5 miljard euro ligt vóór 2030. 2030 telt 60 procent als opgeleverd, 2035 de hele lichting. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.049 onder de drempel valt.",
+          "toelichting": "Het budget van circa 1,5 miljard euro ligt vóór 2030. 2030 telt 60 procent als opgeleverd, 2035 de hele lichting. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.049 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -1749,6 +1786,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -2176,20 +2223,30 @@
           "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "De lening is een financiële transactie. CPB meet bij stijgende prijzen een aanbodelasticiteit van ongeveer nul, en de Rekenkamer ziet dat extra geld de meeste vertragingen niet oplost. Verwacht volume-effect onder de helft van klein. Samenstelling naar sociale huur kan de krapte bij lage inkomens licht drukken: klasse klein, richting alleen uit het mechanisme.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -2535,7 +2592,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.026 onder de drempel valt.",
+          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.026 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -2556,6 +2613,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -2566,60 +2633,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.427,
-            "laag": -0.727,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.427,
-                "laag": -0.727,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Naast extra woningen verschuift een bijdrage het betaalbare aandeel. Treffer op krapte is kleiner dan het volume, aanname. 2030 is 0 omdat -0.031 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "het twijfelachtig is of de Wbi zorgt voor de realisatie van meer woningen",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "Van de projecten die geen Wbi-geld hebben gekregen zijn er 3 van de 18 niet doorgegaan.",
-              "vindplaats": "Conclusies, tweede bullet"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -3033,24 +3064,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Permanente bewoning haalt bestaande recreatiewoningen naar de woningvoorraad. Geen aantal recreatiewoningen in een in deze run geopende bron. Verwachte orde is klein (enkele duizenden tot rond de klasse klein), niet middel of groot, omdat alleen een deel van die voorraad omslaat. Richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Permanente bewoning haalt bestaande recreatiewoningen naar de woningvoorraad. Geen aantal recreatiewoningen in een in deze run geopende bron. Verwachte orde is klein (enkele duizenden tot rond de klasse klein), niet middel of groot, omdat alleen een deel van die voorraad omslaat. Richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -3305,20 +3368,30 @@
           "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Vrijstelling van vennootschapsbelasting is een overdracht. Volume: elasticiteit ongeveer nul bij stijgende prijzen, dus onder de helft van klein op het tekort. De investeringsruimte zit bij corporaties, daarom klasse klein op de krapte van lage inkomens, richting onzeker. Staatssteunrisico staat in de maatregel; juridisch als strijdig gemarkeerd.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -3640,24 +3713,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "De heffing is een overdracht. Terugsluizen naar gemeentelijke bouw kan plannen losmaken. Geen aantal woningen geopend. Klasse klein, richting uit het mechanisme. Het budget op de horizon is beperkt.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "De heffing is een overdracht. Terugsluizen naar gemeentelijke bouw kan plannen losmaken. Geen aantal woningen geopend. Klasse klein, richting uit het mechanisme. Het budget op de horizon is beperkt.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -4038,7 +4143,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "0,5 procent bbp is het volledige niveau dat bestaande steun vervangt, niet een klein extraatje. Het plafond van 15.000 extra woningen per jaar bindt. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.046 onder de drempel valt.",
+          "toelichting": "0,5 procent bbp is het volledige niveau dat bestaande steun vervangt, niet een klein extraatje. Het plafond van 15.000 extra woningen per jaar bindt. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.046 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -4059,6 +4164,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -4069,60 +4184,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.868,
-            "laag": -1.475,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.868,
-                "laag": -1.475,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Naast extra woningen verschuift een bijdrage het betaalbare aandeel. Treffer op krapte is kleiner dan het volume, aanname. 2030 is 0 omdat -0.054 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "het twijfelachtig is of de Wbi zorgt voor de realisatie van meer woningen",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "Van de projecten die geen Wbi-geld hebben gekregen zijn er 3 van de 18 niet doorgegaan.",
-              "vindplaats": "Conclusies, tweede bullet"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -4131,60 +4210,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.638,
-            "laag": -1.085,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.638,
-                "laag": -1.085,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Naast extra woningen verschuift een bijdrage het betaalbare aandeel. Treffer op krapte is kleiner dan het volume, aanname. 2030 is 0 omdat -0.04 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "het twijfelachtig is of de Wbi zorgt voor de realisatie van meer woningen",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "Van de projecten die geen Wbi-geld hebben gekregen zijn er 3 van de 18 niet doorgegaan.",
-              "vindplaats": "Conclusies, tweede bullet"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -4612,7 +4655,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.005 onder de drempel valt.",
+          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.005 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -4633,6 +4676,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -5348,24 +5401,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Doorstroming van ouderen maakt een woning vrij. De middelen zitten in een andere reeks, hier is het budget 0. Geen aantal geopend. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Doorstroming van ouderen maakt een woning vrij. De middelen zitten in een andere reeks, hier is het budget 0. Geen aantal geopend. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -5977,24 +6062,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Sterker voorkeursrecht en ruimer kostenverhaal maken grond voor bouw beschikbaar. Geen aantal woningen geopend. Klasse klein. De waardeverschuiving is een overdracht.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Sterker voorkeursrecht en ruimer kostenverhaal maken grond voor bouw beschikbaar. Geen aantal woningen geopend. Klasse klein. De waardeverschuiving is een overdracht.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -6369,7 +6486,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "30 miljard euro over tien jaar, hier 3 miljard per jaar. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker.",
+          "toelichting": "30 miljard euro over tien jaar, hier 3 miljard per jaar. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -6390,6 +6507,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -6400,60 +6527,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.771,
-            "laag": -1.311,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.771,
-                "laag": -1.311,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Naast extra woningen verschuift een bijdrage het betaalbare aandeel. Treffer op krapte is kleiner dan het volume, aanname. 2030 is 0 omdat -0.096 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "het twijfelachtig is of de Wbi zorgt voor de realisatie van meer woningen",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "Van de projecten die geen Wbi-geld hebben gekregen zijn er 3 van de 18 niet doorgegaan.",
-              "vindplaats": "Conclusies, tweede bullet"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -6462,60 +6553,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.567,
-            "laag": -0.965,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.567,
-                "laag": -0.965,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Naast extra woningen verschuift een bijdrage het betaalbare aandeel. Treffer op krapte is kleiner dan het volume, aanname. 2030 is 0 omdat -0.071 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "het twijfelachtig is of de Wbi zorgt voor de realisatie van meer woningen",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "Van de projecten die geen Wbi-geld hebben gekregen zijn er 3 van de 18 niet doorgegaan.",
-              "vindplaats": "Conclusies, tweede bullet"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -6913,24 +6968,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Sturingsbevoegdheid en 74 miljoen euro uitvoeringskosten. Geen doorrekening van extra woningen geopend. Klasse klein, richting uit het mechanisme dat regie vastgelopen plannen lostrekt.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Sturingsbevoegdheid en 74 miljoen euro uitvoeringskosten. Geen doorrekening van extra woningen geopend. Klasse klein, richting uit het mechanisme dat regie vastgelopen plannen lostrekt.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -7582,39 +7669,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.31,
-            "laag": -0.775,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.31,
-                "laag": -0.775,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Aanname: dorpsbouw plus één stadsuitbreiding leveren cumulatief ongeveer 5.000 woningen in 2030 en 15.000 in 2035. Geen locatieaantal in een geopende bron. Band van 0 tot 2,5 keer. 2030 is 0 omdat -0.103 onder de drempel valt.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -7974,7 +8046,7 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "Schrappen van lokale meerprijzen verlaagt bouwkosten op een klein deel van de woningen. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, dus het aantal woningen verschuift niet boven de helft van klein.",
+          "toelichting": "Schrappen van lokale meerprijzen verlaagt bouwkosten op een klein deel van de woningen. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, dus het aantal woningen verschuift niet boven de helft van klein. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
@@ -7986,6 +8058,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ],
           "richting": "positief",
@@ -8013,13 +8095,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ],
+          "bronnen": [],
           "richting": "positief",
           "richtingOnzeker": false
         },
@@ -8045,13 +8121,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ],
+          "bronnen": [],
           "richting": "positief",
           "richtingOnzeker": false
         },
@@ -8323,20 +8393,30 @@
           "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Extra garantievermogen vergroot de leencapaciteit, niet vanzelf de bouw. Elasticiteit ongeveer nul. Tekort daarom 0. Klasse klein op krapte van lage inkomens als corporaties de ruimte voor sociale nieuwbouw gebruiken. Richting onzeker. De staatsschuld stijgt wel.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -8682,7 +8762,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.027 onder de drempel valt.",
+          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.027 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -8703,6 +8783,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -8713,60 +8803,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.45,
-            "laag": -0.765,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.45,
-                "laag": -0.765,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Naast extra woningen verschuift een bijdrage het betaalbare aandeel. Treffer op krapte is kleiner dan het volume, aanname. 2030 is 0 omdat -0.032 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "het twijfelachtig is of de Wbi zorgt voor de realisatie van meer woningen",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "Van de projecten die geen Wbi-geld hebben gekregen zijn er 3 van de 18 niet doorgegaan.",
-              "vindplaats": "Conclusies, tweede bullet"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -9840,7 +9894,7 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "Aanname: zonder de afspraak zakt het betaalbare aandeel 12 procentpunt onder twee derde, maal 80.000 nieuwbouwwoningen. De Rekenkamer ziet dat een bijdrage het betaalbare aandeel vasthoudt, niet dat het totaal aantal woningen stijgt. Tekort daarom 0. Krapte daalt met de extra betaalbare woningen.",
+          "toelichting": "Aanname: zonder de afspraak zakt het betaalbare aandeel 12 procentpunt onder twee derde, maal 80.000 nieuwbouwwoningen. De Rekenkamer ziet dat een bijdrage het betaalbare aandeel vasthoudt, niet dat het totaal aantal woningen stijgt. Tekort daarom 0. Krapte daalt met de extra betaalbare woningen. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
@@ -9857,6 +9911,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ],
           "richting": "positief",
@@ -9906,11 +9970,6 @@
               "id": "SCR-S-001",
               "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
               "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
             }
           ]
         },
@@ -9958,11 +10017,6 @@
               "id": "SCR-S-001",
               "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
               "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
             }
           ]
         },
@@ -10238,12 +10292,22 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Een rijksbouwbedrijf en bindende aanwijzing kunnen locaties lostrekken. Aanname 4.000 woningen cumulatief in 2030 en 20.000 in 2035. Band tot nul omdat de aanbodelasticiteit bij stijgende prijzen ongeveer nul is. 2030 is 0 omdat -0.049 onder de drempel valt.",
+          "toelichting": "Een rijksbouwbedrijf en bindende aanwijzing kunnen locaties lostrekken. Aanname 4.000 woningen cumulatief in 2030 en 20.000 in 2035. Band tot nul omdat de aanbodelasticiteit bij stijgende prijzen ongeveer nul is. 2030 is 0 omdat -0.049 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -10254,45 +10318,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.413,
-            "laag": -0.826,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.413,
-                "laag": -0.826,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Een rijksbouwbedrijf en bindende aanwijzing kunnen locaties lostrekken. Aanname 4.000 woningen cumulatief in 2030 en 20.000 in 2035. Band tot nul omdat de aanbodelasticiteit bij stijgende prijzen ongeveer nul is. 2030 is 0 omdat -0.083 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -10779,7 +10822,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Btw-verlaging is een overdracht, gericht op nieuwe sociale huur en middenhuur. Zelfde additionaliteit als een nieuwbouwsubsidie. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.019 onder de drempel valt.",
+          "toelichting": "Btw-verlaging is een overdracht, gericht op nieuwe sociale huur en middenhuur. Zelfde additionaliteit als een nieuwbouwsubsidie. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.019 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -10800,6 +10843,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -10810,60 +10863,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.315,
-            "laag": -0.535,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.315,
-                "laag": -0.535,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Naast extra woningen verschuift een bijdrage het betaalbare aandeel. Treffer op krapte is kleiner dan het volume, aanname. 2030 is 0 omdat -0.022 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "het twijfelachtig is of de Wbi zorgt voor de realisatie van meer woningen",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "Van de projecten die geen Wbi-geld hebben gekregen zijn er 3 van de 18 niet doorgegaan.",
-              "vindplaats": "Conclusies, tweede bullet"
-            },
-            {
-              "id": "SCR-S-001",
-              "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
-              "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -11313,61 +11330,66 @@
           "klasse": "groot",
           "richting": "?",
           "richtingOnzeker": false,
-          "toelichting": "Twee mechanismen. EIB: uitval van 40.000 woningen in de huidige stikstofsituatie, orde groot op het tekort (40.000 / 82.000 is 0,49 procentpunt). Schrappen van die regels verlaagt het tekort. Dezelfde maatregel bouwt niet op natuur- of landbouwgrond, en dat kan buitenstedelijke bouw verminderen. De minister wijst op de Habitatrichtlijn. Het teken kan dus beide kanten op. Krapte beweegt mee met het aantal, orde klein.",
+          "toelichting": "Twee mechanismen in de maatregel. EIB: uitval van 40.000 woningen in de huidige stikstofsituatie, orde groot op het tekort (40.000 / 82.000 is 0,49 procentpunt). Schrappen van die regels verlaagt het tekort. Dezelfde maatregel bouwt niet op natuur- of landbouwgrond, en dat kan buitenstedelijke bouw verminderen. Het teken kan dus beide kanten op.",
           "bronnen": [
             {
               "id": "SCR-S-003",
               "citaat": "Ook neemt de uitval af van 40.000 woningen nu naar 17.000 bij de nieuwe drempelwaarde.",
               "vindplaats": "Tekst na tabel 4.1"
-            },
-            {
-              "id": "SCR-S-005",
-              "citaat": "passende maatregelen om verslechtering van de natuur te voorkomen of tegen te gaan (artikel 6, eerste en tweede lid, Habitatrichtlijn).",
-              "vindplaats": "Antwoord 3"
             }
           ]
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
-          "richting": "?",
-          "richtingOnzeker": false,
-          "toelichting": "Twee mechanismen. EIB: uitval van 40.000 woningen in de huidige stikstofsituatie, orde groot op het tekort (40.000 / 82.000 is 0,49 procentpunt). Schrappen van die regels verlaagt het tekort. Dezelfde maatregel bouwt niet op natuur- of landbouwgrond, en dat kan buitenstedelijke bouw verminderen. De minister wijst op de Habitatrichtlijn. Het teken kan dus beide kanten op. Krapte beweegt mee met het aantal, orde klein.",
-          "bronnen": [
-            {
-              "id": "SCR-S-003",
-              "citaat": "Ook neemt de uitval af van 40.000 woningen nu naar 17.000 bij de nieuwe drempelwaarde.",
-              "vindplaats": "Tekst na tabel 4.1"
-            },
-            {
-              "id": "SCR-S-005",
-              "citaat": "passende maatregelen om verslechtering van de natuur te voorkomen of tegen te gaan (artikel 6, eerste en tweede lid, Habitatrichtlijn).",
-              "vindplaats": "Antwoord 3"
-            }
-          ]
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
-          "richting": "?",
-          "richtingOnzeker": false,
-          "toelichting": "Twee mechanismen. EIB: uitval van 40.000 woningen in de huidige stikstofsituatie, orde groot op het tekort (40.000 / 82.000 is 0,49 procentpunt). Schrappen van die regels verlaagt het tekort. Dezelfde maatregel bouwt niet op natuur- of landbouwgrond, en dat kan buitenstedelijke bouw verminderen. De minister wijst op de Habitatrichtlijn. Het teken kan dus beide kanten op. Krapte beweegt mee met het aantal, orde klein.",
-          "bronnen": [
-            {
-              "id": "SCR-S-003",
-              "citaat": "Ook neemt de uitval af van 40.000 woningen nu naar 17.000 bij de nieuwe drempelwaarde.",
-              "vindplaats": "Tekst na tabel 4.1"
-            },
-            {
-              "id": "SCR-S-005",
-              "citaat": "passende maatregelen om verslechtering van de natuur te voorkomen of tegen te gaan (artikel 6, eerste en tweede lid, Habitatrichtlijn).",
-              "vindplaats": "Antwoord 3"
-            }
-          ]
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -11612,7 +11634,7 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "90 procent betaalbaar min twee derde is 23,3 procentpunt van 80.000 woningen, ongeveer 18.640 extra betaalbare woningen per jaar, ten koste van het dure segment. Het totaal aantal woningen verandert niet zolang de meerkosten worden gedekt (die staan in de kosten). Krapte daalt. Rekenkamer: sturen op het betaalbare aandeel lukt eerder dan meer woningen.",
+          "toelichting": "90 procent betaalbaar min twee derde is 23,3 procentpunt van 80.000 woningen, ongeveer 18.640 extra betaalbare woningen per jaar, ten koste van het dure segment. Het totaal aantal woningen verandert niet zolang de meerkosten worden gedekt (die staan in de kosten). Krapte daalt. Rekenkamer: sturen op het betaalbare aandeel lukt eerder dan meer woningen. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
@@ -11629,6 +11651,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ],
           "richting": "positief",
@@ -11678,11 +11710,6 @@
               "id": "SCR-S-001",
               "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
               "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
             }
           ]
         },
@@ -11730,11 +11757,6 @@
               "id": "SCR-S-001",
               "citaat": "De Wbi heeft wel een duidelijk positief effect op het percentage betaalbare woningen bij de gefinancierde projecten.",
               "vindplaats": "Vervolgonderzoek 2025, openingsalinea"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
             }
           ]
         },
@@ -11973,34 +11995,125 @@
       "id": "S31",
       "effecten": [
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "S31 belast jaarlijks de grondwaarde van percelen vanaf 1 miljoen euro, met splitsing van grond en opstal, en sluist de opbrengst niet terug naar de gemeente. Allers en Schep: een algemene grondbelasting is minder geschikt om woningbouw te versnellen. De variant alleen op onbebouwde grond met een woonbestemming is een ander instrument. Voor die variant is het effect op de productie beperkt, omdat speculatief uitstel weinig voorkomt. Geen aantal woningen in de bron. Het verwachte effect ligt onder de helft van klein. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Een grondbelasting is een jaarlijkse heffing over de waarde van grond.",
+              "vindplaats": "Paragraaf 2.5"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Wegens het ongerichte karakter is een algemene grondbelasting minder geschikt om woningbouw te versnellen.",
+              "vindplaats": "Samenvatting, conclusies"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Om niet op gang komende bouwprojecten te versnellen zou een belasting op alleen onbebouwde grond met een woonbestemming kunnen worden geïntroduceerd.",
+              "vindplaats": "Samenvatting, belasting op onbebouwde grond met een woonbestemming"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Omdat deze situatie op dit moment niet vaak voor lijkt te komen, zal het effect op de woningbouwproductie beperkt zijn.",
+              "vindplaats": "Samenvatting, conclusies, belasting op bebouwbare grond"
+            }
+          ],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Belasting op hoge grondwaarde maakt aanhouden duurder en kan bouwgrond eerder op de markt brengen. Elasticiteit is laag. Geen aantal geopend. Klasse klein, richting uit het mechanisme. De belasting zelf is een overdracht.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Allers en Schep noemen het effect van een belasting op bebouwbare grond op de productie beperkt, en een algemene grondbelasting minder geschikt om woningbouw te versnellen. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Omdat deze situatie op dit moment niet vaak voor lijkt te komen, zal het effect op de woningbouwproductie beperkt zijn.",
+              "vindplaats": "Samenvatting, conclusies, belasting op bebouwbare grond"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Wegens het ongerichte karakter is een algemene grondbelasting minder geschikt om woningbouw te versnellen.",
+              "vindplaats": "Samenvatting, conclusies"
+            }
+          ],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Belasting op hoge grondwaarde maakt aanhouden duurder en kan bouwgrond eerder op de markt brengen. Elasticiteit is laag. Geen aantal geopend. Klasse klein, richting uit het mechanisme. De belasting zelf is een overdracht.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Allers en Schep noemen het effect van een belasting op bebouwbare grond op de productie beperkt, en een algemene grondbelasting minder geschikt om woningbouw te versnellen. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Omdat deze situatie op dit moment niet vaak voor lijkt te komen, zal het effect op de woningbouwproductie beperkt zijn.",
+              "vindplaats": "Samenvatting, conclusies, belasting op bebouwbare grond"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Wegens het ongerichte karakter is een algemene grondbelasting minder geschikt om woningbouw te versnellen.",
+              "vindplaats": "Samenvatting, conclusies"
+            }
+          ],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Belasting op hoge grondwaarde maakt aanhouden duurder en kan bouwgrond eerder op de markt brengen. Elasticiteit is laag. Geen aantal geopend. Klasse klein, richting uit het mechanisme. De belasting zelf is een overdracht.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -12017,14 +12130,27 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "Geen extra jaardproductie boven de drempel die bij het tekort al op nul staat.",
+          "toelichting": "Geen aantal extra woningen. Allers en Schep: het effect op de woningbouwproductie van een belasting op bebouwbare grond is beperkt, en een algemene grondbelasting is minder geschikt om woningbouw te versnellen. S31 is de algemene variant, zonder terugsluis. Daarom 0.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Omdat deze situatie op dit moment niet vaak voor lijkt te komen, zal het effect op de woningbouwproductie beperkt zijn.",
+              "vindplaats": "Samenvatting, conclusies, belasting op bebouwbare grond"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Wegens het ongerichte karakter is een algemene grondbelasting minder geschikt om woningbouw te versnellen.",
+              "vindplaats": "Samenvatting, conclusies"
+            }
+          ],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -12041,14 +12167,16 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "De maatregel voegt geen plancapaciteit toe.",
+          "toelichting": "De belasting voegt geen plancapaciteit toe. Daarom 0.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -12065,14 +12193,32 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "Geen mechanisme dat de doorlooptijd van plan tot oplevering verandert.",
+          "toelichting": "Versnelling van niet op gang komende projecten hoort bij een belasting op alleen onbebouwde grond, en ook dan is het effect op de productie beperkt. Een algemene grondbelasting is minder geschikt om woningbouw te versnellen. Geen gemeten verkorting van de doorlooptijd. Daarom 0.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Om niet op gang komende bouwprojecten te versnellen zou een belasting op alleen onbebouwde grond met een woonbestemming kunnen worden geïntroduceerd.",
+              "vindplaats": "Samenvatting, belasting op onbebouwde grond met een woonbestemming"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Omdat deze situatie op dit moment niet vaak voor lijkt te komen, zal het effect op de woningbouwproductie beperkt zijn.",
+              "vindplaats": "Samenvatting, conclusies, belasting op bebouwbare grond"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "Wegens het ongerichte karakter is een algemene grondbelasting minder geschikt om woningbouw te versnellen.",
+              "vindplaats": "Samenvatting, conclusies"
+            }
+          ],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -12089,14 +12235,22 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "Geen nieuw of geschrapt administratief voorschrift van betekenis per woning.",
+          "toelichting": "De indicator meet lasten van bouw- en vergunningprocedures per woning. De extra procedures die Allers en Schep noemen, gaan over de WOZ-splitsing van grond en opstal, niet over de bouwvergunning per woning. Daarom 0.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Deze extra stap zal de WOZ-beschikkingen proceduregevoeliger maken",
+              "vindplaats": "Paragraaf 4.2, splitsing van grond- en opstalwaarde"
+            }
+          ],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -12113,14 +12267,16 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "Geen geopende bron koppelt de maatregel aan het aandeel dat zich bij wonen achtergesteld voelt.",
+          "toelichting": "Geen geopende bron koppelt deze belasting aan het aandeel dat zich bij wonen achtergesteld voelt. Daarom 0.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -12137,14 +12293,16 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "De indicator is de band tussen de hoogste en laagste regio. Deze maatregel verschuift die band niet met een geopend cijfer.",
+          "toelichting": "Allers en Schep geven geen band tussen regio's. Daarom 0.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         }
       ],
       "overlapMet": [
@@ -12249,44 +12407,84 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Score is het wooneffect voor deze groep. Budgettair beslag zonder eigen dekking zit in de inkomenseffecten (lasten naar draagkracht en, bij een groot bedrag, ook uitgavenverlaging).",
-          "bronnen": []
+          "toelichting": "De economische last landt bij de eigenaar op het moment van invoering, onder wie huizenbezitters met een perceel waarvan de grondwaarde 1 miljoen euro of meer is. Niet de hele groep. Geen extra woningen onderbouwd, dus geen wooneffect.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "De eigenaar op het moment van invoering draagt dan dus de volledige economische last.",
+              "vindplaats": "Paragraaf 2.5, economische effecten algemene grondbelasting"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "De belasting treft dus vooral de partijen die op dat moment grond in bezit hebben (waaronder huizenbezitters).",
+              "vindplaats": "Samenvatting, algemene grondbelasting"
+            }
+          ]
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen mechanisme dat deze groep merkbaar raakt.",
-          "bronnen": []
+          "toelichting": "De eigenaar op het moment van invoering draagt de last. Geen mechanisme dat huurders met huurtoeslag de woning of de belasting laat dragen.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "De eigenaar op het moment van invoering draagt dan dus de volledige economische last.",
+              "vindplaats": "Paragraaf 2.5, economische effecten algemene grondbelasting"
+            }
+          ]
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen mechanisme dat deze groep merkbaar raakt.",
-          "bronnen": []
+          "toelichting": "De eigenaar op het moment van invoering draagt de last. Geen mechanisme dat huurders zonder huurtoeslag de woning of de belasting laat dragen.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "De eigenaar op het moment van invoering draagt dan dus de volledige economische last.",
+              "vindplaats": "Paragraaf 2.5, economische effecten algemene grondbelasting"
+            }
+          ]
         },
         {
           "groep": "institutioneel",
           "score": "0",
-          "toelichting": "Geen mechanisme dat deze groep merkbaar raakt.",
+          "toelichting": "De taakstellende last van 1 miljard euro ligt bij bedrijven. Die organisatie is hier geen woongroep. Geen wooneffect vastgesteld.",
           "bronnen": []
         },
         {
           "groep": "dak-en-thuisloos",
           "score": "0",
-          "toelichting": "Geen mechanisme dat deze groep merkbaar raakt.",
+          "toelichting": "Geen mechanisme dat deze groep de belasting of een extra woning geeft.",
           "bronnen": []
         },
         {
           "groep": "overig-particulier",
-          "score": "+",
-          "toelichting": "Score is het wooneffect voor deze groep. Budgettair beslag zonder eigen dekking zit in de inkomenseffecten (lasten naar draagkracht en, bij een groot bedrag, ook uitgavenverlaging).",
-          "bronnen": []
+          "score": "0",
+          "toelichting": "Geen extra woningen onderbouwd, dus geen wooneffect voor deze groep.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Wegens het ongerichte karakter is een algemene grondbelasting minder geschikt om woningbouw te versnellen.",
+              "vindplaats": "Samenvatting, conclusies"
+            }
+          ]
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "-",
-          "toelichting": "Score is het wooneffect voor deze groep. Budgettair beslag zonder eigen dekking zit in de inkomenseffecten (lasten naar draagkracht en, bij een groot bedrag, ook uitgavenverlaging).",
-          "bronnen": []
+          "toelichting": "Verhuurders die een perceel hebben met een grondwaarde vanaf 1 miljoen euro dragen de gekapitaliseerde last. Geen wooneffect.",
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "De eigenaar op het moment van invoering draagt dan dus de volledige economische last.",
+              "vindplaats": "Paragraaf 2.5, economische effecten algemene grondbelasting"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "De belasting treft dus vooral de partijen die op dat moment grond in bezit hebben (waaronder huizenbezitters).",
+              "vindplaats": "Samenvatting, algemene grondbelasting"
+            }
+          ]
         }
       ],
       "inkomenseffecten": {
@@ -12297,45 +12495,56 @@
       "incidentie": [
         {
           "organisatie": "grondeigenaren",
-          "effect": "Waarde verschuift tussen eigenaar en overheid. Dat is een overdracht, geen extra woning op zich.",
+          "effect": "Jaarlijkse belasting op de grondwaarde. De eigenaar op het moment van invoering draagt de economische last via een lagere grondwaarde. De opbrengst gaat naar het Rijk, niet naar de gemeente.",
           "landtBij": [
             "eigenaar-bewoner",
             "particuliere-verhuurders"
           ],
-          "bronnen": []
+          "bronnen": [
+            {
+              "id": "SCR-S-006",
+              "citaat": "Een grondbelasting is een jaarlijkse heffing over de waarde van grond.",
+              "vindplaats": "Paragraaf 2.5"
+            },
+            {
+              "id": "SCR-S-006",
+              "citaat": "De eigenaar op het moment van invoering draagt dan dus de volledige economische last.",
+              "vindplaats": "Paragraaf 2.5, economische effecten algemene grondbelasting"
+            }
+          ]
         }
       ],
       "neveneffecten": [
         {
           "uitkomstdoel": "D1",
-          "score": 1,
-          "toelichting": "Alleen de inkomensverschuiving die niet al in de maatschappelijke kosten of in de krapte-indicator zit. Wie betaalt staat bij de inkomenseffecten."
+          "score": -1,
+          "toelichting": "De gekapitaliseerde last bij de eigenaar is een overdracht en zit niet in de maatschappelijke kosten. Geen woningwinst in het tekort. Orde klein voor de betalers."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van mensen met weinig buffer vastgesteld. Een rijksuitgave zonder dekking kan lage inkomens raken als de dekking een uitgavenverlaging is; dat staat bij de inkomenseffecten."
+          "toelichting": "De last treft eigenaren van percelen met een grondwaarde vanaf 1 miljoen euro. Dat is geen groep met weinig buffer. Het is een ontvangst, geen rijksuitgave zonder dekking."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect van betekenis op uitstoot of natuur naast de woning zelf."
+          "toelichting": "Geen geopend effect op uitstoot of natuur."
         },
         "vrijheidRegeldruk": {
-          "score": 0,
-          "toelichting": "Geen nieuw gebod of geschrapte plicht van betekenis."
+          "score": -1,
+          "toelichting": "Nieuwe jaarlijkse heffing plus splitsing van de WOZ-waarde. De beschikkingen worden proceduregevoeliger. Orde klein, niet de orde van een groot effect op vrijheid of regeldruk."
         },
         "houdbaarheid": {
           "score": 1,
-          "toelichting": "Structurele ontvangst. De heffing is een overdracht, het saldo voor later verbetert in de orde klein."
+          "toelichting": "Structurele rijksontvangst. De heffing is een overdracht. Het saldo voor later verbetert in de orde klein. De opbrengst gaat niet naar de gemeente."
         }
       },
       "toetsen": {
         "uitvoerbaarheid": "Midden",
         "juridisch": "wetswijziging",
-        "tijdshorizon": "lang"
+        "tijdshorizon": "middellang"
       },
-      "zekerheid": "laag"
+      "zekerheid": "midden"
     },
     {
       "id": "S32",
@@ -12383,44 +12592,29 @@
         },
         {
           "2030": {
-            "waarde": -0.331,
-            "laag": -0.529,
-            "hoog": -0.099
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": -0.744,
-            "laag": -1.19,
-            "hoog": -0.223
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": -0.331,
-                "laag": -0.529,
-                "hoog": -0.099,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.744,
-                "laag": -1.19,
-                "hoog": -0.223,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "De maatregel noemt 67.000 middenhuurwoningen. Aanname: 60 procent daarvan is extra ten opzichte van de basislijn, gespreid over tien jaar, 40 procent gereed in 2030 en 90 procent in 2035. Procedures en locaties zitten in dit getal, niet er nog eens bovenop.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -12429,39 +12623,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.536,
-            "laag": -0.858,
-            "hoog": -0.161
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.536,
-                "laag": -0.858,
-                "hoog": -0.161,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "De maatregel noemt 67.000 middenhuurwoningen. Aanname: 60 procent daarvan is extra ten opzichte van de basislijn, gespreid over tien jaar, 40 procent gereed in 2030 en 90 procent in 2035. Procedures en locaties zitten in dit getal, niet er nog eens bovenop. 2030 is 0 omdat -0.238 onder de drempel valt.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -13018,20 +13197,30 @@
           "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Vrijstelling van een Europese renteaftrekbeperking. De jaarlijkse derving is niet vastgesteld. Volume onder de helft van klein (elasticiteit ongeveer nul). Klasse klein op krapte van lage inkomens, richting onzeker. Juridisch strijdig met de richtlijn gemarkeerd.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -14087,24 +14276,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Afspraken over een congestieneutrale aansluiting kunnen projecten losmaken die op het net wachten. Geen aantal woningen in een geopende bron. Klasse klein. De meerkosten zitten bij de bouwer.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Afspraken over een congestieneutrale aansluiting kunnen projecten losmaken die op het net wachten. Geen aantal woningen in een geopende bron. Klasse klein. De meerkosten zitten bij de bouwer.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -14380,39 +14601,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.921,
-            "laag": -2.027,
-            "hoog": -0.23
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.921,
-                "laag": -2.027,
-                "hoog": -0.23,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "De maatregel noemt een ontwerptraject van 8 naar 4 jaar. Aanname: de helft wordt gehaald (2 jaar op een proces van 10 jaar, doorvoer plus 25 procent) en 30 procent van de productie is proceduregebonden. Extra ongeveer 6.400 woningen per jaar. Twee jaar cumulatief in 2030, zeven jaar in 2035. Band van een kwart (bijna geen binding) tot de volle 4 jaar. 2030 is 0 omdat -0.263 onder de drempel valt.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -14421,39 +14627,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.664,
-            "laag": -1.461,
-            "hoog": -0.166
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.664,
-                "laag": -1.461,
-                "hoog": -0.166,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "De maatregel noemt een ontwerptraject van 8 naar 4 jaar. Aanname: de helft wordt gehaald (2 jaar op een proces van 10 jaar, doorvoer plus 25 procent) en 30 procent van de productie is proceduregebonden. Extra ongeveer 6.400 woningen per jaar. Twee jaar cumulatief in 2030, zeven jaar in 2035. Band van een kwart (bijna geen binding) tot de volle 4 jaar. 2030 is 0 omdat -0.19 onder de drempel valt.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -15108,24 +15299,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Lagere inbrengwaarde maakt kostenverhaal minder duur voor de gemeente en kan meer plannen haalbaar maken. De waardedaling bij de eigenaar is een overdracht. Geen aantal woningen geopend. Klasse klein.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Lagere inbrengwaarde maakt kostenverhaal minder duur voor de gemeente en kan meer plannen haalbaar maken. De waardedaling bij de eigenaar is een overdracht. Geen aantal woningen geopend. Klasse klein.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -15474,7 +15697,7 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "Natuurinclusief bouwen verhoogt de prijs per woning met honderden euro's in het midden van de band. Dat is te weinig om, bij een aanbodelasticiteit van ongeveer nul, het aantal woningen of de krapte te verschuiven.",
+          "toelichting": "Natuurinclusief bouwen verhoogt de prijs per woning met honderden euro's in het midden van de band. Dat is te weinig om, bij een aanbodelasticiteit van ongeveer nul, het aantal woningen of de krapte te verschuiven. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
@@ -15486,6 +15709,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ],
           "richting": "positief",
@@ -15513,13 +15746,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ],
+          "bronnen": [],
           "richting": "positief",
           "richtingOnzeker": false
         },
@@ -15545,13 +15772,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ],
+          "bronnen": [],
           "richting": "positief",
           "richtingOnzeker": false
         },
@@ -15822,7 +16043,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Prestatiebeloning bij oplevering, 300 miljoen euro per jaar. Eerder in de keten dan een startsubsidie, daarom eq2030 0,5. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.008 onder de drempel valt.",
+          "toelichting": "Prestatiebeloning bij oplevering, 300 miljoen euro per jaar. Eerder in de keten dan een startsubsidie, daarom eq2030 0,5. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.008 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -15843,6 +16064,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -16284,7 +16515,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.005 onder de drempel valt.",
+          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.005 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -16305,6 +16536,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -16716,24 +16957,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Een hoger tarief op bouwklaar maar leeg perceel maakt wachten duurder. Dat kan bouw naar voren halen. Geen tarief en geen aantal geopend. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Een hoger tarief op bouwklaar maar leeg perceel maakt wachten duurder. Dat kan bouw naar voren halen. Geen tarief en geen aantal geopend. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -17382,24 +17655,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
-          "richting": "?",
-          "richtingOnzeker": false,
-          "toelichting": "De heffing bij functiewijziging wordt niet teruggesluisd naar woningbouw. Dat kan gemeenten minder prikkelen om te wijzigen, of eigenaren juist eerder laten bouwen om de heffing te vermijden. Beide tekens zijn mogelijk. Orde klein, want de opbrengst is een overdracht en geen bouwprogramma.",
-          "bronnen": []
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
-          "richting": "?",
-          "richtingOnzeker": false,
-          "toelichting": "De heffing bij functiewijziging wordt niet teruggesluisd naar woningbouw. Dat kan gemeenten minder prikkelen om te wijzigen, of eigenaren juist eerder laten bouwen om de heffing te vermijden. Beide tekens zijn mogelijk. Orde klein, want de opbrengst is een overdracht en geen bouwprogramma.",
-          "bronnen": []
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -17780,7 +18085,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "1 miljard euro per jaar vanaf 2029. Lichting 2029 is in 2030 gereed, plus een kwart van 2030. Tot 2035 tellen vier lichtingen. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker.",
+          "toelichting": "1 miljard euro per jaar vanaf 2029. Lichting 2029 is in 2030 gereed, plus een kwart van 2030. Tot 2035 tellen vier lichtingen. Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -17801,6 +18106,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -18216,7 +18531,7 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": false,
-          "toelichting": "De norm verhoogt bouwkosten. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, dus het verwachte effect op het aantal woningen en op de krapte blijft onder de helft van klein. De meerkosten staan in het kostenveld.",
+          "toelichting": "De norm verhoogt bouwkosten. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, dus het verwachte effect op het aantal woningen en op de krapte blijft onder de helft van klein. De meerkosten staan in het kostenveld. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "afleiding": {
             "variabelen": {},
             "aannames": [],
@@ -18228,6 +18543,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ],
           "richting": "positief",
@@ -18255,13 +18580,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ],
+          "bronnen": [],
           "richting": "positief",
           "richtingOnzeker": false
         },
@@ -18287,13 +18606,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ],
+          "bronnen": [],
           "richting": "positief",
           "richtingOnzeker": false
         },
@@ -18576,12 +18889,22 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Tien van 31 locaties, aanname een gelijk deel van meer dan 400.000 woningen in tien jaar, ongeveer 129.000. Grote locaties kennen een doorlooptijd van jaren. Aanname: 10.000 opgeleverd in 2030 en 50.000 in 2035.",
+          "toelichting": "Tien van 31 locaties, aanname een gelijk deel van meer dan 400.000 woningen in tien jaar, ongeveer 129.000. Grote locaties kennen een doorlooptijd van jaren. Aanname: 10.000 opgeleverd in 2030 en 50.000 in 2035. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -18592,45 +18915,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -1.033,
-            "laag": -1.86,
-            "hoog": -0.207
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -1.033,
-                "laag": -1.86,
-                "hoog": -0.207,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Tien van 31 locaties, aanname een gelijk deel van meer dan 400.000 woningen in tien jaar, ongeveer 129.000. Grote locaties kennen een doorlooptijd van jaren. Aanname: 10.000 opgeleverd in 2030 en 50.000 in 2035. 2030 is 0 omdat -0.207 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -18639,45 +18941,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.745,
-            "laag": -1.34,
-            "hoog": -0.149
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.745,
-                "laag": -1.34,
-                "hoog": -0.149,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Tien van 31 locaties, aanname een gelijk deel van meer dan 400.000 woningen in tien jaar, ongeveer 129.000. Grote locaties kennen een doorlooptijd van jaren. Aanname: 10.000 opgeleverd in 2030 en 50.000 in 2035. 2030 is 0 omdat -0.149 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -19066,60 +19347,29 @@
         },
         {
           "2030": {
-            "waarde": -0.542,
-            "laag": -1.085,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "2035": {
-            "waarde": -1.446,
-            "laag": -2.893,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": -0.542,
-                "laag": -1.085,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -1.446,
-                "laag": -2.893,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Geen plafond genoemd. Aanname: sturen haalt het migratiesaldo met 25.000 personen per jaar omlaag, de helft van de scherpere wettelijke variant, band 0 tot 60.000. Woningen: 0,35 per persoon. Drie jaar tot 2030, acht jaar tot 2035. CBS: de groei komt volledig door migratie.",
-          "bronnen": [
-            {
-              "id": "SCR-S-004",
-              "citaat": "Net als in 2022 en 2023 kwam de groei volledig door buitenlandse migratie.",
-              "vindplaats": "Eerste alinea"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "kwam zelden boven de 50 duizend uit",
-              "vindplaats": "Eerste paragraaf, historische vergelijking"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "De Nederlandse bevolking groeide in 2024 met 103 duizend personen naar 18,05 miljoen.",
-              "vindplaats": "Eerste alinea"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -19128,55 +19378,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -1.043,
-            "laag": -2.085,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -1.043,
-                "laag": -2.085,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Geen plafond genoemd. Aanname: sturen haalt het migratiesaldo met 25.000 personen per jaar omlaag, de helft van de scherpere wettelijke variant, band 0 tot 60.000. Woningen: 0,35 per persoon. Drie jaar tot 2030, acht jaar tot 2035. CBS: de groei komt volledig door migratie. 2030 is 0 omdat -0.391 onder de drempel valt.",
-          "bronnen": [
-            {
-              "id": "SCR-S-004",
-              "citaat": "Net als in 2022 en 2023 kwam de groei volledig door buitenlandse migratie.",
-              "vindplaats": "Eerste alinea"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "kwam zelden boven de 50 duizend uit",
-              "vindplaats": "Eerste paragraaf, historische vergelijking"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "De Nederlandse bevolking groeide in 2024 met 103 duizend personen naar 18,05 miljoen.",
-              "vindplaats": "Eerste alinea"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -19476,7 +19695,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.016 onder de drempel valt.",
+          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.016 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -19497,6 +19716,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -19924,20 +20153,30 @@
           "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Herbestedingsreserve is een overdracht aan corporaties. Zelfde redenering als de belastingvrijstelling: volume onder de drempel, krapte bij lage inkomens klasse klein, richting onzeker. Staatssteunrisico.",
-          "bronnen": [
-            {
-              "id": "SCR-S-002",
-              "citaat": "is zij ongeveer gelijk aan nul.",
-              "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
-            }
-          ]
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -20291,44 +20530,29 @@
         },
         {
           "2030": {
-            "waarde": -0.465,
-            "laag": -0.744,
-            "hoog": -0.093
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": -1.24,
-            "laag": -1.983,
-            "hoog": -0.248
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": -0.465,
-                "laag": -0.744,
-                "hoog": -0.093,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -1.24,
-                "laag": -1.983,
-                "hoog": -0.248,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "De maatregel streeft naar 10.000 tot 20.000 extra woningen per jaar. Aanname realisatie 50 procent van het midden (7.500 per jaar). Drie jaar cumulatief in 2030, acht jaar in 2035. Geen aparte effectstudie in deze run geopend.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -20337,39 +20561,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.894,
-            "laag": -1.43,
-            "hoog": -0.179
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.894,
-                "laag": -1.43,
-                "hoog": -0.179,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "De maatregel streeft naar 10.000 tot 20.000 extra woningen per jaar. Aanname realisatie 50 procent van het midden (7.500 per jaar). Drie jaar cumulatief in 2030, acht jaar in 2035. Geen aparte effectstudie in deze run geopend. 2030 is 0 omdat -0.335 onder de drempel valt.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -21946,7 +22155,7 @@
             "formule2030": "w30",
             "formule2035": "w35"
           },
-          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.014 onder de drempel valt.",
+          "toelichting": "Afgeleid uit de Woningbouwimpuls: 3 van 18 projecten zonder bijdrage gingen niet door (ongeveer 17 procent), met verdringing onbepaald. Aanname additionaliteit 10 procent (band 0 tot 17), onrendabele top 22.500 euro (midden van 10.000 tot 35.000). Extra woningen per jaar zijn begrensd op 15.000. Omgerekend met 82.000 woningen per procentpunt. CPB: bij stijgende prijzen is de aanbodelasticiteit ongeveer nul, daarom is de band aan de lage kant nul en de richting onzeker. 2030 is 0 omdat -0.014 onder de drempel valt. Dezelfde bron geeft voor 2008-2016 een elasticiteit van 1,4 en noemt ruimtelijke beperkingen als mogelijke oorzaak van de lage waarde in normale tijden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -21967,6 +22176,16 @@
               "id": "SCR-S-002",
               "citaat": "is zij ongeveer gelijk aan nul.",
               "vindplaats": "Samenvatting, voorkeursspecificatie 1995-2007"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "relatief hoog (1,4 in onze voorkeursspecificatie).",
+              "vindplaats": "Samenvatting, crisisperiode 2008-2016"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "woningbouwrestricties (bijvoorbeeld ruimtelijke beperkingen) lastig is om de nieuwbouw",
+              "vindplaats": "Samenvatting, verklaring van het verschil tussen de perioden"
             }
           ]
         },
@@ -22378,24 +22597,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Een gemeentelijke heffing op leegstand of braakliggende grond kan benutting versnellen. Alleen de bevoegdheid, geen tarief. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Een gemeentelijke heffing op leegstand of braakliggende grond kan benutting versnellen. Alleen de bevoegdheid, geen tarief. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -22788,117 +23039,55 @@
         },
         {
           "2030": {
-            "waarde": -1.085,
-            "laag": -2.169,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "2035": {
-            "waarde": -2.893,
-            "laag": -5.785,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": -1.085,
-                "laag": -2.169,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -2.893,
-                "laag": -5.785,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Geen plafond genoemd. Aanname: een wettelijk maximum brengt het saldo terug naar de historische band die volgens het CBS zelden boven 50 duizend uitkwam, vanaf een groei die nu volledig uit migratie komt (orde 100 duizend). Vermindering 50.000 personen per jaar, band 0 tot 100.000. 0,35 woning per persoon. Drie jaar tot 2030, acht jaar tot 2035. Een plafond dat ook EU-arbeidsmigratie raakt, is als strijdig met vrij verkeer gemarkeerd.",
-          "bronnen": [
-            {
-              "id": "SCR-S-004",
-              "citaat": "Net als in 2022 en 2023 kwam de groei volledig door buitenlandse migratie.",
-              "vindplaats": "Eerste alinea"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "kwam zelden boven de 50 duizend uit",
-              "vindplaats": "Eerste paragraaf, historische vergelijking"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "De Nederlandse bevolking groeide in 2024 met 103 duizend personen naar 18,05 miljoen.",
-              "vindplaats": "Eerste alinea"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
-            "waarde": -0.782,
-            "laag": -1.564,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "2035": {
-            "waarde": -2.085,
-            "laag": -4.17,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": -0.782,
-                "laag": -1.564,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -2.085,
-                "laag": -4.17,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer jongvolwassenen is een aanname."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Geen plafond genoemd. Aanname: een wettelijk maximum brengt het saldo terug naar de historische band die volgens het CBS zelden boven 50 duizend uitkwam, vanaf een groei die nu volledig uit migratie komt (orde 100 duizend). Vermindering 50.000 personen per jaar, band 0 tot 100.000. 0,35 woning per persoon. Drie jaar tot 2030, acht jaar tot 2035. Een plafond dat ook EU-arbeidsmigratie raakt, is als strijdig met vrij verkeer gemarkeerd.",
-          "bronnen": [
-            {
-              "id": "SCR-S-004",
-              "citaat": "Net als in 2022 en 2023 kwam de groei volledig door buitenlandse migratie.",
-              "vindplaats": "Eerste alinea"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "kwam zelden boven de 50 duizend uit",
-              "vindplaats": "Eerste paragraaf, historische vergelijking"
-            },
-            {
-              "id": "SCR-S-004",
-              "citaat": "De Nederlandse bevolking groeide in 2024 met 103 duizend personen naar 18,05 miljoen.",
-              "vindplaats": "Eerste alinea"
-            }
-          ]
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -23553,24 +23742,56 @@
           "bronnen": []
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Ongeveer 2.000 fte uitvoeringscapaciteit. Dat haalt plannen door de gemeentelijke keten, maar er is geen bron die fte omrekent naar woningen. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "overbewoning-jongvolwassenen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [],
           "richting": "positief",
-          "richtingOnzeker": true,
-          "toelichting": "Ongeveer 2.000 fte uitvoeringscapaciteit. Dat haalt plannen door de gemeentelijke keten, maar er is geen bron die fte omrekent naar woningen. Klasse klein, richting uit het mechanisme.",
-          "bronnen": []
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -24255,39 +24476,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.413,
-            "laag": -1.033,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.413,
-                "laag": -1.033,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Schrappen van de provinciale behoeftetoets maakt buitenstedelijke plannen eerder mogelijk. Aanname 6.000 woningen cumulatief in 2030 en 20.000 in 2035. Geen telling van geblokkeerde plannen geopend. Band tot nul. 2030 is 0 omdat -0.124 onder de drempel valt.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -24680,39 +24886,24 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.413,
-            "laag": -1.033,
+            "waarde": 0,
+            "laag": 0,
             "hoog": 0
           },
           "subdoel": "overbewoning-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
-          "aanname": true,
-          "richting": "positief",
-          "richtingOnzeker": true,
+          "aanname": false,
+          "toelichting": "Geen afzonderlijke onderbouwing van wie een extra woning krijgt en hoeveel personen daardoor de overbewoning verlaten. Daarom 0.",
           "afleiding": {
-            "variabelen": {
-              "w30": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0,
-                "aanname": true
-              },
-              "w35": {
-                "waarde": -0.413,
-                "laag": -1.033,
-                "hoog": 0,
-                "aanname": true
-              }
-            },
-            "aannames": [
-              "Treffer  lage inkomens is een aanname, geen SILC-elasticiteit."
-            ],
-            "formule2030": "w30",
-            "formule2035": "w35"
+            "variabelen": {},
+            "aannames": [],
+            "formule2030": "0",
+            "formule2035": "0"
           },
-          "toelichting": "Schrappen van de motiveringsplicht voor bouwen buiten bestaand stedelijk gebied. Zelfde orde als het schrappen van de provinciale behoeftetoets, niet opgeteld: het zijn verschillende toetsen op dezelfde buitenstedelijke plannen. Aanname 6.000 en 20.000. 2030 is 0 omdat -0.124 onder de drempel valt.",
-          "bronnen": []
+          "bronnen": [],
+          "richting": "positief",
+          "richtingOnzeker": false
         },
         {
           "2030": {
@@ -25504,6 +25695,7 @@
     "Geen geopende bron koppelt een betaalbaarheidsquotum of extra woningen aan de Eurostat-overbewoningsgraad. De treffer per woning is een aanname.",
     "Migratieplafonds noemen geen aantal. De omvang is een aanname op het CBS-beeld dat de bevolkingsgroei volledig door migratie komt.",
     "Geen bron koppelt deze maatregelen aan het SCP-aandeel achterstelling of aan de band van het regionale tekort.",
-    "Realisatie van optoppen, crisisplan, dorpsbouw en extra grootschalige locaties is niet in een geopende effectstudie geteld."
+    "Realisatie van optoppen, crisisplan, dorpsbouw en extra grootschalige locaties is niet in een geopende effectstudie geteld.",
+    "Allers en Schep (2024) geven geen aantal extra woningen voor een jaarlijkse belasting op de grondwaarde van percelen vanaf 1 miljoen euro zonder terugsluis naar de gemeente. Het effect op het tekort is daarom 0."
   ]
 }

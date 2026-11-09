@@ -5,35 +5,34 @@
   "seed": 20261030,
   "nu": 67.18188215725162,
   "huidigBeleid": {
-    "p10": 71.24703711561978,
-    "p50": 73.5253742416108,
-    "p90": 75.16732519494941
+    "p10": 71.1327325686391,
+    "p50": 73.34311611952143,
+    "p90": 75.12060200813714
   },
   "aiVoorstel": {
-    "p10": 71.09720619115036,
-    "p50": 73.3964393567712,
-    "p90": 75.21755818037241
+    "p10": 71.3316538141153,
+    "p50": 74.53841547501375,
+    "p90": 77.33398520266316
   },
   "verschil": {
-    "p10": -0.5913518715790687,
-    "p50": 0.015113808082723779,
-    "p90": 0.46803253575184844
+    "p10": -1.223913744895276,
+    "p50": 1.3707495310452344,
+    "p90": 3.816375734356164
   },
   "verschilAantoonbaar": false,
   "beleidsscore": {
-    "p10": 89.66761932897884,
-    "p50": 92.88673793289297,
-    "p90": 95.29711119393781
+    "p10": 77.13304587070185,
+    "p50": 82.76056195955249,
+    "p90": 87.72511683408793
   },
   "achterstand": {
-    "p10": 4.702888806062186,
-    "p50": 7.11326206710703,
-    "p90": 10.332380671021154
+    "p10": 12.274883165912074,
+    "p50": 17.23943804044751,
+    "p90": 22.866954129298147
   },
   "voorstel": {
     "maatregelIds": [
       "m-atad-corporaties",
-      "m-betaalmix",
       "m-beter-benutten",
       "m-doel-100000",
       "m-eisen-standaardiseren",
@@ -51,36 +50,44 @@
       "m-recreatie-permanent",
       "m-verkoop-corporaties",
       "m-werkgever-huisvesting",
-      "m-woningbouwimpuls"
+      "m-wet-regie",
+      "m-woningbouwimpuls",
+      "m-hef-stikstof-1mol",
+      "m-grondwaardebelasting",
+      "m-pvdd-natuurinclusief"
     ],
-    "toegevoegd": [],
+    "toegevoegd": [
+      "m-hef-stikstof-1mol",
+      "m-grondwaardebelasting",
+      "m-pvdd-natuurinclusief"
+    ],
     "geschrapt": [
-      "m-envelop-7mld",
-      "m-wet-regie"
+      "m-betaalmix",
+      "m-envelop-7mld"
     ],
     "afgebouwd": []
   },
   "kostenPerHuishouden": {
-    "p10": -126.73053854342952,
-    "p50": -126.73053854342952,
-    "p90": -126.73053854342952
+    "p10": -237.32748879619558,
+    "p50": -183.13751136962392,
+    "p90": -128.82503167016634
   },
   "breedte": {
-    "positief": 0.6320702591581693,
-    "negatief": 0.0018391632765685805,
-    "neutraal": 0.36609057756526214,
+    "positief": 0,
+    "negatief": 0.9775598672726022,
+    "neutraal": 0.02244013272739777,
     "perGroep": [
       {
         "groep": "eigenaar-bewoner",
-        "netto": 1
+        "netto": -2
       },
       {
         "groep": "huur-met-huurtoeslag",
-        "netto": 0
+        "netto": -1
       },
       {
         "groep": "huur-zonder-huurtoeslag",
-        "netto": 0
+        "netto": -1
       },
       {
         "groep": "institutioneel",
@@ -101,14 +108,14 @@
       "id": "woningtekort",
       "nu": 6.122448979591851,
       "huidigBeleid": {
-        "p10": 17.003809655940977,
-        "p50": 23.868577500715915,
-        "p90": 28.684133366152423
+        "p10": 16.682340027823606,
+        "p50": 23.213529972465032,
+        "p90": 28.55564258862415
       },
       "aiVoorstel": {
-        "p10": 16.855017055162193,
-        "p50": 23.98464677253854,
-        "p90": 29.178260594093015
+        "p10": 21.17230452193461,
+        "p50": 28.962223702792706,
+        "p90": 35.7884022460359
       }
     },
     {
@@ -116,37 +123,36 @@
       "nu": 97.24137931034484,
       "huidigBeleid": {
         "p10": 97.24137931034483,
-        "p50": 97.24137931034484,
+        "p50": 97.24137931034483,
         "p90": 97.24137931034484
       },
       "aiVoorstel": {
-        "p10": 96.10442630999898,
-        "p50": 97.24137931034483,
-        "p90": 97.32023995272813
+        "p10": 93.34315931675539,
+        "p50": 96.28111298379072,
+        "p90": 98.79113657624558
       }
     },
     {
       "id": "overbewoning-jongvolwassenen",
       "nu": 98.18181818181817,
       "huidigBeleid": {
-        "p10": 99.12008733021322,
-        "p50": 99.588081964249,
-        "p90": 99.96935165928024
+        "p10": 99.11305995836459,
+        "p50": 99.58541564848804,
+        "p90": 99.95966654246769
       },
       "aiVoorstel": {
-        "p10": 98.80796752086441,
-        "p50": 99.56678565951087,
+        "p10": 96.0850537157564,
+        "p50": 98.9014870915623,
         "p90": 100
       }
     }
   ],
-  "robuust": true,
+  "robuust": false,
   "gevoeligheid": [
     {
       "variant": "schaal P25-P75",
       "voorstel": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -160,20 +166,23 @@
         "m-onderwijs-huisvesting",
         "m-ouderenwoonvormen",
         "m-procedures-versnellen",
-        "m-realisatiestimulans",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-gl-leningen",
+        "m-gl-wsw",
+        "m-inbrengwaarde"
       ],
-      "overlap": 1,
+      "overlap": 0.4,
       "beter": true
     },
     {
       "variant": "zonder subdoel woningtekort",
       "voorstel": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -187,20 +196,23 @@
         "m-onderwijs-huisvesting",
         "m-ouderenwoonvormen",
         "m-procedures-versnellen",
-        "m-realisatiestimulans",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief",
+        "m-pvv-crisisplan"
       ],
-      "overlap": 1,
+      "overlap": 0.7142857142857143,
       "beter": true
     },
     {
       "variant": "zonder subdoel overbewoning-lage-inkomens",
       "voorstel": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -218,7 +230,11 @@
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief"
       ],
       "overlap": 1,
       "beter": true
@@ -227,7 +243,6 @@
       "variant": "zonder subdoel overbewoning-jongvolwassenen",
       "voorstel": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -245,26 +260,29 @@
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief"
       ],
       "overlap": 1,
       "beter": true
     }
   ],
   "controle": {
-    "voorzichtig": 5.45129882994541,
-    "verwacht": 7.17345632925457
+    "voorzichtig": 13.455136468354079,
+    "verwacht": 17.076654913713263
   },
   "bewijs": {
     "aandeelGekwantificeerd": 0,
     "label": "zwak"
   },
-  "aantalPakkettenBekeken": 90,
+  "aantalPakkettenBekeken": 219,
   "kandidaten": [
     {
       "maatregelIds": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -282,142 +300,18 @@
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
-      ],
-      "voorzichtig": 5.454193625154841,
-      "verwacht": 7.11326206710703
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
-      ],
-      "voorzichtig": 5.454193625154841,
-      "verwacht": 7.11326206710703
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
-      ],
-      "voorzichtig": 5.246632173758892,
-      "verwacht": 6.929693657045718
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting"
-      ],
-      "voorzichtig": 5.155828388792793,
-      "verwacht": 6.857276337062757
-    },
-    {
-      "maatregelIds": [
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls"
-      ],
-      "voorzichtig": 4.7019992673204545,
-      "verwacht": 6.417202408935481
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
+        "m-wet-regie",
         "m-woningbouwimpuls",
-        "m-ibo-realisatie"
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief"
       ],
-      "voorzichtig": 4.044388602862651,
-      "verwacht": 6.100303299379064
+      "voorzichtig": 13.972428747421782,
+      "verwacht": 17.23943804044751
     },
     {
       "maatregelIds": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -435,151 +329,19 @@
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
+        "m-wet-regie",
         "m-woningbouwimpuls",
-        "m-cda-wbi"
-      ],
-      "voorzichtig": 4.062957206655241,
-      "verwacht": 5.976606148134799
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls",
-        "m-planbatenheffing"
-      ],
-      "voorzichtig": 3.8601596107232723,
-      "verwacht": 5.92448420022864
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls",
-        "m-de-grundsteuer-c"
-      ],
-      "voorzichtig": 4.1265937879998775,
-      "verwacht": 5.892774997280355
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls",
-        "m-gl-leningen"
-      ],
-      "voorzichtig": 3.882872619630271,
-      "verwacht": 5.8747822004634
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls",
-        "m-grondwaardebelasting"
-      ],
-      "voorzichtig": 4.008418869619322,
-      "verwacht": 5.858801151982412
-    },
-    {
-      "maatregelIds": [
-        "m-atad-corporaties",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-doel-100000",
-        "m-eisen-standaardiseren",
-        "m-flex-transformatie",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-grondfaciliteit-huidig",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
-        "m-realisatiestimulans",
-        "m-recreatie-permanent",
-        "m-verkoop-corporaties",
-        "m-werkgever-huisvesting",
-        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief",
         "m-gl-wsw"
       ],
-      "voorzichtig": 3.7983044944999764,
-      "verwacht": 5.784856622039314
+      "voorzichtig": 13.47917043982967,
+      "verwacht": 17.183720651496152
     },
     {
       "maatregelIds": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -597,16 +359,47 @@
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
+        "m-wet-regie",
         "m-woningbouwimpuls",
-        "m-cda-realisatie"
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief",
+        "m-gl-leningen"
       ],
-      "voorzichtig": 3.822559289249375,
-      "verwacht": 5.717733822159751
+      "voorzichtig": 13.74131568166687,
+      "verwacht": 17.167971227391618
     },
     {
       "maatregelIds": [
         "m-atad-corporaties",
-        "m-betaalmix",
+        "m-beter-benutten",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief"
+      ],
+      "voorzichtig": 13.50583335053489,
+      "verwacht": 16.920589953172886
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -624,16 +417,17 @@
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
+        "m-wet-regie",
         "m-woningbouwimpuls",
-        "m-cda-grondfaciliteit"
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting"
       ],
-      "voorzichtig": 3.865085395955384,
-      "verwacht": 5.532113794621324
+      "voorzichtig": 13.654493280213114,
+      "verwacht": 16.87088092523726
     },
     {
       "maatregelIds": [
         "m-atad-corporaties",
-        "m-betaalmix",
         "m-beter-benutten",
         "m-doel-100000",
         "m-eisen-standaardiseren",
@@ -651,11 +445,273 @@
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting",
+        "m-wet-regie",
         "m-woningbouwimpuls",
-        "m-d66-grondfaciliteit"
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief",
+        "m-pvv-crisisplan"
       ],
-      "voorzichtig": 3.5814049675338255,
-      "verwacht": 5.522829579297223
+      "voorzichtig": 13.348483781798242,
+      "verwacht": 16.81231645399881
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-inbrengwaarde"
+      ],
+      "voorzichtig": 13.538026943495666,
+      "verwacht": 16.761088807857206
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-gl-wsw"
+      ],
+      "voorzichtig": 13.122800914020752,
+      "verwacht": 16.652401438033245
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-gl-leningen"
+      ],
+      "voorzichtig": 13.429590910829145,
+      "verwacht": 16.639528122372212
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-pvdd-natuurinclusief"
+      ],
+      "voorzichtig": 13.134003951221718,
+      "verwacht": 16.5239185305416
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief",
+        "m-d66-btw9"
+      ],
+      "voorzichtig": 12.872440732032391,
+      "verwacht": 16.4773336590586
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-de-grundsteuer-c"
+      ],
+      "voorzichtig": 13.136449813502272,
+      "verwacht": 16.428256461582848
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-leegstandsheffing"
+      ],
+      "voorzichtig": 13.119360492275575,
+      "verwacht": 16.425382923323845
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-netcongestie",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting"
+      ],
+      "voorzichtig": 13.076673662491187,
+      "verwacht": 16.397538267506484
+    },
+    {
+      "maatregelIds": [
+        "m-atad-corporaties",
+        "m-beter-benutten",
+        "m-doel-100000",
+        "m-eisen-standaardiseren",
+        "m-flex-transformatie",
+        "m-grip-migratie",
+        "m-grondbeleid-kabinet",
+        "m-grondfaciliteit-huidig",
+        "m-industrieel-bouwen",
+        "m-ngw-locaties",
+        "m-onderwijs-huisvesting",
+        "m-ouderenwoonvormen",
+        "m-procedures-versnellen",
+        "m-realisatiestimulans",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting",
+        "m-wet-regie",
+        "m-woningbouwimpuls",
+        "m-hef-stikstof-1mol",
+        "m-grondwaardebelasting",
+        "m-pvdd-natuurinclusief"
+      ],
+      "voorzichtig": 12.824510694670272,
+      "verwacht": 16.312153679361252
     }
   ],
   "uitgesloten": [
@@ -664,40 +720,32 @@
         "m-vvd-realisatie",
         "m-vvd-wbi",
         "m-wet-regie",
-        "m-betaalmix",
         "m-beter-benutten",
-        "m-eisen-standaardiseren",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
         "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
         "m-procedures-versnellen",
+        "m-eisen-standaardiseren",
+        "m-betaalmix",
+        "m-hef-stikstof-1mol",
+        "m-grip-migratie",
+        "m-onderwijs-huisvesting",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
       ],
-      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+      "reden": "kwetsbare groep dak-en-thuisloos gaat er sterk op achteruit"
     },
     {
       "maatregelIds": [
         "m-d66-intensivering",
         "m-d66-grondfaciliteit",
         "m-d66-btw9",
-        "m-wet-regie",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-eisen-standaardiseren",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
         "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
         "m-procedures-versnellen",
+        "m-wet-regie",
+        "m-hef-capaciteit",
+        "m-hef-stikstof-1mol",
+        "m-grip-migratie",
+        "m-onderwijs-huisvesting",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
@@ -708,18 +756,28 @@
       "maatregelIds": [
         "m-cu-realisatie",
         "m-cu-herbesteding",
-        "m-wet-regie",
-        "m-betaalmix",
+        "m-cu-biobased",
         "m-beter-benutten",
-        "m-eisen-standaardiseren",
+        "m-wet-regie",
         "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
         "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
+        "m-recreatie-permanent",
+        "m-verkoop-corporaties",
+        "m-werkgever-huisvesting"
+      ],
+      "reden": "kwetsbare groep dak-en-thuisloos gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-gl-intensivering",
+        "m-gl-leningen",
+        "m-gl-wsw",
+        "m-gl-rijksgrondbank",
+        "m-vpb-vrijstelling",
+        "m-planbatenheffing",
+        "m-wet-regie",
+        "m-grip-migratie",
+        "m-onderwijs-huisvesting",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
@@ -729,18 +787,11 @@
     {
       "maatregelIds": [
         "m-sp-woonfonds",
+        "m-denk-betaalnorm",
         "m-wet-regie",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-eisen-standaardiseren",
+        "m-hef-capaciteit",
         "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
         "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
@@ -750,19 +801,13 @@
     {
       "maatregelIds": [
         "m-planbatenheffing",
+        "m-inbrengwaarde",
         "m-grondwaardebelasting",
         "m-d66-grondfaciliteit",
-        "m-betaalmix",
+        "m-leegstandsheffing",
         "m-beter-benutten",
-        "m-eisen-standaardiseren",
         "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
         "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
@@ -772,19 +817,14 @@
     {
       "maatregelIds": [
         "m-ibo-realisatie",
+        "m-inbrengwaarde",
         "m-planbatenheffing",
+        "m-beter-benutten",
         "m-wet-regie",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-eisen-standaardiseren",
+        "m-hef-capaciteit",
+        "m-hef-stikstof-1mol",
         "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
         "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
-        "m-procedures-versnellen",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
@@ -793,17 +833,12 @@
     },
     {
       "maatregelIds": [
-        "m-betaalmix",
-        "m-beter-benutten",
         "m-eisen-standaardiseren",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
         "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
         "m-procedures-versnellen",
+        "m-fvd-regels",
+        "m-grip-migratie",
+        "m-onderwijs-huisvesting",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
@@ -812,19 +847,14 @@
     },
     {
       "maatregelIds": [
+        "m-pvv-crisisplan",
         "m-ja21-bbp",
-        "m-wet-regie",
-        "m-betaalmix",
-        "m-beter-benutten",
-        "m-eisen-standaardiseren",
-        "m-grip-migratie",
-        "m-grondbeleid-kabinet",
-        "m-industrieel-bouwen",
-        "m-netcongestie",
-        "m-ngw-locaties",
-        "m-onderwijs-huisvesting",
-        "m-ouderenwoonvormen",
         "m-procedures-versnellen",
+        "m-ngw-locaties",
+        "m-beter-benutten",
+        "m-wet-regie",
+        "m-grip-migratie",
+        "m-onderwijs-huisvesting",
         "m-recreatie-permanent",
         "m-verkoop-corporaties",
         "m-werkgever-huisvesting"
@@ -834,15 +864,15 @@
   ],
   "buitenBeoordeling": [],
   "waarschuwingen": [
-    "Kosten onbekend, stand vast op huidig beleid: m-bbb-kernen, m-betaalmix, m-beter-benutten, m-cu-biobased, m-denk-betaalnorm, m-denk-bouwbedrijf, m-eisen-standaardiseren, m-fvd-regels, m-grip-migratie, m-grondbeleid-kabinet, m-inbrengwaarde, m-industrieel-bouwen, m-ja21-migratieplafond, m-leegstandsheffing, m-netcongestie, m-ngw-locaties, m-onderwijs-huisvesting, m-ouderenwoonvormen, m-procedures-versnellen, m-pvdd-materialenpaspoort, m-pvdd-natuurinclusief, m-pvdd-verkoop-een-op-een, m-pvv-crisisplan, m-recreatie-permanent, m-rvs-beroep-behouden, m-verkoop-corporaties, m-werkgever-huisvesting."
+    "Kosten onbekend, stand vast op huidig beleid: m-bbb-kernen, m-denk-bouwbedrijf, m-grip-migratie, m-ja21-migratieplafond, m-onderwijs-huisvesting, m-pvdd-materialenpaspoort, m-pvdd-verkoop-een-op-een, m-recreatie-permanent, m-rvs-beroep-behouden, m-verkoop-corporaties, m-werkgever-huisvesting."
   ],
   "uitsplitsing": {
-    "totaal": 7.11326206710703,
+    "totaal": 17.23943804044751,
     "meetcijfers": 0,
-    "kosten": 3.1795988196477936,
-    "bijeffecten": 3.9336632474592363
+    "kosten": 5.6408643887543946,
+    "bijeffecten": 11.598573651693115
   },
-  "berekend": "2026-11-03T10:35:50.452Z",
+  "berekend": "2026-11-09T12:17:00.199Z",
   "kaderVersie": 6,
   "concept": false
 }

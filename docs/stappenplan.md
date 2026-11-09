@@ -231,3 +231,10 @@ Vastgelegd in `docs/methodiek.md` (4.4, 5.1, 5.3, 6.1, H9.8, H9.17, H11.46-47, H
 - Presentatie v1.11.1 staat live: stand van zaken eerst, geen bewijslabel. De Wonen-pagina's melden dat de scores worden herzien en waarschijnlijk te gunstig zijn.
 - **Geen mengvorm publiceren.** De nieuwe rekenregels op de oude dossiers geven hogere scores (Wonen ongeveer 90; `vn-v112` in de scratchpad), omdat bijeffecten niet meer domineren terwijl de oude dossiers nog bevroren en "?" bevatten. `reken.ts` markeert dat als `mengvorm` en `publicatie.py` weigert het.
 - **Volgende stap (3):** woningbouw volledig opnieuw onder v1.12: inventaris met `methodiekVersie: "1.12"`, alle kosten geschat (ook de 11 bevroren), expertpakketten (IBO Bouwproductie, CPB/PBL Kansrijk woonbeleid, Rli, EIB) als kandidaat, klassen in eenheden via `scripts/klassen.py`, drie blinde runs en de spiegelrun opnieuw, toets, publicatie. Daarna huur, koopmarkt, verduurzaming en dakloosheid.
+
+## Woningbouw onder 1.12 en 1.13 (gepubliceerd 2026-11-09)
+
+- Inventaris toets 6, dossier toets 7 (afgekeurd: groepscitaten, S31, afbouw) en toets 8 (goedgekeurd), publiekstekst toets 5 (goedgekeurd), Sofie en Juno PASS. Live met back-up `~/backups/politiek-correct-20261109-213859.tar.gz` op Homelab1.
+- Uitkomst: ruimte voor beter beleid 38 punten (30-46), "duidelijk beter beleid gevonden", vooral door lagere kosten (21), bijeffecten (11) en meetcijfers (5). Woningtekort 3,7 naar 3,4 procent (ongeveer 30.000 woningen), op de meetcijfers alleen niet aantoonbaar. Huurders met huurtoeslag -2 (niet kwetsbaar volgens het kader); laagste inkomens in twee van drie runs -2, mediaan -1.
+- Methodiek 1.13: de ruimte voor beter beleid (som) is het hoofdgetal; geen themagetal voor Wonen zolang huur, koopmarkt, verduurzaming en dakloosheid op 1.11 staan.
+- **Open:** dezelfde ronde voor huur, koopmarkt, verduurzaming en dakloosheid (inventaris onder 1.12, blinde runs, toetsen); herstelpunt spiegelrun (Wbi-zin en CPB 2017-citaat bij incidentie); ijkpunt voor de nieuwe wijzigingen; test dat de pakketkeuze gelijk blijft tussen som en gemiddelde.

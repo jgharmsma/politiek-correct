@@ -221,3 +221,13 @@ Aanleiding: een externe beoordeling noemt het woonbeleid "matig tot zwak", terwi
 
 - Actuele beleidsmonitor (`docs/actuele-beleidsmonitor.md`).
 - Tweede scorer van een derde modelfamilie (methodiek 8.8).
+
+## Methodiek v1.12: eerlijk schatten (vastgesteld 2026-11-09)
+
+Aanleiding: woningbouw 83 terwijl het woningtekort 6 van 100 scoort. Oorzaken: 11 van 62 maatregelen bevroren (kosten onbekend), 608 van 1.120 geschatte effecten telden als nul (richting "?"), bijna alle overige "klein", en het verschil kwam vrijwel alleen uit bijeffecten. De eigenaar gaf aan dat methodiekkeuzes bij de hoofdagent liggen.
+
+Vastgelegd in `docs/methodiek.md` (4.4, 5.1, 5.3, 6.1, H9.8, H9.17, H11.46-47, H11.56-59), rekenmodel, scripts en instructies; na review door Arlo aangevuld met gedeelde onzekerheid, onzekere richting, kosten in log-ruimte en een afgedwongen overgang.
+
+- Presentatie v1.11.1 staat live: stand van zaken eerst, geen bewijslabel. De Wonen-pagina's melden dat de scores worden herzien en waarschijnlijk te gunstig zijn.
+- **Geen mengvorm publiceren.** De nieuwe rekenregels op de oude dossiers geven hogere scores (Wonen ongeveer 90; `vn-v112` in de scratchpad), omdat bijeffecten niet meer domineren terwijl de oude dossiers nog bevroren en "?" bevatten. `reken.ts` markeert dat als `mengvorm` en `publicatie.py` weigert het.
+- **Volgende stap (3):** woningbouw volledig opnieuw onder v1.12: inventaris met `methodiekVersie: "1.12"`, alle kosten geschat (ook de 11 bevroren), expertpakketten (IBO Bouwproductie, CPB/PBL Kansrijk woonbeleid, Rli, EIB) als kandidaat, klassen in eenheden via `scripts/klassen.py`, drie blinde runs en de spiegelrun opnieuw, toets, publicatie. Daarna huur, koopmarkt, verduurzaming en dakloosheid.

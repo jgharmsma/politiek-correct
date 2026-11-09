@@ -2,7 +2,7 @@
 // Pure functies: zelfde kader + dossier + seed geeft altijd dezelfde uitkomst.
 
 import { rekenFormule } from "./expressie";
-import { maakRng, mediaan, percentiel, trekBand, verdeling } from "./kans";
+import { maakRng, mediaan, percentiel, trekBand, trekKosten, verdeling } from "./kans";
 import {
   Dossier,
   Effect,
@@ -16,10 +16,21 @@ import {
 
 /** Extra maatschappelijke kosten per huishouden per jaar (euro) die 50 punten kosten op het kosten-subdoel (methodiek 4.4). */
 export const KOSTEN_EURO_PER_50_PUNTEN = 500;
-/** Grootteklassen voor indicatieve effecten, als deel van de schaal (P90 - P10). */
-export const INDICATIEF_KLASSE = { klein: 0.02, middel: 0.05, groot: 0.1 } as const;
-/** Punten per stap neveneffect (-2..+2); getrokken uit 0 tot 2x dit getal. */
-export const NEVENEFFECT_PUNTEN_PER_STAP = 2;
+/** Grootteklassen voor indicatieve effecten, als deel van de schaal (P90 - P10). "zeer-groot" sinds v1.12 (5.3), alleen met bron voor die orde van grootte. */
+export const INDICATIEF_KLASSE = { klein: 0.02, middel: 0.05, groot: 0.1, "zeer-groot": 0.2 } as const;
+/**
+ * Bijeffecten (H11.56, v1.12): stap 1 op de schaal -2..+2 is een klein effect, stap 2 een groot effect, als deel van de
+ * schaal van een gemeten doel (5.3), en het weegt even zwaar als zo'n effect op één onderdeel van de pakketwaarde (subdoelen
+ * plus kostensubdoel). De band is 0 tot 2x de waarde, zoals bij een indicatief effect.
+ */
+export const BIJEFFECT_STAP = { 1: INDICATIEF_KLASSE.klein, 2: INDICATIEF_KLASSE.groot } as const;
+
+/** Punten op de 0-100-schaal van een bijeffect met score s (mediaan over runs; tussenwaarden lineair). */
+export function bijeffectPunten(s: number): number {
+  const a = Math.min(2, Math.abs(s));
+  const w = a <= 1 ? a * BIJEFFECT_STAP[1] : BIJEFFECT_STAP[1] + (a - 1) * (BIJEFFECT_STAP[2] - BIJEFFECT_STAP[1]);
+  return Math.sign(s) * w * 100;
+}
 /** Tot dit aantal maatregelen worden alle combinaties doorgerekend; daarboven alleen vooraf samengestelde pakketten. */
 export const VOLLEDIG_ZOEKEN_MAX = 10;
 /** Voorzichtige schatting: dit percentiel van de verbetering ten opzichte van huidig beleid. */
@@ -117,14 +128,26 @@ export function telAlsBewijs(e: Effect): boolean {
   return vars.some((v) => v && v.bron && (typeof v.bron !== "object" || Object.keys(v.bron as object).length > 0));
 }
 
-function trekEffect(e: Effect, sd: Subdoel, h: (typeof HORIZONNEN)[number], rng: () => number): number {
+/** Gedeeld deel van de onzekerheid (H11.58, v1.12): zo middelt een schattingsfout over veel maatregelen niet weg. */
+export const GEDEELDE_ONZEKERHEID = 0.5;
+
+function trekEffect(e: Effect, sd: Subdoel, h: (typeof HORIZONNEN)[number], rng: () => number, gedeeld: number): number {
   if (e.soort === "indicatief") {
-    // "?" (geen richting uit de bronnen) of een onbekende klasse telt als 0, met kennislacune in de run.
-    if (!sd.schaal || !e.klasse || !(e.klasse in INDICATIEF_KLASSE) || (e.richting !== "positief" && e.richting !== "negatief")) return 0;
+    // Een onbekende klasse, of "?" zonder klasse, telt als 0, met kennislacune in de run.
+    if (!sd.schaal || !e.klasse || !(e.klasse in INDICATIEF_KLASSE)) return 0;
     const k = INDICATIEF_KLASSE[e.klasse] * Math.abs(sd.schaal.p90 - sd.schaal.p10);
-    const grootte = rng() * 2 * k;
-    const beter = e.richting === "positief" ? 1 : -1;
-    return sd.richting === "hoger-beter" ? beter * grootte : -beter * grootte;
+    let waarde: number;
+    if (e.richting === "positief" || e.richting === "negatief") {
+      // Kwantiel deels gedeeld over alle indicatieve effecten in deze trekking (H11.58).
+      const f = GEDEELDE_ONZEKERHEID * gedeeld + (1 - GEDEELDE_ONZEKERHEID) * rng();
+      // H11.57: een richting op het mechanisme (richtingOnzeker) trekt uit -1x tot 2x de klasse, anders 0 tot 2x.
+      const grootte = e.richtingOnzeker ? (-1 + 3 * f) * k : 2 * f * k;
+      waarde = e.richting === "positief" ? grootte : -grootte;
+    } else if (e.richting === "?") {
+      // v1.12: "?" met klasse is een effect van die grootte met onbekend teken, symmetrisch van -1x tot 1x.
+      waarde = (-1 + 2 * rng()) * k;
+    } else return 0;
+    return sd.richting === "hoger-beter" ? waarde : -waarde;
   }
   if (e.soort === "afgeleid" && e.afleiding) {
     const vars: Record<string, number> = {};
@@ -274,6 +297,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const kost: number[][] = [];
   const nevenU: number[][] = [];
   for (let i = 0; i < N; i++) {
+    const gedeeldEffect = rng();
+    const gedeeldKosten = rng();
+    const mix = (g: number) => GEDEELDE_ONZEKERHEID * g + (1 - GEDEELDE_ONZEKERHEID) * rng();
     basis.push(subdoelen.map((sd) => HORIZONNEN.map((h) => binnenBereik(trekBand(sd.basislijn![h], rng), sd))));
     eff.push(
       ids.map((id) => {
@@ -281,12 +307,13 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
         const m = run.maatregelen.find((x) => x.id === id);
         return subdoelen.map((sd) => {
           const e = m?.effecten.find((x) => x.subdoel === sd.id);
-          return HORIZONNEN.map((h) => (e ? trekEffect(e, sd, h, rng) : 0));
+          return HORIZONNEN.map((h) => (e ? trekEffect(e, sd, h, rng, gedeeldEffect) : 0));
         });
       })
     );
-    kost.push(dossier.maatregelen.map((m) => trekBand(m.kosten, rng)));
-    nevenU.push(ids.map(() => rng() * 2 * NEVENEFFECT_PUNTEN_PER_STAP));
+    // H11.58: geschatte kosten delen een deel van hun kwantiel en worden bij een brede band in log-ruimte getrokken.
+    kost.push(dossier.maatregelen.map((m) => (m.kostenStatus === "geschat" ? trekKosten(m.kosten, mix(gedeeldKosten)) : trekBand(m.kosten, rng))));
+    nevenU.push(ids.map(() => 2 * mix(gedeeldEffect)));
   }
 
   /** Trekt hoogstens `grootte` af van wat er van effect k nog over is, met het teken van dat effect. */
@@ -340,13 +367,15 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     const paar = k.slice(0, k.lastIndexOf("|"));
     paarOverlap.set(paar, Math.max(paarOverlap.get(paar) ?? 0, f));
   }
+  // H11.56: een bijeffect weegt even zwaar als een effect van dezelfde grootte op één onderdeel van het gemiddelde.
+  const onderdelen = subdoelen.length + (heeftKosten ? 1 : 0);
   function nevenSom(i: number, voorstelSet: string[]): number {
     const lijst = gewogen(voorstelSet);
     const set = lijst.map(([id]) => id);
     const rest = new Map<string, number[]>();
     const w = lijst.map(([id, g]) => {
       const u = nevenU[i][idx.get(id)!] * gemiddeldGewicht(g);
-      return new Map([...neven.get(id)!].map(([doel, score]) => [doel, score * u]));
+      return new Map([...neven.get(id)!].map(([doel, score]) => [doel, (bijeffectPunten(score) * u) / onderdelen]));
     });
     let som = w.reduce((a, m) => a + [...m.values()].reduce((x, y) => x + y, 0), 0);
     for (let a = 0; a < set.length; a++)

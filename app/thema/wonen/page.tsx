@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getWonenAlle, getWonenSubthemas, standSubdoelen, themaScore } from "@/lib/data/publicatie";
-import { Blok, fmt, Kaart, Label, LeesUitleg, standWoord, SUBDOEL, Tekst } from "./onderdelen";
+import { Blok, fmt, Kaart, Label, LeesUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "./onderdelen";
 
 // Themapagina Wonen (methodiek H10, laag 1). Themascore = gemiddelde van de gepubliceerde subthema's (4.3).
 
@@ -75,7 +75,7 @@ export default function WonenPagina() {
               {fmt(100 - score.p50)} punten liggen ten opzichte van het beste pakket dat de AI per onderdeel vond. De marge is het
               gemiddelde van de marges per onderdeel.
             </Tekst>
-            <LeesUitleg />
+            <LeesUitleg herzien={gepubliceerd.some((s) => wordtHerzien(s.methodiek))} />
           </div>
         </section>
       ) : null}

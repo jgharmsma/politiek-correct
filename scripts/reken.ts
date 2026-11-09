@@ -11,6 +11,9 @@ if (!thema) {
   process.exit(1);
 }
 const concept = vlaggen.includes("--concept");
+// Versie van de rekenregels (kop van docs/methodiek.md) en van het dossier; een mengvorm wordt niet gepubliceerd (v1.12).
+const methodiek = /\(v([\d.]+)\)/.exec(fs.readFileSync(path.join(process.cwd(), "docs", "methodiek.md"), "utf8").split("\n")[0])![1];
+const versieGetal = (v: string) => v.split(".").map(Number).reduce((a, x, i) => a + x / 1000 ** i, 0);
 const alleen = vlaggen.find((v) => !v.startsWith("--"));
 const map = path.join(process.cwd(), "onderzoek", thema);
 const kader = JSON.parse(fs.readFileSync(path.join(map, "kader.json"), "utf8")) as Kader;
@@ -30,7 +33,10 @@ for (const st of kader.subthemas) {
   }
   const r = berekenSubthema(kader, dossier);
   const u = uitsplitsing(kader, dossier, r.voorstel.maatregelIds);
-  const uit = { ...r, uitsplitsing: u, berekend: new Date().toISOString(), kaderVersie: kader.versie, concept: kader.status !== "goedgekeurd" || dossier.status !== "goedgekeurd" };
+  const dossierMethodiek = dossier.methodiekVersie ?? "1.11";
+  const mengvorm = versieGetal(methodiek) >= versieGetal("1.12") && versieGetal(dossierMethodiek) < versieGetal("1.12");
+  if (mengvorm) console.log(`${st.id}: dossier onder methodiek ${dossierMethodiek}, gerekend met ${methodiek}: mengvorm, niet publiceerbaar`);
+  const uit = { ...r, uitsplitsing: u, berekend: new Date().toISOString(), kaderVersie: kader.versie, methodiek, dossierMethodiek, mengvorm, concept: kader.status !== "goedgekeurd" || dossier.status !== "goedgekeurd" };
   fs.writeFileSync(path.join(map, st.id, "resultaat.json"), JSON.stringify(uit, null, 2) + "\n");
   const f = (v: { p10: number; p50: number; p90: number }) => `${v.p50.toFixed(0)} (${v.p10.toFixed(0)}-${v.p90.toFixed(0)})`;
   console.log(

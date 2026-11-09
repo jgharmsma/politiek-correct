@@ -8,7 +8,6 @@ medianen van de drie normale scoringsruns (zoals het rekenmodel ze gebruikt, H11
 publiek.json (publiekstaal, methodiek 8.6 en H10) wordt ongewijzigd meegenomen als veld `publiek`.
 """
 import json
-import re
 import statistics
 import sys
 from pathlib import Path
@@ -20,6 +19,8 @@ lees = lambda p: json.load(open(p, encoding="utf8"))
 kader, dossier, res = lees(R / "onderzoek" / thema / "kader.json"), lees(D / "dossier.json"), lees(D / "resultaat.json")
 if dossier.get("status") != "goedgekeurd" or res.get("concept"):
     sys.exit("Alleen een goedgekeurd dossier met definitieve berekening wordt gepubliceerd.")
+if res.get("mengvorm"):
+    sys.exit(f"Dossier onder methodiek {res.get('dossierMethodiek')} gerekend met {res.get('methodiek')}: eerst het dossier herzien (v1.12).")
 ijkpunt = {m["id"]: m for m in lees(D / "ijkpunt.json")["maatregelen"]} if (D / "ijkpunt.json").exists() else {}
 
 st = next(s for s in kader["subthemas"] if s["id"] == subthema)
@@ -62,7 +63,7 @@ def maatregel(mid, actie):
 
 uit = {
     "thema": thema, "subthema": subthema, "naam": st.get("naam"), "peildatum": res.get("berekend"),
-    "kaderVersie": res.get("kaderVersie"), "methodiek": re.search(r"\(v([\d.]+)\)", open(R / "docs" / "methodiek.md", encoding="utf8").readline()).group(1),
+    "kaderVersie": res.get("kaderVersie"), "methodiek": res.get("methodiek") or "1.11",  # rekenversie uit resultaat.json; oudere resultaten zijn onder 1.11 berekend
     "beleidsscore": res["beleidsscore"], "uitsplitsing": res.get("uitsplitsing"), "bewijs": res["bewijs"], "nuEuropa": res["nu"],
     "huidigBeleid": res["huidigBeleid"], "aiVoorstel": res["aiVoorstel"], "verschilAantoonbaar": res["verschilAantoonbaar"],
     "robuust": res["robuust"], "gevoeligheid": res["gevoeligheid"], "controle": res["controle"],

@@ -214,7 +214,7 @@ Geen herkomst, geen `onderdeelHuidigBeleid`, geen partijtaal.
           "soort": "direct-gemeten | afgeleid | indicatief",
           "2030": { "waarde": 0, "laag": 0, "hoog": 0 },
           "2035": { "waarde": 0, "laag": 0, "hoog": 0 },
-          "klasse": "klein | middel | groot",
+          "klasse": "klein | middel | groot | zeer-groot",
           "richting": "positief | negatief",
           "afleiding": {
             "variabelen": {
@@ -248,7 +248,7 @@ Geen herkomst, geen `onderdeelHuidigBeleid`, geen partijtaal.
 }
 ```
 
-Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid van de indicator; bij `afgeleid` ook `afleiding`. Formules mogen alleen getallen, namen uit `variabelen`, `+ - * /` en haakjes bevatten; het rekenmodel rekent ze uit en gebruikt `laag`/`hoog` van de variabelen voor de bandbreedte. De ingevulde `2030`/`2035`-waarden zijn dan alleen ter controle. Bij `indicatief` alleen `klasse` en `richting`. Checks en neveneffecten gebruiken de schaal -2 tot +2. Volgt een parameter niet letterlijk uit de bron, zet dan `"aanname": true` op het effect (methodiek 5.3, v1.6). Kosten: `kostenStatus` volgens methodiek 4.4 (v1.6); bij `geschat` een redenering en een band van hoogstens de helft tot minstens het dubbele.
+Bij `direct-gemeten` en `afgeleid` zijn `2030` en `2035` ingevuld in de eenheid van de indicator; bij `afgeleid` ook `afleiding`. Formules mogen alleen getallen, namen uit `variabelen`, `+ - * /` en haakjes bevatten; het rekenmodel rekent ze uit en gebruikt `laag`/`hoog` van de variabelen voor de bandbreedte. De ingevulde `2030`/`2035`-waarden zijn dan alleen ter controle. Bij `indicatief` alleen `klasse` (klein, middel, groot, zeer-groot), `richting` (positief, negatief of `?`) en sinds v1.12 eventueel `"richtingOnzeker": true` als de richting op het mechanisme is gekozen en niet uit een bron volgt (methodiek H11.57). Checks en neveneffecten gebruiken de schaal -2 tot +2, geijkt volgens H11.56 (1 = klein, 2 = groot). Volgt een parameter niet letterlijk uit de bron, zet dan `"aanname": true` op het effect (methodiek 5.3, v1.6). Kosten: `kostenStatus` volgens methodiek 4.4; bij `geschat` een redenering en een band van hoogstens de helft tot minstens het dubbele, en bij onbekend volume van hoogstens een kwart tot minstens vier keer (v1.12). `onbekend` alleen in inventarissen van vóór v1.12. Een inventaris onder v1.12 heeft bovenaan `"methodiekVersie": "1.12"`; `scripts/dossier.py` neemt dat over en stopt bij ontbrekende of onbekende kosten.
 
 ## dossier.json (hoofdagent)
 

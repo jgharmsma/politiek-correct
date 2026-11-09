@@ -24,6 +24,9 @@ sjabloon = {sleutel[m["id"]]: m for m in lees("sjabloon.json")["maatregelen"]}
 pakketbron = lees("inventaris.json").get("pakketten", [])
 meta = lees("inventaris.json")
 thema, subthema = meta.get("thema"), meta.get("subthema")
+# v1.12 (4.4): een inventaris onder methodiek 1.12 of later schat alle kosten; `onbekend` is daar een fout.
+methodiek = str(meta.get("methodiekVersie") or "1.11")
+v112 = tuple(int(x) for x in methodiek.split(".")) >= (1, 12)
 
 
 def band(x):
@@ -45,6 +48,8 @@ for mid in ids:
     if status == "onbekend" or k is None:
         status, k = "onbekend", {"waarde": 0, "laag": 0, "hoog": 0}
         onbekend.append(mid)
+        if v112:
+            sys.exit(f"{mid}: kosten onbekend of ontbrekend in een inventaris onder methodiek {methodiek} (4.4, v1.12: altijd schatten)")
     s = sjabloon.get(mid, {})
     maatregelen.append({
         "id": mid,
@@ -84,9 +89,16 @@ for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel
 
 pakketten = [{"id": p["id"], "maatregelIds": [x for x in p["maatregelIds"] if x in ids]} for p in pakketbron]
 json.dump(
-    {"thema": thema, "subthema": subthema, "versie": versie, "status": "concept", "toelichting": toelichting,
+    {"thema": thema, "subthema": subthema, "versie": versie, "methodiekVersie": methodiek, "status": "concept", "toelichting": toelichting,
      "kostenOnbekend": onbekend, "samengevoegd": [{"id": k, "zelfdeAlsSchrappen": v} for k, v in samengevoegd.items()],
      "maatregelen": maatregelen, "scoringen": runs, "pakketten": pakketten},
     open(f"{D}/dossier.json", "w", encoding="utf8"), ensure_ascii=False, indent=2,
 )
 print("effectsoorten", dict(soorten), "| kosten", dict(Counter(m["kostenStatus"] for m in maatregelen)))
+# Toetsbaarheid (v1.12, H11.57): verdeling van richting en klasse van indicatieve effecten, per run, huidig beleid apart.
+huidig = {m["id"] for m in maatregelen if m["onderdeelHuidigBeleid"]}
+for r in runs:
+    for kant, filt in (("huidig", lambda i: i in huidig), ("alternatief", lambda i: i not in huidig)):
+        c = Counter(f'{e.get("richting")}{"~" if e.get("richtingOnzeker") else ""}/{e.get("klasse")}'
+                    for m in r["maatregelen"] if filt(m["id"]) for e in m["effecten"] if e.get("soort") == "indicatief")
+        print(f'run {r["run"]["nummer"]} ({r["run"]["soort"]}) {kant}:', dict(sorted(c.items())))

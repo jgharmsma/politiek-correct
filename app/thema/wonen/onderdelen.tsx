@@ -107,8 +107,11 @@ export function meetlatUitleg(basis: string | null): string {
   return (MEETLAT[basis ?? ""] ?? MEETLAT_ONBEKEND).uitleg;
 }
 
+/** Vóór methodiek 1.12 berekend: de score wordt herzien (v1.12, eerlijk schatten). */
+export const wordtHerzien = (methodiek: string) => methodiek.split(".").map(Number).reduce((a, x, i) => a + x / 1000 ** i, 0) < 1.012;
+
 /** Eén vaste uitleg over schatten en onzekerheid, in plaats van een bewijslabel bij elk getal (v1.11.1). */
-export function LeesUitleg() {
+export function LeesUitleg({ herzien = false }: { herzien?: boolean }) {
   return (
     <Kaart>
       <p className="font-semibold" style={{ color: "var(--foreground)" }}>
@@ -121,6 +124,13 @@ export function LeesUitleg() {
         het effect zelf, met een marge: hoe breder de marge, hoe minder zeker. Maatregelen waarvan we de kosten niet konden schatten,
         laten we voorlopig staan zoals ze zijn. Daardoor kan de score het huidige beleid gunstiger voorstellen dan het is.
       </p>
+      {herzien ? (
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <strong style={{ color: "var(--foreground)" }}>Wordt opnieuw onderzocht.</strong> We hebben de regels voor schatten
+          aangescherpt: kosten worden altijd geschat en een effect zonder duidelijke richting telt niet meer als nul. Dit onderdeel
+          is nog volgens de oude regels berekend. De score stelt het huidige beleid daardoor waarschijnlijk te gunstig voor.
+        </p>
+      ) : null}
     </Kaart>
   );
 }

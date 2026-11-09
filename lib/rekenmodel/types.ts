@@ -73,8 +73,10 @@ export interface Effect {
   soort: "direct-gemeten" | "afgeleid" | "indicatief";
   "2030"?: Band;
   "2035"?: Band;
-  klasse?: "klein" | "middel" | "groot";
-  richting?: "positief" | "negatief";
+  klasse?: "klein" | "middel" | "groot" | "zeer-groot";
+  richting?: "positief" | "negatief" | "?";
+  /** v1.12 (H11.57): richting gekozen op het mechanisme, niet uit een bron; trekt uit -1x tot 2x de klasse. */
+  richtingOnzeker?: boolean;
   afleiding?: Afleiding;
   // v1.6 (5.3): een parameter volgt niet letterlijk uit de bron maar is een benoemde aanname.
   // De berekening telt mee; voor het bewijslabel geldt het effect als indicatief.
@@ -127,6 +129,8 @@ export interface Dossier {
   thema: string;
   subthema: string;
   status: string;
+  /** Methodiekversie waaronder inventaris en scoring zijn gemaakt (v1.12); ontbreekt = 1.11 of ouder. */
+  methodiekVersie?: string;
   maatregelen: DossierMaatregel[];
   scoringen: ScoringRun[];
   pakketten?: { id: string; maatregelIds: string[] }[];

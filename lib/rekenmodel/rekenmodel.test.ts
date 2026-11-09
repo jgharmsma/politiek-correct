@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { rekenFormule } from "./expressie";
-import { berekenSubthema, schaalScore, telAlsBewijs, uitsplitsing } from "./subthema";
+import { berekenSubthema, bijeffectPunten, INDICATIEF_KLASSE, schaalScore, telAlsBewijs, uitsplitsing } from "./subthema";
+import { maakRng, mediaan, trekKosten } from "./kans";
 import { Dossier, DossierMaatregel, Kader, ScoringMaatregel } from "./types";
 
 const kader: Kader = {
@@ -552,4 +553,58 @@ test("uitsplitsing: zonder neveneffecten en kosten blijft alleen het deel uit de
   assert.ok(Math.abs(u.meetcijfers) < 0.5, `meetcijfers ${u.meetcijfers}`);
   assert.ok(u.kosten > 0 && u.bijeffecten > 0);
   assert.ok(Math.abs(u.meetcijfers + u.kosten + u.bijeffecten - u.totaal) < 1e-9);
+});
+
+test("H11.56: stap 1 bijeffect is een klein effect, stap 2 een groot effect", () => {
+  assert.equal(bijeffectPunten(1), 2);
+  assert.equal(bijeffectPunten(-2), -10);
+  assert.equal(bijeffectPunten(1.5), 6);
+  assert.equal(bijeffectPunten(0), 0);
+});
+
+test("H11.56: bijeffectPunten is begrensd op stap 2", () => {
+  assert.equal(bijeffectPunten(3), 10);
+  assert.equal(bijeffectPunten(-5), -10);
+});
+
+test("H11.56: neveneffect +1 weegt gemiddeld even zwaar als een klein effect op één subdoel", () => {
+  const ms: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const klein = dossier(ms, [maatregel("a", 0), maatregel("b", 0, { effecten: [{ subdoel: "aanbod", soort: "indicatief", klasse: "klein", richting: "positief" }] })]);
+  const neven = dossier(ms, [maatregel("a", 0), maatregel("b", 0, { effecten: [], neveneffecten: [{ uitkomstdoel: "D5", score: 1 }] })]);
+  const o = { iteraties: 3000, gevoeligheid: false, controle: false };
+  const a = berekenSubthema(kader, klein, o).achterstand.p50;
+  const b = berekenSubthema(kader, neven, o).achterstand.p50;
+  // Mediaan van U(0,4) gedeeld door 3 onderdelen (aanbod, last, kosten) is ongeveer 0,67.
+  assert.ok(Math.abs(a - 2 / 3) < 0.1, `klein ${a}`);
+  assert.ok(Math.abs(b - 2 / 3) < 0.1, `neven ${b}`);
+});
+
+test("v1.12: zeer groot is 20% van de schaal", () => {
+  assert.equal(INDICATIEF_KLASSE["zeer-groot"], 0.2);
+});
+
+test("H11.57: een ? met klasse is gemiddeld nul, maar niet vast nul", () => {
+  const ms: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const d = dossier(ms, [maatregel("a", 0), maatregel("b", 0, { effecten: [{ subdoel: "aanbod", soort: "indicatief", klasse: "groot", richting: "?" }] })]);
+  const r = berekenSubthema(kader, d, { iteraties: 2000, gevoeligheid: false, controle: false });
+  const metB = r.kandidaten.find((k) => k.maatregelIds.includes("b"))!;
+  // Verwacht ongeveer 0, voorzichtig (P20) negatief: onzekerheid telt mee, een vaste nul zou 0 en 0 geven.
+  assert.ok(Math.abs(metB.verwacht) < 0.5, `verwacht ${metB.verwacht}`);
+  assert.ok(metB.voorzichtig < -0.5, `voorzichtig ${metB.voorzichtig}`);
+  assert.deepEqual(r.voorstel.toegevoegd, []);
+});
+
+test("H11.58: brede kostenband wordt in log-ruimte getrokken met de waarde als mediaan", () => {
+  const rng = maakRng(1);
+  const breed = Array.from({ length: 4000 }, () => trekKosten({ waarde: 100, laag: 25, hoog: 400 }, rng()));
+  assert.ok(Math.abs(mediaan(breed) - 100) < 8, `mediaan ${mediaan(breed)}`);
+  const besparing = Array.from({ length: 4000 }, () => trekKosten({ waarde: -100, laag: -400, hoog: -25 }, rng()));
+  assert.ok(Math.abs(mediaan(besparing) + 100) < 8, `mediaan ${mediaan(besparing)}`);
+  assert.ok(breed.every((x) => x >= 25 - 1e-9 && x <= 400 + 1e-9));
 });

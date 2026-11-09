@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getWonenSubthema, getWonenSubthemas, standSubdoelen, SubthemaPublicatie, Wijziging } from "@/lib/data/publicatie";
-import { Alineas, Blok, fmt, GROEP, Kaart, Label, LeesUitleg, meetlatUitleg, standWoord, SUBDOEL, Tekst } from "../onderdelen";
+import { Alineas, Blok, fmt, GROEP, Kaart, Label, LeesUitleg, meetlatUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "../onderdelen";
 
 // Subthemapagina (methodiek H10, laag 2). Getallen uit lib/data/publicatie/wonen-<subthema>.json (scripts/publicatie.py),
 // teksten uit het veld `publiek` (onderzoek/wonen/<subthema>/publiek.json, getoetst door de toetser, controle 9).
@@ -173,7 +173,7 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
               van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
             </Tekst>
           ) : null}
-          <LeesUitleg />
+          <LeesUitleg herzien={wordtHerzien(s.methodiek)} />
         </div>
       </section>
 

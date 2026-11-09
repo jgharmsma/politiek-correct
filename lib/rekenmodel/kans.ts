@@ -12,15 +12,43 @@ export function maakRng(seed: number): () => number {
   };
 }
 
+function driehoek(lo: number, mid: number, hi: number, u: number): number {
+  const f = (mid - lo) / (hi - lo);
+  return u < f ? lo + Math.sqrt(u * (hi - lo) * (mid - lo)) : hi - Math.sqrt((1 - u) * (hi - lo) * (hi - mid));
+}
+
 /** Driehoeksverdeling over laag, waarde, hoog. Ontbrekende grenzen = vaste waarde. */
 export function trekBand(band: Band, rng: () => number): number {
   const mid = band.waarde;
   const lo = Math.min(band.laag ?? mid, mid, band.hoog ?? mid);
   const hi = Math.max(band.laag ?? mid, mid, band.hoog ?? mid);
   if (hi === lo) return mid;
-  const u = rng();
-  const f = (mid - lo) / (hi - lo);
-  return u < f ? lo + Math.sqrt(u * (hi - lo) * (mid - lo)) : hi - Math.sqrt((1 - u) * (hi - lo) * (hi - mid));
+  return driehoek(lo, mid, hi, rng());
+}
+
+/** Vanaf deze verhouding hoog/laag (zelfde teken) trekt trekKosten in log-ruimte (H11.58, v1.12). */
+export const LOG_BAND_VANAF = 4;
+
+/**
+ * Geschatte kosten (H11.58, v1.12): driehoek met kwantiel u. Een brede band met grenzen van hetzelfde teken (hoog/laag
+ * minstens LOG_BAND_VANAF) wordt in log-ruimte getrokken, zodat de mediaan bij een in log-ruimte symmetrische band
+ * gelijk is aan de waarde; anders zou een band van een kwart tot vier keer de verwachting met ongeveer 1,6 vermenigvuldigen.
+ */
+export function trekKosten(band: Band, u: number): number {
+  const mid = band.waarde;
+  const lo = Math.min(band.laag ?? mid, mid, band.hoog ?? mid);
+  const hi = Math.max(band.laag ?? mid, mid, band.hoog ?? mid);
+  if (hi === lo) return mid;
+  const teken = lo > 0 ? 1 : hi < 0 ? -1 : 0;
+  if (teken !== 0) {
+    const [a, b] = teken > 0 ? [lo, hi] : [-hi, -lo];
+    if (b / a >= LOG_BAND_VANAF) {
+      const m = Math.abs(mid);
+      const x = Math.exp(driehoek(Math.log(a), Math.log(m), Math.log(b), teken > 0 ? u : 1 - u));
+      return teken * x;
+    }
+  }
+  return driehoek(lo, mid, hi, u);
 }
 
 export function percentiel(waarden: number[], p: number): number {

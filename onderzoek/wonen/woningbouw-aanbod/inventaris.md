@@ -240,4 +240,4 @@ Twee kandidaten uit de hefbomenronde blijven, met aangepaste bedragen. Uitvoerin
 
 ## Afbouw na dossiertoets 7 (hoofdagent, 2026-11-09)
 
-- `m-realisatiestimulans` en `m-wet-regie` krijgen `afbouw` (H11.55, standaard 10 jaar). De realisatiestimulans betaalt in 2030 voor projecten die op de toezegging zijn gestart; voor de Wet regie hebben gemeenten en provincies vaste uitvoeringscapaciteit opgebouwd op een structurele bijdrage. Schrapt het voorstel een van beide, dan rekent het model met afbouw in plaats van directe afschaffing.
+- `m-realisatiestimulans` en `m-wet-regie` krijgen `afbouw` (H11.55, standaard 10 jaar). Bij de realisatiestimulans is dat een aanname (projecten zijn op de verwachte bijdrage voorbereid; de grondslag na 2029 is nog niet vastgesteld), gekozen omdat afbouw de besparing verkleint; voor de Wet regie hebben gemeenten en provincies vaste uitvoeringscapaciteit opgebouwd op een structurele bijdrage. Schrapt het voorstel een van beide, dan rekent het model met afbouw in plaats van directe afschaffing.

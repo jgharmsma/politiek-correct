@@ -170,7 +170,9 @@ Aanleiding: een externe beoordeling noemt het woonbeleid "matig tot zwak", terwi
 - **Oorzaak 2: alle effecten klein.** Bij woningbouw zijn 271 van de 275 gerichte indicatieve effecten "klein" (2% van de schaal), bij bevroren en vrije maatregelen gelijk. Geen enkele maatregel geldt als echte hefboom, dus geen alternatief komt ver van het huidige beleid af en de score blijft hoog. Ook is bij alle vijf subthema's 0% van de beslissende effecten gemeten of afgeleid.
 - **Conclusie:** het gat zit in het onderzoek (kosten van de bevroren maatregelen, en afgeleide effecten in woningen of personen voor de grote hefbomen), niet in de strengheid. Een disclaimer lost het niet op.
 
-**Vervolg, woningbouw eerst** (voorbereid, nog niet gestart):
+**Uitkomst woningbouw (gepubliceerd 2026-11-09):** inventaris goedgekeurd na toets 5 (16 van 27 bevroren maatregelen kregen kosten, 2 nieuwe hefbomen), alle 62 maatregelen opnieuw blind gescoord, dossier v6 goedgekeurd na toets 6, publiekstekst na toets 4. Beleidsscore 93 werd 83 (77-88); Wonen 84 werd 82. Het voorstel schrapt de envelop van 1 miljard en het streven naar twee derde betaalbaar en voegt de stikstofgrens van 1 mol, een grondwaardebelasting en natuurinclusief bouwen toe. Het verschil komt nog steeds niet uit het woningtekort (meetcijfers 0, kosten 5,6, bijeffecten 11,6), is niet aantoonbaar en niet robuust; geen groep gaat erop vooruit. Dat maakt de methodiekvraag over het gewicht van bijeffecten (2 punten per stap) dringender: besluit van de eigenaar. Open: ijkpunt voor de vier nieuwe wijzigingen, herstelpunt run 3 S39, uitvoeringskosten procedures versnellen, volume werkgever- en onderwijshuisvesting, en dezelfde aanpak voor de andere vier subthema's.
+
+**Vervolg, woningbouw eerst** (uitgevoerd):
 
 1. Inventaris aanvullen door Harvey: kosten van de 27 bevroren maatregelen en hoogstens 8 ontbrekende hefbomen (financieringstekort, capaciteit gemeenten, netcongestie, stikstof en procedures, bouwcapaciteit). Opdracht: `onderzoek/runner/2026-11-08-woningbouw-hefbomen.jsonl`.
 2. Toets van de inventaris (Sonnet-subagent), alleen de gewijzigde maatregelen.

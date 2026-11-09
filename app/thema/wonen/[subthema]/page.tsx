@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getWonenSubthema, getWonenSubthemas, standSubdoelen, SubthemaPublicatie, Wijziging } from "@/lib/data/publicatie";
-import { Alineas, Blok, fmt, GROEP, Kaart, Label, LeesUitleg, meetlatUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "../onderdelen";
+import { Alineas, Blok, DUIDING, fmt, GROEP, Kaart, Label, LeesRuimte, LeesUitleg, meetlatUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "../onderdelen";
 
 // Subthemapagina (methodiek H10, laag 2). Getallen uit lib/data/publicatie/wonen-<subthema>.json (scripts/publicatie.py),
 // teksten uit het veld `publiek` (onderzoek/wonen/<subthema>/publiek.json, getoetst door de toetser, controle 9).
@@ -93,6 +93,10 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
   const afwijkend = s.wijzigingen.filter((w) => w.ijkpunt?.overeenstemming === "nee" || p.afwijking[w.id]);
   const stand = standSubdoelen(s);
   const gemeten = s.bewijs.aandeelGekwantificeerd;
+  // v1.13: ruimte voor beter beleid (som) als hoofdgetal; oudere berekeningen houden de beleidsscore.
+  const som = s.maat === "som";
+  const ach = s.achterstand;
+  const eenheid = (w: number, e: string) => `${fmt(w, Math.abs(w) < 10 ? 1 : 0)}${e.startsWith("%") ? "" : " "}${e}`;
 
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
@@ -130,7 +134,10 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
               </div>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 {d.huidig?.waarde != null ? `Gemeten: ${fmt(d.huidig.waarde, Number.isInteger(d.huidig.waarde) ? 0 : 1)}${d.eenheid.startsWith("%") ? "" : " "}${d.eenheid}${d.huidig.jaar ? ` (${d.huidig.jaar})` : ""}. ` : ""}
-                Met het huidige beleid in 2030 en 2035: {fmt(d.huidigBeleid.p50)}. Met het voorstel: {fmt(d.aiVoorstel.p50)}.
+                Met het huidige beleid in 2030 en 2035: {fmt(d.huidigBeleid.p50)}
+                {d.waardeHuidigBeleid != null ? ` (${eenheid(d.waardeHuidigBeleid, d.eenheid)})` : ""}. Met het voorstel:{" "}
+                {fmt(d.aiVoorstel.p50)}
+                {d.waardeVoorstel != null ? ` (${eenheid(d.waardeVoorstel, d.eenheid)})` : ""}.
               </p>
               <p className="mt-auto text-xs" style={{ color: "var(--subtle)" }}>
                 Schaal 0 tot 100, {meetlatUitleg(d.schaalBasis)}.
@@ -141,22 +148,46 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
       </Blok>
 
       <section className="grid gap-4 md:grid-cols-3 md:items-start">
-        <Kaart className="md:col-span-1">
-          <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-            Beleidsscore
-          </p>
-          <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
-            {fmt(bs.p50)}
-          </p>
-          <p className="text-sm" style={{ color: "var(--muted)" }}>
-            hoe dicht het huidige beleid bij het beste gevonden alternatief zit · marge {fmt(bs.p10)} tot {fmt(bs.p90)}
-          </p>
-        </Kaart>
+        {som ? (
+          <Kaart className="md:col-span-1">
+            <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
+              Ruimte voor beter beleid
+            </p>
+            <p className="flex items-baseline gap-2">
+              <span className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
+                {fmt(ach.p50)}
+              </span>
+              <span className="text-lg" style={{ color: "var(--muted)" }}>
+                punten
+              </span>
+            </p>
+            <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+              {DUIDING[s.duiding ?? "geen"]}
+            </p>
+            <p className="text-sm" style={{ color: "var(--muted)" }}>
+              marge {fmt(ach.p10)} tot {fmt(ach.p90)}, opgeteld over {s.onderdelen} onderdelen
+            </p>
+          </Kaart>
+        ) : (
+          <Kaart className="md:col-span-1">
+            <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
+              Beleidsscore
+            </p>
+            <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
+              {fmt(bs.p50)}
+            </p>
+            <p className="text-sm" style={{ color: "var(--muted)" }}>
+              hoe dicht het huidige beleid bij het beste gevonden alternatief zit · marge {fmt(bs.p10)} tot {fmt(bs.p90)}
+            </p>
+          </Kaart>
+        )}
         <div className="space-y-3 md:col-span-2">
           <Tekst>
-            {bs.p50 >= 99.5
+            {(som ? ach.p50 <= 0.5 : bs.p50 >= 99.5)
               ? "We vonden geen pakket dat met voldoende zekerheid beter is dan het huidige beleid. Dat betekent niet dat het beleid perfect is."
-              : `Het huidige beleid zit ongeveer ${fmt(100 - bs.p50)} punten onder het beste pakket dat de AI vond. Bij 100 hadden we geen alternatief gevonden dat met voldoende zekerheid beter is.`}{" "}
+              : som
+                ? `Het huidige beleid laat ongeveer ${fmt(ach.p50)} punten liggen ten opzichte van het beste pakket dat de AI vond, opgeteld over de doelen van dit onderdeel en de kosten.`
+                : `Het huidige beleid zit ongeveer ${fmt(ach.p50)} punten onder het beste pakket dat de AI vond. Bij 100 hadden we geen alternatief gevonden dat met voldoende zekerheid beter is.`}{" "}
             {s.verschilAantoonbaar
               ? ""
               : s.controle && s.controle.voorzichtig > 0
@@ -173,7 +204,7 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
               van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
             </Tekst>
           ) : null}
-          <LeesUitleg herzien={wordtHerzien(s.methodiek)} />
+          {som ? <LeesRuimte /> : <LeesUitleg herzien={wordtHerzien(s.methodiek)} />}
         </div>
       </section>
 

@@ -61,14 +61,26 @@ def maatregel(mid, actie):
     }
 
 
+def waarden(sd):
+    """Mediane positie met huidig beleid en met het voorstel terugvertaald naar de eenheid van de indicator (v1.13, H10)."""
+    r, sch = next((x for x in res["subdoelen"] if x["id"] == sd["id"]), None), sd.get("schaal")
+    if not r or not sch or not r.get("huidigBeleid") or sd.get("richting") not in ("hoger-beter", "lager-beter"):
+        return {}
+    lo, hi = sch["p10"], sch["p90"]
+    terug = (lambda x: lo + x / 100 * (hi - lo)) if sd["richting"] == "hoger-beter" else (lambda x: hi - x / 100 * (hi - lo))
+    return {"waardeHuidigBeleid": terug(r["huidigBeleid"]["p50"]), "waardeVoorstel": terug(r["aiVoorstel"]["p50"])}
+
+
 uit = {
     "thema": thema, "subthema": subthema, "naam": st.get("naam"), "peildatum": res.get("berekend"),
     "kaderVersie": res.get("kaderVersie"), "methodiek": res.get("methodiek") or "1.11",  # rekenversie uit resultaat.json; oudere resultaten zijn onder 1.11 berekend
     "beleidsscore": res["beleidsscore"], "uitsplitsing": res.get("uitsplitsing"), "bewijs": res["bewijs"], "nuEuropa": res["nu"],
+    # v1.13: ruimte voor beter beleid als som (achterstand), met duiding; oudere resultaten hebben maat "gemiddelde".
+    "maat": res.get("maat") or "gemiddelde", "onderdelen": res.get("onderdelen"), "achterstand": res["achterstand"], "duiding": res.get("duiding"),
     "huidigBeleid": res["huidigBeleid"], "aiVoorstel": res["aiVoorstel"], "verschilAantoonbaar": res["verschilAantoonbaar"],
     "robuust": res["robuust"], "gevoeligheid": res["gevoeligheid"], "controle": res["controle"],
     "kostenPerHuishouden": res["kostenPerHuishouden"], "breedte": res["breedte"],
-    "subdoelen": [{**{k: sd.get(k) for k in ("id", "naam", "rol", "eenheid", "indicator", "huidig")}, "schaalBasis": (sd.get("schaal") or {}).get("basis"), **next((x for x in res["subdoelen"] if x["id"] == sd["id"]), {})} for sd in st["subdoelen"]],
+    "subdoelen": [{**{k: sd.get(k) for k in ("id", "naam", "rol", "eenheid", "indicator", "huidig")}, "schaalBasis": (sd.get("schaal") or {}).get("basis"), **next((x for x in res["subdoelen"] if x["id"] == sd["id"]), {}), **waarden(sd)} for sd in st["subdoelen"]],
     "groepen": [{k: g.get(k) for k in ("id", "naam", "aantalPersonen", "kwetsbaar")} for g in groepen],
     "extraGroepen": [g["id"] for g in (gi.get("extraIndeling") or {}).get("groepen", [])],
     "wijzigingen": [maatregel(i, "toevoegen") for i in res["voorstel"]["toegevoegd"]] + [maatregel(i, "schrappen") for i in res["voorstel"]["geschrapt"]],

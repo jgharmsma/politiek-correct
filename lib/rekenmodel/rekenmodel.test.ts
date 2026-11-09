@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { rekenFormule } from "./expressie";
-import { berekenSubthema, bijeffectPunten, INDICATIEF_KLASSE, schaalScore, telAlsBewijs, uitsplitsing } from "./subthema";
+import { berekenSubthema, bijeffectPunten, duidingVan, INDICATIEF_KLASSE, schaalScore, telAlsBewijs, uitsplitsing } from "./subthema";
 import { maakRng, mediaan, trekKosten } from "./kans";
 import { Dossier, DossierMaatregel, Kader, ScoringMaatregel } from "./types";
 
@@ -577,9 +577,9 @@ test("H11.56: neveneffect +1 weegt gemiddeld even zwaar als een klein effect op 
   const o = { iteraties: 3000, gevoeligheid: false, controle: false };
   const a = berekenSubthema(kader, klein, o).achterstand.p50;
   const b = berekenSubthema(kader, neven, o).achterstand.p50;
-  // Mediaan van U(0,4) gedeeld door 3 onderdelen (aanbod, last, kosten) is ongeveer 0,67.
-  assert.ok(Math.abs(a - 2 / 3) < 0.1, `klein ${a}`);
-  assert.ok(Math.abs(b - 2 / 3) < 0.1, `neven ${b}`);
+  // v1.13: achterstand als som; mediaan van U(0,4) is ongeveer 2 punten op de meetlat van één doel.
+  assert.ok(Math.abs(a - 2) < 0.3, `klein ${a}`);
+  assert.ok(Math.abs(b - 2) < 0.3, `neven ${b}`);
 });
 
 test("v1.12: zeer groot is 20% van de schaal", () => {
@@ -607,4 +607,26 @@ test("H11.58: brede kostenband wordt in log-ruimte getrokken met de waarde als m
   const besparing = Array.from({ length: 4000 }, () => trekKosten({ waarde: -100, laag: -400, hoog: -25 }, rng()));
   assert.ok(Math.abs(mediaan(besparing) + 100) < 8, `mediaan ${mediaan(besparing)}`);
   assert.ok(breed.every((x) => x >= 25 - 1e-9 && x <= 400 + 1e-9));
+});
+
+test("v1.13: duiding op de voorzichtige achterstand, geen bij een niet geslaagde controle", () => {
+  assert.equal(duidingVan(null), "geen");
+  assert.equal(duidingVan(-1), "geen");
+  assert.equal(duidingVan(5), "klein");
+  assert.equal(duidingVan(10), "beperkt");
+  assert.equal(duidingVan(34), "duidelijk");
+  assert.equal(duidingVan(50), "veel");
+});
+
+test("v1.13: een groot effect op één subdoel is ongeveer 10 punten achterstand, los van het aantal onderdelen", () => {
+  const ms: DossierMaatregel[] = [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+  ];
+  const d = dossier(ms, [maatregel("a", 0), maatregel("b", 0, { effecten: [{ subdoel: "aanbod", soort: "indicatief", klasse: "groot", richting: "positief" }] })]);
+  const r = berekenSubthema(kader, d, { iteraties: 3000, gevoeligheid: false });
+  assert.equal(r.maat, "som");
+  assert.equal(r.onderdelen, 3);
+  assert.ok(Math.abs(r.achterstand.p50 - 10) < 1.5, `achterstand ${r.achterstand.p50}`);
+  assert.notEqual(r.duiding, "geen");
 });

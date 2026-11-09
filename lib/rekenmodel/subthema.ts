@@ -31,6 +31,20 @@ export function bijeffectPunten(s: number): number {
   const w = a <= 1 ? a * BIJEFFECT_STAP[1] : BIJEFFECT_STAP[1] + (a - 1) * (BIJEFFECT_STAP[2] - BIJEFFECT_STAP[1]);
   return Math.sign(s) * w * 100;
 }
+/**
+ * Duiding van de ruimte voor beter beleid (H4.3, v1.13), op de voorzichtige schatting uit de controle. Grenzen in punten
+ * op de meetlat van één doel: 10 is één groot effect of 100 euro per huishouden per jaar, 25 en 50 een kwart en de helft
+ * van de afstand tussen het zwakste en het beste tiende van Europa. Vastgelegd vóór de herziening onder 1.12.
+ */
+export const DUIDING_GRENZEN = [10, 25, 50] as const;
+export type Duiding = "geen" | "klein" | "beperkt" | "duidelijk" | "veel";
+export function duidingVan(voorzichtig: number | null): Duiding {
+  if (voorzichtig === null || voorzichtig <= 0) return "geen";
+  if (voorzichtig < DUIDING_GRENZEN[0]) return "klein";
+  if (voorzichtig < DUIDING_GRENZEN[1]) return "beperkt";
+  if (voorzichtig < DUIDING_GRENZEN[2]) return "duidelijk";
+  return "veel";
+}
 /** Tot dit aantal maatregelen worden alle combinaties doorgerekend; daarboven alleen vooraf samengestelde pakketten. */
 export const VOLLEDIG_ZOEKEN_MAX = 10;
 /** Voorzichtige schatting: dit percentiel van de verbetering ten opzichte van huidig beleid. */
@@ -72,8 +86,14 @@ export interface SubthemaResultaat {
   aiVoorstel: Verdeling;
   verschil: Verdeling;
   verschilAantoonbaar: boolean;
-  /** Hoofdgetal (H4.3, v1.3): 100 min de achterstand van huidig beleid op het AI-voorstel in pakketwaarde. */
+  /** 100 min de achterstand, begrensd op 0-100 (tot v1.12 het hoofdgetal; sinds v1.13 alleen ter vergelijking). */
   beleidsscore: Verdeling;
+  /** Maat van de achterstand (v1.13): som over de onderdelen, in punten op de meetlat van één doel. */
+  maat: "som";
+  /** Aantal onderdelen van de pakketwaarde: meetellende subdoelen plus het kostensubdoel. */
+  onderdelen: number;
+  /** Duiding in woorden op de voorzichtige achterstand uit de controle (v1.13). */
+  duiding: Duiding;
   /** Achterstand in punten pakketwaarde (subdoelen, kosten, neveneffecten). */
   achterstand: Verdeling;
   voorstel: Pakket;
@@ -367,7 +387,8 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     const paar = k.slice(0, k.lastIndexOf("|"));
     paarOverlap.set(paar, Math.max(paarOverlap.get(paar) ?? 0, f));
   }
-  // H11.56: een bijeffect weegt even zwaar als een effect van dezelfde grootte op één onderdeel van het gemiddelde.
+  // H11.56 en v1.13: de pakketwaarde is de som van de onderdelen; een bijeffect telt als een effect van dezelfde
+  // grootte op één onderdeel, dus zonder deling.
   const onderdelen = subdoelen.length + (heeftKosten ? 1 : 0);
   function nevenSom(i: number, voorstelSet: string[]): number {
     const lijst = gewogen(voorstelSet);
@@ -375,7 +396,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     const rest = new Map<string, number[]>();
     const w = lijst.map(([id, g]) => {
       const u = nevenU[i][idx.get(id)!] * gemiddeldGewicht(g);
-      return new Map([...neven.get(id)!].map(([doel, score]) => [doel, (bijeffectPunten(score) * u) / onderdelen]));
+      return new Map([...neven.get(id)!].map(([doel, score]) => [doel, bijeffectPunten(score) * u]));
     });
     let som = w.reduce((a, m) => a + [...m.values()].reduce((x, y) => x + y, 0), 0);
     for (let a = 0; a < set.length; a++)
@@ -396,8 +417,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   function pakketwaarde(i: number, set: string[]): number {
     const scores = subdoelScores(i, set, false);
     if (heeftKosten) scores.push(50 - (kostenPerHh(i, set) / KOSTEN_EURO_PER_50_PUNTEN) * 50);
-    const gem = scores.reduce((a, b) => a + b, 0) / scores.length;
-    return gem + nevenSom(i, set) - nevenHuidig[i];
+    // v1.13: som, niet gemiddelde. Eén punt is één punt op de meetlat van één doel; de keuze verandert niet.
+    const som = scores.reduce((a, b) => a + b, 0);
+    return som + nevenSom(i, set) - nevenHuidig[i];
   }
 
   function groepsVerschil(voorstelSet: string[], lijst = groepen): { groep: string; netto: number }[] {
@@ -558,6 +580,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     verschilAantoonbaar: verschil.p10 > 0 || verschil.p90 < 0,
     beleidsscore: verdeling(achterstand.map((a) => Math.max(0, Math.min(100, 100 - a)))),
     achterstand: verdeling(achterstand),
+    maat: "som",
+    onderdelen,
+    duiding: "geen",
     voorstel: {
       maatregelIds: beste,
       toegevoegd: beste.filter((id) => !huidig.has(id)),
@@ -616,6 +641,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
       resultaat.waarschuwingen.push("Controle met nieuwe trekkingen: het voorstel is daar niet met voldoende zekerheid beter; verschil niet aantoonbaar.");
     }
   }
+  resultaat.duiding = duidingVan(resultaat.controle?.voorzichtig ?? null);
 
   return resultaat;
 }

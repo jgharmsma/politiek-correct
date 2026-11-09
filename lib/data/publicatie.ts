@@ -54,6 +54,9 @@ export interface SubdoelPublicatie {
   nu?: number | null;
   huidigBeleid?: Band;
   aiVoorstel?: Band;
+  /** Mediane positie terugvertaald naar de eenheid van de indicator (v1.13). */
+  waardeHuidigBeleid?: number;
+  waardeVoorstel?: number;
 }
 
 export interface SubthemaPublicatie {
@@ -63,6 +66,11 @@ export interface SubthemaPublicatie {
   peildatum: string;
   methodiek: string;
   beleidsscore: Band;
+  /** v1.13: "som" (ruimte voor beter beleid in punten op één meetlat); oudere resultaten "gemiddelde". */
+  maat: "som" | "gemiddelde";
+  onderdelen?: number | null;
+  achterstand: Band;
+  duiding?: "geen" | "klein" | "beperkt" | "duidelijk" | "veel" | null;
   /** Mediane achterstand en het deel uit meetcijfers, kosten en bijeffecten (rekenmodel uitsplitsing). */
   uitsplitsing?: { totaal: number; meetcijfers: number; kosten: number; bijeffecten: number } | null;
   bewijs: { aandeelGekwantificeerd: number; label: string };
@@ -104,6 +112,13 @@ export function standSubdoelen(s: SubthemaPublicatie): (SubdoelPublicatie & { nu
   return s.subdoelen.filter((d): d is SubdoelPublicatie & { nu: number; huidigBeleid: Band; aiVoorstel: Band } =>
     typeof d.nu === "number" && !!d.huidigBeleid && !!d.aiVoorstel
   );
+}
+
+/** Ruimte voor beter beleid per thema (4.3, v1.13): gemiddelde achterstand, alleen als alle subthema's de som-maat hebben. */
+export function themaRuimte(subthemas: SubthemaPublicatie[]): Band | null {
+  if (!subthemas.length || subthemas.some((s) => s.maat !== "som")) return null;
+  const gem = (k: keyof Band) => subthemas.reduce((a, s) => a + s.achterstand[k], 0) / subthemas.length;
+  return { p10: gem("p10"), p50: gem("p50"), p90: gem("p90") };
 }
 
 /** Themascore: gemiddelde van de subthema's met gelijke gewichten (4.3), per kengetal van de band. */

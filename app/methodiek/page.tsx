@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 };
 
 // Houd deze pagina gelijk met docs/methodiek.md (v1.11). Gewone taal; het jargon staat alleen in het volledige document.
-const VERSIE = "1.11";
-const VASTGESTELD = "3 november 2026";
+const VERSIE = "1.13";
+const VASTGESTELD = "9 november 2026";
 
 const NAV: { href: string; label: string }[] = [
   { href: "#stappen", label: "Stappen" },
-  { href: "#beleidsscore", label: "Score" },
+  { href: "#beleidsscore", label: "Het getal" },
   { href: "#kaders", label: "Kaders" },
   { href: "#harde-regels", label: "Harde regels" },
   { href: "#doelen", label: "Doelen" },
@@ -44,9 +44,9 @@ const STAPPEN: { titel: string; tekst: string }[] = [
       "Een rekenmodel, geen mens en geen AI, vergelijkt het huidige beleid met alle combinaties van maatregelen, inclusief wat ze kosten en wie dat betaalt. Het best verdedigbare pakket is het AI-beleid.",
   },
   {
-    titel: "De beleidsscore",
+    titel: "Ruimte voor beter beleid",
     tekst:
-      "De beleidsscore laat zien hoe Nederland scoort ten opzichte van dat AI-beleid. Daarbij staat altijd wie erop vooruitgaat, wie inlevert en wat het kost, per bevolkingslaag.",
+      "Het getal laat zien hoeveel beter het AI-beleid uitpakt dan het huidige beleid. Daarbij staat altijd wie erop vooruitgaat, wie inlevert en wat het kost, per bevolkingslaag.",
   },
 ];
 
@@ -228,8 +228,8 @@ export default function MethodiekPagina() {
           Hoe we beleid beoordelen
         </h1>
         <p className="text-lg leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-          AI rekent het best verdedigbare beleid uit, voor iedere bevolkingslaag. De beleidsscore laat zien hoe
-          Nederland daarop scoort ten opzichte van dat AI-beleid. Hieronder: hoe dat werkt, welke harde regels gelden,
+          AI rekent het best verdedigbare beleid uit, voor iedere bevolkingslaag. De ruimte voor beter beleid laat
+          zien hoeveel beter dat AI-beleid uitpakt dan het huidige beleid. Hieronder: hoe dat werkt, welke harde regels gelden,
           en welke keuzes vastliggen.
         </p>
         <p className="text-sm" style={{ color: "var(--subtle)", maxWidth: "none" }}>
@@ -284,68 +284,60 @@ export default function MethodiekPagina() {
         </ol>
       </Sectie>
 
-      <Sectie titel="Wat de score betekent" id="beleidsscore">
+      <Sectie titel="Wat het getal betekent" id="beleidsscore">
         <Kaart className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: "var(--subtle)" }}>
-                Voorbeeld Nederland
+                Voorbeeld
               </p>
-              <p className="text-4xl sm:text-5xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
-                88
-              </p>
-              <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
-                Beleidsscore (band 83–94)
-              </p>
-            </div>
-            <div className="sm:text-center">
-              <p className="text-sm font-semibold mb-2" style={{ color: "var(--foreground)" }}>
-                Afstand tot AI-beleid
-              </p>
-              <p className="text-3xl font-bold tabular-nums" style={{ color: "#d97706" }}>
-                12
+              <p className="flex items-baseline gap-2">
+                <span className="text-4xl sm:text-5xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
+                  40
+                </span>
+                <span className="text-lg" style={{ color: "var(--muted)" }}>
+                  punten
+                </span>
               </p>
               <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
-                punten die huidig beleid laat liggen
+                Ruimte voor beter beleid (marge 31 tot 51): duidelijk beter beleid gevonden
               </p>
             </div>
-            <div className="sm:text-right">
-              <p className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: "var(--subtle)" }}>
-                AI-beleid
-              </p>
-              <p className="text-4xl sm:text-5xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
-                100
-              </p>
-              <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
-                Best verdedigbare pakket
-              </p>
-            </div>
-          </div>
-          <div
-            className="h-3 w-full rounded-full overflow-hidden"
-            style={{ background: "var(--band-bg)", border: "1px solid var(--card-border)" }}
-            aria-hidden
-          >
-            <div
-              className="h-full rounded-full"
-              style={{ width: "88%", background: "linear-gradient(90deg, #f59e0b 0%, #d97706 100%)" }}
-            />
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm" style={{ color: "var(--muted)" }}>
+              {[
+                ["0", "geen aantoonbaar beter beleid"],
+                ["onder 10", "klein verschil"],
+                ["10 tot 25", "beperkt beter beleid"],
+                ["25 tot 50", "duidelijk beter beleid"],
+                ["50 of meer", "veel beter beleid"],
+              ].map(([g, w]) => (
+                <div key={g} className="contents">
+                  <dt className="font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>
+                    {g}
+                  </dt>
+                  <dd>{w}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <div className="space-y-3">
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-              De beleidsscore loopt van 0 tot 100. <strong style={{ color: "var(--foreground)" }}>100</strong> betekent
-              dat we geen alternatief vonden dat met voldoende zekerheid beter is dan het huidige beleid. Elke punt
-              eronder is afstand tot het AI-beleid, met kosten en bijeffecten meegerekend.
+              Het getal zegt hoeveel beter het AI-beleid uitpakt dan het huidige beleid, opgeteld over de doelen van een onderwerp,
+              met kosten en bijeffecten meegerekend. <strong style={{ color: "var(--foreground)" }}>Eén punt</strong> is één punt op
+              de meetlat van één doel. Ter vergelijking: een klein effect op één doel is 2 punten, een groot effect 10, en 100 euro
+              per huishouden per jaar ook 10. <strong style={{ color: "var(--foreground)" }}>0</strong> betekent dat we geen
+              alternatief vonden dat met voldoende zekerheid beter is. Dat is iets anders dan perfect beleid.
             </p>
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-              Hoe Nederland in Europa scoort, verandert de beleidsscore niet. Europa tonen we apart, als achtergrond en
-              meetlat.
+              De woorden volgen vaste grenzen, op de voorzichtige schatting. Die grenzen liggen vast en schuiven niet mee met de
+              uitkomsten. Hoe Nederland in Europa scoort, verandert het getal niet. Daarom staat bij elk onderwerp eerst hoe het
+              ervoor staat.
             </p>
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
               Voor veel maatregelen bestaat geen doorrekening van een planbureau. Dan schatten we richting en grootte van het
-              effect zelf, met een marge. Bij elk onderwerp staat welk deel van de effecten gemeten is en welk deel geschat, en
-              hoe breed de marge is. Een hoge beleidsscore betekent dat we nog geen aantoonbaar beter beleid vonden, niet dat het
-              goed gaat. Daarom staat bij elk onderwerp eerst hoe het ervoor staat.
+              effect zelf, zo eerlijk mogelijk en met een marge. Bij elk onderwerp staat welk deel van de effecten gemeten is en
+              welk deel geschat. Tot november 2026 toonden we een beleidsscore van 0 tot 100; die las als een rapportcijfer en kwam
+              bijna altijd boven de 80 uit, ook als er duidelijk beter beleid bestond.
             </p>
           </div>
         </Kaart>

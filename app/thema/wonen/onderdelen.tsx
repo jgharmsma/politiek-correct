@@ -110,6 +110,37 @@ export function meetlatUitleg(basis: string | null): string {
 /** Vóór methodiek 1.12 berekend: de score wordt herzien (v1.12, eerlijk schatten). */
 export const wordtHerzien = (methodiek: string) => methodiek.split(".").map(Number).reduce((a, x, i) => a + x / 1000 ** i, 0) < 1.012;
 
+/** Duiding van de ruimte voor beter beleid (methodiek 4.3, v1.13), op de voorzichtige schatting. */
+export const DUIDING: Record<string, string> = {
+  geen: "geen aantoonbaar beter beleid gevonden",
+  klein: "klein verschil met het beste gevonden beleid",
+  beperkt: "beperkt beter beleid gevonden",
+  duidelijk: "duidelijk beter beleid gevonden",
+  veel: "veel beter beleid gevonden",
+};
+
+/** Uitleg bij de ruimte voor beter beleid (v1.13): wat een punt is en hoe de duiding werkt. */
+export function LeesRuimte() {
+  return (
+    <Kaart>
+      <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+        Hoe je de ruimte voor beter beleid leest
+      </p>
+      <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+        Het getal zegt hoeveel beter het beste alternatief dat we konden onderbouwen uitpakt dan het huidige beleid, opgeteld over
+        de doelen van dit onderdeel. Eén punt is één punt op de meetlat van één doel. Ter vergelijking: een klein effect op één doel
+        is 2 punten, een groot effect 10, en 100 euro per huishouden per jaar ook 10. 0 betekent dat we geen beter beleid vonden; dat
+        is iets anders dan perfect beleid. Hoe het gaat, staat bij &quot;Hoe het ervoor staat&quot;.
+      </p>
+      <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+        De woorden volgen vaste grenzen op de voorzichtige schatting: onder 10 een klein verschil, 10 tot 25 beperkt, 25 tot 50
+        duidelijk en vanaf 50 veel beter beleid. Voor veel maatregelen bestaat geen doorrekening van een planbureau. Dan schatten we
+        richting en grootte zelf, zo eerlijk mogelijk en met een marge: hoe breder de marge, hoe minder zeker.
+      </p>
+    </Kaart>
+  );
+}
+
 /** Eén vaste uitleg over schatten en onzekerheid, in plaats van een bewijslabel bij elk getal (v1.11.1). */
 export function LeesUitleg({ herzien = false }: { herzien?: boolean }) {
   return (

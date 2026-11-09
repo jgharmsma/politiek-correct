@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getWonenAlle, getWonenSubthemas, standSubdoelen, themaScore } from "@/lib/data/publicatie";
-import { Blok, fmt, Kaart, Label, LeesUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "./onderdelen";
+import { getWonenAlle, getWonenSubthemas, standSubdoelen, themaRuimte, themaScore } from "@/lib/data/publicatie";
+import { Blok, DUIDING, fmt, Kaart, Label, LeesRuimte, LeesUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "./onderdelen";
 
 // Themapagina Wonen (methodiek H10, laag 1). Themascore = gemiddelde van de gepubliceerde subthema's (4.3).
 
@@ -17,7 +17,11 @@ export const metadata: Metadata = {
 export default function WonenPagina() {
   const gepubliceerd = getWonenSubthemas();
   const nogNiet = getWonenAlle().filter((s) => !s.publiek);
-  const score = themaScore(gepubliceerd);
+  // v1.13: een themagetal alleen als alle onderdelen met dezelfde maat zijn berekend.
+  const metSom = gepubliceerd.filter((s) => s.maat === "som").length;
+  const ruimte = themaRuimte(gepubliceerd);
+  const score = metSom === 0 ? themaScore(gepubliceerd) : null;
+  const gemengd = metSom > 0 && !ruimte;
   const meetpunten = gepubliceerd.flatMap(standSubdoelen);
   const slecht = meetpunten.filter((d) => d.nu < 20).length;
 
@@ -60,7 +64,7 @@ export default function WonenPagina() {
         <section className="grid gap-4 md:grid-cols-3 md:items-start">
           <Kaart className="md:col-span-1">
             <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-              Beleidsscore Wonen
+              Beleidsscore Wonen (oude berekening)
             </p>
             <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
               {fmt(score.p50)}
@@ -80,6 +84,46 @@ export default function WonenPagina() {
         </section>
       ) : null}
 
+      {ruimte ? (
+        <section className="grid gap-4 md:grid-cols-3 md:items-start">
+          <Kaart className="md:col-span-1">
+            <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
+              Ruimte voor beter beleid, Wonen
+            </p>
+            <p className="flex items-baseline gap-2">
+              <span className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
+                {fmt(ruimte.p50)}
+              </span>
+              <span className="text-lg" style={{ color: "var(--muted)" }}>
+                punten
+              </span>
+            </p>
+            <p className="text-sm" style={{ color: "var(--muted)" }}>
+              gemiddeld over {gepubliceerd.length} onderdelen · marge {fmt(ruimte.p10)} tot {fmt(ruimte.p90)}
+            </p>
+          </Kaart>
+          <div className="md:col-span-2">
+            <LeesRuimte />
+          </div>
+        </section>
+      ) : null}
+
+      {gemengd ? (
+        <section className="grid gap-4 md:grid-cols-2 md:items-start">
+          <Kaart>
+            <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+              Nog geen getal voor heel Wonen
+            </p>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+              We hebben de manier van schatten en van uitdrukken herzien. {metSom} van de {gepubliceerd.length} onderdelen zijn
+              volgens de nieuwe regels berekend; de andere worden opnieuw onderzocht en stellen het huidige beleid waarschijnlijk te
+              gunstig voor. Zolang de onderdelen verschillend zijn berekend, middelen we ze niet tot één getal.
+            </p>
+          </Kaart>
+          <LeesRuimte />
+        </section>
+      ) : null}
+
       <Blok titel="De onderdelen">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {gepubliceerd.map((s) => (
@@ -88,11 +132,23 @@ export default function WonenPagina() {
                 <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
                   {s.publiek!.naam}
                 </h3>
-                <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
-                  {fmt(s.beleidsscore.p50)}
-                </span>
+                {s.maat === "som" ? (
+                  <span className="text-right">
+                    <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
+                      {fmt(s.achterstand.p50)}
+                    </span>{" "}
+                    <span className="text-sm" style={{ color: "var(--muted)" }}>
+                      punten
+                    </span>
+                  </span>
+                ) : (
+                  <span className="text-3xl font-bold" style={{ color: "var(--subtle)" }}>
+                    {fmt(s.beleidsscore.p50)}
+                  </span>
+                )}
               </div>
               <div className="flex flex-wrap gap-1.5">
+                {s.maat === "som" ? <Label>{DUIDING[s.duiding ?? "geen"]}</Label> : <Label>oude berekening, wordt herzien</Label>}
                 <Label>{s.verschilAantoonbaar ? "verschil aantoonbaar" : "verschil niet aantoonbaar"}</Label>
                 <Label>{s.robuust ? "robuust" : "gevoelig voor keuzes"}</Label>
               </div>

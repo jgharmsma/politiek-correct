@@ -5,7 +5,7 @@
     "soort": "normaal",
     "model": "Grok 4.7",
     "datum": "2026-11-09",
-    "instructieHash": ""
+    "instructieHash": "ff6357f540a41946f47c113388f672d7b43a0eb0969c7badab14d9109dd1be81"
   },
   "maatregelen": [
     {
@@ -139,44 +139,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 70.7992,
-            "laag": 70.7992,
-            "hoog": 70.7992
-          },
-          "2035": {
-            "waarde": 70.7992,
-            "laag": 70.7992,
-            "hoog": 70.7992
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 600,
-                "laag": 600,
-                "hoog": 600
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -494,44 +456,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 70.7992,
-            "laag": 70.7992,
-            "hoog": 70.7992
-          },
-          "2035": {
-            "waarde": 70.7992,
-            "laag": 70.7992,
-            "hoog": 70.7992
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 600,
-                "laag": 600,
-                "hoog": 600
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -811,44 +735,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 224.1974,
-            "laag": 224.1974,
-            "hoog": 224.1974
-          },
-          "2035": {
-            "waarde": 224.1974,
-            "laag": 224.1974,
-            "hoog": 224.1974
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 1900,
-                "laag": 1900,
-                "hoog": 1900
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -1154,44 +1040,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 844.3983,
-            "laag": 422.1991,
-            "hoog": 1688.7965
-          },
-          "2035": {
-            "waarde": 844.3983,
-            "laag": 422.1991,
-            "hoog": 1688.7965
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 7156,
-                "laag": 3578,
-                "hoog": 14312
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -1489,44 +1337,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 47.1995,
-            "laag": 47.1995,
-            "hoog": 47.1995
-          },
-          "2035": {
-            "waarde": 47.1995,
-            "laag": 47.1995,
-            "hoog": 47.1995
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 400,
-                "laag": 400,
-                "hoog": 400
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -1826,44 +1636,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 35.3996,
-            "laag": 35.3996,
-            "hoog": 35.3996
-          },
-          "2035": {
-            "waarde": 35.3996,
-            "laag": 35.3996,
-            "hoog": 35.3996
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 300,
-                "laag": 300,
-                "hoog": 300
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -2107,44 +1879,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 235.9973,
-            "laag": 235.9973,
-            "hoog": 235.9973
-          },
-          "2035": {
-            "waarde": 235.9973,
-            "laag": 235.9973,
-            "hoog": 235.9973
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 2000,
-                "laag": 2000,
-                "hoog": 2000
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -2444,44 +2178,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 35.3996,
-            "laag": 35.3996,
-            "hoog": 35.3996
-          },
-          "2035": {
-            "waarde": 35.3996,
-            "laag": 35.3996,
-            "hoog": 35.3996
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 300,
-                "laag": 300,
-                "hoog": 300
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -2761,44 +2457,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 35.3996,
-            "laag": 29.4997,
-            "hoog": 41.2995
-          },
-          "2035": {
-            "waarde": 35.3996,
-            "laag": 29.4997,
-            "hoog": 41.2995
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 300,
-                "laag": 250,
-                "hoog": 350
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -3104,44 +2762,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 47.1995,
-            "laag": 47.1995,
-            "hoog": 47.1995
-          },
-          "2035": {
-            "waarde": 47.1995,
-            "laag": 47.1995,
-            "hoog": 47.1995
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 400,
-                "laag": 400,
-                "hoog": 400
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -3439,44 +3059,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 117.9986,
-            "laag": 117.9986,
-            "hoog": 117.9986
-          },
-          "2035": {
-            "waarde": 117.9986,
-            "laag": 117.9986,
-            "hoog": 117.9986
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 1000,
-                "laag": 1000,
-                "hoog": 1000
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -3806,44 +3388,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 141.5984,
-            "laag": 141.5984,
-            "hoog": 141.5984
-          },
-          "2035": {
-            "waarde": 141.5984,
-            "laag": 141.5984,
-            "hoog": 141.5984
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 1200,
-                "laag": 1200,
-                "hoog": 1200
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -4159,44 +3703,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 117.9986,
-            "laag": 117.9986,
-            "hoog": 117.9986
-          },
-          "2035": {
-            "waarde": 117.9986,
-            "laag": 117.9986,
-            "hoog": 117.9986
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 1000,
-                "laag": 1000,
-                "hoog": 1000
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -4525,44 +4031,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 26.8329,
-            "laag": 26.8329,
-            "hoog": 26.8329
-          },
-          "2035": {
-            "waarde": 26.8329,
-            "laag": 26.8329,
-            "hoog": 26.8329
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 227.4,
-                "laag": 227.4,
-                "hoog": 227.4
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -4861,44 +4329,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -5114,44 +4544,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -5360,44 +4752,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -5616,44 +4970,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -5862,44 +5178,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -6115,44 +5393,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -6370,44 +5610,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -6692,44 +5894,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 13.0978,
-            "laag": 6.5489,
-            "hoog": 26.1957
-          },
-          "2035": {
-            "waarde": 13.0978,
-            "laag": 6.5489,
-            "hoog": 26.1957
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 111,
-                "laag": 55.5,
-                "hoog": 222
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -7028,44 +6192,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0.1416,
-            "laag": 0.0708,
-            "hoog": 0.2832
-          },
-          "2035": {
-            "waarde": 0.1416,
-            "laag": 0.0708,
-            "hoog": 0.2832
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 1.2,
-                "laag": 0.6,
-                "hoog": 2.4
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -7382,44 +6508,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": -8.7319,
-            "laag": -17.4638,
-            "hoog": -4.3659
-          },
-          "2035": {
-            "waarde": -8.7319,
-            "laag": -17.4638,
-            "hoog": -4.3659
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": -74,
-                "laag": -148,
-                "hoog": -37
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [],
@@ -7704,44 +6792,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": -12.9799,
-            "laag": -25.9597,
-            "hoog": -6.4899
-          },
-          "2035": {
-            "waarde": -12.9799,
-            "laag": -25.9597,
-            "hoog": -6.4899
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": -110,
-                "laag": -220,
-                "hoog": -55
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [],
@@ -7981,44 +7031,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 11.6819,
-            "laag": 5.7819,
-            "hoog": 32.3316
-          },
-          "2035": {
-            "waarde": 11.6819,
-            "laag": 5.7819,
-            "hoog": 32.3316
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 99,
-                "laag": 49,
-                "hoog": 274
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -8219,44 +7231,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 8.7319,
-            "laag": 8.7319,
-            "hoog": 8.7319
-          },
-          "2035": {
-            "waarde": 8.7319,
-            "laag": 8.7319,
-            "hoog": 8.7319
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 74,
-                "laag": 74,
-                "hoog": 74
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -8459,44 +7433,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": -1.888,
-            "laag": -9.4399,
-            "hoog": -0.944
-          },
-          "2035": {
-            "waarde": -1.888,
-            "laag": -9.4399,
-            "hoog": -0.944
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": -16,
-                "laag": -80,
-                "hoog": -8
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -8693,44 +7629,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": -23.5997,
-            "laag": -47.1995,
-            "hoog": -11.7999
-          },
-          "2035": {
-            "waarde": -23.5997,
-            "laag": -47.1995,
-            "hoog": -11.7999
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": -200,
-                "laag": -400,
-                "hoog": -100
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -8939,44 +7837,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": -12.3899,
-            "laag": -24.7797,
-            "hoog": -6.1949
-          },
-          "2035": {
-            "waarde": -12.3899,
-            "laag": -24.7797,
-            "hoog": -6.1949
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": -105,
-                "laag": -210,
-                "hoog": -52.5
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -9178,44 +8038,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 12.2483,
-            "laag": 6.1241,
-            "hoog": 37.7596
-          },
-          "2035": {
-            "waarde": 12.2483,
-            "laag": 6.1241,
-            "hoog": 37.7596
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 103.8,
-                "laag": 51.9,
-                "hoog": 320
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -9410,44 +8232,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 1.18,
-            "laag": 0.59,
-            "hoog": 2.36
-          },
-          "2035": {
-            "waarde": 1.18,
-            "laag": 0.59,
-            "hoog": 2.36
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 10,
-                "laag": 5,
-                "hoog": 20
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -9644,44 +8428,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 1.18,
-            "laag": 0.59,
-            "hoog": 2.36
-          },
-          "2035": {
-            "waarde": 1.18,
-            "laag": 0.59,
-            "hoog": 2.36
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 10,
-                "laag": 5,
-                "hoog": 20
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -9786,9 +8532,16 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een verkoop die één-op-één wordt vervangen, voegt een woning toe als de verkoop anders zonder vervanging was gebeurd. Het sjabloon zegt dat 9.000 tot 15.000 verdwijningen sloop en verkoop samen zijn. Geen los verkoopcijfer en geen studie van het extra aantal tot 2030 of 2035 gevonden in CPB, EIB of Primos. Daarom geen klasse.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een verkoop haalt de woning niet uit de totale voorraad. De eis van één-op-één vervanging voegt een woning toe voor zover die verkoop anders zonder vervanging was gebeurd. Richting positief. De Autoriteit woningcorporaties noemt 40.000 minder woongelegenheden door verkoop en sloop samen in de NPA-periode, zonder splitsing. Het sjabloon noemt 9.000 tot 15.000 verdwijningen, ook samen. Zonder het verkoopdeel is middel of groot het hele verdwijnvolume. Klasse klein (circa 8.000 woningen, band tot circa 16.000) dekt een bescheiden extra vervanging, niet een jaarlijkse stroom van het hele saldo.",
+          "bronnen": [
+            {
+              "id": "SCR-2-005",
+              "citaat": "de voorraad in deze periode met 40.000 afneemt door verkoop en",
+              "vindplaats": "Autoriteit woningcorporaties, Staat van de corporatiesector 2026, paragraaf 1.2. De zin eindigt op sloop. Verkoop en sloop staan samen."
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -9852,14 +8605,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -9964,9 +8709,26 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Eenvoudigere verkoop geeft corporaties geld voor nieuwbouw. Of dat per saldo meer woningen oplevert dan de verkoop zelf (de woning blijft bestaan, alleen de eigenaar wisselt), is niet geteld. Gezocht in het CPB-subsidierapport en de EIB-rapporten. Geen aantal.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Eenvoudigere verkoop geeft corporaties opbrengst voor nieuwbouw. De verkochte woning blijft in de voorraad. Het CPB noemt het effect van extra geld op het aantal woningen beperkt, door een lage aanbodelasticiteit. Geen verkoopvolume los van sloop gevonden. Klasse klein, richting positief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "Omdat het woningaanbod in Nederland niet sterk reageert op prijsveranderingen, is het effect van subsidies op het aantal woningen beperkt",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, voorblad"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Woningbouwsubsidies hebben in Nederland gemiddeld genomen maar een beperkt effect vanwege de gemiddeld lage aanbodelasticiteit",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 4, les 1"
+            },
+            {
+              "id": "SCR-2-005",
+              "citaat": "de voorraad in deze periode met 40.000 afneemt door verkoop en",
+              "vindplaats": "Autoriteit woningcorporaties, Staat van de corporatiesector 2026, paragraaf 1.2. De zin eindigt op sloop. Verkoop en sloop staan samen."
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -10030,14 +8792,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -10143,8 +8897,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Permanente bewoning legaliseert een bestaande voorraad en bouwt die niet. Het sjabloon noemt ruim 124.000 recreatiewoningen en ongeveer 13.800 inschrijvingen. Die cijfers zijn in deze run niet bij het CBS heropend. Hoeveel daarvan nieuw in de woningvoorraad-definitie vallen, is onbekend. Geen aantal tot 2030 of 2035.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Permanente bewoning kan bestaande recreatiewoningen bruikbaar maken voor huishoudens. Dat is een voorraad, geen nieuwbouwstroom. Gezocht bij CBS naar een telling van recreatiewoningen die daardoor in de woningvoorraad komen. Die telling is in deze run niet geopend. Het sjabloon noemt ruim 124.000 recreatiewoningen en ongeveer 13.800 inschrijvingen. Die hele voorraad als extra woningen tellen zou groot zijn en de woningen meetellen die recreatief blijven. Klasse klein, richting positief.",
           "bronnen": []
         },
         {
@@ -10209,14 +8964,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -10314,9 +9061,26 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "De opbrengst van een grondwaardeheffing gaat naar gemeentelijke woningbouw. De heffing zelf is een andere maatregel. Of de uitgave extra woningen oplevert, volgt het CPB-oordeel over subsidies: beperkt, zonder aantal. De band van de uitgave loopt bovendien van 0 in 2030 naar een ingroei. Daarom geen klasse op het tekort.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "De opbrengst gaat naar gemeentelijke woningbouw. Het CPB noemt het effect van zulke subsidies beperkt. Het sjabloon zet de uitgave op 0 in 2030 en op 0,2 miljard euro structureel in 2037. Dat volume hoort bij een klein tekorteffect, niet bij middel of groot. Richting positief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "Omdat het woningaanbod in Nederland niet sterk reageert op prijsveranderingen, is het effect van subsidies op het aantal woningen beperkt",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, voorblad"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Woningbouwsubsidies hebben in Nederland gemiddeld genomen maar een beperkt effect vanwege de gemiddeld lage aanbodelasticiteit",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 4, les 1"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Ook kunnen woningbouwsubsidies helpen in situaties waar de bouw vanwege prijsregulering niet rendabel is.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, samenvatting"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -10380,44 +9144,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 8.4251,
-            "laag": 0,
-            "hoog": 11.7999
-          },
-          "2035": {
-            "waarde": 8.4251,
-            "laag": 0,
-            "hoog": 11.7999
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 71.4,
-                "laag": 0,
-                "hoog": 100
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -10522,9 +9248,16 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Nieuwe woonvormen voor ouderen en een doorstroomhypotheek kunnen een gezinswoning vrijmaken. Geen aantal verhuizingen of extra woningen tot 2030 of 2035 gevonden. De middelen zitten volgens het sjabloon in de extra reeks en zijn hier 0.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Nieuwe woonvormen en een doorstroomhypotheek kunnen een gezinswoning vrijmaken als de oudere woning aan een zoekend huishouden komt. Het CPB schrijft dat het soms beter is andere woningen te bouwen om de doorstroming te bevorderen. De middelen voor geclusterde en zorggeschikte vormen zitten in een andere reeks en zijn hier 0. Die woningen zijn niet nog eens geteld. Geen aantal verhuizingen gevonden. Klasse klein, richting positief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "andere woningen te bouwen om de doorstroming te bevorderen.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 2.2"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -10588,44 +9321,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -10718,12 +9413,100 @@
       "id": "S17",
       "effecten": [
         {
+          "2030": {
+            "waarde": -0.0967,
+            "laag": -0.403,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": -0.2257,
+            "laag": -0.806,
+            "hoog": 0
+          },
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Het fonds is 30 miljard euro voor honderdduizenden betaalbare huurwoningen, zonder looptijd en zonder geopende doorrekening. Honderdduizenden zou een groot tekorteffect zijn. Het CPB vindt het effect van bouwsubsidies beperkt en waarschuwt voor neerslag in de grondprijs. Zonder een studie die dit fonds naar woningen omrekent, is een klasse groot niet te verantwoorden en een klasse klein ook een gok. Daarom vraagteken.",
-          "bronnen": []
+          "soort": "afgeleid",
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "fonds": {
+                "waarde": 30000000000,
+                "laag": 30000000000,
+                "hoog": 30000000000
+              },
+              "kostenPerWoning": {
+                "waarde": 223000,
+                "laag": 223000,
+                "hoog": 223000,
+                "bron": {
+                  "id": "SCR-2-007",
+                  "citaat": "De komende vijf jaar stijgen de stichtingskosten voor een corporatiewoning van 163.000 euro in 2019 naar 223.000 euro in 2024.",
+                  "vindplaats": "Aedes, Nieuwbouw sociale huur moeilijker door hogere bouwkosten, 17 juni 2020, weergave van een ABF-analyse van de dPi"
+                }
+              },
+              "add": {
+                "waarde": 0.2,
+                "laag": 0,
+                "hoog": 0.5
+              },
+              "f2030": {
+                "waarde": 0.3,
+                "laag": 0.1,
+                "hoog": 0.5
+              },
+              "f2035": {
+                "waarde": 0.7,
+                "laag": 0.4,
+                "hoog": 1
+              },
+              "voorraad": {
+                "waarde": 8345000,
+                "laag": 8345000,
+                "hoog": 8345000,
+                "bron": {
+                  "id": "SCR-2-004",
+                  "citaat": "8.345",
+                  "vindplaats": "ABF, Primos-prognose 2026, tabel 3.2, kolom 2026, regel Totale woningvoorraad. De tabelkop zegt alle aantallen x 1.000."
+                }
+              }
+            },
+            "aannames": [
+              "fonds is 30 miljard euro uit het sjabloon, het totaalbedrag, niet het jaarbedrag. Geen aparte fondstekst geopend.",
+              "kostenPerWoning is 223.000 euro. Dat is de Aedes-weergave van een ABF-prognose uit 2020 voor het jaar 2024, geen meting van 2026. Daarom aanname dat dit de orde van de investering per woning nog raakt. 30 miljard gedeeld door 223.000 is ongeveer 135.000 woningen. Het sjabloon zegt honderdduizenden. Dat hogere aantal is niet als midden gebruikt.",
+              "add is 0,2 (band 0 tot 0,5). Het CPB noemt het effect van bouwsubsidies beperkt en de additionaliteit van de woningbouwimpuls niet evident. 0 is geen extra woning. 0,5 is de bovenkant van een ruime band, omdat een fonds voor niet-rendabele huur dichter bij prijsregulering zit, waar een subsidie de bouw wel kan lostrekken.",
+              "f2030 is 0,3 (band 0,1 tot 0,5) en f2035 is 0,7 (band 0,4 tot 1). Het sjabloon noemt geen looptijd. Grote bouw levert niet het hele fonds al in 2030 op. De fracties zijn een aanname, geen bron."
+            ],
+            "formule2030": "-100 * fonds / kostenPerWoning * add * f2030 / voorraad",
+            "formule2035": "-100 * fonds / kostenPerWoning * add * f2035 / voorraad"
+          },
+          "toelichting": "Afgeleid. 30 miljard euro gedeeld door 223.000 euro is ongeveer 135.000 woningen als het fonds de stichtingskosten betaalt. Dat ligt onder honderdduizenden uit het sjabloon. Additionaliteit 0,2 maakt daar ongeveer 27.000 woningen van. Daarvan staat in de aanname 30 procent in 2030 (ongeveer 8.100 woningen, 0,10 procentpunt) en 70 procent in 2035 (ongeveer 18.800 woningen, 0,23 procentpunt). De band loopt tot 0 omdat additionaliteit kan ontbreken. De bovenkant van de band telt additionaliteit 0,5 en een grotere fractie.",
+          "bronnen": [
+            {
+              "id": "SCR-2-007",
+              "citaat": "De komende vijf jaar stijgen de stichtingskosten voor een corporatiewoning van 163.000 euro in 2019 naar 223.000 euro in 2024.",
+              "vindplaats": "Aedes, Nieuwbouw sociale huur moeilijker door hogere bouwkosten, 17 juni 2020, weergave van een ABF-analyse van de dPi"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Omdat het woningaanbod in Nederland niet sterk reageert op prijsveranderingen, is het effect van subsidies op het aantal woningen beperkt",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, voorblad"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "De WBI zorgde mogelijk wel voor een versnelling van de woningbouw, maar het is onduidelijk of er uiteindelijk meer woningen gebouwd zijn",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, inleiding, weergave Algemene Rekenkamer 2022"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Ook kunnen woningbouwsubsidies helpen in situaties waar de bouw vanwege prijsregulering niet rendabel is.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, samenvatting"
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "8.345",
+              "vindplaats": "ABF, Primos-prognose 2026, tabel 3.2, kolom 2026, regel Totale woningvoorraad. De tabelkop zegt alle aantallen x 1.000."
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -10787,44 +9570,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 353.9959,
-            "laag": 176.998,
-            "hoog": 707.9918
-          },
-          "2035": {
-            "waarde": 353.9959,
-            "laag": 176.998,
-            "hoog": 707.9918
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 3000,
-                "laag": 1500,
-                "hoog": 6000
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -10942,7 +9687,7 @@
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
           "richting": "?",
-          "toelichting": "Een materialenpaspoort verandert de administratie bij sloop en verbouw. Geen bron koppelt het paspoort aan extra of minder opleveringen tot 2030 of 2035. Gezocht in CPB en EIB. Geen aantal, daarom geen klasse.",
+          "toelichting": "Een materialenpaspoort legt vast welke materialen bij sloop of verbouw vrijkomen. Dat verandert de administratie, niet het aantal opgeleverde woningen. Geen bron in CPB, EIB of Primos koppelt het paspoort aan meer of minder woningen tot 2030 of 2035. De richting is niet te bepalen: hergebruik kan verbouw vergemakkelijken en de administratie kan een sloop vertragen. Daarom geen klasse.",
           "bronnen": []
         },
         {
@@ -11007,14 +9752,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -11112,9 +9849,21 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Woningbouw in kleine kernen en een versnelling van één uitleg (Rijnenburg) hebben geen landelijk aantal in de geopende bronnen. Het sjabloon noemt alleen voorbeelden per provincie. Daarom geen klasse.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Woningbouw in kleine kernen en het versnellen van een uitleg vergroten het aanbod. Richting positief. De gemeente Utrecht noemt ongeveer 25.000 geplande woningen in Rijnenburg en schrijft dat de bouw na 2035 kan beginnen. Die 25.000 staan daardoor niet in 2030 in de voorraad en nauwelijks in 2035. Een klasse groot zou die hele wijk op de horizon zetten. Voor de kleine kernen noemt het sjabloon geen landelijk aantal. Klasse klein.",
+          "bronnen": [
+            {
+              "id": "SCR-2-006",
+              "citaat": "Rijnenburg is met ongeveer 25.000 geplande woningen een van de grootste nieuwbouwlocaties van Nederland.",
+              "vindplaats": "Gemeente Utrecht, pagina Nieuwe woonwijk Rijnenburg, intro"
+            },
+            {
+              "id": "SCR-2-006",
+              "citaat": "De bouw kan na 2035 beginnen.",
+              "vindplaats": "Gemeente Utrecht, pagina Nieuwe woonwijk Rijnenburg, planning"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -11178,14 +9927,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -11274,8 +10015,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "De risicodeling op grondaankopen loopt in het unieke deel tot en met 2029. Woningen op die grond komen door de doorlooptijd deels na 2030. Geen aantal gekochte kavels of woningen geopend. Op de horizon is de uitgave 0 omdat het vervolg in de extra reeks zit.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Risicodeling op grondaankopen kan aankopen mogelijk maken die anders niet doorgaan. Woningen op die grond komen door de doorlooptijd later. Richting positief. Het sjabloon noemt 100 miljoen euro per jaar in 2027, 2028 en 2029. De jaren 2030 en 2031 op dezelfde regel horen bij een andere maatregel. Geen aantal kavels of woningen geopend in CPB, EIB of Primos. 300 miljoen euro aan risicodeling is geen volume van tienduizenden extra woningen op de horizon. Klasse klein.",
           "bronnen": []
         },
         {
@@ -11340,44 +10082,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -11473,9 +10177,36 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een mix van twee derde betaalbaar stuurt de samenstelling. Het CPB schrijft dat bij sturen op samenstelling de elasticiteit van het totale aanbod minder belangrijk is. Of het totale aantal daalt of gelijk blijft als de onrendabele top wordt gedekt, is niet geteld. Daarom geen klasse.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "Een vaste mix van twee derde betaalbaar stuurt de samenstelling. Het CPB schrijft dat eisen aan het minimale aandeel betaalbare woningen het aanbod belemmeren via prijsregulering, en dat bij sturen op samenstelling het totale aanbod misschien niet verandert. De onrendabele top is in het sjabloon deels gedekt. Daardoor blijft het verlies aan woningen beperkt. Geen aantal minder woningen gevonden. Klasse klein, richting negatief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "aandeel betaalbare woningen in bouwprojecten om zo de betaalbaarheid van woningen te borgen.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 1"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "belemmeren echter ook het woningaanbod door de facto prijsregulering.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 1"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Bij het sturen op de samenstelling van nieuwbouw is de prijselasticiteit van het totale woningaanbod van minder belang.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 3.2"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Daardoor verandert het totale aanbod misschien niet, maar kan er wel een verschuiving plaatsvinden in de samenstelling van het project.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 3.2"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Ook kunnen woningbouwsubsidies helpen in situaties waar de bouw vanwege prijsregulering niet rendabel is.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, samenvatting"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -11539,44 +10270,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 59.1173,
-            "laag": 29.4997,
-            "hoog": 188.7978
-          },
-          "2035": {
-            "waarde": 59.1173,
-            "laag": 29.4997,
-            "hoog": 188.7978
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 501,
-                "laag": 250,
-                "hoog": 1600
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -11696,8 +10389,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een rijksbouwbedrijf, een fonds en een aanwijzingsbevoegdheid hebben in het sjabloon geen bedrag en geen aantal woningen. Niet gelijkgesteld aan het fonds van 30 miljard. Geen bron met een aantal tot 2030 of 2035.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een rijksbouwbedrijf en een aanwijzingsbevoegdheid vergroten de mogelijkheid om te bouwen. Richting positief. Het sjabloon noemt geen bedrag en geen aantal woningen en zegt dit niet gelijk te stellen aan een fonds van 30 miljard euro. Zonder dat volume is middel of groot niet te onderbouwen. Klasse klein is de kleinste klasse (circa 8.000 woningen, band tot circa 16.000), geen meting van 8.000.",
           "bronnen": []
         },
         {
@@ -11762,14 +10456,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -11963,44 +10649,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 34.8096,
-            "laag": 17.3458,
-            "hoog": 69.6192
-          },
-          "2035": {
-            "waarde": 34.8096,
-            "laag": 17.3458,
-            "hoog": 69.6192
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 295,
-                "laag": 147,
-                "hoog": 590
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -12113,9 +10761,21 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een belasting op grondwaarde vanaf 1 miljoen euro is een overdracht. Het CPB beschrijft dat grondwaardestijging de prijs van bouwen raakt, maar geeft geen aantal woningen voor deze heffing. De opbrengst wordt hier niet teruggesluisd naar bouw. Richting op het tekort daarom onbekend.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een belasting op grondwaarde is een overdracht en telt niet als maatschappelijke kosten. Het CPB schrijft dat een grondbelasting de prijs van grond en de onrendabele toppen kan verminderen. Dat kanaal wijst op meer bouw, dus richting positief. De opbrengst wordt hier niet teruggesluisd naar bouw. Geen aantal woningen voor deze heffing vanaf 1 miljoen euro. Klasse klein.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "bijdragen om de prijs van grond te reduceren en onrendabele toppen te verminderen",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 3.4. De zin noemt daarvoor ook een grondbelasting."
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Woningbouwsubsidies hebben in Nederland gemiddeld genomen maar een beperkt effect vanwege de gemiddeld lage aanbodelasticiteit",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 4, les 1"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -12179,44 +10839,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 2.95,
-            "laag": 1.18,
-            "hoog": 5.8999
-          },
-          "2035": {
-            "waarde": 2.95,
-            "laag": 1.18,
-            "hoog": 5.8999
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 25,
-                "laag": 10,
-                "hoog": 50
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -12334,9 +10956,21 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een hoger tarief op bouwklare onbebouwde grond moet aanhouden duurder maken. Het CPB zegt dat speculatie alleen relevant is als die de bouw echt vertraagt, en geeft geen aantal versnelde woningen. Geen opbrengst geraamd. Daarom geen klasse.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een hoger tarief op bouwklare onbebouwde grond maakt aanhouden duurder. Het CPB schrijft dat een belasting op braakliggende grond ontwikkelaars kan prikkelen nu te bouwen, en dat dit alleen opweegt tegen de kosten als speculatie de bouw merkbaar vertraagt. Die rol kan beperkt zijn. Geen aantal versnelde woningen. Klasse klein, richting positief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "Een belasting op braakliggende grond is een alternatieve maatregel die afwachtende ontwikkelaars kan prikkelen nu te bouwen en geen moral hazard oplevert.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, scenario optiewaarde"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "als de rol van speculatie bij het vertragen van de woningbouw beperkt is",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 3.4, weergave Allers et al. 2024"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -12400,44 +11034,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 2.95,
-            "laag": 1.18,
-            "hoog": 5.8999
-          },
-          "2035": {
-            "waarde": 2.95,
-            "laag": 1.18,
-            "hoog": 5.8999
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 25,
-                "laag": 10,
-                "hoog": 50
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -12548,9 +11144,21 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "De heffing op waardestijging bij functiewijziging wordt niet teruggesluisd naar woningbouw. Zij kan de grondopbrengst voor de eigenaar verlagen en daarmee plannen vertragen of versnellen. Geen aantal in CPB of EIB. Daarom geen klasse.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "negatief",
+          "toelichting": "De heffing zit op de waardestijging bij functiewijziging en wordt niet teruggesluisd naar woningbouw. Het CPB schrijft dat een planbatenheffing gemeenten kan prikkelen meer woningbouw toe te staan. Die prikkel hoort bij een gemeente die de baat houdt. Hier daalt de rijksbijdrage aan gemeenten en houdt de eigenaar minder over van de functiewijziging. Dat verlaagt de prikkel om grond voor woningbouw vrij te maken. Het CPB noemt het effect van prijsprikkels op het aanbod beperkt. Geen aantal plannen. Klasse klein, richting negatief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "Een planbatenheffing zou gemeenten ook kunnen prikkelen om meer woningbouw toe te staan.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 3.4"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Woningbouwsubsidies hebben in Nederland gemiddeld genomen maar een beperkt effect vanwege de gemiddeld lage aanbodelasticiteit",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 4, les 1"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -12614,44 +11222,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 2.95,
-            "laag": 1.18,
-            "hoog": 5.8999
-          },
-          "2035": {
-            "waarde": 2.95,
-            "laag": 1.18,
-            "hoog": 5.8999
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 25,
-                "laag": 10,
-                "hoog": 50
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -12777,9 +11347,21 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een gemeentelijke bevoegdheid tot een leegstandsheffing kan gebruik aansporen. Het tarief en het aantal panden zijn niet gegeven. Geen woningentelling.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een gemeentelijke bevoegdheid tot een heffing op leegstand of braakliggende grond maakt aanhouden duurder. Het CPB schrijft dat zo'n belasting kan prikkelen nu te bouwen, en dat het effect klein blijft als speculatie de bouw weinig vertraagt. Het tarief en het aantal panden zijn niet gegeven, en de bevoegdheid wordt niet overal gebruikt. Klasse klein, richting positief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "Een belasting op braakliggende grond is een alternatieve maatregel die afwachtende ontwikkelaars kan prikkelen nu te bouwen en geen moral hazard oplevert.",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, scenario optiewaarde"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "als de rol van speculatie bij het vertragen van de woningbouw beperkt is",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 3.4, weergave Allers et al. 2024"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -12843,44 +11425,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0.944,
-            "laag": 0.472,
-            "hoog": 1.888
-          },
-          "2035": {
-            "waarde": 0.944,
-            "laag": 0.472,
-            "hoog": 1.888
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 8,
-                "laag": 4,
-                "hoog": 16
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -12982,11 +11526,35 @@
       "id": "S34",
       "effecten": [
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "De maatregel verplaatst alleen de wettelijke plek van de versnelde beroepsprocedure. De procedure zelf zit bij een andere maatregel. Er is geen mechanisme dat het aantal woningen of de bouwsnelheid verandert. Daarom geen klasse en geen nul die als effect zou worden doorgerekend: de richting ontbreekt niet, het mechanisme ontbreekt. Een indicatief vraagteken telt in het model als 0.",
+          "soort": "afgeleid",
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "geen": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              }
+            },
+            "aannames": [
+              "geen is 0. De nul volgt uit de afbakening van het instrument, niet uit een gemeten elasticiteit. Er is geen bronparameter die een aantal woningen geeft."
+            ],
+            "formule2030": "geen",
+            "formule2035": "geen"
+          },
+          "toelichting": "De maatregel verplaatst alleen de wettelijke plek van de versnelde beroepsprocedure. De procedure zelf zit bij een andere maatregel. Er is geen mechanisme dat het aantal woningen of de bouwsnelheid verandert. Daarom een expliciete 0, niet een vraagteken en niet een klasse.",
           "bronnen": []
         },
         {
@@ -13051,14 +11619,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -13147,8 +11707,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een rijksgrondbank van 0,2 miljard euro zonder looptijd en zonder aantal woningen. Grondverwerving kan plannen mogelijk maken. Geen telling tot 2030 of 2035.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een rijksgrondbank van 0,2 miljard euro koopt grond voor woningbouw. Richting positief: grondverwerving kan plannen mogelijk maken die anders niet starten. Geen looptijd en geen aantal woningen in het sjabloon, en geen geopende prijs per kavel in CPB, EIB of Primos. 0,2 miljard euro is te klein voor een klasse middel of groot aan extra woningen. Klasse klein.",
           "bronnen": []
         },
         {
@@ -13213,44 +11774,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 23.5997,
-            "laag": 23.5997,
-            "hoog": 23.5997
-          },
-          "2035": {
-            "waarde": 23.5997,
-            "laag": 23.5997,
-            "hoog": 23.5997
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 200,
-                "laag": 200,
-                "hoog": 200
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -13362,9 +11885,16 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Congestievrije aansluiting kan projecten losmaken die op het net wachten, en de meerkosten kunnen projecten duurder maken. Geen aantal vertraagde of extra woningen door netcongestie geopend in CPB, EIB of Primos. Daarom geen klasse.",
-          "bronnen": []
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Afspraken over een congestieneutrale aansluiting kunnen projecten losmaken die op het net wachten. De meerkosten per woning in het sjabloon zijn klein tegenover de bouwkosten, en het CPB schrijft dat het aanbod weinig op prijs reageert. De kostenkant draait de richting dus niet om. Gezocht is naar een telling van extra opgeleverde woningen door deze afspraak. Gevonden berichten gaan over aansluitingsaanvragen, niet over dat aantal, en zijn niet als bron gebruikt. Klasse klein, richting positief.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "Woningbouwsubsidies hebben in Nederland gemiddeld genomen maar een beperkt effect vanwege de gemiddeld lage aanbodelasticiteit",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, paragraaf 4, les 1"
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -13428,44 +11958,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 2.6904,
-            "laag": 1.3452,
-            "hoog": 8.3826
-          },
-          "2035": {
-            "waarde": 2.6904,
-            "laag": 1.3452,
-            "hoog": 8.3826
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 22.8,
-                "laag": 11.4,
-                "hoog": 71.04
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -13651,44 +12143,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 11.7999,
-            "laag": 11.7999,
-            "hoog": 11.7999
-          },
-          "2035": {
-            "waarde": 11.7999,
-            "laag": 11.7999,
-            "hoog": 11.7999
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 100,
-                "laag": 100,
-                "hoog": 100
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -13886,44 +12340,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 1.77,
-            "laag": 0.885,
-            "hoog": 94.3989
-          },
-          "2035": {
-            "waarde": 1.77,
-            "laag": 0.885,
-            "hoog": 94.3989
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 15,
-                "laag": 7.5,
-                "hoog": 800
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [],
@@ -14026,8 +12442,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Onderwijsinstellingen moeten huisvesting voor internationale studenten regelen. Het tekort van 21.500 in het sjabloon geldt voor alle studenten in 19 steden, niet voor de verplichting. Geen aantal extra eenheden geopend.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "De plicht voor onderwijsinstellingen om huisvesting voor internationale studenten te regelen wijst op meer woonruimte. Richting positief. Het tekort van 21.500 in het sjabloon geldt voor alle studenten in 19 steden, niet voor deze plicht, en een kamer telt niet vanzelf als zelfstandige woning in het tekort. Geen aantal extra eenheden geopend. Klasse klein.",
           "bronnen": []
         },
         {
@@ -14092,14 +12509,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -14288,44 +12697,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 106.1988,
-            "laag": 53.0994,
-            "hoog": 212.3976
-          },
-          "2035": {
-            "waarde": 106.1988,
-            "laag": 53.0994,
-            "hoog": 212.3976
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 900,
-                "laag": 450,
-                "hoog": 1800
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -14430,8 +12801,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Sturen op migratie in samenhang met beschikbare woningen kan de huishoudensgroei verlagen en daarmee het tekort. Het sjabloon noemt geen plafond en geen aantal. Zonder dat volume is klein, middel of groot niet te kiezen. Gezocht is niet naar een generiek migratiecijfer, omdat de maatregel zelf geen vermindering noemt.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Het instrument beheerst de woningvraag in samenhang met de woningen die voor nieuwkomers beschikbaar zijn. Bij een tekort betekent dat minder huishoudens tegenover de voorraad, dus een lager tekort. Richting positief. Het sjabloon noemt geen plafond en geen aantal, en een landelijk migratiecijfer is niet het volume. Klasse klein, omdat middel of groot een personenplafond zou verzinnen dat er niet staat.",
           "bronnen": []
         },
         {
@@ -14496,14 +12868,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -14596,12 +12960,69 @@
       "id": "S53",
       "effecten": [
         {
+          "2030": {
+            "waarde": -0.0264,
+            "laag": -0.0659,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": -0.0264,
+            "laag": -0.0659,
+            "hoog": 0
+          },
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "De regeling draagt bij aan circa 11.000 woningen in 2027. Dat is het bereik van de bijdrage, niet de additionaliteit. De voortzetting na 2029 zit in de extra reeks. Op de horizon is de uitgave 0. Het CPB vindt additionaliteit van dit type subsidie niet evident. Geen netto aantal tot 2030 of 2035 naast die reeks.",
-          "bronnen": []
+          "soort": "afgeleid",
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "bereik": {
+                "waarde": 11000,
+                "laag": 11000,
+                "hoog": 11000
+              },
+              "add": {
+                "waarde": 0.2,
+                "laag": 0,
+                "hoog": 0.5
+              },
+              "voorraad": {
+                "waarde": 8345000,
+                "laag": 8345000,
+                "hoog": 8345000,
+                "bron": {
+                  "id": "SCR-2-004",
+                  "citaat": "8.345",
+                  "vindplaats": "ABF, Primos-prognose 2026, tabel 3.2, kolom 2026, regel Totale woningvoorraad. De tabelkop zegt alle aantallen x 1.000."
+                }
+              }
+            },
+            "aannames": [
+              "bereik is circa 11.000 woningen in 2027 uit het sjabloon. Dat is het bereik van de bijdrage, niet de additionaliteit. Geen aparte regelingstekst geopend.",
+              "add is 0,2 (band 0 tot 0,5), dezelfde lezing van het CPB als bij andere bouwsubsidies: de additionaliteit is niet evident. 0 betekent dat de woningen ook zonder de bijdrage waren gebouwd.",
+              "Woningen die in 2027 staan, staan in 2030 en in 2035 nog in de voorraad. De voortzetting na 2029 zit in een andere maatregel en is hier niet opgeteld."
+            ],
+            "formule2030": "-100 * bereik * add / voorraad",
+            "formule2035": "-100 * bereik * add / voorraad"
+          },
+          "toelichting": "Afgeleid. 11.000 maal 0,2 is 2.200 woningen, 0,03 procentpunt van 8,345 miljoen. Dat ligt onder de klein-klasse. De band loopt van 0 tot 5.500 woningen. De uitgave op de horizon is 0 omdat de reeks tot en met 2029 loopt. De woningen uit 2027 kunnen dan nog wel staan.",
+          "bronnen": [
+            {
+              "id": "SCR-2-001",
+              "citaat": "De WBI zorgde mogelijk wel voor een versnelling van de woningbouw, maar het is onduidelijk of er uiteindelijk meer woningen gebouwd zijn",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, inleiding, weergave Algemene Rekenkamer 2022"
+            },
+            {
+              "id": "SCR-2-001",
+              "citaat": "Omdat het woningaanbod in Nederland niet sterk reageert op prijsveranderingen, is het effect van subsidies op het aantal woningen beperkt",
+              "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, voorblad"
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "8.345",
+              "vindplaats": "ABF, Primos-prognose 2026, tabel 3.2, kolom 2026, regel Totale woningvoorraad. De tabelkop zegt alle aantallen x 1.000."
+            }
+          ]
         },
         {
           "subdoel": "overbewoning-lage-inkomens",
@@ -14665,44 +13086,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -14918,44 +13301,6 @@
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
           "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 17.6998,
-            "laag": 17.6998,
-            "hoog": 17.6998
-          },
-          "2035": {
-            "waarde": 17.6998,
-            "laag": 17.6998,
-            "hoog": 17.6998
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 150,
-                "laag": 150,
-                "hoog": 150
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
-          "bronnen": []
         }
       ],
       "overlapMet": [
@@ -15062,11 +13407,35 @@
       "id": "S55",
       "effecten": [
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een streefgetal van 100.000 woningen per jaar bouwt zelf geen woning. Primos zet de nieuwbouw in 2030 op 92.400 en noemt een gemiddelde van 89.400, onder 100.000. Het verschil is geen effect van het opschrijven van het getal. De instrumenten die het getal zouden moeten dragen, staan bij andere maatregelen. Geen bron zegt dat een wettelijk streefgetal alleen de productie verhoogt.",
+          "soort": "afgeleid",
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "geen": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              }
+            },
+            "aannames": [
+              "geen is 0. De nul volgt uit de afbakening van het instrument, niet uit een gemeten elasticiteit. Er is geen bronparameter die een aantal woningen geeft."
+            ],
+            "formule2030": "geen",
+            "formule2035": "geen"
+          },
+          "toelichting": "Een streefgetal van 100.000 woningen per jaar bouwt zelf geen woning. Het verschil tussen dat getal en de bouw in een prognose is geen effect van het opschrijven van het getal. De instrumenten die het getal zouden moeten dragen, staan bij andere maatregelen. Geen bron zegt dat een streefgetal alleen de productie verhoogt. Daarom 0, niet een positieve klasse die die instrumenten nog eens zou tellen.",
           "bronnen": []
         },
         {
@@ -15131,44 +13500,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {
-              "kostenMln": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "huishoudens": {
-                "waarde": 8474674,
-                "laag": 8474674,
-                "hoog": 8474674
-              }
-            },
-            "aannames": [
-              "kostenMln is het horizonbedrag uit het sjabloon (gemiddelde van 2030 en 2035, methodiek 4.4). Het is de maatregelomvang, geen nieuw gevonden raming.",
-              "huishoudens is 8.474.674 uit het kaderveld van Wonen (CBS 71486NED, 1 januari 2026). De OData-aanroep gaf in deze run HTTP 500, dus het getal is niet opnieuw uit de tabel gelezen. Daarom aanname."
-            ],
-            "formule2030": "kostenMln * 1000000 / huishoudens",
-            "formule2035": "kostenMln * 1000000 / huishoudens"
-          },
-          "toelichting": "Euro per huishouden per jaar, dezelfde grootheid als het kostensubdoel. Het rekenmodel vult het subdoel uit het kostenveld van het dossier. Deze rij legt de omrekening vast. Belastingen en premies zitten niet in dit bedrag.",
           "bronnen": []
         }
       ],
@@ -15257,8 +13588,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Werkgevers moeten woonruimte regelen voor arbeidsmigranten als de regio die niet heeft. Het sjabloon noemt 3.409 eenheden in 2021-2023 via een regeling, niet het jaarlijkse volume van deze plicht. Geen prijs per plek en geen aantal tot 2030 of 2035.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Werkgevers moeten woonruimte regelen als de regio die niet heeft. Dat voegt woonruimte toe of beperkt de instroom waar die ruimte ontbreekt. Beide kanten verlagen het tekort. Richting positief. Het sjabloon noemt 3.409 eenheden in 2021-2023 via een andere regeling, niet het jaarlijkse volume van deze plicht. Dat getal is niet vermenigvuldigd. Klasse klein.",
           "bronnen": []
         },
         {
@@ -15323,14 +13655,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -15428,8 +13752,9 @@
           "subdoel": "woningtekort",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Een wettelijk migratieplafond kan de huishoudensgroei en daarmee het tekort verlagen. Het plafond heeft geen aantal personen. Zonder dat aantal is de klasse niet te kiezen. Niet gelijkgesteld aan de kosten of de omvang van het hele migratiebeleid.",
+          "klasse": "klein",
+          "richting": "positief",
+          "toelichting": "Een wettelijk maximum op migratie, met scherpere selectie, beperkt de bevolkingsgroei en daarmee de huishoudens die een woning zoeken. Richting positief. Het plafond heeft geen aantal personen. Niet gelijkgesteld aan de omvang van het hele migratiebeleid. Klasse klein, omdat een grotere klasse een niet genoemd plafond zou invullen.",
           "bronnen": []
         },
         {
@@ -15494,14 +13819,6 @@
           "soort": "indicatief",
           "richting": "?",
           "toelichting": "Primos geeft een regionale band, maar geen doorvertaling van deze maatregel naar die band.",
-          "bronnen": []
-        },
-        {
-          "subdoel": "maatschappelijke-kosten",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "richting": "?",
-          "toelichting": "Geen raming en geen volume waarmee een eenheidsprijs te vermenigvuldigen is. De CBS-huishoudensstand is in deze run niet opnieuw opgehaald. Daarom geen euro per huishouden.",
           "bronnen": []
         }
       ],
@@ -15594,7 +13911,7 @@
   "kennislacunes": [
     {
       "id": "KL-SCR2-001",
-      "omschrijving": "Het CPB (januari 2025) geeft geen aantal extra woningen bij bouwsubsidies. Het effect heet beperkt door een lage aanbodelasticiteit. Die maatregelen zijn indicatief klein of, bij een tegenstrijdig pakket, een vraagteken.",
+      "omschrijving": "Het CPB (januari 2025) geeft geen aantal extra woningen bij bouwsubsidies. Het effect heet beperkt door een lage aanbodelasticiteit. Waar het mechanisme meer woningen is, staat klasse klein in plaats van een vraagteken. S17 is afgeleid uit 30 miljard euro en een stichtingskostenprognose, met additionaliteit als aanname. S53 is afgeleid uit circa 11.000 woningen in het sjabloon maal die additionaliteit.",
       "benodigdeData": "Een doorrekening met additionaliteit in woningen tot 2030 en 2035, met bandbreedte."
     },
     {
@@ -15609,13 +13926,30 @@
     },
     {
       "id": "KL-SCR2-004",
-      "omschrijving": "Migratieplafonds, recreatiewoningen, studentenhuisvesting en huisvesting door werkgevers hebben in de maatregel geen volume. Zonder volume geen klasse.",
-      "benodigdeData": "Een plafond in personen of een aantal woningen dat de maatregel toevoegt of schrapt."
+      "omschrijving": "Migratie zonder personenplafond (S49, S59), recreatiewoningen (S08), studentenhuisvesting (S44) en huisvesting door werkgevers (S56) hebben in de maatregel geen volume. De richting volgt uit het mechanisme. De klasse is klein, omdat een grotere klasse een aantal zou verzinnen. De lacune is het ontbrekende volume, niet de richting. Bij S03 staan verkoop en sloop samen (40.000 in de NPA-periode, Staat van de corporatiesector 2026). Zonder die splitsing is de klasse klein en niet het hele verdwijnvolume.",
+      "benodigdeData": "Een plafond in personen of een aantal woningen dat de maatregel toevoegt, en een splitsing van verkoop en sloop van corporatiewoningen."
     },
     {
       "id": "KL-SCR2-005",
-      "omschrijving": "CBS 71486NED gaf bij het ophalen HTTP 500. Het aantal huishoudens 8.474.674 komt uit het kader en is op de kostenrij als aanname gezet.",
-      "benodigdeData": "Opnieuw lezen van 71486NED, 2026, Nederland, totaal particuliere huishoudens."
+      "omschrijving": "De effecten op maatschappelijke-kosten zijn uit deze run gehaald. Het rekenmodel vult dat subdoel uit het kostenveld van de maatregelen. Het aantal huishoudens is in deze scoring niet meer gebruikt. CBS 71486NED is niet opnieuw gelezen.",
+      "benodigdeData": "Geen nieuw getal voor deze scoring. Het rekenmodel leest de kosten uit het dossier."
+    },
+    {
+      "id": "KL-SCR2-006",
+      "omschrijving": "S17 noemt in het sjabloon 30 miljard euro voor honderdduizenden woningen. De geopende Aedes-pagina van 17 juni 2020 geeft een ABF-prognose: stichtingskosten van 223.000 euro in 2024. 30 miljard gedeeld daardoor is ongeveer 135.000 woningen. Dat is niet enkele honderdduizenden. De prognose is van 2020, niet een meting van 2026. Additionaliteit 0,2 en de fractie die in 2030 en 2035 al staat zijn aannames. De band loopt daarom van 0 tot een hogere additionaliteit.",
+      "benodigdeData": "Een actuele stichtingskostenmeting of een doorrekening van dit fonds in extra woningen tot 2030 en 2035, met additionaliteit.",
+      "bronnen": [
+        {
+          "id": "SCR-2-007",
+          "citaat": "De komende vijf jaar stijgen de stichtingskosten voor een corporatiewoning van 163.000 euro in 2019 naar 223.000 euro in 2024.",
+          "vindplaats": "Aedes, Nieuwbouw sociale huur moeilijker door hogere bouwkosten, 17 juni 2020, weergave van een ABF-analyse van de dPi"
+        },
+        {
+          "id": "SCR-2-001",
+          "citaat": "De WBI zorgde mogelijk wel voor een versnelling van de woningbouw, maar het is onduidelijk of er uiteindelijk meer woningen gebouwd zijn",
+          "vindplaats": "CPB, De effecten van subsidies op de woningbouw, januari 2025, inleiding, weergave Algemene Rekenkamer 2022"
+        }
+      ]
     }
   ]
 }

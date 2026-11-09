@@ -1,17 +1,17 @@
 # Inventaris Wonen: dakloosheid en toegang tot sociale huur
 
-Status in `inventaris.json`: goedgekeurd. Peildatum: 31 oktober 2026. Onderzoeker: pc-onderzoeker (modus inventaris, herstel na dossiertoets ronde 1, 2 november 2026). Horizonboeking v1.10: kosten en budgettair zijn het gemiddelde van 2030 en 2035. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-1601 tot en met WON-1634, plus WON-1005). Samenvoegen met `../bronnen.json` blijft bij de hoofdagent.
+Status in `inventaris.json`: concept. Methodiekversie: 1.12. Peildatum: 31 oktober 2026. Onderzoeker: pc-onderzoeker (modus inventaris, herziening onder methodiek 1.12, 9 november 2026, na de goedgekeurde inventaris van 2 november 2026). Horizonboeking: kosten en budgettair zijn het gemiddelde van 2030 en 2035. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-1601 tot en met WON-1634, WON-1005, en WON-V112-DAK-001 en hoger). Samenvoegen met `../bronnen.json` blijft bij de hoofdagent.
 
 Afbakening: dakloosheid, maatschappelijke opvang, beschermd wonen, vroegsignalering, huisuitzetting, urgentie en de wachtlijst of voorrang bij sociale huur, inclusief de huisvestingstaakstelling voor vergunninghouders. Huurprijs, huurtoeslag, WWS, inkomensgrens en vermogenstoets staan in `../betaalbaarheid-huur/`. Bouwvolume, de 30-procentmix, flextransformatie en de uitvoering van de Wet versterking regie volkshuisvesting staan in `../woningbouw-aanbod/`. Verkoopregels van corporaties ook. Dit bestand herhaalt die instrumenten niet en noemt de overlap met hun ID.
 
-Kosten volgens methodiek 4.4. Elk van de 36 maatregelen heeft twee velden, in miljoen euro per jaar (positief = kost geld):
+Kosten volgens methodiek 4.4 en 1.12. Elk van de 40 maatregelen heeft twee velden, in miljoen euro per jaar (positief = kost geld):
 
 - `budgettair`: effect op de publieke begroting, inclusief uitvoering door gemeenten en extra uitgaven aan toeslagen en uitkeringen. Die overdrachten tellen hier wel mee. Een woning die van de ene zoeker naar de andere gaat, en huurderving, zijn geen begrotingspost.
 - `kosten`: maatschappelijke kosten. Uitgaven aan opvang, begeleiding en uitvoering, min alleen besparingen die een bron noemt. Toeslagen en uitkeringen tellen hier niet. Een herverdeling van de bestaande voorraad is geen kostenpost.
 
-`kosten.kostenStatus`: `bron` (6), `geschat` (19), `onbekend` (11). Een schatting is pas gezet nadat begroting, kamerstuk, programma of Keuzes in Kaart geen bruikbaar totaal gaf. De band is ruim: laag hoogstens de helft, hoog minstens het dubbele. Waar de hoofdsom een onbekend aantal woningen of plaatsen is, is het totaal `onbekend` en niet een kleine administratiepost. Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`.
+`kosten.kostenStatus`: `bron` of `geschat`. `onbekend` is onder 1.12 niet toegestaan. Een schatting is gezet nadat begroting, kamerstuk, programma of Keuzes in Kaart geen bruikbaar totaal gaf. Bij een bekend volume en een geschatte prijs is de band hoogstens de helft tot minstens het dubbele. Bij een geschat volume is de band hoogstens een kwart tot minstens vier keer. Elke aanname staat in de toelichting. Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`.
 
-`kosten` en `budgettair` zijn het gemiddelde jaarbedrag van 2030 en 2035 (H11.53). De band is onzekerheid, geen kaspad. Een regeling die voor 2030 afloopt, staat op de horizon op 0, tenzij de voortzetting in dezelfde maatregel zit. Een vlakke meerjarenraming tot en met 2031 zonder afloop (opvang, actieplan, beschermd wonen) blijft op dat niveau in 2035. Een KiK-fiche met één bedrag en zonder afwijkend jaar na 2030 (Volt_287) houdt dat bedrag in beide horizonjaren. Een structureel begrotingsbedrag (vroegsignalering, 20 miljoen) ook. Geschatte uitvoeringsbedragen zijn structurele jaarbedragen; hun band was al de onzekerheid. Bij `onbekend` blijft het veld leeg: een nul zou betekenen dat de maatregel aantoonbaar niets kost.
+`kosten` en `budgettair` zijn het gemiddelde jaarbedrag van 2030 en 2035 (H11.53). De band is onzekerheid, geen kaspad. Een regeling die voor 2030 afloopt, staat op de horizon op 0, tenzij de voortzetting in dezelfde maatregel zit. Een vlakke meerjarenraming tot en met 2031 zonder afloop (opvang, actieplan, beschermd wonen) blijft op dat niveau in 2035. Een KiK-fiche met één bedrag en zonder afwijkend jaar na 2030 (Volt_287) houdt dat bedrag in beide horizonjaren. Een structureel begrotingsbedrag (vroegsignalering, 20 miljoen) ook. Geschatte uitvoeringsbedragen zijn structurele jaarbedragen; hun band is de onzekerheid. Een uurprijs in de schattingen van 9 november 2026 is 50 euro: 80.000 euro per fte-jaar gedeeld door 1.600 uur. Dat is een aanname, geen citaat.
 
 Dekking (H11.52c): geen maatregel heeft `dekking.vereist`. Geen eigen dekking in deze inventaris is de opbrengst of het instrument van een andere maatregel in hetzelfde bestand. Maatregelen zonder eigen dekking gebruiken de twee standaarddekkingen. Die zijn geen instrument uit de inventaris. De gemeentefonds- en SZW-regels zijn de maatregel zelf, niet een tweede instrument. Financiering die Valente noemt uit Wmo, Wlz of Wfz is niet als eigen dekking van `m-skaev-ja21` overgenomen.
 
@@ -31,64 +31,68 @@ De gemeentefondsregel Wet versterking regie volkshuisvesting is 65.922 in 2026 e
 
 **Kamerbrief 17 december 2025 (WON-1602, Kamerstuk 29325, nr. 193).** Het kabinet houdt de lijn van het Nationaal Actieplan: omslag van opvang naar passende huisvesting met begeleiding, en preventie. Een algeheel verbod op huisuitzettingen acht het kabinet niet wenselijk. De middelen voor opvang van niet-rechthebbende dakloze EU-burgers zijn uitgebreid van 7 naar 13 miljoen euro voor 2026 tot en met 2028 (`m-eu-opvang-13`). De brief noemt geen bedrag na 2028 en de voortzetting zit niet in deze maatregel. Horizonbedrag: (0 + 0) / 2 = 0. Het oude veld van 13 was het jaar voor de horizon.
 
-**Wlz-pilots (WON-1626, Kamerstuk 29325, nr. 194, 12 oktober 2026).** Tien regio's werken aan passende woonzorg voor dakloze mensen met een Wlz-indicatie. De opbrengst is een set landelijke toolkits. Geen euro en geen landelijk aantal plaatsen. Dit is `m-wlz-pilots`, niet een tweede boeking van `m-bw-integratie`.
+**Wlz-pilots (WON-1626, Kamerstuk 29325, nr. 194, 12 oktober 2026).** Tien regio's werken aan passende woonzorg voor dakloze mensen met een Wlz-indicatie. De opbrengst is een set landelijke toolkits. Het hoofddoel is Wlz-zorg. `m-wlz-pilots` heeft daarom `doelBuitenSubthema` thema zorg (H11.54) en blijft in de scoring bevroren op het huidige beleid. Het geboekte bedrag is alleen coördinatie: 10 regio's maal 2 fte plus 5 fte landelijk, 25 maal 80.000 euro, 2 miljoen euro per jaar, band 1 tot 4. De Wlz-zorgbegroting staat niet in dit veld en niet nog eens naast `m-bw-integratie`.
 
 **Wet en taakstelling.** De Wet versterking regie is grotendeels op 1 juli 2026 in werking getreden (WON-1603). Elke gemeenteraad moet een urgentieregeling vaststellen. Dat tijdstip wordt naar verwachting 1 januari 2028. Het amendement voegt gezinnen met minderjarige kinderen zonder vaste verblijfplaats toe (WON-1605, `m-urgentie-wet`). De extra toets van die categorie is geschat. De 74 miljoen van `m-wet-regie` niet nog eens.
 
 De huisvestingstaakstelling op grond van artikel 29 Huisvestingswet 2014 is voor 1 januari 2027 tot en met 30 juni 2027 12.250 personen. De taakstelling 2026-II blijft 16.300 (WON-1604, `m-taakstelling`). De kosten zijn uitvoering min opvangbesparing: netto -396 miljoen euro per jaar, band -804 tot -186. De besparing is 12.105 wachtende statushouders (1 januari 2025, WON-1633) maal 33.400 euro reguliere opvang per bewoner per jaar in 2025 (WON-1632), afgerond 404 miljoen. De uitvoering van 8 miljoen blijft daarin.
 
-**Coalitieakkoord 30 januari 2026 (WON-1606).** Voorrang voor statushouders bij sociale huur knelt. Zolang er geen alternatief is, bepalen gemeenten de voorrang. Zodra dat alternatief er is, is voorrang niet langer wettelijk mogelijk (`m-voorrang-tot-flex`). De geprijsde flexregeling staat in woningbouw-aanbod als `m-flex-transformatie` en wordt hier niet opnieuw geboekt. Een aantal flexwoningen boven die regeling staat niet in het akkoord.
+**Coalitieakkoord 30 januari 2026 (WON-1606).** Voorrang voor statushouders bij sociale huur knelt. Zolang er geen alternatief is, bepalen gemeenten de voorrang. Zodra dat alternatief er is, is voorrang niet langer wettelijk mogelijk (`m-voorrang-tot-flex`). De geprijsde flexregeling staat in woningbouw-aanbod als `m-flex-transformatie` en wordt hier niet opnieuw geboekt. Het bedrag hier is een scenario voor sociaal beheer op 12.000 extra woningen: 6.000 euro per woning, eenmalig, gedeeld door 10 jaar, afgerond 7 miljoen euro per jaar, band 1,7 tot 28.
 
 ## 2. Kandidaatmaatregelen
 
-36 maatregelen, waarvan 9 huidig beleid. Herkomst: kabinet, vijftien verkiezingsprogramma's van partijen met zetels (DNPP), Keuzes in Kaart en Finland (Housing First, Varke). D66 steunt het bestaande actieplan en heeft geen apart instrument.
+40 maatregelen, waarvan 9 huidig beleid. Herkomst: kabinet, vijftien verkiezingsprogramma's van partijen met zetels (DNPP), Keuzes in Kaart, Finland, en onder 1.12 twee Europese instrumenten plus twee aanbevelingen uit evaluatie en advies. D66 steunt het bestaande actieplan en heeft geen apart instrument.
 
 | ID | Maatregel | Herkomst | Huidig | Kwadrant | Budgettair mln/jaar | Kosten mln/jaar |
 |---|---|---|---|---|---|---|
 | `m-dumo-opvang` | Decentralisatie-uitkering maatschappelijke opvang | Kabinet | ja | overheid / behoudend | 385 | 385, bron |
 | `m-nad-55` | Nationaal Actieplan Dakloosheid | Kabinet | ja | overheid / vernieuwend | 55 | 55, bron |
 | `m-bw-integratie` | Integratie-uitkering beschermd wonen | Kabinet | ja | overheid / behoudend | 2010 | 2010, bron |
-| `m-wlz-pilots` | Pilots Wlz-woonzorg dakloze mensen | Kabinet | ja | overheid / vernieuwend | onbekend | onbekend |
+| `m-wlz-pilots` | Pilots Wlz-woonzorg dakloze mensen | Kabinet | ja | overheid / vernieuwend | 2 (1 tot 4) | 2 (1 tot 4), geschat, doel buiten subthema zorg |
 | `m-eu-opvang-13` | Opvang niet-rechthebbende dakloze EU-burgers | Kabinet | ja | overheid / behoudend | 0 (2026-2028 was 13) | 0, bron |
 | `m-urgentie-wet` | Verplichte urgentieregeling, inclusief dakloze gezinnen | Kabinet | ja | overheid / vernieuwend | 6 (3 tot 12) | 6 (3 tot 12), geschat |
 | `m-taakstelling` | Huisvestingstaakstelling vergunninghouders | Kabinet | ja | overheid / behoudend | -396 (-804 tot -186) | -396 (-804 tot -186), geschat |
-| `m-voorrang-tot-flex` | Voorrang tot er flexhuisvesting is | Kabinet | ja | midden / vernieuwend | onbekend | onbekend |
+| `m-voorrang-tot-flex` | Voorrang tot er flexhuisvesting is | Kabinet | ja | midden / vernieuwend | 7 (1,7 tot 28) | 7 (1,7 tot 28), geschat |
 | `m-vroegsignalering` | Vroegsignalering vaste lasten, impuls 20 miljoen | Kabinet | ja | overheid / behoudend | 20 | 20, bron |
 | `m-voorrang-daklozen-sp` | Voorrang alle dakloze mensen op sociale huur | SP | nee | overheid / vernieuwend | 8 (4 tot 16) | 8 (4 tot 16), geschat |
 | `m-uitzetting-crimineel-gl` | Uitzetting alleen nog bij criminele activiteiten | GroenLinks-PvdA | nee | overheid / vernieuwend | 10 (5 tot 20) | 10 (5 tot 20), geschat |
 | `m-uitzetting-financieel-pvdd` | Verbod op uitzetting om financiële redenen | PvdD | nee | overheid / vernieuwend | 10 (5 tot 20) | 10 (5 tot 20), geschat |
 | `m-uitzetting-alternatief-sp` | Verbod op huisuitzetting zonder alternatief | SP | nee | overheid / vernieuwend | 0 | 0, geschat, extra deel |
 | `m-urgentie-pvdd` | Standaard urgentieverklaring | PvdD | nee | overheid / vernieuwend | 6 (3 tot 12) | 6 (3 tot 12), geschat |
-| `m-zelfredzaamheid-pvdd` | Zelfredzaamheidscriterium afschaffen | PvdD | nee | overheid / vernieuwend | onbekend | onbekend |
-| `m-slaapplekken-pvdd` | Gratis slaapplaatsen in elke gemeente | PvdD | nee | overheid / behoudend | onbekend | onbekend |
+| `m-zelfredzaamheid-pvdd` | Zelfredzaamheidscriterium afschaffen | PvdD | nee | overheid / vernieuwend | 68 (17 tot 272) | 68 (17 tot 272), geschat |
+| `m-slaapplekken-pvdd` | Gratis slaapplaatsen in elke gemeente | PvdD | nee | overheid / behoudend | 27 (6,7 tot 108) | 27 (6,7 tot 108), geschat |
 | `m-slaapzalen-cu` | Einde aan slaapzalen | ChristenUnie | nee | overheid / vernieuwend | 40 (20 tot 80) | 40 (20 tot 80), geschat |
 | `m-uitzetting-cu` | Uitzetting bij betalingsachterstand voorkomen | ChristenUnie | nee | overheid / vernieuwend | 0 | 0, geschat, extra deel |
 | `m-40-sociaal-gl` | Minstens 40 procent sociaal per project | GroenLinks-PvdA | nee | overheid / midden | 5 (2 tot 10) | 5 (2 tot 10), geschat |
-| `m-pilots-gemeente-gl` | Pilots grotere gemeentelijke rol | GroenLinks-PvdA | nee | overheid / vernieuwend | onbekend | onbekend |
+| `m-pilots-gemeente-gl` | Pilots grotere gemeentelijke rol | GroenLinks-PvdA | nee | overheid / vernieuwend | 3,2 (0,8 tot 12,8) | 3,2 (0,8 tot 12,8), geschat |
 | `m-voorrang-terug-gl` | Aanscherpingen voorrang statushouders terug | GroenLinks-PvdA | nee | overheid / behoudend | 4 (2 tot 8) | 4 (2 tot 8), geschat |
-| `m-taak-af-vvd` | Taakstelling af, verbod voorrang, sobere flex | VVD | nee | markt / vernieuwend | onbekend | onbekend |
+| `m-taak-af-vvd` | Taakstelling af, verbod voorrang, sobere flex | VVD | nee | markt / vernieuwend | 24 (6 tot 96) | 24 (6 tot 96), geschat |
 | `m-taak-af-pvv` | Taakstelling af, zonder flexbouw | PVV | nee | markt / behoudend | 0 | 0, zelfde als schrappen van de taakstelling |
 | `m-voorrang-pvv` | Geen voorrang, ook niet met urgentie | PVV | nee | markt / vernieuwend | 4 (2 tot 8) | 4 (2 tot 8), geschat |
 | `m-wachtlijst-bbb` | Iedereen achteraan, ook statushouders | BBB | nee | markt / behoudend | 4 (2 tot 8) | 4 (2 tot 8), geschat |
 | `m-voorrang-fvd` | Geen voorrang, Nederlanders gaan voor | FvD | nee | overheid / vernieuwend | 4 (2 tot 8) | 4 (2 tot 8), geschat |
-| `m-skaev-ja21` | Extra Skaeve Huse | JA21 | nee | midden / vernieuwend | onbekend | onbekend |
-| `m-tijdelijk-volt` | Begeleiding bij tijdelijke huisvesting, zonder bouwpost | Volt | nee | midden / vernieuwend | onbekend | onbekend |
+| `m-skaev-ja21` | Extra Skaeve Huse | JA21 | nee | midden / vernieuwend | 15 (3,7 tot 60) | 15 (3,7 tot 60), geschat |
+| `m-tijdelijk-volt` | Begeleiding bij tijdelijke huisvesting, zonder bouwpost | Volt | nee | midden / vernieuwend | 28 (7 tot 112) | 28 (7 tot 112), geschat |
 | `m-rha-volt` | Regeling huisvesting aandachtsgroepen, plus 0,2 miljard | Volt, KiK | nee | overheid / vernieuwend | 200 | 200, bron |
-| `m-briefadres-volt` | Briefadres en loketten | Volt | nee | overheid / vernieuwend | onbekend (uitvoeringsdeel 8, band 4 tot 16) | 8 (4 tot 16), geschat |
+| `m-briefadres-volt` | Briefadres en loketten | Volt | nee | overheid / vernieuwend | 25 (6 tot 100) | 8 (4 tot 16), geschat |
 | `m-urgentie-volt` | Bredere urgentie, inclusief statushouders | Volt | nee | overheid / vernieuwend | 6 (3 tot 12) | 6 (3 tot 12), geschat |
 | `m-terugkeer-cda` | Vrijwillige terugkeer werkloze arbeidsmigranten | CDA | nee | overheid / behoudend | 8 (4 tot 16) | 8 (4 tot 16), geschat |
-| `m-nad-aanscherpen-sgp` | Actieplan aanscherpen, zonder invulling | SGP | nee | overheid / behoudend | onbekend | onbekend |
-| `m-tehuizen-50plus` | Brede tehuizen, onder meer voor daklozen | 50PLUS | nee | overheid / behoudend | onbekend | onbekend |
+| `m-nad-aanscherpen-sgp` | Actieplan aanscherpen, zonder invulling | SGP | nee | overheid / behoudend | 14 (3,5 tot 56) | 14 (3,5 tot 56), geschat |
+| `m-tehuizen-50plus` | Brede tehuizen, onder meer voor daklozen | 50PLUS | nee | overheid / behoudend | 14 (3,5 tot 56) | 14 (3,5 tot 56), geschat, doel buiten subthema zorg |
 | `m-fi-huurcontract` | Tijdelijke opvang naar huurcontract, Finland | Finland | nee | overheid / vernieuwend | 30 (15 tot 60) | 30 (15 tot 60), geschat |
-| `m-recht-huisvesting-denk` | Huisvesting als fundamenteel recht | DENK | nee | overheid / vernieuwend | onbekend | onbekend |
+| `m-recht-huisvesting-denk` | Huisvesting als fundamenteel recht | DENK | nee | overheid / vernieuwend | 7 (1,7 tot 28) | 7 (1,7 tot 28), geschat |
+| `m-fr-chez-soi` | Verspreide huurwoningen met begeleidend team | Frankrijk | nee | overheid / vernieuwend | 28 (7 tot 112) | 28 (7 tot 112), geschat |
+| `m-no-ambulant` | Gemeentewoning met ambulante begeleiding | Noorwegen | nee | midden / vernieuwend | 42 (10 tot 168) | 42 (10 tot 168), geschat |
+| `m-uitstroom-garantie` | Geen uitstroom zonder woning en begeleiding | RVS | nee | overheid / behoudend | 21 (5 tot 84) | 21 (5 tot 84), geschat |
+| `m-delen-hospita` | Hospita, onder de pannen en kamers met aandacht | Evaluatie NAD | nee | markt / behoudend | 12 (3 tot 48) | 10 (2,5 tot 40), geschat |
 
 ### Kwadranten
 
-- Markt en behoudend: `m-wachtlijst-bbb`, `m-taak-af-pvv` (2).
+- Markt en behoudend: `m-wachtlijst-bbb`, `m-taak-af-pvv`, `m-delen-hospita` (3).
 - Markt en vernieuwend: `m-taak-af-vvd`, `m-voorrang-pvv` (2).
-- Overheid en behoudend: opvang, beschermd wonen, EU-opvang, taakstelling, vroegsignalering, voorrang terug, terugkeer, SGP, tehuizen, slaapplekken (10).
-- Overheid en vernieuwend: actieplan, Wlz-pilots, urgentie- en uitzettingsvarianten, pilots, FvD, RHA, briefadres, Finland, DENK, zelfredzaamheid (18).
-- Midden en vernieuwend: coalitiepad flex, Skaeve Huse, begeleiding tijdelijke huisvesting Volt (3).
+- Overheid en behoudend: opvang, beschermd wonen, EU-opvang, taakstelling, vroegsignalering, voorrang terug, terugkeer, SGP, tehuizen, slaapplekken, uitstroomgarantie (11).
+- Overheid en vernieuwend: actieplan, Wlz-pilots, urgentie- en uitzettingsvarianten, pilots, FvD, RHA, briefadres, Finland, DENK, zelfredzaamheid, Franse verspreide huur (19).
+- Midden en vernieuwend: coalitiepad flex, Skaeve Huse, begeleiding tijdelijke huisvesting Volt, Noorse ambulante gemeentewoning (4).
 - Overheid en midden: 40 procent sociaal (1).
 
 De vier hoeken markt/behoudend, markt/vernieuwend, overheid/behoudend en overheid/vernieuwend zijn gevuld.
@@ -104,17 +108,17 @@ De vier hoeken markt/behoudend, markt/vernieuwend, overheid/behoudend en overhei
 
 Uitzetting is vier varianten: alleen nog bij criminele activiteiten (GL-PvdA), verbod om financiële redenen (PvdD), verbod zonder alternatief (SP), voorkomen bij betalingsachterstand (CU). De gedeelde uitvoering van de drie laatste, 10 miljoen euro per jaar, band 5 tot 20, staat eenmaal bij de PvdD-variant. CU en SP hebben extra deel 0. De GL-variant houdt een eigen 10 miljoen, omdat `p-uitzetting` alleen die variant bevat.
 
-De PVV schrapt de taakstelling zonder iets erbij. Dat is `zelfdeAlsSchrappen` naar `m-taakstelling` (H11.52d). Het bedrag op die rij is 0. De VVD koppelt afschaffing aan sobere flexwoningen en blijft een aparte maatregel (`m-taak-af-vvd`), met onbekende flexkosten.
+De PVV schrapt de taakstelling zonder iets erbij. Dat is `zelfdeAlsSchrappen` naar `m-taakstelling` (H11.52d). Het bedrag op die rij is 0. De VVD koppelt afschaffing aan sobere flexwoningen en blijft een aparte maatregel (`m-taak-af-vvd`). Het bedrag is de publieke bijdrage voor een extra voorraad, analoog aan de SFT, 24 miljoen euro per jaar, band 6 tot 96. Het verlies van de opvangbesparing zit in het schrappen van `m-taakstelling`, niet in deze rij. De al geboekte stimuleringsregeling blijft bij `m-flex-transformatie`.
 
 ## 3. Pakketten
 
-Tien pakketten. Een maatregel met onbekende maatschappelijke kosten blijft in elk pakket in de aan-uitstand van het huidige beleid (H11.46). Het model zet hem er niet bij en haalt hem er niet af. Dat is geen algemene regel dat de maatregel geen effect op een pakketscore heeft. De concrete effectafbakening hoort bij het sjabloon en de scoring. Conflicten zitten niet in hetzelfde pakket.
+Veertien pakketten, waarvan vier expertpakketten (`p-expert-1` tot en met `p-expert-4`). Onder 1.12 heeft geen maatregel nog onbekende maatschappelijke kosten. Een maatregel met `doelBuitenSubthema` blijft in de scoring bevroren op het huidige beleid (H11.54): `m-bw-integratie`, `m-wlz-pilots` en `m-tehuizen-50plus`. Conflicten zitten niet in hetzelfde pakket. De namen van de expertbronnen staan alleen in de toelichting van het pakket, niet in het latere sjabloon.
 
 | ID | Inhoud |
 |---|---|
 | `p-huidig` | De negen maatregelen met `onderdeelHuidigBeleid`, inclusief `m-wlz-pilots`. Gelijk aan `huidigBeleid.maatregelIds`. |
 | `p-wonen-eerst` | Actieplan, voorrang alle dakloze mensen (SP), briefadres (Volt), vroegsignalering. De Volt-bouwpost blijft bij `m-volt-tijdelijk`. |
-| `p-opvang` | Opvang, beschermd wonen, EU-post, Skaeve Huse, gratis slaapplaatsen. De twee laatste hebben onbekende kosten en blijven daardoor in de huidige stand. |
+| `p-opvang` | Opvang, beschermd wonen, EU-post, Skaeve Huse, gratis slaapplaatsen. Skaeve Huse en de slaapplaatsen hebben een geschat bedrag en kunnen aan staan. Beschermd wonen blijft bevroren vanwege een doel buiten dit subthema. |
 | `p-wachtrij-bbb` | Gelijke wachtrij, taakstelling blijft, vroegsignalering. |
 | `p-taak-af-vvd` | Taakstelling en voorrang weg, plus vroegsignalering. De lopende taakstelling zit er niet bij. `m-taak-af-pvv` zit er niet bij. |
 | `p-voorrang-pvv` | Geen voorrang, ook niet bij urgentie, plus vroegsignalering. |
@@ -122,8 +126,12 @@ Tien pakketten. Een maatregel met onbekende maatschappelijke kosten blijft in el
 | `p-uitzetting` | Alleen de GL-variant, plus vroegsignalering en de wettelijke urgentie. Niet de PvdD-variant en niet `m-uitzetting-alternatief-sp`. |
 | `p-finland` | Finse overgang naar huurcontracten, actieplan, briefadres. Niet samen met de slaapzaalombouw. |
 | `p-cu-slaapzalen` | Slaapzalen afbouwen bovenop de bestaande opvang en het actieplan. De 40 miljoen is extra, de 385 miljoen blijft de basis. |
+| `p-expert-1` | Evaluatie Nationaal Actieplan Dakloosheid (Significant Public, 2025): actieplan, vroegsignalering, briefadres, wettelijke urgentie, Skaeve Huse, Finse huurcontracten, hospita en kamers met aandacht. |
+| `p-expert-2` | Advies Herstel begint met een huis (Raad voor Volksgezondheid en Samenleving, 2020): zelfredzaamheidscriterium, recht op huisvesting, vroegsignalering, uitstroomgarantie, voorrang dakloze mensen. |
+| `p-expert-3` | Housing First zoals Trimbos het evalueert (2025) en de MKBA Wonen eerst het prijst (2022): Finse huurcontracten, Franse verspreide huur, actieplan, briefadres. |
+| `p-expert-4` | Europese aanpakken: Finse huurcontracten, Noorse ambulante gemeentewoning, Franse verspreide huur. |
 
-Niet in een pakket, wel scorebaar: `m-rha-volt`, `m-uitzetting-alternatief-sp`, pilots gemeenten, SGP-aanscherping, tehuizen 50PLUS, recht op huisvesting (DENK), zelfredzaamheidscriterium, terugkeer CDA, FvD-voorrang, PvdD-urgentie en de overige uitzettingsvarianten. `m-taak-af-pvv` wordt niet apart doorgerekend: de herkomst hoort bij het schrappen van `m-taakstelling`. Uitzettingsvarianten niet stapelen op `p-uitzetting`. De gedeelde uitvoering staat bij de PvdD-variant. Bij de latere scoring: conflicten voor onderling vervangende urgentie- en uitzettingsvarianten, en een factor voor gedeeltelijke overlap, ook op gedeelde neveneffecten. De Finse overgang naar huurcontracten en het einde aan slaapzalen hebben een verwant doel en zijn niet automatisch volledig uitwisselbaar.
+Niet in een pakket, wel scorebaar: `m-rha-volt`, `m-uitzetting-alternatief-sp`, `m-pilots-gemeente-gl`, `m-nad-aanscherpen-sgp`, `m-tehuizen-50plus`, terugkeer CDA, FvD-voorrang, PvdD-urgentie en de overige uitzettingsvarianten. `m-tehuizen-50plus` zit niet in een expertpakket: het hoofddoel ligt buiten dit subthema. Het recht op huisvesting en het zelfredzaamheidscriterium zitten in `p-expert-2`. `m-taak-af-pvv` wordt niet apart doorgerekend: de herkomst hoort bij het schrappen van `m-taakstelling`. Uitzettingsvarianten niet stapelen op `p-uitzetting`. De gedeelde uitvoering staat bij de PvdD-variant. Bij de latere scoring: conflicten voor onderling vervangende urgentie- en uitzettingsvarianten, en een factor voor gedeeltelijke overlap, ook op gedeelde neveneffecten. De Finse overgang naar huurcontracten en het einde aan slaapzalen hebben een verwant doel en zijn niet automatisch volledig uitwisselbaar.
 
 ## 4. Steelman
 
@@ -153,16 +161,79 @@ Geopend in eerdere herstelronde: begroting SZW 2027 (WON-1623), gemeentefonds-HT
 Geopend voor de opvangbesparing: financiële verantwoording COA 2025 (WON-1631), publieksjaarverslag COA 2025 (WON-1632), kamerstuk 19637 nr. 3383 (WON-1633), Meerjaren Productie Prognose 2026 (WON-1634) en opnieuw Keuzes in Kaart (WON-1005, Volt_287).
 
 - Vroegsignalering. De eerdere schatting van 15 miljoen is vervangen door het bronbedrag van 20 miljoen. De 19,7 miljoen en de regel IBO Problematische schulden zijn dezelfde overboeking.
-- Wlz-pilots. Geen euro in de brief van 12 oktober 2026. Geen raming gezet, om de Wlz-zorg niet naast `m-bw-integratie` te boeken.
-- Skaeve Huse. Valente: 25.000 tot 35.000 euro voorzieningskosten per persoon per jaar. Locatiekosten niet inbegrepen. Geen aantal in het JA21-programma en geen KiK-fiche. Totaal onbekend. De genoemde besparing is niet afgetrokken.
-- Gratis slaapplaatsen, brede tehuizen, zelfredzaamheidscriterium. Valente noemt opvang in de orde van 65.000 tot 70.000 euro per persoon per jaar. De CBS-longread noemt bestaande Wmo-uitgaven van 1,6 miljard euro in 2025, grotendeels de sfeer van beschermd wonen na de verschuiving naar de Wlz. Geen volume voor de voorstellen. Die 1,6 miljard wordt niet naast `m-bw-integratie` of `m-dumo-opvang` geboekt. Totalen onbekend.
-- Flex. `m-flex-transformatie` in woningbouw-aanbod prijst de stimuleringsregeling (20.000 euro per woning, tekst cumulatief 179 miljoen). Coalitie en VVD noemen geen extra aantal. Die bouwmiddelen worden hier niet herhaald. Extra volume blijft onbekend.
-- Briefadres. Uitvoering 8 miljoen, band 4 tot 16, blijft de maatschappelijke kosten. CBS-tabel 1, 2024: 4.400 personen in het bijstandregister van dakloze mensen, 86 procent met een briefadres. Die tabel telt mensen die al in het bijstandsregister staan. Het Volt-programma geeft geen aantal voor wie nu geen uitkering krijgt omdat een adres ontbreekt. Het budgettaire totaal, uitvoering plus nieuwe overdrachten, is daarom onbekend (`kostenStatus` onbekend, `mlnPerJaar` null). De 8 miljoen blijft herkenbaar als uitvoeringsdeel.
+- Wlz-pilots. Geen euro in de brief van 12 oktober 2026. Onder 1.12 is de coördinatie geschat op 2 miljoen euro per jaar, band 1 tot 4. De Wlz-zorg staat er niet in. `doelBuitenSubthema` thema zorg.
+- Skaeve Huse. Valente: 25.000 tot 35.000 euro voorzieningskosten per persoon per jaar. Locatiekosten niet inbegrepen. Scenario 500 plaatsen maal 30.000 euro is 15 miljoen euro per jaar, band 3,7 tot 60. De genoemde besparing is niet afgetrokken.
+- Zelfredzaamheidscriterium. Scenario 1.000 extra plaatsen maal 67.500 euro is 68 miljoen euro per jaar, band 17 tot 272. De 67.500 euro is het midden van 65.000 tot 70.000.
+- Gratis slaapplekken. Scenario 5 plaatsen per gemeente, 342 gemeenten, 1 fte per 5 plaatsen. 27 miljoen euro per jaar, band 6,7 tot 108. De 24-uursband van 65.000 tot 70.000 euro is niet gebruikt.
+- Brede tehuizen. `doelBuitenSubthema` thema zorg. Alleen een dakloos deel: 200 plaatsen maal 67.500 euro, 14 miljoen euro per jaar, band 3,5 tot 56. De 1,6 miljard Wmo-uitgaven uit de CBS-longread blijven buiten dit veld.
+- Flex. `m-flex-transformatie` in woningbouw-aanbod blijft de bestaande stimuleringsregeling. `m-voorrang-tot-flex` boekt alleen sociaal beheer: 7 miljoen, band 1,7 tot 28. `m-taak-af-vvd` boekt een extra voorraad analoog aan 14.000 plus 6.000 euro per woning: 24 miljoen, band 6 tot 96.
+- Briefadres. Maatschappelijke kosten blijven 8 miljoen, band 4 tot 16. Budgettair: scenario 1.000 extra rechthebbenden maal 16.818 euro bijstand plus 8 miljoen uitvoering is 25 miljoen, band 6 tot 100. De mensen die al in het bijstandsregister staan, zijn geen nieuwe overdracht.
 - Huisvestingstaakstelling. Netto -396 miljoen euro per jaar, band -804 tot -186, geschat. Uitvoering 8 (band 4 tot 16) min 404 miljoen opvangbesparing. Volume: achterstand 12.105 personen op 1 januari 2025 (WON-1633). Eind 2025 bijna 19.000 statushouders in de COA-opvang, waarvan bijna twee derde langer dan 14 weken (WON-1631). Prijs: 33.400 euro per reguliere bewoner per jaar in 2025 (WON-1632). Aanname: die achterstand is een structureel plaatsjaar op de horizon 2030-2035. De MPP loopt tot en met 2030 (WON-1634) en noemt geen eindjaar. 2035 is gelijk verondersteld. Bijstand na uitstroom is in de kamerbrief genoemd en niet in euro's afgetrokken. `m-taak-af-pvv` is 0, omdat die rij hetzelfde is als het schrappen.
 - EU-post. 13 miljoen alleen in 2026-2028. Het veld is nu het horizonbedrag 0, niet meer 13. Geen verlenging gevonden. De band is 0 tot 0.
 - Wet regie. 59,172 miljoen is ongeveer 56 miljoen VRO plus 3 miljoen VWS, niet een afronding van 56,2. Geen tweede boeking.
-- SGP en DENK. Geen invulling en, voor zover zij niet of zonder deze fiche in Keuzes in Kaart staan, geen orde. Onbekend blijft.
+- SGP. Geen invulling in het programma. Scenario: een kwart extra bovenop de 55 miljoen, 14 miljoen euro per jaar, band 3,5 tot 56. De 55 miljoen blijft bij `m-nad-55`.
+- DENK. Geen procedure. Het bedrag is uitvoering, een kwart fte per gemeente, 7 miljoen euro per jaar, band 1,7 tot 28. De woning zelf is herverdeling. Geen `doelBuitenSubthema`: toegang tot een woning meet dit kader.
+- GroenLinks-PvdA-pilots. Scenario tien pilots van 4 fte, 3,2 miljoen euro per jaar, band 0,8 tot 12,8. Geen woningaankoop in het midden.
+- Volt-begeleiding. De bouw blijft bij `m-volt-tijdelijk`. Scenario 2.000 personen maal 14.100 euro uit de MKBA is 28 miljoen euro per jaar, band 7 tot 112.
 - Finland, pagina van het ministerie (ym.fi): in de eerste ronde niet leesbaar. De gebruikte bron blijft Varke.
 - Groep-Markuszower en Groep-Keijzer: geen programma geopend.
 
-Schattingen die een aanname zijn, geen bron: uitvoering van urgentie en wachtlijstwijzigingen (enkele miljoenen); de uitvoering van de taakstelling (8, band 4 tot 16) en de toerekening van de opvangachterstand als een structureel plaatsjaar (netto -396, band -804 tot -186); ombouw van slaapzalen (40, band 20 tot 80); Finse toepassing (30, band 15 tot 60); terugkeerondersteuning (8, band 4 tot 16); gedeelde uitvoering van de uitzettingsbeperking op de PvdD-variant (10, band 5 tot 20), extra deel van CU en SP 0; toets 40 procent (5, band 2 tot 10), ook budgettair omdat de toets publiek is. Briefadresloketten: 8 miljoen uitvoering, budgettair totaal onbekend. De PVV-afschaffing zonder bouw heeft geen eigen bedrag.
+Schattingen die een aanname zijn, geen bron: uitvoering van urgentie en wachtlijstwijzigingen (enkele miljoenen); de uitvoering van de taakstelling (8, band 4 tot 16) en de toerekening van de opvangachterstand als een structureel plaatsjaar (netto -396, band -804 tot -186); ombouw van slaapzalen (40, band 20 tot 80); Finse toepassing (30, band 15 tot 60); terugkeerondersteuning (8, band 4 tot 16); gedeelde uitvoering van de uitzettingsbeperking op de PvdD-variant (10, band 5 tot 20), extra deel van CU en SP 0; toets 40 procent (5, band 2 tot 10), ook budgettair omdat de toets publiek is. Briefadresloketten: 8 miljoen uitvoering. De PVV-afschaffing zonder bouw heeft geen eigen bedrag. De schattingen van 9 november 2026 staan in paragraaf 7.
+
+SearXNG (`https://search.lan/search`) gaf op 9 november 2026 geen bruikbare treffers (zoekmachines opgeschort of een captcha). De nieuwe bronnen zijn daarom rechtstreeks geopend.
+
+## 7. Schattingen onder methodiek 1.12
+
+Volumes die een programma niet noemt, zijn een benoemd scenario. De band is dan een kwart tot vier keer. Een bekend aantal (tien Wlz-regio's, 342 gemeenten als grondtal) met een geschatte prijs heeft een smallere band alleen bij de Wlz-coördinatie, omdat daar het aantal regio's in de bron staat en de fte de prijs is. Bij het recht en de slaapplekken is het aantal zaken of plaatsen per gemeente zelf het scenario, dus de brede band.
+
+| ID | Volume | Eenheidsprijs | Bedrag (band), mln/jaar |
+|---|---|---|---|
+| `m-wlz-pilots` | 10 regio's, 25 fte | 80.000 euro per fte-jaar | 2 (1 tot 4). Doel buiten subthema: Wlz-zorg. |
+| `m-voorrang-tot-flex` | scenario 12.000 woningen | 600 euro per jaar (6.000 euro beheer / 10 jaar) | 7 (1,7 tot 28). Geen bouwsubsidie. |
+| `m-pilots-gemeente-gl` | scenario 10 pilots, 4 fte | 80.000 euro per fte-jaar | 3,2 (0,8 tot 12,8). |
+| `m-taak-af-vvd` | scenario 12.000 woningen | 2.000 euro per jaar (20.000 euro / 10 jaar) | 24 (6 tot 96). Geen omkering van de -396. |
+| `m-skaev-ja21` | scenario 500 personen | 30.000 euro per jaar | 15 (3,7 tot 60). |
+| `m-tijdelijk-volt` | scenario 2.000 personen | 14.100 euro per jaar | 28 (7 tot 112). Geen bouwpost. |
+| `m-nad-aanscherpen-sgp` | scenario: kwart van 55 miljoen | de bestaande uitkering als grondslag | 14 (3,5 tot 56). |
+| `m-tehuizen-50plus` | scenario 200 dakloze plaatsen | 67.500 euro per jaar | 14 (3,5 tot 56). Doel buiten subthema: zorg. |
+| `m-recht-huisvesting-denk` | 342 gemeenten, scenario 0,25 fte | 80.000 euro per fte-jaar | 7 (1,7 tot 28). |
+| `m-zelfredzaamheid-pvdd` | scenario 1.000 extra plaatsen | 67.500 euro per jaar | 68 (17 tot 272). |
+| `m-slaapplekken-pvdd` | scenario 1.710 plaatsen | 16.000 euro per plaats | 27 (6,7 tot 108). |
+| `m-briefadres-volt` | scenario 1.000 extra uitkeringen | 16.818 euro plus 8 miljoen uitvoering | budgettair 25 (6 tot 100). Kosten blijven 8 (4 tot 16). |
+
+`m-recht-huisvesting-denk`, `m-zelfredzaamheid-pvdd`, `m-skaev-ja21`, `m-slaapplekken-pvdd`, `m-pilots-gemeente-gl`, `m-nad-aanscherpen-sgp`, `m-voorrang-tot-flex`, `m-taak-af-vvd` en `m-tijdelijk-volt` hebben geen `doelBuitenSubthema`. Hun hoofddoel is dakloosheid of de toegang tot een woning, en dat meet dit kader.
+
+## 8. Nieuwe maatregelen, expertpakketten en afbouw
+
+Nieuwe maatregelen, hoogstens tien, hier vier. Stroming is de plek in het kwadrant, geen partijlabel in het latere sjabloon.
+
+- `m-fr-chez-soi`. Verspreide particuliere huur met een begeleidend team voor dakloze mensen met een ernstige psychische aandoening. Bron: Santé publique France, Un chez-soi d'abord (WON-V112-DAK-011). Stroming: overheid en vernieuwend. 2.000 maal 14.100 euro is 28 miljoen, band 7 tot 112.
+- `m-no-ambulant`. Gemeentewoning met ambulante begeleiding. Bron: NIBR voor Husbanken (WON-V112-DAK-010 en WON-V112-DAK-009). Stroming: midden en vernieuwend. 3.000 maal 14.100 euro is 42 miljoen, band 10 tot 168. Geen startlening: die hoort bij de koopmarkt.
+- `m-uitstroom-garantie`. Geen uitstroom uit een instelling zonder woning en begeleiding. Bron: Raad voor Volksgezondheid en Samenleving (WON-V112-DAK-008). Stroming: overheid en behoudend. Scenario 1.500 maal 14.100 euro is 21 miljoen, band 5 tot 84. Extra opnamedagen zijn niet geboekt.
+- `m-delen-hospita`. Hospita, Onder de Pannen en Kamers met Aandacht. Bron: evaluatie van Significant Public (WON-V112-DAK-006). Stroming: markt en behoudend. 2.000 kamers maal 5.200 euro begeleiding is 10 miljoen maatschappelijke kosten, band 2,5 tot 40. Budgettair 12 miljoen, band 3 tot 48, inclusief een aangenomen vergoeding van 1.000 euro per kamer.
+
+Een tweede Fins instrument is niet toegevoegd. De omzetting naar huurcontracten staat al als `m-fi-huurcontract`. Het SCP-rapport over solidariteit en wonen (2024) stelt geen pakket maatregelen tegen dakloosheid voor en is daarom geen expertpakket.
+
+Afbouw (H11.55), standaard 10 jaar, alleen een reden:
+
+- `m-dumo-opvang`. Opvangaanbieders hebben gebouwen, personeel en meerjarige contracten op de structurele uitkering gebaseerd.
+- `m-nad-55`. Centrumgemeenten en aanbieders voeren preventie en Wonen Eerst met deze uitkering uit.
+- `m-bw-integratie`. Aanbieders hebben vastgoed, personeel en lopende plaatsingen. De markering `doelBuitenSubthema` blijft ernaast staan.
+
+Geen afbouw bij `m-eu-opvang-13` (de post loopt tot 2028, de horizon is 0), `m-taakstelling` (per toewijzing), `m-urgentie-wet` en `m-voorrang-tot-flex` (regels, geen geldregeling waarop een meerjarige verplichting rust), `m-wlz-pilots` (pilots en toolkits) en `m-vroegsignalering`. De bestuurlijke afspraken voor de impuls vervallen op 31 december 2029. Dat is korter dan een afbouw van 10 jaar. De wettelijke vroegsignalering bestond al voor de impuls.
+
+## 9. Ramingen van expertpakketten
+
+Deze bedragen zijn ijkpunten. Zij zijn niet de som van de maatregelen en niet de berekening van het rekenmodel.
+
+Significant Public, evaluatie van het Nationaal Actieplan Dakloosheid (WON-V112-DAK-006): "Jaarlijks is er € 65 miljoen beschikbaar voor het NAD." Dat is het bestaande budget, waarvan 55 miljoen bij `m-nad-55` staat. De aanbevelingen hebben geen aparte pakketsom.
+
+MKBA Wonen eerst (WON-V112-DAK-003): "1 euro investering binnen deze periode in de orde van 2,5 euro aan (im)materiële baten zou kunnen opleveren." Dat is een batenratio. De baten zijn niet van de kosten afgetrokken. Dezelfde MKBA: "een kostenpost van ongeveer 14.100 euro" per cliënt per jaar. Die prijs is gebruikt als eenheidsprijs, niet als pakkettotaal.
+
+Trimbos (WON-V112-DAK-007): "Een meerderheid (83%) van de deelnemers is niet meer dakloos geweest sinds de eerste HF woning." Dat is een effect in het onderzochte bestand, geen budget.
+
+Finland, Varke (WON-1622): "Homelessness in Finland has decreased by about 80% since 1986." De pagina noemt ook een stijging in de recentere telling. De 80 procent is historisch en geen Nederlands budget.
+
+Noorwegen (WON-V112-DAK-009): "Antall bostedsløse i Norge i uke 48 i 2020 omfatter 3.325 personer." NIBR (WON-V112-DAK-010): "fra 6.259 til 3.909" tussen 2012 en 2016, en "Det mest utbredte tilbudet er ambulante tjenester." De daling heeft meer oorzaken dan één instrument.
+
+De Raad voor Volksgezondheid en Samenleving raamt het advies niet in euro's. Geciteerd: "loslaten van het zelfredzaamheidscriterium" en "niet 'los' te laten voordat huisvesting,".

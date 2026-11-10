@@ -1,6 +1,6 @@
 # Inventaris Wonen: koopmarkt en starters
 
-Status in `inventaris.json`: goedgekeurd. Peildatum: 31 oktober 2026. Horizonboeking v1.10, 2 november 2026: kosten en budgettair zijn het gemiddelde van 2030 en 2035. Dezelfde dag, H11.52d-e: per kandidaatmaatregel staat de verhouding tot het huidige beleid in `zelfdeAlsSchrappen` of `vervangt`, of in geen van beide. Onderzoeker: pc-onderzoeker (modus inventaris, herstelronde 1, daarna horizon, daarna deze afbakening). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-1401 tot en met WON-1428 en WON-1451 tot en met WON-1455, nog samen te voegen met `../bronnen.json`). Geen nieuwe bron-ID in deze ronde.
+Status in `inventaris.json`: concept. Methodiekversie 1.12. Peildatum: 31 oktober 2026. Horizonboeking v1.10, 2 november 2026: kosten en budgettair zijn het gemiddelde van 2030 en 2035. Dezelfde dag, H11.52d-e: per kandidaatmaatregel staat de verhouding tot het huidige beleid in `zelfdeAlsSchrappen` of `vervangt`, of in geen van beide. Onderzoeker: pc-onderzoeker (modus inventaris, herstelronde 1, daarna horizon, daarna deze afbakening, daarna de kostenronde onder 1.12). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-1401 tot en met WON-1428, WON-1451 tot en met WON-1455, en WON-V112-KOOP-001 tot en met WON-V112-KOOP-006, nog samen te voegen met `../bronnen.json`).
 
 Afbakening: instrumenten die de koopprijs ten opzichte van het inkomen raken, de fiscale behandeling van de eigen woning, de overdrachtsbelasting, de leennormen, en subsidies of rechten die specifiek voor kopers of starters gelden. Het aanbod (envelop, betaalmix, btw 9 procent, verkoop door corporaties als algemene bevoegdheid) staat in de inventaris woningbouw-aanbod. Huurprijsregulering en de woontoeslag staan in de inventaris betaalbaarheid-huur. De subdoelen overbelasting van jongeren en lage inkomens, en de verhouding prijs-inkomen, worden hier niet gescoord.
 
@@ -8,7 +8,7 @@ Kosten volgens methodiek 4.4, in miljoen euro per jaar (positief = kost geld):
 
 - `budgettair`: effect op de overheidsbegroting, inclusief belastingderving, belastingopbrengst en publieke uitvoeringsuitgaven. Alleen voor dekking en het begrotingsoverzicht.
 - `kosten`: maatschappelijke kosten. Extra overheidsuitgaven plus verplichte private kosten, min besparingen. Belastingen, premies en toeslagen zijn overdrachten en tellen niet in `kosten`.
-- `kostenStatus`: `bron` als het bedrag uit een geopende bron volgt, `geschat` als na gericht zoeken geen raming voor deze maatregel is gevonden en de orde wel te schatten is (laag hoogstens de helft, hoog minstens het dubbele), `onbekend` als ook die orde ontbreekt. Bij `onbekend` zijn de bedragen `null`.
+- `kostenStatus`: `bron` als het bedrag uit een geopende bron volgt, `geschat` als de orde is geschat. Onder methodiek 1.12 is `onbekend` niet toegestaan (4.4). Bij een geschat volume is laag hoogstens een kwart en hoog minstens vier keer de centrale waarde. Bij een bekend volume en een geschatte prijs is dat hoogstens de helft en minstens het dubbele. Een negatief bedrag houdt een band van hetzelfde teken. Nieuwe uurprijzen rekenen met 80.000 euro per fte-jaar gedeeld door 1.600 uur, dus 50 euro per uur.
 - Een fiscale nul is alleen de marginale uitvoering, en alleen als de gedeelde uitvoering aantoonbaar elders staat. Geen bedrag in een fiche bewijst die nul niet.
 - `kosten` en `budgettair` zijn het gemiddelde jaarbedrag van 2030 en 2035 (H11.53). De band is onzekerheid, geen kaspad. Een regeling die voor 2030 afloopt, of waarvan de voortzetting niet in dezelfde maatregel zit, staat op de horizon op 0. Waar 2030 en 2035 allebei in de bron staan, zijn laag en hoog gelijk aan dat gemiddelde. De half-dubbel-regel geldt bij een schatting zonder bronpad. Waar de bron een structureel plafond of een peiljaar heeft, blijft de band daarbinnen.
 - Twee boekingsbases blijven naast elkaar en worden niet opgeteld. Tabel 13 is het niveau van lopend beleid in 2027 en is naar de horizon omgezet. Een KiK-bedrag is de mutatie in 2030 tegenover het basispad van oktober 2025, gemiddeld met 2035.
@@ -30,17 +30,17 @@ Op 31 oktober 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA). De Twe
 
 Het Nationaal Fonds Betaalbare Koopwoningen loopt door tot en met 2034. In 2030 staat 25 miljoen, in 2035 niets. Horizonbedrag 12,5 miljoen per jaar (`m-nfbk`). De resterende 64 miljoen in het fonds is een voorraad en is niet opgeteld.
 
-De leennormen 2026 laten iets meer lenen, in lijn met de verwachte loonstijging (WON-1409). De wijzigingsregeling zegt dat het bijwerken van de ICT binnen het bestaande onderhoud valt: 1.100 euro per aanbieder per jaar, 20 uur maal 55 euro (WON-1452). Die post is `m-leennormen`. Burgers hebben aan deze wijziging geen extra regeldruk. De NHG staat apart (`m-nhg`): grens 470.000 euro in 2026 en 500.000 euro in 2027, premie 0,4 procent betaald door de koper. Vanaf 2027 rekent NHG bij grondgebonden woningen met label E, F of G standaard 20.000 euro extra financiering voor verduurzaming, en weegt het verwachte funderingsherstel mee (WON-1408). De schadelast van de achtervang is niet gevonden en blijft onbekend.
+De leennormen 2026 laten iets meer lenen, in lijn met de verwachte loonstijging (WON-1409). De wijzigingsregeling zegt dat het bijwerken van de ICT binnen het bestaande onderhoud valt: 1.100 euro per aanbieder per jaar, 20 uur maal 55 euro (WON-1452). Die post is `m-leennormen`. Burgers hebben aan deze wijziging geen extra regeldruk. De NHG staat apart (`m-nhg`): grens 470.000 euro in 2026 en 500.000 euro in 2027, premie 0,4 procent betaald door de koper. Vanaf 2027 rekent NHG bij grondgebonden woningen met label E, F of G standaard 20.000 euro extra financiering voor verduurzaming, en weegt het verwachte funderingsherstel mee (WON-1408). De maatschappelijke kosten zijn de exploitatiekosten, 20 miljoen euro per jaar (band 5 tot 80). De achtervangvergoeding is een ontvangst: 91 miljoen in 2024 bij 0,3 procentpunt, vanaf 2025 0,2 procentpunt, horizon min 60,7 miljoen (band min 242,8 tot min 15,2). Lopende garanties krijgen afbouw (H11.55).
 
 Gemeenten kunnen sinds 1 januari 2022 een opkoopbescherming instellen. Ongeveer 70 gemeenten hebben haar gebruikt (WON-1454). Dat is het geldende instrument (`m-opkoop-lokaal`). Het kabinet heeft aangekondigd het doel te beperken tot leefbaarheid, met een onderbouwing per wijk en een verkende WOZ-bovengrens op het gemeentelijk gemiddelde. Een wetsvoorstel moet eind 2026 in consultatie. Dat is een andere variant dan behoud, landelijke uitbreiding of afschaffing (`m-opkoop-leefbaarheid`). De Kamerbrief van 16 oktober 2026 (2026D51973) is als docx geopend. Het bronscript leest geen docx. Het nieuwsbericht van 15 oktober 2026 bevat dezelfde aankondiging.
 
-Een doorstroombank of doorstroomhypotheek staat in het coalitieakkoord (WON-1401). Uitwerking en budget ontbreken. De aankondiging hoort bij het huidige en aangekondigde beleid (`m-doorstroomhypotheek`). De kosten blijven onbekend, omdat de vorm (bank, product, garantie of rentesubsidie) niet is gekozen.
+Een doorstroombank of doorstroomhypotheek staat in het coalitieakkoord (WON-1401). Uitwerking en budget ontbreken. De aankondiging hoort bij het huidige en aangekondigde beleid (`m-doorstroomhypotheek`). Scenario: een garantie zonder rentesubsidie, 5.000 contracten per jaar, kosten en budgettair 2 miljoen (band 0,5 tot 10). Het hoge uiteinde is een benoemde rentesteun van 10 miljoen.
 
 In tabel 13 staan ook de kamerverhuurvrijstelling (7 miljoen in 2027) en een vrijstelling voor overdracht van DAEB-vastgoed tussen corporaties (27 miljoen). Die horen bij huur en bij het aanbod, niet bij deze koopinventaris.
 
 ## 2. Kandidaatmaatregelen
 
-48 maatregelen, waarvan 16 huidig of aangekondigd beleid (`onderdeelHuidigBeleid: true`). Herkomst: kabinet en coalitieakkoord, de fracties met zetels die een programma of een KiK-fiche hebben, CPB en PBL (Keuzes in Kaart 2027-2030 en Kansrijk woonbeleid 2016), het EIB (april 2025), SEO (evaluatie eigenwoningregeling, 2019) en een gemeentelijke vergelijking uit Hengelo (2022).
+52 maatregelen, waarvan 16 huidig of aangekondigd beleid (`onderdeelHuidigBeleid: true`). Herkomst: kabinet en coalitieakkoord, de fracties met zetels die een programma of een KiK-fiche hebben, CPB en PBL (Keuzes in Kaart 2027-2030 en Kansrijk woonbeleid 2016 en de update van juni 2020), het IBO Huursector en het IBO Vermogensverdeling, AFM en DNB, de Afdeling advisering van de Raad van State, het EIB (april 2025), SEO (evaluatie eigenwoningregeling, 2019) en een gemeentelijke vergelijking uit Hengelo (2022).
 
 KiK-fiches van Volt over de eigen woning (Volt_118_b, Volt_119, Volt_290 en Volt_120) staan apart en worden in tabel 13.9.2 opgeteld. Zij zijn geen onderling vervangende varianten. Het pakket `p-volt-snel` bevat ze samen. Het oude pakket dat box 3 als vervanger van de andere twee boekte, is verwijderd.
 
@@ -60,10 +60,10 @@ De tabel toont het gemiddelde van 2030 en 2035 (H11.53).
 | `m-ovb-naar-7` | Algemeen tarief van 8 naar 7 procent | ja | 140 (70 tot 280), schatting | 0, uitvoering bij het 2-procenttarief |
 | `m-nfbk` | Koopfonds, 25 in 2030 en 0 in 2035 | ja | 12,5 | 12,5, bron |
 | `m-leennormen` | Jaarlijkse leennormen | ja | 0 | 0,09 (0,02 tot 0,50), geschat |
-| `m-nhg` | NHG-grens en voorwaarden 2027 | ja | onbekend | onbekend |
+| `m-nhg` | NHG-grens en voorwaarden 2027 | ja | -60,7 (-242,8 tot -15,2), geschat | 20 (5 tot 80), geschat |
 | `m-opkoop-lokaal` | Gemeentelijke opkoopbescherming | ja | 5 (1 tot 15), geschat | 5 (1 tot 15), geschat |
 | `m-opkoop-leefbaarheid` | Beperking tot leefbaarheid en WOZ-grens | ja, aangekondigd | 1 (0,5 tot 4), geschat | 1 (0,5 tot 4), geschat |
-| `m-doorstroomhypotheek` | Doorstroomhypotheek of doorstroombank | ja, aangekondigd | onbekend | onbekend |
+| `m-doorstroomhypotheek` | Doorstroomhypotheek of doorstroombank | ja, aangekondigd | 2 (0,5 tot 10), geschat | 2 (0,5 tot 10), geschat |
 | `m-hra-12-gl` | Aftrek in twaalf jaar uitfaseren (GL-PvdA) | nee | -7511,5 (-9499,5 tot -4197) | 1 (0,5 tot 3), geschat |
 | `m-hra-12-d66` | Aftrek in twaalf jaar uitfaseren (D66) | nee | -7992,75 (-9849,5 tot -4897) | 1 (0,5 tot 3), geschat |
 | `m-hra-30-cda` | Aftrek in dertig jaar uitfaseren (CDA) | nee | -3034,632 (-8249,5 tot -1797) | 1 (0,5 tot 3), geschat |
@@ -82,20 +82,24 @@ De tabel toont het gemiddelde van 2030 en 2035 (H11.53).
 | `m-ovb-af-ja21` | Overdrachtsbelasting afschaffen (JA21) | nee | 4698 (4694 tot 4699) | -2 (-6 tot -1), geschat |
 | `m-ovb-2-fvd` | Overdrachtsbelasting 2 procent (FvD) | nee | onbekend | 0, uitvoering bij het 2-procenttarief |
 | `m-ovb-vrijstelling-weg-volt` | Vrijstellingen en verlaagd tarief weg (Volt_137) | nee | -3800 | 0, uitvoering bij het 2-procenttarief |
-| `m-studieschuld-niet` | Studieschuld niet meewegen (D66 en BBB) | nee | onbekend | onbekend |
-| `m-studieschuld-maatwerk-gl` | Maatwerk bij studieschuld (GL-PvdA) | nee | onbekend | onbekend |
-| `m-studieschuld-garantie-volt` | Staatsgarantie studieschuld (Volt) | nee | onbekend | onbekend |
-| `m-leennorm-sgp` | Leennormen beheerst laten dalen (SGP) | nee | onbekend | onbekend |
-| `m-ltv-90` | LTV in tien jaar naar 90 procent (CPB/PBL 2016) | nee | onbekend | onbekend |
+| `m-studieschuld-niet` | Studieschuld niet meewegen (D66 en BBB) | nee | 0,3 (0,075 tot 1,2), geschat | 2 (0,5 tot 8), geschat |
+| `m-studieschuld-maatwerk-gl` | Maatwerk bij studieschuld (GL-PvdA) | nee | 0,15 (0,0375 tot 0,6), geschat | 0,5 (0,125 tot 2), geschat |
+| `m-studieschuld-garantie-volt` | Staatsgarantie studieschuld (Volt) | nee | 2,6 (0,65 tot 10,4), geschat | 2,6 (0,65 tot 10,4), geschat |
+| `m-leennorm-sgp` | Leennormen beheerst laten dalen (SGP) | nee | -25 (-100 tot -6,25), geschat | 0,16 (0,04 tot 0,64), geschat |
+| `m-ltv-90` | LTV in tien jaar naar 90 procent (CPB/PBL 2016) | nee | -100 (-400 tot -25), geschat | 0,08 (0,02 tot 0,32), geschat |
 | `m-opkoop-landelijk-gl` | Landelijke opkoopbescherming (GL-PvdA) | nee | 18 (8 tot 40), geschat | 18 (8 tot 40), geschat |
-| `m-zelfbewoning-weg-vvd` | Lokale zelfbewoningsplicht schrappen (VVD) | nee | onbekend | onbekend |
-| `m-startersfonds-gl` | Startersfonds tot 30 procent (GL-PvdA) | nee | onbekend | onbekend |
-| `m-kooprecht-vvd` | Kooprecht sociale grondgebonden huurwoning (VVD) | nee | onbekend | onbekend |
-| `m-koopwet-vvd` | Betaalbare koopwet, 25 procent (VVD) | nee | onbekend | onbekend |
+| `m-zelfbewoning-weg-vvd` | Lokale zelfbewoningsplicht schrappen (VVD) | nee | -5 (-20 tot -1,25), geschat | -5 (-20 tot -1,25), geschat |
+| `m-startersfonds-gl` | Startersfonds tot 30 procent (GL-PvdA) | nee | 32,8 (8,2 tot 131,2), geschat | 9,4 (2,35 tot 37,6), geschat |
+| `m-kooprecht-vvd` | Kooprecht sociale grondgebonden huurwoning (VVD) | nee | 0,8 (0,2 tot 3,2), geschat | 2 (0,5 tot 8), geschat |
+| `m-koopwet-vvd` | Betaalbare koopwet, 25 procent (VVD) | nee | 1 (0,25 tot 4), geschat | 1 (0,25 tot 4), geschat |
 | `m-hillen-herstel` | Wet Hillen volledig terug (50PLUS) | nee | onbekend | 0, uitvoering bij de aftrek |
 | `m-hillen-af` | Resterende Hillen-aftrek af (D66, CU, Volt) | nee | -602,778 (-700 tot -350) | 0, uitvoering bij de aftrek |
 | `m-financieringskosten-af-ja21` | Financieringskostenaftrek af (JA21) | nee | -700 | 0, uitvoering bij de aftrek |
-| `m-lokale-binding-bbb` | Lokaal aandeel boven 50 procent (BBB) | nee | onbekend | onbekend |
+| `m-lokale-binding-bbb` | Lokaal aandeel boven 50 procent (BBB) | nee | 1,4 (0,35 tot 5,6), geschat | 1,4 (0,35 tot 5,6), geschat |
+| `m-aflossing-half` | Aflossingseis tot de helft | nee | 270 (67,5 tot 1800), geschat | 0,4 (0,1 tot 1,6), geschat |
+| `m-ewf-verhoging` | Forfait stapsgewijs verhogen | nee | -3500 (-14000 tot -875), geschat | 0, uitvoering bij de aftrek |
+| `m-ovb-woningen-af` | Overdrachtsbelasting woningen af | nee | 1600 (400 tot 6400), geschat | -2 (-8 tot -0,5), geschat |
+| `m-ozb-verdubbelen` | Ozb op woningen verdubbelen | nee | -2500 (-10000 tot -625), geschat | 0, overdracht |
 
 De band van `m-ovb-naar-7` en van `m-hra-600-sp` is geen half-dubbelband: de eerste is een schatting van één procentpunt die in 2030 en 2035 gelijk blijft, de tweede de partijrange van 5 tot 6 miljard per jaar. De band van `m-hillen-af` is het tempo tussen het 2030-bedrag en nul in 2048, niet het verschil tussen Volt en D66.
 
@@ -137,6 +141,10 @@ De zestien maatregelen met `onderdeelHuidigBeleid: true` zijn de referentie en h
 | `m-kooprecht-vvd` | geen | nieuw recht |
 | `m-koopwet-vvd` | geen | verschuiving van rijksgeld |
 | `m-lokale-binding-bbb` | geen | hoger lokaal aandeel bij toewijzing |
+| `m-aflossing-half` | `vervangt` | `m-hra-huidig` |
+| `m-ewf-verhoging` | `vervangt` | `m-ewf-huidig` |
+| `m-ovb-woningen-af` | `vervangt` | `m-ovb-2` (alleen woningen) |
+| `m-ozb-verdubbelen` | geen | gemeentelijke ozb, geen rijksvariant om te vervangen |
 
 `m-erfpacht-aftrek` en `m-restschuld-renteaftrek` hebben geen kandidaatvariant. `m-ovb-terugkoop` en `m-ovb-naar-7` hebben er ook geen eigen; zij vallen alleen mee in de afschaffing van JA21. `m-opkoop-leefbaarheid` is zelf aangekondigd beleid en krijgt geen veld.
 
@@ -146,11 +154,11 @@ Behoudend: voortbouwen op of terugkeren naar een bestaand instrument. Vernieuwen
 
 | | Behoudend | Vernieuwend |
 |---|---|---|
-| **Markt** | 6 | 4 |
+| **Markt** | 6 | 6 |
 | **Midden** | 12 | 9 |
-| **Overheid** | 7 | 10 |
+| **Overheid** | 7 | 12 |
 
-Alle vier de hoeken zijn gedekt. Het midden van behoudend-vernieuwend is niet gebruikt. 6 + 4 + 12 + 9 + 7 + 10 = 48.
+Alle vier de hoeken zijn gedekt. Het midden van behoudend-vernieuwend is niet gebruikt. 6 + 6 + 12 + 9 + 7 + 12 = 52.
 
 ### Overlap met de andere woninginventarissen
 
@@ -174,12 +182,15 @@ Zelfde instrument, andere ID. Bij samenvoeging één keer tellen.
 - De 25 procent betaalbare koop als zodanig: al `m-betaalmix`.
 - Groep-Markuszower en Groep-Keijzer: geen eigen programma.
 - Kamerverhuurvrijstelling en de DAEB-overdrachtsvrijstelling: wel in tabel 13 gezien, buiten deze koopinventaris gelaten.
-- De actualisering van Kansrijk woonbeleid (juni 2020) is in deze herstelronde niet geopend. K9 blijft de editie 2016. Het niet openen voegt geen ontbrekende optie toe die de toets als blokkade noemde.
-- Help to Buy en het Vlaamse registratierecht: geen primaire pagina geopend.
+- K1 (aftoppen van de eigenwoningschuld), K3 (defiscaliseren), K4 en K5 (woning naar box 3) uit Kansrijk 2020 zijn varianten van maatregelen die al in de inventaris staan. K8 (LTI min 10 procent) is de orde bij de SGP-leennorm, geen tweede maatregel.
+- Fiche 13 van het IBO Vermogensverdeling (waardeontwikkeling belasten bij verkoop) is niet toegevoegd. Het hoofddoel is gelijker belasten van vermogen. Dat meet dit kader niet (H11.54). Pensioenfiches 14 en 15 evenmin.
+- W2, de verdubbeling van de ozb, is wel toegevoegd: het hoofddoel in Kansrijk is de subsidie op wonen, en die hoort bij dit subthema.
+- Geen van de twaalf eerder onbekende maatregelen valt onder H11.54. De koopwet verschuift geld naar betaalbare koop. Het quotum van 25 procent staat al in de aanbodinventaris, maar het hoofddoel van deze wet is die koop. De lokale binding is alleen voor het koopdeel geboekt. Het huurdeel is niet meegenomen.
+- Help to Buy is hetzelfde soort instrument als het startersfonds (een aandeel dat bij verkoop terugkomt) en is niet apart toegevoegd. De Vlaamse afschaffing van de woonbonus en een lager registratierecht, en de Finse afschaffing van de hypotheekrenteaftrek, zijn dezelfde soort instrumenten als de afbouw van de aftrek en een lager overdrachtstarief. Een Europese hervorming met een eigen instrument en een geopende evaluatie die op dit onderwerp een grote verbetering laat zien, is in deze ronde niet gevonden. Er is daarom geen buitenlandse maatregel toegevoegd.
 
 ## 3. Pakketten
 
-Negen samenhangende pakketten (methodiek 6.1, band 5 tot 10). Geen voorkeur.
+Negen samenhangende partijpakketten (methodiek 6.1). Daarnaast zes expertpakketten onder 5.1. Geen voorkeur. De bronnaam staat in de toelichting van het pakket en niet in een sjabloon.
 
 | Pakket | Kern |
 |---|---|
@@ -192,8 +203,28 @@ Negen samenhangende pakketten (methodiek 6.1, band 5 tot 10). Geen voorkeur.
 | `p-sp` | Afbouw boven 600.000 euro. De besteding hoort bij het woonfonds in de aanbodinventaris. |
 | `p-ltv` | Alleen de planbureauvariant van 90 procent. |
 | `p-kooprecht` | Kooprecht, koopwet en het schrappen van de zelfbewoningsplicht, met behoud van de fiscale eigenwoningposten, het fonds, de leennorm, de NHG en het 2-procenttarief. |
+| `p-expert-1` | Kansrijk 2020, opties die de subsidie en de maximale lening verkleinen: forfaitverhoging, LTV naar 90 procent, ozb verdubbelen. Losse opties, geen CPB-scenario. |
+| `p-expert-2` | Kansrijk 2020, de andere kant: aflossingseis tot de helft, en de overdrachtsbelasting alleen voor woningen af. |
+| `p-expert-3` | IBO Huursector, beleidsoptie B9 variant a: forfait naar 0,7 procent, opbrengst terug naar de inkomstenbelasting. |
+| `p-expert-4` | IBO Vermogensverdeling, pakket C, alleen het woningdeel: forfaitverhoging en twaalfjaarsafbouw van de aftrek. Geen pensioen, geen belasting op de waardeontwikkeling. |
+| `p-expert-5` | AFM en DNB, monitor 2026: lopende leennormen plus LTV naar 90 procent. Geen verruiming en geen studieschulduitzondering. |
+| `p-expert-6` | Raad van State: huidig en aangekondigd beleid zonder de startersvrijstelling. |
 
 De SGP-leennorm, de staatsgarantie van Volt, het herstel van de Wet Hillen en de verhoging van de lokale voorrang door BBB blijven beschikbaar voor een lokale zoektocht (H11.42).
+
+### Ramingen van expertpakketten
+
+Deze bedragen zijn het ijkpunt. Zij zijn niet de berekening en niet opgeteld bij de maatregelbedragen hierboven.
+
+- Kansrijk woonbeleid, update juni 2020, prijzen 2021. Een plus in die tabel is een lastenverzwaring. K2: "De maatregel heeft in 2025 nog vrijwel geen budgettair effect" en structureel "een lastenverlichting van 1,8 mld euro". K6: "een lastenverzwaring van ex-ante 4,8 mld euro in 2025" en "de structurele lastenverzwaring 20,5 mld euro". K7: "structurele lastenverzwaring van 0,2 mld euro". K8: "structurele lastenverzwaring van 0,1 mld euro". W1: "een lastenverlichting van ex-ante 1,6 mld euro" "in 2025 en structureel". W2: de ozb-opbrengst in het basispad is "(2,5 mld euro in 2020)".
+- IBO Huursector, beleidsoptie B9 variant a: "Dit levert € 3,4 mld. op in 2029 en € 4,2" miljard structureel in 2048, "zodat de maatregel budget-neutraal is" via de inkomstenbelasting. Variant b noemt ongeveer 42 miljard per jaar in 2048.
+- IBO Vermogensverdeling, pakket C, voetnoot bij fiche 12: "de opbrengst in de structurele situatie circa € 22 miljard vanaf 2043". Fiche 13 belast "de waardeontwikkeling van de eigen woning" bij verkoop. Die maatregel is niet opgenomen (H11.54).
+- AFM en DNB, monitor 2026: "Een verruiming van de leennormen is" vanuit financiële stabiliteit "ook onwenselijk". Geen eurototaal voor een pakket.
+- Raad van State, advies van 7 september 2020: "dient het wetsvoorstel nader te worden overwogen" en "Zolang het aanbod van woningen achterblijft bij de vraag zullen maatregelen aan de vraagkant van de woningmarkt slechts in beperkte mate effect sorteren." "Het structurele budgettaire beslag van deze maatregel bedraagt € 221 miljoen." Dat is het voorstel van 2020, niet de 804 miljoen in tabel 13.
+
+### Afbouw (H11.55)
+
+Afbouw stond al op de hypotheekrenteaftrek, de resterende Wet Hillen, de erfpachtaftrek en de restschuldrente. Toegevoegd: de NHG, omdat lopende garanties met de hypotheek meelopen, en het eigenwoningforfait, omdat eigenaar-bewoners hun hypotheek en woonlasten op het lopende percentage hebben gebaseerd. Geen afbouw op de startersvrijstelling, de overdrachtstarieven en de financieringskosten: die gelden per transactie. Geen afbouw op de leennormen, de opkoopbescherming en de doorstroomhypotheek. Het koopfonds loopt tot 2034, korter dan tien jaar vanaf 2027.
 
 ## 4. Steelman per stroming
 
@@ -212,18 +243,18 @@ Alle 17 fracties staan in `betrokkenPartijen`, met het zetelaantal van parlement
 
 ## 6. Kennislacunes en zoektocht
 
-1. **Kostenstatus.** Van de 48 maatregelen: 1 `bron` (het koopfonds), 35 `geschat`, 12 `onbekend`. Onbekend blijven de NHG-schadelast, beide studieschuldroutes en de staatsgarantie, de SGP-leennorm, de LTV van 90 procent in euro's van nu, het schrappen van de zelfbewoningsplicht, het startersfonds, het kooprecht, de koopwet, de doorstroomhypotheek en de verhoging van de lokale voorrang. Bij studieschuld en maatwerk is een administratieve deelpost benoemd (orde van het ICT-onderhoud, 0,02 tot 0,50 miljoen) en niet als totaal geboekt.
-2. **Zoektocht per onbekende.** Per post staat in het JSON-veld welke bronnen zijn geopend en waarom een vergelijking niet het totaal sluit. De Hengelo-raming is niet als besparing op de VVD-zelfbewoningsplicht gezet: dat is een ander instrument. De memorie van de Huisvestingswet (WON-1455, §6) noemt een beperkte lastenverhoging voor een koopvergunning en beroepsvoorrang, zonder eurobedrag voor een percentage boven 50.
+1. **Kostenstatus.** Onder methodiek 1.12 heeft geen maatregel nog `kostenStatus` onbekend. Het koopfonds blijft `bron`. De twaalf posten die onbekend waren, zijn nu `geschat`, met een benoemd volume en een eenheidsprijs of een benoemd scenario. De band is bij een geschat volume een kwart tot vier keer. Bij studieschuld is het private kredietverlies de kostenpost. De staatsgarantie boekt dat verlies ook budgettair.
+2. **Zoektocht.** Een telling van kopers met een studieschuld, van starterskoop-nieuwbouw en van verkopen aan zittende huurders is in deze ronde niet geopend. Die volumes zijn aannames. De Hengelo-raming is wel de besparing van het schrappen van de wettelijke opkoopbescherming. Contractuele zelfbewoningsplichten zonder eurobron zitten niet in het midden. De memorie van de Huisvestingswet (WON-1455, §6) noemt een beperkte lastenverhoging zonder euro. Het bedrag voor een hoger lokaal aandeel is daarom een urenschatting, alleen voor het koopdeel.
 3. **Twee boekingsbases.** Tabel 13 is het niveau in 2027. KiK is een mutatie in 2030 tegenover oktober 2025, plus een structureel bedrag in dezelfde prijzen (2026) en hetzelfde volume (2030). Een pakket dat een tabelpost en een KiK-mutatie bevat, mag ze nog steeds niet als één optelsom lezen. Beide zijn wel naar hetzelfde horizonvenster gezet: het gemiddelde van 2030 en 2035.
 4. **Uitvoering eigen woning.** SEO (2019, §7.2-7.3) raamt de publieke uitvoering op enkele miljoenen binnen 350 tot 400 miljoen voor de hele inkomstenbelasting, en de private regeldruk op 4,3 tot 8,5 miljoen (prijspeil rond 2017). De schatting 10 (5 tot 25) is geen brongetal. Aanname: dat jaarbedrag geldt in 2030 en in 2035. De aangifte is niet te splitsen. Andere eigenwoningposten hebben daarom marginale uitvoering 0.
 5. **Uitvoering overdrachtsbelasting.** Geen eurobedrag gevonden. Schatting 2 (1 tot 6) op `m-ovb-2`. Afschaffing door JA21 boekt de spiegelbeeldige besparing. De akte zelf blijft buiten die 2.
 6. **Leennormen en opkoopbescherming.** Geen aanbiedersregister geopend. Aanname 20 tot 400 aanbieders maal 1.100 euro. Opkoop: 70 maal 65.000 euro uit Hengelo 2022, band 1 tot 15. Landelijke uitbreiding alleen de gemeenten die de regeling nog niet hebben, orde 280, band 8 tot 40. Prijspeil 2022 is niet met een CPI geïndexeerd.
-7. **SP, Forum 52 procent, LTV 2016.** Ongewijzigd onbekend waar de bron geen bedrag geeft. De 0,2 miljard van K9 is een oude overdracht en is niet herijkt. Het ChristenUnie-forfait heeft wel een horizonbedrag: 0 in 2030 volgens de KiK-tabel, 2,1 miljard structureel, grenzen naar 1 miljoen in 2040, gemiddelde 525.
+7. **SP, Forum 52 procent, LTV.** Waar de bron geen eurobedrag geeft, blijft het budgettair veld van die partijvarianten leeg. De kostenstatus daarvan was al geschat op 0 voor de uitvoering. De LTV van 90 procent gebruikt nu de update van 2020: structureel 0,2 miljard lastenverzwaring, op de horizon gemiddeld 0,1 miljard ontvangst. De 0,2 miljard ex ante 2021 en de 0,1 procent bbp uit de editie 2016 zijn niet geboekt. Het ChristenUnie-forfait houdt zijn horizonbedrag: 0 in 2030 volgens de KiK-tabel, 2,1 miljard structureel, grenzen naar 1 miljoen in 2040, gemiddelde 525.
 8. **Programma's in kolommen.** Citaten blijven aaneengesloten stukken uit `pdftotext -layout`.
-9. **Horizon, geen kaspad (H11.53).** Elk veld is het gemiddelde van 2030 en 2035. Koopfonds: 25 in 2030 en 0 in 2035, gemiddelde 12,5. Laag en hoog zijn 12,5. Wet Hillen, resterend niveau: lineair van 297 in 2027 naar 0 in 2048 (CU_207), gemiddelde 219,214, band 84,75 tot 297. Afschaffing van die rest: lineair van 700 in 2030 naar 0 in 2048, gemiddelde 602,778. Hypotheekrenteaftrek, afbouw: lineaire euro-ingroei van het 2030-bedrag naar het structurele bedrag over de resterende jaren (twaalf jaar tot 2038, dertig jaar met 13 procent in 2030, vijftien jaar tot 2041, vier jaar klaar in 2030). De band loopt van "2035 blijft op 2030" tot "2035 ligt al op het structurele bedrag", begrensd door dat structurele bedrag. Eigenwoningforfait ChristenUnie: 0 in 2030, 2.100 in 2040, gemiddelde 525, band 0 tot 1.050. JA21-forfait en box 3 van Volt: geen jaar bij het structurele bedrag. Het midden is het midden van "2035 blijft op 2030" en "2035 ligt al op het structurele niveau". Tabel 13 zonder pad na 2027: het peil van 2027 geldt in beide horizonjaren, band van helft tot dubbele, behalve waar de bron een dalend plafond geeft. Posten zonder jaar (SP, tariefstap naar 7 procent, fiches met één bedrag) houden dat jaarbedrag. Onbekend blijft onbekend. Geen maatregel in deze inventaris heeft een eigen dekking die een ander instrument uit dezelfde lijst vereist. De envelop, het Nationaal Woonfonds en de lagere inkomstenbelasting staan niet in deze lijst. `dekking.vereist` is daarom nergens gezet. Een id uit een andere inventaris zou het rekenmodel de maatregel altijd laten uitsluiten.
+9. **Horizon, geen kaspad (H11.53).** Elk veld is het gemiddelde van 2030 en 2035. Koopfonds: 25 in 2030 en 0 in 2035, gemiddelde 12,5. Laag en hoog zijn 12,5. Wet Hillen, resterend niveau: lineair van 297 in 2027 naar 0 in 2048 (CU_207), gemiddelde 219,214, band 84,75 tot 297. Afschaffing van die rest: lineair van 700 in 2030 naar 0 in 2048, gemiddelde 602,778. Hypotheekrenteaftrek, afbouw: lineaire euro-ingroei van het 2030-bedrag naar het structurele bedrag over de resterende jaren (twaalf jaar tot 2038, dertig jaar met 13 procent in 2030, vijftien jaar tot 2041, vier jaar klaar in 2030). De band loopt van "2035 blijft op 2030" tot "2035 ligt al op het structurele bedrag", begrensd door dat structurele bedrag. Eigenwoningforfait ChristenUnie: 0 in 2030, 2.100 in 2040, gemiddelde 525, band 0 tot 1.050. JA21-forfait en box 3 van Volt: geen jaar bij het structurele bedrag. Het midden is het midden van "2035 blijft op 2030" en "2035 ligt al op het structurele niveau". Tabel 13 zonder pad na 2027: het peil van 2027 geldt in beide horizonjaren, band van helft tot dubbele, behalve waar de bron een dalend plafond geeft. Posten zonder jaar (SP, tariefstap naar 7 procent, fiches met één bedrag) houden dat jaarbedrag. Geen maatregel in deze inventaris heeft een eigen dekking die een ander instrument uit dezelfde lijst vereist. De envelop, het Nationaal Woonfonds en de lagere inkomstenbelasting staan niet in deze lijst. `dekking.vereist` is daarom nergens gezet. Een id uit een andere inventaris zou het rekenmodel de maatregel altijd laten uitsluiten.
 
 ## 7. Bronnen
 
-33 bronnen in `bronnen-inventaris.json`. 234 bronverwijzingen in `inventaris.json`. De horizonronde voegt citaten toe aan bestaande ID's (WON-1402, WON-1411), geen nieuw ID. Eerdere ID's in deze map: WON-1451 (SEO), WON-1452 (wijzigingsregeling), WON-1453 (Hengelo), WON-1454 (nieuwsbericht opkoopbescherming), WON-1455 (memorie Huisvestingswet). WON-1451 noemt augustus 2019, geen dag.
+39 bronnen in `bronnen-inventaris.json`. De kostenronde voegt WON-V112-KOOP-001 tot en met WON-V112-KOOP-006 toe. Eerdere ID's in deze map: WON-1451 (SEO), WON-1452 (wijzigingsregeling), WON-1453 (Hengelo), WON-1454 (nieuwsbericht opkoopbescherming), WON-1455 (memorie Huisvestingswet). WON-1451 noemt augustus 2019, geen dag.
 
 WON-1411 is een CPB-rapport. Partijbedragen zijn de boeking van de voorstellen, geen aanbeveling en geen score van deze inventaris.

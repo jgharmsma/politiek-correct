@@ -1,8 +1,8 @@
 # Inventaris Wonen: verduurzaming van de woningvoorraad
 
-Status in `inventaris.json`: concept. Methodiekversie 1.12. Herzien op 9 november 2026. Peildatum van de maatregelen: 31 oktober 2026. Modus: inventaris. Kosten en budgettair zijn het gemiddelde van 2030 en 2035 (H11.53). Per kandidaat staat de verhouding tot het huidige beleid in `zelfdeAlsSchrappen` of `vervangt`, of in geen van beide (H11.52d-e). Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (WON-1501 tot en met WON-1530, plus WON-V112-VERD-001 tot en met WON-V112-VERD-006).
+Status in `inventaris.json`: concept. Methodiekversie 1.12. Herzien op 9 november 2026, hersteld op 10 november 2026 na `inventaris.toets-4.md`. Peildatum van de maatregelen: 31 oktober 2026. Modus: inventaris. Kosten en budgettair zijn het gemiddelde van 2030 en 2035 (H11.53). Per kandidaat staat de verhouding tot het huidige beleid in `zelfdeAlsSchrappen` of `vervangt`, of in geen van beide (H11.52d-e). `m-fvd-stop-voorraad` heeft `conflicteertMet`, geen `zelfdeAlsSchrappen`. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (WON-1501 tot en met WON-1530, plus WON-V112-VERD-001 tot en met WON-V112-VERD-006, plus WON-V112-VERD-H01).
 
-Op de peildatum bestaat het beleid uit lopende subsidies en leningen, een nulregel voor het lokale isolatieprogramma in 2030, de aparte regels voor SAH-warmteprojecten, de Renovatieversneller, het Energiehuis en soortenmanagement, een aangekondigde hybride-warmtepompnorm per 2029, een ontwerpbesluit dat labels E, F en G voor huurwoningen per 2029 uitfaseert, het einde van de salderingsregeling, labelpunten in het woningwaarderingsstelsel, de Nationale Deelneming Warmte met een geboekte organisatiekostenpost, en de eerste tranche van de EPBD. De inventaris telt 58 maatregelen, waarvan 23 huidig beleid. Kwadranten na de drie nieuwe maatregelen: overheid/vernieuwend 27, overheid/behoudend 13, markt/behoudend 9, markt/vernieuwend 1, midden/behoudend 4, midden/vernieuwend 3, midden/midden 1. Kostenstatus: bron 24, geschat 34, onbekend 0. Onder methodiek 1.12 is een onbekende kost niet meer toegestaan (4.4). Drie fondsombuigingen hebben doelBuitenSubthema, thema klimaat-energie, omdat het woningperceel op de horizon nul is en het geschrapte geld vooral andere percelen dient (H11.54). Bij een geschat volume is de band hoogstens een kwart en minstens vier keer de centrale waarde. Een negatief bedrag houdt hetzelfde teken.
+Op de peildatum bestaat het beleid uit lopende subsidies en leningen, een nulregel voor het lokale isolatieprogramma in 2030, de aparte regels voor SAH-warmteprojecten, de Renovatieversneller, het Energiehuis en soortenmanagement, een aangekondigde hybride-warmtepompnorm per 2029, een ontwerpbesluit dat labels E, F en G voor huurwoningen per 2029 uitfaseert, het einde van de salderingsregeling, labelpunten in het woningwaarderingsstelsel, de Nationale Deelneming Warmte met een geboekte organisatiekostenpost, en de eerste tranche van de EPBD. De inventaris telt 58 maatregelen, waarvan 23 huidig beleid. Kwadranten: overheid/vernieuwend 27, overheid/behoudend 13, markt/behoudend 9, markt/vernieuwend 1, midden/behoudend 4, midden/vernieuwend 3, midden/midden 1. Kostenstatus: bron 22, geschat 36, onbekend 0. Onder methodiek 1.12 is een onbekende kost niet meer toegestaan (4.4). Drie fondsombuigingen hebben doelBuitenSubthema, thema klimaat-energie. Bijlage 1, tabel 33, laat zien dat het woningdeel minder dan de helft van het fonds is (H11.54). Het woningdeel is wel geschat. De markering bevriest de rij, zodat die schatting niet boven op ISDE en de andere woningposten komt. Bij een geschat volume is de band hoogstens een kwart en minstens vier keer de centrale waarde. Een negatief bedrag houdt hetzelfde teken.
 
 `kosten` en `budgettair` zijn het gemiddelde jaarbedrag van 2030 en 2035 (H11.53). De band is onzekerheid, geen kaspad. Een regeling die voor 2030 afloopt, of waarvan de begroting in 2031 op nul staat zonder voortzetting in dezelfde maatregel, heeft op de horizon het gemiddelde van het jaar 2030 en nul. Een bedrag voor een ander peiljaar is omgezet met de meerjarenraming, een structureel eindjaar of een benoemde aanname. Bij een aanname is de band ruim. De half-dubbel-regel geldt bij `geschat`, behalve waar die band het bronbedrag zou overschrijden: SAH, Groningen en de CU-uitbreiding, toegelicht per maatregel. Maatschappelijke kosten volgen methodiek 4.4: extra overheidsuitgaven plus verplichte private kosten, min besparingen in euro. Belastingen, premies, toeslagen en huurverschuivingen zijn overdrachten: wel in `budgettair`, niet in `kosten`, behalve een aparte uitvoerings- of nalevingspost. Een 0 met status bron staat er alleen als de bron een nulregel, een afwezige verplichting of een zuivere overdracht toont.
 
@@ -56,7 +56,7 @@ Het isolatieoffensief is een beleidsnaam zonder eigen euroregel naast de posten 
 
 ## 3. Kandidaatmaatregelen
 
-32 maatregelen naast het huidige beleid. Herkomst: coalitie en begrotingen, KiK 2027-2030 (CPB-boekingen, geen CPB-advies), de geopende programma's van PVV, SP, Forum voor Democratie, VVD, DENK, 50PLUS en Partij voor de Dieren, PBL-publicatie 6187, de taakopdracht van het IBO energietransitie van de woningvoorraad, het Rli-advies van december 2025, het EIB-rapport van april 2025 voor de WWS-huur, en de Duitse Gebäudemodernisierungsgesetz-pagina. De programma-PDF's van D66, GroenLinks-PvdA, CDA, ChristenUnie, SGP, Volt, JA21 en BBB zijn in deze ronde niet als aparte tekstlaag geciteerd. Hun concrete varianten komen uit KiK, en bij D66 ook uit het coalitieakkoord. BBB en JA21 staan als fondsombuiging. SGP staat als mede-indiener van de hybride norm, zonder eigen eurofiche voor de voorraad.
+35 maatregelen naast het huidige beleid. Herkomst: coalitie en begrotingen, KiK 2027-2030 (CPB-boekingen, geen CPB-advies), de geopende programma's van PVV, SP, Forum voor Democratie, VVD, DENK, 50PLUS en Partij voor de Dieren, PBL-publicatie 6187, de taakopdracht van het IBO energietransitie van de woningvoorraad, het Rli-advies van december 2025, het EIB-rapport van april 2025 voor de WWS-huur, en de Duitse Gebäudemodernisierungsgesetz-pagina. De programma-PDF's van D66, GroenLinks-PvdA, CDA, ChristenUnie, SGP, Volt, JA21 en BBB zijn in deze ronde niet als aparte tekstlaag geciteerd. Hun concrete varianten komen uit KiK, en bij D66 ook uit het coalitieakkoord. BBB en JA21 staan als fondsombuiging. SGP staat als mede-indiener van de hybride norm, zonder eigen eurofiche voor de voorraad.
 
 Bij FvD, DENK en de Partij voor de Dieren lopen twee kolommen in de tekstlaag door elkaar. Alleen aaneengesloten stukken zijn geciteerd. De volzin is daar aannemelijk uit de kolomvolgorde, niet als één doorlopend citaat vastgesteld.
 
@@ -91,7 +91,7 @@ De tabel toont het gemiddelde van 2030 en 2035 (H11.53).
 | `m-epbd-tranches` | Eerste tranche implementatie EPBD IV | IPLO | ja | overheid / vernieuwend | 3,6 (0,9 tot 14,4) | 3,6 (0,9 tot 14,4), geschat |
 | `m-gl-wijkaanpak` | Wijkaanpak verduurzaming gebouwde omgeving, 0,4 miljard in 2030 (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | 200 (200 tot 200) | 200 (200 tot 200), bron |
 | `m-gl-huurkorting` | Huurkorting als een huurwoning de labelnorm mist (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | 8 (4 tot 16) | 8 (4 tot 16), geschat |
-| `m-gl-label-c` | Huurwoningen minimaal label C in 2032 en isolatiestandaard in 2034 (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | 10 (2,5 tot 40) | 950 (237,5 tot 3.800), geschat |
+| `m-gl-label-c` | Huurwoningen minimaal label C in 2032 en isolatiestandaard in 2034 (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO | nee | overheid / vernieuwend | 5 (1,25 tot 20) | 475 (118,75 tot 1.900), geschat |
 | `m-gl-waterzijdig` | Waterzijdig inregelen van warmte-installaties bij vervanging of onderhoud (GroenLinks-PvdA) | GroenLinks-PvdA, fractie PRO; Techniek Nederland | nee | midden / behoudend | 0 (0 tot 0) | 174 (87 tot 348), geschat |
 | `m-d66-batterijen` | Middelen zodat zonnestroom meer zelf wordt gebruikt, waaronder thuisbatterijen (D66) | D66 | nee | midden / vernieuwend | 200 (200 tot 200) | 200 (200 tot 200), bron |
 | `m-d66-label-2028` | Labels E, F en G bij huur uit in 2028, C en D in 2040 (D66) | D66 | nee | overheid / vernieuwend | 1 (0,25 tot 4) | 11 (2,75 tot 44), geschat |
@@ -107,23 +107,23 @@ De tabel toont het gemiddelde van 2030 en 2035 (H11.53).
 | `m-sp-huur-automatisch` | Automatische huurverlaging bij label E, F of G (SP) | SP | nee | overheid / vernieuwend | 8 (4 tot 16) | 8 (4 tot 16), geschat |
 | `m-sp-warmte-publiek` | Overname van drie private warmtebedrijven (SP) | SP | nee | overheid / vernieuwend | 6,4 (1,6 tot 25,6) | 6,4 (1,6 tot 25,6), geschat |
 | `m-pvv-geen-warmtepomp` | Geen verplichte warmtepomp en niet verplicht van het gas (PVV) | PVV | nee | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
-| `m-pvv-klimaatfonds` | Klimaatfonds schrappen (PVV), woningdeel | PVV | nee | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron, doel buiten dit subthema |
-| `m-fvd-stop-voorraad` | Geen verduurzaming van de bestaande voorraad (FvD) | Forum voor Democratie | nee | markt / behoudend | -306 (-1.224 tot -76,5) | -510 (-2.040 tot -127,5), geschat |
+| `m-pvv-klimaatfonds` | Klimaatfonds schrappen (PVV), woningdeel | PVV | nee | markt / behoudend | -208 (-832 tot -52) | -208 (-832 tot -52), geschat, doel buiten dit subthema |
+| `m-fvd-stop-voorraad` | Geen verduurzaming van de bestaande voorraad (FvD) | Forum voor Democratie | nee | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), geschat |
 | `m-fvd-warmtepomp-vrij` | Cv-ketels blijven toegestaan, warmtepomp niet verplicht (FvD) | Forum voor Democratie | nee | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
 | `m-50plus-geen-plicht` | Geen warmtepompplicht of gasafsluiting zonder betaalbaar alternatief (50PLUS) | 50PLUS | nee | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron |
 | `m-denk-investeren` | Fors investeren in verduurzaming van woningen (DENK) | DENK | nee | overheid / vernieuwend | 200 (50 tot 800) | 200 (50 tot 800), geschat |
-| `m-pvdd-2030` | Woningvoorraad in 2030 energieneutraal (Partij voor de Dieren) | Partij voor de Dieren | nee | overheid / vernieuwend | 1.400 (350 tot 5.600) | 4.400 (1.100 tot 17.600), geschat |
+| `m-pvdd-2030` | Woningvoorraad in 2030 energieneutraal (Partij voor de Dieren) | Partij voor de Dieren | nee | overheid / vernieuwend | 3.500 (875 tot 14.000) | 12.600 (3.150 tot 50.400), geschat |
 | `m-pvdd-lening-0` | Nultarief op verduurzamingsleningen tot 60.000 euro verzamelinkomen (Partij voor de Dieren) | Partij voor de Dieren | nee | midden / vernieuwend | 16,8 (4,2 tot 67,2) | 16,8 (4,2 tot 67,2), geschat |
 | `m-pvdd-huur-na-isolatie` | Huurverhoging pas na verplichte isolatie (Partij voor de Dieren) | Partij voor de Dieren | nee | overheid / vernieuwend | 5 (2 tot 10) | 5 (2 tot 10), geschat |
-| `m-bbb-fonds` | Ombuiging Klimaatfonds, behalve kernenergie en groen gas (BBB) | BBB | nee | markt / behoudend | 0 (0 tot 0) | 0 (0 tot 0), bron, doel buiten dit subthema |
-| `m-ja21-fonds` | Ombuiging Klimaatfonds, behalve kernenergie (JA21) | JA21 | nee | markt / behoudend | -100 (-400 tot -25) | -100 (-400 tot -25), geschat, doel buiten dit subthema |
+| `m-bbb-fonds` | Ombuiging Klimaatfonds, behalve kernenergie en groen gas (BBB) | BBB | nee | markt / behoudend | -27 (-108 tot -6,75) | -27 (-108 tot -6,75), geschat, doel buiten dit subthema |
+| `m-ja21-fonds` | Ombuiging Klimaatfonds, behalve kernenergie (JA21) | JA21 | nee | markt / behoudend | -269 (-1.076 tot -67,25) | -269 (-1.076 tot -67,25), geschat, doel buiten dit subthema |
 | `m-vvd-lease` | Isolatie en warmte stimuleren, lease via de energierekening onderzoeken (VVD) | VVD | nee | markt / vernieuwend | 1,5 (0,375 tot 6) | 1,5 (0,375 tot 6), geschat |
 | `m-de-gmodg` | Duitse gebouwmoderniseringswet: geen vast aandeel hernieuwbare warmte, ketels blijven toegestaan | Duitse federale regering | nee | markt / behoudend | 0,8 (0,2 tot 3,2) | 150 (37,5 tot 600), geschat |
 | `m-rli-norm-prijs` | Normering en beprijzing zodat wie kan verduurzamen dat ook doet (Rli) | Raad voor de leefomgeving en infrastructuur | nee | overheid / vernieuwend | 4 (1 tot 16) | 4 (1 tot 16), geschat |
 | `m-ibo-loopt` | IBO energietransitie van de woningvoorraad, opdracht november 2025 | Rijk, taakopdracht IBO | nee | midden / midden | 0 (0 tot 0) | 0 (0 tot 0), geschat |
 | `m-ibo-koop-standaard` | Isoleren tot de standaard binnen twee jaar na verkoop | IBO Klimaat, 2023 | nee | overheid / vernieuwend | 10 (2,5 tot 40) | 1.000 (250 tot 4.000), geschat |
 | `m-ibo-huur-pad` | Huurpad tot de isolatiestandaard in 2035 | IBO Klimaat, 2023 | nee | overheid / vernieuwend | 10 (2,5 tot 40) | 600 (150 tot 2.400), geschat |
-| `m-ie-onestop` | Eén loket dat de subsidie verrekent en tot een hoog label renoveert | Ierland, SEAI, 2024 | nee | midden / vernieuwend | 386 (96,5 tot 1.544) | 740 (185 tot 2.960), geschat |
+| `m-ie-onestop` | Eén loket dat de subsidie verrekent en tot een hoog label renoveert | Ierland, SEAI, 2024 | nee | midden / vernieuwend | 32,3 (8,075 tot 129,2) | 92 (23 tot 368), geschat |
 
 ### Verhouding tot huidig beleid (H11.52d-e)
 
@@ -150,15 +150,15 @@ De 23 maatregelen met `onderdeelHuidigBeleid: true` zijn de referentie en hebben
 | `m-sp-warmte-publiek` | geen | overname van drie bedrijven, ander instrument dan de staatsdeelneming |
 | `m-pvv-geen-warmtepomp` | `zelfdeAlsSchrappen` | `m-hybride-norm` |
 | `m-pvv-klimaatfonds` | geen | schrapt het hele Klimaatfonds, niet één woningregeling |
-| `m-fvd-stop-voorraad` | geen | stopt de hele voorraad, niet één regeling |
+| `m-fvd-stop-voorraad` | `conflicteertMet` | vijftien voorraadposten, niet één id voor `zelfdeAlsSchrappen` |
 | `m-fvd-warmtepomp-vrij` | `zelfdeAlsSchrappen` | `m-hybride-norm` |
 | `m-50plus-geen-plicht` | `vervangt` | `m-hybride-norm` |
 | `m-denk-investeren` | geen | extra investeringen zonder instrument |
 | `m-pvdd-2030` | geen | andere prestatie dan label D |
 | `m-pvdd-lening-0` | `vervangt` | `m-warmtefonds` |
 | `m-pvdd-huur-na-isolatie` | geen | huurkoppeling naast de labelnorm |
-| `m-bbb-fonds` | geen | ombuiging Klimaatfonds, geen woningdeel |
-| `m-ja21-fonds` | geen | ombuiging Klimaatfonds, geen woningdeel |
+| `m-bbb-fonds` | geen | ombuiging Klimaatfonds, woningdeel geschat en kleiner dan de helft |
+| `m-ja21-fonds` | geen | ombuiging Klimaatfonds en subsidies, woningdeel geschat en kleiner dan de helft |
 | `m-vvd-lease` | geen | stimulering zonder bedrag boven het basispad |
 | `m-de-gmodg` | geen | ketels plus brandstofpad tot 2045, niet alleen het schrappen van de Nederlandse norm |
 | `m-rli-norm-prijs` | geen | adviesrichting zonder instrument |
@@ -171,7 +171,7 @@ De drie labelvarianten (`m-gl-label-c`, `m-d66-label-2028`, `m-cu-huur-d`) en `m
 
 ## 4. Pakketten
 
-Twaalf pakketten, waarvan drie expertpakketten (methodiek 5.1, v1.12). Een onbekende kost komt niet meer voor.
+Tien pakketten. Methodiek 6.1 noemt vijf tot tien vooraf samengestelde pakketten. Er was er twaalf, waarvan drie onder 5.1. Twee daarvan zijn geschrapt omdat de bron ze niet als samenhangend voorstel noemt (les 32). Het resterende expertpakket is het enige dat 5.1 toelaat. Een onbekende kost komt niet meer voor.
 
 - `p-huidig` (Huidig en aangekondigd beleid, 23 maatregelen). Alle maatregelen met onderdeelHuidigBeleid. De 25 procent subsidie bij de labelnorm niet nog eens tellen zolang SVOH in het pakket blijft. In het jaar 2030 dekt dat kasbedrag de uitgesmeerde 22,5 miljoen, zodat de labelnorm niets van ISDE claimt. Het hybride ISDE-deel van 46 miljoen is het jaar 2030 en blijft eenmaal in ISDE. In 2035 is de ISDE-aftrek nul. De norm bevat de private rest. SAH-vaststellingen en SAH-warmteprojecten zijn twee regels. Groningen is één post. De overname is als uitvoeringspost geschat. De koopsom zelf is een vermogensoverdracht en telt niet.
 - `p-subsidie-zwaarder` (Huidig beleid plus extra publiek geld, 28 maatregelen). Extra enveloppen boven op de begroting. D66-batterijen en de CU-infrapost overlappen met klimaat-energie. Niet dezelfde euro daar nog eens scoren.
@@ -179,12 +179,10 @@ Twaalf pakketten, waarvan drie expertpakketten (methodiek 5.1, v1.12). Een onbek
 - `p-sociaal` (Volume-aanpak en huurkoppeling, 27 maatregelen). De SP-investering overlapt met ISDE, SVOH en de CU-uitbreiding. In een pakket de gedeelde woningen een keer tellen. De huurverlaging is een overdracht. De SP-aanpak en de labelnorm gebruiken allebei twintig gebruiksjaren, min de gasbesparing. De voorraad van de SP-aanpak ligt in 2030 en in 2035.
 - `p-groen` (Energieneutrale voorraad en daken, 27 maatregelen). PvdD 2030 is een andere prestatie dan label D. De kosten zijn geschat. De wijkaanpak is de geprijsde publieke poot.
 - `p-markt-vrijwillig` (Subsidies en leningen, zonder ketelnorm, 23 maatregelen). De hybride norm gaat eruit. De labelnorm voor huur blijft. Lease is een kleine geschatte pilot.
-- `p-geen-plicht` (Geen ketelverplichting, fondsen ombuigen, met doel buiten dit subthema, 29 maatregelen). De hybride norm gaat eruit. PVV en FvD zijn `zelfdeAlsSchrappen` van die norm. 50PLUS `vervangt` haar. Niet alle drie als extra kost (H11.52d-e). De fondsombuigingen hebben doelBuitenSubthema. Het woningdeel van JA21 is geschat. PVV en BBB zijn op de horizon nul.
+- `p-geen-plicht` (Geen ketelverplichting, voorraadposten geschrapt, fondsen bevroren, 16 maatregelen). De vijftien posten van `m-fvd-stop-voorraad` ontbreken, dus hun besparing telt één keer. Die maatregel staat erbij met increment 0. PVV en FvD zijn `zelfdeAlsSchrappen` van de hybride norm. 50PLUS `vervangt` haar. De drie fondsombuigingen hebben doelBuitenSubthema en blijven daardoor op de stand van het huidige beleid.
 - `p-publieke-warmte` (Huidig beleid plus overname van drie warmtebedrijven, 22 maatregelen). De kabinetsdeelneming, de organisatiesubsidie en de geschatte uitvoeringspost zijn vervangen door de SP-overname. Niet allebei.
 
-- `p-expert-1` (Isolatiestandaard bij verkoop en een huurpad tot de standaard, 2 maatregelen). Bron in de toelichting: IBO Klimaat, 13 maart 2023, alleen het woningdeel. `m-ibo-huur-pad` vervangt de labelnorm. `m-ibo-koop-standaard` niet samen met `m-cu-koop-label`.
-- `p-expert-2` (Normering en beprijzing naast de bestaande woningnormen, 3 maatregelen). Bron: Raad voor de leefomgeving en infrastructuur, december 2025. De heffing uit dat advies is geen extra maatregel.
-- `p-expert-3` (Eén loket dat de subsidie verrekent en tot een hoog label renoveert, 1 maatregel). Bron: SEAI, full year report 2024. Het Energiehuis zit er niet bij.
+- `p-expert-1` (Isolatiestandaard bij verkoop en een huurpad tot de standaard, 2 maatregelen). Bron: IBO Klimaat, 13 maart 2023. Alleen de twee woningnormen uit de tabel. Utiliteit, de ZEB-norm 2050, het hypotheekgesprek en de energiebelasting zitten er niet in. Reden in de toelichting van het pakket. `m-ibo-huur-pad` vervangt de labelnorm. `m-ibo-koop-standaard` niet samen met `m-cu-koop-label`.
 - `p-prijsprikkel` (Huidig beleid plus huurkorting en waterzijdig inregelen, 26 maatregelen). Twee huurprijsvarianten niet allebei uitvoeren. De uitvoering een keer. De prestatie-eis blijft de kabinetsnorm. Waterzijdig inregelen is een aparte private naleving.
 
 ## 5. Steelman
@@ -215,7 +213,7 @@ In één pakket niet dubbel tellen: de 25 procent subsidie uit het ontwerpbeslui
 - Een planbureau- of begrotingsraming van de hybride norm, en een verdeling van het ISDE-budget 2030 naar maatregel. De schatting gebruikt een eenheidsprijs van Milieu Centraal, het leveringsvolume van 2024 en het warmtepompaandeel in de ISDE-claim van 2025. Dat aandeel is een aanname voor 2030, geen begrotingsregel.
 - De WEii-norm en de Volt-renovatie hebben onder v1.12 een geschat volume (1 procent van 5,4 miljoen woningen). Het fiche zelf noemt geen euro. Zie sectie 8.
 - De koopprijs van private warmtebedrijven is nog steeds niet gevonden. Onder v1.12 telt de koopsom als vermogensoverdracht. Alleen een uitvoeringspost is geschat. De stortingen van 2026 en 2027 vallen voor de horizon.
-- PVV, BBB en JA21 hebben doelBuitenSubthema. Het woningperceel van het fonds is op de horizon nul. JA21 heeft een geschat woningdeel van 100 miljoen. FvD is een scenario-som van de al geboekte voorraadposten. Zie sectie 8.
+- PVV, BBB en JA21 hebben doelBuitenSubthema. Het woningdeel is geschat uit tabel 33 en is minder dan de helft. FvD is de samenstelling van vijftien al geboekte voorraadposten, met increment 0. Zie sectie 8 en sectie 11.
 - Een eindrapport van het IBO woningvoorraad met geprijsde opties is niet geopend. De brief van 17 maart 2026 verwacht het rapport rond de zomer. De studie zelf kost op de horizon 0. De opties uit IBO Klimaat 2023 staan wel in de inventaris.
 - Advies van de Raad van State over het EFG-besluit. Het nieuwsbericht zegt dat dit advies na de voorhang komt. Geen RvS-stuk geopend.
 - De euro's voor de EPBD-uitvoering, label C, de D66-jaarsprong, de koopnorm, de daken en een energieneutrale voorraad zijn geschat. Het CBS-kwartaal en de 4 miljoen daken blijven geen jaartelling. De aannames staan in sectie 8.
@@ -236,7 +234,7 @@ Onder 4.4 is `kostenStatus` onbekend niet meer toegestaan. Elke post hieronder h
 |---|---|---|---|---|
 | `m-warmtenet-overname` | aanname 15 fte, koopsom niet meegeteld | 80.000 euro per fte | 1,2 (0,3 tot 4,8) | 1,2 (0,3 tot 4,8) |
 | `m-epbd-tranches` | aanname 45 fte, investeringen niet dubbel | 80.000 euro per fte | 3,6 (0,9 tot 14,4) | 3,6 (0,9 tot 14,4) |
-| `m-gl-label-c` | huurdeel van de standaard, increment | 26 miljard / 20 jaar, min besparing | 950 (237,5 tot 3.800) | 10 (2,5 tot 40) |
+| `m-gl-label-c` | huurdeel van de standaard, 0 in 2030 en 950 in 2035 | 26 miljard / 20 jaar, min besparing | 475 (118,75 tot 1.900) | 5 (1,25 tot 20) |
 | `m-d66-label-2028` | één jaar eerder, proxy helft van 390,7 miljoen | 195 miljoen / 20 jaar | 11 (2,75 tot 44) | 1 (0,25 tot 4) |
 | `m-d66-dak-zon` | aanname 2 miljoen geschikte daken | 3.800 euro per 10 panelen, 20 jaar | 120 (30 tot 480) | 1,2 (0,3 tot 4,8) |
 | `m-cu-huur-d` | aanname 40.000 huurwoningen per jaar | 7.000 euro | 200 (50 tot 800) | 5 (1,25 tot 20) |
@@ -244,19 +242,19 @@ Onder 4.4 is `kostenStatus` onbekend niet meer toegestaan. Elke post hieronder h
 | `m-volt-renovatie` | aanname 54.000 in 2035, 2030 is 0 | 20.000 euro | 540 (135 tot 2.160) | 4 (1 tot 16) |
 | `m-cu-weii` | aanname 54.000 per jaar | 15.000 euro | 600 (150 tot 2.400) | 8 (2 tot 32) |
 | `m-sp-warmte-publiek` | aanname 80 fte, koopsom niet meegeteld | 80.000 euro per fte | 6,4 (1,6 tot 25,6) | 6,4 (1,6 tot 25,6) |
-| `m-pvv-klimaatfonds` | woningperceel 0 in 2030 en 2031 | n.v.t. | 0, doel buiten dit subthema | 0 |
-| `m-fvd-stop-voorraad` | som van 15 al geboekte posten | de bestaande horizonbedragen | -510 (-2.040 tot -127,5) | -306 (-1.224 tot -76,5) |
+| `m-pvv-klimaatfonds` | woningdeel 414,5 miljoen in 2030 en 0,5 in 2031 | aandeel van het fonds | -208 (-832 tot -52), doel buiten dit subthema | -208 (-832 tot -52) |
+| `m-fvd-stop-voorraad` | increment boven op het schrappen van 15 posten | de bestaande horizonbedragen tellen bij afwezigheid | 0 (0 tot 0) | 0 (0 tot 0) |
 | `m-denk-investeren` | geen programmacijfer | vergelijkbare envelop 200 miljoen | 200 (50 tot 800) | 200 (50 tot 800) |
-| `m-pvdd-2030` | 5,4 miljoen woningen van voor 1992 | 86 miljard / 20, plus installatie | 4.400 (1.100 tot 17.600) | 1.400 (350 tot 5.600) |
+| `m-pvdd-2030` | 5,4 miljoen woningen, sprint van vier jaar tot 2030 | 86 miljard / 4, plus installatie | 12.600 (3.150 tot 50.400) | 3.500 (875 tot 14.000) |
 | `m-pvdd-lening-0` | aanname 70 procent van de portefeuille | extra korting op 24,015 miljoen | 16,8 (4,2 tot 67,2) | 16,8 (4,2 tot 67,2) |
-| `m-bbb-fonds` | woningperceel 0 | n.v.t. | 0, doel buiten dit subthema | 0 |
-| `m-ja21-fonds` | aanname woningdeel gelijk aan de CU-warmtepost | 100 miljoen | -100 (-400 tot -25) | -100 (-400 tot -25) |
+| `m-bbb-fonds` | 7,8 procent van 0,7 miljard in 2030, 0 in 2035 | woningaandeel van het fonds | -27 (-108 tot -6,75), doel buiten dit subthema | -27 (-108 tot -6,75) |
+| `m-ja21-fonds` | fondsaandeel plus de helft van de WIS | 62 miljoen fonds en 476 miljoen WIS in 2030 | -269 (-1.076 tot -67,25), doel buiten dit subthema | -269 (-1.076 tot -67,25) |
 | `m-vvd-lease` | aanname pilot 5.000 woningen | 200 euro korting plus 5 fte | 1,5 (0,375 tot 6) | 1,5 (0,375 tot 6) |
-| `m-de-gmodg` | 6,8 miljard m3, scenario 15 procent | 0,15 euro per m3 | 150 (37,5 tot 600) | 0,8 (0,2 tot 3,2) |
+| `m-de-gmodg` | 6,8 miljard m3, alleen het brandstofpad | 0,15 euro per m3, scenario 15 procent | 150 (37,5 tot 600) | 0,8 (0,2 tot 3,2) |
 | `m-rli-norm-prijs` | aanname 50 fte, heffing niet geboekt | 80.000 euro per fte | 4 (1 tot 16) | 4 (1 tot 16) |
-| `m-ibo-loopt` | studie vóór 2030 | n.v.t. op de horizon | 0 | 0 |
+| `m-ibo-loopt` | studie vóór 2030 | n.v.t. op de horizon | 0, geschat, horizon nul omdat de studie vóór 2030 valt | 0 |
 
-`m-pvv-klimaatfonds`, `m-bbb-fonds` en `m-ja21-fonds` hebben `doelBuitenSubthema`. Reden: tabel 23 van de ontwerpbegroting 2027 zet de uitgaven van artikel 6 in 2030 en 2031 op nul, terwijl de voorstellen het fonds of een veel bredere subsidiepot schrappen. Meer dan de helft van dat geld dient een doel buiten dit subthema. Thema: klimaat-energie. Bij JA21 is het woningdeel toch geschat op -100 miljoen, omdat de Warmtenetten Investeringssubsidie in de bredere pot wordt genoemd. Dat deel is minder dan de helft van 2,8 miljard en bevriest de maatregel niet tot een woningbesparing.
+`m-pvv-klimaatfonds`, `m-bbb-fonds` en `m-ja21-fonds` hebben `doelBuitenSubthema`. Reden: bijlage 1, tabel 33, niet tabel 23. Tabel 23 is de bijdrage aan andere begrotingshoofdstukken en zegt niet dat het woningdeel nul is. Het fonds is 5.339 miljoen in 2030 en 3.597 miljoen in 2031. Het woningdeel (negen VRO-regels plus ISDE) is 415 miljoen in 2030 en 0,5 miljoen in 2031, horizon 208 miljoen, ongeveer 4,6 procent van het fonds. BBB is daar een evenredig deel van 0,7 miljard van, horizon 27 miljoen. JA21 is dat deel van 0,8 miljard plus de helft van de WIS, horizon 269 miljoen, ongeveer 15 procent van de hele ombuiging. Meer dan de helft dient een doel buiten dit subthema. Thema: klimaat-energie. De markering bevriest de rij.
 
 Geen doelBuitenSubthema bij de overname, de SP-overname en het Rli-advies. De geboekte werking is warmte of een woningnorm. De koopsom en de brede heffing zijn niet als euro geboekt.
 
@@ -268,7 +266,9 @@ Nieuwe maatregelen, hoogstens tien, hier drie:
 | `m-ibo-huur-pad` | Huurpad tot de isolatiestandaard in 2035 | IBO Klimaat, 13 maart 2023 | normerend, niet een partijfiche |
 | `m-ie-onestop` | Eén loket dat de subsidie verrekent en tot een hoog label renoveert | SEAI, full year 2024 | marktuitvoering met subsidie |
 
-Geen tweede buitenlandse hervorming. Duitsland staat al als `m-de-gmodg`. De geopende pagina laat een versoepeling zien, geen gemeten verbetering met een instrument dat hier nog ontbreekt. Utiliteit en de energiebelasting uit het IBO Klimaat zijn niet toegevoegd: dat is geen woningvoorraad, en de belasting is een overdracht die deels bij een ander thema hoort.
+`m-ie-onestop` gebruikt het loket zelf: 1.474 upgrades en 32,3 miljoen euro kapitaaluitgave in 2024, mediane werkkosten particuliere woningen 63.600 euro. Netto 92 miljoen per jaar, budgettair 32,3. Niet de totalen van alle SEAI-regelingen.
+
+Geen tweede buitenlandse hervorming toegevoegd. Duitsland staat al als `m-de-gmodg`. De zoektocht staat in sectie 11. Utiliteit en de energiebelasting uit het IBO Klimaat zijn niet toegevoegd: utiliteit is geen woningvoorraad, en de belasting is een overdracht bij thema klimaat-energie, subthema energierekening.
 
 ## 9. Ramingen van expertpakketten
 
@@ -278,9 +278,9 @@ IBO Klimaat, tabel gebouwde omgeving: "binnen 2 jaar isoleren tot de standaard" 
 
 CPB en TNO, september 2024, kostenbeeld van de standaard waar het IBO op mikt, geen apart instrumentenpakket: "De totale investeringskosten voor isolatie van woningen gebouwd voor 1992 bedragen zo'n 86 miljard euro exclusief btw." "Bij de middenprijs uit de KEV is de besparing zo'n 1,1 miljard euro per jaar (excl. belastingen)." "In totaal gaat het om 21 mld euro subsidie als alle particuliere woningen van voor" 1992. Die bedragen zitten in de schattingen van de standaardmaatregelen, niet nog eens als pakket.
 
-Raad voor de leefomgeving en infrastructuur: "Daarvoor zijn normering en beprijzing onmisbaar." Geen pakketbedrag.
+Raad voor de leefomgeving en infrastructuur: "Daarvoor zijn normering en beprijzing onmisbaar." Geen pakketbedrag. `p-expert-2` is geschrapt. De zin noemt de labelnorm en de hybride norm niet. `m-rli-norm-prijs` blijft een uitvoeringspost van 4 miljoen. Een normprijs verzinnen zou die bestaande normen dubbel tellen.
 
-SEAI, 2024: "Capital expenditure of €416.7 million (up 30% year on year)". "Almost 54,000 property upgrades (up 13% year on year)". "53,984 property upgrades were supported by SEAI in 2024". Dat is het ijkpunt voor `p-expert-3`, niet een Nederlandse kasraming.
+SEAI, 2024, alleen het loket: Appendix 1 noemt 1.474 upgrades en 32,3 miljoen euro kapitaaluitgave voor de National Home Energy Upgrade Scheme. Hoofdstuk 4.1.1 noemt 63.600 euro mediane werkkosten voor particuliere woningen. Dat zijn de cijfers van `m-ie-onestop`. Het totaal van alle regelingen is niet het getal van dit loket. `p-expert-3` is geschrapt: SEAI is een uitvoeringsinstantie en het rapport is één regeling, geen samenhangend voorstel van een planbureau, IBO of adviesraad.
 
 De Klimaat- en Energieverkenning is in deze run niet als apart voorstelpakket opgenomen. De geopende kamerbrief van 17 maart 2026 gebruikt de verkenning alleen om te zeggen dat het doel van 2030 lastig wordt. Er is geen passage geopend die een nieuw woninginstrument voorstelt boven op de maatregelen die hier al staan.
 
@@ -298,4 +298,41 @@ Niet toegevoegd, met reden:
 - De labelnorm en de hybride norm leveren geen geld op. Ze verplichten een investering. Afbouw geldt voor regelingen die geld opleveren.
 - Het woningwaarderingsstelsel is een overdracht, geen investeringsverplichting die iemand niet kan openbreken.
 - De saldering is in deze inventaris het einde van de regeling. Afbouw van het einde is niet aan de orde.
+- `m-renovatieversneller`. De begrotingsreeks eindigt in 2031 op nul. Dat pad is korter dan een afbouw van tien jaar. De dalende reeks zit al in het huidige beleid. Geen extra afbouw (H11.55).
+- `m-energiehuis-scf`. Het Social Climate Fund loopt tot 2032 en de subsidiekolom is in 2031 al nul. Het wettelijke einde is korter dan tien jaar afbouw. Het is een gemeentelijke bijdrage, geen langlopende verplichting van een huishouden.
+- `m-nplw`. 9 miljoen tot en met 2030, nul in 2031. Procesgeld bij een plicht die eind 2027 geldt. Het pad is korter dan tien jaar. Geen afbouw. `m-nplv` staat hierboven.
+
+## 11. Herstel na inventaris.toets-4.md
+
+Blokkerend 1. `m-ie-onestop` gebruikt de rij van het loket in Appendix 1: 1.474 upgrades en 32,3 miljoen euro in 2024, en de mediane werkkosten van particuliere woningen, 63.600 euro. Niet 53.984 en niet 416,7 miljoen. Volume 1.474 per jaar, niet opgeschaald. Bruto 93,7 miljoen, besparing ongeveer 2 miljoen, netto 92. Budgettair 32,3. Band een kwart tot vier keer. `p-expert-3` is geschrapt, zie herstelpunt 8. De gecorrigeerde cijfers staan op de maatregel.
+
+Blokkerend 2. De markering blijft, de onderbouwing niet. Tabel 23 draagt H11.54 niet. Tabel 33 van dezelfde begroting wel: het woningdeel is ongeveer 4,6 procent van het fonds. PVV -208, BBB -27, JA21 -269, alle drie geschat. De markering bevriest de rijen.
+
+Herstelpunt 1. `m-fvd-stop-voorraad` is de samenstelling van vijftien posten (som -509,317 en budgettair -306,33). Geen `zelfdeAlsSchrappen`: dat veld en `scripts/dossier.py` aanvaarden precies één id van huidig beleid. Eén id zou de hele som laten vervallen alsof alleen die regeling stopt. Wel `conflicteertMet` met die vijftien. Het rekenmodel wijst een conflict af wanneer beide id's in het pakket staan. Dat blokkeert de post aanhouden én de som erbij, niet de post schrappen én de som erbij. Daarom is het veld 0: het increment boven op het schrappen. `p-geen-plicht` laat de vijftien weg, zodat de besparing daar één keer telt. De nul is geen claim dat stoppen niets kost.
+
+Herstelpunt 2. `m-gl-label-c` is 0 in 2030 en 950 in 2035, horizon 475. Budgettair 0 en 10, horizon 5. Dat ligt onder `m-ibo-huur-pad` (600), dat eerder begint. Die maatregel is niet herrekend.
+
+Herstelpunt 3. `p-expert-2` is geschrapt. De Rli noemt normering en beprijzing onmisbaar en noemt de labelnorm en de hybride norm niet. `m-rli-norm-prijs` blijft 4 miljoen voor 50 fte. Geen verzonnen normprijs.
+
+Herstelpunt 4. De prijsbronnen van `m-hybride-norm` wijzen naar de gearchiveerde Milieu Centraal-pagina van 3 november 2025 (`WON-V112-VERD-H01`). Daar staan 6.200 euro, 8.300 euro en 2.125 euro in de leesbare tekst. De live pagina zet die bedragen in script-JSON, die de bronnencheck niet leest. Het bedrag 244 is niet herberekend. De subsidie 2.125 is niet vervangen door 2.215: de pagina die 6.200 letterlijk in de tekst heeft, noemt 2.125, en de rekensom gebruikt de subsidie per stuk niet. De proceszin is weg. Het bronscript herkent een id dat op H01 eindigt niet (het patroon wil minstens drie cijfers aan het eind). Die vijf citaten zijn daarom apart tegen de archiefpagina gezet en staan in de leesbare tekst. Bij `WON-1525` noemt de vindplaats van de ketels Vereniging Duurzame Warmte en die van de pompen Vereniging Warmtepompen, zoals het artikel.
+
+Herstelpunt 5. `m-de-gmodg` prijst alleen de bijmengpremie, +150. Het laten vervallen van de 65-procentseis is context. De vermeden pompaankoop staat niet in dit veld, omdat dat dubbel zou tellen met het schrappen van `m-hybride-norm` en de Duitse pagina er geen euro voor noemt. Het percentage blijft een aanname.
+
+Herstelpunt 6. `m-pvdd-2030` spreidt niet meer over 20 jaar. Peildatum tot 2030 is vier jaar. 2030 bruto 27.359 min 1.100 is 26.259. 2035 is -1.100. Gemiddelde 12.600. Subsidie gemiddeld 3.500. De besparing is in 2030 al volledig aangenomen terwijl de laatste tranche dan nog loopt.
+
+Herstelpunt 7. Geen nieuwe maatregelen in `p-expert-1`. Uitgesloten, met reden in de pakkettoelichting: utiliteit (0,7 en 0,5 megaton), ZEB-norm 2050 (0,0 megaton, buiten de horizon, zelfde fichecode G1A), informatie en hypotheekgesprek (fiche G8, budget 0, randvoorwaarde), energiebelasting (1,6 megaton overstijgend, 1,0 in de tabel gebouwde omgeving) bij thema klimaat-energie, subthema energierekening.
+
+Herstelpunt 8. `p-expert-3` is geschrapt. Zie blokkerend punt 1 en les 32.
+
+Herstelpunt 9. Afbouw niet toegevoegd bij `m-renovatieversneller`, `m-energiehuis-scf` en `m-nplw`. Reden in sectie 10: het pad is korter dan tien jaar.
+
+Herstelpunt 10. `m-ibo-loopt` stond al op geschat met 0. De tabel in sectie 8 zegt nu dat die nul de horizon is, omdat de studie vóór 2030 valt.
+
+Verbeterpunten, zonder nieuwe maatregel. Een serieuze ontbrekende maatregel is niet gevonden (geen H11.47b).
+
+- Markt. Gezocht via SearXNG op IBO Bekostiging warmtetransitie, EIB en TNO. Geen apart IBO Bekostiging warmtetransitie gevonden. De treffers gaan over een handreiking van de VNG, scenario's van PBL en TNO (geen instrument), de Wet gemeentelijke instrumenten warmtetransitie (overlapt met NPLW, dat al in de inventaris staat) en het IBO Bekostiging elektriciteitsinfrastructuur (het net, ander subthema). EIB staat al bij het woningwaarderingsstelsel. Geen nieuwe maatregel.
+- Buitenland. Ierland is gecorrigeerd. Duitsland staat al. Gezocht op one-stop-shop in Frankrijk, Denemarken en Engeland. Gevonden: EU-pagina's en een JRC-overzicht, geen tweede geopende, geprijsde, gemeten nationale hervorming die zonder een nieuwe kostenronde is toe te voegen. Geen tweede maatregel.
+- Koopnormen. `m-ibo-koop-standaard` gebruikt 30 procent van ongeveer 236.000 verkopen, omdat de isolatiestandaard strenger is dan het verlaten van label E, F en G. `m-cu-koop-label` gebruikt 19,5 procent, 46.000 woningen. De bedragen zijn niet veranderd. De toelichting noemt het verschil.
+- Daken. `m-d66-dak-zon` deelt een voorraad zonder eindjaar door 20 jaar levensduur en rekent de jaarlijkse besparing van een al voorzien dak. `m-ibo-koop-standaard` is een jaarlijkse transactiestroom en wordt niet door 20 gedeeld. De toelichting noemt dat. Het bedrag is niet veranderd.
+- Pakketten. Tien, de bovenkant van methodiek 6.1. Eén expertpakket, het enige dat 5.1 toelaat.
 

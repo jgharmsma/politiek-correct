@@ -7,8 +7,8 @@ Neemt per maatregel over: kosten met kostenStatus (4.4, v1.6), budgettair, dekki
 (inventaris, H11.54-55) en de neutrale
 instrumentvelden uit het sjabloon, zodat het gescoorde instrument uit het dossier zelf te reconstrueren is.
 Zet S-nummers in de runs om naar maatregel-ID's. Wijzigt geen scoringsbestanden.
-Een maatregel met `zelfdeAlsSchrappen` (H11.52d) valt weg: het rekenmodel bekijkt het schrappen van die huidige
-maatregel al, dus een aparte afschaffingsmaatregel zou hetzelfde effect dubbel tellen.
+Een maatregel met `zelfdeAlsSchrappen` (H11.52d; één ID of een lijst) valt weg: het rekenmodel bekijkt het schrappen
+van die huidige maatregel(en) al, dus een aparte afschaffingsmaatregel zou hetzelfde effect dubbel tellen.
 """
 import json
 import sys
@@ -37,8 +37,9 @@ def band(x):
 
 
 samengevoegd = {mid: m["zelfdeAlsSchrappen"] for mid, m in inv.items() if m.get("zelfdeAlsSchrappen")}
-for mid, h in samengevoegd.items():
-    assert h in inv and inv[h].get("onderdeelHuidigBeleid"), f"{mid}: zelfdeAlsSchrappen moet naar huidig beleid wijzen"
+for mid, hs in samengevoegd.items():
+    for h in hs if isinstance(hs, list) else [hs]:
+        assert h in inv and inv[h].get("onderdeelHuidigBeleid"), f"{mid}: zelfdeAlsSchrappen moet naar huidig beleid wijzen ({h})"
 ids = sorted(set(sleutel.values()) - set(samengevoegd))
 maatregelen, onbekend = [], []
 for mid in ids:

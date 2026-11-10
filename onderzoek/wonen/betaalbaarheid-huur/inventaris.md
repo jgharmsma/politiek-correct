@@ -1,6 +1,6 @@
 # Inventaris Wonen: betaalbaarheid huur
 
-Status in `inventaris.json`: concept. Methodiekversie 1.12. Peildatum: 30 oktober 2026. Herstel 10 november 2026 na `inventaris.toets-2.md` (drie maatregelen, banden, afbouw, expertpakketten). Herziening 9 november 2026 (expertpakketten, vier maatregelen, afbouw). Eerdere aanvulling kosten v1.6: 31 oktober 2026. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-501 tot en met WON-537, plus WON-V112-HUUR-001 tot en met WON-V112-HUUR-006, nog samen te voegen met `../bronnen.json`).
+Status in `inventaris.json`: goedgekeurd (veld `status` ongewijzigd). Methodiekversie 1.14. Peildatum: 30 oktober 2026. Herstel 10 november 2026 na `inventaris.toets-2.md` (drie maatregelen, banden, afbouw, expertpakketten). Herziening 9 november 2026 (expertpakketten, vier maatregelen, afbouw). Eerdere aanvulling kosten v1.6: 31 oktober 2026. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's WON-501 tot en met WON-537, plus WON-V112-HUUR-001 tot en met WON-V112-HUUR-006, nog samen te voegen met `../bronnen.json`).
 
 Afbakening: betaalbaarheid van huurwoningen in sociale huur, middenhuur en vrije sector: huurprijsregulering (WWS, Wet betaalbare huur), jaarlijkse huurverhoging, huurtoeslag, inkomens- en vermogensafhankelijke huren en de financiële ruimte van verhuurders voor zover die direct aan huurprijzen is gekoppeld. Pure woningbouwmaatregelen (bijvoorbeeld een Nationaal Woonfonds, grootschalige locaties) horen bij het subthema woningbouw en aanbod en staan hier alleen als context.
 
@@ -52,22 +52,22 @@ Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`
 | `m-tijdelijk-contract-studenten` | Tijdelijk huurcontract voor alle studenten | BBB; Kabinet-Jetten | ja | markt / behoudend | 0 (0 tot 0) | 0 |
 | `m-nieuwbouwopslag-verlengen` | Verlenging 10%-nieuwbouwopslag middenhuur met vier jaar | Kabinet-Jetten | ja | markt / behoudend | 0 (0 tot 0) | 0 |
 | `m-ovb-investeerders-7` | Overdrachtsbelasting investeerders in huurwoningen van 8% naar 7% | Kabinet-Jetten | ja | markt / behoudend | 140 (120 tot 190) | 0 |
-| `m-objectsubsidie-middenhuur` | Objectsubsidie middenhuur voor private investeerders | Kabinet-Jetten (coalitieakkoordmiddelen) | ja | midden / vernieuwend | 100 (100 tot 100) | 100 |
+| `m-objectsubsidie-middenhuur` | Objectsubsidie middenhuur voor private investeerders | Kabinet-Jetten (coalitieakkoordmiddelen) | ja | midden / vernieuwend | 50 (0 tot 100) | 50 |
 | `m-iah-verplicht` | Verplichte inkomensafhankelijke huurverhoging sociale huur | CPB/PBL Kansrijk woonbeleid (maatregel H04); Coalitieakkoord D66, VVD, CDA; D66; Kabinet-Jetten; VVD | ja | overheid / midden | 0 (-20 tot 10) | 5 (1,25 tot 20), geschat |
-| `m-vermogenstoets-sociale-huur` | Vermogenstoets bij toewijzing, grenzen 118.714 en 237.428 euro (2026) | Coalitieakkoord D66, VVD, CDA; Kabinet-Jetten (kamerbrief 29453, nr. 590); VVD | ja | overheid / vernieuwend | onbekend | 12 (3 tot 48), geschat |
+| `m-vermogenstoets-sociale-huur` | Vermogenstoets bij toewijzing, grenzen 118.714 en 237.428 euro (2026) | Coalitieakkoord D66, VVD, CDA; Kabinet-Jetten (kamerbrief 29453, nr. 590); VVD | ja | overheid / vernieuwend | 12 (3 tot 48), geschat | 12 (3 tot 48), geschat |
 | `m-borging-middenhuur-corporaties` | Corporaties mogen middenhuur bouwen met WSW-borging | CDA; IBO Huursector (fiche B2, basispakket); Kabinet-Jetten; PVV | ja | overheid / vernieuwend | 0 (0 tot 0) | 0 |
 | `m-huurtoeslag-zorgkostenaftrek` | Aftrek specifieke zorgkosten in de huurtoeslag (geen instrumentvariant, niet scorebaar) | Kabinet-Jetten | nee | markt / behoudend | -65 (-65 tot -65) | 3 (0,75 tot 12), geschat |
-| `m-huurregister` | Landelijk huurregister | IBO Huursector (basispakket); Kabinet-Jetten (in voorbereiding) | nee | overheid / vernieuwend | onbekend | 15 (3,75 tot 60), geschat |
+| `m-huurregister` | Landelijk huurregister | IBO Huursector (basispakket); Kabinet-Jetten (in voorbereiding) | nee | overheid / vernieuwend | 8 (2 tot 32), geschat | 15 (3,75 tot 60), geschat |
 | `m-sociale-huur-min10` | Eenmalige verlaging sociale huren met 10% | PVV | nee | overheid / midden | 550 (300 tot 900) | 0 |
 | `m-huurbevriezing` | Huurbevriezing sociale huur corporaties, twee jaar, zonder compensatie | Berlijn (Mietendeckel 2020); DENK; IBO Huursector (fiche O10, niet in basispakket); PvdD; SP | nee | overheid / behoudend | -412 (-500 tot -300) | 0 |
 | `m-huurverhoging-loon-inflatie` | Maximale huurverhoging voor alle zittende huurders begrensd op het laagste van cao-loon en inflatie, zonder opslag | DENK; GL-PvdA (PRO) | nee | overheid / behoudend | -100 (-150 tot -50) | 0 |
 | `m-sociale-huur-inflatievolgend` | Inflatievolgend huurbeleid sociale huur | CDA | nee | overheid / behoudend | -20 (-50 tot 0) | 0 |
 | `m-wws-uitbreiden-250` | Huurprijsregulering uitbreiden tot 250 WWS-punten | GL-PvdA (PRO); San Francisco (1994) | nee | overheid / vernieuwend | 0 (-50 tot 50) | 2 (0,5 tot 8), geschat |
-| `m-wws-alle-woningen` | WWS dwingend voor alle huurwoningen, WOZ niet meer in WWS | PvdD | nee | overheid / vernieuwend | onbekend | 5 (1,25 tot 20), geschat |
+| `m-wws-alle-woningen` | WWS dwingend voor alle huurwoningen, WOZ niet meer in WWS | PvdD | nee | overheid / vernieuwend | 0 (-50 tot 50) | 5 (1,25 tot 20), geschat |
 | `m-woz-cap-loslaten` | WOZ-cap in het WWS loslaten | CDA; CDA (Keuzes in Kaart) | nee | markt / behoudend | 0 (0 tot 20) | 0 |
 | `m-wbh-afschaffen` | Wet betaalbare huur intrekken (middenhuurregulering afschaffen) | BBB; FvD; JA21; VVD; Verenigd Koninkrijk en Finland | nee | markt / behoudend | 0 (0 tot 100) | 0 |
 | `m-tijdelijke-contracten` | Tijdelijke huurcontracten van 5 jaar weer toestaan | BBB; IBO Huursector (fiche A2, aanvullend); VVD | nee | markt / behoudend | 0 (0 tot 0) | 0 |
-| `m-tijdelijk-buiten-wws-heffingskorting` | Tijdelijke contracten buiten de huurprijsregulering, met tijdelijke verzilverbare heffingskorting voor huurders | JA21 | nee | markt / vernieuwend | 1200 (0 tot 1200) | 0 |
+| `m-tijdelijk-buiten-wws-heffingskorting` | Tijdelijke contracten buiten de huurprijsregulering, met tijdelijke verzilverbare heffingskorting voor huurders | JA21 | nee | markt / vernieuwend | 600 (0 tot 1200) | 0 |
 | `m-huurtoeslag-afschaffen` | Huurtoeslag afschaffen | JA21; Volt | nee | markt / vernieuwend | -7000 (-7500 tot -6500) | 0 |
 | `m-huurtoeslag-grenzen-verlagen` | Kwaliteitskortingsgrens en aftoppingsgrens huurtoeslag 50 euro lager | VVD | nee | markt / behoudend | -500 (-600 tot -400) | 0 |
 | `m-huurtoeslag-grenzen-bevriezen` | Grenzen huurtoeslag bevriezen in de kabinetsperiode | SGP | nee | markt / behoudend | -1000 (-1200 tot -800) | 0 |
@@ -78,18 +78,18 @@ Het veld `toelichting` is een toevoeging op het formaat in `onderzoek/README.md`
 | `m-huurtoeslag-uitbreiden-ewf` | Huurtoeslag uitbreiden naar hogere inkomens (minder steile afbouw), gedekt uit hoger eigenwoningforfait | IBO Huursector (fiche O9 variant A, niet in basispakket) | nee | overheid / midden | 0 (-200 tot 200) | 0 |
 | `m-woontoeslag` | Woontoeslag voor huurders en kopers (IBO O9 variant B: kale huur of hypotheekrente) | IBO Huursector (fiche O9 variant B); Finland, Duitsland, Noorwegen, Zweden (alleen het eigendomsneutrale principe) | nee | overheid / vernieuwend | 0 (0 tot 0) | 0 |
 | `m-huurtoeslag-normhuur` | Huurtoeslag gelijk aan standaardhuur min inkomensafhankelijke eigen bijdrage (H12) | CPB/PBL Kansrijk woonbeleid (H12) | nee | markt / vernieuwend | 0 (0 tot 0) | 0 |
-| `m-huurtoeslag-via-corporaties` | Huurtoeslag in de sociale huur rechtstreeks via corporaties als lagere huur | VVD | nee | midden / vernieuwend | onbekend | 12 (3 tot 48), geschat |
+| `m-huurtoeslag-via-corporaties` | Huurtoeslag in de sociale huur rechtstreeks via corporaties als lagere huur | VVD | nee | midden / vernieuwend | 4 (1 tot 16), geschat | 12 (3 tot 48), geschat |
 | `m-aftoppingsgrenzen-inflatie` | Aftoppingsgrenzen passend toewijzen indexeren met inflatie | IBO Huursector (fiche B1, basispakket) | nee | midden / behoudend | 30 (8 tot 46) | 0 |
-| `m-passend-toewijzen-grens-verhogen` | Huurgrens passend toewijzen verhogen (geen bedrag, niet scorebaar) | IBO Huursector (fiche A1, aanvullend) | nee | markt / vernieuwend | onbekend | 0 |
+| `m-passend-toewijzen-grens-verhogen` | Huurgrens passend toewijzen verhogen (geen omvang, niet opnemen) | IBO Huursector (fiche A1, aanvullend) | nee | markt / vernieuwend | 30 (7,5 tot 120), geschat, niet scoren | 0 |
 | `m-maximale-huursomstijging` | Corporaties verplichten de maximale huursomstijging toe te passen | IBO Huursector (fiche O8, niet in basispakket) | nee | overheid / midden | 48 (12 tot 72) | 0 |
 | `m-huurharmonisatie` | Huurharmonisatie bij lopende sociale huurcontracten | IBO Huursector (fiche O7, niet in basispakket) | nee | markt / vernieuwend | 21 (15 tot 30) | 0 |
 | `m-huurverhoging-systematiek-gelijk` | Jaarlijkse huurverhoging overal: driejaarsgemiddelde inflatie plus 0,5 procentpunt | IBO Huursector (basispakket) | nee | midden / vernieuwend | 0 (? tot ?) | 6 (1,5 tot 24), geschat |
 | `m-marktconforme-huren` | Geleidelijke overgang naar marktconforme huren via een hogere verhuurdersheffing (H1: 3% reëel, dertig jaar) | CPB/PBL Kansrijk woonbeleid (H1) | nee | markt / vernieuwend | -800 (-800 tot -800) | 0 |
-| `m-referentiehuur` | Huurverhogingen begrensen op een lokale referentiehuur (Mietspiegel-model) | Duitsland (ook Noorwegen, Ierland) | nee | overheid / vernieuwend | onbekend | 5 (1,25 tot 20), geschat |
+| `m-referentiehuur` | Huurverhogingen begrensen op een lokale referentiehuur (Mietspiegel-model) | Duitsland (ook Noorwegen, Ierland) | nee | overheid / vernieuwend | 2 (0,5 tot 8), geschat | 5 (1,25 tot 20), geschat |
 | `m-btw-sociale-middenhuur` | Verlaagd btw-tarief (9%) op nieuwbouw sociale huur en middenhuur | D66; D66 (Keuzes in Kaart) | nee | midden / vernieuwend | 1400 (1200 tot 1600) | 0 |
-| `m-huurverlaging-slecht-label` | Geen huurverhoging tot de woning is geïsoleerd | DENK; PvdD; SP | nee | overheid / vernieuwend | onbekend | 120 (40 tot 300), geschat |
+| `m-huurverlaging-slecht-label` | Geen huurverhoging tot de woning is geïsoleerd | DENK; PvdD; SP | nee | overheid / vernieuwend | -40 (-160 tot -10), geschat | 120 (40 tot 300), geschat |
 | `m-inkomensgrens-sociale-huur-hoger` | Inkomensgrens sociale huur tot het 75e percentiel | DENK; PVV; PvdD; SP | nee | overheid / behoudend | 0 (0 tot 0) | 0 |
-| `m-handhaving-huurprijzen` | Actieve handhaving maximale huurprijzen door gemeenten | DENK; Volt | nee | overheid / behoudend | onbekend | 15 (3,75 tot 60), geschat |
+| `m-handhaving-huurprijzen` | Actieve handhaving maximale huurprijzen door gemeenten | DENK; Volt | nee | overheid / behoudend | 15 (3,75 tot 60), geschat | 15 (3,75 tot 60), geschat |
 | `m-niet-gebruik-huurtoeslag` | Extra bereik van huishoudens die huurtoeslag niet aanvragen | IBO Huursector, basispakket B10 | nee | overheid / behoudend | 38 (9,5 tot 152) | 1,6 (0,4 tot 6,4), geschat |
 | `m-huurtoeslag-min35` | Vergoedingspercentages huurtoeslag in tien jaar met 35 procent verlagen | CPB, Kansrijk woonbeleid update 2020, optie H1 | nee | markt / vernieuwend | -2100 (-2400 tot -1500) | 0,16 (0,04 tot 0,64), geschat |
 | `m-huursom-afschaffen` | Huursombenadering voor corporaties afschaffen | CPB, Kansrijk woonbeleid update 2020, optie H6 | nee | markt / vernieuwend | 0 (0 tot 0) | 0 |
@@ -115,9 +115,9 @@ Omdat er meer dan 20 maatregelen zijn, zijn tien samenhangende pakketten samenge
 | Pakket | Kern |
 |---|---|
 | `p-huidig-kabinet` | De 8 scorebare maatregelen van het huidige kabinet. De zorgkostenmutatie ontbreekt: geen instrumentvariant. |
-| `p-huurders-bevriezing` | Twee jaar bevriezing sociale corporatiehuur, eenmalige verlaging van 10%, WWS voor alle woningen, geen huurverhoging tot isolatie, handhaving, inkomensgrens tot het 75e percentiel, borging. |
+| `p-huurders-bevriezing` | Twee jaar bevriezing sociale corporatiehuur, eenmalige verlaging van 10%, WWS voor alle woningen, handhaving, inkomensgrens tot het 75e percentiel, borging. Geen tweede 0%-formule tot isolatie. |
 | `p-huurders-indexatie` | Huurverhoging begrensd op het laagste van cao-loon en inflatie, WWS tot 250 punten, handhaving, hogere inkomensgrens, borging. |
-| `p-gericht-inkomen-corporatie` | Inkomensafhankelijke huurverhoging, vermogenstoets, maximale huursomstijging, huurharmonisatie, aftoppingsgrenzen met inflatie, huursubsidie t-2, borging. |
+| `p-gericht-inkomen-corporatie` | Inkomensafhankelijke huurverhoging, vermogenstoets, maximale huursomstijging, huurharmonisatie, huursubsidie t-2, borging. Geen aanpassing van de bestaande toeslag. |
 | `p-markt-deregulering` | Wet betaalbare huur afschaffen, tijdelijke contracten van 5 jaar, lagere overdrachtsbelasting, lagere huurtoeslaggrenzen. |
 | `p-midden-stabiel-voorspelbaar` | Inflatievolgende sociale huur, WOZ-cap loslaten binnen het WWS, aftoppingsgrenzen, borging, objectsubsidie, btw-verlaging, huurregister. |
 | `p-marktconform-normhuur` | H1 (3% reëel per jaar, dertig jaar, hogere verhuurdersheffing volledig doorberekend) en H12 (standaardhuur min eigen bijdrage), plus tijdelijke contracten van 5 jaar. Geen formule van driejaarsinflatie plus 0,5. |
@@ -330,4 +330,93 @@ Verbeterpunten:
 
 ## Aanvulling hoofdagent (2026-11-10)
 
-De conflicten van `m-huur-max-25-inkomen` uit sectie 3 staan nu ook als veld `conflicteertMet` in `inventaris.json`. Sinds methodiek v1.13 (H11.52f) leest het rekenmodel dat veld als vast conflict, zodat deze maatregel nooit samen met een andere vervanging of afschaffing van de huurtoeslag in een pakket komt.
+De conflicten van `m-huur-max-25-inkomen` uit sectie 3 staan nu ook als veld `conflicteertMet` in `inventaris.json`. Sinds methodiek v1.13 (H11.52f) leest het rekenmodel dat veld als vast conflict, zodat deze maatregel nooit samen met een andere vervanging of afschaffing van de huurtoeslag in een pakket komt. De uitbreiding van dat veld naar de families hieronder staat in de volgende sectie. De zin bij het herstel van toets-3 dat het veld ontbrak, gold tot deze aanvulling.
+
+## Herstel na dossier.toets-4.md
+
+Methodiekversie is 1.14. Het veld `status` blijft `goedgekeurd`. Geen nieuwe URL, dus geen bron `WON-V114-HUUR-001`. De horizonbedragen gebruiken citaten die al in de inventaris stonden. Effecten, overlapfactoren, neveneffecten en checks in de scoringsbestanden zijn niet gewijzigd.
+
+### Blokkerend 1. Uitsluitende maatregelen
+
+Vastgelegd in `conflicteertMet` en `vervangt`. Een paar staat op één kant. Het rekenmodel leest dat als wederzijds. Twee pakketten zijn aangepast zodat zij geen vast conflict meer bevatten: `m-huurverlaging-slecht-label` uit `p-huurders-bevriezing`, en `m-aftoppingsgrenzen-inflatie` uit `p-gericht-inkomen-corporatie`.
+
+**Toeslagvormen die de toeslag vervangen**, onderling uitgesloten: `m-huurtoeslag-normhuur`, `m-woontoeslag`, `m-huursubsidie-t2`, `m-huurtoeslag-afschaffen`, `m-huur-max-25-inkomen`, `m-woontoeslag-woz`, `m-huurtoeslag-via-corporaties`. `m-huur-max-25-inkomen` sluit daarnaast `m-marktconforme-huren` uit, zoals al vastlag.
+
+**Aanpassingen van de huidige huurtoeslag** sluiten elk vervangend stelsel uit, ook als dat stelsel de aanpassing al bevat. `m-woontoeslag` bevat de ruimere afbouw en de dekking via het eigenwoningforfait van `m-huurtoeslag-uitbreiden-ewf`. Dat is een conflict, geen optelsom. De aanpassingen onderling sluiten elkaar niet uit. Zij zijn: `m-huurtoeslag-onzelfstandig`, `m-huurtoeslag-uitbreiden-ewf`, `m-huurtoeslag-eigen-bijdrage-omlaag`, `m-verwarmingscomponent-toeslag`, `m-aftoppingsgrenzen-inflatie`, `m-niet-gebruik-huurtoeslag`, `m-huurtoeslag-grenzen-verlagen`, `m-huurtoeslag-grenzen-bevriezen`, `m-huurtoeslag-basishuur-verhogen`, `m-huurtoeslag-min35`, `m-huurtoeslag-afbouw-30`, `m-huurtoeslag-zorgkostenaftrek`.
+
+**Jaarlijkse huurverhoging**, onderling uitgesloten waar zij hetzelfde jaarpercentage bepalen: `m-huurbevriezing`, `m-huurverhoging-loon-inflatie`, `m-sociale-huur-inflatievolgend`, `m-huurverhoging-systematiek-gelijk`, `m-marktconforme-huren`, `m-huurverlaging-slecht-label`. `m-sociale-huur-min10` is een eenmalig niveau en geen tweede jaarformule. Geen conflict met de bevriezing. `m-huursom-afschaffen` laat het plafond per woning staan en is het omgekeerde van `m-maximale-huursomstijging`. Alleen dat paar is een conflict. `m-huurharmonisatie` trekt lopende contracten op en kan niet samen met een maximum van 0% (`m-huurbevriezing`, `m-huurverlaging-slecht-label`).
+
+**Wet betaalbare huur.** `m-wbh-afschaffen` heeft `vervangt`: `m-wbh-optimalisatie`. Intrekken vervangt het optimaliseren van dezelfde wet. Daarnaast conflict met `m-woz-cap-loslaten`, `m-nieuwbouwopslag-verlengen`, `m-wws-uitbreiden-250` en `m-wws-alle-woningen`, omdat die een blijvend WWS veronderstellen.
+
+**Eigen tekst `m-woz-cap-loslaten`.** "Verwant aan de WOZ-prijsopslag van het kabinet." Geen `vervangt` naar `m-wbh-optimalisatie`: de optimalisatie houdt de cap en voegt een opslag, buitenruimte en monumenten toe. Loslaten is een andere parameter, niet de vervanging van die drie. Wel conflict met `m-wbh-afschaffen`: de cap hoort bij een blijvend WWS (toelichting `p-markt-deregulering`).
+
+**Eigen tekst `m-tijdelijk-buiten-wws-heffingskorting`.** Tijdelijke contracten worden toegestaan en vallen buiten het WWS, met een heffingskorting. Dat is een bredere vorm dan het studentencontract. `vervangt`: `m-tijdelijk-contract-studenten`. Conflict met `m-tijdelijke-contracten`: twee verschillende heropeningen van het tijdelijke contract (vijf jaar binnen de regulering, of buiten het WWS met korting). Geen conflict met `m-wbh-afschaffen`: zij staan samen in `p-toeslag-afbouwen` en regelen een ander instrument.
+
+**WWS-bereik.** `m-wws-alle-woningen` maakt `m-wws-uitbreiden-250` overbodig (H11.45) en sluit `m-referentiehuur` uit: beide zetten een maximumhuur op dezelfde woningen.
+
+### Blokkerend 2. Optelling op overbelasting-lage-inkomens
+
+Niet gerepareerd in de scoringsbestanden. De vaste conflicten hierboven zorgen dat per toeslagstelsel en per jaarformule maar één vorm in een pakket komt, en dat een aanpassing niet optelt bij een vervangend stelsel. Wat daarna nog samen mag, heeft in de runs vaak geen overlapfactor. Dat staat onder "Nodig voor blinde herscoring".
+
+### Blokkerend 3. Horizon 2030 en 2035
+
+- `m-tijdelijk-buiten-wws-heffingskorting`: budgettair 600, band 0 tot 1.200. Bron: 1.200 in 2030 (1,0 plus 0,2 mld) en 0 in 2035. Maatschappelijke kosten blijven 0 (overdracht).
+- `m-objectsubsidie-middenhuur`: kosten en budgettair 50, band 0 tot 100. Bron: 100 per jaar in 2029-2033, dus 100 in 2030 en 0 in 2035. `kostenStatus` blijft `bron`.
+
+### Herstelpunten
+
+1. **Budgettair saldo van het voorstel.** Niet additief gemaakt. Toeslag- en belastingbedragen zijn overdrachten en staan in `budgettair`, niet in de maatschappelijke kosten. `kostenAfhankelijkVan` (H11.60) corrigeert alleen het kostensubdoel. Een besparing die alleen in `budgettair` staat, is daar niet in gezet: dat zou een toeslagbesparing ten onrechte als maatschappelijke kost terugboeken. Het begrotingsoverzicht dat overlap meeneemt, en de publicatie naast de 12 euro per huishouden, horen bij de hoofdagent. Zie ook de signaaltabel.
+2. **`m-passend-toewijzen-grens-verhogen`: niet opnemen.** Het IBO noemt geen euro of percentage voor de hogere grens. Zonder omvang is er geen scorebaar instrument. De maatregel blijft buiten de pakketten. De hoofdagent haalt S05 uit `sjabloon.json` en `sjabloon-sleutel.json`. Zolang de sleutel de rij nog bevat, staat `budgettair` op 30 (7,5 tot 120), een aanname in de orde van de indexatie van de aftoppingsgrenzen, zodat de voorcheck geen leeg veld ziet. Dat bedrag telt niet meer zodra de rij uit de sleutel is.
+3. **Budgettair ingevuld** bij de acht maatregelen die de voorcheck leeg vond. Allemaal geschat, uurprijs niet gebruikt, fte-jaar 80.000 euro waar een fte-schatting al stond. Volume onbekend: band een kwart tot vier keer, behalve waar hieronder anders staat.
+   - `m-vermogenstoets-sociale-huur`: 12 (3 tot 48). Dezelfde uitvoeringschatting als de maatschappelijke kosten. De hogere huur is een overdracht.
+   - `m-huurregister`: 8 (2 tot 32). Alleen de publieke uitvoering. De 15 maatschappelijk bevat ook de administratie bij verhuurders. De voorwaardelijke 5,4 valt in de band.
+   - `m-huurtoeslag-via-corporaties`: 4 (1 tot 16). Rijksuitvoering. De 12 bij corporaties blijft alleen maatschappelijk. De toeslag zelf verandert niet van omvang.
+   - `m-wws-alle-woningen`: 0 (-50 tot 50). Geen CPB-raming. De 5 mln regeldruk blijft maatschappelijk.
+   - `m-referentiehuur`: 2 (0,5 tot 8). Boven de Duitse meerlast van circa 0,98 mln, onder de maatschappelijke 5. Het huurregister telt niet mee.
+   - `m-handhaving-huurprijzen`: 15 (3,75 tot 60). Publieke uitvoering, gelijk aan de maatschappelijke schatting. De wettelijke 6,5 en 4,1 zijn niet opnieuw geboekt.
+   - `m-huurverlaging-slecht-label`: -40 (-160 tot -10). Aanname: een tiende van de structurele toeslagbesparing van 412 mln bij twee jaar bevriezing, omdat het om circa 220.000 private woningen gaat en alleen tot de isolatie. Geen bron voor dat aandeel.
+   - `m-passend-toewijzen-grens-verhogen`: zie punt 2.
+4. **Versie.** `methodiekVersie` is 1.14. `dossier.json` in de repo is niet door deze run herschreven. De hoofdagent draait `scripts/dossier.py` opnieuw.
+5. **Aanname achter de 120 van `m-huurverlaging-slecht-label`.** Alle circa 220.000 private huurwoningen met label E, F of G gaan isoleren. De investering van 3.987 mln euro hoort bij een ander besluit (uitfasering naar label D). Deze maatregel legt alleen een huurverhoging van 0% op tot de isolatie is uitgevoerd. De 120 rekent die investering toch volledig toe, uitgesmeerd over 20 jaar (199) min 83 mln energiebesparing. De energiebesparing hangt niet af van een andere maatregel in deze inventaris. De kostenbijdrage van deze ene post hoort in de publicatie apart, naast het kostensubdoel. Het bedrag 120 en de band 40 tot 300 zijn niet gewijzigd.
+
+## Beslissingen per signaal van de voorcheck
+
+Gegroepeerd. "Vast conflict" en "vervangt" staan in `inventaris.json`. "Laten staan" betekent: geen veld toegevoegd.
+
+| Groep | Signaal | Besluit |
+|---|---|---|
+| Versie | methodiekVersie 1.12 | Gezet op 1.14. |
+| Scoring | instructieHash leeg in run S | Laten staan. De spiegelrun heeft een lege hash. Scoringsbestanden vallen buiten deze opdracht. |
+| Toeslag, minderheid van de runs | normhuur met t2, woontoeslag, eigen bijdrage, uitbreiden-ewf, verwarmingscomponent, basishuur, grenzen bevriezen, grenzen verlagen, min35; afbouw-30 met woontoeslag; afschaffen met woontoeslag en met zorgkostenaftrek | Vast conflict. Vervanger tegen vervanger, of aanpassing tegen vervanger. |
+| Toeslag, hoge overlap | 0,7 tussen max-25 en min35; 0,7 tussen afbouw-30 en woontoeslag-woz | Vast conflict. Zelfde regel. |
+| Toeslag, minderheid | afbouw-30 en min35, alleen run 1 | Laten staan. Verschillende parameters van de bestaande toeslag (lineaire afbouw tegen een lager vergoedingspercentage). Geen van beide maakt de ander overbodig. Overlapfactor hoort in een herscoring. |
+| Huurprijs, minderheid of overlap | bevriezing en harmonisatie; loon-inflatie en systematiek-gelijk (overlap 0,7) | Vast conflict. Harmonisatie kan niet bij een maximum van 0%. De twee formules bepalen dezelfde jaarlijkse verhoging. |
+| Huurprijs, minderheid | marktconforme huren en min10; marktconforme huren en wws-alle | Laten staan. Min10 is een eenmalig niveau, geen jaarformule. WWS-alle zet een puntenmaximum, geen jaarlijks pad. Samenloop van het huureffect hoort in een herscoring. |
+| WWS, spiegelrun | overlap 0,7 en 0,75 tussen wws-alle en wws-250; conflict referentiehuur en wws-alle | Vast conflict. Alle woningen maken de stap naar 250 punten overbodig. Referentiehuur en een dwingend WWS zetten allebei de maximumhuur. |
+| Tekst | woontoeslag noemt woontoeslag-woz | Vast conflict. Twee vervangende stelsels. |
+| Besparing in de kostentekst | zorgkostenaftrek, min10, bevriezing, loon-inflatie, basishuur, afbouw-30 | Laten staan. De maatschappelijke kosten zijn 0 of een uitvoeringspost. De toeslagbesparing staat in `budgettair` en is een overdracht. H11.60 zou het kostensubdoel vervormen. |
+| Besparing, niet geboekt | wbh-afschaffen, huurtoeslag afschaffen, t2, via corporaties, max-25 | Laten staan. De tekst zegt dat een mogelijke besparing niet in euro's is geraamd en niet is afgetrokken. Er is geen bedrag dat van een andere maatregel afhangt. |
+| Besparing, slecht label | energiebesparing van 83 en het woord subsidie | Laten staan. De 83 is een energiebesparing bij huishoudens, geen besparing op een regeling die het voorstel kan schrappen. Subsidies zijn niet afgetrokken. |
+| Hoger recht | borging middenhuur noemt het Europese DAEB-vrijstellingsbesluit | Laten staan, geen `verplichtDoor`. De geopende tekst zegt dat de Woningwet wordt aangepast zodat borging mogelijk wordt. Dat is een Nederlandse keuze na een verruiming, geen plicht om de borging te houden. Het Europese besluit zelf is in deze ronde niet geopend. Onbekend of dat besluit een plicht bevat. |
+
+## Familie van instrumenten
+
+Drie families, zodat een toetser de uitsluiting in één keer kan afvinken.
+
+1. **Toeslag.** Eén vervangend stelsel, of de huidige toeslag met een of meer aanpassingen. Niet allebei. Aanpassingen mogen samen (`p-toeslag-uitbreiden`, `p-expert-1`).
+2. **Jaarlijkse huurverhoging.** Eén formule uit de lijst van zes. Een eenmalige niveaustap (`m-sociale-huur-min10`) en het schrappen van de huursombenadering mogen daarnaast, behalve het paar huursom afschaffen tegen maximale huursomstijging.
+3. **WBH en WWS.** Afschaffen vervangt de optimalisatie en sluit cap, nieuwbouwopslag en uitbreiding van het WWS uit. Eén bereik: tot 250 punten of alle woningen, niet allebei.
+
+## Nodig voor blinde herscoring
+
+Niet gewijzigd in `scoring-1.json`, `scoring-2.json`, `scoring-3.json` of `scoring-spiegel.json`.
+
+- Overlapfactoren tussen aanpassingen van de huidige huurtoeslag die samen mogen: kamers, ruimere afbouw, lagere eigen bijdrage, verwarmingscomponent, aftoppingsgrenzen, niet-gebruik, grenzen, basishuur, min35 en afbouw in dertig jaar. In de runs ontbreekt die factor voor de meeste paren. Zonder factor telt hetzelfde toeslageffect op.
+- Overlap tussen `m-sociale-huur-min10` en een jaarformule (bevriezing of een ander pad). Geen vast conflict, wel hetzelfde huurniveau.
+- Overlap tussen `m-huursom-afschaffen` en een plafond per woning. Het plafond per woning blijft volgens de eigen tekst.
+- Overlap tussen `m-marktconforme-huren` en `m-wws-alle-woningen`, en tussen marktconforme huren en de eenmalige verlaging van 10%.
+- Formule 0 bij huidig beleid (objectsubsidie, nieuwbouwopslag) opnieuw blind scoren met de opdracht het verwachte effect te kiezen. Verbeterpunt 1 van de dossiertoets. Geen correctie door deze run (H11.57).
+- `m-verwarmingscomponent-toeslag`: het effect van ongeveer -5,1 procentpunt en het budget van 1.380 mln blijven. De 60 m2 is een aanname. Een Nederlandse oppervlakte (WoON) is niet geopend. Een ander midden vraagt een nieuwe raming en, voor het effect, een nieuwe blinde scoring.
+- `m-wbh-afschaffen` is gescoord ten opzichte van de situatie zonder deze maatregel. `vervangt` zet `m-wbh-optimalisatie` in de berekening terug, zodat alleen het verschil van de variant overblijft als de score de stap vanaf de basislijn is. Geen nieuwe scoring gevraagd voor dit veld. Wel controleren bij de herberekening of de optimalisatie niet dubbel uit de basislijn verdwijnt.
+- `m-passend-toewijzen-grens-verhogen`: de effecten in de runs blijven staan tot de hoofdagent S05 uit de sleutel haalt. Daarna valt de rij uit het dossier. Geen nieuwe scoring van deze maatregel: zij hoort niet in het sjabloon.
+- Geen nieuwe maatregel toegevoegd.

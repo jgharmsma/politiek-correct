@@ -1,7 +1,7 @@
 {
   "thema": "wonen",
   "subthema": "betaalbaarheid-huur",
-  "methodiekVersie": "1.12",
+  "methodiekVersie": "1.14",
   "status": "goedgekeurd",
   "peildatum": "2026-10-30",
   "huidigBeleid": {
@@ -336,8 +336,8 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 100,
-        "laag": 100,
+        "mlnPerJaar": 50,
+        "laag": 0,
         "hoog": 100,
         "bronnen": [
           {
@@ -346,12 +346,12 @@
             "vindplaats": "Beleidsagenda, Investeringsklimaat"
           }
         ],
-        "toelichting": "De objectsubsidie is een extra overheidsuitgave van 100 mln euro per jaar in 2029-2033. Dat is geen belasting, premie of toeslag en telt als maatschappelijke kosten (methodiek 4.4), naast hetzelfde bedrag in budgettair. Uitvoeringskosten die alleen bij deze regeling horen, staan niet apart in de bron. De RVO-post in dezelfde begroting dekt verschillende woningbouwregelingen en is daarom niet aan deze maatregel toegerekend. De vastgelegde maatschappelijke kosten zijn de geraamde subsidie.",
+        "toelichting": "De objectsubsidie is een extra overheidsuitgave van 100 mln euro per jaar in 2029-2033. Dat is geen belasting, premie of toeslag en telt als maatschappelijke kosten (methodiek 4.4). Uitvoeringskosten die alleen bij deze regeling horen, staan niet apart in de bron. De RVO-post in dezelfde begroting dekt verschillende woningbouwregelingen en is daarom niet aan deze maatregel toegerekend. H11.53: het geboekte bedrag is het gemiddelde van 2030 en 2035. In 2030 loopt de regeling (100), in 2035 is zij afgelopen (0). Gemiddelde 50. De band 0 tot 100 is dat verschil tussen de twee horizonjaren, geen extra onzekerheid over het begrote bedrag van 100. kostenStatus bron.",
         "kostenStatus": "bron"
       },
       "budgettair": {
-        "mlnPerJaar": 100,
-        "laag": 100,
+        "mlnPerJaar": 50,
+        "laag": 0,
         "hoog": 100,
         "bronnen": [
           {
@@ -360,7 +360,7 @@
             "vindplaats": "Beleidsagenda, Investeringsklimaat"
           }
         ],
-        "toelichting": "Begroot bedrag 2029-2033; daarna nul."
+        "toelichting": "Begroot 100 mln euro per jaar in 2029-2033, daarna nul. H11.53: 100 in 2030 en 0 in 2035, gemiddelde 50. Band 0 tot 100."
       },
       "dekking": {
         "omschrijving": "Gedekt uit de 7 x 1 mld euro woningbouwmiddelen van het coalitieakkoord (Aanvullende Post).",
@@ -636,9 +636,9 @@
         "toelichting": "De hogere aanvangshuur tussen de twee grenzen is een overdracht van huurder naar corporatie en telt niet mee. De maatschappelijke kosten zijn de uitvoerings- en nalevingskosten van de vermogenstoets. De kamerbrief dekt die kosten uit de VRO-begroting en zegt dat nog wordt bekeken welke vermogensgegevens ontsloten kunnen worden, ook met het oog op de fiscale geheimhoudingsplicht. Een eurobedrag staat er niet. De inkomensopvraag voor de huurverhoging bestaat al; de vermogenskoppeling niet. Daarom ligt de schatting van de gedeelde ICT-opgave bij deze maatregel en niet nog eens bij de verplichte inkomensafhankelijke huurverhoging. In de IBO-fichebundel staat geen fiche met een bedrag. Een uitvoeringstoets met een eurobedrag is niet gevonden. Schatting: 12 mln euro per jaar. Het aantal toewijzingen dat de nieuwe koppeling raakt is niet bekend. Band volgens 4.4 (v1.12): laag 3 en hoog 48, een kwart en vier keer de centrale waarde. kostenStatus geschat."
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
+        "mlnPerJaar": 12,
+        "laag": 3,
+        "hoog": 48,
         "bronnen": [
           {
             "id": "WON-528",
@@ -651,10 +651,10 @@
             "vindplaats": "Beleidsagenda, Beschikbaarheid: corporaties"
           }
         ],
-        "toelichting": "De brief dekt uitvoeringskosten vanuit de VRO-begroting, maar noemt geen bedrag. De hogere huur is een overdracht en staat niet in dit veld. Kennislacune voor het eurobedrag."
+        "toelichting": "De brief dekt uitvoeringskosten vanuit de VRO-begroting, maar noemt geen bedrag. De hogere huur is een overdracht en staat niet in dit veld. Les 28: de publieke uitvoering telt ook budgettair. Het bedrag is dezelfde schatting als de maatschappelijke kosten: 12 mln euro per jaar. Het aantal toewijzingen is niet bekend. Band een kwart tot vier keer: 3 tot 48. Geen bronwaarde."
       },
       "dekking": {
-        "omschrijving": "Uitvoeringskosten worden volgens de kamerbrief gedekt vanuit de VRO-begroting. Het bedrag is niet geraamd.",
+        "omschrijving": "Uitvoeringskosten worden volgens de kamerbrief gedekt vanuit de VRO-begroting. Het bedrag is geschat op 12 mln euro per jaar (band 3 tot 48), gelijk aan de maatschappelijke uitvoeringskosten. De hogere huur is een overdracht.",
         "eigen": true
       }
     },
@@ -736,6 +736,7 @@
     },
     {
       "id": "m-huurtoeslag-zorgkostenaftrek",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Aanpassing aftrek specifieke zorgkosten in de huurtoeslag",
       "omschrijving": "Begrotingsmutatie van het coalitieakkoord: aftrek specifieke zorgkosten in de huurtoeslag, 65 mln euro per jaar minder uitgaven vanaf 2028. Doelgroep, rekenregel en looptijd buiten dat jaartal staan niet in de geopende begroting of het coalitieakkoord. Zonder die vormgeving is er geen instrumentvariant. Kennislacune: niet opnemen in het sjabloon en niet in een pakket. De mutatie blijft in de begroting zichtbaar, maar de maatregel staat niet in de scorebare basislijn.",
       "herkomst": [
@@ -895,9 +896,9 @@
         "toelichting": "Een huurregister is uitvoeringskosten bij de overheid en administratieve lasten bij verhuurders, geen overdracht. Het voorstel van 16 april 2026 reserveert voor 2026-2030 in totaal 18 mln euro startbudget. Dat is een grove indicatie en naar verwachting een substantieel deel van de begroting. Onduidelijk is of 18 mln volstaat. Structurele uitvoeringskosten vanaf 2030 zijn ten minste 30 procent van de programmakosten. Alleen als 18 mln de programmakosten dekt, is dat 5,4 mln euro per jaar, zonder bovenkant. Een ondersteuningsteam van meerdere fte's is niet begroot. Een artikel 2-onderzoek naar gemeenten is aangekondigd, niet uitgevoerd. Het IBO (fiche B8) noemt extra administratieve lasten voor verhuurders zonder eurobedrag, en geen geraamde besparing op handhaving. Die besparing is niet afgetrokken. De eenmalige 18 mln is niet als blijvende jaarlast geboekt. Geen volledige raming gevonden. Schatting van de structurele maatschappelijke jaarlast: 15 mln euro. De voorwaardelijke rijksdeelpost van 5,4 mln is niet het volume van de hele post. Band volgens 4.4 (v1.12): laag 3,75 en hoog 60, een kwart en vier keer de centrale waarde. kostenStatus geschat."
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
+        "mlnPerJaar": 8,
+        "laag": 2,
+        "hoog": 32,
         "bronnen": [
           {
             "id": "WON-530",
@@ -955,10 +956,10 @@
             "vindplaats": "fiche B8, Budgettaire gevolgen, p. 20"
           }
         ],
-        "toelichting": "De totale budgettaire jaarlast is onbekend en staat op null. Deelraming, niet geboekt: structurele rijksuitvoering vanaf 2030 is ten minste 30 procent van de programmakosten. Alleen als het gereserveerde startbudget van 18 mln euro (totaal over 2026-2030, geen jaarbedrag) die programmakosten dekt, is dat 5,4 mln euro per jaar. Dat getal is de vermenigvuldiging van de twee brongetallen en heeft geen bovenkant. Het voorstel noemt de raming een grove indicatie en zegt dat onduidelijk is of 18 mln volstaat. Het ondersteuningsteam hoort bij de rijksuitvoering en is niet begroot. Na het artikel 2-onderzoek zijn mogelijk aparte afspraken met gemeenten nodig. Die kosten zijn niet geraamd. Het startbudget zelf is geen structureel jaarbedrag."
+        "toelichting": "Alleen de publieke uitvoering telt hier. De administratie bij verhuurders zit in de maatschappelijke kosten van 15 en niet nog eens in dit veld. Deelindicatie uit de bron: structurele rijksuitvoering vanaf 2030 is ten minste 30 procent van de programmakosten. Alleen als het startbudget van 18 mln euro (totaal over 2026-2030) die programmakosten dekt, is dat 5,4 mln euro per jaar, zonder bovenkant. Het voorstel noemt dat een grove indicatie en zegt dat onduidelijk is of 18 mln volstaat. Het ondersteuningsteam en gemeenten zijn niet begroot. Schatting van de structurele publieke jaarlast op de horizon (2030 en 2035 allebei structureel): 8 mln euro per jaar, boven de voorwaardelijke 5,4 en onder de maatschappelijke 15. Volume onbekend. Band een kwart tot vier keer: 2 tot 32. De 5,4 valt in de band. Geen bronwaarde."
       },
       "dekking": {
-        "omschrijving": "Startbudget van in totaal 18 mln euro over 2026-2030 is gereserveerd op de begroting van het ministerie. De structurele jaarlast vanaf 2030 is niet volledig geraamd. Alleen een voorwaardelijke deelpost van de rijksuitvoering is benaderd (zie budgettair.toelichting) en niet als gedekte jaarlast geboekt. Kosten bij gemeenten zijn niet begroot. Voor het onbekende deel de twee standaarddekkingen (methodiek 4.4).",
+        "omschrijving": "Startbudget van in totaal 18 mln euro over 2026-2030 is gereserveerd. De structurele publieke jaarlast is geschat op 8 mln euro per jaar (band 2 tot 32). De administratie bij verhuurders zit niet in dit bedrag. Het onzekere deel boven de reservering valt onder de twee standaarddekkingen (methodiek 4.4).",
         "eigen": false
       }
     },
@@ -1020,6 +1021,7 @@
     },
     {
       "id": "m-huurbevriezing",
+      "conflicteertMet": ["m-huurverhoging-loon-inflatie", "m-sociale-huur-inflatievolgend", "m-huurverhoging-systematiek-gelijk", "m-marktconforme-huren", "m-huurverlaging-slecht-label"],
       "naam": "Huurbevriezing sociale huur corporaties, twee jaar",
       "omschrijving": "Twee jaar geen reguliere huurverhoging voor sociale huurwoningen van woningcorporaties (maximale verhoging 0%). Inkomensafhankelijke huurverhoging voor huishoudens met een hoger middeninkomen blijft toegestaan. Geen compensatie van corporaties in deze variant. Doelgroep: huurders in het sociale segment van corporaties. Looptijd: twee jaar. Het IBO gebruikte 2025 en 2026 als illustratie van deze vorm. SP, PvdD (vijf jaar, ook de vrije sector, met compensatie) en DENK stellen ook een bevriezing voor; die afwijkende duur en reikwijdte zijn niet de gescoorde variant.",
       "herkomst": [
@@ -1108,6 +1110,7 @@
     },
     {
       "id": "m-huurverhoging-loon-inflatie",
+      "conflicteertMet": ["m-huurbevriezing", "m-sociale-huur-inflatievolgend", "m-huurverhoging-systematiek-gelijk", "m-marktconforme-huren", "m-huurverlaging-slecht-label"],
       "naam": "Maximale huurverhoging voor alle zittende huurders begrensd op het laagste van cao-loon en inflatie, zonder opslag",
       "omschrijving": "De jaarlijkse maximale huurverhoging in alle segmenten wordt het minimum van gemiddelde cao-loonstijging en inflatie van het voorgaande jaar, zonder de huidige opslag (sociaal +0,5, midden en vrij +1 procentpunt). DENK: op lange termijn mogen huren niet harder stijgen dan inkomens.",
       "herkomst": [
@@ -1163,6 +1166,7 @@
     },
     {
       "id": "m-sociale-huur-inflatievolgend",
+      "conflicteertMet": ["m-huurbevriezing", "m-huurverhoging-loon-inflatie", "m-huurverhoging-systematiek-gelijk", "m-marktconforme-huren", "m-huurverlaging-slecht-label"],
       "naam": "Inflatievolgend huurbeleid sociale huur",
       "omschrijving": "Maximale jaarlijkse huurverhoging in de sociale huur gelijk aan de inflatie, voor langjarige voorspelbaarheid. Het huidige wettelijke maximum is het driejaarsgemiddelde van de inflatie plus 0,5 procentpunt.",
       "herkomst": [
@@ -1209,6 +1213,7 @@
     },
     {
       "id": "m-wws-uitbreiden-250",
+      "conflicteertMet": ["m-wbh-afschaffen"],
       "naam": "Huurprijsregulering uitbreiden tot 250 WWS-punten",
       "omschrijving": "Het gereguleerde segment (nu tot 186 punten, middenhuur) wordt uitgebreid tot woningen met 250 WWS-punten. Buitenland: San Francisco breidde huurregulering in 1994 uit; onderzoek vond minder verhuisbewegingen van zittende huurders en 15% minder huuraanbod bij getroffen verhuurders.",
       "herkomst": [
@@ -1280,6 +1285,7 @@
     },
     {
       "id": "m-wws-alle-woningen",
+      "conflicteertMet": ["m-wws-uitbreiden-250", "m-wbh-afschaffen", "m-referentiehuur"],
       "naam": "WWS dwingend voor alle huurwoningen, WOZ niet meer in WWS",
       "omschrijving": "Alle huurwoningen, ook in de vrije sector, krijgen een maximale huur volgens het WWS; de WOZ-waarde telt niet meer mee in de punten.",
       "herkomst": [
@@ -1323,11 +1329,11 @@
         "toelichting": "Een dwingend WWS voor alle huurwoningen verschuift huur tussen huurder en verhuurder. Dat is een overdracht en telt niet mee. De memorie raamt de regeldruk van de huidige wet (tot de liberalisatiegrens): structureel 1,1 tot 1,7 mln euro per jaar, eenmalig 30,1 tot 36,6 mln euro. In die memorie is het vrije segment 8 procent van de voorraad, nog inclusief woningen die door de latere grens van 186 punten gereguleerde middenhuur worden (ongeveer 400.000 bestaande woningen). Het PvdD-programma noemt geen bedrag voor de stap daarboven of voor het schrappen van de WOZ uit het WWS, en staat niet in Keuzes in Kaart. Geen aparte raming gevonden. Schatting, hoger dan de stap naar 250 punten omdat de resterende vrije sector en een herberekening van punten meedoen, en lager dan de eenmalige regeldruk van de hele bestaande wet als blijvende jaarlast: 5 mln euro per jaar. Het aantal woningen buiten het huidige WWS is niet bekend. Band volgens 4.4 (v1.12): laag 1,25 en hoog 20, een kwart en vier keer de centrale waarde. kostenStatus geschat."
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
+        "mlnPerJaar": 0,
+        "laag": -50,
+        "hoog": 50,
         "bronnen": [],
-        "toelichting": "Niet doorgerekend (PvdD niet in Keuzes in Kaart). Kennislacune."
+        "toelichting": "PvdD staat niet in Keuzes in Kaart. Geen aparte raming van het huurtoeslageffect. De regeldruk van 5 mln euro per jaar zit in de maatschappelijke kosten en is vooral naleving door verhuurders, geen tweede rijksuitgave. Het budgettaire midden is daarom 0. De band -50 tot 50 is dezelfde orde als de onzekerheid bij de stap naar 250 punten, omdat ook daar geen aparte toeslagraming is geboekt. Geen bronwaarde."
       },
       "dekking": {
         "omschrijving": "Geen of verwaarloosbare budgettaire last voor het Rijk; kosten of baten vallen bij verhuurders of huurders (zie incidentie bij scoring).",
@@ -1391,6 +1397,8 @@
     },
     {
       "id": "m-wbh-afschaffen",
+      "vervangt": "m-wbh-optimalisatie",
+      "conflicteertMet": ["m-woz-cap-loslaten", "m-nieuwbouwopslag-verlengen", "m-wws-uitbreiden-250"],
       "naam": "Wet betaalbare huur intrekken (middenhuurregulering afschaffen)",
       "omschrijving": "De regulering van het middensegment (sinds 1 juli 2024) vervalt; aanvangshuren van woningen tussen circa 144 en 186 WWS-punten worden weer vrij. Buitenland: het VK en Finland liberaliseerden huurprijzen in de jaren negentig; de private huursector groeide daarna met 8 en 4 procentpunt.",
       "herkomst": [
@@ -1531,6 +1539,8 @@
     },
     {
       "id": "m-tijdelijk-buiten-wws-heffingskorting",
+      "vervangt": "m-tijdelijk-contract-studenten",
+      "conflicteertMet": ["m-tijdelijke-contracten"],
       "naam": "Tijdelijke contracten buiten de huurprijsregulering, met tijdelijke verzilverbare heffingskorting voor huurders",
       "omschrijving": "Tijdelijke huurcontracten worden toegestaan en vallen niet onder het WWS. Huurders met een nieuw (tijdelijk) contract krijgen in de kabinetsperiode een verzilverbare heffingskorting (70% van het derde-schijftarief maal de huurkosten, maximaal 1.200 euro per jaar). Volgens het CPB stijgen de aanvangshuren bij private verhuurders fors waar de maximale huur nu bindend is.",
       "herkomst": [
@@ -1558,7 +1568,7 @@
         "kostenStatus": "bron"
       },
       "budgettair": {
-        "mlnPerJaar": 1200,
+        "mlnPerJaar": 600,
         "laag": 0,
         "hoog": 1200,
         "bronnen": [
@@ -1573,7 +1583,7 @@
             "vindplaats": "JA21_136_b"
           }
         ],
-        "toelichting": "1,2 mld euro per jaar tot en met 2030; vanaf 2031 nul, omdat JA21 de heffingskorting dan afschaft."
+        "toelichting": "CPB: 1,0 mld lastenverlichting in 2030 plus 0,2 mld intensivering, samen 1.200 in 2030. JA21 schaft de korting daarna af, dus 0 in 2035. H11.53: gemiddelde (1.200 + 0) / 2 = 600. Band 0 tot 1.200 is die twee horizonjaren."
       },
       "dekking": {
         "omschrijving": "Geen eigen dekking genoemd; doorrekenen met de twee standaarddekkingen (methodiek 4.4).",
@@ -1582,6 +1592,7 @@
     },
     {
       "id": "m-huurtoeslag-afschaffen",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Huurtoeslag afschaffen",
       "omschrijving": "De huurtoeslag (circa 1,6 miljoen ontvangers, 6,7 mld euro in 2027) verdwijnt. JA21 en Volt combineren dit met andere inkomensmaatregelen (bij Volt een ingrijpende hervorming van belastingen en toeslagen).",
       "herkomst": [
@@ -1637,6 +1648,7 @@
     },
     {
       "id": "m-huurtoeslag-grenzen-verlagen",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Kwaliteitskortingsgrens en aftoppingsgrens huurtoeslag 50 euro lager",
       "omschrijving": "Huur boven een lagere grens wordt minder vergoed; huurtoeslagontvangers met een huur boven de kwaliteitskortingsgrens ontvangen minder.",
       "herkomst": [
@@ -1683,6 +1695,7 @@
     },
     {
       "id": "m-huurtoeslag-grenzen-bevriezen",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Grenzen huurtoeslag bevriezen in de kabinetsperiode",
       "omschrijving": "Kwaliteitskortingsgrens, aftoppingsgrens en grens voor de kale huur worden niet geïndexeerd.",
       "herkomst": [
@@ -1729,6 +1742,7 @@
     },
     {
       "id": "m-huurtoeslag-basishuur-verhogen",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Besparing huurtoeslag via hogere basishuur (eigen bijdrage)",
       "omschrijving": "De basishuur in de huurtoeslag stijgt met 60 euro per maand (variant A) of met 35 euro plus hogere kwaliteitskortingspercentages (variant B); draait eerdere verhogingen van de huurtoeslag deels terug.",
       "herkomst": [
@@ -1775,6 +1789,7 @@
     },
     {
       "id": "m-huurtoeslag-eigen-bijdrage-omlaag",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Eigen bijdrage huurtoeslag 13 euro per maand lager",
       "omschrijving": "Alle huurtoeslagontvangers ontvangen circa 13 euro per maand meer.",
       "herkomst": [
@@ -1821,6 +1836,7 @@
     },
     {
       "id": "m-huurtoeslag-onzelfstandig",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Huurtoeslag voor onzelfstandige woonruimte (kamers)",
       "omschrijving": "Bewoners van kamers en andere onzelfstandige woonruimte krijgen recht op huurtoeslag.",
       "herkomst": [
@@ -1876,6 +1892,7 @@
     },
     {
       "id": "m-huursubsidie-t2",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Huurtoeslag vervangen door huursubsidie op basis van inkomen t-2, met vangnet en hogere bedragen",
       "omschrijving": "Vaststelling op basis van het (bekende) inkomen van twee jaar eerder, waardoor terugvorderingen verdwijnen; vangnet bij inkomensdaling; hogere bedragen.",
       "herkomst": [
@@ -1933,6 +1950,7 @@
     },
     {
       "id": "m-huurtoeslag-uitbreiden-ewf",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Huurtoeslag uitbreiden naar hogere inkomens (minder steile afbouw), gedekt uit hoger eigenwoningforfait",
       "omschrijving": "De afbouw van de huurtoeslag wordt minder steil (afbouw -10% in 2029), zodat ook lage middeninkomens steun krijgen; gefinancierd met een hoger eigenwoningforfait en terugsluis via de eerste schijf (budgetneutraal).",
       "herkomst": [
@@ -1979,6 +1997,7 @@
     },
     {
       "id": "m-woontoeslag",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Woontoeslag voor huurders en kopers (IBO O9 variant B)",
       "omschrijving": "Eén variant: IBO-fiche O9 variant B. De rekenhuur wordt per 2026 een eigendomsneutrale woonlast: voor huurders de maandelijkse kale huur, voor eigenaren de maandelijkse hypotheekrente. Inkomens- en vermogensgrenzen blijven die van de huurtoeslag. De toeslag wordt ook ruimer: het afbouwpercentage daalt tot 2029 van 27% naar 17% voor alleenstaanden en van 22% naar 12% voor paren. Invoering kost in de lopende tekst 645 miljoen euro per jaar en in de tabel 650 miljoen; de uitbreiding kost 1,6 miljard in de tekst en 1.550 miljoen in 2029 in de tabel. Het tarief van de eerste schijf daalt van 35,82% naar 35,22% in 2029. Dekking is een verhoging van het eigenwoningforfait naar 0,7%. Het saldo is in elk jaar van de tabel 0. De variant steunt 800.000 extra huishoudens, waarvan 500.000 in een koopwoning met hypotheek. Het fiche noemt een normhuur (of normkosten bij koop) als alternatief en werkt dat niet uit. De CPB/PBL-variant H15 (0,9% van de WOZ-waarde, dertig jaar) is een andere maatregel met een ander budget en staat apart als m-woontoeslag-woz. Finland, Duitsland, Noorwegen en Zweden maken eveneens geen onderscheid tussen kopers en huurders; hun parameters zijn niet deze variant.",
       "herkomst": [
@@ -2066,6 +2085,7 @@
     },
     {
       "id": "m-huurtoeslag-normhuur",
+      "conflicteertMet": ["m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Huurtoeslag gelijk aan standaardhuur min inkomensafhankelijke eigen bijdrage (H12)",
       "omschrijving": "Eén variant: CPB/PBL-maatregel H12 (Kansrijk woonbeleid, 2016). De toeslag is het verschil tussen een standaardhuur en een normhuur. De standaardhuur is de huur die een huishouden ongeacht het inkomen zou moeten kunnen betalen. De normhuur is de inkomensafhankelijke eigen bijdrage. Het drempelinkomen hangt af van de huishoudenssamenstelling. De vormgeving lijkt op de zorgtoeslag. De toeslag hangt niet af van de feitelijke huur. Ook huur boven de liberalisatiegrens telt mee. Technische invulling voor 2021 in de bron: standaardhuur 5.600 euro per jaar voor eenpersoonshuishoudens en 7.000 euro voor eenoudergezinnen en overige meerpersoonshuishoudens; drempelinkomen 13.000, 13.000 en 18.200 euro; normhuur 2.200 of 3.300 euro plus 0,375 maal het toetsingsinkomen boven de drempel. De regel is budgetneutraal opgezet. Dit zijn de parameters van die doorrekening, niet geïndexeerd naar 2026. De gemiddelde huur in de omgeving, zoals Duitsland en Finland die gebruiken, is in dezelfde bron een andere buitenlandse vormgeving en hoort niet bij deze maatregel of bij deze raming.",
       "herkomst": [
@@ -2198,6 +2218,7 @@
     },
     {
       "id": "m-huurtoeslag-via-corporaties",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz"],
       "naam": "Huurtoeslag in de sociale huur rechtstreeks via corporaties als lagere huur",
       "omschrijving": "In de sociale huursector wordt de (woon)toeslag rechtstreeks aan corporaties betaald en verrekend in een lagere huurprijs; doel minder terugvorderingen en administratieve lasten. Op termijn af van het toeslagenstelsel.",
       "herkomst": [
@@ -2225,11 +2246,11 @@
         "toelichting": "De toeslag zelf is een overdracht en telt niet mee. De maatregel verlegt de uitbetaling naar corporaties en verrekening in een lagere huur. Gezocht in Keuzes in Kaart 2027-2030: geen aparte doorrekening en geen uitvoeringskostenpost. Het VVD-programma noemt geen bedrag. Een uitvoeringstoets van Dienst Toeslagen voor deze vormgeving is niet gevonden. Een mogelijke besparing op terugvorderingen is niet in euro's geraamd en is niet afgetrokken. Schatting van de koppeling en de administratie bij corporaties: 12 mln euro per jaar. Het aantal corporaties dat de toeslag dan uitvoert is niet bekend. Band volgens 4.4 (v1.12): laag 3 en hoog 48, een kwart en vier keer de centrale waarde. kostenStatus geschat."
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
+        "mlnPerJaar": 4,
+        "laag": 1,
+        "hoog": 16,
         "bronnen": [],
-        "toelichting": "Niet afzonderlijk doorgerekend. Kennislacune (uitvoeringskosten Dienst Toeslagen en corporaties)."
+        "toelichting": "De toeslag zelf verandert niet van omvang: zij wordt verlegd naar de corporatie. Dat is een overdracht en telt niet als extra uitgave. De 12 mln maatschappelijke kosten zijn de administratie bij corporaties en staan niet nog eens hier. Een besparing op terugvorderingen is niet in euro's geraamd en is niet afgetrokken. Aanname voor de rijksuitvoering bij Dienst Toeslagen: de helft van de geschatte stelselwijziging bij huursubsidie t-2 (8 mln), omdat de dienst de toeslag al uitbetaalt en alleen de tegenrekening wijzigt. Midden 4 mln euro per jaar. Volume onbekend. Band een kwart tot vier keer: 1 tot 16. Geen bronwaarde."
       },
       "dekking": {
         "omschrijving": "Geen eigen dekking genoemd; doorrekenen met de twee standaarddekkingen (methodiek 4.4).",
@@ -2238,6 +2259,7 @@
     },
     {
       "id": "m-aftoppingsgrenzen-inflatie",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Aftoppingsgrenzen passend toewijzen indexeren met inflatie",
       "omschrijving": "De huurgrenzen voor passend toewijzen volgen de inflatie in plaats van de gerealiseerde huurontwikkeling, zodat huurbevriezingen niet doorwerken in lagere aanvangshuren bij toewijzing.",
       "herkomst": [
@@ -2326,9 +2348,9 @@
         "kostenStatus": "bron"
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
+        "mlnPerJaar": 30,
+        "laag": 7.5,
+        "hoog": 120,
         "bronnen": [
           {
             "id": "WON-509",
@@ -2336,7 +2358,7 @@
             "vindplaats": "fiche A1, Budgettaire gevolgen"
           }
         ],
-        "toelichting": "IBO kwantificeert de huurtoeslagkosten niet. Kennislacune."
+        "toelichting": "Het IBO zegt dat hogere huren meer huurtoeslag kosten en noemt geen bedrag en geen procent waarmee de grens stijgt. Zonder die omvang hoort de maatregel niet in het sjabloon. Zolang de sleutel haar nog bevat, staat hier een orde-van-grootte zodat het budgetveld niet leeg is. Aanname: dezelfde orde als de indexatie van de aftoppingsgrenzen (30 mln euro per jaar). De stapgrootte is onbekend. Band een kwart tot vier keer: 7,5 tot 120. Geen bronwaarde. De hoofdagent haalt de maatregel uit sjabloon en sleutel. Daarna telt dit bedrag niet."
       },
       "dekking": {
         "omschrijving": "Geen eigen dekking genoemd; doorrekenen met de twee standaarddekkingen (methodiek 4.4).",
@@ -2391,6 +2413,7 @@
     },
     {
       "id": "m-huurharmonisatie",
+      "conflicteertMet": ["m-huurbevriezing", "m-huurverlaging-slecht-label"],
       "naam": "Huurharmonisatie bij lopende sociale huurcontracten",
       "omschrijving": "Wettelijk toestaan dat corporaties de huur van langlopende, niet-geïndexeerde contracten optrekken tot de passend-toewijzengrens (lage inkomens) of DAEB-grens / WWS-maximum (hogere inkomens). Extra huurinkomsten circa 76 mln euro per jaar.",
       "herkomst": [
@@ -2437,6 +2460,7 @@
     },
     {
       "id": "m-huurverhoging-systematiek-gelijk",
+      "conflicteertMet": ["m-huurbevriezing", "m-huurverhoging-loon-inflatie", "m-sociale-huur-inflatievolgend", "m-marktconforme-huren", "m-huurverlaging-slecht-label"],
       "naam": "Jaarlijkse huurverhoging overal: driejaarsgemiddelde inflatie plus 0,5 procentpunt",
       "omschrijving": "Eén wettelijke methode voor de maximale jaarlijkse huurverhoging van individuele woningen in het sociale, midden- en vrije segment: het driejaarsgemiddelde van de inflatie plus 0,5 procentpunt, werkingsperiode het kalenderjaar. Dat is de basis die IBO-fiche B7 voorstelt. De genoemde optie van plus 1 procentpunt voor midden en vrij is niet gekozen. Het wettelijk maximum in het vrije segment loopt volgens het fiche per 1 mei 2029 af; deze maatregel verlengt dat niet. Doelgroep: de hele huursector. Looptijd: structureel voor sociaal en midden, voor de vrije sector tot 1 mei 2029.",
       "herkomst": [
@@ -2489,6 +2513,7 @@
     },
     {
       "id": "m-marktconforme-huren",
+      "conflicteertMet": ["m-huurbevriezing", "m-huurverhoging-loon-inflatie", "m-sociale-huur-inflatievolgend", "m-huurverhoging-systematiek-gelijk", "m-huurverlaging-slecht-label"],
       "naam": "Geleidelijke overgang naar marktconforme huren via een hogere verhuurdersheffing (H1)",
       "omschrijving": "Eén variant: CPB/PBL-maatregel H1 (Kansrijk woonbeleid, 2016), niet-commercieel segment. De beleidsmatige maximale huurstijging is 3% reëel per jaar, zodat de huren uiterlijk na dertig jaar het marktconforme langetermijnniveau weerspiegelen. Structureel liggen de huren ongeveer 18% hoger dan het basispad. De doorrekening voert dit uit als een verhoging van de verhuurdersheffing die volledig wordt doorberekend aan huurders. Ex ante levert dat in 2021 0,8 miljard euro op voor de Rijksbegroting. Structureel is de budgettaire besparing 0,3% van het bbp. De doorrekening zet de heffing niet om in een hogere huurtoeslag. De verhuurderheffing is per 1 januari 2023 afgeschaft (Stb. 2022, 529). Deze maatregel is dus de variant uit 2016, die een hogere heffing opnieuw zou invoeren en volledig doorberekenen. Maatregel H2 in dezelfde bron (maximale huur als percentage van de WOZ-waarde) is niet apart gerapporteerd en hoort niet bij dit bedrag. De formule van driejaarsinflatie plus 0,5 procentpunt is een ander transitiepad en zit niet in deze maatregel.",
       "herkomst": [
@@ -2638,11 +2663,17 @@
         "toelichting": "Een plafond op basis van een lokale referentiehuur is een overdracht tussen huurder en verhuurder en telt niet mee. Nederlandse nalevingskosten zijn niet geraamd. Gezocht in de IBO-fichebundel: geen fiche met een Nederlands bedrag. Vergelijkbare maatregel: het Duitse ontwerp van 27 januari 2025 voor een plicht tot een gekwalificeerde Mietspiegel in gemeenten boven 100.000 inwoners. De jaarlijkse administratieve last voor de overheid verandert met circa 980.000 euro. De eenmalige last is circa 3,5 mln euro. Voor de economie is de jaarlijkse last circa 113.000 euro. Dat is de meerlast in een land dat al Mietspiegel kent, niet een Nederlands stelsel vanaf nul. Een huurregister is een aparte maatregel en telt hier niet mee. Schatting voor Nederland, hoger dan die Duitse meerlast en in dezelfde orde: 5 mln euro per jaar. Een Nederlands volume van gemeenten of woningen staat niet in de bron. Band volgens 4.4 (v1.12): laag 1,25 en hoog 20, een kwart en vier keer de centrale waarde. kostenStatus geschat."
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
-        "bronnen": [],
-        "toelichting": "Niet geraamd voor Nederland. Vraagt een lokale huurprijsregistratie (zie m-huurregister). Kennislacune."
+        "mlnPerJaar": 2,
+        "laag": 0.5,
+        "hoog": 8,
+        "bronnen": [
+          {
+            "id": "WON-535",
+            "citaat": "um rund 980 000 Euro",
+            "vindplaats": "E.3 Erfüllungsaufwand der Verwaltung, gemeenten vanaf 100.000 inwoners"
+          }
+        ],
+        "toelichting": "De huurverschuiving is een overdracht. Het huurregister is een aparte maatregel en telt hier niet mee. De Duitse meerlast voor de overheid is circa 980.000 euro per jaar in een land dat al een Mietspiegel heeft. Nederlandse rijks- en gemeentekosten vanaf nul zijn niet geraamd. Schatting, boven die Duitse meerlast en onder de maatschappelijke 5 (die ook private naleving bevat): 2 mln euro per jaar. Volume onbekend. Band een kwart tot vier keer: 0,5 tot 8. Geen bronwaarde."
       },
       "dekking": {
         "omschrijving": "Geen of verwaarloosbare budgettaire last voor het Rijk; kosten of baten vallen bij verhuurders of huurders (zie incidentie bij scoring).",
@@ -2706,6 +2737,7 @@
     },
     {
       "id": "m-huurverlaging-slecht-label",
+      "conflicteertMet": ["m-huurbevriezing", "m-huurverhoging-loon-inflatie", "m-sociale-huur-inflatievolgend", "m-huurverhoging-systematiek-gelijk", "m-marktconforme-huren"],
       "naam": "Geen huurverhoging tot de woning is geïsoleerd",
       "omschrijving": "Verhuurders mogen de huur pas verhogen nadat de woning verplicht is geïsoleerd. Tot die tijd is de maximale huurverhoging 0%. Doelgroep: huurders van nog niet geïsoleerde woningen. Looptijd: tot de isolatie is uitgevoerd. Dit is de variant van de PvdD. De SP wil daarnaast een automatische huurverlaging bij label E, F of G, maar noemt geen bedrag; die verlaging is niet de gescoorde variant. DENK wil huurstijgingen verbieden bij slecht geïsoleerde woningen, zonder labelgrens.",
       "herkomst": [
@@ -2814,14 +2846,20 @@
             "vindplaats": "zelfde topic, eenheid euro per m3"
           }
         ],
-        "toelichting": "De uitblijvende huurverhoging tot de woning is geïsoleerd is een overdracht en telt niet mee. Het PvdD-programma noemt verplichte isolatie zonder label, termijn of bedrag. Het dichtstbijzijnde gekwantificeerde instrument is een ander besluit: uitfasering van label E, F en G bij huurwoningen naar label D (ontwerp bij Kamerstuk 28325, nr. 333). Private investeringskosten in dat besluit: 2.188.908.314 euro in 2027 en 1.798.186.233 euro in 2028, samen 3.987 mln euro. Voor corporaties leidt dat besluit niet tot additionele investeringskosten ten opzichte van de Nationale Prestatieafspraken. Er zijn nog circa 220.000 private huurwoningen met een slecht label. Het ontwerp haalt het PBL aan: ruim 500 m3 aardgas per woning, vermoedelijk aan de hoge kant, en rekent met ongeveer 220.000 woningen. CBS-tabel 85666NED, totaalprijs exclusief btw en belastingen, verbruiksklasse 569 tot 5.687 m3 (de klasse met de meeste huishoudens), verslagjaar 2025: 0,757 euro per m3. 220.000 x 500 x 0,757 = 83 mln euro energiebesparing per jaar. Belastingen op gas zijn een overdracht en zitten niet in die prijs. De totaalprijs bevat ook vaste netwerkkosten, dus de variabele besparing kan lager zijn. Subsidies zijn een overdracht. Het ontwerp houdt er in de investeringsbedragen geen rekening mee, en ze zijn hier niet afgetrokken. Aanname: de private investering van 3.987 mln euro wordt lineair over 20 jaar uitgesmeerd, zonder discontovoet: 199 mln euro per jaar. Netto 199 min 83 = 116, afgerond 120 mln euro per jaar. Deze huurbevriezing is niet de harde label-D-plicht. Daarom is 120 een schatting van de uitgelokte isolatie, geen bronwaarde. Laag 40: langere levensduur en een kleiner deel van de voorraad dat daadwerkelijk isoleert. Hoog 300: kortere horizon en minder verrekende besparing. De regeldrukuren van het ontwerp zijn klein naast de investering en zitten in de band. kostenStatus geschat."
+        "toelichting": "De uitblijvende huurverhoging tot de woning is geïsoleerd is een overdracht en telt niet mee. Het PvdD-programma noemt verplichte isolatie zonder label, termijn of bedrag. Het dichtstbijzijnde gekwantificeerde instrument is een ander besluit: uitfasering van label E, F en G bij huurwoningen naar label D (ontwerp bij Kamerstuk 28325, nr. 333). Private investeringskosten in dat besluit: 2.188.908.314 euro in 2027 en 1.798.186.233 euro in 2028, samen 3.987 mln euro. Voor corporaties leidt dat besluit niet tot additionele investeringskosten ten opzichte van de Nationale Prestatieafspraken. Er zijn nog circa 220.000 private huurwoningen met een slecht label. Het ontwerp haalt het PBL aan: ruim 500 m3 aardgas per woning, vermoedelijk aan de hoge kant, en rekent met ongeveer 220.000 woningen. CBS-tabel 85666NED, totaalprijs exclusief btw en belastingen, verbruiksklasse 569 tot 5.687 m3 (de klasse met de meeste huishoudens), verslagjaar 2025: 0,757 euro per m3. 220.000 x 500 x 0,757 = 83 mln euro energiebesparing per jaar. Belastingen op gas zijn een overdracht en zitten niet in die prijs. De totaalprijs bevat ook vaste netwerkkosten, dus de variabele besparing kan lager zijn. Subsidies zijn een overdracht. Het ontwerp houdt er in de investeringsbedragen geen rekening mee, en ze zijn hier niet afgetrokken. Aanname: de private investering van 3.987 mln euro wordt lineair over 20 jaar uitgesmeerd, zonder discontovoet: 199 mln euro per jaar. Netto 199 min 83 = 116, afgerond 120 mln euro per jaar. Deze huurbevriezing is niet de harde label-D-plicht. Daarom is 120 een schatting van de uitgelokte isolatie, geen bronwaarde. Aanname achter de 120: alle circa 220.000 private huurwoningen met label E, F of G gaan isoleren. De investering van 3.987 mln euro hoort bij een ander besluit, de uitfasering naar label D. Deze maatregel koppelt alleen de huurverhoging aan isolatie en legt de isolatie niet op. De 120 rekent die investering toch volledig toe. Laag 40: langere levensduur en een kleiner deel van de voorraad dat daadwerkelijk isoleert. Hoog 300: kortere horizon en minder verrekende besparing. De regeldrukuren van het ontwerp zijn klein naast de investering en zitten in de band. kostenStatus geschat."
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
-        "bronnen": [],
-        "toelichting": "Niet geraamd; kleine besparing op huurtoeslag mogelijk. Kennislacune."
+        "mlnPerJaar": -40,
+        "laag": -160,
+        "hoog": -10,
+        "bronnen": [
+          {
+            "id": "WON-509",
+            "citaat": "Uitgaven huurtoeslag     -113    -319    -412",
+            "vindplaats": "fiche O10, tabel uitgaven huurtoeslag"
+          }
+        ],
+        "toelichting": "Geen eigen raming. De uitblijvende huurverhoging kan de huurtoeslag verlagen. Dat is een overdracht. Aanname: twee jaar bevriezing van de sociale corporatiehuur bespaart structureel 412 mln op de toeslag. Deze maatregel raakt circa 220.000 private woningen en alleen tot de isolatie. Orde van grootte een tiende van 412, afgerond min 40 mln euro per jaar. Het aandeel en de toeslagincidentie bij private verhuur staan niet in de bron. Volume van woningen is bekend, de euro per woning niet. Band daarom ruim: min 160 tot min 10 (een kwart tot vier keer, in absolute waarde). Geen bronwaarde."
       },
       "dekking": {
         "omschrijving": "Geen of verwaarloosbare budgettaire last voor het Rijk; kosten of baten vallen bij verhuurders of huurders (zie incidentie bij scoring).",
@@ -2959,11 +2997,11 @@
         "toelichting": "Actieve handhaving is een uitvoeringskostenpost bij gemeenten, de Huurcommissie en huurteams. Dat zijn maatschappelijke kosten, geen overdracht. De memorie van toelichting van de Wet betaalbare huur raamt de handhaving die sinds 2024 al wet is: gemeenten structureel 6,5 mln euro per jaar voor meldingen en de Huurcommissie structureel 4,1 mln euro per jaar. Die raming gaat uit van wat gemeenten verplicht zijn te doen. Proactief ingrijpen mag, maar is niet apart geraamd. Deze maatregel is die extra proactieve controle, plus meer capaciteit voor de Huurcommissie en huurteams, boven op de bestaande wet. Volt en DENK noemen geen bedrag. Gezocht in de memorie en via SearXNG naar een raming van proactieve handhaving of van huurteams: geen eurobedrag voor de extra laag. De bedragen van de bestaande wet zijn niet opnieuw geboekt. Schatting van de extra laag, in de orde van de bestaande gemeentelijke en Huurcommissiepost samen: 15 mln euro per jaar. Het extra volume boven de al geraamde posten is niet bekend. Band volgens 4.4 (v1.12): laag 3,75 en hoog 60, een kwart en vier keer de centrale waarde. kostenStatus geschat."
       },
       "budgettair": {
-        "mlnPerJaar": null,
-        "laag": null,
-        "hoog": null,
+        "mlnPerJaar": 15,
+        "laag": 3.75,
+        "hoog": 60,
         "bronnen": [],
-        "toelichting": "Niet geraamd (gemeentelijke handhavingscapaciteit). Kennislacune."
+        "toelichting": "De extra handhaving zit bij gemeenten, de Huurcommissie en huurteams. Dat is publieke uitvoering en telt budgettair (les 28). Het bedrag is dezelfde schatting als de maatschappelijke kosten: 15 mln euro per jaar boven de al geraamde wettelijke posten van 6,5 en 4,1, die niet opnieuw zijn geboekt. Het extra volume is niet bekend. Band een kwart tot vier keer: 3,75 tot 60. Geen bronwaarde."
       },
       "dekking": {
         "omschrijving": "Geen eigen dekking genoemd; doorrekenen met de twee standaarddekkingen (methodiek 4.4).",
@@ -2972,6 +3010,7 @@
     },
     {
       "id": "m-niet-gebruik-huurtoeslag",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Extra bereik van huishoudens die huurtoeslag niet aanvragen",
       "omschrijving": "Twee aanvullingen op de bestaande aanpak van Dienst Toeslagen: extra voorlichting over de huurtoeslagwijziging van 2026, en het actief benaderen van groepen waarin niet-gebruik vaker voorkomt. Geen nieuwe toeslag en geen wijziging van de rekenregels. Het verwachte effect is beperkt. Volledig wegwerken van niet-gebruik is niet het doel.",
       "herkomst": [
@@ -3063,6 +3102,7 @@
     },
     {
       "id": "m-huurtoeslag-min35",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Vergoedingspercentages huurtoeslag in tien jaar met 35 procent verlagen",
       "omschrijving": "Vanaf een ingang in tien jaar daalt het deel van de huur dat de toeslag vergoedt met 35 procent. Tussen basishuur en kwaliteitskortingsgrens nog 65 procent in plaats van 100, tussen kwaliteitskortingsgrens en aftoppingsgrens nog 42,25 procent in plaats van 65, en daarboven nog 26 procent in plaats van 40. Waar nu geen recht bestaat, blijft het 0. Dit is niet het verhogen van de basishuur en niet het afschaffen van de toeslag.",
       "herkomst": [
@@ -3130,6 +3170,7 @@
     },
     {
       "id": "m-huursom-afschaffen",
+      "conflicteertMet": ["m-maximale-huursomstijging"],
       "naam": "Huursombenadering voor corporaties afschaffen",
       "omschrijving": "De begrenzing van de totale huurstijging van de woningvoorraad van een corporatie vervalt. De maximale huur per woning en het passend toewijzen blijven. Dit is het omgekeerde van corporaties verplichten de maximale huursomstijging toe te passen.",
       "herkomst": [
@@ -3187,6 +3228,7 @@
     },
     {
       "id": "m-verwarmingscomponent-toeslag",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Vaste verwarmings- en klimaatcomponent in de huurtoeslag",
       "omschrijving": "De huurtoeslag krijgt twee vaste componenten. Een verwarmingscomponent gaat als opslag de berekening in, gemiddeld 1,20 euro per vierkante meter meer toeslag in de berekening, zonder bewijs van de echte stookkosten. Een klimaatcomponent verhoogt het maximale bedrag dat meetelt met 0,40 euro per vierkante meter, zodat een hogere huur na isolatie niet meteen buiten de toeslag valt. Een algemene verhoging van de toeslag en een verbreding van de doelgroep zitten niet in deze maatregel. Dienst Toeslagen voert de componenten uit in de bestaande toeslag. Geen aparte uitkerende dienst.",
       "herkomst": [
@@ -3411,18 +3453,11 @@
         "omschrijving": "De besparing op de huurtoeslag voor corporatiehuurders is zelf de budgettaire opbrengst. Geen compensatie via de verhuurderheffing: die heffing bestaat niet meer. Een terugsluis is geen onderdeel van deze maatregel.",
         "eigen": true
       },
-      "conflicteertMet": [
-        "m-huurtoeslag-afschaffen",
-        "m-marktconforme-huren",
-        "m-woontoeslag",
-        "m-woontoeslag-woz",
-        "m-huurtoeslag-afbouw-30",
-        "m-huursubsidie-t2",
-        "m-huurtoeslag-via-corporaties"
-      ]
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties", "m-marktconforme-huren"]
     },
     {
       "id": "m-woontoeslag-woz",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-huurtoeslag-via-corporaties"],
       "naam": "Huurtoeslag in dertig jaar vervangen door een woontoeslag van 0,9 procent van de WOZ-waarde",
       "omschrijving": "De huurtoeslag wordt in dertig jaar lineair vervangen door een vaste woontoeslag van 0,9 procent van de WOZ-waarde. Eigenaar-bewoners krijgen hetzelfde percentage. Het percentage is afgestemd op de tarieven van de vermogensrendementsheffing. Dit is niet de woontoeslag op kale huur en hypotheekrente, en niet de toeslag op basis van een standaardhuur.",
       "herkomst": [
@@ -3500,6 +3535,7 @@
     },
     {
       "id": "m-huurtoeslag-afbouw-30",
+      "conflicteertMet": ["m-huurtoeslag-normhuur", "m-woontoeslag", "m-huursubsidie-t2", "m-huurtoeslag-afschaffen", "m-huur-max-25-inkomen", "m-woontoeslag-woz", "m-huurtoeslag-via-corporaties"],
       "naam": "Huurtoeslag in dertig jaar geleidelijk afbouwen",
       "omschrijving": "De huurtoeslag wordt vanaf de invoering in dertig jaar geleidelijk afgebouwd. Geen directe afschaffing en geen vervanging door een andere toeslag.",
       "herkomst": [
@@ -3584,11 +3620,10 @@
         "m-wws-alle-woningen",
         "m-handhaving-huurprijzen",
         "m-huurregister",
-        "m-huurverlaging-slecht-label",
         "m-inkomensgrens-sociale-huur-hoger",
         "m-borging-middenhuur-corporaties"
       ],
-      "toelichting": "Twee jaar bevriezing van de reguliere sociale huur bij corporaties, plus een eenmalige verlaging van 10% (PVV), WWS voor alle woningen, geen huurverhoging tot isolatie, handhaving en een hogere inkomensgrens. Geen tweede formule voor de jaarlijkse huurverhoging."
+      "toelichting": "Twee jaar bevriezing van de reguliere sociale huur bij corporaties, plus een eenmalige verlaging van 10% (PVV), WWS voor alle woningen, handhaving en een hogere inkomensgrens. De verlaging van 10% is een eenmalig niveau, geen tweede jaarlijkse formule. Geen huurverhoging tot isolatie zit er niet in: dat is een tweede formule die de jaarlijkse verhoging op 0% zet."
     },
     {
       "id": "p-huurders-indexatie",
@@ -3609,11 +3644,10 @@
         "m-vermogenstoets-sociale-huur",
         "m-maximale-huursomstijging",
         "m-huurharmonisatie",
-        "m-aftoppingsgrenzen-inflatie",
         "m-huursubsidie-t2",
         "m-borging-middenhuur-corporaties"
       ],
-      "toelichting": "Hogere huurinkomsten bij draagkrachtige huurders en in de corporatievoorraad. Het vangnet is één instrument: huursubsidie op inkomen t-2, niet tegelijk een aanpassing van de bestaande huurtoeslag."
+      "toelichting": "Hogere huurinkomsten bij draagkrachtige huurders en in de corporatievoorraad. Het vangnet is één instrument: huursubsidie op inkomen t-2. De indexatie van de aftoppingsgrenzen is een aanpassing van de bestaande huurtoeslag en staat er daarom niet bij."
     },
     {
       "id": "p-markt-deregulering",

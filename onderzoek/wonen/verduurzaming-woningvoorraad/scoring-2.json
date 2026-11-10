@@ -3227,13 +3227,29 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Het resterende wettelijke kader zonder de normen die apart staan (onder meer de huurnorm). Uitvoering van enkele miljoenen verandert het aardgasverbruik niet boven de drempel."
+              "Het fysieke woningdeel staat bij de apart genoemde maatregelen. Wat hier resteert, raakt de directe huishouduitstoot niet boven de drempel."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [],
-          "toelichting": "Het resterende wettelijke kader zonder de normen die apart staan (onder meer de huurnorm). Uitvoering van enkele miljoenen verandert het aardgasverbruik niet boven de drempel."
+          "bronnen": [
+            {
+              "id": "SCR-2-H03",
+              "citaat": "Het eerste deel (tranche) ging in op 29 mei 2026.",
+              "vindplaats": "kop Verplichting voor Nederland"
+            },
+            {
+              "id": "SCR-2-H03",
+              "citaat": "Zo komen er stapsgewijs nieuwe eisen voor nieuwbouw en voor bestaande utiliteitsbouw.",
+              "vindplaats": "kop Welke onderwerpen komen aan bod?"
+            },
+            {
+              "id": "SCR-2-H04",
+              "citaat": "Vanaf 2030 moeten utiliteitsgebouwen voldoen aan een minimum dat vergelijkbaar is met energielabel D.",
+              "vindplaats": "kop Uitwerking in Nederland"
+            }
+          ],
+          "toelichting": "Expliciete 0. Het blok is het resterende wettelijke kader zonder de maatregelen die apart staan, onder meer de huurnorm en de pomp bij ketelvervanging. De eerste tranche vanaf 29 mei 2026 en de stappen tot 2033 gaan over nieuwbouw, het label, laadinfra en de norm voor bestaande utiliteitsbouw. Utiliteit zit niet in de huishoudreks. Een renovatiepaspoort en een loket veranderen het aardgas van woningen niet boven 0,095 megaton. De uitvoeringspost van 3,6 miljoen euro koopt geen woningen."
         },
         {
           "2030": {
@@ -3255,13 +3271,19 @@
           "afleiding": {
             "variabelen": {},
             "aannames": [
-              "Geen aparte woningmaatregel voor de groep die de woning niet warm kan houden."
+              "Geen woningmaatregel voor de groep die de woning niet warm kan houden."
             ],
             "formule2030": "0",
             "formule2035": "0"
           },
-          "bronnen": [],
-          "toelichting": "Geen aparte woningmaatregel voor de groep die de woning niet warm kan houden."
+          "bronnen": [
+            {
+              "id": "SCR-2-H03",
+              "citaat": "Zo komen er stapsgewijs nieuwe eisen voor nieuwbouw en voor bestaande utiliteitsbouw.",
+              "vindplaats": "kop Welke onderwerpen komen aan bod?"
+            }
+          ],
+          "toelichting": "Expliciete 0. Geen volume woningen of energierekening voor personen onder 60 procent van de mediaan. De utiliteitsnorm raakt die groep niet."
         }
       ],
       "overlapMet": [],
@@ -3315,24 +3337,41 @@
         "midden": "0",
         "hoog": "0"
       },
-      "incidentie": [],
+      "incidentie": [
+        {
+          "organisatie": "Rijk en gemeenten",
+          "effect": "Uitvoering van het resterende kader, in het sjabloon 3,6 miljoen euro per jaar. Te klein voor een groepsscore.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-met-huurtoeslag",
+            "huur-zonder-huurtoeslag"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-H03",
+              "citaat": "Het eerste deel (tranche) ging in op 29 mei 2026.",
+              "vindplaats": "kop Verplichting voor Nederland"
+            }
+          ]
+        }
+      ],
       "neveneffecten": [],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "De maatregel treft mensen met weinig buffer niet onevenredig."
+          "toelichting": "De maatregel treft mensen met weinig buffer niet onevenredig. Het woningdeel staat bij andere maatregelen."
         },
         "klimaat": {
-          "score": 0,
-          "toelichting": "De directe aardgasdaling staat op uitstoot-huishoudens. Het niet meegetelde deel (stroom of warmteproductie, of juist minder productie) blijft onder de orde van een klein effect."
+          "score": 1,
+          "toelichting": "De huishouduitstoot is 0. Wat overblijft is de norm voor de slechtste utiliteitsgebouwen: vanaf 2030 beter dan de slechtste 16 procent van 2020, in Nederland een minimum vergelijkbaar met label D. Die tonnen zitten niet in de huishoudreks. Een meting in megaton is niet geopend. De orde is die van een klein effect, niet van een groot effect: 16 procent van de dienstensector is een deel van het verschil tussen gebouwde omgeving en huishoudens in dit kader, en een deel daarvan is sinds 2020 al verbeterd. Score 1, niet 2. Klein anker is S49 (ongeveer 0,20 megaton aardgas). Groot anker is S47 (ongeveer 1,33 megaton). Deze norm zit bij het kleine anker."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Het kader bevat nog wel prestatie-eisen voor gebouwen. Orde klein, omdat de zware normen apart staan."
+          "toelichting": "Er blijft een gebod voor eigenaren van de slechtste utiliteitsgebouwen, plus label- en installatie-eisen. Dat is een deel van de gebouwvoorraad, niet de hele woningvoorraad. Referentie in deze set: S49 is een gebod voor een deel van de huur (score -1) en S36 een gebod bij ketelvervanging (score -1). Een 2 zou zo groot zijn als de aardgasdaling van S47, ongeveer 1,33 megaton, orde 10 procent van de uitstootschaal. Dat haalt geen van deze geboden."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Geen materieel effect op de staatsschuld. Het begrotingsbedrag blijft onder de orde van een klein effect, ongeveer 80 miljoen euro per jaar."
+          "toelichting": "Begroting 3,6 miljoen euro per jaar. Een klein effect op de kostenschaal is ongeveer 170 miljoen euro per jaar (20 euro per huishouden, 2 procent). Referentie voor score 1 in deze set is S28 (180 miljoen euro per jaar). Dit bedrag blijft onder de helft daarvan."
         }
       },
       "toetsen": {
@@ -4277,48 +4316,131 @@
       "id": "S21",
       "effecten": [
         {
+          "2030": {
+            "waarde": -1.2097,
+            "laag": -3.58,
+            "hoog": -0.4868
+          },
+          "2035": {
+            "waarde": -2.1753,
+            "laag": -5.728,
+            "hoog": -0.2486
+          },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
+          "soort": "afgeleid",
           "aanname": true,
-          "klasse": "groot",
-          "richting": "?",
+          "richting": "positief",
           "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "gas": {
+                "waarde": 6800000000.0,
+                "laag": 5500000000.0,
+                "hoog": 8000000000.0
+              },
+              "p30": {
+                "waarde": 0.1,
+                "laag": 0.05,
+                "hoog": 0.25
+              },
+              "p35": {
+                "waarde": 0.2,
+                "laag": 0.1,
+                "hoog": 0.4
+              },
+              "factor": {
+                "waarde": 1.779,
+                "laag": 1.77,
+                "hoog": 1.79,
+                "bron": {
+                  "id": "SCR-2-002",
+                  "citaat": "TTW 1,779",
+                  "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
+                }
+              },
+              "pomp30": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "pomp35": {
+                "waarde": 0.2441,
+                "laag": 0,
+                "hoog": 0.7249
+              }
+            },
+            "aannames": [
+              "Dit is het verschil met de situatie waarin S36 geldt, niet een tweede instrument naast S36.",
+              "Het bijmengpad is de aanname uit de kosten: 10 procent in 2030 en 20 procent in 2035 van 6,8 miljard m3. Geen percentage in de maatregeltekst. Band 5 tot 25 procent in 2030 en 10 tot 40 procent in 2035.",
+              "Kort-cyclische CO2 van biogas telt niet mee in de IPCC-totalen. De huishoudreks volgt die boekhouding. Daardoor daalt de indicator met het fossiele deel dat wordt vervangen.",
+              "pomp35 is de aardgasdaling van S36 in 2035 (201.800 pompen maal 680 m3 maal 1,779 kg). Die valt hier weg. In 2030 is die daling onder de drempel en dus 0."
+            ],
+            "formule2030": "0 - gas * p30 * factor / 1e9 + pomp30",
+            "formule2035": "0 - gas * p35 * factor / 1e9 + pomp35"
+          },
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "De CO2-uitstoot kwam nagenoeg volledig voort uit het aardgasverbruik.",
-              "vindplaats": "KEV 2026, paragraaf 4.3"
+              "id": "SCR-2-H05",
+              "citaat": "Exclusief kort-cyclische CO2 van verbranding van biomassa.",
+              "vindplaats": "noot 2 bij de tabel IPCC-emissies"
+            },
+            {
+              "id": "SCR-2-H05",
+              "citaat": "Het betreft het verbranden van hout en biogas",
+              "vindplaats": "noot 3, kort-cyclische CO2"
+            },
+            {
+              "id": "SCR-2-H05",
+              "citaat": "kort-cyclische emissies niet meegenomen in de IPCC-emissies",
+              "vindplaats": "alinea De IPCC-emissies"
             },
             {
               "id": "SCR-2-002",
               "citaat": "TTW 1,779",
-              "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+              "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
+            },
+            {
+              "id": "SCR-2-H02",
+              "citaat": "60% van de gemiddelde jaarlijkse warmtevraag voor ruimteverwarming",
+              "vindplaats": "rectificatie persbericht, alinea praktijkresultaat"
             }
           ],
-          "toelichting": "Twee mechanismen met een tegengesteld teken, allebei van grote orde. Het laten vallen van de eis van hernieuwbare warmte maakt gas- en olieketels weer de vrije keuze, dat verhoogt het aardgasverbruik. Het bijmengpad van biobrandstof verlaagt het fossiele deel van hetzelfde gas. De KEV noemt een prijs van groen gas van 0,06 euro per m3 in 2030, niet de megaton van dit pad. 10 tot 20 procent van het huishoudelijk gas (orde 6 miljard m3, 1,779 kg per m3) is ongeveer 1 megaton, de klasse groot. Welk teken wint, is niet vastgesteld. Daarom een vraagteken met klasse groot, niet een voorzichtige nul."
+          "toelichting": "Beste schatting -1.2097 megaton in 2030 en -2.1753 in 2035, verschil met S36 (negatief is een lagere indicator). Het bijmengpad verlaagt het fossiele deel. Het laten vervallen van de pomp verhoogt het aardgas met de daling die S36 zou hebben gegeven, 0 in 2030 en 0,244 megaton in 2035. Het pad is groter dan die pomp. Daarom geen vraagteken: ook de onderkant van de band blijft een daling. 10 en 20 procent zijn dezelfde aanname als de kosten, niet een gemeten aandeel. 2035 ligt daardoor in de orde zeer groot (ongeveer 1,91 megaton) alleen door die aanname. De band loopt terug tot ruim 0,3 megaton. Zeer groot is hier geen klasse, het is de uitkomst van de formule."
         },
         {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
+          "soort": "afgeleid",
           "aanname": true,
-          "klasse": "klein",
-          "richting": "?",
+          "richting": "positief",
           "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Brandstofpremie en het wegvallen van de pomp blijven samen onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
           "bronnen": [
             {
               "id": "SCR-2-006",
               "citaat": "21.3",
               "vindplaats": "value 0, unit PC, hhcomp TOTAL, rskpovth B_60, geo NL, time 2025"
-            },
-            {
-              "id": "SCR-2-001",
-              "citaat": "daalt van 196 petajoule in 2025",
-              "vindplaats": "KEV 2026, paragraaf 4.3"
             }
           ],
-          "toelichting": "Een duurdere brandstof maakt warm stoken lastiger. Het niet verplichten van een warmtepomp ontziet huishoudens die de pomp niet kunnen betalen. Beide kanten raken de groep onder 60 procent van de mediaan. De prijsstap van enkele centen per m3 is klein ten opzichte van de prijsschok die de SILC-reeks omhoog joeg. Klasse klein."
+          "toelichting": "Expliciete 0. Premie in de kosten: 0,15 euro per m3 maal 10 tot 20 procent is ongeveer 20 tot 40 euro per jaar bij een gebruik rond 1.200 m3. Dat verschuift de SILC-vraag niet met 0,24 procentpunt. De pomp van S36 zelf blijft op deze indicator ook onder die drempel, dus het laten vervallen ervan ook."
         }
       ],
       "overlapMet": [],
@@ -4328,20 +4450,20 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "?",
-          "toelichting": "Eigenaren houden de keuze voor een ketel. De brandstof kan duurder worden. Het saldo per groep is niet vastgesteld.",
+          "score": "+",
+          "toelichting": "Ten opzichte van S36 vervalt de verplichte pomp. De brandstofpremie is tientallen euro per jaar. De vermeden aanschaf weegt voor eigenaren zwaarder. Voor inkomensgroep laag staat een vraagteken: die groep mengt huurders, die alleen de premie betalen, en eigenaren, die de pomp vermijden.",
           "bronnen": []
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "?",
-          "toelichting": "Eigenaren houden de keuze voor een ketel. De brandstof kan duurder worden. Het saldo per groep is niet vastgesteld.",
+          "score": "0",
+          "toelichting": "Huurders kopen de pomp niet. De brandstofpremie is te klein voor een groepsscore.",
           "bronnen": []
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen merkbaar effect op deze woonsituatie.",
+          "toelichting": "Huurders kopen de pomp niet. De brandstofpremie is te klein voor een groepsscore.",
           "bronnen": []
         },
         {
@@ -4365,33 +4487,51 @@
         {
           "groep": "particuliere-verhuurders",
           "score": "+",
-          "toelichting": "Eigenaren houden de keuze voor een ketel. De brandstof kan duurder worden. Het saldo per groep is niet vastgesteld.",
+          "toelichting": "Zelfde als bij eigenaar-bewoners: de pompverplichting vervalt, de brandstofpremie is klein tegenover de aanschaf.",
           "bronnen": []
         }
       ],
       "inkomenseffecten": {
         "laag": "?",
-        "midden": "?",
-        "hoog": "0"
+        "midden": "+",
+        "hoog": "+"
       },
-      "incidentie": [],
+      "incidentie": [
+        {
+          "organisatie": "brandstofleveranciers",
+          "effect": "Bijmengpad, premie privaat. In de kosten 150 miljoen euro per jaar bij 15 procent gemiddeld. Geen rijksuitgave.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-met-huurtoeslag",
+            "huur-zonder-huurtoeslag",
+            "particuliere-verhuurders"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-H05",
+              "citaat": "Het betreft het verbranden van hout en biogas",
+              "vindplaats": "noot 3, kort-cyclische CO2"
+            }
+          ]
+        }
+      ],
       "neveneffecten": [],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "De maatregel treft mensen met weinig buffer niet onevenredig."
+          "toelichting": "De brandstofpremie is klein. De vermeden pomp ontziet eigenaren die de aanschaf niet kunnen dragen. Geen onevenredige treffer van mensen met weinig buffer."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "De directe aardgasdaling staat op uitstoot-huishoudens. Het niet meegetelde deel (stroom of warmteproductie, of juist minder productie) blijft onder de orde van een klein effect."
+          "toelichting": "De daling van fossiel aardgas door biogas staat op uitstoot-huishoudens, omdat kort-cyclische CO2 buiten de IPCC-totalen valt. Voorketen van biogas is niet gekwantificeerd boven een klein effect. De vermeden stroom van de pomp is het spiegelbeeld van S36 en evenmin gekwantificeerd. Score 0."
         },
         "vrijheidRegeldruk": {
           "score": 1,
-          "toelichting": "De techniek wordt niet meer voorgeschreven. Dat is meer keuze. De bijmengplicht blijft een gebod op de brandstof. Per saldo +1, niet +2."
+          "toelichting": "Ten opzichte van S36 vervalt het techniekvoorschrift. Dat is het spiegelbeeld van de -1 bij S36. Het bijmengpad is een gebod op de brandstof, niet op elke eigenaar. Per saldo +1, niet +2. Referentie in deze set: S49 is een gebod voor een deel van de huur (score -1) en S36 een gebod bij ketelvervanging (score -1). Een 2 zou zo groot zijn als de aardgasdaling van S47, ongeveer 1,33 megaton, orde 10 procent van de uitstootschaal. Dat haalt geen van deze geboden."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Geen materieel effect op de staatsschuld. Het begrotingsbedrag blijft onder de orde van een klein effect, ongeveer 80 miljoen euro per jaar."
+          "toelichting": "Begroting -4,2 miljoen euro per jaar (minder uitvoering dan S36). De brandstofpremie is privaat. Een klein effect op de kostenschaal is ongeveer 170 miljoen euro per jaar (20 euro per huishouden, 2 procent). Referentie voor score 1 in deze set is S28 (180 miljoen euro per jaar). Dit bedrag blijft onder de helft daarvan."
         }
       },
       "toetsen": {
@@ -5699,14 +5839,14 @@
       "effecten": [
         {
           "2030": {
-            "waarde": -0.3843,
-            "laag": -1.3693,
-            "hoog": -0.0287
+            "waarde": -0.4851,
+            "laag": -1.9406,
+            "hoog": -0.1213
           },
           "2035": {
-            "waarde": -0.3843,
-            "laag": -1.3693,
-            "hoog": -0.0287
+            "waarde": -0.4851,
+            "laag": -1.9406,
+            "hoog": -0.1213
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -5716,79 +5856,89 @@
           "richtingOnzeker": false,
           "afleiding": {
             "variabelen": {
-              "w30": {
-                "waarde": 900000,
-                "laag": 300000,
-                "hoog": 1500000
+              "sub": {
+                "waarde": 283000000,
+                "laag": 283000000,
+                "hoog": 283000000
               },
-              "w35": {
-                "waarde": 900000,
-                "laag": 300000,
-                "hoog": 1500000
-              },
-              "m3": {
-                "waarde": 400,
-                "laag": 180,
-                "hoog": 600,
+              "add": {
+                "waarde": 0.63,
+                "laag": 0.63,
+                "hoog": 0.63,
                 "bron": {
-                  "id": "SCR-2-003",
-                  "citaat": "ruim 400 m3 gas",
-                  "vindplaats": "paragraaf 3.1.3"
+                  "id": "SCR-2-H01",
+                  "citaat": "is de additionaliteit 63%, wat gelijk is aan een netto reductie van 334 kton CO2 per jaar.",
+                  "vindplaats": "samenvatting, doeltreffendheid"
                 }
               },
-              "n30": {
-                "waarde": 0.6,
-                "laag": 0.3,
-                "hoog": 0.85
-              },
-              "n35": {
-                "waarde": 0.6,
-                "laag": 0.3,
-                "hoog": 0.85
-              },
-              "factor": {
-                "waarde": 1.779,
-                "laag": 1.77,
-                "hoog": 1.79,
+              "eurton": {
+                "waarde": 147.0,
+                "laag": 147.0,
+                "hoog": 147.0,
                 "bron": {
-                  "id": "SCR-2-002",
-                  "citaat": "TTW 1,779",
-                  "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+                  "id": "SCR-2-H01",
+                  "citaat": "komt de netto doelmatigheid uit op € 147",
+                  "vindplaats": "samenvatting, doelmatigheid, hard plus zacht"
                 }
+              },
+              "jaren": {
+                "waarde": 20.0,
+                "laag": 20.0,
+                "hoog": 20.0
+              },
+              "cohorten": {
+                "waarde": 8,
+                "laag": 2,
+                "hoog": 32
               }
             },
             "aannames": [
-              "1.000 m3 aardgas is 1,779 ton CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
-              "Woningen, m3 of naleving die niet letterlijk uit een bron komen zijn een aanname. De band is ruim.",
-              "De ISDE is de belangrijkste woningssubsidie. De KEV noemt 2,2 miljard euro voor 2026 tot en met 2030 en schrijft de lagere sectorraming vooral toe aan extra subsidie voor isolatie en warmtepompen. Aanname: het deel dat in de directe huishouduitstoot landt, is een paar honderdduizend maatregelen met gemiddeld 300 m3, additioneel de helft. Na 2030 komt er in deze maatregel geen nieuw budget bij. De voorraad blijft in 2035."
+              "Subsidie 2030 is 347 miljoen euro, waarvan 64 miljoen bij de extra pompen van S36 staat. Rest 283 miljoen. Die euro staat niet nog eens bij S36.",
+              "Additionaliteit 63 procent en 147 euro per ton zijn de netto cijfers (hard plus zacht) over de levensduur. De evaluatie trekt bij warmtepompen de extra stroom af. De tonnen zijn dus netto CO2, niet alleen het aardgas in de huishoudreks. Aanname, gelijk aan de kosten: die netto ton geldt hier als proxy voor de directe huishouduitstoot. De band vangt dat niet apart, omdat de cohorten de brede band al zijn.",
+              "Acht cohorten van de omvang van 2030 zijn actief in 2030 en in 2035. De vroege jaren zijn kleiner. Acht is een orde. Band 2 tot 32 cohorten, een kwart tot vier keer, dezelfde breedte als de kostenband voor dit onzekere aantal. In 2035 komt er geen nieuw budget bij. De eerdere cohorten zitten nog binnen 20 jaar."
             ],
-            "formule2030": "0 - w30 * m3 * factor * n30 / 1e9",
-            "formule2035": "0 - w35 * m3 * factor * n35 / 1e9"
+            "formule2030": "0 - sub * add / eurton / jaren * cohorten / 1e6",
+            "formule2035": "0 - sub * add / eurton / jaren * cohorten / 1e6"
           },
           "bronnen": [
             {
-              "id": "SCR-2-003",
-              "citaat": "ruim 400 m3 gas",
-              "vindplaats": "paragraaf 3.1.3"
+              "id": "SCR-2-H01",
+              "citaat": "is de additionaliteit 63%, wat gelijk is aan een netto reductie van 334 kton CO2 per jaar.",
+              "vindplaats": "samenvatting, doeltreffendheid"
+            },
+            {
+              "id": "SCR-2-H01",
+              "citaat": "komt de netto doelmatigheid uit op € 147",
+              "vindplaats": "samenvatting, doelmatigheid, hard plus zacht"
+            },
+            {
+              "id": "SCR-2-H01",
+              "citaat": "De totale marktwaarde van de gerealiseerde maatregelen bedroeg circa € 3,6 miljard, waarvan ruim € 1,1 miljard werd gedekt door de ISDE.",
+              "vindplaats": "samenvatting, doeltreffendheid"
+            },
+            {
+              "id": "SCR-2-H01",
+              "citaat": "het toegenomen elektriciteitsverbruik hebben we de CO2-reductie geschat.",
+              "vindplaats": "paragraaf 5.5"
             },
             {
               "id": "SCR-2-002",
               "citaat": "TTW 1,779",
-              "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+              "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
             }
           ],
-          "toelichting": "Beste schatting -0.3843 megaton in 2030 en -0.3843 in 2035 (negatief is een lagere indicator). De ISDE is de belangrijkste woningssubsidie. De KEV noemt 2,2 miljard euro voor 2026 tot en met 2030 en schrijft de lagere sectorraming vooral toe aan extra subsidie voor isolatie en warmtepompen. Aanname: het deel dat in de directe huishouduitstoot landt, is een paar honderdduizend maatregelen met gemiddeld 300 m3, additioneel de helft. Na 2030 komt er in deze maatregel geen nieuw budget bij. De voorraad blijft in 2035."
+          "toelichting": "Beste schatting -0.4851 megaton in 2030 en in 2035 (negatief is een lagere indicator). 283 miljoen euro maal 0,63 / 147 euro per ton / 20 jaar is 0,061 megaton per cohort. Acht cohorten is 0,485 megaton, net boven middel (0,48) en ver onder groot (0,95). De 64 miljoen euro voor de extra pompen van S36 zit hier niet in. Daarom is de overlap met S36 0,2 en niet 0,45: alleen woningen waar isolatie en een verplichte pomp dezelfde m3 raken. De evaluatie ziet 37 procent meelifters. Die overdracht telt niet mee."
         },
         {
           "2030": {
-            "waarde": -0.5034,
-            "laag": -3.1118,
-            "hoog": -0.0156
+            "waarde": -0.629,
+            "laag": -3.5145,
+            "hoog": -0.0141
           },
           "2035": {
-            "waarde": -0.5034,
-            "laag": -3.1118,
-            "hoog": -0.0156
+            "waarde": -0.629,
+            "laag": -3.5145,
+            "hoog": -0.0141
           },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
@@ -5799,29 +5949,34 @@
           "afleiding": {
             "variabelen": {
               "b30": {
-                "waarde": 50000,
-                "laag": 15000,
-                "hoog": 100000
+                "waarde": 60000,
+                "laag": 20000,
+                "hoog": 120000
               },
               "b35": {
-                "waarde": 50000,
-                "laag": 15000,
-                "hoog": 100000
+                "waarde": 60000,
+                "laag": 20000,
+                "hoog": 120000
               },
-              "diepte": {
-                "waarde": 0.55,
+              "diepte30": {
+                "waarde": 0.5,
+                "laag": 0.25,
+                "hoog": 0.8
+              },
+              "diepte35": {
+                "waarde": 0.5,
                 "laag": 0.25,
                 "hoog": 0.8
               },
               "n30": {
-                "waarde": 0.55,
-                "laag": 0.25,
-                "hoog": 0.85
+                "waarde": 0.63,
+                "laag": 0.17,
+                "hoog": 0.8
               },
               "n35": {
-                "waarde": 0.55,
-                "laag": 0.25,
-                "hoog": 0.85
+                "waarde": 0.63,
+                "laag": 0.17,
+                "hoog": 0.8
               },
               "aandeel": {
                 "waarde": 21.3,
@@ -5862,10 +6017,10 @@
             "aannames": [
               "Aanname: als alle 256.000 energiearme huishoudens in een matig of slecht geïsoleerde woning de isolatiestandaard halen, daalt de SILC-indicator met ongeveer 40 procent van 21,3 procentpunt (band 20 tot 55 procent). TNO zegt dat het aantal energiearme huishoudens met een heel hoge energiequote met bijna de helft daalt. De energiequote is niet de SILC-vraag. Daarom de korting van de helft naar 40 procent en de ruime band.",
               "12,1 procent van de personen zit onder 60 procent van de mediaan (Eurostat 2024, drempel mediaan, niet het gemiddelde van 17,7). Dat is een andere groep dan het eerste kwintiel. De indicator blijft in procentpunten van de SILC-populatie.",
-              "De subsidie vraagt een eigen bijdrage en gaat vooral naar eigenaar-bewoners die kunnen investeren. Een deel daarvan is energiearm, TNO zegt dat slechte koopwoningen vaak bij energiearmoede horen. Niet de volle 256.000. Richting uit het mechanisme."
+              "Ongeveer 60.000 van de 256.000 energiearme huishoudens, band 20.000 tot 120.000. De subsidie is niet op energiearmoede gericht."
             ],
-            "formule2030": "0 - aandeel * omslag * diepte * b30 / eh * n30 * arm / arm",
-            "formule2035": "0 - aandeel * omslag * diepte * b35 / eh * n35 * arm / arm"
+            "formule2030": "0 - aandeel * omslag * diepte30 * b30 / eh * n30 * arm / arm",
+            "formule2035": "0 - aandeel * omslag * diepte35 * b35 / eh * n35 * arm / arm"
           },
           "bronnen": [
             {
@@ -5882,9 +6037,14 @@
               "id": "SCR-2-005",
               "citaat": "12.1",
               "vindplaats": "value index 1, statinfo MED_EI, rskpovth B_60, geo NL, time 2024. Index 0 (MEAN_EI) is 17.7 en is niet gebruikt."
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "daalt het aantal energiearme huishoudens met een hele hoge energiequote door isolatie met bijna de helft",
+              "vindplaats": "citaat Peter Mulder"
             }
           ],
-          "toelichting": "Beste schatting -0.5034 procentpunt in 2030 en -0.5034 in 2035 (negatief is een lagere indicator). De subsidie vraagt een eigen bijdrage en gaat vooral naar eigenaar-bewoners die kunnen investeren. Een deel daarvan is energiearm, TNO zegt dat slechte koopwoningen vaak bij energiearmoede horen. Niet de volle 256.000. Richting uit het mechanisme."
+          "toelichting": "Beste schatting ongeveer -0,63 procentpunt in 2030 en in 2035. De subsidie vraagt een eigen bijdrage en gaat vooral naar eigenaar-bewoners. TNO: slechte koopwoningen horen vaak bij energiearmoede, maar niet de volle 256.000. Additionaliteit 0,63 uit de evaluatie. Diepte 0,5 omdat een losse maatregel niet de isolatiestandaard is. Richting uit het mechanisme, niet uit een bron die deze subsidie op de SILC-vraag legt."
         }
       ],
       "overlapMet": [
@@ -5931,12 +6091,12 @@
         {
           "maatregel": "S36",
           "subdoel": "uitstoot-huishoudens",
-          "factor": 0.45
+          "factor": 0.2
         },
         {
           "maatregel": "S36",
           "subdoel": "warm-wonen-lage-inkomens",
-          "factor": 0.45
+          "factor": 0.2
         }
       ],
       "conflicteertMet": [
@@ -5947,7 +6107,7 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "+",
-          "toelichting": "Eigenaar-bewoners die isoleren of een pomp nemen, krijgen subsidie.",
+          "toelichting": "Eigenaar-bewoners die isoleren of een pomp nemen, krijgen subsidie. De dekking van 180 miljoen euro per jaar ligt bij de belastingbetaler of bij lagere uitgaven.",
           "bronnen": []
         },
         {
@@ -5992,30 +6152,50 @@
         "midden": "+",
         "hoog": "-"
       },
-      "incidentie": [],
+      "incidentie": [
+        {
+          "organisatie": "RVO",
+          "effect": "Subsidie, vrijwillig. Uitvoering 3,6 procent van de kasuitgaven. Deelnemers zijn vooral eigenaar-bewoners.",
+          "landtBij": [
+            "eigenaar-bewoner"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-H01",
+              "citaat": "De totale marktwaarde van de gerealiseerde maatregelen bedroeg circa € 3,6 miljard, waarvan ruim € 1,1 miljard werd gedekt door de ISDE.",
+              "vindplaats": "samenvatting, doeltreffendheid"
+            },
+            {
+              "id": "SCR-2-H01",
+              "citaat": "De uitvoeringslasten voor RVO bedragen 3,6% van de kasuitgaven",
+              "vindplaats": "samenvatting, uitvoering"
+            }
+          ]
+        }
+      ],
       "neveneffecten": [
         {
           "uitkomstdoel": "D1",
           "score": 1,
-          "toelichting": "Lagere energierekening voor deelnemers boven de SILC-grens. Orde klein."
+          "toelichting": "Lagere energierekening voor deelnemers die de woning al warm konden houden. Dat deel meet de SILC-indicator niet. Orde klein, niet groot: de evaluatie noemt wooncomfort, niet een inkomenseffect van 10 procent van een inkomensschaal. Referentie: kleiner dan de rekeningdaling van S47, die ook op 1 staat."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "De maatregel treft mensen met weinig buffer niet onevenredig."
+          "toelichting": "De eigen bijdrage selecteert huishoudens die kunnen investeren. Mensen met weinig buffer worden niet onevenredig geraakt. Ze doen minder vaak mee."
         },
         "klimaat": {
-          "score": -1,
-          "toelichting": "Een deel van de subsidie is een warmtepomp. Die verlaagt het aardgas (al meegeteld) en verhoogt de stroomvraag. Die productietonnen zitten niet in de huishoudreks. Orde klein, niet groot, omdat het subsidievolume beperkt is en het net schoner wordt."
+          "score": 0,
+          "toelichting": "De gebruikte 147 euro per ton is al netto van extra stroom bij warmtepompen en zonneboilers. Die stroom nog eens als klimaatcheck boeken zou dubbel tellen. Isolatie heeft geen stroomterm. Wat buiten de netto ton valt, is niet apart boven een klein effect gebracht. Anker klein is S49."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Geen nieuw gebod en geen merkbare extra regeldruk."
+          "toelichting": "Deelname is vrijwillig. Geen nieuw gebod. De aanvraag kost uren, onder de orde van een klein effect op regeldruk."
         },
         "houdbaarheid": {
           "score": -1,
-          "toelichting": "Ongeveer 177 miljoen euro per jaar op de horizon. Klein effect op de begroting."
+          "toelichting": "Begroting 180 miljoen euro per jaar op de horizon (347 miljoen in 2030, 0 in 2035, plus uitvoering). Dat is ongeveer 2 procent van de kostenschaal, een klein effect. Dit bedrag is het anker voor score 1 in deze set. Score 2 zou ongeveer 850 miljoen euro per jaar zijn (100 euro per huishouden, 10 procent). Dekking ontbreekt: lastenverzwaring naar draagkracht raakt hoog, uitgavenverlaging kan breder neerslaan. Dat staat bij de inkomenseffecten, niet nog eens in deze score."
         }
       },
       "toetsen": {
@@ -7491,9 +7671,9 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.1301,
-            "laag": -0.5075,
-            "hoog": 0
+            "waarde": -0.2441,
+            "laag": -0.7249,
+            "hoog": 0.0
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -7503,35 +7683,20 @@
           "richtingOnzeker": false,
           "afleiding": {
             "variabelen": {
-              "w30": {
-                "waarde": 45000,
-                "laag": 0,
-                "hoog": 150000
-              },
               "w35": {
-                "waarde": 250000,
+                "waarde": 201800,
                 "laag": 0,
                 "hoog": 450000
               },
               "m3": {
-                "waarde": 450,
-                "laag": 250,
-                "hoog": 700,
-                "bron": {
-                  "id": "SCR-2-007",
-                  "citaat": "dekkingsgraad van 60% de gemiddelden zijn",
-                  "vindplaats": "paragraaf hybride systeem, verwijzing naar de Installatiemonitor"
-                }
-              },
-              "n30": {
-                "waarde": 0.5,
-                "laag": 0.1,
-                "hoog": 0.9
+                "waarde": 680,
+                "laag": 400,
+                "hoog": 900
               },
               "n35": {
-                "waarde": 0.65,
-                "laag": 0.15,
-                "hoog": 0.9
+                "waarde": 1,
+                "laag": 1,
+                "hoog": 1
               },
               "factor": {
                 "waarde": 1.779,
@@ -7540,31 +7705,36 @@
                 "bron": {
                   "id": "SCR-2-002",
                   "citaat": "TTW 1,779",
-                  "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+                  "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
                 }
               }
             },
             "aannames": [
-              "1.000 m3 aardgas is 1,779 ton CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
+              "1.000 m3 aardgas is 1,779 kg CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
               "Woningen, m3 of naleving die niet letterlijk uit een bron komen zijn een aanname. De band is ruim.",
-              "Vanaf 2029 een hybride pomp bij ketelvervanging, behalve waar een warmtenet beter past. De KEV zegt dat de norm door onzekere handhaving mogelijk geen extra pompen oplevert, en telt die kans in de band. Eind 2025 staan er 661.000 lucht-waterpompen. De dekkingsgraad van een hybride pomp is in de Installatiemonitor gemiddeld 60 procent. Aanname: 450 m3 per extra pomp, ongeveer 60 procent van de verwarming bij een gebruik van rond 900 tot 1.000 m3. In 2030 is de norm net ingegaan. In 2035 is de voorraad groter. De richting minder aardgas staat in de KEV."
+              "Voorraad en 680 m3 volgen de kosten in het sjabloon. 60 procent dekking van de ruimteverwarming is de Installatiemonitor. Tapwater blijft op gas, daarom is 680 m3 niet 60 procent van het hele gasverbruik. De bovenkant 217.000 is de volledige jaarstroom uit het sjabloon, niet de verwachte voorraad."
             ],
             "formule2030": "0",
             "formule2035": "0 - w35 * m3 * factor * n35 / 1e9"
           },
           "bronnen": [
             {
-              "id": "SCR-2-007",
-              "citaat": "dekkingsgraad van 60% de gemiddelden zijn",
-              "vindplaats": "paragraaf hybride systeem, verwijzing naar de Installatiemonitor"
+              "id": "SCR-2-H02",
+              "citaat": "60% van de gemiddelde jaarlijkse warmtevraag voor ruimteverwarming",
+              "vindplaats": "rectificatie persbericht, alinea praktijkresultaat"
             },
             {
               "id": "SCR-2-002",
               "citaat": "TTW 1,779",
-              "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+              "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
+            },
+            {
+              "id": "SCR-2-007",
+              "citaat": "dekkingsgraad van 60% de gemiddelden zijn",
+              "vindplaats": "paragraaf hybride systeem, verwijzing naar de Installatiemonitor"
             }
           ],
-          "toelichting": "Beste schatting 0 megaton in 2030 en -0.1301 in 2035 (negatief is een lagere indicator). Een jaar onder de helft van klein staat op 0. Vanaf 2029 een hybride pomp bij ketelvervanging, behalve waar een warmtenet beter past. De KEV zegt dat de norm door onzekere handhaving mogelijk geen extra pompen oplevert, en telt die kans in de band. Eind 2025 staan er 661.000 lucht-waterpompen. De dekkingsgraad van een hybride pomp is in de Installatiemonitor gemiddeld 60 procent. Aanname: 450 m3 per extra pomp, ongeveer 60 procent van de verwarming bij een gebruik van rond 900 tot 1.000 m3. In 2030 is de norm net ingegaan. In 2035 is de voorraad groter. De richting minder aardgas staat in de KEV."
+          "toelichting": "Beste schatting 0 megaton in 2030 en -0.2441 in 2035 (negatief is een lagere indicator). De voorraad extra pompen is dezelfde als waarop de kosten in het sjabloon rusten: 73.400 in 2030 (instroom van het eerste volle jaar na 2029) en 201.800 in 2035. 680 m3 per pomp is de aanname in die kosten (60 procent van de ruimteverwarming, Installatiemonitor). 73.400 maal 680 m3 maal 1,779 kg is 0,089 megaton, onder 0,095. Daarom een expliciete 0 in 2030. In 2035 is 0,244 megaton, tussen klein (0,19) en middel (0,48), dichter bij klein. De band loopt tot 0 omdat de kostenonderkant geen extra pompen is. Naleving zit in de voorraad, niet in een tweede factor."
         },
         {
           "2030": {
@@ -7573,92 +7743,30 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.2471,
-            "laag": -2.3064,
-            "hoog": -0.004
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "aanname": true,
           "richting": "positief",
-          "richtingOnzeker": true,
+          "richtingOnzeker": false,
           "afleiding": {
-            "variabelen": {
-              "b30": {
-                "waarde": 8000,
-                "laag": 0,
-                "hoog": 30000
-              },
-              "b35": {
-                "waarde": 30000,
-                "laag": 8000,
-                "hoog": 80000
-              },
-              "diepte": {
-                "waarde": 0.45,
-                "laag": 0.2,
-                "hoog": 0.7
-              },
-              "n30": {
-                "waarde": 0.5,
-                "laag": 0.1,
-                "hoog": 0.9
-              },
-              "n35": {
-                "waarde": 0.55,
-                "laag": 0.15,
-                "hoog": 0.9
-              },
-              "aandeel": {
-                "waarde": 21.3,
-                "laag": 21.3,
-                "hoog": 21.3,
-                "bron": {
-                  "id": "SCR-2-006",
-                  "citaat": "21.3",
-                  "vindplaats": "value 0, unit PC, hhcomp TOTAL, rskpovth B_60, geo NL, time 2025"
-                }
-              },
-              "omslag": {
-                "waarde": 0.4,
-                "laag": 0.2,
-                "hoog": 0.55
-              },
-              "eh": {
-                "waarde": 256000,
-                "laag": 256000,
-                "hoog": 256000,
-                "bron": {
-                  "id": "SCR-2-004",
-                  "citaat": "256 duizend huishoudens met energiearmoede",
-                  "vindplaats": "alinea over matig of slecht geïsoleerde huizen"
-                }
-              },
-              "arm": {
-                "waarde": 12.1,
-                "laag": 12.1,
-                "hoog": 12.1,
-                "bron": {
-                  "id": "SCR-2-005",
-                  "citaat": "12.1",
-                  "vindplaats": "value index 1, statinfo MED_EI, rskpovth B_60, geo NL, time 2024. Index 0 (MEAN_EI) is 17.7 en is niet gebruikt."
-                }
-              }
-            },
+            "variabelen": {},
             "aannames": [
               "Aanname: als alle 256.000 energiearme huishoudens in een matig of slecht geïsoleerde woning de isolatiestandaard halen, daalt de SILC-indicator met ongeveer 40 procent van 21,3 procentpunt (band 20 tot 55 procent). TNO zegt dat het aantal energiearme huishoudens met een heel hoge energiequote met bijna de helft daalt. De energiequote is niet de SILC-vraag. Daarom de korting van de helft naar 40 procent en de ruime band.",
-              "12,1 procent van de personen zit onder 60 procent van de mediaan (Eurostat 2024, drempel mediaan, niet het gemiddelde van 17,7). Dat is een andere groep dan het eerste kwintiel. De indicator blijft in procentpunten van de SILC-populatie.",
-              "Een pomp verlaagt het gas en verhoogt de stroomrekening en de investering. Voor een laag inkomen kan het saldo klein positief zijn. Niet gericht op energiearmoede. Richting van de SILC-indicator uit het mechanisme."
+              "Het verwachte effect op de SILC-indicator blijft onder de helft van klein. Daarom 0, niet een klasse klein."
             ],
             "formule2030": "0",
-            "formule2035": "0 - aandeel * omslag * diepte * b35 / eh * n35 * arm / arm"
+            "formule2035": "0"
           },
           "bronnen": [
             {
-              "id": "SCR-2-006",
-              "citaat": "21.3",
-              "vindplaats": "value 0, unit PC, hhcomp TOTAL, rskpovth B_60, geo NL, time 2025"
+              "id": "SCR-2-H02",
+              "citaat": "60% van de gemiddelde jaarlijkse warmtevraag voor ruimteverwarming",
+              "vindplaats": "rectificatie persbericht, alinea praktijkresultaat"
             },
             {
               "id": "SCR-2-004",
@@ -7666,24 +7774,24 @@
               "vindplaats": "alinea over matig of slecht geïsoleerde huizen"
             },
             {
-              "id": "SCR-2-005",
-              "citaat": "12.1",
-              "vindplaats": "value index 1, statinfo MED_EI, rskpovth B_60, geo NL, time 2024. Index 0 (MEAN_EI) is 17.7 en is niet gebruikt."
+              "id": "SCR-2-006",
+              "citaat": "21.3",
+              "vindplaats": "value 0, unit PC, hhcomp TOTAL, rskpovth B_60, geo NL, time 2025"
             }
           ],
-          "toelichting": "Beste schatting 0 procentpunt in 2030 en -0.2471 in 2035 (negatief is een lagere indicator). Een jaar onder de helft van klein staat op 0. Een pomp verlaagt het gas en verhoogt de stroomrekening en de investering. Voor een laag inkomen kan het saldo klein positief zijn. Niet gericht op energiearmoede. Richting van de SILC-indicator uit het mechanisme."
+          "toelichting": "Expliciete 0. Een pomp verlaagt het gas en verhoogt de stroomrekening, en de aanschaf is 6.200 euro. De Installatiemonitor ziet bij de huidige tarieven een lagere energierekening. De plicht treft wie de ketel vervangt, niet de energiearme voorraad. Aanname: ongeveer 8 procent van de 201.800 extra pompen in 2035 staat in een energiearm huis, diepte 0,35 omdat een pomp niet de isolatiestandaard is. 21,3 maal 0,4 maal 0,35 maal 16.000 / 256.000 is 0,19 procentpunt, onder 0,24. In 2030 is de voorraad kleiner."
         }
       ],
       "overlapMet": [
         {
           "maatregel": "S28",
           "subdoel": "uitstoot-huishoudens",
-          "factor": 0.45
+          "factor": 0.2
         },
         {
           "maatregel": "S28",
           "subdoel": "warm-wonen-lage-inkomens",
-          "factor": 0.45
+          "factor": 0.2
         }
       ],
       "conflicteertMet": [
@@ -7697,19 +7805,19 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "-",
-          "toelichting": "Wie de ketel vervangt, moet een pomp kopen. De gasrekening daalt, de aanschaf niet.",
+          "toelichting": "Wie de ketel vervangt, schaft een pomp aan. De gasrekening daalt, de aanschaf niet. De terugverdientijd in de Installatiemonitor is ongeveer acht jaar.",
           "bronnen": []
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen merkbaar effect op deze woonsituatie.",
+          "toelichting": "De aanschaf ligt bij de eigenaar. Een lagere gasrekening voor de huurder blijft onder een groepsscore plus.",
           "bronnen": []
         },
         {
           "groep": "huur-zonder-huurtoeslag",
-          "score": "-",
-          "toelichting": "Wie de ketel vervangt, moet een pomp kopen. De gasrekening daalt, de aanschaf niet.",
+          "score": "0",
+          "toelichting": "De aanschaf ligt bij de eigenaar. Een lagere gasrekening voor de huurder blijft onder een groepsscore plus.",
           "bronnen": []
         },
         {
@@ -7732,8 +7840,8 @@
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen merkbaar effect op deze woonsituatie.",
+          "score": "-",
+          "toelichting": "De plicht ligt bij de eigenaar die de ketel vervangt. Verhuurders van een woning buiten het warmtenet dragen de aanschaf.",
           "bronnen": []
         }
       ],
@@ -7744,13 +7852,18 @@
       },
       "incidentie": [
         {
-          "organisatie": "installateurs",
-          "effect": "verplichte hybride warmtepomp bij ketelvervanging",
+          "organisatie": "installateurs en eigenaren",
+          "effect": "Verplichte hybride warmtepomp bij ketelvervanging, behalve bij een warmtenet. De extra voorraad is 73.400 pompen in 2030 en 201.800 in 2035.",
           "landtBij": [
             "eigenaar-bewoner",
             "particuliere-verhuurders"
           ],
           "bronnen": [
+            {
+              "id": "SCR-2-H02",
+              "citaat": "60% van de gemiddelde jaarlijkse warmtevraag voor ruimteverwarming",
+              "vindplaats": "rectificatie persbericht, alinea praktijkresultaat"
+            },
             {
               "id": "SCR-2-007",
               "citaat": "dekkingsgraad van 60% de gemiddelden zijn",
@@ -7763,19 +7876,19 @@
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "De maatregel treft mensen met weinig buffer niet onevenredig."
+          "toelichting": "De aanschaf treft eigenaren bij vervanging. Dat is niet onevenredig de groep met weinig buffer. Het SILC-effect blijft onder de drempel."
         },
         "klimaat": {
-          "score": -1,
-          "toelichting": "De extra stroom van de pomp staat niet in de huishoudreks. Bij een dekkingsgraad van 60 procent en een schoner net is dat een klein negatief effect naast de aardgaswinst, niet groot."
+          "score": 0,
+          "toelichting": "De aardgasdaling staat op uitstoot-huishoudens. Per bespaarde m3 gebruikt de pomp 2,35 kWh. Een netfactor die daar een megaton van maakt is in deze run niet geopend. Zonder die factor ligt de stroom niet aantoonbaar op een klein effect (ongeveer 0,19 megaton, anker S49). Score 0, niet -1. Kennislacune over de netintensiteit blijft staan."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Verplichte techniek bij vervanging, met een uitzondering voor warmtenetten. Breed, maar niet de hele voorraad in één jaar. Score -1."
+          "toelichting": "Verplichte techniek bij vervanging, met een uitzondering voor warmtenetten. Breed, maar niet de hele voorraad in één jaar. Referentie in deze set: S49 is een gebod voor een deel van de huur (score -1) en S36 een gebod bij ketelvervanging (score -1). Een 2 zou zo groot zijn als de aardgasdaling van S47, ongeveer 1,33 megaton, orde 10 procent van de uitstootschaal. Dat haalt geen van deze geboden."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Geen materieel effect op de staatsschuld. Het begrotingsbedrag blijft onder de orde van een klein effect, ongeveer 80 miljoen euro per jaar."
+          "toelichting": "Alleen uitvoering, 5 miljoen euro per jaar. De subsidie op de pomp blijft bij S28. Een klein effect op de kostenschaal is ongeveer 170 miljoen euro per jaar (20 euro per huishouden, 2 procent). Referentie voor score 1 in deze set is S28 (180 miljoen euro per jaar). Dit bedrag blijft onder de helft daarvan."
         }
       },
       "toetsen": {
@@ -9481,14 +9594,14 @@
       "effecten": [
         {
           "2030": {
-            "waarde": -0.6671,
-            "laag": -1.7184,
-            "hoog": -0.1062
+            "waarde": -1.3342,
+            "laag": -2.148,
+            "hoog": -0.3186
           },
           "2035": {
-            "waarde": -0.7338,
-            "laag": -1.8258,
-            "hoog": -0.1274
+            "waarde": -1.3342,
+            "laag": -2.148,
+            "hoog": -0.3186
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -9498,14 +9611,9 @@
           "richtingOnzeker": false,
           "afleiding": {
             "variabelen": {
-              "w30": {
-                "waarde": 1500000,
-                "laag": 800000,
-                "hoog": 1500000
-              },
               "w35": {
                 "waarde": 1500000,
-                "laag": 800000,
+                "laag": 1000000,
                 "hoog": 1500000
               },
               "m3": {
@@ -9515,18 +9623,13 @@
                 "bron": {
                   "id": "SCR-2-004",
                   "citaat": "ruim 500 kubieke meter per woning per jaar",
-                  "vindplaats": "alinea gasbesparing energiearme huishoudens"
+                  "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
                 }
               },
-              "n30": {
-                "waarde": 0.5,
-                "laag": 0.25,
-                "hoog": 0.8
-              },
               "n35": {
-                "waarde": 0.55,
-                "laag": 0.3,
-                "hoog": 0.85
+                "waarde": 1,
+                "laag": 0.6,
+                "hoog": 1
               },
               "factor": {
                 "waarde": 1.779,
@@ -9535,14 +9638,24 @@
                 "bron": {
                   "id": "SCR-2-002",
                   "citaat": "TTW 1,779",
-                  "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+                  "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
                 }
+              },
+              "w30": {
+                "waarde": 1500000,
+                "laag": 1000000,
+                "hoog": 1500000
+              },
+              "n30": {
+                "waarde": 1,
+                "laag": 0.6,
+                "hoog": 1
               }
             },
             "aannames": [
-              "1.000 m3 aardgas is 1,779 ton CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
+              "1.000 m3 aardgas is 1,779 kg CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
               "Woningen, m3 of naleving die niet letterlijk uit een bron komen zijn een aanname. De band is ruim.",
-              "1,5 miljoen slecht geïsoleerde woningen tot 2030. 500 m3 is de TNO-orde voor energiearme woningen tot de standaard, 800 m3 voor de slechtste labels. Niet alles is additioneel: een deel zit al in het basispad van isolatie. Naleving 0,5 omdat er geen bedrag en geen betaler in de maatregel staan. De voorraad blijft in 2035. De richting staat in TNO en in de KEV (na-isolatie verlaagt de uitstoot)."
+              "Centrale naleving 1, omdat de kosten de gasbesparing op alle 1,5 miljoen woningen aftrekken. Onderkant 0,6 is de kans dat een deel ook zonder dit programma wordt aangepakt."
             ],
             "formule2030": "0 - w30 * m3 * factor * n30 / 1e9",
             "formule2035": "0 - w35 * m3 * factor * n35 / 1e9"
@@ -9551,26 +9664,31 @@
             {
               "id": "SCR-2-004",
               "citaat": "ruim 500 kubieke meter per woning per jaar",
-              "vindplaats": "alinea gasbesparing energiearme huishoudens"
+              "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "ruim 800 kubieke meter",
+              "vindplaats": "zelfde alinea, slechtste energielabels"
             },
             {
               "id": "SCR-2-002",
               "citaat": "TTW 1,779",
-              "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+              "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
             }
           ],
-          "toelichting": "Beste schatting -0.6671 megaton in 2030 en -0.7338 in 2035 (negatief is een lagere indicator). 1,5 miljoen slecht geïsoleerde woningen tot 2030. 500 m3 is de TNO-orde voor energiearme woningen tot de standaard, 800 m3 voor de slechtste labels. Niet alles is additioneel: een deel zit al in het basispad van isolatie. Naleving 0,5 omdat er geen bedrag en geen betaler in de maatregel staan. De voorraad blijft in 2035. De richting staat in TNO en in de KEV (na-isolatie verlaagt de uitstoot)."
+          "toelichting": "Beste schatting -1.3342 megaton in 2030 en in 2035. Zelfde volume als de kosten: 1,5 miljoen woningen maal 500 m3, zonder extra nalevingskorting. 500 m3 is de TNO-orde tot de isolatiestandaard voor energiearme woningen. Het sjabloon noemt 500 m3 vermoedelijk aan de hoge kant voor een stap van F naar D. De band loopt daarom van 300 tot 800 m3. De voorraad staat er in 2030 en blijft in 2035. 1,33 megaton ligt tussen groot (0,95) en zeer groot (1,91), dichter bij groot. De orde heeft een bron: 1,5 miljoen woningen in de maatregel en ruim 500 m3 bij TNO. Wat al in het basispad zou gebeuren, zit in de onderkant van de naleving (0,6) en in de overlap met S20, S28 en S49, niet in een lagere centrale waarde."
         },
         {
           "2030": {
-            "waarde": -2.4711,
-            "laag": -9.9578,
-            "hoog": -0.1797
+            "waarde": -4.9922,
+            "laag": -11.715,
+            "hoog": -0.5392
           },
           "2035": {
-            "waarde": -2.9953,
-            "laag": -10.5435,
-            "hoog": -0.2621
+            "waarde": -4.9922,
+            "laag": -11.715,
+            "hoog": -0.5392
           },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
@@ -9581,29 +9699,34 @@
           "afleiding": {
             "variabelen": {
               "b30": {
-                "waarde": 180000,
-                "laag": 80000,
+                "waarde": 200000,
+                "laag": 120000,
                 "hoog": 256000
               },
               "b35": {
                 "waarde": 200000,
-                "laag": 100000,
+                "laag": 120000,
                 "hoog": 256000
               },
-              "diepte": {
+              "diepte30": {
+                "waarde": 0.75,
+                "laag": 0.45,
+                "hoog": 1
+              },
+              "diepte35": {
                 "waarde": 0.75,
                 "laag": 0.45,
                 "hoog": 1
               },
               "n30": {
-                "waarde": 0.55,
-                "laag": 0.3,
-                "hoog": 0.85
+                "waarde": 1,
+                "laag": 0.6,
+                "hoog": 1
               },
               "n35": {
-                "waarde": 0.6,
-                "laag": 0.35,
-                "hoog": 0.9
+                "waarde": 1,
+                "laag": 0.6,
+                "hoog": 1
               },
               "aandeel": {
                 "waarde": 21.3,
@@ -9644,10 +9767,10 @@
             "aannames": [
               "Aanname: als alle 256.000 energiearme huishoudens in een matig of slecht geïsoleerde woning de isolatiestandaard halen, daalt de SILC-indicator met ongeveer 40 procent van 21,3 procentpunt (band 20 tot 55 procent). TNO zegt dat het aantal energiearme huishoudens met een heel hoge energiequote met bijna de helft daalt. De energiequote is niet de SILC-vraag. Daarom de korting van de helft naar 40 procent en de ruime band.",
               "12,1 procent van de personen zit onder 60 procent van de mediaan (Eurostat 2024, drempel mediaan, niet het gemiddelde van 17,7). Dat is een andere groep dan het eerste kwintiel. De indicator blijft in procentpunten van de SILC-populatie.",
-              "1,5 miljoen slechte woningen dekken het grootste deel van de 256.000 energiearme huishoudens in een matig of slecht huis. Niet allemaal, en niet allemaal halen de standaard. Daarom niet de volle bijna-helft van TNO. Richting uit het mechanisme en uit TNO, de SILC-stap zelf is een aanname."
+              "Dekking 200.000 van 256.000. Niet alle energiearme huishoudens wonen in de 1,5 miljoen slechtste woningen, en niet elke woning haalt de standaard."
             ],
-            "formule2030": "0 - aandeel * omslag * diepte * b30 / eh * n30 * arm / arm",
-            "formule2035": "0 - aandeel * omslag * diepte * b35 / eh * n35 * arm / arm"
+            "formule2030": "0 - aandeel * omslag * diepte30 * b30 / eh * n30 * arm / arm",
+            "formule2035": "0 - aandeel * omslag * diepte35 * b35 / eh * n35 * arm / arm"
           },
           "bronnen": [
             {
@@ -9664,9 +9787,14 @@
               "id": "SCR-2-005",
               "citaat": "12.1",
               "vindplaats": "value index 1, statinfo MED_EI, rskpovth B_60, geo NL, time 2024. Index 0 (MEAN_EI) is 17.7 en is niet gebruikt."
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "daalt het aantal energiearme huishoudens met een hele hoge energiequote door isolatie met bijna de helft",
+              "vindplaats": "citaat Peter Mulder"
             }
           ],
-          "toelichting": "Beste schatting -2.4711 procentpunt in 2030 en -2.9953 in 2035 (negatief is een lagere indicator). 1,5 miljoen slechte woningen dekken het grootste deel van de 256.000 energiearme huishoudens in een matig of slecht huis. Niet allemaal, en niet allemaal halen de standaard. Daarom niet de volle bijna-helft van TNO. Richting uit het mechanisme en uit TNO, de SILC-stap zelf is een aanname."
+          "toelichting": "Beste schatting -4.9922 procentpunt in 2030 en in 2035. 1,5 miljoen slechte woningen dekken het grootste deel van de 256.000 energiearme huishoudens. Centrale dekking 200.000, diepte 0,75 omdat de eenheidsprijs de stap naar label D is en TNO de isolatiestandaard meet. Naleving 1, gelijk aan de kosten. De uitkomst ligt net boven zeer groot (4,81 procentpunt). De bron voor die orde is TNO: bijna de helft minder huishoudens met een heel hoge energiequote als de energiearme voorraad de standaard haalt. De vertaling naar SILC is de omslag 0,4 en blijft een aanname. Richting uit dat mechanisme, niet uit een meting van dit programma op de SILC-vraag."
         }
       ],
       "overlapMet": [
@@ -9818,19 +9946,19 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "+",
-          "toelichting": "Slecht geïsoleerde woningen in huur en koop worden aangepakt. Verhuurders draagt een deel van de rekening als zij moeten meebetalen.",
+          "toelichting": "Slecht geïsoleerde koop wordt aangepakt. De overheid betaalt in de kosten de helft. De andere helft kan bij de eigenaar liggen.",
           "bronnen": []
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "++",
-          "toelichting": "Slecht geïsoleerde woningen in huur en koop worden aangepakt. Verhuurders draagt een deel van de rekening als zij moeten meebetalen.",
+          "toelichting": "Slechte huur overlapt sterk met deze groep. Lagere gasrekening en een betere schil. De dekking van 412 miljoen euro per jaar is een last, kleiner dan de baat voor deze groep.",
           "bronnen": []
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "+",
-          "toelichting": "Slecht geïsoleerde woningen in huur en koop worden aangepakt. Verhuurders draagt een deel van de rekening als zij moeten meebetalen.",
+          "toelichting": "Een deel van de 1,5 miljoen woningen is huur zonder toeslag. Baat op de schil, kleinere overlap met energiearmoede dan bij toeslag.",
           "bronnen": []
         },
         {
@@ -9854,7 +9982,7 @@
         {
           "groep": "particuliere-verhuurders",
           "score": "-",
-          "toelichting": "Slecht geïsoleerde woningen in huur en koop worden aangepakt. Verhuurders draagt een deel van de rekening als zij moeten meebetalen.",
+          "toelichting": "Wie betaalt is niet bepaald. De private helft van de investering kan bij verhuurders landen. Dat is een last, kleiner dan een volledige verplichte stap.",
           "bronnen": []
         }
       ],
@@ -9863,35 +9991,53 @@
         "midden": "+",
         "hoog": "-"
       },
-      "incidentie": [],
+      "incidentie": [
+        {
+          "organisatie": "Rijk en eigenaren",
+          "effect": "Investering 1,5 miljoen woningen maal 11.000 euro, uitgesmeerd. De kosten rekenen de overheid de helft toe (412 miljoen euro per jaar) en de gasbaten aan de bewoners.",
+          "landtBij": [
+            "eigenaar-bewoner",
+            "huur-met-huurtoeslag",
+            "huur-zonder-huurtoeslag",
+            "particuliere-verhuurders"
+          ],
+          "bronnen": [
+            {
+              "id": "SCR-2-004",
+              "citaat": "ruim 500 kubieke meter per woning per jaar",
+              "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
+            }
+          ]
+        }
+      ],
       "neveneffecten": [
         {
           "uitkomstdoel": "D1",
           "score": 1,
-          "toelichting": "Lagere gasrekening voor een grote groep, ook boven de SILC-grens. Bij corporatiehuurders zonder huurverhoging is dat in de CPB-TNO-studie het duidelijkst. Orde klein, niet groot: het mediane inkomenseffect van isolatie tot de standaard is ongeveer nul over alle huishoudens."
+          "toelichting": "De SILC-indicator dekt alleen personen onder 60 procent van de mediaan die de woning niet warm kunnen houden. Een groot deel van de 1,5 miljoen woningen valt daarbuiten en houdt wel een lagere gasrekening. TNO: de energiequote van energiearme huishoudens daalt enkele procentpunten van het inkomen. Dat deel buiten de ja-nee-vraag is een klein inkomenseffect, niet een groot. Referentie: groter dan de deelnemers van S28 (ook score 1), niet de orde van 10 procent van een inkomensschaal. Score 1, niet 2."
         },
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Minder kou en vocht in 1,5 miljoen slechte woningen. Orde klein op gezondheid. Geen bron die dit als groot effect (10 procent van een gezondheidsschaal) meet."
+          "toelichting": "Minder kou en vocht in 1,5 miljoen slechte woningen. Dat meet de SILC-warmtevraag niet. Geen bron die dit als 10 procent van een gezondheidsschaal meet. Score 1. Referentie: groter bereik dan S49 (ook score 1 op D2), nog steeds niet score 2."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "De maatregel treft mensen met weinig buffer niet onevenredig."
+          "toelichting": "Het programma richt zich op slecht geïsoleerde woningen, waar mensen met weinig buffer vaker wonen. Zij gaan er op de woning op vooruit. De private helft is geen gerichte treffer van die groep."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "De directe aardgasdaling staat op uitstoot-huishoudens. Het niet meegetelde deel (stroom of warmteproductie, of juist minder productie) blijft onder de orde van een klein effect."
+          "toelichting": "Isolatie verlaagt aardgas. Dat staat op uitstoot-huishoudens. De directe aardgasdaling staat op uitstoot-huishoudens. Wat daarbuiten zit (stroom of warmteproductie) blijft onder een klein effect. Klein is hier ongeveer 0,19 megaton, de orde van S49."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Geen nieuw gebod en geen merkbare extra regeldruk."
+          "toelichting": "Geen gebod in de maatregeltekst. Een programma van 1,5 miljoen woningen heeft uitvoering, geen verbod. Onder de orde van S49."
         },
         "houdbaarheid": {
-          "score": 0,
-          "toelichting": "Het rijksdeel is niet geraamd. De private investering is geen staatsschuld. Zonder een bedrag geen score op de begroting."
+          "score": -1,
+          "toelichting": "Begroting 412 miljoen euro per jaar, aanname dat de overheid de helft van de bruto investering betaalt. Dat is ongeveer 49 euro per huishouden, rond 5 procent van de kostenschaal. Dichter bij een klein effect (S28, 180 miljoen euro, ongeveer 2 procent) dan bij een groot effect (ongeveer 850 miljoen euro, 10 procent). Daarom -1, niet -2. De bovenkant van de kostenband (1.650 miljoen) zou wel een 2 zijn. De score gebruikt het midden. Dekking ontbreekt en staat bij hoog als min."
         }
       },
       "toetsen": {
@@ -10071,14 +10217,14 @@
       "effecten": [
         {
           "2030": {
-            "waarde": -0.1057,
-            "laag": -0.3609,
-            "hoog": -0.0071
+            "waarde": -0.1957,
+            "laag": -0.401,
+            "hoog": -0.017
           },
           "2035": {
-            "waarde": -0.1145,
-            "laag": -0.3809,
-            "hoog": -0.0085
+            "waarde": -0.1957,
+            "laag": -0.401,
+            "hoog": -0.017
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -10088,35 +10234,25 @@
           "richtingOnzeker": false,
           "afleiding": {
             "variabelen": {
-              "w30": {
-                "waarde": 220000,
-                "laag": 80000,
-                "hoog": 280000
-              },
               "w35": {
                 "waarde": 220000,
                 "laag": 80000,
                 "hoog": 280000
               },
               "m3": {
-                "waarde": 450,
-                "laag": 200,
+                "waarde": 500,
+                "laag": 300,
                 "hoog": 800,
                 "bron": {
                   "id": "SCR-2-004",
                   "citaat": "ruim 500 kubieke meter per woning per jaar",
-                  "vindplaats": "alinea gasbesparing energiearme huishoudens"
+                  "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
                 }
               },
-              "n30": {
-                "waarde": 0.6,
-                "laag": 0.25,
-                "hoog": 0.9
-              },
               "n35": {
-                "waarde": 0.65,
-                "laag": 0.3,
-                "hoog": 0.95
+                "waarde": 1,
+                "laag": 0.4,
+                "hoog": 1
               },
               "factor": {
                 "waarde": 1.779,
@@ -10125,14 +10261,24 @@
                 "bron": {
                   "id": "SCR-2-002",
                   "citaat": "TTW 1,779",
-                  "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+                  "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
                 }
+              },
+              "w30": {
+                "waarde": 220000,
+                "laag": 80000,
+                "hoog": 280000
+              },
+              "n30": {
+                "waarde": 1,
+                "laag": 0.4,
+                "hoog": 1
               }
             },
             "aannames": [
-              "1.000 m3 aardgas is 1,779 ton CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
+              "1.000 m3 aardgas is 1,779 kg CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
               "Woningen, m3 of naleving die niet letterlijk uit een bron komen zijn een aanname. De band is ruim.",
-              "Verplichte stap van particuliere huur met label E, F of G naar minimaal D per 1 januari 2029. Corporaties zijn volgens het sjabloon niet additioneel. De KEV noemt de naleving door particuliere verhuurders onzeker. 450 m3 is een aanname tussen een kleine labelstap en 500 tot 800 m3 tot de standaard. In 2030 en 2035 is de deadline voorbij, de voorraad blijft."
+              "Centrale naleving 1, gelijk aan de gasbesparing die de kosten op alle 220.000 woningen aftrekken. De norm geldt vanaf 1 januari 2029, dus de voorraad telt in 2030 en in 2035."
             ],
             "formule2030": "0 - w30 * m3 * factor * n30 / 1e9",
             "formule2035": "0 - w35 * m3 * factor * n35 / 1e9"
@@ -10141,26 +10287,26 @@
             {
               "id": "SCR-2-004",
               "citaat": "ruim 500 kubieke meter per woning per jaar",
-              "vindplaats": "alinea gasbesparing energiearme huishoudens"
+              "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
             },
             {
               "id": "SCR-2-002",
               "citaat": "TTW 1,779",
-              "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+              "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
             }
           ],
-          "toelichting": "Beste schatting -0.1057 megaton in 2030 en -0.1145 in 2035 (negatief is een lagere indicator). Verplichte stap van particuliere huur met label E, F of G naar minimaal D per 1 januari 2029. Corporaties zijn volgens het sjabloon niet additioneel. De KEV noemt de naleving door particuliere verhuurders onzeker. 450 m3 is een aanname tussen een kleine labelstap en 500 tot 800 m3 tot de standaard. In 2030 en 2035 is de deadline voorbij, de voorraad blijft."
+          "toelichting": "Beste schatting -0.1957 megaton in 2030 en in 2035. Zelfde volume als de kosten: 220.000 particuliere huurwoningen maal 500 m3, zonder tweede nalevingskorting. Corporaties zijn in het sjabloon niet additioneel. 500 m3 is de TNO-orde tot de standaard. Label D is niet overal die standaard. De band op m3 loopt daarom tot 300. De onderkant van de naleving is 0,4, omdat particuliere naleving onzeker blijft. Het aantal 220.000 komt uit het sjabloon, niet uit een in deze run geopende telling. 0,20 megaton is bijna precies klein (0,19)."
         },
         {
           "2030": {
-            "waarde": -0.7249,
-            "laag": -3.9538,
-            "hoog": -0.025
+            "waarde": -1.4278,
+            "laag": -4.6677,
+            "hoog": -0.0399
           },
           "2035": {
-            "waarde": -0.8329,
-            "laag": -4.5213,
-            "hoog": -0.03
+            "waarde": -1.4278,
+            "laag": -4.6677,
+            "hoog": -0.0399
           },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
@@ -10176,24 +10322,29 @@
                 "hoog": 120000
               },
               "b35": {
-                "waarde": 70000,
+                "waarde": 66000,
                 "laag": 20000,
-                "hoog": 130000
+                "hoog": 120000
               },
-              "diepte": {
-                "waarde": 0.55,
-                "laag": 0.3,
-                "hoog": 0.8
-              },
-              "n30": {
-                "waarde": 0.6,
-                "laag": 0.25,
-                "hoog": 0.9
-              },
-              "n35": {
+              "diepte30": {
                 "waarde": 0.65,
                 "laag": 0.3,
-                "hoog": 0.95
+                "hoog": 0.85
+              },
+              "diepte35": {
+                "waarde": 0.65,
+                "laag": 0.3,
+                "hoog": 0.85
+              },
+              "n30": {
+                "waarde": 1,
+                "laag": 0.4,
+                "hoog": 1
+              },
+              "n35": {
+                "waarde": 1,
+                "laag": 0.4,
+                "hoog": 1
               },
               "aandeel": {
                 "waarde": 21.3,
@@ -10234,10 +10385,10 @@
             "aannames": [
               "Aanname: als alle 256.000 energiearme huishoudens in een matig of slecht geïsoleerde woning de isolatiestandaard halen, daalt de SILC-indicator met ongeveer 40 procent van 21,3 procentpunt (band 20 tot 55 procent). TNO zegt dat het aantal energiearme huishoudens met een heel hoge energiequote met bijna de helft daalt. De energiequote is niet de SILC-vraag. Daarom de korting van de helft naar 40 procent en de ruime band.",
               "12,1 procent van de personen zit onder 60 procent van de mediaan (Eurostat 2024, drempel mediaan, niet het gemiddelde van 17,7). Dat is een andere groep dan het eerste kwintiel. De indicator blijft in procentpunten van de SILC-populatie.",
-              "Ongeveer 30 procent van de particuliere slechte huur rekent ik tot de energiearme voorraad. Diepte 0,55 omdat label D niet de standaard is. Richting uit het mechanisme."
+              "66.000 huishoudens is 30 procent van 220.000. Band 20.000 tot 120.000."
             ],
-            "formule2030": "0 - aandeel * omslag * diepte * b30 / eh * n30 * arm / arm",
-            "formule2035": "0 - aandeel * omslag * diepte * b35 / eh * n35 * arm / arm"
+            "formule2030": "0 - aandeel * omslag * diepte30 * b30 / eh * n30 * arm / arm",
+            "formule2035": "0 - aandeel * omslag * diepte35 * b35 / eh * n35 * arm / arm"
           },
           "bronnen": [
             {
@@ -10254,9 +10405,14 @@
               "id": "SCR-2-005",
               "citaat": "12.1",
               "vindplaats": "value index 1, statinfo MED_EI, rskpovth B_60, geo NL, time 2024. Index 0 (MEAN_EI) is 17.7 en is niet gebruikt."
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "daalt het aantal energiearme huishoudens met een hele hoge energiequote door isolatie met bijna de helft",
+              "vindplaats": "citaat Peter Mulder"
             }
           ],
-          "toelichting": "Beste schatting -0.7249 procentpunt in 2030 en -0.8329 in 2035 (negatief is een lagere indicator). Ongeveer 30 procent van de particuliere slechte huur rekent ik tot de energiearme voorraad. Diepte 0,55 omdat label D niet de standaard is. Richting uit het mechanisme."
+          "toelichting": "Beste schatting ongeveer -1,43 procentpunt in 2030 en in 2035. Aanname: 30 procent van de 220.000 particuliere slechte huurwoningen overlapt met de 256.000 energiearme huishoudens. Diepte 0,65, omdat 500 m3 dicht bij de TNO-standaard ligt en label D dat niet overal haalt. Naleving 1, gelijk aan de kosten. Tussen middel (1,20) en groot (2,41), dichter bij middel. Richting uit het mechanisme."
         }
       ],
       "overlapMet": [
@@ -10358,7 +10514,7 @@
         {
           "groep": "particuliere-verhuurders",
           "score": "-",
-          "toelichting": "Huurders van een particulier slecht label krijgen een betere schil. De verhuurder investeert.",
+          "toelichting": "De eenmalige investering uit de kosten (1.798 miljoen euro, uitgesmeerd) landt bij particuliere verhuurders. Corporaties zijn niet additioneel.",
           "bronnen": []
         }
       ],
@@ -10370,7 +10526,7 @@
       "incidentie": [
         {
           "organisatie": "particuliere verhuurders",
-          "effect": "verplichte verbetering naar label D",
+          "effect": "Verplichte verbetering van label E, F of G naar minimaal D. Investering en gasbaten volgens de kosten: 220.000 woningen.",
           "landtBij": [
             "particuliere-verhuurders",
             "huur-met-huurtoeslag",
@@ -10378,9 +10534,9 @@
           ],
           "bronnen": [
             {
-              "id": "SCR-2-001",
-              "citaat": "uiterlijk op 1 januari 2029 moeten verduurzamen naar minimaal energielabel D",
-              "vindplaats": "KEV 2026, paragraaf 4.3"
+              "id": "SCR-2-004",
+              "citaat": "ruim 500 kubieke meter per woning per jaar",
+              "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
             }
           ]
         }
@@ -10389,25 +10545,25 @@
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Betere schil in de slechtste particuliere huur. Orde klein."
+          "toelichting": "Betere schil in de slechtste particuliere huur. Niet de SILC-vraag. Orde klein: 220.000 woningen, niet de 1,5 miljoen van S47. Beide staan op 1. Een 2 zou de orde van S47 op de uitstoot zijn, en die gezondheidswinst is niet gemeten."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": true,
-          "toelichting": "De investering landt bij particuliere verhuurders."
+          "toelichting": "De investering landt bij particuliere verhuurders. In dit kader zijn zij kwetsbaar omdat een armoedecijfer ontbreekt. Huurders met een laag inkomen gaan er op de schil op vooruit."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "De directe aardgasdaling staat op uitstoot-huishoudens. Het niet meegetelde deel (stroom of warmteproductie, of juist minder productie) blijft onder de orde van een klein effect."
+          "toelichting": "De aardgasdaling staat op uitstoot-huishoudens. De directe aardgasdaling staat op uitstoot-huishoudens. Wat daarbuiten zit (stroom of warmteproductie) blijft onder een klein effect. Klein is hier ongeveer 0,19 megaton, de orde van S49."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Gebod voor verhuurders van label E, F en G. Een deel van de huurmarkt. Orde klein."
+          "toelichting": "Gebod voor verhuurders van label E, F en G in de particuliere huur. Een deel van de huurmarkt, niet de koopvoorraad. Dit is het anker voor score 1 op vrijheid in deze set. Referentie in deze set: S49 is een gebod voor een deel van de huur (score -1) en S36 een gebod bij ketelvervanging (score -1). Een 2 zou zo groot zijn als de aardgasdaling van S47, ongeveer 1,33 megaton, orde 10 procent van de uitstootschaal. Dat haalt geen van deze geboden."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Geen materieel effect op de staatsschuld. Het begrotingsbedrag blijft onder de orde van een klein effect, ongeveer 80 miljoen euro per jaar."
+          "toelichting": "Begroting 10 miljoen euro per jaar aan bestuurlijke lasten. De private investering is geen staatsschuld. De subsidie staat bij S10. Een klein effect op de kostenschaal is ongeveer 170 miljoen euro per jaar (20 euro per huishouden, 2 procent). Referentie voor score 1 in deze set is S28 (180 miljoen euro per jaar). Dit bedrag blijft onder de helft daarvan."
         }
       },
       "toetsen": {
@@ -10565,9 +10721,9 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.1101,
-            "laag": -0.4793,
-            "hoog": -0.0021
+            "waarde": -0.1245,
+            "laag": -0.2757,
+            "hoog": -0.0177
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -10577,35 +10733,25 @@
           "richtingOnzeker": true,
           "afleiding": {
             "variabelen": {
-              "w30": {
-                "waarde": 80000,
-                "laag": 15000,
-                "hoog": 200000
-              },
               "w35": {
-                "waarde": 250000,
+                "waarde": 140000,
                 "laag": 40000,
-                "hoog": 450000
+                "hoog": 220000
               },
               "m3": {
-                "waarde": 450,
-                "laag": 200,
+                "waarde": 500,
+                "laag": 250,
                 "hoog": 700,
                 "bron": {
                   "id": "SCR-2-004",
                   "citaat": "ruim 500 kubieke meter per woning per jaar",
-                  "vindplaats": "alinea gasbesparing energiearme huishoudens"
+                  "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
                 }
               },
-              "n30": {
-                "waarde": 0.4,
-                "laag": 0.1,
-                "hoog": 0.7
-              },
               "n35": {
-                "waarde": 0.55,
-                "laag": 0.15,
-                "hoog": 0.85
+                "waarde": 1,
+                "laag": 1,
+                "hoog": 1
               },
               "factor": {
                 "waarde": 1.779,
@@ -10614,14 +10760,14 @@
                 "bron": {
                   "id": "SCR-2-002",
                   "citaat": "TTW 1,779",
-                  "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+                  "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
                 }
               }
             },
             "aannames": [
-              "1.000 m3 aardgas is 1,779 ton CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
+              "1.000 m3 aardgas is 1,779 kg CO2 (TTW, 1 januari 2025). Megaton = woningen maal m3 maal 1,779 maal naleving, gedeeld door 1 miljard.",
               "Woningen, m3 of naleving die niet letterlijk uit een bron komen zijn een aanname. De band is ruim.",
-              "Huurkorting als de labelnorm niet wordt gehaald, oplopend tot 2034. Aanname: een deel van de verhuurders isoleert om de korting te vermijden. In 2030 is het percentage nog 15 procent bij E, F en G. In 2035 zijn de percentages hoger. Richting uit het mechanisme."
+              "Het aantal geïsoleerde woningen is niet gemeten. 500 m3 is dezelfde TNO-orde als bij S49. De 220.000 is het volume van S49, niet een telling in deze run."
             ],
             "formule2030": "0",
             "formule2035": "0 - w35 * m3 * factor * n35 / 1e9"
@@ -10630,26 +10776,26 @@
             {
               "id": "SCR-2-004",
               "citaat": "ruim 500 kubieke meter per woning per jaar",
-              "vindplaats": "alinea gasbesparing energiearme huishoudens"
+              "vindplaats": "alinea gasbesparing tot de isolatiestandaard"
             },
             {
               "id": "SCR-2-002",
               "citaat": "TTW 1,779",
-              "vindplaats": "TTW-factor Nm3, highlight op de factorpagina, peildatum 1 januari 2025"
+              "vindplaats": "TTW-factor Nm3, peildatum 1 januari 2025"
             }
           ],
-          "toelichting": "Beste schatting 0 megaton in 2030 en -0.1101 in 2035 (negatief is een lagere indicator). Een jaar onder de helft van klein staat op 0. Huurkorting als de labelnorm niet wordt gehaald, oplopend tot 2034. Aanname: een deel van de verhuurders isoleert om de korting te vermijden. In 2030 is het percentage nog 15 procent bij E, F en G. In 2035 zijn de percentages hoger. Richting uit het mechanisme."
+          "toelichting": "Beste schatting 0 megaton in 2030 en -0.1245 in 2035. De korting zelf is een overdracht en bespaart geen gas. Gas daalt alleen als de verhuurder isoleert om de korting te vermijden. In 2030 is de korting 15 procent bij E, F en G, één jaar van kracht. Aanname: 50.000 woningen. 50.000 maal 500 m3 maal 1,779 kg is 0,044 megaton, onder 0,095. Daarom 0. In 2035 zijn de percentages 40 procent bij E, F en G en 25 procent bij D. Aanname: 140.000 woningen, ongeveer 65 procent van de 220.000 uit de kosten van S49, maal dezelfde 500 m3. 0,12 megaton ligt onder klein (0,19) en boven de helft van klein. Richting uit het mechanisme: een hoge korting maakt isoleren de goedkopere route. Daarom richtingOnzeker."
         },
         {
           "2030": {
-            "waarde": -1.5143,
-            "laag": -7.434,
-            "hoog": -0.0932
+            "waarde": -1.1316,
+            "laag": -5.1482,
+            "hoog": -0.0624
           },
           "2035": {
-            "waarde": -2.4229,
-            "laag": -9.4727,
-            "hoog": -0.131
+            "waarde": -2.5161,
+            "laag": -8.2371,
+            "hoog": -0.183
           },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
@@ -10660,28 +10806,33 @@
           "afleiding": {
             "variabelen": {
               "b30": {
-                "waarde": 100000,
-                "laag": 40000,
-                "hoog": 190000
+                "waarde": 80000,
+                "laag": 30000,
+                "hoog": 150000
               },
               "b35": {
-                "waarde": 140000,
+                "waarde": 120000,
                 "laag": 50000,
-                "hoog": 230000
+                "hoog": 200000
               },
-              "diepte": {
-                "waarde": 0.65,
-                "laag": 0.35,
+              "diepte30": {
+                "waarde": 0.5,
+                "laag": 0.25,
+                "hoog": 0.75
+              },
+              "diepte35": {
+                "waarde": 0.7,
+                "laag": 0.4,
                 "hoog": 0.9
               },
               "n30": {
-                "waarde": 0.7,
-                "laag": 0.4,
-                "hoog": 0.95
+                "waarde": 0.85,
+                "laag": 0.5,
+                "hoog": 1
               },
               "n35": {
-                "waarde": 0.8,
-                "laag": 0.45,
+                "waarde": 0.9,
+                "laag": 0.55,
                 "hoog": 1
               },
               "aandeel": {
@@ -10723,10 +10874,10 @@
             "aannames": [
               "Aanname: als alle 256.000 energiearme huishoudens in een matig of slecht geïsoleerde woning de isolatiestandaard halen, daalt de SILC-indicator met ongeveer 40 procent van 21,3 procentpunt (band 20 tot 55 procent). TNO zegt dat het aantal energiearme huishoudens met een heel hoge energiequote met bijna de helft daalt. De energiequote is niet de SILC-vraag. Daarom de korting van de helft naar 40 procent en de ruime band.",
               "12,1 procent van de personen zit onder 60 procent van de mediaan (Eurostat 2024, drempel mediaan, niet het gemiddelde van 17,7). Dat is een andere groep dan het eerste kwintiel. De indicator blijft in procentpunten van de SILC-populatie.",
-              "De korting zelf verlaagt de huur van slechte woningen, ook als er nog niet is geïsoleerd. Dat helpt de groep die de woning niet warm kan houden. Diepte 0,65. Richting uit het mechanisme."
+              "De korting geldt voor huurwoningen die de labelnorm missen, niet alleen voor de 256.000 energiearme huishoudens. De overlap daarmee is een aanname."
             ],
-            "formule2030": "0 - aandeel * omslag * diepte * b30 / eh * n30 * arm / arm",
-            "formule2035": "0 - aandeel * omslag * diepte * b35 / eh * n35 * arm / arm"
+            "formule2030": "0 - aandeel * omslag * diepte30 * b30 / eh * n30 * arm / arm",
+            "formule2035": "0 - aandeel * omslag * diepte35 * b35 / eh * n35 * arm / arm"
           },
           "bronnen": [
             {
@@ -10743,9 +10894,14 @@
               "id": "SCR-2-005",
               "citaat": "12.1",
               "vindplaats": "value index 1, statinfo MED_EI, rskpovth B_60, geo NL, time 2024. Index 0 (MEAN_EI) is 17.7 en is niet gebruikt."
+            },
+            {
+              "id": "SCR-2-004",
+              "citaat": "daalt het aantal energiearme huishoudens met een hele hoge energiequote door isolatie met bijna de helft",
+              "vindplaats": "citaat Peter Mulder"
             }
           ],
-          "toelichting": "Beste schatting -1.5143 procentpunt in 2030 en -2.4229 in 2035 (negatief is een lagere indicator). De korting zelf verlaagt de huur van slechte woningen, ook als er nog niet is geïsoleerd. Dat helpt de groep die de woning niet warm kan houden. Diepte 0,65. Richting uit het mechanisme."
+          "toelichting": "Beste schatting ongeveer -1,13 procentpunt in 2030 en ongeveer -2,52 in 2035. De korting verlaagt de huur ook als er nog niet is geïsoleerd. Dat helpt de groep die de woning niet warm kan houden, los van de gasbesparing. Aanname 2030: 80.000 energiearme huishoudens in een woning die de norm mist, diepte 0,5 bij 15 procent korting. Aanname 2035: 120.000 en diepte 0,7 bij 40 procent. Tussen middel en groot. TNO koppelt een lagere energiequote aan isolatie, niet aan deze korting. De richting (meer budget voor warmte) volgt uit het mechanisme. Een verhuurder kan onderhoud uitstellen. Dat andere teken is niet aangetoond, wel niet uitgesloten. Daarom richtingOnzeker, geen vraagteken."
         }
       ],
       "overlapMet": [
@@ -10831,13 +10987,13 @@
         {
           "groep": "huur-met-huurtoeslag",
           "score": "++",
-          "toelichting": "De korting loopt van verhuurder naar huurder. Percentages lopen op tot 40 procent.",
+          "toelichting": "De korting loopt van verhuurder naar huurder. In 2035 tot 40 procent bij een slecht label. Deze groep woont vaak in die woningen.",
           "bronnen": []
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "+",
-          "toelichting": "De korting loopt van verhuurder naar huurder. Percentages lopen op tot 40 procent.",
+          "toelichting": "Zelfde korting, kleinere overlap met de laagste inkomens dan bij toeslag.",
           "bronnen": []
         },
         {
@@ -10861,7 +11017,7 @@
         {
           "groep": "particuliere-verhuurders",
           "score": "--",
-          "toelichting": "De korting loopt van verhuurder naar huurder. Percentages lopen op tot 40 procent.",
+          "toelichting": "Tot 40 procent minder huur zolang de norm niet is gehaald. Dat is een grote overdracht, groter dan de investeringslast van S49 per jaar op de horizon.",
           "bronnen": []
         }
       ],
@@ -10873,7 +11029,7 @@
       "incidentie": [
         {
           "organisatie": "verhuurders",
-          "effect": "huurkorting van 15 tot 40 procent zolang de norm niet is gehaald",
+          "effect": "Huurkorting van 15 tot 40 procent zolang de labelnorm niet is gehaald. Overdracht naar de huurder. Uitvoering 8 miljoen euro per jaar.",
           "landtBij": [
             "particuliere-verhuurders",
             "huur-met-huurtoeslag",
@@ -10886,25 +11042,25 @@
         {
           "uitkomstdoel": "D1",
           "score": 1,
-          "toelichting": "De korting is inkomen voor huurders, ook als zij de woning al warm konden houden. Orde klein. De percentages zijn hoog voor een slecht label, maar de groep is een deel van de huurders."
+          "toelichting": "De korting is inkomen voor huurders die de woning al warm konden houden. Dat deel zit niet in de SILC-indicator. De percentages zijn hoog, de groep is een deel van de huurders. Orde klein op een brede inkomensschaal, niet groot. Referentie: zelfde trede als de rekeningdaling bij S28 en S47 (score 1), niet de orde van S47 op de uitstoot."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": true,
-          "toelichting": "Verhuurders leveren in. Huurders met weinig buffer gaan er op vooruit."
+          "toelichting": "Verhuurders leveren huur in. In dit kader zijn particuliere verhuurders kwetsbaar omdat een armoedecijfer ontbreekt. Huurders met weinig buffer gaan er op de huur op vooruit."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "De directe aardgasdaling staat op uitstoot-huishoudens. Het niet meegetelde deel (stroom of warmteproductie, of juist minder productie) blijft onder de orde van een klein effect."
+          "toelichting": "Alleen het gas van woningen die alsnog worden geïsoleerd telt, en dat staat op uitstoot-huishoudens. De directe aardgasdaling staat op uitstoot-huishoudens. Wat daarbuiten zit (stroom of warmteproductie) blijft onder een klein effect. Klein is hier ongeveer 0,19 megaton, de orde van S49."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Verplichte korting bij een slecht label. Gebod voor verhuurders. Orde klein."
+          "toelichting": "Verplichte korting bij een gemist label. Gebod voor verhuurders van een deel van de huur, dezelfde orde als S49, niet de hele voorraad. Referentie in deze set: S49 is een gebod voor een deel van de huur (score -1) en S36 een gebod bij ketelvervanging (score -1). Een 2 zou zo groot zijn als de aardgasdaling van S47, ongeveer 1,33 megaton, orde 10 procent van de uitstootschaal. Dat haalt geen van deze geboden."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Geen materieel effect op de staatsschuld. Het begrotingsbedrag blijft onder de orde van een klein effect, ongeveer 80 miljoen euro per jaar."
+          "toelichting": "Begroting 8 miljoen euro per jaar uitvoering. De korting is geen rijksuitgave. Een klein effect op de kostenschaal is ongeveer 170 miljoen euro per jaar (20 euro per huishouden, 2 procent). Referentie voor score 1 in deze set is S28 (180 miljoen euro per jaar). Dit bedrag blijft onder de helft daarvan."
         }
       },
       "toetsen": {
@@ -12461,7 +12617,7 @@
     "De SILC-vraag (21,3 procent, personen onder 60 procent van de mediaan) is niet de TNO-energiequote. De omrekening gebruikt een benoemde omslag van 0,4 met band 0,2 tot 0,55.",
     "Het aantal woningen dat het lokale isolatieprogramma heeft opgeleverd, is niet geopend. S19 blijft een aanname.",
     "De netintensiteit van extra stroom door warmtepompen en minder stroom door panelen is niet geopend. Dat deel staat alleen als klimaatcheck.",
-    "De boeking van bijgemengd groen gas in de directe huishoudreks is niet geopend. Daarom een vraagteken bij S21.",
+    "Het bijmengpercentage van S21 is niet gemeten. De score gebruikt 10 procent in 2030 en 20 procent in 2035, dezelfde aanname als de kosten. De boeking is wel geopend: kort-cyclische CO2 van biogas telt niet mee in de IPCC-totalen.",
     "Het aantal particuliere huurwoningen met label E, F of G en het aantal ketels per jaar komen uit het sjabloon, niet uit een in deze run geopende bron."
   ]
 }

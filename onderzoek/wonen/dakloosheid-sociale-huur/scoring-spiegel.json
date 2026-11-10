@@ -5,7 +5,7 @@
     "soort": "spiegel",
     "model": "grok-4.7",
     "datum": "2026-11-10",
-    "instructieHash": ""
+    "instructieHash": "36b951569e832e31e59d0823a990026766d59ad8262fcc13d1c36eccf07c6b9d"
   },
   "maatregelen": [
     {
@@ -320,6 +320,11 @@
           "maatregel": "S32",
           "subdoel": "dakloze-mensen",
           "factor": 0.25
+        },
+        {
+          "maatregel": "S43",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
         }
       ],
       "conflicteertMet": [],
@@ -654,6 +659,11 @@
           "maatregel": "S19",
           "subdoel": "dakloze-mensen",
           "factor": 0.25
+        },
+        {
+          "maatregel": "S40",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
         }
       ],
       "conflicteertMet": [],
@@ -740,14 +750,14 @@
       "effecten": [
         {
           "2030": {
-            "waarde": -6.8,
-            "laag": -11.1,
-            "hoog": -3.8
+            "waarde": -10.24,
+            "laag": -16.58,
+            "hoog": -3.62
           },
           "2035": {
-            "waarde": -8,
-            "laag": -13,
-            "hoog": -4.5
+            "waarde": -13.66,
+            "laag": -18.42,
+            "hoog": -6.59
           },
           "subdoel": "dakloze-mensen",
           "basis": "zonder-deze-maatregel",
@@ -778,25 +788,30 @@
                 }
               },
               "aandeelRegister": {
-                "waarde": 0.55,
-                "laag": 0.35,
-                "hoog": 0.76
+                "waarde": 0.7,
+                "laag": 0.45,
+                "hoog": 0.83
               },
               "aandeelVerborgen": {
-                "waarde": 0.12,
-                "laag": 0.05,
-                "hoog": 0.25
+                "waarde": 0.3,
+                "laag": 0.1,
+                "hoog": 0.45
+              },
+              "deel2030": {
+                "waarde": 0.75,
+                "laag": 0.55,
+                "hoog": 0.9
               }
             },
             "aannames": [
-              "aandeelRegister 0,55 is een aanname: de bovenkant 0,76 is de Finse daling van hostel- en pensionbewoners, de middenwaarde ligt lager omdat deze maatregel bestaande sociale huur herverdeelt en geen Fins bouwprogramma is.",
-              "aandeelVerborgen 0,12 is een aanname: de bijschatting staat niet in de opvangregisters en is moeilijker te bereiken met een voorrangsregel.",
-              "2030 is 85 procent van 2035 omdat de regel eerst vastgesteld moet zijn; daarna is de jaarlijkse toewijzingsstroom groot genoeg voor de bereikbare groep."
+              "aandeelRegister 0,70 is een aanname. De bovenkant 0,83 is het aandeel dat bij Housing First niet meer dakloos werd. 76 procent is de Finse daling van hostel- en pensionbewoners, geen bouwprogramma in deze maatregel.",
+              "aandeelVerborgen 0,30 is een aanname. De voorrang geldt voor alle dakloze mensen, ongeacht hun situatie. De bijschatting staat niet in de opvangregisters, dus het bereik is lager dan bij de registers.",
+              "deel2030 0,75 is een aanname. De regel moet eerst vastgesteld zijn. In 2035 is de toewijzingsstroom lang genoeg voor de bereikbare groep."
             ],
-            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * 0.85",
+            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * deel2030",
             "formule2035": "-(register * aandeelRegister + verborgen * aandeelVerborgen)"
           },
-          "toelichting": "Voorrang huisvest de mensen die het CBS al als dakloos telt. Centraal ongeveer 8 duizend minder in 2035 (9,4 maal 0,55 plus 23,6 maal 0,12). Dat is de orde groot, niet zeer groot: 76 procent gold voor hostels, niet voor de hele telling, en een deel zou ook zonder deze voorrang een woning vinden. De woning is een herverdeling.",
+          "toelichting": "Volledig effect tegenover een situatie zonder enige wettelijke voorrang of urgentie voor dakloze mensen. CBS 1 januari 2024: 9,4 duizend in registers en 23,6 duizend bijschatting. Centraal 13,66 duizend minder in 2035 en 75 procent daarvan in 2030. De spiegeltekst noemt de begeleiding niet. De kosten rekenen begeleiding wel mee, en de retentiebron gaat over wonen met begeleiding. De woning is een herverdeling.",
           "bronnen": [
             {
               "id": "SCR-S-002",
@@ -817,6 +832,11 @@
               "id": "SCR-S-005",
               "citaat": "decreased by 76% from 2008 to 2017",
               "vindplaats": "Finland-pagina, daling van mensen in hostels of pensions"
+            },
+            {
+              "id": "SCR-S-H02",
+              "citaat": "applying the Housing First model",
+              "vindplaats": "Alinea na het cijfer van 3.800 mensen zonder woning"
             }
           ]
         },
@@ -845,7 +865,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -873,65 +893,75 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
       "overlapMet": [
         {
-          "maatregel": "S07",
-          "subdoel": "dakloze-mensen",
-          "factor": 0.4
-        },
-        {
-          "maatregel": "S10",
+          "maatregel": "S03",
           "subdoel": "dakloze-mensen",
           "factor": 0.35
         },
         {
-          "maatregel": "S14",
+          "maatregel": "S07",
           "subdoel": "dakloze-mensen",
-          "factor": 0.45
+          "factor": 0.35
         },
         {
-          "maatregel": "S15",
-          "subdoel": "dakloze-mensen",
-          "factor": 0.3
-        },
-        {
-          "maatregel": "S16",
-          "subdoel": "dakloze-mensen",
-          "factor": 0.5
-        },
-        {
-          "maatregel": "S23",
-          "subdoel": "dakloze-mensen",
-          "factor": 0.4
-        },
-        {
-          "maatregel": "S27",
+          "maatregel": "S10",
           "subdoel": "dakloze-mensen",
           "factor": 0.75
         },
         {
-          "maatregel": "S34",
+          "maatregel": "S14",
           "subdoel": "dakloze-mensen",
-          "factor": 0.2
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S16",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.85
         },
         {
           "maatregel": "S37",
           "subdoel": "dakloze-mensen",
-          "factor": 0.45
+          "factor": 0.35
         },
         {
           "maatregel": "S38",
           "subdoel": "dakloze-mensen",
-          "factor": 0.55
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S40",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.2
         },
         {
           "maatregel": "S41",
           "subdoel": "dakloze-mensen",
-          "factor": 0.5
+          "factor": 0.65
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
         }
       ],
       "conflicteertMet": [],
@@ -939,37 +969,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze mensen krijgen eerder een zelfstandige woning. Andere sociale zoekenden wachten langer. De voorraad groeit niet."
+          "toelichting": "Geen materieel effect op deze groep. Dakloze mensen krijgen eerder een zelfstandige woning. Andere zoekenden naar sociale huur wachten langer. De voorraad groeit niet."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "-",
-          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere sociale zoekenden wachten langer. De voorraad groeit niet."
+          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere zoekenden naar sociale huur wachten langer. De voorraad groeit niet."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "-",
-          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere sociale zoekenden wachten langer. De voorraad groeit niet."
+          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere zoekenden naar sociale huur wachten langer. De voorraad groeit niet."
         },
         {
           "groep": "institutioneel",
           "score": "+",
-          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere sociale zoekenden wachten langer. De voorraad groeit niet."
+          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere zoekenden naar sociale huur wachten langer. De voorraad groeit niet."
         },
         {
           "groep": "dak-en-thuisloos",
           "score": "++",
-          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere sociale zoekenden wachten langer. De voorraad groeit niet."
+          "toelichting": "Dakloze mensen krijgen eerder een zelfstandige woning. Andere zoekenden naar sociale huur wachten langer. De voorraad groeit niet."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze mensen krijgen eerder een zelfstandige woning. Andere sociale zoekenden wachten langer. De voorraad groeit niet."
+          "toelichting": "Geen materieel effect op deze groep. Dakloze mensen krijgen eerder een zelfstandige woning. Andere zoekenden naar sociale huur wachten langer. De voorraad groeit niet."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze mensen krijgen eerder een zelfstandige woning. Andere sociale zoekenden wachten langer. De voorraad groeit niet."
+          "toelichting": "Geen materieel effect op deze groep. Dakloze mensen krijgen eerder een zelfstandige woning. Andere zoekenden naar sociale huur wachten langer. De voorraad groeit niet."
         }
       ],
       "inkomenseffecten": {
@@ -980,7 +1010,7 @@
       "incidentie": [
         {
           "organisatie": "corporaties",
-          "effect": "Andere volgorde van toewijzing, geen extra woningen.",
+          "effect": "Andere volgorde van toewijzing. De woning is een herverdeling. Begeleiding staat in de kosten.",
           "landtBij": [
             "dak-en-thuisloos",
             "huur-met-huurtoeslag"
@@ -991,7 +1021,7 @@
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Trimbos: wonen met begeleiding gaat samen met verbetering van gezondheid en welzijn. Het aantal dakloze mensen meet dat niet.",
+          "toelichting": "Trimbos: wonen met begeleiding gaat samen met verbetering van gezondheid en welzijn. Het aantal dakloze mensen meet dat niet. De groep is groter dan een klein effect, niet de orde van een groot effect op een nationale gezondheidsschaal.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -1003,7 +1033,7 @@
         {
           "uitkomstdoel": "D3",
           "score": 1,
-          "toelichting": "Trimbos: afname van contacten met politie en justitie. Geen landelijke veiligheidsschaal.",
+          "toelichting": "Trimbos: afname van contacten met politie en justitie bij wonen met begeleiding. Geen landelijke veiligheidsschaal van de orde groot.",
           "bronnen": [
             {
               "id": "SCR-S-003",
@@ -1015,25 +1045,25 @@
         {
           "uitkomstdoel": "D4",
           "score": -1,
-          "toelichting": "De wachttijd van andere zoekenden stijgt. De zoektijd-indicator telt in dit kader niet mee."
+          "toelichting": "Andere woningzoekenden wachten langer. De zoektijd telt in dit kader niet mee. De voorraad krimpt niet, dus geen groot effect."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Wettelijke voorrang is een nieuw toewijzingsvoorschrift voor gemeenten en corporaties."
+          "toelichting": "Wettelijke voorrang is een toewijzingsvoorschrift voor gemeenten en corporaties. Dat is regeldruk van de orde klein, geen groot vrijheidsverlies."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Netto -49,2 miljoen euro per jaar is een besparing onder de drempel van een klein effect op het kostensubdoel. De band loopt wel door die drempel. Het verwachte bedrag niet."
         }
       },
       "toetsen": {
@@ -1041,7 +1071,7 @@
         "juridisch": "wetswijziging",
         "tijdshorizon": "middellang"
       },
-      "zekerheid": "laag"
+      "zekerheid": "midden"
     },
     {
       "id": "S06",
@@ -1338,6 +1368,26 @@
           "maatregel": "S41",
           "subdoel": "dakloze-mensen",
           "factor": 0.4
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S10",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
         }
       ],
       "conflicteertMet": [],
@@ -1763,18 +1813,89 @@
       "id": "S10",
       "effecten": [
         {
+          "2030": {
+            "waarde": -2.54,
+            "laag": -5.97,
+            "hoog": -0.65
+          },
+          "2035": {
+            "waarde": -5.65,
+            "laag": -9.18,
+            "hoog": -2.59
+          },
           "subdoel": "dakloze-mensen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "De extra categorie is gezinnen met minderjarige kinderen zonder vaste verblijfplaats. Kinderen zitten niet in de CBS-telling van 18 tot 65 jaar. Ouders wel. Het aandeel gezinnen is niet gevonden. In 2024 was het merendeel man, 83 procent, dus gezinnen zijn een minderheid van de telling. De orde is daarom klein, niet middel. Verplichting verwacht vanaf 2028, dus binnen de horizon.",
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "register": {
+                "waarde": 9.4,
+                "laag": 9.4,
+                "hoog": 9.4,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "9,4 duizend dakloze mensen",
+                  "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+                }
+              },
+              "verborgen": {
+                "waarde": 23.6,
+                "laag": 23.6,
+                "hoog": 23.6,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "23,6 duizend",
+                  "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+                }
+              },
+              "aandeelRegister": {
+                "waarde": 0.4,
+                "laag": 0.2,
+                "hoog": 0.6
+              },
+              "aandeelVerborgen": {
+                "waarde": 0.08,
+                "laag": 0.03,
+                "hoog": 0.15
+              },
+              "deel2030": {
+                "waarde": 0.45,
+                "laag": 0.25,
+                "hoog": 0.65
+              }
+            },
+            "aannames": [
+              "aandeelRegister 0,40 is een aanname. De regeling dekt wettelijke urgentiecategorieën plus gezinnen met minderjarige kinderen, niet elke dakloze volwassene. Gescoord tegenover geen enkele urgentie.",
+              "aandeelVerborgen 0,08 is een aanname. In 2024 was 83 procent man. Gezinnen zijn een minderheid van de bijschatting.",
+              "deel2030 0,45 is een aanname. De verplichting wordt verwacht per 1 januari 2028, dus in 2030 is pas een deel van de voorraad bereikt."
+            ],
+            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * deel2030",
+            "formule2035": "-(register * aandeelRegister + verborgen * aandeelVerborgen)"
+          },
+          "toelichting": "Volledig effect van deze urgentieregeling tegenover een situatie zonder enige wettelijke voorrang of urgentie, niet alleen de extra gezinscategorie. Centraal 5,65 duizend minder in 2035. Dat ligt tussen middel en groot, dichter bij middel. 83 procent man beperkt het gezinsdeel. De verplichte categorieën pakken wel een deel van de geregistreerde groep.",
           "bronnen": [
+            {
+              "id": "SCR-S-002",
+              "citaat": "9,4 duizend dakloze mensen",
+              "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "23,6 duizend",
+              "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+            },
             {
               "id": "SCR-S-002",
               "citaat": "Ook in 2024 was het merendeel man",
               "vindplaats": "Paragraaf over geslacht en leeftijd, peiljaar 2024, 83 procent man"
+            },
+            {
+              "id": "SCR-S-001",
+              "citaat": "richt het CBS zich op de categorieën 1, 2, 5 en 6",
+              "vindplaats": "Toelichting ETHOS Light, alinea na de zes categorieën"
             }
           ]
         },
@@ -1803,7 +1924,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122. Gezinnen zijn door het aandeel mannen een minderheid. Het kinderdeel haalt 0,0955 procentpunt niet.",
           "bronnen": []
         },
         {
@@ -1831,15 +1952,45 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955. Gezinnen zijn door het aandeel mannen een minderheid. Het kinderdeel haalt 0,0955 procentpunt niet.",
           "bronnen": []
         }
       ],
       "overlapMet": [
         {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.75
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
+        {
           "maatregel": "S23",
           "subdoel": "dakloze-mensen",
-          "factor": 0.4
+          "factor": 0.55
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
         }
       ],
       "conflicteertMet": [],
@@ -1847,37 +1998,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze gezinnen krijgen voorrang. Andere zoekenden wachten langer."
+          "toelichting": "Geen materieel effect op deze groep. Urgentie huisvest een deel van de dakloze mensen, vooral gezinnen en wettelijke categorieën. Andere zoekenden wachten langer."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "-",
-          "toelichting": "Dakloze gezinnen krijgen voorrang. Andere zoekenden wachten langer."
+          "toelichting": "Urgentie huisvest een deel van de dakloze mensen, vooral gezinnen en wettelijke categorieën. Andere zoekenden wachten langer."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze gezinnen krijgen voorrang. Andere zoekenden wachten langer."
+          "score": "-",
+          "toelichting": "Urgentie huisvest een deel van de dakloze mensen, vooral gezinnen en wettelijke categorieën. Andere zoekenden wachten langer."
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze gezinnen krijgen voorrang. Andere zoekenden wachten langer."
+          "score": "+",
+          "toelichting": "Urgentie huisvest een deel van de dakloze mensen, vooral gezinnen en wettelijke categorieën. Andere zoekenden wachten langer."
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "+",
-          "toelichting": "Dakloze gezinnen krijgen voorrang. Andere zoekenden wachten langer."
+          "score": "++",
+          "toelichting": "Urgentie huisvest een deel van de dakloze mensen, vooral gezinnen en wettelijke categorieën. Andere zoekenden wachten langer."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze gezinnen krijgen voorrang. Andere zoekenden wachten langer."
+          "toelichting": "Geen materieel effect op deze groep. Urgentie huisvest een deel van de dakloze mensen, vooral gezinnen en wettelijke categorieën. Andere zoekenden wachten langer."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Dakloze gezinnen krijgen voorrang. Andere zoekenden wachten langer."
+          "toelichting": "Geen materieel effect op deze groep. Urgentie huisvest een deel van de dakloze mensen, vooral gezinnen en wettelijke categorieën. Andere zoekenden wachten langer."
         }
       ],
       "inkomenseffecten": {
@@ -1888,7 +2039,7 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Extra urgentiecategorie.",
+          "effect": "Verplichte huisvestingsverordening met urgentiecategorieën en een extra gezinscategorie.",
           "landtBij": [
             "dak-en-thuisloos",
             "huur-met-huurtoeslag"
@@ -1899,29 +2050,29 @@
         {
           "uitkomstdoel": "D4",
           "score": -1,
-          "toelichting": "Herverdeling van toewijzingen, zichtbaar voor zoekenden die geen dakloos gezin zijn."
+          "toelichting": "Urgentie verschuift toewijzingen. De wachttijd van anderen telt niet mee in een subdoel. Geen groot effect: de regeling dekt niet de hele voorraad."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Verplichte uitbreiding van de urgentieregeling."
+          "toelichting": "Elke gemeenteraad moet een urgentieregeling vaststellen. Dat is een nieuw voorschrift, van de orde klein."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
         }
       },
       "toetsen": {
-        "uitvoerbaarheid": "Midden",
+        "uitvoerbaarheid": "Hoog",
         "juridisch": "wetswijziging",
         "tijdshorizon": "middellang"
       },
@@ -2498,7 +2649,7 @@
           "klasse": "klein",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Tijdelijke huisvesting telt volgens het CBS vaak nog mee zolang het verblijf kort of alternatief is. Het effect ontstaat bij de stap naar een definitieve woning. De omvang noemt geen aantal plaatsen. Trimbos: een groot deel van de deelnemers was daarna niet meer dakloos, maar dat is een aandeel van een onbekend programma, geen landelijk volume. Zonder dat volume ligt de orde dichter bij klein dan bij middel.",
+          "toelichting": "Tijdelijke huisvesting telt bij het CBS vaak nog mee zolang het verblijf kort of alternatief is. Het effect zit in de stap naar een definitieve woning. Trimbos: 83 procent van de onderzochte deelnemers was daarna niet meer dakloos, maar dat is een aandeel van 651 mensen in vijftien praktijken, geen landelijk volume. Een landelijk aantal plaatsen is niet gevonden. De verwachte uitstroom naar een definitieve woning ligt het dichtst bij klein (ongeveer 1,7 duizend), niet bij middel.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -2509,6 +2660,11 @@
               "id": "SCR-S-003",
               "citaat": "niet meer dakloos geweest",
               "vindplaats": "Kop Duurzame huisvesting: 83 procent sinds de start niet meer dakloos, 73 procent nog in dezelfde woning"
+            },
+            {
+              "id": "SCR-S-H03",
+              "citaat": "betreffen 651 deelnemers",
+              "vindplaats": "Infographic Cliëntuitkomsten, blok Onderzoek, vijftien praktijken"
             }
           ]
         },
@@ -2537,7 +2693,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -2565,18 +2721,63 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
       "overlapMet": [
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S10",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
         {
           "maatregel": "S16",
           "subdoel": "dakloze-mensen",
           "factor": 0.55
         },
         {
+          "maatregel": "S23",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S37",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
           "maatregel": "S38",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S40",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S42",
           "subdoel": "dakloze-mensen",
           "factor": 0.45
         }
@@ -2586,37 +2787,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel."
+          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel. De orde is klein, dus geen ++."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel."
+          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel. De orde is klein, dus geen ++."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel."
+          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel. De orde is klein, dus geen ++."
         },
         {
           "groep": "institutioneel",
           "score": "+",
-          "toelichting": "Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel."
+          "toelichting": "Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel. De orde is klein, dus geen ++."
         },
         {
           "groep": "dak-en-thuisloos",
           "score": "+",
-          "toelichting": "Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel."
+          "toelichting": "Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel. De orde is klein, dus geen ++."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel."
+          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel. De orde is klein, dus geen ++."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel."
+          "toelichting": "Geen materieel effect op deze groep. Begeleiding tot een definitieve woning. De bouw van de tijdelijke voorraad zit niet in deze maatregel. De orde is klein, dus geen ++."
         }
       ],
       "inkomenseffecten": {
@@ -2627,35 +2828,29 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Begeleiding in tijdelijke huisvesting.",
+          "effect": "Begeleiding en een adres in tijdelijke huisvesting. De bouw telt hier niet.",
           "landtBij": [
             "dak-en-thuisloos"
           ]
         }
       ],
-      "neveneffecten": [
-        {
-          "uitkomstdoel": "D2",
-          "score": 1,
-          "toelichting": "Zelfde soort begeleiding als in de Trimbos-praktijken, alleen het gezondheidsdeel."
-        }
-      ],
+      "neveneffecten": [],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Uitvoering van begeleiding, geen nieuw verbod."
+          "toelichting": "Geen nieuw gebod van de orde klein. De begeleiding is een aanbod."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
         }
       },
       "toetsen": {
@@ -2916,6 +3111,21 @@
           "maatregel": "S41",
           "subdoel": "dakloze-mensen",
           "factor": 0.45
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.55
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.7
         }
       ],
       "conflicteertMet": [],
@@ -3035,7 +3245,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Skaeve Huse is een kleine woonvorm voor mensen die niet in een gewone woning kunnen. Zonder een aantal woningen blijft de verwachte orde enkele honderden personen, onder 0,858 duizend.",
+          "toelichting": "Skaeve Huse is een kleinschalige, afgelegen woonvorm voor mensen die door hun gedrag niet in een gewone woning kunnen. Een landelijk aantal woningen of personen is in de geopende bronnen niet gevonden. De verwachte orde is enkele honderden personen, onder 0,858 duizend. Daarom 0.",
           "bronnen": []
         },
         {
@@ -3063,7 +3273,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -3091,7 +3301,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
@@ -3101,37 +3311,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Kleine voorraad voor een smalle groep."
+          "toelichting": "Geen materieel effect op deze groep. Een kleine groep krijgt een woning die bij hun gedrag past. De voorraad is te klein voor een effect op de indicator."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Kleine voorraad voor een smalle groep."
+          "toelichting": "Geen materieel effect op deze groep. Een kleine groep krijgt een woning die bij hun gedrag past. De voorraad is te klein voor een effect op de indicator."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Kleine voorraad voor een smalle groep."
+          "toelichting": "Geen materieel effect op deze groep. Een kleine groep krijgt een woning die bij hun gedrag past. De voorraad is te klein voor een effect op de indicator."
         },
         {
           "groep": "institutioneel",
-          "score": "+",
-          "toelichting": "Kleine voorraad voor een smalle groep."
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Een kleine groep krijgt een woning die bij hun gedrag past. De voorraad is te klein voor een effect op de indicator."
         },
         {
           "groep": "dak-en-thuisloos",
           "score": "+",
-          "toelichting": "Kleine voorraad voor een smalle groep."
+          "toelichting": "Een kleine groep krijgt een woning die bij hun gedrag past. De voorraad is te klein voor een effect op de indicator."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Kleine voorraad voor een smalle groep."
+          "toelichting": "Geen materieel effect op deze groep. Een kleine groep krijgt een woning die bij hun gedrag past. De voorraad is te klein voor een effect op de indicator."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Kleine voorraad voor een smalle groep."
+          "toelichting": "Geen materieel effect op deze groep. Een kleine groep krijgt een woning die bij hun gedrag past. De voorraad is te klein voor een effect op de indicator."
         }
       ],
       "inkomenseffecten": {
@@ -3142,7 +3352,7 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Extra kleinschalige plaatsen.",
+          "effect": "Extra plaatsen in een kleinschalige woonvorm. Geen geopend aantal.",
           "landtBij": [
             "dak-en-thuisloos"
           ]
@@ -3152,19 +3362,19 @@
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Investering in een woonvorm, geen nieuw verbod."
+          "toelichting": "Geen algemeen gebod. De woonvorm is een aanbod voor een kleine groep."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Netto -25 miljoen euro per jaar blijft onder een klein effect op het kostensubdoel."
         }
       },
       "toetsen": {
@@ -3172,7 +3382,7 @@
         "juridisch": "past",
         "tijdshorizon": "middellang"
       },
-      "zekerheid": "midden"
+      "zekerheid": "laag"
     },
     {
       "id": "S18",
@@ -3451,7 +3661,13 @@
           "bronnen": []
         }
       ],
-      "overlapMet": [],
+      "overlapMet": [
+        {
+          "maatregel": "S40",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        }
+      ],
       "conflicteertMet": [],
       "groepseffecten": [
         {
@@ -4066,14 +4282,80 @@
       "id": "S23",
       "effecten": [
         {
+          "2030": {
+            "waarde": -3.13,
+            "laag": -6.8,
+            "hoog": -1.08
+          },
+          "2035": {
+            "waarde": -4.47,
+            "laag": -8,
+            "hoog": -2.16
+          },
           "subdoel": "dakloze-mensen",
           "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
+          "soort": "afgeleid",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Vier extra groepen. Vrouwenopvang en vergunninghouders in de asielopvang vallen buiten de CBS-telling. Jongeren uit de jeugdzorg en mensen uit de opvang kunnen de telling wel verlaten als ze een woning krijgen. Geen aantallen. De resterende groep ligt dichter bij klein dan bij middel.",
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "register": {
+                "waarde": 9.4,
+                "laag": 9.4,
+                "hoog": 9.4,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "9,4 duizend dakloze mensen",
+                  "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+                }
+              },
+              "verborgen": {
+                "waarde": 23.6,
+                "laag": 23.6,
+                "hoog": 23.6,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "23,6 duizend",
+                  "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+                }
+              },
+              "aandeelRegister": {
+                "waarde": 0.35,
+                "laag": 0.18,
+                "hoog": 0.55
+              },
+              "aandeelVerborgen": {
+                "waarde": 0.05,
+                "laag": 0.02,
+                "hoog": 0.12
+              },
+              "deel2030": {
+                "waarde": 0.7,
+                "laag": 0.5,
+                "hoog": 0.85
+              }
+            },
+            "aannames": [
+              "aandeelRegister 0,35 is een aanname. Uitstroom uit de maatschappelijke opvang zit deels in de CBS-telling. Uitstroom uit een instelling (categorie 4), vrouwenopvang als structureel verblijf en vergunninghouders in de asielopvang vallen erbuiten.",
+              "aandeelVerborgen 0,05 is een aanname. De categorieën raken vooral mensen die al in een voorziening zitten, niet de hele bijschatting.",
+              "deel2030 0,70 is een aanname. Geen uitgestelde ingangsdatum zoals bij de verplichte verordening van 2028."
+            ],
+            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * deel2030",
+            "formule2035": "-(register * aandeelRegister + verborgen * aandeelVerborgen)"
+          },
+          "toelichting": "Volledig effect van deze ruimere urgentie tegenover geen enkele wettelijke voorrang of urgentie. Centraal 4,47 duizend minder in 2035, de orde middel. Jongeren uit de jeugdzorg en mensen uit de kortdurende opvang kunnen de telling verlaten. Statushouders in de asielopvang en categorie 4 doen dat pas als ze anders in categorie 1, 2, 5 of 6 zouden komen. Dat deel is niet apart geteld en zit in het lage aandeel.",
           "bronnen": [
+            {
+              "id": "SCR-S-002",
+              "citaat": "9,4 duizend dakloze mensen",
+              "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "23,6 duizend",
+              "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+            },
             {
               "id": "SCR-S-001",
               "citaat": "richt het CBS zich op de categorieën 1, 2, 5 en 6",
@@ -4111,7 +4393,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -4139,47 +4421,88 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
-      "overlapMet": [],
+      "overlapMet": [
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S10",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.55
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.55
+        },
+        {
+          "maatregel": "S38",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        }
+      ],
       "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Meer categorieën met urgentie. De woning komt uit de bestaande sociale voorraad."
+          "toelichting": "Geen materieel effect op deze groep. Meer groepen krijgen urgentie en daarmee eerder een woning. Andere zoekenden wachten langer. Een deel van de genoemde groepen zit niet in de CBS-telling."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "-",
-          "toelichting": "Meer categorieën met urgentie. De woning komt uit de bestaande sociale voorraad."
+          "toelichting": "Meer groepen krijgen urgentie en daarmee eerder een woning. Andere zoekenden wachten langer. Een deel van de genoemde groepen zit niet in de CBS-telling."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Meer categorieën met urgentie. De woning komt uit de bestaande sociale voorraad."
+          "toelichting": "Geen materieel effect op deze groep. Meer groepen krijgen urgentie en daarmee eerder een woning. Andere zoekenden wachten langer. Een deel van de genoemde groepen zit niet in de CBS-telling."
         },
         {
           "groep": "institutioneel",
           "score": "+",
-          "toelichting": "Meer categorieën met urgentie. De woning komt uit de bestaande sociale voorraad."
+          "toelichting": "Meer groepen krijgen urgentie en daarmee eerder een woning. Andere zoekenden wachten langer. Een deel van de genoemde groepen zit niet in de CBS-telling."
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "+",
-          "toelichting": "Meer categorieën met urgentie. De woning komt uit de bestaande sociale voorraad."
+          "score": "++",
+          "toelichting": "Meer groepen krijgen urgentie en daarmee eerder een woning. Andere zoekenden wachten langer. Een deel van de genoemde groepen zit niet in de CBS-telling."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Meer categorieën met urgentie. De woning komt uit de bestaande sociale voorraad."
+          "toelichting": "Geen materieel effect op deze groep. Meer groepen krijgen urgentie en daarmee eerder een woning. Andere zoekenden wachten langer. Een deel van de genoemde groepen zit niet in de CBS-telling."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Meer categorieën met urgentie. De woning komt uit de bestaande sociale voorraad."
+          "toelichting": "Geen materieel effect op deze groep. Meer groepen krijgen urgentie en daarmee eerder een woning. Andere zoekenden wachten langer. Een deel van de genoemde groepen zit niet in de CBS-telling."
         }
       ],
       "inkomenseffecten": {
@@ -4190,10 +4513,11 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Bredere urgentie.",
+          "effect": "Ruimere urgentiecategorieën. De woning is een herverdeling.",
           "landtBij": [
             "dak-en-thuisloos",
-            "institutioneel"
+            "institutioneel",
+            "huur-met-huurtoeslag"
           ]
         }
       ],
@@ -4201,25 +4525,25 @@
         {
           "uitkomstdoel": "D4",
           "score": -1,
-          "toelichting": "Andere zoekenden wachten langer."
+          "toelichting": "Urgentie voor deze groepen verlengt de wachttijd van anderen. De zoektijd telt niet mee. Geen groot effect."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Meer wettelijke urgentiecategorieën."
+          "toelichting": "Ruimere urgentiecategorieën zijn een extra toewijzingsvoorschrift, van de orde klein."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
         }
       },
       "toetsen": {
@@ -4759,14 +5083,14 @@
       "effecten": [
         {
           "2030": {
-            "waarde": -4.4,
-            "laag": -7.2,
-            "hoog": -2.5
+            "waarde": -9.22,
+            "laag": -16.58,
+            "hoog": -2.72
           },
           "2035": {
-            "waarde": -5.2,
-            "laag": -8.5,
-            "hoog": -2.9
+            "waarde": -12.29,
+            "laag": -18.42,
+            "hoog": -4.94
           },
           "subdoel": "dakloze-mensen",
           "basis": "zonder-deze-maatregel",
@@ -4797,26 +5121,35 @@
                 }
               },
               "aandeelRegister": {
-                "waarde": 0.55,
-                "laag": 0.35,
-                "hoog": 0.76
+                "waarde": 0.7,
+                "laag": 0.45,
+                "hoog": 0.83
               },
               "aandeelVerborgen": {
-                "waarde": 0.12,
-                "laag": 0.05,
-                "hoog": 0.25
+                "waarde": 0.3,
+                "laag": 0.1,
+                "hoog": 0.45
+              },
+              "deel2030": {
+                "waarde": 0.75,
+                "laag": 0.55,
+                "hoog": 0.9
+              },
+              "vorm": {
+                "waarde": 0.9,
+                "laag": 0.75,
+                "hoog": 1
               }
             },
             "aannames": [
-              "aandeelRegister 0,55 is een aanname: de bovenkant 0,76 is de Finse daling van hostel- en pensionbewoners, de middenwaarde ligt lager omdat deze maatregel bestaande sociale huur herverdeelt en geen Fins bouwprogramma is.",
-              "aandeelVerborgen 0,12 is een aanname: de bijschatting staat niet in de opvangregisters en is moeilijker te bereiken met een voorrangsregel.",
-              "2030 is 85 procent van 2035 omdat de regel eerst vastgesteld moet zijn; daarna is de jaarlijkse toewijzingsstroom groot genoeg voor de bereikbare groep.",
-              "Factor 0,65 is een aanname: een standaard urgentieverklaring dekt niet iedereen ongeacht de situatie, dus een kleiner deel dan de ruimere voorrang."
+              "Zelfde aandelen als de wettelijke voorrang voor alle dakloze mensen. De tegenfeitelijke situatie is ook hier: geen enkele voorrang of urgentie.",
+              "vorm 0,90 is een aanname. Een standaard urgentieverklaring dekt dezelfde mensen, maar blijft een procedure en geen directe toewijzing.",
+              "deel2030 0,75 is dezelfde aanname als bij de wettelijke voorrang."
             ],
-            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * 0.85 * 0.65",
-            "formule2035": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * 0.65"
+            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * vorm * deel2030",
+            "formule2035": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * vorm"
           },
-          "toelichting": "Zelfde populatie en dezelfde bronnen als een algemene voorrang, maar de verklaring kent criteria. Aanname: 65 procent van dat effect. Centraal ongeveer 5,2 duizend minder in 2035.",
+          "toelichting": "Volledig effect tegenover geen enkele wettelijke voorrang of urgentie, niet een korting omdat er al een smallere regeling zou zijn. De verklaring geldt voor alle dakloze mensen. Centraal 12,29 duizend minder in 2035, iets onder de wettelijke voorrang door de procedure. De kosten bevatten alleen uitvoering, geen begeleiding. Daarom geen gezondheids- of justitie-effect van de orde klein.",
           "bronnen": [
             {
               "id": "SCR-S-002",
@@ -4865,7 +5198,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -4893,30 +5226,60 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
       "overlapMet": [
         {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.85
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
           "maatregel": "S10",
           "subdoel": "dakloze-mensen",
-          "factor": 0.4
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
         },
         {
           "maatregel": "S23",
           "subdoel": "dakloze-mensen",
-          "factor": 0.5
+          "factor": 0.55
+        },
+        {
+          "maatregel": "S37",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
         },
         {
           "maatregel": "S38",
           "subdoel": "dakloze-mensen",
-          "factor": 0.5
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
         },
         {
           "maatregel": "S41",
           "subdoel": "dakloze-mensen",
-          "factor": 0.45
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
         }
       ],
       "conflicteertMet": [],
@@ -4924,37 +5287,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Standaard urgentie voor dakloze mensen. Smallere groep dan voorrang ongeacht de situatie."
+          "toelichting": "Geen materieel effect op deze groep. Een standaard urgentieverklaring geeft dakloze mensen eerder een sociale huurwoning. Andere zoekenden wachten langer."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "-",
-          "toelichting": "Standaard urgentie voor dakloze mensen. Smallere groep dan voorrang ongeacht de situatie."
+          "toelichting": "Een standaard urgentieverklaring geeft dakloze mensen eerder een sociale huurwoning. Andere zoekenden wachten langer."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Standaard urgentie voor dakloze mensen. Smallere groep dan voorrang ongeacht de situatie."
+          "score": "-",
+          "toelichting": "Een standaard urgentieverklaring geeft dakloze mensen eerder een sociale huurwoning. Andere zoekenden wachten langer."
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Standaard urgentie voor dakloze mensen. Smallere groep dan voorrang ongeacht de situatie."
+          "score": "+",
+          "toelichting": "Een standaard urgentieverklaring geeft dakloze mensen eerder een sociale huurwoning. Andere zoekenden wachten langer."
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "+",
-          "toelichting": "Standaard urgentie voor dakloze mensen. Smallere groep dan voorrang ongeacht de situatie."
+          "score": "++",
+          "toelichting": "Een standaard urgentieverklaring geeft dakloze mensen eerder een sociale huurwoning. Andere zoekenden wachten langer."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Standaard urgentie voor dakloze mensen. Smallere groep dan voorrang ongeacht de situatie."
+          "toelichting": "Geen materieel effect op deze groep. Een standaard urgentieverklaring geeft dakloze mensen eerder een sociale huurwoning. Andere zoekenden wachten langer."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Standaard urgentie voor dakloze mensen. Smallere groep dan voorrang ongeacht de situatie."
+          "toelichting": "Geen materieel effect op deze groep. Een standaard urgentieverklaring geeft dakloze mensen eerder een sociale huurwoning. Andere zoekenden wachten langer."
         }
       ],
       "inkomenseffecten": {
@@ -4965,7 +5328,7 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Meer urgentieverklaringen.",
+          "effect": "Standaard urgentieverklaring. Registratie en bezwaar. De woning is een herverdeling.",
           "landtBij": [
             "dak-en-thuisloos",
             "huur-met-huurtoeslag"
@@ -4976,25 +5339,25 @@
         {
           "uitkomstdoel": "D4",
           "score": -1,
-          "toelichting": "Herverdeling binnen de bestaande sociale voorraad."
+          "toelichting": "De wachttijd van andere zoekenden stijgt. De zoektijd telt niet mee. Geen groot effect."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Urgentie wordt de standaard voor dakloze mensen."
+          "toelichting": "Een standaard urgentieverklaring is een toewijzingsvoorschrift voor gemeenten en corporaties, van de orde klein."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
         }
       },
       "toetsen": {
@@ -5002,7 +5365,7 @@
         "juridisch": "wetswijziging",
         "tijdshorizon": "middellang"
       },
-      "zekerheid": "laag"
+      "zekerheid": "midden"
     },
     {
       "id": "S28",
@@ -5715,12 +6078,27 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Aedes: in 2024 ongeveer 1.300 daadwerkelijke corporatie-uitzettingen, waarvan iets meer dan 1.000 volgden op een vonnis met huurachterstand als hoofdreden. Het deel dat daarna in de CBS-categorieën 1, 2, 5 of 6 blijft, is niet gemeten. Naar verwachting enkele honderden personen in de voorraad, onder 0,858 duizend. Particuliere uitzettingen zijn niet geteld; ook een verdubbeling blijft onder die grens zolang de meeste huishoudens een andere woning of structurele opvang vinden. Verdubbeling van het bereik van vroegsignalering voorkomt een deel van de ruim 1.000 uitzettingen na een vonnis met huurachterstand als hoofdreden. Het deel dat daarna in de CBS-voorraad blijft, is niet gemeten. Het stockeffect blijft onder 0,858 duizend.",
+          "toelichting": "Aedes: van 4.100 vonnissen met huurachterstand als hoofdreden leiden er iets meer dan 1.000 tot een uitzetting. In totaal ongeveer 1.300 huishoudens in 2024. CBS telt dreigende uitzetting niet. Volgens 16 procent van de corporaties leidt de verplichte melding tot snellere hulp. De meesten zien geen verschil. Verdubbeling van het bereik voorkomt dus een deel van die stroom, en slechts een ongemeten deel daarvan komt in de CBS-voorraad. Een ruime schatting (een kwart van de ruim 1.000 huishoudens in de telling, een kwart daarvan extra voorkomen, anderhalf jaar in de voorraad) blijft onder 0,858 duizend. Daarom 0.",
           "bronnen": [
             {
               "id": "SCR-S-004",
               "citaat": "iets meer dan 1.000 tot een daadwerkelijke huisuitzetting",
               "vindplaats": "Paragraaf Huisuitzettingen: van 4.100 vonnissen met huurachterstand als belangrijkste reden"
+            },
+            {
+              "id": "SCR-S-004",
+              "citaat": "1.300 huishoudens noodgedwongen uit hun huis gezet",
+              "vindplaats": "Eerste alinea, peiljaar 2024"
+            },
+            {
+              "id": "SCR-S-004",
+              "citaat": "volgens slechts 16% van de corporaties leidt dit tot een snellere en betere hulp",
+              "vindplaats": "Paragraaf Vroegsignalering"
+            },
+            {
+              "id": "SCR-S-001",
+              "citaat": "mensen die te maken krijgen met dreigende huisuitzetting",
+              "vindplaats": "Zelfde pagina, zin over wat het CBS-onderzoek niet dekt"
             }
           ]
         },
@@ -5749,7 +6127,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122. Wie door vroegsignalering blijft wonen, verandert de woningconditie niet.",
           "bronnen": []
         },
         {
@@ -5777,15 +6155,20 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955. Wie door vroegsignalering blijft wonen, verandert de woningconditie niet.",
           "bronnen": []
         }
       ],
       "overlapMet": [
         {
-          "maatregel": "S24",
+          "maatregel": "S02",
           "subdoel": "dakloze-mensen",
-          "factor": 0.3
+          "factor": 0.25
+        },
+        {
+          "maatregel": "S43",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
         }
       ],
       "conflicteertMet": [],
@@ -5793,37 +6176,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Eerder contact bij schulden. Minder escalatie, klein op de telling."
+          "toelichting": "Geen materieel effect op deze groep. Meer huishoudens met dreigende schulden worden benaderd. Dat beperkt uitzetting. Het deel dat anders in de CBS-telling komt, blijft onder de drempel."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "+",
-          "toelichting": "Eerder contact bij schulden. Minder escalatie, klein op de telling."
+          "toelichting": "Meer huishoudens met dreigende schulden worden benaderd. Dat beperkt uitzetting. Het deel dat anders in de CBS-telling komt, blijft onder de drempel."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
-          "score": "+",
-          "toelichting": "Eerder contact bij schulden. Minder escalatie, klein op de telling."
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Meer huishoudens met dreigende schulden worden benaderd. Dat beperkt uitzetting. Het deel dat anders in de CBS-telling komt, blijft onder de drempel."
         },
         {
           "groep": "institutioneel",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Eerder contact bij schulden. Minder escalatie, klein op de telling."
+          "toelichting": "Geen materieel effect op deze groep. Meer huishoudens met dreigende schulden worden benaderd. Dat beperkt uitzetting. Het deel dat anders in de CBS-telling komt, blijft onder de drempel."
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Eerder contact bij schulden. Minder escalatie, klein op de telling."
+          "score": "+",
+          "toelichting": "Meer huishoudens met dreigende schulden worden benaderd. Dat beperkt uitzetting. Het deel dat anders in de CBS-telling komt, blijft onder de drempel."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Eerder contact bij schulden. Minder escalatie, klein op de telling."
+          "toelichting": "Geen materieel effect op deze groep. Meer huishoudens met dreigende schulden worden benaderd. Dat beperkt uitzetting. Het deel dat anders in de CBS-telling komt, blijft onder de drempel."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Eerder contact bij schulden. Minder escalatie, klein op de telling."
+          "toelichting": "Geen materieel effect op deze groep. Meer huishoudens met dreigende schulden worden benaderd. Dat beperkt uitzetting. Het deel dat anders in de CBS-telling komt, blijft onder de drempel."
         }
       ],
       "inkomenseffecten": {
@@ -5834,9 +6217,10 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Verplicht benaderen bij dreigende schulden.",
+          "effect": "Verplichte benadering en een centraal aanleverpunt. 20 miljoen euro per jaar is ongeveer 2 euro per huishouden en verschuift geen groepsscore via de dekking.",
           "landtBij": [
-            "huur-met-huurtoeslag"
+            "huur-met-huurtoeslag",
+            "huur-zonder-huurtoeslag"
           ]
         }
       ],
@@ -5844,27 +6228,27 @@
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Gemeenten moeten huishoudens met dreigende schulden benaderen. Dat is een nieuwe plicht, ook voor bedrijven die signalen aanleveren."
+          "toelichting": "Gemeenten moeten inwoners benaderen en gegevens delen met verhuurders en nutsbedrijven. Dat is regeldruk van de orde klein."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "20 miljoen euro per jaar blijft onder een klein effect op het kostensubdoel."
         }
       },
       "toetsen": {
-        "uitvoerbaarheid": "Midden",
+        "uitvoerbaarheid": "Hoog",
         "juridisch": "wetswijziging",
         "tijdshorizon": "kort"
       },
-      "zekerheid": "midden"
+      "zekerheid": "laag"
     },
     {
       "id": "S33",
@@ -6331,6 +6715,11 @@
           "maatregel": "S39",
           "subdoel": "dakloze-mensen",
           "factor": 0.2
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
         }
       ],
       "conflicteertMet": [],
@@ -6592,15 +6981,25 @@
           "subdoel": "dakloze-mensen",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "klasse": "middel",
+          "klasse": "klein",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Dit is de groep van de Trimbos-praktijken: ernstige psychische aandoening, woning eerst, 83 procent daarna niet meer dakloos. Geen Nederlands programma-aantal. Een serieuze uitrol van deze subgroep ligt dichter bij middel dan bij klein of groot.",
+          "toelichting": "Gewone particuliere huur met een team, eerst de woning, toegang vanaf de straat, voor een ernstige psychische aandoening. Trimbos meet 83 procent behoud bij 651 deelnemers in vijftien praktijken, niet een landelijk volume voor deze variant. De groep is een deel van de langdurige complexe groep. Verwacht ongeveer 2 duizend mensen die anders dakloos blijven. Dat ligt dichter bij klein (1,72) dan bij middel (4,29). Groot zou een bron voor die orde vragen. Die is niet gevonden.",
           "bronnen": [
             {
               "id": "SCR-S-003",
               "citaat": "niet meer dakloos geweest",
               "vindplaats": "Kop Duurzame huisvesting: 83 procent sinds de start niet meer dakloos, 73 procent nog in dezelfde woning"
+            },
+            {
+              "id": "SCR-S-H03",
+              "citaat": "betreffen 651 deelnemers",
+              "vindplaats": "Infographic Cliëntuitkomsten, blok Onderzoek, vijftien praktijken"
+            },
+            {
+              "id": "SCR-S-H01",
+              "citaat": "1,010 long-term homeless people",
+              "vindplaats": "Lead, peiljaar 2024"
             }
           ]
         },
@@ -6629,7 +7028,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -6657,20 +7056,60 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
       "overlapMet": [
         {
-          "maatregel": "S38",
+          "maatregel": "S05",
           "subdoel": "dakloze-mensen",
           "factor": 0.35
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S16",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S35",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S38",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
         },
         {
           "maatregel": "S40",
           "subdoel": "dakloze-mensen",
           "factor": 0.25
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.8
         }
       ],
       "conflicteertMet": [],
@@ -6678,37 +7117,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huur in de particuliere voorraad met een team. De huur is een betaling, geen verlies van de woningvoorraad van corporaties."
+          "toelichting": "Geen materieel effect op deze groep. Mensen met een ernstige psychische aandoening krijgen een particuliere huurwoning en begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huur in de particuliere voorraad met een team. De huur is een betaling, geen verlies van de woningvoorraad van corporaties."
+          "toelichting": "Geen materieel effect op deze groep. Mensen met een ernstige psychische aandoening krijgen een particuliere huurwoning en begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huur in de particuliere voorraad met een team. De huur is een betaling, geen verlies van de woningvoorraad van corporaties."
+          "toelichting": "Geen materieel effect op deze groep. Mensen met een ernstige psychische aandoening krijgen een particuliere huurwoning en begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "institutioneel",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huur in de particuliere voorraad met een team. De huur is een betaling, geen verlies van de woningvoorraad van corporaties."
+          "toelichting": "Geen materieel effect op deze groep. Mensen met een ernstige psychische aandoening krijgen een particuliere huurwoning en begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "dak-en-thuisloos",
           "score": "+",
-          "toelichting": "Huur in de particuliere voorraad met een team. De huur is een betaling, geen verlies van de woningvoorraad van corporaties."
+          "toelichting": "Mensen met een ernstige psychische aandoening krijgen een particuliere huurwoning en begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huur in de particuliere voorraad met een team. De huur is een betaling, geen verlies van de woningvoorraad van corporaties."
+          "toelichting": "Geen materieel effect op deze groep. Mensen met een ernstige psychische aandoening krijgen een particuliere huurwoning en begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huur in de particuliere voorraad met een team. De huur is een betaling, geen verlies van de woningvoorraad van corporaties."
+          "toelichting": "Geen materieel effect op deze groep. Mensen met een ernstige psychische aandoening krijgen een particuliere huurwoning en begeleiding. De orde op de indicator is klein."
         }
       ],
       "inkomenseffecten": {
@@ -6719,7 +7158,7 @@
       "incidentie": [
         {
           "organisatie": "particuliere verhuurders",
-          "effect": "Verhuur aan mensen die van de straat komen, met begeleiding.",
+          "effect": "Verhuur aan deze groep met begeleiding. De huur is een betaling, geen extra maatschappelijke kost.",
           "landtBij": [
             "dak-en-thuisloos",
             "particuliere-verhuurders"
@@ -6730,30 +7169,32 @@
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Trimbos koppelt deze aanpak aan beter welzijn."
-        },
-        {
-          "uitkomstdoel": "D3",
-          "score": 1,
-          "toelichting": "Minder politie- en justitiecontacten in die praktijken."
+          "toelichting": "De bron koppelt wonen met begeleiding aan beter welzijn. De groep blijft rond een klein effect, daarom score 1 en niet 2.",
+          "bronnen": [
+            {
+              "id": "SCR-S-003",
+              "citaat": "verbetering van gezondheid en welzijn",
+              "vindplaats": "Kop onder de huisvestingsresultaten: wonen met begeleiding gaat samen met die verbetering"
+            }
+          ]
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Aanpak met huur en een team, geen nieuw verbod."
+          "toelichting": "Geen algemeen gebod. Deelname vraagt instemming met huur, geen overlast en begeleiding."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
         }
       },
       "toetsen": {
@@ -6773,8 +7214,13 @@
           "klasse": "middel",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Een gewone gemeentewoning plus ambulante begeleiding haalt mensen uit de telling. Geen aantal. Zelfde orde als andere woning-eerst-routes zonder landelijke dekking: middel. Het zware intramurale deel valt buiten de maatregel.",
+          "toelichting": "Een gewone gemeentewoning met ambulante begeleiding dekt een bredere groep dan alleen mensen met meerdere complexe problemen. Het zware bemande arrangement valt erbuiten. Een landelijk aantal toewijzingen is niet gevonden. De geregistreerde voorraad is 9,4 duizend. Een bereik van ruwweg de helft daarvan, deels ook buiten de registers, ligt het dichtst bij middel (ongeveer 4,3 duizend). Groot zou een bron voor ongeveer 8,6 duizend geplaatste mensen vragen. Die ontbreekt.",
           "bronnen": [
+            {
+              "id": "SCR-S-002",
+              "citaat": "9,4 duizend dakloze mensen",
+              "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+            },
             {
               "id": "SCR-S-003",
               "citaat": "niet meer dakloos geweest",
@@ -6812,7 +7258,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -6840,18 +7286,68 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
       "overlapMet": [
         {
-          "maatregel": "S40",
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S16",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S23",
           "subdoel": "dakloze-mensen",
           "factor": 0.3
         },
         {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S35",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
+        {
+          "maatregel": "S37",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S40",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
           "maatregel": "S41",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S42",
           "subdoel": "dakloze-mensen",
           "factor": 0.5
         }
@@ -6861,37 +7357,37 @@
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeentewoningen gaan naar dakloze mensen. Andere zoekenden wachten langer als de voorraad niet groeit."
+          "toelichting": "Geen materieel effect op deze groep. De gemeente wijst een gewone woning toe en begeleidt ambulant. Dat haalt mensen uit de telling als het verblijf structureel wordt."
         },
         {
           "groep": "huur-met-huurtoeslag",
-          "score": "-",
-          "toelichting": "Gemeentewoningen gaan naar dakloze mensen. Andere zoekenden wachten langer als de voorraad niet groeit."
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. De gemeente wijst een gewone woning toe en begeleidt ambulant. Dat haalt mensen uit de telling als het verblijf structureel wordt."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeentewoningen gaan naar dakloze mensen. Andere zoekenden wachten langer als de voorraad niet groeit."
+          "toelichting": "Geen materieel effect op deze groep. De gemeente wijst een gewone woning toe en begeleidt ambulant. Dat haalt mensen uit de telling als het verblijf structureel wordt."
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeentewoningen gaan naar dakloze mensen. Andere zoekenden wachten langer als de voorraad niet groeit."
+          "score": "+",
+          "toelichting": "De gemeente wijst een gewone woning toe en begeleidt ambulant. Dat haalt mensen uit de telling als het verblijf structureel wordt."
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "+",
-          "toelichting": "Gemeentewoningen gaan naar dakloze mensen. Andere zoekenden wachten langer als de voorraad niet groeit."
+          "score": "++",
+          "toelichting": "De gemeente wijst een gewone woning toe en begeleidt ambulant. Dat haalt mensen uit de telling als het verblijf structureel wordt."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeentewoningen gaan naar dakloze mensen. Andere zoekenden wachten langer als de voorraad niet groeit."
+          "toelichting": "Geen materieel effect op deze groep. De gemeente wijst een gewone woning toe en begeleidt ambulant. Dat haalt mensen uit de telling als het verblijf structureel wordt."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeentewoningen gaan naar dakloze mensen. Andere zoekenden wachten langer als de voorraad niet groeit."
+          "toelichting": "Geen materieel effect op deze groep. De gemeente wijst een gewone woning toe en begeleidt ambulant. Dat haalt mensen uit de telling als het verblijf structureel wordt."
         }
       ],
       "inkomenseffecten": {
@@ -6902,10 +7398,9 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Toewijzing van een bestaande gemeentewoning en ambulante begeleiding.",
+          "effect": "Toewijzing van een gemeentewoning en ambulante begeleiding.",
           "landtBij": [
-            "dak-en-thuisloos",
-            "huur-met-huurtoeslag"
+            "dak-en-thuisloos"
           ]
         }
       ],
@@ -6913,25 +7408,37 @@
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Ambulante begeleiding na een woning, gezondheidsdeel naast het wonen."
+          "toelichting": "Ambulante begeleiding bij een eigen woning. Alleen het welzijnsdeel dat de telling niet meet, van de orde klein.",
+          "bronnen": [
+            {
+              "id": "SCR-S-003",
+              "citaat": "verbetering van gezondheid en welzijn",
+              "vindplaats": "Kop onder de huisvestingsresultaten: wonen met begeleiding gaat samen met die verbetering"
+            }
+          ]
+        },
+        {
+          "uitkomstdoel": "D4",
+          "score": -1,
+          "toelichting": "Gemeentewoningen die naar deze groep gaan, gaan niet naar andere zoekenden. Geen groot effect."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Toewijzing en begeleiding, geen nieuw verbod."
+          "toelichting": "Geen nieuw landelijk gebod. De gemeente zet bestaande woningen en begeleiding in."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
         }
       },
       "toetsen": {
@@ -6951,170 +7458,18 @@
           "klasse": "klein",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Uitstroom uit een instelling is categorie 4 en zit op dat moment niet in de schatting. Wie daarna op straat of in de nachtopvang belandt, komt er wel in. Geen landelijke telling van uitstroom zonder woning. Voorkomen daarvan ligt dichter bij klein dan bij middel.",
+          "toelichting": "De brug naar een woning voorkomt dat mensen na uitstroom in de telling komen. CBS telt uitstroom uit een instelling (categorie 4) zelf niet. Trimbos: bij 29 procent van de Housing First-deelnemers was geen onderdak na intramuraal verblijf een factor. Dat is een route, geen landelijke stroom. Verwacht dat de voorkoming een voorraad van ongeveer 1 tot 2 duizend mensen scheelt. Dat ligt het dichtst bij klein. Middel zou een getelde stroom vragen. Die is niet gevonden.",
           "bronnen": [
             {
               "id": "SCR-S-001",
               "citaat": "uitstromen uit een instelling (categorie 4)",
               "vindplaats": "Zelfde pagina, zin over wat het CBS-onderzoek niet dekt"
-            }
-          ]
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "zware-woondeprivatie-laag",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "richting": "positief",
-          "richtingOnzeker": false,
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
-          "bronnen": []
-        },
-        {
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "subdoel": "zware-woondeprivatie-kinderen",
-          "basis": "zonder-deze-maatregel",
-          "soort": "afgeleid",
-          "richting": "positief",
-          "richtingOnzeker": false,
-          "aanname": true,
-          "afleiding": {
-            "variabelen": {},
-            "aannames": [
-              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
-            ],
-            "formule2030": "0",
-            "formule2035": "0"
-          },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
-          "bronnen": []
-        }
-      ],
-      "overlapMet": [
-        {
-          "maatregel": "S23",
-          "subdoel": "dakloze-mensen",
-          "factor": 0.35
-        }
-      ],
-      "conflicteertMet": [],
-      "groepseffecten": [
-        {
-          "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Niemand vertrekt zonder woning en begeleiding. De opname zelf wordt niet verlengd."
-        },
-        {
-          "groep": "huur-met-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Niemand vertrekt zonder woning en begeleiding. De opname zelf wordt niet verlengd."
-        },
-        {
-          "groep": "huur-zonder-huurtoeslag",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Niemand vertrekt zonder woning en begeleiding. De opname zelf wordt niet verlengd."
-        },
-        {
-          "groep": "institutioneel",
-          "score": "+",
-          "toelichting": "Niemand vertrekt zonder woning en begeleiding. De opname zelf wordt niet verlengd."
-        },
-        {
-          "groep": "dak-en-thuisloos",
-          "score": "+",
-          "toelichting": "Niemand vertrekt zonder woning en begeleiding. De opname zelf wordt niet verlengd."
-        },
-        {
-          "groep": "overig-particulier",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Niemand vertrekt zonder woning en begeleiding. De opname zelf wordt niet verlengd."
-        },
-        {
-          "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Niemand vertrekt zonder woning en begeleiding. De opname zelf wordt niet verlengd."
-        }
-      ],
-      "inkomenseffecten": {
-        "laag": "+",
-        "midden": "0",
-        "hoog": "0"
-      },
-      "incidentie": [
-        {
-          "organisatie": "instellingen",
-          "effect": "Brug naar een woning bij ontslag.",
-          "landtBij": [
-            "institutioneel",
-            "dak-en-thuisloos"
-          ]
-        }
-      ],
-      "neveneffecten": [],
-      "checks": {
-        "kwetsbaarheid": {
-          "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
-        },
-        "klimaat": {
-          "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
-        },
-        "vrijheidRegeldruk": {
-          "score": -1,
-          "toelichting": "Instellingen mogen iemand niet laten vertrekken zonder woning en begeleiding."
-        },
-        "houdbaarheid": {
-          "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
-        }
-      },
-      "toetsen": {
-        "uitvoerbaarheid": "Midden",
-        "juridisch": "wetswijziging",
-        "tijdshorizon": "middellang"
-      },
-      "zekerheid": "laag"
-    },
-    {
-      "id": "S40",
-      "effecten": [
-        {
-          "subdoel": "dakloze-mensen",
-          "basis": "zonder-deze-maatregel",
-          "soort": "indicatief",
-          "klasse": "klein",
-          "richting": "positief",
-          "richtingOnzeker": false,
-          "toelichting": "Een kamer bij een huishouden is een woning en haalt iemand uit de telling. Geen volume. Hospitaverhuur is een beperkte voorraad. Dichter bij klein dan bij middel. Overbewoning door één extra kamer blijft op de deprivatie-indicator onder de drempel, omdat ernstige deprivatie ook een gebrek aan de woning eist.",
-          "bronnen": [
+            },
+            {
+              "id": "SCR-S-H03",
+              "citaat": "Geen onderdak na intramuraal verblijf (29%)",
+              "vindplaats": "Top 5 factoren die hebben geleid tot dakloosheid, plek 5"
+            },
             {
               "id": "SCR-S-001",
               "citaat": "richt het CBS zich op de categorieën 1, 2, 5 en 6",
@@ -7147,7 +7502,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
           "bronnen": []
         },
         {
@@ -7175,47 +7530,103 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
           "bronnen": []
         }
       ],
-      "overlapMet": [],
+      "overlapMet": [
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S10",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S35",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.2
+        },
+        {
+          "maatregel": "S37",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S38",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S40",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.2
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        }
+      ],
       "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "+",
-          "toelichting": "Huishoudens verhuren een kamer. Dakloze mensen verlaten opvang of straat."
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Mensen stromen niet uit naar de straat of de bank als woning en begeleiding vaststaan. Categorie 4 zelf zit niet in de indicator."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huishoudens verhuren een kamer. Dakloze mensen verlaten opvang of straat."
+          "toelichting": "Geen materieel effect op deze groep. Mensen stromen niet uit naar de straat of de bank als woning en begeleiding vaststaan. Categorie 4 zelf zit niet in de indicator."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huishoudens verhuren een kamer. Dakloze mensen verlaten opvang of straat."
+          "toelichting": "Geen materieel effect op deze groep. Mensen stromen niet uit naar de straat of de bank als woning en begeleiding vaststaan. Categorie 4 zelf zit niet in de indicator."
         },
         {
           "groep": "institutioneel",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huishoudens verhuren een kamer. Dakloze mensen verlaten opvang of straat."
+          "score": "+",
+          "toelichting": "Mensen stromen niet uit naar de straat of de bank als woning en begeleiding vaststaan. Categorie 4 zelf zit niet in de indicator."
         },
         {
           "groep": "dak-en-thuisloos",
           "score": "+",
-          "toelichting": "Huishoudens verhuren een kamer. Dakloze mensen verlaten opvang of straat."
+          "toelichting": "Mensen stromen niet uit naar de straat of de bank als woning en begeleiding vaststaan. Categorie 4 zelf zit niet in de indicator."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huishoudens verhuren een kamer. Dakloze mensen verlaten opvang of straat."
+          "toelichting": "Geen materieel effect op deze groep. Mensen stromen niet uit naar de straat of de bank als woning en begeleiding vaststaan. Categorie 4 zelf zit niet in de indicator."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Huishoudens verhuren een kamer. Dakloze mensen verlaten opvang of straat."
+          "toelichting": "Geen materieel effect op deze groep. Mensen stromen niet uit naar de straat of de bank als woning en begeleiding vaststaan. Categorie 4 zelf zit niet in de indicator."
         }
       ],
       "inkomenseffecten": {
@@ -7225,11 +7636,11 @@
       },
       "incidentie": [
         {
-          "organisatie": "gemeenten",
-          "effect": "Bemiddeling en lichte begeleiding.",
+          "organisatie": "zorginstellingen",
+          "effect": "Geen ontslag zonder woning en begeleiding. Geen verlenging van de opname in het midden van de kosten.",
           "landtBij": [
-            "dak-en-thuisloos",
-            "eigenaar-bewoner"
+            "institutioneel",
+            "dak-en-thuisloos"
           ]
         }
       ],
@@ -7237,49 +7648,44 @@
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
-          "score": 0,
-          "toelichting": "Bemiddeling, geen verbod."
+          "score": -1,
+          "toelichting": "Een vertrekverbod tot er een woning is, beperkt de vrijheid van handelen van de instelling. Voor de bewoner is het een borg. De regeldruk is van de orde klein."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
         }
       },
       "toetsen": {
         "uitvoerbaarheid": "Midden",
-        "juridisch": "past",
-        "tijdshorizon": "kort"
+        "juridisch": "wetswijziging",
+        "tijdshorizon": "middellang"
       },
       "zekerheid": "laag"
     },
     {
-      "id": "S41",
+      "id": "S40",
       "effecten": [
         {
           "subdoel": "dakloze-mensen",
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
-          "klasse": "groot",
+          "klasse": "klein",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Een landelijk quotum dat het Rijk vaststelt op de behoefte, met flexibel en daarna structureel wonen en een eigen traject, is een systeemaanpak en niet alleen een plek in de corporatierij. Finland verminderde het aantal mensen in hostels en pensions met 76 procent tussen 2008 en 2017, met nieuwe en gerenoveerde woningen erbij. Die orde, toegepast op het geregistreerde deel van de Nederlandse telling plus een beperkt deel van de bijschatting, ligt bij groot (ongeveer 8,6 duizend), niet bij zeer groot (ongeveer 17 duizend): de 76 procent ging niet over de hele populatie en het quotum noemt geen aantal.",
+          "toelichting": "Een kamer met een huurcontract is geen logeerplek bij familie of vrienden en valt daarmee buiten de CBS-afbakening van dakloos. De begeleiding is licht, ongeveer 2 uur per week, dus de retentie ligt onder de 83 procent van intensieve Housing First. Een landelijk aantal bemiddelde kamers is niet gevonden. Verwacht een voorraad van ongeveer 1 tot 2 duizend mensen. Dat ligt het dichtst bij klein, niet bij middel.",
           "bronnen": [
             {
-              "id": "SCR-S-005",
-              "citaat": "decreased by 76% from 2008 to 2017",
-              "vindplaats": "Finland-pagina, daling van mensen in hostels of pensions"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "9,4 duizend dakloze mensen",
-              "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+              "id": "SCR-S-001",
+              "citaat": "richt het CBS zich op de categorieën 1, 2, 5 en 6",
+              "vindplaats": "Toelichting ETHOS Light, alinea na de zes categorieën"
             },
             {
               "id": "SCR-S-003",
@@ -7313,7 +7719,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Deze maatregel verandert die woningkwaliteit niet, of het procentuele effect blijft onder 0,122.",
+          "toelichting": "Een kamer in een bestaand huishouden kan overbewoning verhogen. De indicator telt alleen overbewoning samen met een gebrek (lekkage, geen bad of douche en geen toilet, of te donker). Dat gezamenlijke effect blijft naar verwachting onder 0,122 procentpunt.",
           "bronnen": []
         },
         {
@@ -7341,47 +7747,361 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Deze maatregel verandert die conditie niet, of het procentuele effect blijft onder 0,0955. Kinderen in opvang of uithuisplaatsing zitten niet in deze populatie.",
+          "toelichting": "Dezelfde drempel voor kinderen. Een hospitakamer voor volwassenen verschuift het kinderpercentage niet met 0,0955 procentpunt.",
           "bronnen": []
         }
       ],
-      "overlapMet": [],
+      "overlapMet": [
+        {
+          "maatregel": "S04",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.2
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S19",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S37",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
+        {
+          "maatregel": "S38",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.2
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        }
+      ],
       "conflicteertMet": [],
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeenten moeten dakloze mensen plaatsen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+          "toelichting": "Geen materieel effect op deze groep. Bemiddeling naar een kamer die al bestaat. Lichte begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeenten moeten dakloze mensen plaatsen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+          "toelichting": "Geen materieel effect op deze groep. Bemiddeling naar een kamer die al bestaat. Lichte begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeenten moeten dakloze mensen plaatsen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+          "toelichting": "Geen materieel effect op deze groep. Bemiddeling naar een kamer die al bestaat. Lichte begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "institutioneel",
-          "score": "+",
-          "toelichting": "Gemeenten moeten dakloze mensen plaatsen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Bemiddeling naar een kamer die al bestaat. Lichte begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "dak-en-thuisloos",
-          "score": "++",
-          "toelichting": "Gemeenten moeten dakloze mensen plaatsen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+          "score": "+",
+          "toelichting": "Bemiddeling naar een kamer die al bestaat. Lichte begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "overig-particulier",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeenten moeten dakloze mensen plaatsen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+          "toelichting": "Geen materieel effect op deze groep. Bemiddeling naar een kamer die al bestaat. Lichte begeleiding. De orde op de indicator is klein."
         },
         {
           "groep": "particuliere-verhuurders",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep. Gemeenten moeten dakloze mensen plaatsen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+          "toelichting": "Geen materieel effect op deze groep. Bemiddeling naar een kamer die al bestaat. Lichte begeleiding. De orde op de indicator is klein."
+        }
+      ],
+      "inkomenseffecten": {
+        "laag": "+",
+        "midden": "0",
+        "hoog": "0"
+      },
+      "incidentie": [
+        {
+          "organisatie": "bemiddelende organisaties",
+          "effect": "Match tussen kamer en bewoner. De huur tussen huishouden en bewoner is een overdracht.",
+          "landtBij": [
+            "dak-en-thuisloos",
+            "eigenaar-bewoner"
+          ]
+        }
+      ],
+      "neveneffecten": [],
+      "checks": {
+        "kwetsbaarheid": {
+          "vlag": false,
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
+        },
+        "klimaat": {
+          "score": 0,
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
+        },
+        "vrijheidRegeldruk": {
+          "score": 0,
+          "toelichting": "Geen gebod om een kamer te verhuren. Deelname is vrijwillig."
+        },
+        "houdbaarheid": {
+          "score": 0,
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
+        }
+      },
+      "toetsen": {
+        "uitvoerbaarheid": "Midden",
+        "juridisch": "past",
+        "tijdshorizon": "kort"
+      },
+      "zekerheid": "laag"
+    },
+    {
+      "id": "S41",
+      "effecten": [
+        {
+          "2030": {
+            "waarde": -5.11,
+            "laag": -10.41,
+            "hoog": -1.62
+          },
+          "2035": {
+            "waarde": -7.3,
+            "laag": -12.25,
+            "hoog": -3.25
+          },
+          "subdoel": "dakloze-mensen",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "register": {
+                "waarde": 9.4,
+                "laag": 9.4,
+                "hoog": 9.4,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "9,4 duizend dakloze mensen",
+                  "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+                }
+              },
+              "verborgen": {
+                "waarde": 23.6,
+                "laag": 23.6,
+                "hoog": 23.6,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "23,6 duizend",
+                  "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+                }
+              },
+              "aandeelRegister": {
+                "waarde": 0.4,
+                "laag": 0.22,
+                "hoog": 0.6
+              },
+              "aandeelVerborgen": {
+                "waarde": 0.15,
+                "laag": 0.05,
+                "hoog": 0.28
+              },
+              "deel2030": {
+                "waarde": 0.7,
+                "laag": 0.5,
+                "hoog": 0.85
+              }
+            },
+            "aannames": [
+              "aandeelRegister 0,40 is een aanname. Het quotum plaatst dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen. Het dekt niet iedereen die een wettelijke voorrang in de sociale huur zou huisvesten.",
+              "aandeelVerborgen 0,15 is een aanname. Het Rijk bepaalt de aantallen. Zonder een geopend quotum is het bereik van de bijschatting lager dan bij een algemene voorrang.",
+              "deel2030 0,70 is een aanname. Flexibele woonruimte en maatwerk komen geleidelijk op gang."
+            ],
+            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * deel2030",
+            "formule2035": "-(register * aandeelRegister + verborgen * aandeelVerborgen)"
+          },
+          "toelichting": "Geen geopend quotum. Afgeleid uit de CBS-voorraad en aangenomen aandelen, niet uit het kostenvolume van 4.300 personen. Centraal 7,30 duizend minder in 2035. Dat ligt tussen middel en groot, dichter bij groot, en blijft onder zeer groot. De woningen overlappen met de wettelijke voorrang en met de brug vanuit instellingen.",
+          "bronnen": [
+            {
+              "id": "SCR-S-002",
+              "citaat": "9,4 duizend dakloze mensen",
+              "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "23,6 duizend",
+              "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+            },
+            {
+              "id": "SCR-S-003",
+              "citaat": "niet meer dakloos geweest",
+              "vindplaats": "Kop Duurzame huisvesting: 83 procent sinds de start niet meer dakloos, 73 procent nog in dezelfde woning"
+            }
+          ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "zware-woondeprivatie-laag",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
+          "bronnen": []
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
+          "bronnen": []
+        }
+      ],
+      "overlapMet": [
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.65
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S10",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S16",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S38",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        }
+      ],
+      "conflicteertMet": [],
+      "groepseffecten": [
+        {
+          "groep": "eigenaar-bewoner",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Gemeenten plaatsen dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Gemeenten plaatsen dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Gemeenten plaatsen dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+        },
+        {
+          "groep": "institutioneel",
+          "score": "+",
+          "toelichting": "Gemeenten plaatsen dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "score": "++",
+          "toelichting": "Gemeenten plaatsen dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+        },
+        {
+          "groep": "overig-particulier",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Gemeenten plaatsen dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Gemeenten plaatsen dakloze mensen buiten de corporatie-urgentie, via delen, aanpassen en eigen oplossingen."
         }
       ],
       "inkomenseffecten": {
@@ -7392,7 +8112,7 @@
       "incidentie": [
         {
           "organisatie": "gemeenten",
-          "effect": "Quotum en maatwerktrajecten. De bouw van een buffervoorraad zit er niet in.",
+          "effect": "Quotum, telling en maatwerk. De bouw van een buffervoorraad zit er niet in. Netto -12,12 miljoen euro per jaar.",
           "landtBij": [
             "dak-en-thuisloos"
           ]
@@ -7402,25 +8122,32 @@
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Individuele begeleiding naast de woning. Alleen het welzijnsdeel."
+          "toelichting": "Het individuele begeleidingstraject is het deel dat de telling niet meet. De groep is groot genoeg voor score 1, niet voor 2.",
+          "bronnen": [
+            {
+              "id": "SCR-S-003",
+              "citaat": "verbetering van gezondheid en welzijn",
+              "vindplaats": "Kop onder de huisvestingsresultaten: wonen met begeleiding gaat samen met die verbetering"
+            }
+          ]
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer."
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen effect op uitstoot of klimaatrisico van de orde van een klein effect op een gemeten doel."
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Een wettelijk quotum verplicht gemeenten tot plaatsing."
+          "toelichting": "Een landelijk quotum verplicht gemeenten tot plaatsing. Dat is regeldruk van de orde klein."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Het jaarbedrag staat al in de kosten. Geen extra schuld- of doelmatigheidseffect buiten dat bedrag."
+          "toelichting": "Netto -12,12 miljoen euro per jaar blijft onder een klein effect op het kostensubdoel. De brede band wel, het verwachte bedrag niet."
         }
       },
       "toetsen": {
@@ -7429,13 +8156,559 @@
         "tijdshorizon": "middellang"
       },
       "zekerheid": "laag"
+    },
+    {
+      "id": "S42",
+      "effecten": [
+        {
+          "2030": {
+            "waarde": -3.05,
+            "laag": -6.66,
+            "hoog": -0.91
+          },
+          "2035": {
+            "waarde": -4.69,
+            "laag": -7.84,
+            "hoog": -2.03
+          },
+          "subdoel": "dakloze-mensen",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {
+              "register": {
+                "waarde": 9.4,
+                "laag": 9.4,
+                "hoog": 9.4,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "9,4 duizend dakloze mensen",
+                  "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+                }
+              },
+              "verborgen": {
+                "waarde": 23.6,
+                "laag": 23.6,
+                "hoog": 23.6,
+                "bron": {
+                  "id": "SCR-S-002",
+                  "citaat": "23,6 duizend",
+                  "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+                }
+              },
+              "aandeelRegister": {
+                "waarde": 0.4,
+                "laag": 0.22,
+                "hoog": 0.55
+              },
+              "aandeelVerborgen": {
+                "waarde": 0.08,
+                "laag": 0.03,
+                "hoog": 0.15
+              },
+              "deel2030": {
+                "waarde": 0.65,
+                "laag": 0.45,
+                "hoog": 0.85
+              },
+              "behoud": {
+                "waarde": 0.83,
+                "laag": 0.73,
+                "hoog": 0.9,
+                "bron": {
+                  "id": "SCR-S-003",
+                  "citaat": "niet meer dakloos geweest",
+                  "vindplaats": "Kop Duurzame huisvesting: 83 procent sinds de start niet meer dakloos, 73 procent nog in dezelfde woning"
+                }
+              }
+            },
+            "aannames": [
+              "aandeelRegister 0,40 is een aanname: het deel van de geregistreerde groep dat langdurig of herhaaldelijk dakloos is en meerdere complexe problemen heeft en een woning krijgt.",
+              "aandeelVerborgen 0,08 is een aanname. De bijschatting is moeilijker te binden aan een intensief traject.",
+              "behoud 0,83 komt uit Trimbos (niet meer dakloos sinds de start). De onderkant 0,73 is het aandeel dat nog in dezelfde woning woonde. De bovenkant 0,90 is een aanname.",
+              "deel2030 0,65 is een aanname. Intensieve trajecten en woningen komen niet in één jaar op volle sterkte."
+            ],
+            "formule2030": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * behoud * deel2030",
+            "formule2035": "-(register * aandeelRegister + verborgen * aandeelVerborgen) * behoud"
+          },
+          "toelichting": "Eerst de woning, daarna de zorg, voor langdurig of herhaaldelijk dakloze mensen met meerdere complexe problemen. Centraal 4,69 duizend minder in 2035: de bereikbare groep maal 83 procent behoud. Dat ligt dicht bij middel. Finland hield in 2024 1.010 langdurig dakloze mensen over na een landelijke Housing First-aanpak. Dat is een orde van grootte in een ander land, geen Nederlands volume, en daarom niet als zeer groot gebruikt. Vijftien Nederlandse praktijken telden 651 deelnemers. Dat is de onderzochte voorraad, niet het effect van een landelijke uitrol.",
+          "bronnen": [
+            {
+              "id": "SCR-S-002",
+              "citaat": "9,4 duizend dakloze mensen",
+              "vindplaats": "Paragraaf 7 op de 10 dakloze mensen niet in gebruikte registraties, peildatum 1 januari 2024"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "23,6 duizend",
+              "vindplaats": "Zelfde paragraaf, bijschatting begin 2024"
+            },
+            {
+              "id": "SCR-S-003",
+              "citaat": "niet meer dakloos geweest",
+              "vindplaats": "Kop Duurzame huisvesting: 83 procent sinds de start niet meer dakloos, 73 procent nog in dezelfde woning"
+            },
+            {
+              "id": "SCR-S-H03",
+              "citaat": "betreffen 651 deelnemers",
+              "vindplaats": "Infographic Cliëntuitkomsten, blok Onderzoek, vijftien praktijken"
+            },
+            {
+              "id": "SCR-S-H01",
+              "citaat": "1,010 long-term homeless people",
+              "vindplaats": "Lead, peiljaar 2024"
+            },
+            {
+              "id": "SCR-S-005",
+              "citaat": "decreased by 76% from 2008 to 2017",
+              "vindplaats": "Finland-pagina, daling van mensen in hostels of pensions"
+            },
+            {
+              "id": "SCR-S-H02",
+              "citaat": "applying the Housing First model",
+              "vindplaats": "Alinea na het cijfer van 3.800 mensen zonder woning"
+            }
+          ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "zware-woondeprivatie-laag",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122.",
+          "bronnen": []
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955.",
+          "bronnen": []
+        }
+      ],
+      "overlapMet": [
+        {
+          "maatregel": "S05",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S07",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S14",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S16",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S23",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S35",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
+        {
+          "maatregel": "S37",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S38",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S40",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.25
+        },
+        {
+          "maatregel": "S41",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.35
+        }
+      ],
+      "conflicteertMet": [],
+      "groepseffecten": [
+        {
+          "groep": "eigenaar-bewoner",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Woning met intensieve begeleiding voor mensen met meerdere complexe problemen. De retentie komt uit Housing First-onderzoek."
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Woning met intensieve begeleiding voor mensen met meerdere complexe problemen. De retentie komt uit Housing First-onderzoek."
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Woning met intensieve begeleiding voor mensen met meerdere complexe problemen. De retentie komt uit Housing First-onderzoek."
+        },
+        {
+          "groep": "institutioneel",
+          "score": "+",
+          "toelichting": "Woning met intensieve begeleiding voor mensen met meerdere complexe problemen. De retentie komt uit Housing First-onderzoek."
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "score": "++",
+          "toelichting": "Woning met intensieve begeleiding voor mensen met meerdere complexe problemen. De retentie komt uit Housing First-onderzoek."
+        },
+        {
+          "groep": "overig-particulier",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Woning met intensieve begeleiding voor mensen met meerdere complexe problemen. De retentie komt uit Housing First-onderzoek."
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Woning met intensieve begeleiding voor mensen met meerdere complexe problemen. De retentie komt uit Housing First-onderzoek."
+        }
+      ],
+      "inkomenseffecten": {
+        "laag": "+",
+        "midden": "0",
+        "hoog": "0"
+      },
+      "incidentie": [
+        {
+          "organisatie": "corporaties",
+          "effect": "Woning plus intensieve begeleiding samen met gemeente en zorg. De huur is geen extra maatschappelijke kost.",
+          "landtBij": [
+            "dak-en-thuisloos"
+          ]
+        }
+      ],
+      "neveneffecten": [
+        {
+          "uitkomstdoel": "D2",
+          "score": 1,
+          "toelichting": "Wonen met begeleiding gaat samen met beter welzijn. Score 1, niet 2: de groep is de orde middel op dakloosheid, niet een groot effect op een nationale gezondheidsschaal.",
+          "bronnen": [
+            {
+              "id": "SCR-S-003",
+              "citaat": "verbetering van gezondheid en welzijn",
+              "vindplaats": "Kop onder de huisvestingsresultaten: wonen met begeleiding gaat samen met die verbetering"
+            }
+          ]
+        },
+        {
+          "uitkomstdoel": "D3",
+          "score": 1,
+          "toelichting": "Minder contacten met politie en justitie bij dezelfde begeleidingsvorm. Geen groot effect op een landelijke veiligheidsschaal.",
+          "bronnen": [
+            {
+              "id": "SCR-S-003",
+              "citaat": "afname in het aantal contacten met politie",
+              "vindplaats": "Zelfde alinea, ook minder overlastmeldingen"
+            }
+          ]
+        },
+        {
+          "uitkomstdoel": "D4",
+          "score": -1,
+          "toelichting": "Corporatiewoningen voor deze groep gaan niet naar andere zoekenden. De zoektijd telt niet mee."
+        }
+      ],
+      "checks": {
+        "kwetsbaarheid": {
+          "vlag": false,
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
+        },
+        "klimaat": {
+          "score": 0,
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
+        },
+        "vrijheidRegeldruk": {
+          "score": 0,
+          "toelichting": "Geen algemeen gebod voor derden. Deelnemers stemmen in met huur, geen overlast en begeleiding."
+        },
+        "houdbaarheid": {
+          "score": 0,
+          "toelichting": "Het verwachte jaarbedrag blijft onder een klein effect op het kostensubdoel (ongeveer 20 euro per huishouden, ruim 160 miljoen euro per jaar). Geen extra schuld-effect buiten dat bedrag."
+        }
+      },
+      "toetsen": {
+        "uitvoerbaarheid": "Midden",
+        "juridisch": "past",
+        "tijdshorizon": "middellang"
+      },
+      "zekerheid": "laag"
+    },
+    {
+      "id": "S43",
+      "effecten": [
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "dakloze-mensen",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "toelichting": "Aedes telt in 2024 ongeveer 1.300 daadwerkelijke corporatie-uitzettingen. Een derde van de corporaties informeert de gemeente al voor nazorg. De meldplicht voegt commerciële verhuurders toe en ook vertrek zonder opzegging. CBS telt dreigende uitzetting niet. Trimbos noemt huisuitzetting als factor bij 36 procent van een Housing First-steekproef. Dat toont de route, niet hoeveel mensen deze meldplicht uit de voorraad houdt. Het verwachte voorraadeffect blijft onder 0,858 duizend. Daarom 0.",
+          "bronnen": [
+            {
+              "id": "SCR-S-004",
+              "citaat": "1.300 huishoudens noodgedwongen uit hun huis gezet",
+              "vindplaats": "Eerste alinea, peiljaar 2024"
+            },
+            {
+              "id": "SCR-S-004",
+              "citaat": "Een derde van de corporaties werkt mee aan de nazorg",
+              "vindplaats": "Paragraaf Huisuitzettingen, nazorg aan een uitgezet huishouden"
+            },
+            {
+              "id": "SCR-S-001",
+              "citaat": "mensen die te maken krijgen met dreigende huisuitzetting",
+              "vindplaats": "Zelfde pagina, zin over wat het CBS-onderzoek niet dekt"
+            },
+            {
+              "id": "SCR-S-H03",
+              "citaat": "Huisuitzetting (36%)",
+              "vindplaats": "Top 5 factoren die hebben geleid tot dakloosheid, plek 3"
+            }
+          ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "zware-woondeprivatie-laag",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "toelichting": "De indicator meet overbewoning plus een gebrek in particuliere huishoudens onder 60 procent van de mediaan. Het verwachte procentuele effect blijft onder 0,122. Voorkomen van uitzetting laat de woningconditie gelijk.",
+          "bronnen": []
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "zware-woondeprivatie-kinderen",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "aanname": true,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwacht effect kleiner dan de helft van klein, dus geen effect."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "toelichting": "De indicator meet hetzelfde woninggebrek bij personen onder 18 in particuliere huishoudens. Kinderen in opvang vallen buiten EU-SILC. Het verwachte procentuele effect blijft onder 0,0955. Voorkomen van uitzetting laat de woningconditie gelijk.",
+          "bronnen": []
+        }
+      ],
+      "overlapMet": [
+        {
+          "maatregel": "S32",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "dakloze-mensen",
+          "factor": 0.3
+        }
+      ],
+      "conflicteertMet": [],
+      "groepseffecten": [
+        {
+          "groep": "eigenaar-bewoner",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Een melding met opvolging kan een uitzetting keren. Verhuurders krijgen een meldplicht. Het effect op de CBS-voorraad blijft onder de drempel."
+        },
+        {
+          "groep": "huur-met-huurtoeslag",
+          "score": "+",
+          "toelichting": "Een melding met opvolging kan een uitzetting keren. Verhuurders krijgen een meldplicht. Het effect op de CBS-voorraad blijft onder de drempel."
+        },
+        {
+          "groep": "huur-zonder-huurtoeslag",
+          "score": "+",
+          "toelichting": "Een melding met opvolging kan een uitzetting keren. Verhuurders krijgen een meldplicht. Het effect op de CBS-voorraad blijft onder de drempel."
+        },
+        {
+          "groep": "institutioneel",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Een melding met opvolging kan een uitzetting keren. Verhuurders krijgen een meldplicht. Het effect op de CBS-voorraad blijft onder de drempel."
+        },
+        {
+          "groep": "dak-en-thuisloos",
+          "score": "+",
+          "toelichting": "Een melding met opvolging kan een uitzetting keren. Verhuurders krijgen een meldplicht. Het effect op de CBS-voorraad blijft onder de drempel."
+        },
+        {
+          "groep": "overig-particulier",
+          "score": "0",
+          "toelichting": "Geen materieel effect op deze groep. Een melding met opvolging kan een uitzetting keren. Verhuurders krijgen een meldplicht. Het effect op de CBS-voorraad blijft onder de drempel."
+        },
+        {
+          "groep": "particuliere-verhuurders",
+          "score": "-",
+          "toelichting": "Een melding met opvolging kan een uitzetting keren. Verhuurders krijgen een meldplicht. Het effect op de CBS-voorraad blijft onder de drempel."
+        }
+      ],
+      "inkomenseffecten": {
+        "laag": "+",
+        "midden": "0",
+        "hoog": "0"
+      },
+      "incidentie": [
+        {
+          "organisatie": "verhuurders",
+          "effect": "Meldplicht bij dreigende uitzetting, ook bij vertrek zonder opzegging. Opvolging door gemeente of wijkteam.",
+          "landtBij": [
+            "huur-met-huurtoeslag",
+            "huur-zonder-huurtoeslag",
+            "particuliere-verhuurders"
+          ]
+        }
+      ],
+      "neveneffecten": [],
+      "checks": {
+        "kwetsbaarheid": {
+          "vlag": false,
+          "toelichting": "Geen onevenredige treffer van een groep met weinig buffer. De maatregel richt zich op mensen zonder woning of met dreigend verlies daarvan."
+        },
+        "klimaat": {
+          "score": 0,
+          "toelichting": "Geen bouwprogramma in deze maatregel. Geen effect op uitstoot van de orde van een klein effect op een gemeten doel."
+        },
+        "vrijheidRegeldruk": {
+          "score": -1,
+          "toelichting": "Verhuurders moeten melden. Dat is een nieuwe informatieplicht, van de orde klein, geen groot vrijheidsverlies."
+        },
+        "houdbaarheid": {
+          "score": 0,
+          "toelichting": "0,92 miljoen euro per jaar blijft ver onder een klein effect op het kostensubdoel."
+        }
+      },
+      "toetsen": {
+        "uitvoerbaarheid": "Hoog",
+        "juridisch": "wetswijziging",
+        "tijdshorizon": "kort"
+      },
+      "zekerheid": "laag"
     }
   ],
   "kennislacunes": [
-    "Het aandeel uitgezette huishoudens dat in de CBS-categorieën 1, 2, 5 of 6 belandt, is niet gevonden. Daarom staat het uitzettingsverbod op 0.",
+    "Het aandeel uitgezette huishoudens dat in de CBS-categorieën 1, 2, 5 of 6 belandt, is niet gevonden. Daarom staan S32 en S43 op 0 voor dakloze-mensen, naast het uitzettingsverbod.",
     "Het aandeel vergunninghouders in de asielopvang dat zonder taakstelling in de CBS-telling komt, is niet gevonden. De scoring gaat ervan uit dat de opvang hen houdt.",
-    "Geen geopende eenheidsprijs per Housing First-plaats en geen landelijk aantal plaatsen voor S07, S14, S16, S37, S38 en S41. Die effecten zijn indicatief.",
+    "Geen landelijk aantal geplaatste personen voor S14, S37, S38, S39 en S40. Die effecten zijn indicatief. S41 is afgeleid uit de CBS-voorraad en aangenomen aandelen, niet uit een quotum.",
+    "Het aandeel van de bijschatting van 23,6 duizend dat een voorrangs- of urgentieregel bereikt, is een aanname in S05, S10, S23, S27 en S41.",
+    "Een landelijk aantal Skaeve Huse-plaatsen is niet gevonden. S17 staat daarom op 0.",
     "De leeftijdssplit en het tegenfeitelijke aandeel van de 27 duizend cliënten beschermd wonen zijn aannames in S35.",
-    "Zware woondeprivatie: geen maatregel met een geopende bron die overbewoning-plus-gebrek met minstens 0,122 of 0,0955 procentpunt verandert."
+    "Zware woondeprivatie: geen geopende bron die overbewoning-plus-gebrek met minstens 0,122 of 0,0955 procentpunt verandert."
   ]
 }

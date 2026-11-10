@@ -321,6 +321,11 @@
           "maatregel": "S47",
           "subdoel": "warm-wonen-lage-inkomens",
           "factor": 0.45
+        },
+        {
+          "maatregel": "S51",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.4
         }
       ],
       "conflicteertMet": [
@@ -2569,7 +2574,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Resterend wettelijk kader en uitvoering, 3,6 miljoen euro per jaar. De investeringen van de labelnorm, de warmtepompnorm en de energiehulp staan bij die maatregelen. Dit restant voegt geen woningen en geen gasbesparing toe.",
+          "toelichting": "Resterend wettelijk kader, 3,6 miljoen euro per jaar aan uitvoering. De investeringen en de gasbesparing van de labelnorm, de warmtepompnorm en de energiehulp staan bij die maatregelen. Dit restant voegt geen woningen en geen kubieke meters toe. Onder 0,0954 megaton.",
           "bronnen": []
         },
         {
@@ -2594,7 +2599,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "Resterend wettelijk kader en uitvoering, 3,6 miljoen euro per jaar. De investeringen van de labelnorm, de warmtepompnorm en de energiehulp staan bij die maatregelen. Dit restant voegt geen woningen en geen gasbesparing toe.",
+          "toelichting": "Zelfde restant. Geen extra schil en geen lagere rekening bij de groep onder 60 procent van de mediaan. Onder 0,241 procentpunt.",
           "bronnen": [
             {
               "id": "SCR-S-004",
@@ -2673,12 +2678,12 @@
           "toelichting": "Geen productiedeel buiten de directe huishoudreeks van de orde van een klein effect."
         },
         "vrijheidRegeldruk": {
-          "score": -1,
-          "toelichting": "Uitvoering van energieprestatie-eisen die niet al bij een andere maatregel staan. Klein, want het zware gebod zit bij die andere maatregelen."
+          "score": 0,
+          "toelichting": "Het zware gebod zit bij S36 (score -2, techniekplicht bij ketelvervanging) en bij S49 (score -1, labelplicht voor een deel van de huur). Dit restant is uitvoering zonder eigen investering. Dat blijft onder een klein effect, de maat van score 1."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Budgettair beslag blijft onder de orde van een klein effect op de begroting."
+          "toelichting": "3,6 miljoen euro per jaar is ongeveer 0,4 euro per huishouden. Score 1 op houdbaarheid is hier de orde van S28 (180 miljoen euro per jaar). Dit restant blijft daar ver onder."
         }
       },
       "toetsen": {
@@ -3535,14 +3540,14 @@
       "effecten": [
         {
           "2030": {
-            "waarde": -0.7066,
-            "laag": -1.1777,
-            "hoog": -0.2355
+            "waarde": -0.4448,
+            "laag": -1.0674,
+            "hoog": -0.1423
           },
           "2035": {
-            "waarde": -1.4132,
-            "laag": -2.3554,
-            "hoog": -0.4711
+            "waarde": -0.6389,
+            "laag": -1.5611,
+            "hoog": 0.1832
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -3553,14 +3558,19 @@
           "afleiding": {
             "variabelen": {
               "m3_2030": {
-                "waarde": 397200000,
-                "laag": 132400000,
-                "hoog": 662000000
+                "waarde": 250000000,
+                "laag": 80000000,
+                "hoog": 600000000
               },
               "m3_2035": {
-                "waarde": 794400000,
-                "laag": 264800000,
-                "hoog": 1324000000
+                "waarde": 450000000,
+                "laag": 150000000,
+                "hoog": 900000000
+              },
+              "pomp2035": {
+                "waarde": 0.1616,
+                "laag": 0.04,
+                "hoog": 0.45
               },
               "kgPerM3": {
                 "waarde": 1.779,
@@ -3569,18 +3579,19 @@
                 "bron": {
                   "id": "SCR-S-001",
                   "citaat": "1,779",
-                  "vindplaats": "Tabel aardgas G-gas, kolom TTW, eenheid Kg CO₂-eq / Nm3, rij 1 januari 2024 en 1 januari 2025"
+                  "vindplaats": "Tabel aardgas G-gas, kolom TTW, eenheid Kg CO₂-eq / Nm3"
                 }
               }
             },
             "aannames": [
-              "Volume fossiel gas dat wordt vervangen. 8.274.478 woningen maal 800 m3 is 6,62 miljard m3. Midden: 6 procent in 2030 en 12 procent in 2035. Het kostenscenario noemt 10 en 20 procent. De onderkant is 2 en 4 procent, de bovenkant dat scenario. Een bron voor het beschikbare groengasvolume is niet geopend.",
-              "Aanname dat biomethaan niet in de directe fossiele huishoudreeks blijft staan. Die boeking is niet in de CBS-tabel nagelezen. Daarom richtingOnzeker."
+              "Dit is het verschil met de situatie waarin S36 geldt. De bijmenging verlaagt de fossiele reeks als groengas niet als fossiel blijft meetellen. De pompen van S36 komen dan niet. In 2030 ligt die pompdaling onder 0,0954 megaton en telt zij als 0. In 2035 komt 0,1616 megaton terug (201.800 pompen maal 450 m3).",
+              "Aanname volume in huishoudens: 0,25 miljard m3 in 2030 en 0,45 miljard m3 in 2035. CE Delft raamt 1,09 tot 1,32 miljard m3 groengas voor bijmenging in 2030, na correctie voor mobiliteit, niet alleen voor woningen. Het kostenscenario noemt 10 en 20 procent van 6,8 miljard m3. Dat past niet in het geraamde aanbod. De band loopt van een klein huishoudaandeel tot ongeveer de helft van de bovenkant van die bijmengband.",
+              "De boeking van biomethaan in de directe huishoudreeks is niet in de CBS-tabel nagelezen. Daarom richtingOnzeker. De bovenkant van 2035 wordt positief als de pompen terugkomen en de bijmenging klein blijft."
             ],
             "formule2030": "- m3_2030 * kgPerM3 / 1000000000",
-            "formule2035": "- m3_2035 * kgPerM3 / 1000000000"
+            "formule2035": "- m3_2035 * kgPerM3 / 1000000000 + pomp2035"
           },
-          "toelichting": "Bijmenging vervangt een deel van het fossiele aardgas. Midden 6 procent van 6,62 miljard m3 in 2030 en 12 procent in 2035. De directe reeks daalt als dat gas niet meer als fossiel telt. De boeking is onzeker, daarom richtingOnzeker. De premie op de gasprijs is te klein voor het warmteaandeel.",
+          "toelichting": "Verschil met S36. Bijmenging drukt de fossiele reeks, het wegvallen van de verplichte pomp doet dat in 2035 deels teniet. Midden 2030 is 0,25 miljard m3, 2035 is 0,45 miljard m3 min 0,16 megaton pomp. De richting volgt het mechanisme dat biogene CO2 buiten de fossiele reeks valt, en is daarom onzeker.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -3593,9 +3604,9 @@
               "vindplaats": "81528NED, Woningkenmerken=T001100, RegioS=NL01, Perioden=2024JJ00"
             },
             {
-              "id": "SCR-S-003",
-              "citaat": "\"TotaleWoningvoorraad_1\":8274478",
-              "vindplaats": "82900NED, StatusVanBewoning=T001235, RegioS=NL01, Perioden=2025JJ00. Koopwoningen_2=4754054, TotaalHuurwoningen_3=3512149, EigendomWoningcorporatie_4=2331463, EigendomOverigeVerhuurders_5=1180686"
+              "id": "SCR-S-H03",
+              "citaat": "1,09 bcm tot 1,32 bcm rond 2030",
+              "vindplaats": "Samenvatting. Groengas voor de bijmengverplichting na correctie voor de mobiliteitsmarkt. Daarboven: daadwerkelijke productie 280 miljoen m3 in 2023, scenario 1,3 tot 1,8 miljard m3 in 2030."
             }
           ]
         },
@@ -3621,7 +3632,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De bijmengpremie in het sjabloon is 0,15 euro per m3 op een deel van het gas. Dat is orde tien tot twintig euro per woning per jaar, te weinig om het aandeel dat de woning niet warm kan houden met 0,241 procentpunt te verschuiven.",
+          "toelichting": "De bijmengpremie in het kostenveld is 0,15 euro per m3 op een deel van het gas, orde tien tot twintig euro per woning per jaar. S36 heeft op dit subdoel ook 0. Het verschil blijft onder 0,241 procentpunt.",
           "bronnen": [
             {
               "id": "SCR-S-004",
@@ -3638,20 +3649,20 @@
       "groepseffecten": [
         {
           "groep": "eigenaar-bewoner",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep.",
+          "score": "+",
+          "toelichting": "Verschil met S36. De verplichte pomp van 6.200 euro vervalt voor wie de ketel vervangt. De bijmengpremie is orde tien tot twintig euro per jaar en weegt daar niet tegenop.",
           "bronnen": []
         },
         {
           "groep": "huur-met-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep.",
+          "toelichting": "De pomp stond bij de verhuurder. De premie op het gas is te klein voor een groepsscore.",
           "bronnen": []
         },
         {
           "groep": "huur-zonder-huurtoeslag",
           "score": "0",
-          "toelichting": "Geen materieel effect op deze groep.",
+          "toelichting": "De pomp stond bij de verhuurder. De premie op het gas is te klein voor een groepsscore.",
           "bronnen": []
         },
         {
@@ -3674,34 +3685,40 @@
         },
         {
           "groep": "particuliere-verhuurders",
-          "score": "0",
-          "toelichting": "Geen materieel effect op deze groep.",
+          "score": "+",
+          "toelichting": "Zij vermijden de verplichte pomp bij ketelvervanging. De bijmengpremie is klein tegenover 6.200 euro.",
           "bronnen": []
         }
       ],
       "inkomenseffecten": {
-        "laag": "-",
-        "midden": "-",
+        "laag": "+",
+        "midden": "+",
         "hoog": "0"
       },
       "incidentie": [],
-      "neveneffecten": [],
+      "neveneffecten": [
+        {
+          "uitkomstdoel": "D1",
+          "score": 1,
+          "toelichting": "De vermeden aanschaf zit niet in het warmteaandeel. S36 zet daar score -1 op. Het verschil is een kleine koopkrachtplus, niet de grootte van S47 (1,1 megaton, de maat voor score 2 op een gemeten doel)."
+        }
+      ],
       "checks": {
         "kwetsbaarheid": {
-          "vlag": true,
-          "toelichting": "Een hogere gasprijs door bijmenging treft huishoudens met een hoog gasverbruik en weinig buffer eerder."
+          "vlag": false,
+          "toelichting": "Tegenover S36 vervalt de gedwongen aanschaf van 6.200 euro bij een kapotte ketel. Dat ontlast huishoudens met weinig buffer. De bijmengpremie is te klein om die last terug te zetten."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "De fossiele daling staat, als de boeking klopt, al op uitstoot-huishoudens. Voorketen van biobrandstof is niet gekwantificeerd en daarom niet op 1 of 2 gezet."
+          "toelichting": "De fossiele boeking staat, met richtingOnzeker, al op uitstoot-huishoudens. De voorketen van biobrandstof is niet gekwantificeerd en haalt de maat van score 1 niet. Score 1 is hier zo groot als het kleine effect van S49 (0,16 megaton)."
         },
         "vrijheidRegeldruk": {
           "score": 1,
-          "toelichting": "De verplichting van 65 procent hernieuwbare warmte vervalt. Eigenaren mogen de techniek kiezen, inclusief een ketel. Dat is minder gebod. De bijmengplicht blijft een kleine regel."
+          "toelichting": "S36 is het anker voor score -2: een techniekplicht bij elke ketelvervanging buiten een warmtenet. Die plicht vervalt. De bijmengplicht op de brandstof blijft. Netto één stap vrijheid, niet twee."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Budgettair beslag blijft onder de orde van een klein effect op de begroting."
+          "toelichting": "Budgettair verschil met S36 is -4,2 miljoen euro per jaar. Score 1 op houdbaarheid is de orde van S28, 180 miljoen euro per jaar."
         }
       },
       "toetsen": {
@@ -4960,14 +4977,14 @@
       "effecten": [
         {
           "2030": {
-            "waarde": -0.1602,
-            "laag": -0.4803,
-            "hoog": -0.0285
+            "waarde": -0.908,
+            "laag": -1.73,
+            "hoog": -0.32
           },
           "2035": {
-            "waarde": -0.1602,
-            "laag": -0.4803,
-            "hoog": -0.0285
+            "waarde": -0.908,
+            "laag": -1.73,
+            "hoog": -0.32
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -4977,40 +4994,51 @@
           "aanname": true,
           "afleiding": {
             "variabelen": {
-              "m3": {
-                "waarde": 380,
-                "laag": 200,
-                "hoog": 600
-              },
-              "kgPerM3": {
-                "waarde": 1.779,
-                "laag": 1.779,
-                "hoog": 1.779,
+              "nettoMt": {
+                "waarde": 0.309,
+                "laag": 0.085,
+                "hoog": 0.471,
                 "bron": {
-                  "id": "SCR-S-001",
-                  "citaat": "1,779",
-                  "vindplaats": "Tabel aardgas G-gas, kolom TTW, eenheid Kg CO₂-eq / Nm3, rij 1 januari 2024 en 1 januari 2025"
+                  "id": "SCR-S-H02",
+                  "citaat": "een netto reductie van 334 kton CO2 per jaar",
+                  "vindplaats": "Samenvatting. 334 kton is hard plus zacht, exclusief biomassaketels, windturbines en zonnepanelen. Pelletkachels staan in tabel 1 op 25 kton netto en horen niet meer bij deze subsidie. 334 min 25 is 309 kton, 0,309 megaton, voor de voorraad 2019-2023."
                 }
               },
-              "w2030": {
-                "waarde": 237000,
-                "laag": 80000,
-                "hoog": 450000
+              "budgetHist": {
+                "waarde": 1100,
+                "laag": 1100,
+                "hoog": 1100,
+                "bron": {
+                  "id": "SCR-S-H01",
+                  "citaat": "€ 1,1 miljard werd gedekt door subsidie uit de ISDE",
+                  "vindplaats": "Kamerstuk 31239 nr. 425, alinea De ISDE is doeltreffend. Marktwaarde 3,6 miljard euro."
+                }
               },
-              "w2035": {
-                "waarde": 237000,
-                "laag": 80000,
-                "hoog": 450000
+              "opslagGas": {
+                "waarde": 1.427,
+                "laag": 1,
+                "hoog": 1.7
+              },
+              "budgetCohort": {
+                "waarde": 283,
+                "laag": 200,
+                "hoog": 347
+              },
+              "cohorten": {
+                "waarde": 8,
+                "laag": 4,
+                "hoog": 12
               }
             },
             "aannames": [
-              "Budget daalt naar 347 miljoen euro in 2030 en stopt daarna. Aanname cumulatief 2027-2030 orde 1,7 miljard euro, 2.500 euro subsidie per maatregel, additionaliteit 50 procent, 70 procent van de maatregelen bespaart gas, 380 m3 per stuk. De apparaten blijven na 2030 staan, daarom hetzelfde volume in 2035.",
-              "Kubieke meters per woning zijn een aanname. Anker: CBS meet 800 m3 gemiddeld aardgas per particuliere woning in 2024, inclusief woningen met stadsverwarming. Een stevige isolatiestap zit daar ruim onder; een hybride warmtepomp bespaart volgens Milieu Centraal 60 tot 70 procent van het aardgas voor verwarming, niet van het hele verbruik."
+              "Acht cohorten van de omvang van 2030, dezelfde aanname als de kosten. Van de 347 miljoen euro in 2030 hoort 64 miljoen bij de extra pompen van S36. Rest 283 miljoen. De voorraad 2019-2023 leverde 0,309 megaton netto per jaar op 1,1 miljard euro subsidie. Dat tempo is doorgetrokken.",
+              "De evaluatie trekt bij warmtepompen het extra stroomverbruik van de CO2 af. De huishoudreeks telt alleen het gas. Aanname: 198 kton van de 309 is warmtepomp en de stroom is 40 procent van de vermeden gas-CO2, dus opslag 1,427. Isolatie telt volledig mee. Zonder die opslag blijft de band op 1.",
+              "In 2035 komt er geen nieuw cohort bij. De eerdere cohorten staan nog binnen de levensduur. Daarom hetzelfde getal in 2030 en 2035."
             ],
-            "formule2030": "- w2030 * m3 * kgPerM3 / 1000000000",
-            "formule2035": "- w2035 * m3 * kgPerM3 / 1000000000"
+            "formule2030": "- nettoMt / budgetHist * opslagGas * budgetCohort * cohorten",
+            "formule2035": "- nettoMt / budgetHist * opslagGas * budgetCohort * cohorten"
           },
-          "toelichting": "Vrijwillige subsidie voor isolatie, warmtepompen en aanverwante maatregelen. De directe uitstoot daalt met het extra gas dat daardoor niet wordt gestookt. Zonnepanelen staan niet in de opsomming.",
+          "toelichting": "Vrijwillige subsidie. De directe gasdaling van acht cohorten is 0,91 megaton. Dat ligt bij een groot effect (0,95 megaton). De 64 miljoen euro voor de pompen van S36 zit er niet in. Zonnepanelen staan niet in de opsomming.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -5026,32 +5054,76 @@
               "id": "SCR-S-009",
               "citaat": "Je bespaart 60 tot 70 procent op je aardgasverbruik voor verwarming.",
               "vindplaats": "Lijst 7 voordelen, punt 01. De pagina noemt ook drie tot vier keer zoveel warmte per eenheid stroom."
+            },
+            {
+              "id": "SCR-S-H01",
+              "citaat": "bij 63% van de aanvragen sprake is van een vorm van additionaliteit",
+              "vindplaats": "Kamerstuk 31239 nr. 425. 17 procent hard en 46 procent zacht. De additionaliteit verschilt vrijwel niet tussen inkomensgroepen."
+            },
+            {
+              "id": "SCR-S-H02",
+              "citaat": "het toegenomen elektriciteitsverbruik hebben we de CO2-reductie geschat",
+              "vindplaats": "Paragraaf 5.5. De 663 kton per jaar is netto van extra stroom bij warmtepompen en zonneboilers."
             }
           ]
         },
         {
           "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.377,
+            "laag": -1.2,
+            "hoog": -0.05
           },
           "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
+            "waarde": -0.377,
+            "laag": -1.2,
+            "hoog": -0.05
           },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "richting": "positief",
           "richtingOnzeker": false,
+          "aanname": true,
           "afleiding": {
-            "variabelen": {},
-            "aannames": [],
-            "formule2030": "0",
-            "formule2035": "0"
+            "variabelen": {
+              "w": {
+                "waarde": 700000,
+                "laag": 250000,
+                "hoog": 1200000
+              },
+              "personen": {
+                "waarde": 1.8,
+                "laag": 1.5,
+                "hoog": 2.2
+              },
+              "aandeel": {
+                "waarde": 0.08,
+                "laag": 0.04,
+                "hoog": 0.15
+              },
+              "deltaPp": {
+                "waarde": 8,
+                "laag": 4,
+                "hoog": 14
+              },
+              "populatie": {
+                "waarde": 2141000,
+                "laag": 2141000,
+                "hoog": 2141000,
+                "bron": {
+                  "id": "SCR-S-004",
+                  "citaat": "2141",
+                  "vindplaats": "ilc_li02, geo=NL, time=2024, unit=THS_PER, sex=T, age=TOTAL, rskpovth=B_60, statinfo=MED_EI. Duizend personen."
+                }
+              }
+            },
+            "aannames": [
+              "700.000 maatregelen die nog besparen, acht cohorten, is een orde en geen telling. Aandeel bewoners onder 60 procent van de mediaan is 8 procent: de subsidie is vrijwillig en de additionaliteit verschilt niet naar inkomen, dus de groep is niet de energiearme huur. 8 procentpunt minder onvermogen om warm te wonen binnen die bewoners is een aanname. CBS en TNO koppelen woningkwaliteit en het wegvallen van financiële steun aan energiearmoede; de omrekening naar deze SILC-indicator is dat niet."
+            ],
+            "formule2030": "- w * personen * aandeel * deltaPp / populatie",
+            "formule2035": "- w * personen * aandeel * deltaPp / populatie"
           },
-          "toelichting": "De subsidie is vrijwillig en trekt vooral eigenaren die kunnen bijbetalen. Het aandeel onder 60 procent van de mediaan in die groep is te klein om 0,241 procentpunt te halen.",
+          "toelichting": "De subsidie bereikt ook hogere inkomens. Een klein deel van de deelnemers zit onder 60 procent van de mediaan. 0,38 procentpunt ligt tussen de drempel van 0,241 en klein (0,481). De vertaling is een aanname met een ruime band.",
           "bronnen": [
             {
               "id": "SCR-S-004",
@@ -5063,9 +5135,24 @@
       ],
       "overlapMet": [
         {
+          "maatregel": "S12",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.85
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.4
+        },
+        {
           "maatregel": "S36",
           "subdoel": "uitstoot-huishoudens",
           "factor": 0.35
+        },
+        {
+          "maatregel": "S45",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.6
         },
         {
           "maatregel": "S47",
@@ -5073,9 +5160,9 @@
           "factor": 0.35
         },
         {
-          "maatregel": "S12",
+          "maatregel": "S55",
           "subdoel": "uitstoot-huishoudens",
-          "factor": 0.85
+          "factor": 0.4
         }
       ],
       "conflicteertMet": [
@@ -5135,25 +5222,25 @@
         {
           "uitkomstdoel": "D1",
           "score": 1,
-          "toelichting": "Lagere energierekening voor deelnemers, vooral midden en hoger. Niet het warmteaandeel van de laagste inkomens."
+          "toelichting": "De lagere rekening van deelnemers boven de 60 procent van de mediaan staat niet op het warmteaandeel. 180 miljoen euro subsidie per jaar is een overdracht van de orde van een klein effect. Score 2 zou de maat van S47 zijn, ongeveer 1,1 megaton of 3 procentpunt warmte. Dat haalt deze rest niet."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Geen onevenredige last voor mensen met weinig buffer."
+          "toelichting": "Deelname is vrijwillig. De additionaliteit verschilt volgens de evaluatie vrijwel niet tussen inkomensgroepen. Geen gedwongen last voor mensen met weinig buffer."
         },
         "klimaat": {
-          "score": 0,
-          "toelichting": "Warmtepompen in de mix verschuiven een deel naar stroom. Dat deel is kleiner dan de gasdaling van ongeveer 0,16 megaton en haalt de orde van een klein effect niet. De gasdaling staat op het subdoel."
+          "score": -1,
+          "toelichting": "Ongeveer 64 procent van de netto CO2 in de evaluatie is warmtepomp. De stroom zit niet in de huishoudreeks. Aanname: dat productiedeel is ongeveer 0,27 megaton, net boven klein (0,19). Score 1, niet 2. Score 2 is de gasdaling van S47, 1,1 megaton. De gasdaling zelf staat op het subdoel."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Geen nieuw gebod of verbod van betekenis."
+          "toelichting": "Geen gebod. S36 is het anker voor score -2. Een vrijwillige subsidie blijft onder score 1."
         },
         "houdbaarheid": {
           "score": -1,
-          "toelichting": "Gemiddeld 177 miljoen euro per jaar op de horizon. Ongeveer 21 euro per huishouden. Geen eigen dekking. Standaarddekking via lasten naar draagkracht treft hogere inkomens meer; een generieke uitgavenverlaging kan lage inkomens raken. Bij bedragen onder ongeveer 20 euro per huishouden per jaar blijft dat onder de groepsscore."
+          "toelichting": "Budgettair 180 miljoen euro per jaar, ongeveer 21 euro per huishouden, zonder eigen dekking. Dat is de maat van score 1. Score 2 zou rond 850 miljoen euro per jaar liggen, de orde van een groot effect op de kostenschaal. Standaarddekking: lasten naar draagkracht treffen hoge inkomens meer, een uitgavenverlaging kan lage inkomens raken. De maatschappelijke kost is 24 miljoen en staat apart op het kostensubdoel."
         }
       },
       "toetsen": {
@@ -5161,7 +5248,7 @@
         "juridisch": "past",
         "tijdshorizon": "middellang"
       },
-      "zekerheid": "laag"
+      "zekerheid": "midden"
     },
     {
       "id": "S29",
@@ -5551,6 +5638,11 @@
           "maatregel": "S29",
           "subdoel": "warm-wonen-lage-inkomens",
           "factor": 0.45
+        },
+        {
+          "maatregel": "S49",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.35
         }
       ],
       "conflicteertMet": [],
@@ -6381,9 +6473,9 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.2147,
-            "laag": -0.8094,
-            "hoog": -0.0398
+            "waarde": -0.1616,
+            "laag": -0.578,
+            "hoog": -0.043
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -6395,7 +6487,7 @@
             "variabelen": {
               "m3": {
                 "waarde": 450,
-                "laag": 280,
+                "laag": 300,
                 "hoog": 650
               },
               "kgPerM3": {
@@ -6409,19 +6501,19 @@
                 }
               },
               "w2035": {
-                "waarde": 268200,
+                "waarde": 201800,
                 "laag": 80000,
-                "hoog": 700000
+                "hoog": 500000
               }
             },
             "aannames": [
-              "Volume uit het sjabloon: 44.700 extra hybride warmtepompen in 2030 en 268.200 in 2035, bovenop pompen die er zonder plicht ook komen. 2030 blijft onder de uitstootdrempel.",
-              "Milieu Centraal: 60 tot 70 procent minder aardgas voor verwarming. Op een gasketelwoning met verbruik boven het gemiddelde van 800 m3 is het midden 450 m3, band 280 tot 650."
+              "Voorraad uit de kosten: 73.400 extra pompen in 2030 en 201.800 in 2035, bovenop pompen die er zonder plicht ook komen. 73.400 maal 450 m3 is 0,059 megaton, onder 0,0954, daarom 0 in 2030. De bovenkant van de kosten is 217.000 pompen per jaar. Die naleving zit in de band, niet in het midden.",
+              "Milieu Centraal: 60 tot 70 procent minder aardgas voor verwarming, niet van het hele verbruik. CBS meet 800 m3 gemiddeld, inclusief 7 procent stadsverwarming. Aanname 450 m3 per extra pomp. Het kostenveld noemt 680 m3. Dat ligt boven 70 procent van het verbruik van een gasketelwoning en is hier niet het midden."
             ],
             "formule2030": "0",
             "formule2035": "- w2035 * m3 * kgPerM3 / 1000000000"
           },
-          "toelichting": "Verplichte hybride pomp bij ketelvervanging vanaf 2029, buiten warmtenetten. De directe uitstoot daalt met het gas. De extra stroom staat niet in de huishoudreeks.",
+          "toelichting": "Verplichte hybride pomp bij ketelvervanging vanaf 2029, buiten warmtenetten. In 2035 0,16 megaton, net onder klein (0,19). De extra stroom staat niet in de huishoudreeks. S21 is het verschil ten opzichte van deze voorraad.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -6462,7 +6554,7 @@
             "formule2030": "0",
             "formule2035": "0"
           },
-          "toelichting": "De plicht treft eigenaren die een ketel vervangen, niet geconcentreerd de groep onder 60 procent van de mediaan. 268.000 woningen in 2035 maal een klein aandeel lage inkomens blijft onder 0,241 procentpunt.",
+          "toelichting": "De plicht treft eigenaren die een ketel vervangen, niet geconcentreerd de groep onder 60 procent van de mediaan. 201.800 woningen maal een klein aandeel blijft onder 0,241 procentpunt.",
           "bronnen": [
             {
               "id": "SCR-S-004",
@@ -6561,25 +6653,25 @@
         {
           "uitkomstdoel": "D1",
           "score": -1,
-          "toelichting": "Verplichte aanschaf bij vervanging. De netto rekening kan dalen, de investering komt eerst. Koopkracht buiten het warmteaandeel."
+          "toelichting": "Verplichte aanschaf van 6.200 euro bij vervanging, buiten het warmteaandeel. De gasrekening daalt daarna. Score 1, niet 2. Score 2 is zo groot als de gasdaling van S47, 1,1 megaton. Deze aanschaf is kleiner dan dat anker."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": true,
-          "toelichting": "Huishoudens met weinig buffer moeten bij een kapotte ketel een duurdere pomp kopen. Het sjabloon noemt 6.200 euro bruto per woning."
+          "toelichting": "Huishoudens met weinig buffer moeten bij een kapotte ketel een duurdere pomp kopen. Het kostenveld noemt 6.200 euro bruto per woning."
         },
         "klimaat": {
-          "score": 0,
-          "toelichting": "De pomp gebruikt stroom naast minder gas. Het productiedeel blijft onder de orde van een klein effect bij het midden van 0,2 megaton gasdaling in 2035. De gasdaling staat op het subdoel."
+          "score": -1,
+          "toelichting": "De gasdaling van 0,16 megaton in 2035 staat op het subdoel. Aanname: de stroom is ongeveer 40 procent van die gas-CO2, rond 0,11 megaton. Dat is de orde van een klein effect, score 1, niet 2. Score 2 is de gasdaling van S47, 1,1 megaton."
         },
         "vrijheidRegeldruk": {
           "score": -2,
-          "toelichting": "Bij elke ketelvervanging buiten een warmtenet is een hybride pomp verplicht. Dat is een gebod op een jaarstroom van honderdduizenden woningen."
+          "toelichting": "Anker voor score 2 in deze zeven maatregelen. Bij elke ketelvervanging buiten een warmtenet is een hybride pomp verplicht. De kosten rekenen in de bovenkant met 217.000 pompen per jaar. Dat is een gebod van de orde van een groot effect (ongeveer 10 procent van de schaal). S49 is smaller en krijgt daarom -1."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Publieke uitvoering 5 miljoen euro per jaar. De subsidie op de pomp blijft bij de subsidieregel, niet hier."
+          "toelichting": "Publieke uitvoering 5 miljoen euro per jaar. Score 1 is de orde van S28, 180 miljoen euro per jaar. De subsidie op de pomp blijft bij S28."
         }
       },
       "toetsen": {
@@ -8136,8 +8228,8 @@
               }
             },
             "aannames": [
-              "1,5 miljoen slecht geïsoleerde woningen tot 2030, daarna blijft de voorraad bestaan. Het getal staat in het instrument.",
-              "Aanname 400 m3 per woning. Het sjabloon gebruikt 500 m3 en noemt dat vermoedelijk aan de hoge kant. 400 m3 is 50 procent van het CBS-gemiddelde van 800 m3 en past bij een sprong van een slecht label, niet bij het volledig verdwijnen van de gasketel. Band 220 tot 550."
+              "1,5 miljoen woningen in 2030 en in 2035, dezelfde volledige naleving als de kosten. De band naar 1,0 miljoen is leveringsonzekerheid, niet een ander midden.",
+              "Aanname 400 m3 per woning, niet de 500 m3 uit de kosten. Die tekst noemt 500 vermoedelijk aan de hoge kant. 400 m3 is de helft van het CBS-gemiddelde van 800 m3 en past bij een sprong van een slecht label, niet bij het verdwijnen van de ketel. Band 220 tot 550."
             ],
             "formule2030": "- w2030 * m3 * kgPerM3 / 1000000000",
             "formule2035": "- w2035 * m3 * kgPerM3 / 1000000000"
@@ -8163,14 +8255,14 @@
         },
         {
           "2030": {
-            "waarde": -2.774,
-            "laag": -7.062,
-            "hoog": -0.404
+            "waarde": -3.329,
+            "laag": -9.41,
+            "hoog": -0.57
           },
           "2035": {
-            "waarde": -2.774,
-            "laag": -7.062,
-            "hoog": -0.404
+            "waarde": -3.329,
+            "laag": -9.41,
+            "hoog": -0.57
           },
           "subdoel": "warm-wonen-lage-inkomens",
           "basis": "zonder-deze-maatregel",
@@ -8187,13 +8279,13 @@
               },
               "aandeel": {
                 "waarde": 0.22,
-                "laag": 0.12,
-                "hoog": 0.35
+                "laag": 0.14,
+                "hoog": 0.32
               },
               "deltaPp": {
-                "waarde": 10,
-                "laag": 4,
-                "hoog": 16
+                "waarde": 12,
+                "laag": 6,
+                "hoog": 18
               },
               "populatie": {
                 "waarde": 2141000,
@@ -8217,12 +8309,12 @@
               }
             },
             "aannames": [
-              "Aandeel bewoners onder 60 procent van de mediaan en de daling van het aandeel dat de woning niet warm houdt zijn aannames. CBS en TNO koppelen lagere energiearmoede aan betere woningkwaliteit en aan financiële steun; de omrekening naar deze SILC-indicator is dat niet."
+              "Zelfde 1,5 miljoen woningen en dezelfde volledige naleving als de kosten. Aandeel 0,22 en 12 procentpunt minder onvermogen binnen die bewoners zijn aannames. Anker: circa 119 duizend huishoudens met laag inkomen en een slechte woning die energie onderconsumeren. De omrekening naar ilc_mdes01 is geen bronwaarde. De spiegelzin over woningwaarde is niet apart gescoord: daar is geen bron voor een verschuiving van de orde van een gemeten doel."
             ],
             "formule2030": "- w2030 * personen * aandeel * deltaPp / populatie",
             "formule2035": "- w2035 * personen * aandeel * deltaPp / populatie"
           },
-          "toelichting": "Slecht geïsoleerde woningen, huur en koop. Een groter aandeel lage inkomens dan in de hele voorraad, maar niet alleen die groep. CBS en TNO koppelen woningkwaliteit aan energiearmoede. De vertaling naar procentpunten van de SILC-indicator is een aanname met een ruime band.",
+          "toelichting": "1,5 miljoen slecht geïsoleerde woningen, huur en koop, dezelfde naleving als de kosten. 3,3 procentpunt ligt tussen groot (2,4) en zeer groot (4,8). De vertaling van woningkwaliteit naar de SILC-vraag is een aanname.",
           "bronnen": [
             {
               "id": "SCR-S-004",
@@ -8254,9 +8346,49 @@
       ],
       "overlapMet": [
         {
+          "maatregel": "S02",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S17",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S18",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.4
+        },
+        {
           "maatregel": "S20",
           "subdoel": "warm-wonen-lage-inkomens",
           "factor": 0.8
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.7
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S27",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.5
         },
         {
           "maatregel": "S28",
@@ -8266,12 +8398,32 @@
         {
           "maatregel": "S49",
           "subdoel": "uitstoot-huishoudens",
-          "factor": 0.5
+          "factor": 0.8
         },
         {
           "maatregel": "S49",
           "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S55",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.45
+        },
+        {
+          "maatregel": "S56",
+          "subdoel": "uitstoot-huishoudens",
           "factor": 0.4
+        },
+        {
+          "maatregel": "S57",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.55
+        },
+        {
+          "maatregel": "S57",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.5
         }
       ],
       "conflicteertMet": [
@@ -8331,35 +8483,35 @@
         {
           "uitkomstdoel": "D1",
           "score": 1,
-          "toelichting": "Lagere energierekening voor 1,5 miljoen woningen, ook boven de 60 procent van de mediaan. De investering drukt daar tegenin. Netto een klein koopkrachteffect naast het warmteaandeel."
+          "toelichting": "Lagere rekening voor bewoners boven de 60 procent van de mediaan. Het warmteaandeel van 3,3 procentpunt staat al op het subdoel. De rest is een klein koopkrachteffect, score 1. Score 2 zou nog een keer de maat van die 3,3 procentpunt zijn. De spiegelzin over een hogere woningwaarde is niet apart geteld."
         },
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Betere schil in slechte woningen. Minder kou. Gezondheid is geen subdoel."
+          "toelichting": "Anker voor score 1 op gezondheid: 1,5 miljoen slechte woningen, en circa 119 duizend huishoudens die in een slechte woning energie onderconsumeren. Gezondheid is geen subdoel. Score 2 zou een effect van de orde van de gasdaling van 1,1 megaton zijn. Dat is niet aangetoond voor gezondheid."
         },
         {
           "uitkomstdoel": "D4",
           "score": 1,
-          "toelichting": "Een programma voor slechte woningen vergroot de kans dat een huurder een betere woning krijgt zonder zelf te hoeven financieren."
+          "toelichting": "Huurders in slechte woningen krijgen een betere schil zonder zelf de investering te hoeven doen. Toegang is geen subdoel. Score 1, zelfde orde als het gezondheidseffect hierboven, niet score 2."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": false,
-          "toelichting": "Het programma is voor slecht geïsoleerde woningen. De lastverdeling is onbekend. Geen vlag zolang niet vaststaat dat mensen met weinig buffer de investering zelf moeten doen."
+          "toelichting": "Bewoners gaan erop vooruit via de rekening. Het budgettair veld neemt aan dat de overheid de helft betaalt. De andere helft is niet aan een kwetsbare groep vastgepind. Geen vlag."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Isolatie, geen verschuiving naar stroom van betekenis. De gasdaling staat op uitstoot-huishoudens."
+          "toelichting": "Isolatie, geen productiedeel van de orde van een klein effect. De gasdaling van 1,1 megaton staat op uitstoot-huishoudens en is het anker voor score 2 op een gemeten doel."
         },
         "vrijheidRegeldruk": {
           "score": 0,
-          "toelichting": "Een programma, geen gebod. Wie betaalt is niet bepaald. Geen nieuwe vergunningplicht genoemd."
+          "toelichting": "Een programma, geen gebod. S36 is het anker voor score -2. Hier is geen vergunningplicht genoemd."
         },
         "houdbaarheid": {
-          "score": 0,
-          "toelichting": "Geen overheidsbedrag gevonden. De maatschappelijke investering kan privaat zijn. Geen score op de staatsschuld zonder dat bedrag."
+          "score": -1,
+          "toelichting": "Budgettair 412 miljoen euro per jaar, zonder eigen dekking, ongeveer 49 euro per huishouden. Dat is groter dan score 1 bij S28 (180 miljoen) en kleiner dan score 2, die rond 850 miljoen zou liggen. De gasbesparing bij huishoudens komt niet terug op de begroting. Standaarddekking: lasten naar draagkracht treffen hoge inkomens meer, een uitgavenverlaging kan lage inkomens raken."
         }
       },
       "toetsen": {
@@ -8675,17 +8827,52 @@
       ],
       "overlapMet": [
         {
-          "maatregel": "S47",
+          "maatregel": "S06",
           "subdoel": "uitstoot-huishoudens",
-          "factor": 0.5
+          "factor": 0.3
+        },
+        {
+          "maatregel": "S06",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.2
         },
         {
           "maatregel": "S10",
           "subdoel": "uitstoot-huishoudens",
-          "factor": 0.35
+          "factor": 0.5
+        },
+        {
+          "maatregel": "S16",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.2
+        },
+        {
+          "maatregel": "S25",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.5
         },
         {
           "maatregel": "S30",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.8
+        },
+        {
+          "maatregel": "S51",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S51",
           "subdoel": "warm-wonen-lage-inkomens",
           "factor": 0.35
         }
@@ -8768,12 +8955,12 @@
         {
           "uitkomstdoel": "D2",
           "score": 1,
-          "toelichting": "Minder kou in de slechtste private huur. Klein, want 220.000 woningen."
+          "toelichting": "Minder kou in private huur met label E, F of G. 220.000 woningen is ongeveer een zevende van S47. S47 is het anker voor score 1 op gezondheid. Dit deel blijft op 1 omdat de slechtste private huur in de 119 duizend onderconsumerende huishoudens zit, en niet op 2."
         },
         {
           "uitkomstdoel": "D4",
           "score": 1,
-          "toelichting": "De huurder kan de verhuurder niet zelf dwingen; de norm doet dat voor label E, F en G."
+          "toelichting": "De huurder kan de verhuurder niet zelf dwingen. De norm doet dat voor label E, F en G. Score 1, niet 2. Score 2 is de maat van S47 op een gemeten doel."
         }
       ],
       "checks": {
@@ -8783,15 +8970,15 @@
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen productiedeel buiten de directe huishoudreeks van de orde van een klein effect."
+          "toelichting": "Geen productiedeel buiten de directe reeks. De gasdaling van 0,16 megaton staat op het subdoel en is de maat van score 1, niet een tweede klimaatscore."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Gebod voor private verhuurders met label E, F of G. Niet de hele voorraad. Klein tot middel."
+          "toelichting": "Gebod voor private verhuurders met label E, F of G, ongeveer 220.000 woningen, eenmalig. S36 is score -2 omdat die elke ketelvervanging treft, in de bovenkant 217.000 per jaar. Dit gebod is smaller en blijft op 1."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Bestuurlijke lasten gemiddeld 10 miljoen euro per jaar. De investering is privaat. De subsidie van 25 procent staat bij de subsidieregel voor private verhuurders."
+          "toelichting": "Bestuurlijke lasten gemiddeld 10 miljoen euro per jaar. Score 1 is de orde van S28, 180 miljoen. De investering is privaat. De subsidie van 25 procent staat bij de subsidieregel."
         }
       },
       "toetsen": {
@@ -8949,9 +9136,9 @@
             "hoog": 0
           },
           "2035": {
-            "waarde": -0.1566,
-            "laag": -0.4803,
-            "hoog": -0.0213
+            "waarde": -0.1282,
+            "laag": -0.374,
+            "hoog": -0.014
           },
           "subdoel": "uitstoot-huishoudens",
           "basis": "zonder-deze-maatregel",
@@ -8977,24 +9164,29 @@
                 }
               },
               "w2035": {
-                "waarde": 220000,
-                "laag": 60000,
-                "hoog": 450000
+                "waarde": 180000,
+                "laag": 40000,
+                "hoog": 350000
               }
             },
             "aannames": [
-              "Kubieke meters per woning zijn een aanname. Anker: CBS meet 800 m3 gemiddeld aardgas per particuliere woning in 2024, inclusief woningen met stadsverwarming. Een stevige isolatiestap zit daar ruim onder; een hybride warmtepomp bespaart volgens Milieu Centraal 60 tot 70 procent van het aardgas voor verwarming, niet van het hele verbruik.",
-              "Huurkorting die oploopt met het label en met de jaren. Aanname extra verduurzaming: 70.000 woningen in 2030 (onder de uitstootdrempel) en 220.000 in 2035. Geen evaluatie geopend."
+              "400 m3 per woning, dezelfde stap als bij S47 en S49. CBS meet 800 m3 gemiddeld. Een labelstap zit daar ruim onder.",
+              "De korting is een overdracht. Uitstoot daalt alleen als verhuurders isoleren om de korting te vermijden. Aanname: in 2030 blijft dat onder 0,0954 megaton. In 2035, bij 40 procent en ook label D, 180.000 woningen. Geen evaluatie geopend. Daarom richtingOnzeker."
             ],
             "formule2030": "0",
             "formule2035": "- w2035 * m3 * kgPerM3 / 1000000000"
           },
-          "toelichting": "De korting is een overdracht. De uitstoot daalt alleen via de prikkel om het label te halen. In 2035 is die prikkel zwaarder (40 procent). Richting uit het mechanisme.",
+          "toelichting": "De korting is een overdracht. De uitstoot daalt alleen via de prikkel om het label te halen. In 2035 is die prikkel zwaarder (40 procent) en telt ook label D. 0,13 megaton. Richting uit het mechanisme, daarom richtingOnzeker.",
           "bronnen": [
             {
               "id": "SCR-S-001",
               "citaat": "1,779",
               "vindplaats": "Tabel aardgas G-gas, kolom TTW, eenheid Kg CO₂-eq / Nm3, rij 1 januari 2024 en 1 januari 2025"
+            },
+            {
+              "id": "SCR-S-002",
+              "citaat": "\"GemiddeldAardgasverbruik_1\":800",
+              "vindplaats": "81528NED, Woningkenmerken=T001100, RegioS=NL01, Perioden=2024JJ00"
             },
             {
               "id": "SCR-S-005",
@@ -9091,6 +9283,21 @@
       ],
       "overlapMet": [
         {
+          "maatregel": "S02",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.4
+        },
+        {
+          "maatregel": "S25",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.55
+        },
+        {
+          "maatregel": "S29",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.45
+        },
+        {
           "maatregel": "S30",
           "subdoel": "warm-wonen-lage-inkomens",
           "factor": 0.7
@@ -9101,8 +9308,18 @@
           "factor": 0.7
         },
         {
-          "maatregel": "S02",
+          "maatregel": "S49",
           "subdoel": "uitstoot-huishoudens",
+          "factor": 0.6
+        },
+        {
+          "maatregel": "S49",
+          "subdoel": "warm-wonen-lage-inkomens",
+          "factor": 0.35
+        },
+        {
+          "maatregel": "S57",
+          "subdoel": "warm-wonen-lage-inkomens",
           "factor": 0.4
         }
       ],
@@ -9172,25 +9389,25 @@
         {
           "uitkomstdoel": "D1",
           "score": 1,
-          "toelichting": "De korting is koopkracht, ook voor huurders die de woning al warm konden houden."
+          "toelichting": "De korting is koopkracht, ook voor huurders die de woning al warm konden houden. Dat deel staat niet op het warmteaandeel. Score 1. Score 2 is de maat van S47, 3,3 procentpunt op dat aandeel. De korting op een deel van de huur haalt dat niet."
         }
       ],
       "checks": {
         "kwetsbaarheid": {
           "vlag": true,
-          "toelichting": "Verhuurders met weinig buffer verliezen tot 40 procent huur of moeten de standaard halen."
+          "toelichting": "Verhuurders met weinig buffer verliezen tot 40 procent huur of moeten de standaard halen. Particuliere verhuurders zijn kwetsbaar gezet bij ontbrekend armoedecijfer."
         },
         "klimaat": {
           "score": 0,
-          "toelichting": "Geen productiedeel buiten de directe huishoudreeks van de orde van een klein effect."
+          "toelichting": "Geen productiedeel buiten de directe reeks. De eventuele gasdaling van 0,13 megaton staat op het subdoel."
         },
         "vrijheidRegeldruk": {
           "score": -1,
-          "toelichting": "Wettelijke kortingspercentages gekoppeld aan label en standaard. Uitvoering vergt een koppeling van administraties."
+          "toelichting": "Wettelijke kortingspercentages en een koppeling van label en huur. S36 is score -2, een techniekplicht bij elke vervanging. Deze korting is een prijsregel op een deel van de huur en blijft op 1."
         },
         "houdbaarheid": {
           "score": 0,
-          "toelichting": "Uitvoering 8 miljoen euro per jaar. De korting is een overdracht tussen huurder en verhuurder."
+          "toelichting": "Uitvoering 8 miljoen euro per jaar. Score 1 is de orde van S28, 180 miljoen. De korting is een overdracht tussen huurder en verhuurder."
         }
       },
       "toetsen": {
@@ -9778,6 +9995,11 @@
           "maatregel": "S18",
           "subdoel": "uitstoot-huishoudens",
           "factor": 0.35
+        },
+        {
+          "maatregel": "S36",
+          "subdoel": "uitstoot-huishoudens",
+          "factor": 0.25
         }
       ],
       "conflicteertMet": [
@@ -10537,7 +10759,7 @@
   "kennislacunes": [
     "Geen geopende bron met de besparing in kubieke meter per labelstap of per isolatiestandaard. De band 220 tot 550 m3 rust op het CBS-gemiddelde van 800 m3 en op de 60 tot 70 procent van Milieu Centraal voor verwarming bij een hybride pomp.",
     "Het aandeel personen onder 60 procent van de mediaan binnen huur, koop en slechte labels is niet uit een geopende kruistabel gehaald. Eurostat geeft 2.141 duizend personen onder die grens in 2024. De vertaling naar procentpunten van ilc_mdes01 is een aanname.",
-    "Of bijgemengd groengas uit de CBS-reeks particulier huishouden valt, is niet nagelezen. S21 heeft daarom richtingOnzeker.",
+    "CE Delft raamt 1,09 tot 1,32 miljard m3 groengas voor bijmenging in 2030. Of dat gas uit de CBS-reeks particulier huishouden valt, is niet nagelezen. S21 heeft daarom richtingOnzeker.",
     "Geen geopende bron voor het aantal extra woningen dat een huurkorting of een puntenverschil uitlokt. Die volumes zijn aannames.",
     "Geen geopende bron voor kilowattuur per dak en voor de CO2-factor van het net. De klimaatcheck van verplichte zon blijft daarom op 1 en niet op 2.",
     "S08 (normering of beprijzing van eigenaren die kunnen verduurzamen) heeft geen volume. Uitstoot is indicatief middel. Het warmteaandeel kan beide kanten op, daarom richting vraagteken.",

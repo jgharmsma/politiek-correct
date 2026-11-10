@@ -274,6 +274,24 @@ test("een vast conflict uit de inventaris houdt twee maatregelen uit hetzelfde p
   assert.deepEqual(berekenSubthema(kader, maak(true), opties).voorstel.toegevoegd, ["b"]);
 });
 
+test("een vooraf samengesteld pakket telt ook als aanvulling op het huidige beleid (v1.13)", () => {
+  // Meer dan VOLLEDIG_ZOEKEN_MAX maatregelen, zodat alleen pakketten en lokaal zoeken tellen.
+  const huidige = Array.from({ length: 25 }, (_, i) => `h${i}`);
+  const d = dossier(
+    [
+      ...huidige.map((id) => ({ id, onderdeelHuidigBeleid: true, kosten: gratis })),
+      // e1 en e2 hebben elkaar nodig, zodat lokaal zoeken (één maatregel per stap) ze niet vindt.
+      { id: "e1", onderdeelHuidigBeleid: false, kosten: gratis, dekking: { eigen: true, vereist: ["e2"] } },
+      { id: "e2", onderdeelHuidigBeleid: false, kosten: gratis, dekking: { eigen: true, vereist: ["e1"] } },
+    ],
+    [...huidige.map((id) => maatregel(id, 3)), maatregel("e1", 4), maatregel("e2", 4)]
+  );
+  d.pakketten = [{ id: "p-expert-1", maatregelIds: ["e1", "e2"] }];
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual([...r.voorstel.toegevoegd].sort(), ["e1", "e2"]);
+  assert.deepEqual(r.voorstel.geschrapt, []);
+});
+
 test("een indicatief effect met klasse en richting ? telt als 0, niet als NaN", () => {
   const d = dossier(
     [

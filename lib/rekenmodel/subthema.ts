@@ -444,7 +444,15 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   else if (M <= VOLLEDIG_ZOEKEN_MAX) kandidaten = deelverzamelingen(ids);
   else {
     if (!dossier.pakketten?.length) throw new Error(`Meer dan ${VOLLEDIG_ZOEKEN_MAX} maatregelen zonder vooraf samengestelde pakketten`);
-    kandidaten = [huidigLijst, ...dossier.pakketten.map((p) => p.maatregelIds)];
+    // v1.13: een pakket uit een bron is meestal een aanpassing van het huidige beleid, geen vervanging ervan. Elk pakket
+    // telt daarom ook als aanvulling: huidig beleid plus het pakket, zonder de huidige maatregelen die ermee conflicteren.
+    const aanvulling = (pakket: string[]) => [
+      ...pakket,
+      ...huidigLijst.filter((h) => !pakket.includes(h) && !pakket.some((p) => conflicten.has(sleutel(h, p)))),
+    ];
+    const pakketten = dossier.pakketten.map((p) => p.maatregelIds);
+    const alle = [huidigLijst, ...pakketten, ...pakketten.map(aanvulling)];
+    kandidaten = [...new Map(alle.map((k) => [[...k].sort().join("|"), k])).values()];
   }
   // H11.46 (v1.6): maatregelen met onbekende kosten blijven in elk pakket in de stand van het huidige beleid.
   // H11.54 (v1.11): net zo voor maatregelen waarvan het hoofddoel buiten het subthema ligt.

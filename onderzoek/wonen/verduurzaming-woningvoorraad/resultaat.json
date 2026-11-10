@@ -5,65 +5,63 @@
   "seed": 20261030,
   "nu": 72.65170407315046,
   "huidigBeleid": {
-    "p10": 54.14063875838123,
-    "p50": 60.511945863746206,
-    "p90": 67.37757338116641
+    "p10": 54.63586842192262,
+    "p50": 60.35244168853139,
+    "p90": 67.68488150189705
   },
   "aiVoorstel": {
-    "p10": 57.86326999530748,
-    "p50": 66.00163774883046,
-    "p90": 74.2179439261013
+    "p10": 57.79348405025561,
+    "p50": 64.9684101515023,
+    "p90": 73.50271624449867
   },
   "verschil": {
-    "p10": 3.9417674311807716,
-    "p50": 9.510245601209142,
-    "p90": 15.95575904551913
+    "p10": 4.9991879848084535,
+    "p50": 8.790611685730767,
+    "p90": 12.348652628919957
   },
   "verschilAantoonbaar": true,
   "beleidsscore": {
-    "p10": 40.0458145462677,
-    "p50": 56.24787930027914,
-    "p90": 72.24502910608868
+    "p10": 59.110808326025065,
+    "p50": 68.55587222697956,
+    "p90": 77.71623962940251
   },
   "achterstand": {
-    "p10": 27.754970893911324,
-    "p50": 43.75212069972086,
-    "p90": 59.9541854537323
+    "p10": 22.2837603705975,
+    "p50": 31.44412777302044,
+    "p90": 40.889191673974935
   },
   "maat": "som",
   "onderdelen": 3,
-  "duiding": "duidelijk",
+  "duiding": "beperkt",
   "voorstel": {
     "maatregelIds": [
+      "m-isde",
+      "m-svoh",
+      "m-energiehuis-scf",
       "m-nip-lokaal",
+      "m-nip-soorten",
       "m-energiearmoede-gemeenten",
-      "m-nplv",
       "m-groningen-isolatie",
       "m-saldering-einde",
       "m-wws-energielabel",
-      "m-de-gmodg",
-      "m-nip-soorten",
+      "m-epbd-tranches",
       "m-sp-isolatie",
-      "m-gl-huurkorting",
-      "m-energiehuis-scf"
+      "m-gl-huurkorting"
     ],
     "toegevoegd": [
-      "m-de-gmodg",
       "m-sp-isolatie",
       "m-gl-huurkorting"
     ],
     "geschrapt": [
-      "m-epbd-tranches",
       "m-hybride-norm",
-      "m-isde",
       "m-label-efg",
       "m-nip-rest",
+      "m-nplv",
       "m-nplw",
       "m-ontzorgen-vve",
       "m-renovatieversneller",
       "m-sah",
       "m-sah-warmteprojecten",
-      "m-svoh",
       "m-svve",
       "m-warmtefonds",
       "m-warmtenet-overname",
@@ -77,26 +75,26 @@
     ]
   },
   "kostenPerHuishouden": {
-    "p10": -20.59942120961418,
-    "p50": -4.719954977541114,
-    "p90": 10.284491538805236
+    "p10": -33.64532230691759,
+    "p50": -16.08768546729693,
+    "p90": -3.0242986904135636
   },
   "breedte": {
-    "positief": 0.9757207039960336,
+    "positief": 0.1361984004629787,
     "negatief": 0,
-    "neutraal": 0.02427929600396635,
+    "neutraal": 0.8638015995370213,
     "perGroep": [
       {
         "groep": "eigenaar-bewoner",
-        "netto": 1
+        "netto": 0
       },
       {
         "groep": "huur-met-huurtoeslag",
-        "netto": 2
+        "netto": 1
       },
       {
         "groep": "huur-zonder-huurtoeslag",
-        "netto": 1
+        "netto": 0
       },
       {
         "groep": "institutioneel",
@@ -117,14 +115,14 @@
       "id": "warm-wonen-lage-inkomens",
       "nu": 45.30340814630092,
       "huidigBeleid": {
-        "p10": 8.281277516762463,
-        "p50": 21.083602632527985,
-        "p90": 34.7590400803124
+        "p10": 9.271736843845241,
+        "p50": 20.704883377062792,
+        "p90": 35.369763003794105
       },
       "aiVoorstel": {
-        "p10": 15.726539990614969,
-        "p50": 32.003275497660916,
-        "p90": 48.49483443998242
+        "p10": 15.586968100511216,
+        "p50": 29.93682030300461,
+        "p90": 47.00543248899736
       }
     },
     {
@@ -160,326 +158,404 @@
         "m-saldering-einde",
         "m-wws-energielabel",
         "m-warmtenet-overname",
-        "m-vvd-lease",
+        "m-epbd-tranches",
         "m-sp-isolatie",
-        "m-gl-waterzijdig",
         "m-pvdd-huur-na-isolatie",
+        "m-gl-waterzijdig",
         "m-de-gmodg",
-        "m-gl-huurkorting",
-        "m-rli-norm-prijs"
+        "m-rli-norm-prijs",
+        "m-cu-weii"
       ],
-      "overlap": 0.5909090909090909,
+      "overlap": 0.5,
       "beter": true
     },
     {
       "variant": "zonder subdoel warm-wonen-lage-inkomens",
       "voorstel": [
+        "m-isde",
+        "m-svoh",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
         "m-groningen-isolatie",
+        "m-nip-rest",
         "m-saldering-einde",
         "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
+        "m-epbd-tranches",
         "m-sp-isolatie",
-        "m-gl-huurkorting"
+        "m-sp-huur-automatisch"
       ],
-      "overlap": 0.9,
+      "overlap": 0.7647058823529411,
       "beter": true
     },
     {
       "variant": "zonder subdoel uitstoot-huishoudens",
       "voorstel": [
+        "m-isde",
+        "m-svoh",
+        "m-energiehuis-scf",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
+        "m-nplv",
         "m-groningen-isolatie",
         "m-saldering-einde",
         "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
+        "m-epbd-tranches",
         "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf"
+        "m-gl-huurkorting"
       ],
-      "overlap": 0.9473684210526315,
+      "overlap": 0.9333333333333333,
       "beter": true
     }
   ],
   "controle": {
-    "voorzichtig": 32.99561013057773,
-    "verwacht": 43.64888022871082
+    "voorzichtig": 24.903257870695434,
+    "verwacht": 31.37473039817671
   },
   "bewijs": {
     "aandeelGekwantificeerd": 0,
     "label": "zwak"
   },
-  "aantalPakkettenBekeken": 333,
+  "aantalPakkettenBekeken": 547,
   "kandidaten": [
     {
       "maatregelIds": [
-        "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf"
-      ],
-      "voorzichtig": 33.27490023009142,
-      "verwacht": 43.75212069972086
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf"
-      ],
-      "voorzichtig": 33.27490023009142,
-      "verwacht": 43.75212069972086
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
+        "m-isde",
+        "m-svoh",
         "m-energiehuis-scf",
-        "m-ibo-loopt"
-      ],
-      "voorzichtig": 33.27490023009142,
-      "verwacht": 43.75212069972086
-    },
-    {
-      "maatregelIds": [
         "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-wws-energielabel",
-        "m-de-gmodg",
         "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf"
-      ],
-      "voorzichtig": 33.27490023009142,
-      "verwacht": 43.75212069972086
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
         "m-energiearmoede-gemeenten",
-        "m-nplv",
         "m-groningen-isolatie",
+        "m-nip-rest",
         "m-saldering-einde",
         "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
+        "m-epbd-tranches",
         "m-sp-isolatie",
         "m-gl-huurkorting",
-        "m-energiehuis-scf",
-        "m-nip-rest"
+        "m-de-gmodg"
       ],
-      "voorzichtig": 33.26911829676865,
-      "verwacht": 43.746338766398125
+      "voorzichtig": 23.856918389868355,
+      "verwacht": 31.788150517584285
     },
     {
       "maatregelIds": [
-        "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
+        "m-isde",
+        "m-svoh",
         "m-energiehuis-scf",
-        "m-renovatieversneller"
-      ],
-      "voorzichtig": 33.26103538998075,
-      "verwacht": 43.738255859610206
-    },
-    {
-      "maatregelIds": [
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
-        "m-nplv",
         "m-groningen-isolatie",
+        "m-nip-rest",
         "m-saldering-einde",
         "m-wws-energielabel",
         "m-warmtenet-overname",
-        "m-de-gmodg",
-        "m-nip-soorten",
+        "m-epbd-tranches",
         "m-sp-isolatie",
         "m-gl-huurkorting",
-        "m-energiehuis-scf"
+        "m-de-gmodg"
       ],
-      "voorzichtig": 33.26515647763694,
-      "verwacht": 43.73454824295487
+      "voorzichtig": 23.848586013838045,
+      "verwacht": 31.773195185553703
     },
     {
       "maatregelIds": [
-        "m-nip-lokaal",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-warmtenet-overname",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf"
-      ],
-      "voorzichtig": 33.26515647763694,
-      "verwacht": 43.73454824295487
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-warmtenet-overname",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
+        "m-isde",
+        "m-svoh",
         "m-energiehuis-scf",
-        "m-ibo-loopt"
-      ],
-      "voorzichtig": 33.26515647763694,
-      "verwacht": 43.73454824295487
-    },
-    {
-      "maatregelIds": [
         "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-wws-energielabel",
-        "m-warmtenet-overname",
-        "m-de-gmodg",
         "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf"
-      ],
-      "voorzichtig": 33.26515647763694,
-      "verwacht": 43.73454824295487
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
         "m-energiearmoede-gemeenten",
-        "m-nplv",
         "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf",
-        "m-vvd-lease"
-      ],
-      "voorzichtig": 33.258431691433344,
-      "verwacht": 43.73214522501037
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
+        "m-nip-rest",
         "m-saldering-einde",
         "m-wws-energielabel",
         "m-warmtenet-overname",
-        "m-de-gmodg",
-        "m-nip-soorten",
+        "m-vvd-lease",
+        "m-epbd-tranches",
         "m-sp-isolatie",
         "m-gl-huurkorting",
-        "m-energiehuis-scf",
-        "m-nip-rest"
+        "m-de-gmodg"
       ],
-      "voorzichtig": 33.259374544314205,
-      "verwacht": 43.72876630963212
+      "voorzichtig": 23.83095477220096,
+      "verwacht": 31.75274369424045
     },
     {
       "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
         "m-nip-lokaal",
+        "m-nip-soorten",
         "m-energiearmoede-gemeenten",
-        "m-nplv",
         "m-groningen-isolatie",
+        "m-nip-rest",
         "m-saldering-einde",
         "m-wws-energielabel",
-        "m-de-gmodg",
+        "m-warmtenet-overname",
+        "m-vvd-lease",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting",
+        "m-de-gmodg"
+      ],
+      "voorzichtig": 23.817089932090312,
+      "verwacht": 31.73887885412978
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
         "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
         "m-warmtenet-staat",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf"
-      ],
-      "voorzichtig": 33.251300502243474,
-      "verwacht": 43.728520971872925
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
-        "m-de-gmodg",
-        "m-nip-soorten",
-        "m-sp-isolatie",
-        "m-gl-huurkorting",
-        "m-energiehuis-scf",
-        "m-ontzorgen-vve"
-      ],
-      "voorzichtig": 33.245878464770406,
-      "verwacht": 43.72309893439986
-    },
-    {
-      "maatregelIds": [
-        "m-nip-lokaal",
-        "m-energiearmoede-gemeenten",
-        "m-nplv",
-        "m-groningen-isolatie",
-        "m-saldering-einde",
-        "m-wws-energielabel",
         "m-warmtenet-overname",
-        "m-de-gmodg",
-        "m-nip-soorten",
+        "m-vvd-lease",
+        "m-epbd-tranches",
         "m-sp-isolatie",
         "m-gl-huurkorting",
-        "m-energiehuis-scf",
-        "m-renovatieversneller"
+        "m-de-gmodg"
       ],
-      "voorzichtig": 33.25129163752627,
-      "verwacht": 43.7206834028442
+      "voorzichtig": 23.793490204242353,
+      "verwacht": 31.715279126281843
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-sah",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-nplv",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-warmtenet-overname",
+        "m-vvd-lease",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting",
+        "m-de-gmodg"
+      ],
+      "voorzichtig": 23.691538781737012,
+      "verwacht": 31.71515396194222
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-warmtenet-overname",
+        "m-vvd-lease",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting",
+        "m-de-gmodg"
+      ],
+      "voorzichtig": 23.76446843892137,
+      "verwacht": 31.686257360960838
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-warmtenet-overname",
+        "m-vvd-lease",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting",
+        "m-de-gmodg"
+      ],
+      "voorzichtig": 23.699433488904397,
+      "verwacht": 31.621222410943886
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svve",
+        "m-svoh",
+        "m-sah",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-nplv",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-warmtenet-overname",
+        "m-vvd-lease",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting",
+        "m-de-gmodg"
+      ],
+      "voorzichtig": 23.546376855744352,
+      "verwacht": 31.569992035949568
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-sah",
+        "m-renovatieversneller",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-nplw",
+        "m-ontzorgen-vve",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-warmtenet-staat",
+        "m-warmtenet-overname",
+        "m-vvd-lease",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting",
+        "m-de-gmodg"
+      ],
+      "voorzichtig": 23.60395173772275,
+      "verwacht": 31.54206582919791
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting"
+      ],
+      "voorzichtig": 25.434406559846906,
+      "verwacht": 31.44412777302044
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting"
+      ],
+      "voorzichtig": 25.42862462652416,
+      "verwacht": 31.43834583969769
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-groningen-isolatie",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting"
+      ],
+      "voorzichtig": 25.42862462652416,
+      "verwacht": 31.43834583969769
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-nip-rest",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting",
+        "m-ibo-loopt"
+      ],
+      "voorzichtig": 25.42862462652416,
+      "verwacht": 31.43834583969769
+    },
+    {
+      "maatregelIds": [
+        "m-isde",
+        "m-svoh",
+        "m-energiehuis-scf",
+        "m-nip-lokaal",
+        "m-nip-soorten",
+        "m-energiearmoede-gemeenten",
+        "m-groningen-isolatie",
+        "m-nip-rest",
+        "m-wws-energielabel",
+        "m-epbd-tranches",
+        "m-sp-isolatie",
+        "m-gl-huurkorting"
+      ],
+      "voorzichtig": 25.42862462652416,
+      "verwacht": 31.43834583969769
     }
   ],
   "uitgesloten": [
@@ -502,20 +578,16 @@
         "m-ontzorgen-vve",
         "m-nip-rest",
         "m-saldering-einde",
-        "m-label-efg",
         "m-hybride-norm",
         "m-wws-energielabel",
         "m-warmtenet-staat",
         "m-warmtenet-overname",
-        "m-epbd-tranches",
         "m-cu-huur-d",
         "m-cu-koop-label",
-        "m-gl-label-c",
-        "m-volt-renovatie",
         "m-cu-weii",
-        "m-d66-label-2028"
+        "m-epbd-tranches"
       ],
-      "reden": "conflict: m-label-efg en m-cu-huur-d"
+      "reden": "kwetsbare groep particuliere-verhuurders gaat er sterk op achteruit"
     },
     {
       "maatregelIds": [
@@ -526,7 +598,6 @@
         "m-sah-warmteprojecten",
         "m-renovatieversneller",
         "m-energiehuis-scf",
-        "m-warmtefonds",
         "m-nip-lokaal",
         "m-nip-soorten",
         "m-energiearmoede-gemeenten",
@@ -541,11 +612,11 @@
         "m-wws-energielabel",
         "m-warmtenet-staat",
         "m-warmtenet-overname",
-        "m-epbd-tranches",
         "m-sp-isolatie",
         "m-sp-huur-automatisch",
         "m-denk-investeren",
-        "m-pvdd-lening-0"
+        "m-pvdd-lening-0",
+        "m-epbd-tranches"
       ],
       "reden": "kwetsbare groep particuliere-verhuurders gaat er sterk op achteruit"
     },
@@ -573,11 +644,11 @@
         "m-wws-energielabel",
         "m-warmtenet-staat",
         "m-warmtenet-overname",
-        "m-epbd-tranches",
         "m-pvdd-2030",
         "m-d66-dak-zon",
         "m-rli-norm-prijs",
-        "m-gl-wijkaanpak"
+        "m-gl-wijkaanpak",
+        "m-epbd-tranches"
       ],
       "reden": "kwetsbare groep particuliere-verhuurders gaat er sterk op achteruit"
     },
@@ -589,9 +660,7 @@
         "m-groningen-isolatie",
         "m-saldering-einde",
         "m-wws-energielabel",
-        "m-warmtenet-overname",
-        "m-epbd-tranches",
-        "m-de-gmodg"
+        "m-epbd-tranches"
       ],
       "reden": "laagste inkomensgroep gaat er sterk op achteruit"
     },
@@ -619,17 +688,36 @@
         "m-wws-energielabel",
         "m-warmtenet-staat",
         "m-warmtenet-overname",
-        "m-epbd-tranches",
         "m-gl-huurkorting",
         "m-gl-waterzijdig",
-        "m-pvdd-huur-na-isolatie"
+        "m-pvdd-huur-na-isolatie",
+        "m-epbd-tranches"
       ],
       "reden": "kwetsbare groep particuliere-verhuurders gaat er sterk op achteruit"
     },
     {
       "maatregelIds": [
         "m-ibo-koop-standaard",
-        "m-ibo-huur-pad"
+        "m-ibo-huur-pad",
+        "m-epbd-tranches"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-nip-lokaal",
+        "m-energiearmoede-gemeenten",
+        "m-nplv",
+        "m-groningen-isolatie",
+        "m-saldering-einde",
+        "m-wws-energielabel",
+        "m-hybride-norm",
+        "m-label-efg",
+        "m-nip-soorten",
+        "m-nplw",
+        "m-warmtenet-overname",
+        "m-warmtenet-staat",
+        "m-epbd-tranches"
       ],
       "reden": "laagste inkomensgroep gaat er sterk op achteruit"
     },
@@ -639,7 +727,6 @@
         "m-ibo-huur-pad",
         "m-energiearmoede-gemeenten",
         "m-energiehuis-scf",
-        "m-epbd-tranches",
         "m-groningen-isolatie",
         "m-hybride-norm",
         "m-isde",
@@ -658,7 +745,8 @@
         "m-warmtefonds",
         "m-warmtenet-overname",
         "m-warmtenet-staat",
-        "m-wws-energielabel"
+        "m-wws-energielabel",
+        "m-epbd-tranches"
       ],
       "reden": "kwetsbare groep particuliere-verhuurders gaat er sterk op achteruit"
     }
@@ -669,18 +757,20 @@
     "m-pvv-klimaatfonds"
   ],
   "waarschuwingen": [
-    "Hoofddoel buiten het subthema, stand vast op huidig beleid: m-bbb-fonds, m-ja21-fonds, m-pvv-klimaatfonds."
+    "Verplicht door hoger recht, stand vast op huidig beleid: m-epbd-tranches.",
+    "Hoofddoel buiten het subthema, stand vast op huidig beleid: m-bbb-fonds, m-ja21-fonds, m-pvv-klimaatfonds.",
+    "Subdoel uitstoot-huishoudens komt in het voorstel onbegrensd op 129: controleer samenloop van effecten."
   ],
   "uitsplitsing": {
-    "totaal": 43.75212069972086,
-    "meetcijfers": 19.020491202418285,
-    "kosten": 0.45107337642826906,
-    "bijeffecten": 24.28055612087431
+    "totaal": 31.44412777302044,
+    "meetcijfers": 17.581223371461533,
+    "kosten": 1.8241047486182964,
+    "bijeffecten": 12.038799652940611
   },
-  "berekend": "2026-11-10T11:50:35.314Z",
+  "berekend": "2026-11-10T20:25:39.404Z",
   "kaderVersie": 6,
-  "methodiek": "1.13",
-  "dossierMethodiek": "1.12",
+  "methodiek": "1.14",
+  "dossierMethodiek": "1.14",
   "mengvorm": false,
   "concept": true
 }

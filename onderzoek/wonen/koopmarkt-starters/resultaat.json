@@ -5,62 +5,57 @@
   "seed": 20261030,
   "nu": 0.29029582526957126,
   "huidigBeleid": {
-    "p10": 0.24770448956368585,
-    "p50": 2.1622981408180713,
-    "p90": 5.34070083691095
+    "p10": 0.14087906818728535,
+    "p50": 2.150461418358937,
+    "p90": 5.078022758701083
   },
   "aiVoorstel": {
-    "p10": 6.7162684510844475,
-    "p50": 17.893716980321017,
-    "p90": 30.289454151912228
+    "p10": 1.3039109571487526,
+    "p50": 4.980314244523116,
+    "p90": 11.96253096769457
   },
   "verschil": {
-    "p10": 36.86098046559097,
-    "p50": 42.165026055807964,
-    "p90": 47.79329335477077
+    "p10": 17.600288022240335,
+    "p50": 21.317371375341907,
+    "p90": 26.4051801346074
   },
   "verschilAantoonbaar": true,
   "beleidsscore": {
-    "p10": 0,
-    "p50": 0,
-    "p90": 0
+    "p10": 16.93533138266827,
+    "p50": 31.005049070211875,
+    "p90": 44.97007874023981
   },
   "achterstand": {
-    "p10": 105.19859912970514,
-    "p50": 127.08855592648479,
-    "p90": 148.81413483575386
+    "p10": 55.02992125976019,
+    "p50": 68.99495092978813,
+    "p90": 83.06466861733173
   },
   "maat": "som",
   "onderdelen": 3,
   "duiding": "veel",
   "voorstel": {
     "maatregelIds": [
-      "m-kooprecht-vvd",
+      "m-ovb-terugkoop",
       "m-nfbk",
       "m-leennormen",
       "m-erfpacht-aftrek",
       "m-restschuld-renteaftrek",
       "m-nhg",
       "m-opkoop-leefbaarheid",
-      "m-ovb-naar-7",
-      "m-ovb-terugkoop",
-      "m-ozb-verdubbelen",
-      "m-hra-4-volt",
       "m-ewf-grens-d66",
       "m-studieschuld-niet",
-      "m-studieschuld-maatwerk-gl",
-      "m-startersfonds-gl",
-      "m-studieschuld-garantie-volt"
+      "m-ozb-verdubbelen",
+      "m-kooprecht-vvd",
+      "m-ltv-90",
+      "m-startersfonds-gl"
     ],
     "toegevoegd": [
-      "m-kooprecht-vvd",
-      "m-ozb-verdubbelen",
-      "m-hra-4-volt",
       "m-ewf-grens-d66",
       "m-studieschuld-niet",
-      "m-studieschuld-maatwerk-gl",
-      "m-startersfonds-gl",
-      "m-studieschuld-garantie-volt"
+      "m-ozb-verdubbelen",
+      "m-kooprecht-vvd",
+      "m-ltv-90",
+      "m-startersfonds-gl"
     ],
     "geschrapt": [
       "m-doorstroomhypotheek",
@@ -70,24 +65,29 @@
       "m-hra-huidig",
       "m-opkoop-lokaal",
       "m-ovb-2",
+      "m-ovb-naar-7",
       "m-startersvrijstelling"
     ],
     "afgebouwd": [
       {
         "id": "m-hillen-rest",
         "jaren": 10
+      },
+      {
+        "id": "m-hra-huidig",
+        "jaren": 10
       }
     ]
   },
   "kostenPerHuishouden": {
-    "p10": 0.6057366132879074,
-    "p50": 1.0985636743496658,
-    "p90": 1.8832724721196021
+    "p10": -0.6521215587422738,
+    "p50": -0.21480615878278314,
+    "p90": 0.31756132836404155
   },
   "breedte": {
-    "positief": 0.3436504448378644,
+    "positief": 0.20745204437488568,
     "negatief": 0.6320702591581693,
-    "neutraal": 0.02427929600396635,
+    "neutraal": 0.16047769646694504,
     "perGroep": [
       {
         "groep": "eigenaar-bewoner",
@@ -95,7 +95,7 @@
       },
       {
         "groep": "huur-met-huurtoeslag",
-        "netto": 1
+        "netto": 0
       },
       {
         "groep": "huur-zonder-huurtoeslag",
@@ -120,14 +120,14 @@
       "id": "overbelasting-jong-laag",
       "nu": 0,
       "huidigBeleid": {
-        "p10": 0.4954089791273717,
-        "p50": 4.3245962816361425,
-        "p90": 10.6814016738219
+        "p10": 0.2817581363745707,
+        "p50": 4.300922836717874,
+        "p90": 10.156045517402166
       },
       "aiVoorstel": {
-        "p10": 1.9041219713387287,
-        "p50": 7.729863295833409,
-        "p90": 15.341688241897899
+        "p10": 1.3892026766712107,
+        "p50": 6.454156183895275,
+        "p90": 12.750117831439384
       }
     },
     {
@@ -139,9 +139,9 @@
         "p90": 0
       },
       "aiVoorstel": {
-        "p10": 5.585375786409778,
-        "p50": 26.97830861841049,
-        "p90": 51.71275945560034
+        "p10": 0,
+        "p50": 0.1610861829162728,
+        "p90": 16.73361912832876
       }
     }
   ],
@@ -150,430 +150,365 @@
     {
       "variant": "schaal P25-P75",
       "voorstel": [
-        "m-kooprecht-vvd",
+        "m-ovb-terugkoop",
         "m-nfbk",
         "m-erfpacht-aftrek",
         "m-restschuld-renteaftrek",
         "m-nhg",
-        "m-doorstroomhypotheek",
         "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
         "m-ewf-grens-d66",
-        "m-studieschuld-maatwerk-gl",
         "m-studieschuld-niet",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "overlap": 0.8823529411764706,
-      "beter": true
-    },
-    {
-      "variant": "zonder subdoel overbelasting-jong-laag",
-      "voorstel": [
+        "m-ozb-verdubbelen",
+        "m-ltv-90",
         "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
+        "m-startersfonds-gl"
       ],
       "overlap": 0.9375,
       "beter": true
     },
     {
-      "variant": "zonder subdoel prijs-inkomen",
+      "variant": "zonder subdoel overbelasting-jong-laag",
       "voorstel": [
-        "m-kooprecht-vvd",
+        "m-ovb-terugkoop",
         "m-nfbk",
         "m-leennormen",
         "m-erfpacht-aftrek",
         "m-restschuld-renteaftrek",
         "m-nhg",
-        "m-hillen-rest",
         "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-studieschuld-maatwerk-gl",
-        "m-studieschuld-niet",
         "m-ewf-grens-d66",
-        "m-startersfonds-gl",
-        "m-hra-12-gl",
-        "m-studieschuld-garantie-volt"
+        "m-studieschuld-niet",
+        "m-kooprecht-vvd",
+        "m-ozb-verdubbelen",
+        "m-ltv-90",
+        "m-startersfonds-gl"
       ],
-      "overlap": 0.8235294117647058,
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel prijs-inkomen",
+      "voorstel": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-kooprecht-vvd",
+        "m-ozb-verdubbelen",
+        "m-startersfonds-gl"
+      ],
+      "overlap": 0.9333333333333333,
       "beter": true
     }
   ],
   "controle": {
-    "voorzichtig": 110.77192867139601,
-    "verwacht": 125.30138339209833
+    "voorzichtig": 60.22132073846913,
+    "verwacht": 69.04747499223132
   },
   "bewijs": {
-    "aandeelGekwantificeerd": 0.010416666666666666,
+    "aandeelGekwantificeerd": 0.011111111111111112,
     "label": "zwak"
   },
-  "aantalPakkettenBekeken": 396,
+  "aantalPakkettenBekeken": 412,
   "kandidaten": [
     {
       "maatregelIds": [
-        "m-kooprecht-vvd",
+        "m-ovb-terugkoop",
         "m-nfbk",
         "m-leennormen",
         "m-erfpacht-aftrek",
         "m-restschuld-renteaftrek",
         "m-nhg",
-        "m-ewf-huidig",
         "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
         "m-ewf-grens-d66",
         "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "voorzichtig": 111.27141176242574,
-      "verwacht": 127.08855592648479
-    },
-    {
-      "maatregelIds": [
+        "m-ozb-verdubbelen",
         "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "voorzichtig": 111.20196760454242,
-      "verwacht": 126.95418389052037
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "voorzichtig": 111.20196760454242,
-      "verwacht": 126.95418389052037
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "voorzichtig": 111.20196760454242,
-      "verwacht": 126.95418389052037
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "voorzichtig": 111.20196760454242,
-      "verwacht": 126.95418389052037
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "voorzichtig": 111.20196760454242,
-      "verwacht": 126.95418389052037
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
-      ],
-      "voorzichtig": 111.20196760454242,
-      "verwacht": 126.95418389052037
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
+        "m-ltv-90",
         "m-startersfonds-gl"
       ],
-      "voorzichtig": 111.10061803954456,
-      "verwacht": 126.90485033916079
+      "voorzichtig": 59.544004410405115,
+      "verwacht": 68.99495092978813
     },
     {
       "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
         "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.544004410405115,
+      "verwacht": 68.99495092978813
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
         "m-nfbk",
         "m-leennormen",
         "m-erfpacht-aftrek",
         "m-restschuld-renteaftrek",
         "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
         "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
         "m-ewf-grens-d66",
         "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl"
-      ],
-      "voorzichtig": 111.03020554293771,
-      "verwacht": 126.76161066922528
-    },
-    {
-      "maatregelIds": [
+        "m-ozb-verdubbelen",
         "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl"
-      ],
-      "voorzichtig": 111.03020554293771,
-      "verwacht": 126.76161066922528
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl"
-      ],
-      "voorzichtig": 111.03020554293771,
-      "verwacht": 126.76161066922528
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl"
-      ],
-      "voorzichtig": 111.03020554293771,
-      "verwacht": 126.76161066922528
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl"
-      ],
-      "voorzichtig": 111.03020554293771,
-      "verwacht": 126.76161066922528
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-leennormen",
-        "m-erfpacht-aftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
-        "m-startersfonds-gl"
-      ],
-      "voorzichtig": 111.03020554293771,
-      "verwacht": 126.76161066922528
-    },
-    {
-      "maatregelIds": [
-        "m-kooprecht-vvd",
-        "m-nfbk",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-doorstroomhypotheek",
-        "m-ewf-huidig",
-        "m-opkoop-leefbaarheid",
-        "m-ovb-naar-7",
-        "m-ovb-terugkoop",
-        "m-ozb-verdubbelen",
-        "m-hra-4-volt",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet",
-        "m-studieschuld-maatwerk-gl",
+        "m-ltv-90",
         "m-startersfonds-gl",
-        "m-studieschuld-garantie-volt"
+        "m-ewf-huidig"
       ],
-      "voorzichtig": 111.26030701903234,
-      "verwacht": 126.02467679602154
+      "voorzichtig": 59.544004410405115,
+      "verwacht": 68.99495092978813
+    },
+    {
+      "maatregelIds": [
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.544004410405115,
+      "verwacht": 68.99495092978813
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.544004410405115,
+      "verwacht": 68.99495092978813
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.51438020947455,
+      "verwacht": 68.96910616340031
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.51438020947455,
+      "verwacht": 68.96910616340031
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl",
+        "m-ewf-huidig"
+      ],
+      "voorzichtig": 59.51438020947455,
+      "verwacht": 68.96910616340031
+    },
+    {
+      "maatregelIds": [
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.51438020947455,
+      "verwacht": 68.96910616340031
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.51438020947455,
+      "verwacht": 68.96910616340031
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 58.566153767997534,
+      "verwacht": 68.85983282114782
+    },
+    {
+      "maatregelIds": [
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 58.523577495735765,
+      "verwacht": 68.7462754034514
+    },
+    {
+      "maatregelIds": [
+        "m-hillen-rest",
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.07047397832711,
+      "verwacht": 68.66937286742424
+    },
+    {
+      "maatregelIds": [
+        "m-hillen-rest",
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-erfpacht-aftrek",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.03311621230896,
+      "verwacht": 68.62520438031638
+    },
+    {
+      "maatregelIds": [
+        "m-hillen-rest",
+        "m-ovb-terugkoop",
+        "m-nfbk",
+        "m-leennormen",
+        "m-restschuld-renteaftrek",
+        "m-nhg",
+        "m-opkoop-leefbaarheid",
+        "m-doorstroomhypotheek",
+        "m-ewf-grens-d66",
+        "m-studieschuld-niet",
+        "m-ozb-verdubbelen",
+        "m-kooprecht-vvd",
+        "m-ltv-90",
+        "m-startersfonds-gl"
+      ],
+      "voorzichtig": 59.03311621230896,
+      "verwacht": 68.62520438031638
     }
   ],
   "uitgesloten": [
     {
       "maatregelIds": [
-        "m-hra-huidig",
         "m-ewf-huidig",
         "m-hillen-rest",
         "m-startersvrijstelling",
@@ -587,64 +522,16 @@
         "m-erfpacht-aftrek",
         "m-restschuld-renteaftrek",
         "m-nhg",
-        "m-opkoop-leefbaarheid",
         "m-doorstroomhypotheek",
         "m-hra-12-gl",
         "m-startersfonds-gl",
         "m-opkoop-landelijk-gl",
         "m-studieschuld-maatwerk-gl"
       ],
-      "reden": "conflict: m-hra-huidig en m-hra-12-gl"
+      "reden": "kwetsbare groep particuliere-verhuurders gaat er sterk op achteruit"
     },
     {
       "maatregelIds": [
-        "m-hra-huidig",
-        "m-ewf-huidig",
-        "m-hillen-rest",
-        "m-startersvrijstelling",
-        "m-ovb-2",
-        "m-ovb-terugkoop",
-        "m-ovb-naar-7",
-        "m-nfbk",
-        "m-leennormen",
-        "m-opkoop-lokaal",
-        "m-financieringskosten-aftrek",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-opkoop-leefbaarheid",
-        "m-doorstroomhypotheek",
-        "m-hra-12-d66",
-        "m-ewf-grens-d66",
-        "m-studieschuld-niet"
-      ],
-      "reden": "conflict: m-hra-huidig en m-hra-12-d66"
-    },
-    {
-      "maatregelIds": [
-        "m-hra-huidig",
-        "m-ewf-huidig",
-        "m-hillen-rest",
-        "m-startersvrijstelling",
-        "m-ovb-2",
-        "m-ovb-terugkoop",
-        "m-ovb-naar-7",
-        "m-nfbk",
-        "m-leennormen",
-        "m-opkoop-lokaal",
-        "m-financieringskosten-aftrek",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-opkoop-leefbaarheid",
-        "m-doorstroomhypotheek",
-        "m-hra-30-cda"
-      ],
-      "reden": "conflict: m-hra-huidig en m-hra-30-cda"
-    },
-    {
-      "maatregelIds": [
-        "m-hra-huidig",
         "m-ewf-huidig",
         "m-hillen-rest",
         "m-startersvrijstelling",
@@ -661,69 +548,23 @@
         "m-opkoop-leefbaarheid",
         "m-doorstroomhypotheek",
         "m-hra-4-volt",
-        "m-ovb-vrijstelling-weg-volt",
         "m-box3-volt"
       ],
-      "reden": "conflict: m-hra-huidig en m-hra-4-volt"
-    },
-    {
-      "maatregelIds": [
-        "m-hra-huidig",
-        "m-ewf-huidig",
-        "m-hillen-rest",
-        "m-startersvrijstelling",
-        "m-ovb-2",
-        "m-ovb-terugkoop",
-        "m-ovb-naar-7",
-        "m-nfbk",
-        "m-leennormen",
-        "m-opkoop-lokaal",
-        "m-financieringskosten-aftrek",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-opkoop-leefbaarheid",
-        "m-doorstroomhypotheek",
-        "m-ovb-af-ja21",
-        "m-ewf-ja21"
-      ],
-      "reden": "conflict: m-ewf-huidig en m-ewf-ja21"
-    },
-    {
-      "maatregelIds": [
-        "m-hra-huidig",
-        "m-ewf-huidig",
-        "m-hillen-rest",
-        "m-startersvrijstelling",
-        "m-ovb-2",
-        "m-ovb-terugkoop",
-        "m-ovb-naar-7",
-        "m-nfbk",
-        "m-leennormen",
-        "m-opkoop-lokaal",
-        "m-financieringskosten-aftrek",
-        "m-erfpacht-aftrek",
-        "m-restschuld-renteaftrek",
-        "m-nhg",
-        "m-opkoop-leefbaarheid",
-        "m-doorstroomhypotheek",
-        "m-hra-600-sp"
-      ],
-      "reden": "conflict: m-hra-huidig en m-hra-600-sp"
+      "reden": "conflict: m-ewf-huidig en m-box3-volt"
     }
   ],
   "buitenBeoordeling": [],
   "waarschuwingen": [],
   "uitsplitsing": {
-    "totaal": 127.08855592648479,
-    "meetcijfers": 84.33005211161593,
-    "kosten": -0.14109170374966595,
-    "bijeffecten": 42.899595518618526
+    "totaal": 68.99495092978813,
+    "meetcijfers": 42.63474275068381,
+    "kosten": 0.013140014918064935,
+    "bijeffecten": 26.347068164186254
   },
-  "berekend": "2026-11-10T11:49:15.357Z",
+  "berekend": "2026-11-10T20:17:47.877Z",
   "kaderVersie": 6,
-  "methodiek": "1.13",
-  "dossierMethodiek": "1.12",
+  "methodiek": "1.14",
+  "dossierMethodiek": "1.14",
   "mengvorm": false,
   "concept": true
 }

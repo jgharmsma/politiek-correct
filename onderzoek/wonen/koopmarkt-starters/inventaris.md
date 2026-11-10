@@ -380,3 +380,4 @@ Geen effect, overlapfactor, neveneffect of check is in deze ronde gewijzigd. Gee
 - m-opkoop-leefbaarheid wijzigt de gemeentelijke opkoopbescherming en bestaat niet zonder m-opkoop-lokaal: `dekking.vereist` m-opkoop-lokaal, zodat het model ze in hetzelfde pakket houdt.
 - Overlap 0,75 tussen fiscale prijsmaatregelen (ewf, hra, ozb, hillen, financieringskosten, box 3) blijft overlap, geen conflict: verschillende instrumenten die naast elkaar kunnen bestaan (toets-5 vraag 2). Varianten van dezelfde knop zijn al conflict via vervangt.
 - Pakketten met een variant naast de maatregel die hij vervangt: het model neemt de variant (6.1); niet aangepast.
+- Groepseffect van de forfaitvariant (publiek.toets-4): m-ewf-grens-d66 vervangt m-ewf-huidig. In een pakket telt het model het schrappen van het huidige forfait (winst voor eigenaren) en de variant als geheel (verlies); het saldo is het verschil. Dat is de bedoelde werking van vervangt (6.1), geen dubbeltelling.

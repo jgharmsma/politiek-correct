@@ -680,3 +680,47 @@ test("v1.13: een groot effect op één subdoel is ongeveer 10 punten achterstand
   assert.ok(Math.abs(r.achterstand.p50 - 10) < 1.5, `achterstand ${r.achterstand.p50}`);
   assert.notEqual(r.duiding, "geen");
 });
+
+test("v1.14: een maatregel die hoger recht verplicht, blijft staan, ook als hij hier alleen kost", () => {
+  const eu = { id: "eu", onderdeelHuidigBeleid: true, kosten: { waarde: 500 } };
+  const scoring = [maatregel("a", 0), maatregel("eu", 0)];
+  const a = { id: "a", onderdeelHuidigBeleid: true, kosten: gratis };
+  assert.ok(berekenSubthema(kader, dossier([a, eu], scoring), opties).voorstel.geschrapt.includes("eu"));
+  const met = berekenSubthema(kader, dossier([a, { ...eu, verplichtDoor: { reden: "omzetting EU-richtlijn" } }], scoring), opties);
+  assert.ok(!met.voorstel.geschrapt.includes("eu"));
+  assert.ok(met.waarschuwingen.some((w) => w.includes("hoger recht")));
+});
+
+test("v1.14: een besparing die afhangt van een geschrapte maatregel telt niet mee (H11.60)", () => {
+  const scoring = [maatregel("a", 0), maatregel("opvang", 0), maatregel("hf", 0)];
+  const ms = (afh: boolean): DossierMaatregel[] => [
+    { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "opvang", onderdeelHuidigBeleid: true, kosten: { waarde: 400 } },
+    {
+      id: "hf",
+      onderdeelHuidigBeleid: false,
+      kosten: { waarde: -50 },
+      ...(afh ? { kostenAfhankelijkVan: { id: "opvang", mlnPerJaar: -60, reden: "minder opvanggebruik" } } : {}),
+    },
+  ];
+  const zonder = berekenSubthema(kader, dossier(ms(false), scoring), opties);
+  assert.ok(zonder.voorstel.geschrapt.includes("opvang") && zonder.voorstel.toegevoegd.includes("hf"));
+  const met = berekenSubthema(kader, dossier(ms(true), scoring), opties);
+  assert.ok(met.voorstel.geschrapt.includes("opvang"));
+  assert.ok(!met.voorstel.toegevoegd.includes("hf"), "zonder opvang kost hf netto 10 en levert niets op");
+});
+
+test("v1.14: een pakket met een variant naast de vervangen huidige maatregel rekent met de variant", () => {
+  const ms: DossierMaatregel[] = [
+    { id: "aftrek", onderdeelHuidigBeleid: true, kosten: gratis },
+    { id: "aftrek-laag", onderdeelHuidigBeleid: false, kosten: gratis, vervangt: "aftrek" },
+  ];
+  const scoring = [
+    maatregel("aftrek", 0),
+    maatregel("aftrek-laag", 0, { conflicteertMet: ["aftrek"], effecten: [{ subdoel: "aanbod", soort: "indicatief", klasse: "groot", richting: "positief" }] }),
+  ];
+  const d = { ...dossier(ms, scoring), pakketten: [{ id: "p", maatregelIds: ["aftrek", "aftrek-laag"] }] };
+  const r = berekenSubthema(kader, d, opties);
+  assert.ok(r.kandidaten.some((k) => k.maatregelIds.length === 1 && k.maatregelIds[0] === "aftrek-laag"));
+  assert.deepEqual(r.voorstel.toegevoegd, ["aftrek-laag"]);
+});

@@ -381,8 +381,17 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     });
   }
 
-  const totaalKosten = (i: number, set: string[]) =>
-    gewogen(set).reduce((a, [id, w]) => a + kost[i][idx.get(id)!] * gemiddeldGewicht(w), 0);
+  // H11.60 (v1.14): een kostendeel dat afhangt van een andere maatregel telt naar rato van diens aanwezigheid.
+  const afhankelijk = new Map(dossier.maatregelen.filter((m) => m.kostenAfhankelijkVan).map((m) => [m.id, m.kostenAfhankelijkVan!]));
+  const totaalKosten = (i: number, set: string[]) => {
+    const g = gewogen(set);
+    const aanwezig = new Map(g.map(([id, w]) => [id, gemiddeldGewicht(w)]));
+    return g.reduce((a, [id, w]) => {
+      const af = afhankelijk.get(id);
+      const terug = af ? -af.mlnPerJaar * (1 - (aanwezig.get(af.id) ?? 0)) : 0;
+      return a + (kost[i][idx.get(id)!] + terug) * gemiddeldGewicht(w);
+    }, 0);
+  };
   const kostenPerHh = (i: number, set: string[]) =>
     ((totaalKosten(i, set) - totaalKosten(i, huidigLijst)) * 1e6) / kader.huishoudens.aantal;
 
@@ -448,9 +457,10 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     // telt daarom ook als aanvulling: huidig beleid plus het pakket, zonder de huidige maatregelen die ermee conflicteren.
     const aanvulling = (pakket: string[]) => [
       ...pakket,
-      ...huidigLijst.filter((h) => !pakket.includes(h) && !pakket.some((p) => conflicten.has(sleutel(h, p)))),
+      ...huidigLijst.filter((h) => !pakket.includes(h) && !pakket.some((p) => conflicten.has(sleutel(h, p)) || vervangt.get(p)?.includes(h))),
     ];
-    const pakketten = dossier.pakketten.map((p) => p.maatregelIds);
+    // Een pakket dat een variant noemt naast de huidige maatregel die hij vervangt, bedoelt de variant (H11.52e, v1.14).
+    const pakketten = dossier.pakketten.map((p) => p.maatregelIds.filter((id) => !p.maatregelIds.some((v) => vervangt.get(v)?.includes(id))));
     const alle = [huidigLijst, ...pakketten, ...pakketten.map(aanvulling)];
     kandidaten = [...new Map(alle.map((k) => [[...k].sort().join("|"), k])).values()];
   }
@@ -458,8 +468,10 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   // H11.54 (v1.11): net zo voor maatregelen waarvan het hoofddoel buiten het subthema ligt.
   const kostenOnbekend = new Set(dossier.maatregelen.filter((m) => m.kostenStatus === "onbekend").map((m) => m.id));
   const buitenBeoordeling = dossier.maatregelen.filter((m) => m.doelBuitenSubthema).map((m) => m.id);
+  // 6.2 regel 2 (v1.14): wat hoger recht verplicht, schrapt of wijzigt het voorstel niet.
+  const verplicht = dossier.maatregelen.filter((m) => m.verplichtDoor && m.onderdeelHuidigBeleid).map((m) => m.id);
   // Een variant van een bevroren maatregel (H11.52e) is ook bevroren; anders zou de variant hem alsnog wijzigen.
-  const bevroren = new Set([...kostenOnbekend, ...buitenBeoordeling]);
+  const bevroren = new Set([...kostenOnbekend, ...buitenBeoordeling, ...verplicht]);
   for (const [v, hs] of vervangt) if (hs.some((h) => bevroren.has(h))) bevroren.add(v);
   if (bevroren.size) {
     const vast = (set: string[]) => [
@@ -470,6 +482,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     kandidaten = [...uniek.values()];
   }
   if (kostenOnbekend.size) waarschuwingen.push(`Kosten onbekend, stand vast op huidig beleid: ${[...kostenOnbekend].join(", ")}.`);
+  if (verplicht.length) waarschuwingen.push(`Verplicht door hoger recht, stand vast op huidig beleid: ${verplicht.join(", ")}.`);
   if (buitenBeoordeling.length)
     waarschuwingen.push(`Hoofddoel buiten het subthema, stand vast op huidig beleid: ${buitenBeoordeling.join(", ")}.`);
   const uitgesloten: { maatregelIds: string[]; reden: string }[] = [];
@@ -556,6 +569,12 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const verschil = verdeling(
     Array.from({ length: N }, (_, i) => gemiddeld(subdoelScores(i, beste, false)) - ongebondenHuidig[i])
   );
+
+  // Voorcheck (v1.14): een subdoel ver voorbij het beste tiende van Europa wijst meestal op opgestapelde effecten.
+  subdoelen.forEach((sd, s) => {
+    const m = mediaan(Array.from({ length: N }, (_, i) => subdoelScores(i, beste, false)[s]));
+    if (m > 110) waarschuwingen.push(`Subdoel ${sd.id} komt in het voorstel onbegrensd op ${Math.round(m)}: controleer samenloop van effecten.`);
+  });
 
   const nuScores = subdoelen.map((sd) => (sd.huidig ? schaalScore(sd.huidig.waarde, sd, variant) : null));
   const nu = nuScores.every((x) => x !== null) ? gemiddeld(nuScores as number[]) : null;
@@ -676,7 +695,7 @@ export function uitsplitsing(
   const zonderNeven: Dossier = structuredClone(dossier);
   for (const r of zonderNeven.scoringen) for (const m of r.maatregelen) { m.neveneffecten = []; m.checks = {}; }
   const zonderKosten: Dossier = structuredClone(zonderNeven);
-  for (const m of zonderKosten.maatregelen) m.kosten = { waarde: 0 };
+  for (const m of zonderKosten.maatregelen) { m.kosten = { waarde: 0 }; delete m.kostenAfhankelijkVan; }
   const totaal = ach(dossier);
   const a = ach(zonderNeven);
   const b = ach(zonderKosten);

@@ -126,6 +126,11 @@ export interface DossierMaatregel {
   doelBuitenSubthema?: { reden: string; thema?: string; bron?: BronRef };
   // Regeling waarop mensen langlopende verplichtingen baseren: bij schrappen afbouw vanaf 2027 (v1.11, H11.55).
   afbouw?: { reden: string; jaren?: number; bron?: BronRef };
+  // Verplicht door hoger recht (EU-recht, verdrag, Grondwet): blijft in de stand van het huidige beleid (6.2 regel 2, v1.14).
+  verplichtDoor?: { reden: string; bron?: BronRef };
+  // Deel van de kosten (meestal een besparing, negatief) dat alleen bestaat zolang maatregel `id` in het pakket zit,
+  // bijvoorbeeld minder opvanggebruik terwijl de opvang zelf geschrapt kan worden (v1.14, H11.60).
+  kostenAfhankelijkVan?: { id: string; mlnPerJaar: number; reden: string };
 }
 
 export interface Dossier {

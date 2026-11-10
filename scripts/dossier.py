@@ -64,6 +64,8 @@ for mid in ids:
         **({"conflicteertMet": vast} if (vast := [c for c in m.get("conflicteertMet") or [] if c in ids and c != mid]) else {}),
         **({"doelBuitenSubthema": m["doelBuitenSubthema"]} if m.get("doelBuitenSubthema") else {}),
         **({"afbouw": m["afbouw"]} if m.get("afbouw") else {}),
+        **({"verplichtDoor": m["verplichtDoor"]} if m.get("verplichtDoor") else {}),
+        **({"kostenAfhankelijkVan": m["kostenAfhankelijkVan"]} if m.get("kostenAfhankelijkVan") else {}),
         "instrument": {v: s.get(v) for v in ("instrument", "doelgroep", "omvang", "looptijd")},
         "herkomst": m.get("herkomst", []),
     })

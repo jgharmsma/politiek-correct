@@ -24,11 +24,15 @@ export async function generateMetadata({ params }: { params: Promise<{ subthema:
 }
 
 /** Verschil per doel in de eigen eenheid (v1.13): richting uit de waarde, beter of slechter uit de score. */
-function verschilTekst(score: number, waarde: number, eenheid: string): string {
+function verschilTekst(score: number, waarde: number, eenheid: string, voorbij = false): string {
   if (Math.abs(score) < 0.5) return "Door het voorstel: vrijwel geen verschil.";
   const maat = eenheid.startsWith("%") ? "procentpunt" : eenheid;
-  return `Door het voorstel: ${fmt(Math.abs(waarde), Math.abs(waarde) < 10 ? 1 : 0)} ${maat} ${waarde < 0 ? "lager" : "hoger"}, ${score > 0 ? "beter" : "slechter"}.`;
+  return `Door het voorstel: ${voorbij ? "minstens " : ""}${fmt(Math.abs(waarde), Math.abs(waarde) < 10 ? 1 : 0)} ${maat} ${waarde < 0 ? "lager" : "hoger"}, ${score > 0 ? "beter" : "slechter"}.`;
 }
+
+/** Score 0 of 100 is de rand van de schaal; de waarde daarachter is afgekapt op de schaalgrens (H11.15). */
+const opRand = (score: number) => Math.round(score) <= 0 || Math.round(score) >= 100;
+const metWaarde = (score: number, tekst: string) => (opRand(score) ? ` (schaal stopt bij ${tekst}, de uitkomst ligt daar voorbij)` : ` (${tekst})`);
 
 const PLANBUREAU: Record<string, string> = { ja: "zelfde richting", nee: "andere conclusie", gemengd: "gemengd", onbekend: "geen oordeel gevonden" };
 const teken = (n: number) => (n > 0 ? "vooruit" : n < 0 ? "achteruit" : "geen verschil");
@@ -71,11 +75,17 @@ function WijzigingKaart({ w, s }: { w: Wijziging; s: SubthemaPublicatie }) {
       <dl className="mt-auto grid grid-cols-2 gap-2 text-sm" style={{ color: "var(--muted)" }}>
         <div>
           <dt className="font-semibold" style={{ color: "var(--foreground)" }}>
-            {w.actie === "schrappen" && kosten !== 0 ? "Besparing door schrappen" : "Kosten voor de samenleving"}
+            {w.actie !== "schrappen" || kosten === 0
+              ? "Kosten voor de samenleving"
+              : kosten > 0
+                ? "Besparing door schrappen"
+                : "Extra kosten door schrappen"}
           </dt>
           <dd>
-            {kosten === 0 ? "geen" : `ongeveer ${fmt(Math.abs(kosten))} miljoen euro per jaar${kosten < 0 ? " minder" : ""}`}
-            {w.kostenStatus === "geschat" ? " (geschat)" : ""}
+            {kosten === 0
+              ? "geen"
+              : `${Math.abs(kosten) < 0.5 ? "minder dan 1" : `ongeveer ${fmt(Math.abs(kosten))}`} miljoen euro per jaar${kosten < 0 && w.actie !== "schrappen" ? " minder" : ""}`}
+            {w.kostenStatus === "geschat" && kosten !== 0 ? " (geschat)" : ""}
           </dd>
         </div>
         <div>
@@ -150,13 +160,17 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 {d.huidig?.waarde != null ? `Gemeten: ${fmt(d.huidig.waarde, Number.isInteger(d.huidig.waarde) ? 0 : 1)}${d.eenheid.startsWith("%") ? "" : " "}${d.eenheid}${d.huidig.jaar ? ` (${d.huidig.jaar})` : ""}. ` : ""}
                 Met het huidige beleid in 2030 en 2035: {fmt(d.huidigBeleid.p50)}
-                {d.waardeHuidigBeleid != null ? ` (${eenheid(d.waardeHuidigBeleid, d.eenheid)})` : ""}. Met het voorstel:{" "}
+                {d.waardeHuidigBeleid != null ? metWaarde(d.huidigBeleid.p50, eenheid(d.waardeHuidigBeleid, d.eenheid)) : ""}. Met het voorstel:{" "}
                 {fmt(d.aiVoorstel.p50)}
-                {d.waardeVoorstel != null ? ` (${eenheid(d.waardeVoorstel, d.eenheid)})` : ""}.
+                {d.waardeVoorstel != null
+                  ? opRand(d.aiVoorstel.p50) && opRand(d.huidigBeleid.p50)
+                    ? " (ook voorbij de schaalgrens)"
+                    : metWaarde(d.aiVoorstel.p50, eenheid(d.waardeVoorstel, d.eenheid))
+                  : ""}.
               </p>
-              {d.waardeVoorstel != null && d.waardeHuidigBeleid != null ? (
+              {d.waardeVoorstel != null && d.waardeHuidigBeleid != null && !(opRand(d.aiVoorstel.p50) && opRand(d.huidigBeleid.p50)) ? (
                 <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
-                  {verschilTekst(d.aiVoorstel.p50 - d.huidigBeleid.p50, d.waardeVoorstel - d.waardeHuidigBeleid, d.eenheid)}
+                  {verschilTekst(d.aiVoorstel.p50 - d.huidigBeleid.p50, d.waardeVoorstel - d.waardeHuidigBeleid, d.eenheid, opRand(d.aiVoorstel.p50) || opRand(d.huidigBeleid.p50))}
                 </p>
               ) : null}
               <p className="mt-auto text-xs" style={{ color: "var(--subtle)" }}>

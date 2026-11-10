@@ -61,6 +61,7 @@ for mid in ids:
         "budgettair": band(m.get("budgettair")),
         "dekking": m.get("dekking"),
         **({"vervangt": m["vervangt"]} if m.get("vervangt") else {}),
+        **({"conflicteertMet": vast} if (vast := [c for c in m.get("conflicteertMet") or [] if c in ids]) else {}),
         **({"doelBuitenSubthema": m["doelBuitenSubthema"]} if m.get("doelBuitenSubthema") else {}),
         **({"afbouw": m["afbouw"]} if m.get("afbouw") else {}),
         "instrument": {v: s.get(v) for v in ("instrument", "doelgroep", "omvang", "looptijd")},

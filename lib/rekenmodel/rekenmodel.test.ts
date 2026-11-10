@@ -245,6 +245,35 @@ test("een variant die een huidige maatregel vervangt telt alleen het verschil, e
   assert.deepEqual(r.voorstel.geschrapt, ["h"]);
 });
 
+test("een variant die meer huidige maatregelen vervangt, schrapt ze allemaal en sluit andere varianten van elk uit (v1.13)", () => {
+  const d = dossier(
+    [
+      { id: "h1", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "h2", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "v", onderdeelHuidigBeleid: false, kosten: gratis, vervangt: ["h1", "h2"] },
+      { id: "w", onderdeelHuidigBeleid: false, kosten: gratis, vervangt: "h2" },
+    ],
+    [maatregel("h1", 10), maatregel("h2", 10), maatregel("v", 5), maatregel("w", 5)]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual(r.voorstel.toegevoegd, ["v"]);
+  assert.deepEqual([...r.voorstel.geschrapt].sort(), ["h1", "h2"]);
+});
+
+test("een vast conflict uit de inventaris houdt twee maatregelen uit hetzelfde pakket, ook zonder conflict in de runs (v1.13)", () => {
+  const maak = (vast: boolean) =>
+    dossier(
+      [
+        { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+        { id: "b", onderdeelHuidigBeleid: false, kosten: gratis, ...(vast ? { conflicteertMet: ["c"] } : {}) },
+        { id: "c", onderdeelHuidigBeleid: false, kosten: gratis },
+      ],
+      [maatregel("a", 0), maatregel("b", 5), maatregel("c", 4)]
+    );
+  assert.deepEqual([...berekenSubthema(kader, maak(false), opties).voorstel.toegevoegd].sort(), ["b", "c"]);
+  assert.deepEqual(berekenSubthema(kader, maak(true), opties).voorstel.toegevoegd, ["b"]);
+});
+
 test("een indicatief effect met klasse en richting ? telt als 0, niet als NaN", () => {
   const d = dossier(
     [

@@ -280,10 +280,16 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   // Een variant die een huidige maatregel vervangt (v1.10, H11.52e), is gescoord als de verandering ten opzichte van die
   // maatregel. In de berekening blijft de vervangen maatregel daarom staan; in het voorstel geldt hij als geschrapt.
   // Twee varianten van dezelfde maatregel sluiten elkaar uit.
-  const vervangt = new Map(dossier.maatregelen.filter((m) => m.vervangt && m.vervangt !== m.id).map((m) => [m.id, m.vervangt!]));
-  for (const [a, h] of vervangt) for (const [b, h2] of vervangt) if (a < b && h === h2) conflicten.add(sleutel(a, b));
+  const vervangt = new Map(
+    dossier.maatregelen
+      .map((m): [string, string[]] => [m.id, [m.vervangt ?? []].flat().filter((h) => h !== m.id)])
+      .filter(([, hs]) => hs.length)
+  );
+  for (const [a, hs] of vervangt) for (const [b, hs2] of vervangt) if (a < b && hs.some((h) => hs2.includes(h))) conflicten.add(sleutel(a, b));
+  // Vaste conflicten uit de inventaris (v1.13) tellen altijd, los van de runs.
+  for (const m of dossier.maatregelen) for (const c of m.conflicteertMet ?? []) if (c !== m.id) conflicten.add(sleutel(m.id, c));
   const rekenSet = (set: string[]) => {
-    const extra = set.map((id) => vervangt.get(id)).filter((h): h is string => !!h && !set.includes(h));
+    const extra = set.flatMap((id) => vervangt.get(id) ?? []).filter((h) => !set.includes(h));
     return extra.length ? [...set, ...new Set(extra)] : set;
   };
   // H11.55 (v1.11): een geschrapte regeling met afbouw telt per horizon nog voor het deel dat nog niet is afgebouwd.
@@ -446,7 +452,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const buitenBeoordeling = dossier.maatregelen.filter((m) => m.doelBuitenSubthema).map((m) => m.id);
   // Een variant van een bevroren maatregel (H11.52e) is ook bevroren; anders zou de variant hem alsnog wijzigen.
   const bevroren = new Set([...kostenOnbekend, ...buitenBeoordeling]);
-  for (const [v, h] of vervangt) if (bevroren.has(h)) bevroren.add(v);
+  for (const [v, hs] of vervangt) if (hs.some((h) => bevroren.has(h))) bevroren.add(v);
   if (bevroren.size) {
     const vast = (set: string[]) => [
       ...set.filter((id) => !bevroren.has(id)),
@@ -530,7 +536,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   }
 
   // In het voorstel geldt een vervangen huidige maatregel als geschrapt (H11.52e); de berekening blijft gelijk.
-  beste = beste.filter((id) => ![...beste].some((v) => vervangt.get(v) === id));
+  beste = beste.filter((id) => ![...beste].some((v) => vervangt.get(v)?.includes(id)));
   const gemiddeld = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   const achterstand = Array.from({ length: N }, (_, i) => pakketwaarde(i, beste) - waardeHuidig[i]);
   const scoreHuidig = Array.from({ length: N }, (_, i) => subdoelScores(i, huidigLijst));

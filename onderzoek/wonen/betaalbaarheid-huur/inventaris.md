@@ -326,3 +326,8 @@ Verbeterpunten:
 - H9: één zin toegevoegd. H9 laat ook het sociale WWS vervallen. `m-wbh-afschaffen` doet dat niet.
 - `m-verwarmingscomponent-toeslag`: niet gewijzigd. De 60 m2 en de toepassing van 1,20 euro op alle Nederlandse ontvangers heten al aanname. Een WoON-oppervlakte zou het midden van een bestaande maatregel kunnen verschuiven. Dat valt buiten de vijf herstelpunten.
 - `m-niet-gebruik-huurtoeslag`: niet gewijzigd. De 77 euro blijft een doorsnee (mediaan) die als bedrag per maand is gelezen, en die aanname heet zo. De band van een kwart tot vier keer dekt een hoger gemiddelde.
+
+
+## Aanvulling hoofdagent (2026-11-10)
+
+De conflicten van `m-huur-max-25-inkomen` uit sectie 3 staan nu ook als veld `conflicteertMet` in `inventaris.json`. Sinds methodiek v1.13 (H11.52f) leest het rekenmodel dat veld als vast conflict, zodat deze maatregel nooit samen met een andere vervanging of afschaffing van de huurtoeslag in een pakket komt.

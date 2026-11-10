@@ -319,3 +319,8 @@ Bronnencontrole: `npm run bronnencheck -- wonen onderzoek/wonen/koopmarkt-starte
 - **Herkomstbalans.** Geen extra behoudende maatregel gezocht. De opdracht beperkt deze ronde tot de herstelpunten.
 - **Dekking `m-ewf-verhoging` en eenheidsprijs doorstroomhypotheek.** Stonden er al. Niet gewijzigd.
 - **Eerste pagina met de pakketteller.** De teller in sectie 3 zegt nog steeds negen partijpakketten en geen expertpakket, nu met de reden bij fiche 12.
+
+
+## Aanvulling hoofdagent (2026-11-10)
+
+`m-ewf-245-hra-31` wijzigt forfait en aftrek tegelijk. `vervangt` is daarom een lijst: `m-hra-huidig` en `m-ewf-huidig` (H11.52e, v1.13). Het rekenmodel schrapt dan beide huidige maatregelen als fiche 12 wordt gekozen, en sluit fiche 12 uit naast elke andere aftrek- of forfaitvariant. Zonder die lijst kon fiche 12 samen met bijvoorbeeld `m-ewf-verhoging` worden gekozen en telde de forfaitverhoging dubbel.

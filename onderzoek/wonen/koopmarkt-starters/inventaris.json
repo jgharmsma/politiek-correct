@@ -3448,8 +3448,9 @@
         "mlnPerJaar": 0,
         "laag": 0,
         "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "De hogere ozb en de lagere uitkering uit het gemeentefonds zijn overdrachten. De bron beschrijft alleen die twee verschuivingen en noemt geen uitvoeringspost. Marginale uitvoering 0. 2030 en 2035 gelijk. Het budgettaire bedrag is de bronraming, niet een geschat volume.",
+        "kostenStatus": "geschat",
+        "aanname": true,
+        "toelichting": "De hogere ozb en de lagere uitkering uit het gemeentefonds zijn overdrachten. De bron noemt geen uitvoeringspost en geen euro voor uitvoering. De 0 is een aanname, geen bronraming: dezelfde gemeentelijke aanslag, geen tweede apparaat. Marginale uitvoering 0, band 0 tot 0. 2030 en 2035 gelijk. Het budgettaire bedrag blijft de puntraming uit de bron.",
         "bronnen": [
           {
             "id": "WON-V112-KOOP-001",
@@ -3462,7 +3463,7 @@
         "mlnPerJaar": -2700,
         "laag": -2700,
         "hoog": -2700,
-        "toelichting": "Kansrijk 2020, beleidsoptie W2: de maatregel levert in 2025 en structureel ex-ante 2,7 miljard euro op, prijzen 2021. Een plus bij het CPB is een verbetering van de overheidsfinanciën. Op de horizon is dat een ontvangst in beide jaren, dus min 2.700. Laag en hoog zijn gelijk aan dat bedrag. De 2,5 miljard is de ozb-opbrengst op woningen in het basispad van 2020, het bedrag waarmee het gemeentefonds wordt verlaagd, niet het horizonbedrag. Geen indexatie. De gemeentelijke ozb-ontvangst is niet nog eens bij het Rijk geteld. De tabel houdt geen terugsluis aan.",
+        "toelichting": "Kansrijk 2020, beleidsoptie W2: de maatregel levert in 2025 en structureel ex-ante 2,7 miljard euro op, prijzen 2021. Een plus bij het CPB is een verbetering van de overheidsfinanciën. Op de horizon is dat een ontvangst in beide jaren, dus min 2.700. Laag en hoog zijn gelijk aan die puntraming. Dat is een keuze: de bron noemt ook een huizenprijsdaling en een doelmatigheidswinst, en die zijn geen tweede budgetbedrag. De 2,5 miljard is de ozb-opbrengst op woningen in het basispad van 2020, het bedrag waarmee het gemeentefonds wordt verlaagd, niet het horizonbedrag. Geen indexatie. De gemeentelijke ozb-ontvangst is niet nog eens bij het Rijk geteld. De tabel houdt geen terugsluis aan.",
         "bronnen": [
           {
             "id": "WON-V112-KOOP-001",
@@ -3478,11 +3479,152 @@
             "id": "WON-V112-KOOP-001",
             "citaat": "Bij de maatregelen is geen rekening gehouden met een terugsluis van de budgettaire effecten.",
             "vindplaats": "Noot a bij tabel 3"
+          },
+          {
+            "id": "WON-V112-KOOP-001",
+            "citaat": "Hierdoor dalen huizenprijzen ten opzichte van het basispad met 3,4% in 2025 en 2,5% structureel.",
+            "vindplaats": "Beleidsoptie W2. Geen budgetband."
+          },
+          {
+            "id": "WON-V112-KOOP-001",
+            "citaat": "De maatregel levert een doelmatigheidswinst op van 0,1% bbp.",
+            "vindplaats": "Beleidsoptie W2. Geen budgetband."
           }
         ]
       },
       "dekking": {
         "omschrijving": "De lagere uitkering uit het gemeentefonds is de rijksbesparing. Gemeenten dekken die met de hogere ozb.",
+        "eigen": true
+      }
+    },
+    {
+      "id": "m-ewf-245-hra-31",
+      "naam": "Forfait 2,45 procent, aftrek 31 procent, vrijstelling 50.000 euro",
+      "omschrijving": "Instrument: het eigenwoningforfait en de hypotheekrenteaftrek worden in één variant aangepast. Omvang: de belangrijkste schijf van het forfait stijgt van 0,45 procent in 2023 naar 2,45 procent in 2043, in twintig stappen van 0,10 procentpunt. De aftrek daalt van 37,05 procent in 2023 naar 31 procent in 2025, in twee jaar. Er geldt een vrijstelling van 50.000 euro per fiscale partner als grondslag voor het forfait. De vrijstelling zit niet in de bedragen van 2024 en 2025 en wel in het structurele bedrag. De terugsluis naar de inkomstenbelasting zit niet in het geboekte bedrag. De Hillen-aftrek volgt het basispad. Verhouding tot huidig beleid: dit is een andere tariefstand van dezelfde twee regelingen en vervangt daarom m-hra-huidig en m-ewf-huidig. Het veld vervangt wijst naar m-hra-huidig, omdat het rekenmodel één id leest. m-ewf-huidig hoort niet in hetzelfde pakket, en ook geen andere variant van de aftrek of van het forfait.",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "IBO Vermogensverdeling",
+          "bron": {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "De belangrijkste schijf van het EWF wordt verhoogd van 0,45% in 2023 naar structureel 2,45% in 2043",
+            "vindplaats": "Fiche 12, omschrijving"
+          }
+        },
+        {
+          "soort": "adviesorgaan",
+          "naam": "IBO Vermogensverdeling",
+          "bron": {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "De HRA wordt afgebouwd van 37,05% in 2023 naar structureel 31% in 2025",
+            "vindplaats": "Fiche 12, omschrijving"
+          }
+        },
+        {
+          "soort": "adviesorgaan",
+          "naam": "IBO Vermogensverdeling",
+          "bron": {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "Er geldt een vrijstelling van EUR 50.000 per fiscale partner als grondslag voor het EWF",
+            "vindplaats": "Fiche 12, omschrijving"
+          }
+        },
+        {
+          "soort": "adviesorgaan",
+          "naam": "IBO Vermogensverdeling",
+          "bron": {
+            "id": "WON-V112-KOOP-003",
+            "citaat": "In de uitgewerkte variant in fiche 12 is de opbrengst in de structurele situatie circa € 22 miljard vanaf 2043 waarbij het EWF is verhoogd van 0,45% naar 2,45% en de HRA is verlaagd van 37,05% naar 31% en geldt er een vrijstelling van € 50.000 per fiscale partner, zie fiche 12.",
+            "vindplaats": "Voetnoot 206 bij pakket C"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "vervangt": "m-hra-huidig",
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 1,
+        "laag": 0.5,
+        "hoog": 3,
+        "kostenStatus": "geschat",
+        "aanname": true,
+        "toelichting": "De belasting is een overdracht en telt niet mee. De fiche zegt dat de aangifte geen aanvullende inspanning van de belastingplichtige vraagt, en noemt geen euro voor de Belastingdienst. Het forfait is een parameterwijziging. De aftrek vraagt een structuuraanpassing. Een uitvoeringstoets ontbreekt. Aanname: de publieke meerkosten zijn een fractie van de basisuitvoering bij m-hra-huidig, centraal 1 miljoen per jaar, gelijk in 2030 en 2035. Laag 0,5 en hoog 3 (laag hoogstens de helft, hoog minstens het dubbele). De basis van 10 miljoen blijft bij m-hra-huidig en wordt hier niet herhaald. Private lasten 0, volgens de fiche.",
+        "bronnen": [
+          {
+            "id": "WON-1451",
+            "citaat": "Het is dus niet mogelijk te berekenen welk deel van de administratieve lasten wordt veroorzaakt door de hypotheekrenteaftrek en welk deel door het eigenwoningforfait.",
+            "vindplaats": "§7.3. Geen euro voor deze variant."
+          },
+          {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "Omdat de maatregel kan worden geprogrammeerd in het aangifteprogramma vraagt deze geen aanvullende inspanningen van de belastingplichtige.",
+            "vindplaats": "Fiche 12, doenvermogen"
+          },
+          {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "Het aanpassen van het EWF is een parameterwijziging.",
+            "vindplaats": "Fiche 12, uitvoeringsaspecten"
+          },
+          {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "zal zowel een uitvoeringstoets nodig zijn als een hernieuwde inschatting",
+            "vindplaats": "Fiche 12, uitvoeringsaspecten. Geen eurobedrag."
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": -11274,
+        "laag": -15207.833,
+        "hoog": -8813.667,
+        "toelichting": "Fiche 12: 2,3 miljard in 2024, 3,9 miljard in 2025 en 21,6 miljard structureel in 2043. 2024 en 2025 zijn lopende prijzen, het structurele cijfer is in prijzen 2025. Een plus in de fiche is saldoverbeterend, dus een ontvangst. De vrijstelling van 50.000 euro zit niet in 2024 en 2025 en wel in het structurele bedrag. Voetnoot 206 rondt dat bedrag af op circa 22 miljard. Het pakkettotaal van 7.090 miljoen in jaar t+1 is de som van fiche 12 tot en met 15 en is hier niet geboekt. Aanname voor het pad: lineair in euro's van 3.900 miljoen in 2025 naar 21.600 miljoen in 2043, over 18 jaar. 2030 = 3.900 + 17.700 x 5/18 = 8.816,667. 2035 = 3.900 + 17.700 x 10/18 = 13.733,333. Gemiddelde overdracht 11.275. De uitvoering is 1 miljoen per jaar. Budgettair midden min 11.274. Langzaam: 2035 blijft op het 2030-bedrag, gemiddelde overdracht 8.816,667, minus uitvoering 3, hoog min 8.813,667. Snel: 2035 ligt op het structurele bedrag 21.600, gemiddelde overdracht 15.208,333, minus uitvoering 0,5, laag min 15.207,833. Hoger dan 21.600 zou voorbij het structurele fichebedrag liggen en is niet gebruikt. De half-dubbel-regel is daarom niet op de overdracht toegepast. De terugsluis naar de inkomstenbelasting is hier niet afgetrokken. De Hillen-aftrek volgt het basispad en staat bij m-hillen-rest. Geen indexatie.",
+        "bronnen": [
+          {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "Budgettair effect 2,3 3,9 21,6*",
+            "vindplaats": "Fiche 12, tabel begroting, miljard euro. 21,6 is het structurele bedrag in 2043."
+          },
+          {
+            "id": "WON-V112-KOOP-R01",
+            "citaat": "in 2024 en 2025 is het effect berekend zonder de vrijstelling van EUR 50.000",
+            "vindplaats": "Fiche 12, noot bij de tabel"
+          },
+          {
+            "id": "WON-V112-KOOP-003",
+            "citaat": "In de uitgewerkte variant in fiche 12 is de opbrengst in de structurele situatie circa € 22 miljard vanaf 2043 waarbij het EWF is verhoogd van 0,45% naar 2,45% en de HRA is verlaagd van 37,05% naar 31% en geldt er een vrijstelling van € 50.000 per fiscale partner, zie fiche 12.",
+            "vindplaats": "Voetnoot 206. Afronding van 21,6 miljard. Niet het horizonbedrag."
+          },
+          {
+            "id": "WON-V112-KOOP-003",
+            "citaat": "Deze stapjes passen bij een verhoging van het EWF in 20 stappen van 0,45% naar structureel 2,45%.",
+            "vindplaats": "Voetnoot 211 bij pakket C"
+          },
+          {
+            "id": "WON-V112-KOOP-003",
+            "citaat": "De hypotheekrenteaftrek wordt vanaf 37,05% zoals deze geldt per 2023 in 2 jaar naar 31% verlaagd.",
+            "vindplaats": "Toelichting pakket C, eerste stappen"
+          },
+          {
+            "id": "WON-V112-KOOP-003",
+            "citaat": "Verder wordt de Hillenaftrek in deze variant conform basispad afgebouwd.",
+            "vindplaats": "Voetnoot 212"
+          },
+          {
+            "id": "WON-V112-KOOP-003",
+            "citaat": "Totale 7090 opbrengst",
+            "vindplaats": "Pakket C, tabel, som van fiche 12 tot en met 15. Niet het bedrag van fiche 12."
+          },
+          {
+            "id": "WON-V112-KOOP-003",
+            "citaat": "Voorgesteld wordt de opbrengsten van de eigenwoningmaatregelen terug te sluizen in lagere lasten voor huishoudens via de inkomstenbelasting.",
+            "vindplaats": "Toelichting pakket C. Niet afgetrokken van het geboekte bedrag."
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Geen uitgave. Het geboekte bedrag is de bruto lastenverzwaring van het hogere forfait en de lagere aftrek. Die opbrengst dekt hier geen uitgave en krijgt daarom geen extra standaarddekking. De terugsluis naar de inkomstenbelasting uit pakket C is niet in dit bedrag opgenomen en telt daarom niet als dekking.",
         "eigen": true
       }
     }

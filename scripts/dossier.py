@@ -76,13 +76,17 @@ alleGroepen = {g["id"] for g in gi["groepen"] + (gi.get("extraIndeling") or {}).
 runs, soorten = [], Counter()
 for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel.json"]:
     r = lees(f)
-    r["maatregelen"] = [m for m in r["maatregelen"] if sleutel[m["id"]] not in samengevoegd]
+    # Een S-nummer dat uit de sleutel is gehaald (maatregel niet meer in het sjabloon), valt weg.
+    weg = sorted(m["id"] for m in r["maatregelen"] if m["id"] not in sleutel)
+    if weg:
+        print(f"{f}: niet meer in de sleutel, weggelaten: {weg}")
+    r["maatregelen"] = [m for m in r["maatregelen"] if m["id"] in sleutel and sleutel[m["id"]] not in samengevoegd]
     for m in r["maatregelen"]:
         m["id"] = sleutel[m["id"]]
         for o in m.get("overlapMet") or []:
             o["maatregel"] = sleutel.get(o.get("maatregel"), o.get("maatregel"))
-        m["overlapMet"] = [o for o in m.get("overlapMet") or [] if o["maatregel"] not in samengevoegd]
-        m["conflicteertMet"] = [c for c in (sleutel.get(c, c) for c in m.get("conflicteertMet") or []) if c not in samengevoegd]
+        m["overlapMet"] = [o for o in m.get("overlapMet") or [] if o["maatregel"] not in samengevoegd and o["maatregel"] in inv]
+        m["conflicteertMet"] = [c for c in (sleutel.get(c, c) for c in m.get("conflicteertMet") or []) if c not in samengevoegd and c in inv]
         for e in m.get("effecten", []):
             soorten[e.get("soort") + ("+aanname" if e.get("aanname") else "")] += 1
     for m in r["maatregelen"]:

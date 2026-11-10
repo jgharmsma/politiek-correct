@@ -318,3 +318,7 @@ Herstelpunt expertpakketten (les 32). `p-expert-1` bevat nu `m-housing-first`. A
 - Effectoverlap tussen de Housing First-familie, en tussen quotum, voorrang en uitstroom, blijft in de runs. Het rekenmodel corrigeert alleen de opvangbesparing via H11.60, niet de begeleidingsuren die twee maatregelen voor dezelfde persoon zouden boeken.
 - Nul-effecten van `m-vroegsignalering` en `m-skaev-ja21` zijn niet aangepast.
 - `instructieHash` is niet gelijkgemaakt.
+
+## Besluit hoofdagent na het herstel (2026-11-10)
+
+`m-voorrang-daklozen-sp`, `m-urgentie-volt` en `m-urgentie-pvdd` krijgen geen `vervangt` naar `m-urgentie-wet` maar een vast conflict ermee (H11.52f). Bij de gerichte herscoring worden ze gescoord als volledig effect tegenover een situatie zonder wettelijke voorrang voor dakloze mensen. Kiest het voorstel een van hen, dan valt de wettelijke urgentie weg en telt het volle effect van de gekozen vorm; zo telt de urgentie nooit dubbel, hoe de eerdere runs het effect ook hebben opgevat.

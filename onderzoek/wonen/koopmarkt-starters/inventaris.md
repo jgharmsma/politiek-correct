@@ -372,3 +372,11 @@ Geen effect, overlapfactor, neveneffect of check is in deze ronde gewijzigd. Gee
 - Overlap 0,8 tussen `m-opkoop-landelijk-gl` en `m-opkoop-lokaal` in één run. De inventaris behandelt de landelijke post als extra gemeenten. De factor is niet aangepast.
 - Doelmatigheidswinst die het CPB noemt (K3 0,2 procent bbp, W2 0,1 procent bbp). Dat is een effect, geen kostenpost.
 - `instructieHash` leeg in run 3 en de spiegel. De nieuwe scoring zet één hash voor alle runs.
+
+## Beslissingen hoofdagent na dossier.toets-5 (2026-11-10)
+
+- m-box3-volt: de woning kan niet tegelijk in box 1 en box 3. Vast conflict met elke variant die een box-1-regime houdt (m-hra-huidig, m-ewf-huidig, m-hillen-rest en de varianten van andere partijen), niet met Volts eigen afbouw (m-hra-4-volt) en het schrappen van forfait en Hillen, die KiK naast box 3 optelt.
+- dossier.py: een samengevoegde maatregel (zelfdeAlsSchrappen) in een pakket schrapt nu het huidige beleid waar hij naar wijst. Eerder viel hij stil weg en bleef dat beleid in het pakket staan (p-volt-snel hield forfait, Hillen, 2-procenttarief en startersvrijstelling).
+- m-opkoop-leefbaarheid wijzigt de gemeentelijke opkoopbescherming en bestaat niet zonder m-opkoop-lokaal: `dekking.vereist` m-opkoop-lokaal, zodat het model ze in hetzelfde pakket houdt.
+- Overlap 0,75 tussen fiscale prijsmaatregelen (ewf, hra, ozb, hillen, financieringskosten, box 3) blijft overlap, geen conflict: verschillende instrumenten die naast elkaar kunnen bestaan (toets-5 vraag 2). Varianten van dezelfde knop zijn al conflict via vervangt.
+- Pakketten met een variant naast de maatregel die hij vervangt: het model neemt de variant (6.1); niet aangepast.

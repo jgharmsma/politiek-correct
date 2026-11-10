@@ -95,7 +95,10 @@ for f in ["scoring-1.json", "scoring-2.json", "scoring-3.json", "scoring-spiegel
             print(f"WAARSCHUWING {f}: {m['id']} mist groepseffect voor {sorted(mist)} (telt als 0, H11.34)")
     runs.append(r)
 
-pakketten = [{"id": p["id"], "maatregelIds": [x for x in p["maatregelIds"] if x in ids]} for p in pakketbron]
+# Een samengevoegde maatregel in een pakket betekent: het huidige beleid waar hij naar wijst, is geschrapt (H11.52d).
+lijst = lambda x: x if isinstance(x, list) else [x]
+geschrapt = lambda p: {h for x in p["maatregelIds"] if x in samengevoegd for h in lijst(samengevoegd[x])}
+pakketten = [{"id": p["id"], "maatregelIds": [x for x in p["maatregelIds"] if x in ids and x not in geschrapt(p)]} for p in pakketbron]
 json.dump(
     {"thema": thema, "subthema": subthema, "versie": versie, "methodiekVersie": methodiek, "status": "concept", "toelichting": toelichting,
      "kostenOnbekend": onbekend, "samengevoegd": [{"id": k, "zelfdeAlsSchrappen": v} for k, v in samengevoegd.items()],

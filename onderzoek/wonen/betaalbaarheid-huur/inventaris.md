@@ -420,3 +420,9 @@ Niet gewijzigd in `scoring-1.json`, `scoring-2.json`, `scoring-3.json` of `scori
 - `m-wbh-afschaffen` is gescoord ten opzichte van de situatie zonder deze maatregel. `vervangt` zet `m-wbh-optimalisatie` in de berekening terug, zodat alleen het verschil van de variant overblijft als de score de stap vanaf de basislijn is. Geen nieuwe scoring gevraagd voor dit veld. Wel controleren bij de herberekening of de optimalisatie niet dubbel uit de basislijn verdwijnt.
 - `m-passend-toewijzen-grens-verhogen`: de effecten in de runs blijven staan tot de hoofdagent S05 uit de sleutel haalt. Daarna valt de rij uit het dossier. Geen nieuwe scoring van deze maatregel: zij hoort niet in het sjabloon.
 - Geen nieuwe maatregel toegevoegd.
+
+## Beslissingen hoofdagent na dossier.toets-5 (2026-11-10)
+
+- `kostenAfhankelijkVan` voor de huurtoeslagbesparing bij m-sociale-huur-min10, m-huurbevriezing en m-huurverhoging-loon-inflatie: niet nodig. Die besparing staat in `budgettair`, niet in de maatschappelijke kosten (die zijn 0). H11.60 gaat over kosten; het budgettaire saldo wordt in de publicatie apart en niet-additief getoond.
+- Waarschuwing "overbelasting-lage-inkomens onbegrensd op 128" (H11.61): verschillende groepen en kanalen, geen dubbeltelling (toets-5 punt a). De publicatie toont het subdoel onbegrensd en de duiding met en zonder het deel boven 100.
+- Voorchecksignaal m-borging-middenhuur-corporaties zonder `verplichtDoor`: vals alarm, het DAEB-vrijstellingsbesluit verplicht niets.

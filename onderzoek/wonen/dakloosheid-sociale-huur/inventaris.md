@@ -322,3 +322,9 @@ Herstelpunt expertpakketten (les 32). `p-expert-1` bevat nu `m-housing-first`. A
 ## Besluit hoofdagent na het herstel (2026-11-10)
 
 `m-voorrang-daklozen-sp`, `m-urgentie-volt` en `m-urgentie-pvdd` krijgen geen `vervangt` naar `m-urgentie-wet` maar een vast conflict ermee (H11.52f). Bij de gerichte herscoring worden ze gescoord als volledig effect tegenover een situatie zonder wettelijke voorrang voor dakloze mensen. Kiest het voorstel een van hen, dan valt de wettelijke urgentie weg en telt het volle effect van de gekozen vorm; zo telt de urgentie nooit dubbel, hoe de eerdere runs het effect ook hebben opgevat.
+
+## Beslissingen hoofdagent na dossier.toets-4 (2026-11-10)
+
+- m-voorrang-fvd en m-voorrang-pvv zijn varianten van hetzelfde besluit (geen voorrang statushouders): vast conflict.
+- p-expert-2 bevat route 3 al via m-uitzetting-cu (huisuitzetting bij betalingsachterstand voorkomen) en de meldplicht via m-meldplicht-uitzetting; niet aangepast.
+- Voorchecksignalen m-eu-opvang-13 (geen hoger recht, alleen een Kamerbrief) en m-taakstelling (besparing op COA-opvang, geen schrapbare maatregel) zijn vals alarm.

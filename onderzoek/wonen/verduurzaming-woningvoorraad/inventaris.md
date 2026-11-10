@@ -424,3 +424,8 @@ Blijvende posten buiten de FvD-lijst:
 
 Niet in deze drie bestanden, wel voor de hoofdagent: het citaat van SCR-S-001 verlengen naar de zin met TTW 1,779 kg CO2-eq per Nm3, en `instructieHash` in scoringsruns 1 en 3. De herkomst van samengevoegde maatregelen in het dossier hoort bij de pijplijn (H11.52d), niet bij deze inventaris.
 
+
+## Beslissingen hoofdagent na dossier.toets-5 (2026-11-10)
+
+- Waarschuwing "uitstoot-huishoudens onbegrensd op 129" (H11.61): het subdoel staat nu al op de weergavegrens 100; de pakketkeuze rekent onbegrensd. Geen dubbeltelling; het voorstel voegt vooral m-sp-isolatie toe. De publicatie legt uit dat 100 een weergavegrens is en toont per geschrapte klimaatmaatregel het verloren aantal megaton.
+- De 35 voorchecksignalen over kostenAfhankelijkVan zijn bekeken: de genoemde besparingen hangen niet af van een maatregel in dit dossier die geschrapt kan worden.

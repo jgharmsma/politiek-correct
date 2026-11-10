@@ -87,10 +87,10 @@ for r in dos["scoringen"]:
             if (o.get("factor") or 0) >= 0.7 and paar not in vast:
                 signalen.append(f"overlap {o['factor']} tussen {' en '.join(sorted(paar))} (run {r['run']['nummer']}): conflict (H11.45)?")
 
-# Pakketten met een vast conflict. Een variant naast de maatregel die hij vervangt mag: het rekenmodel neemt de variant.
+# Pakketten met een vast conflict, na de stap van het rekenmodel: een variant in het pakket laat de maatregel die hij vervangt vallen (6.1).
 doelVan = {frozenset((i, h)) for i, m in dm.items() for h in lijst(m.get("vervangt"))}
 for p in dos.get("pakketten") or []:
-    s = p["maatregelIds"]
+    s = [a for a in p["maatregelIds"] if not any(a in lijst(dm[v].get("vervangt")) for v in p["maatregelIds"] if v in dm)]
     for a in s:
         for b in s:
             if a < b and frozenset((a, b)) in vast - doelVan:

@@ -70,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl" suppressHydrationWarning>
+    <html lang="nl" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Zet de gekozen kleurstand voor het tekenen, zodat de pagina niet eerst licht oplicht. */}
         <script

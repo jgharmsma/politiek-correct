@@ -8,7 +8,7 @@ This version has breaking changes. APIs, conventions, and file structure may all
 
 > **Ben je een runner-taak (Harvey, Finn, Codex, GPT of Grok)?** Dan ben je niet de hoofdagent. Voer alleen de rol uit je opdracht uit (`.claude/agents/pc-onderzoeker.md` of `pc-toetser.md`), wijzig alleen de genoemde bestanden en commit je werk. De rest van dit bestand is voor de hoofdagent.
 
-**Begin elke sessie met `docs/stappenplan.md`** (stand van zaken, wat loopt, volgende stap) en `scripts/runner.sh status`. Werk het stappenplan bij aan het eind van de sessie.
+**Begin elke sessie met `docs/stappenplan.md`** (werkafspraken met de eigenaar, stand van zaken, volgende taken) en `scripts/runner.sh status`. Het stappenplan is de overdracht tussen sessies en accounts: een nieuwe sessie kent eerdere chats niet. Werk het bij aan het eind van de sessie.
 
 Dit project laat zien hoe een AI zonder achterban tot het best verdedigbare beleid komt. De eigenaar stelt de methodiek en de waardekeuzes (methodiek H9) een keer vast en start daarna runs, maar kiest geen uitkomsten, scores of maatregelen. Neem geen inhoudelijke voorkeur over die afwijkt van de methodiek; leg zo'n voorstel terug langs de methodiek en benoem het.
 

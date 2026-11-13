@@ -22,7 +22,7 @@ const klem = (n: number) => Math.min(100, Math.max(0, n));
 const pct = (n: number) => `${klem(n)}%`;
 
 /** Balk op een schaal van 0 tot 100, met optioneel de marge als lichtere band. */
-function Balk({ waarde, kleur, marge, grenzen = false }: { waarde: number; kleur: string; marge?: { van: number; tot: number }; grenzen?: boolean }) {
+function Balk({ waarde, kleur, marge }: { waarde: number; kleur: string; marge?: { van: number; tot: number } }) {
   return (
     <div className="relative h-2.5 w-full rounded-full" style={{ background: "var(--band-bg)", border: "1px solid var(--card-border)" }} aria-hidden>
       {marge ? (
@@ -32,48 +32,12 @@ function Balk({ waarde, kleur, marge, grenzen = false }: { waarde: number; kleur
         />
       ) : null}
       <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: pct(waarde), background: kleur }} />
-      {grenzen
-        ? ZONES.slice(1).map((z) => (
-            <div key={z.woord} className="absolute -inset-y-1 w-px" style={{ left: pct(z.van), background: "var(--subtle)" }} />
-          ))
-        : null}
     </div>
   );
 }
 
-/** Vaste grenzen van de duiding (methodiek 4.3, v1.13); de schaal loopt door boven 100, de balk stopt daar. */
-const ZONES = [
-  { van: 0, tot: 10, woord: "klein" },
-  { van: 10, tot: 25, woord: "beperkt" },
-  { van: 25, tot: 50, woord: "duidelijk" },
-  { van: 50, tot: 100, woord: "veel" },
-];
-
-/** Schaal voor de ruimte voor beter beleid: zones met de duidingswoorden, een streep op het getal en de marge. */
-function RuimteSchaal({ p10, p50, p90 }: { p10: number; p50: number; p90: number }) {
-  return (
-    <div className="space-y-1.5">
-      <div className="relative h-4 w-full overflow-hidden rounded-md" style={{ border: "1px solid var(--card-border)" }} aria-hidden>
-        {ZONES.map((z, i) => (
-          <div
-            key={z.woord}
-            className="absolute inset-y-0"
-            style={{ left: pct(z.van), width: pct(z.tot - z.van), background: "var(--link)", opacity: 0.1 + i * 0.12 }}
-          />
-        ))}
-        <div className="absolute inset-y-0" style={{ left: pct(p10), width: pct(klem(p90) - klem(p10)), background: "var(--link)", opacity: 0.45 }} />
-        <div className="absolute -inset-y-px w-1 -translate-x-1/2 rounded" style={{ left: pct(p50), background: "var(--foreground)" }} />
-      </div>
-      <div className="relative h-4 text-xs" style={{ color: "var(--subtle)" }}>
-        {ZONES.map((z) => (
-          <span key={z.woord} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: pct((z.van + z.tot) / 2) }}>
-            {z.woord}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+/** Volgorde van de duiding (methodiek 4.3, v1.13), van meeste naar minste ruimte voor beter beleid. */
+const DUIDING_VOLGORDE = ["veel", "duidelijk", "beperkt", "klein", "geen"];
 
 function Kopje({ children }: { children: React.ReactNode }) {
   return (
@@ -89,63 +53,67 @@ export default function WonenPagina() {
   // v1.13: een themagetal alleen als alle onderdelen met dezelfde maat zijn berekend.
   const ruimte = themaRuimte(gepubliceerd);
   const onderdelen = [...gepubliceerd].sort((a, b) => b.achterstand.p50 - a.achterstand.p50);
+  const groepen = DUIDING_VOLGORDE.map((d) => [d, gepubliceerd.filter((s) => s.maat === "som" && (s.duiding ?? "geen") === d)] as const).filter(
+    ([, lijst]) => lijst.length
+  );
+  const metBeter = gepubliceerd.filter((s) => s.maat === "som" && (s.duiding ?? "geen") !== "geen").length;
   const meetpunten = gepubliceerd.flatMap(standSubdoelen);
   const slecht = meetpunten.filter((d) => d.nu < 20).length;
 
   return (
     <div className="pagina min-h-full py-12 space-y-14" style={{ background: "var(--background)" }}>
-      <header className="grid gap-6 md:grid-cols-5 md:items-center">
-        <div className="space-y-4 md:col-span-3">
-          <p className="text-sm font-semibold" style={{ color: "var(--subtle)" }}>
-            Thema
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
-            Wonen
-          </h1>
-          <Tekst>
-            Huur, nieuwbouw, kopen, verduurzamen en dakloosheid. Per onderdeel zocht de AI uit hoe het nu gaat, wat het kabinet doet
-            en welke combinatie van maatregelen volgens de cijfers het meeste oplevert.
-          </Tekst>
-          <Tekst>
-            Het getal per onderdeel is de <strong style={{ color: "var(--foreground)" }}>ruimte voor beter beleid</strong>: hoeveel
-            beter die combinatie uitpakt dan het huidige beleid. Hoe hoger, hoe meer er te winnen valt.
-          </Tekst>
-        </div>
-        {ruimte ? (
-          <Kaart className="md:col-span-2 space-y-2">
-            <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-              Ruimte voor beter beleid, Wonen
-            </p>
-            <p className="flex items-baseline gap-2">
-              <span className="text-6xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
-                {fmt(ruimte.p50)}
-              </span>
-              <span className="text-lg" style={{ color: "var(--muted)" }}>
-                punten
-              </span>
-            </p>
-            <p className="text-sm" style={{ color: "var(--muted)" }}>
-              gemiddeld over {gepubliceerd.length} onderdelen, marge {fmt(ruimte.p10)} tot {fmt(ruimte.p90)}
-            </p>
-            <div className="pt-2">
-              <RuimteSchaal {...ruimte} />
-            </div>
-            <p className="text-sm leading-relaxed pt-1" style={{ color: "var(--muted)" }}>
-              <strong style={{ color: "var(--foreground)" }}>Geen cijfer van 100.</strong> Hoe hoger, hoe meer het huidige beleid laat
-              liggen. Bij 0 vonden we geen beter beleid. Het getal kan boven de 100 uitkomen.
-            </p>
-          </Kaart>
-        ) : (
-          <Kaart className="md:col-span-2 space-y-2">
-            <p className="font-semibold" style={{ color: "var(--foreground)" }}>
-              Nog geen getal voor heel Wonen
-            </p>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              Niet alle onderdelen zijn volgens dezelfde regels berekend. Zolang dat zo is, middelen we ze niet tot één getal.
-            </p>
-          </Kaart>
-        )}
+      <header className="space-y-4">
+        <p className="text-sm font-semibold" style={{ color: "var(--subtle)" }}>
+          Thema
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
+          Wonen
+        </h1>
+        <Tekst>
+          Huur, nieuwbouw, kopen, verduurzamen en dakloosheid. Per onderdeel zocht de AI uit hoe het nu gaat, wat het kabinet doet
+          en welke combinatie van maatregelen volgens de cijfers het meeste oplevert.
+        </Tekst>
       </header>
+
+      <Kaart className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-3">
+          <p className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+            Kan het woonbeleid beter?
+          </p>
+          <p className="text-xl font-semibold" style={{ color: "var(--foreground)" }}>
+            {metBeter === gepubliceerd.length
+              ? `Ja, bij alle ${gepubliceerd.length} onderdelen.`
+              : `Bij ${metBeter} van de ${gepubliceerd.length} onderdelen.`}
+          </p>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+            <strong style={{ color: "var(--foreground)" }}>Waarmee we vergelijken.</strong> De AI zocht per onderdeel de beste
+            combinatie van maatregelen die met cijfers te onderbouwen is, en zette die naast wat het kabinet nu doet. Hoe groter het
+            verschil, hoe meer het huidige beleid laat liggen. Er kan nog beter beleid bestaan dan wat de AI vond; dan is het echte
+            verschil groter.
+          </p>
+        </div>
+        <div className="space-y-3">
+          {groepen.map(([duiding, lijst]) => (
+            <div key={duiding} className="space-y-0.5">
+              <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
+                {DUIDING[duiding].charAt(0).toUpperCase() + DUIDING[duiding].slice(1)}
+              </p>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
+                {lijst.map((s) => s.publiek!.naam).join(", ")}
+              </p>
+            </div>
+          ))}
+          {ruimte ? (
+            <p className="text-sm leading-relaxed pt-2" style={{ color: "var(--muted)", borderTop: "1px solid var(--card-border)" }}>
+              <span className="block pt-3">
+                Gemiddeld verschil: <strong style={{ color: "var(--foreground)" }}>{fmt(ruimte.p50)} punten</strong> (marge{" "}
+                {fmt(ruimte.p10)} tot {fmt(ruimte.p90)}). Dit is geen rapportcijfer: bij 0 vond de AI niets beters, en hoe hoger het
+                getal, hoe meer er te winnen valt.
+              </span>
+            </p>
+          ) : null}
+        </div>
+      </Kaart>
 
       <Blok titel="De onderdelen in één oogopslag">
         <Kaart className="space-y-5">
@@ -165,7 +133,7 @@ export default function WonenPagina() {
                 </span>
               </div>
               {s.maat === "som" ? (
-                <Balk waarde={s.achterstand.p50} kleur="var(--link)" marge={{ van: s.achterstand.p10, tot: s.achterstand.p90 }} grenzen />
+                <Balk waarde={s.achterstand.p50} kleur="var(--link)" marge={{ van: s.achterstand.p10, tot: s.achterstand.p90 }} />
               ) : null}
               <p className="text-sm" style={{ color: "var(--muted)" }}>
                 {s.maat === "som" ? DUIDING[s.duiding ?? "geen"] : "oude berekening, wordt herzien"}
@@ -174,10 +142,8 @@ export default function WonenPagina() {
             </Link>
           ))}
           <p className="text-xs pt-1" style={{ color: "var(--subtle)" }}>
-            Hoe langer de balk, hoe meer het huidige beleid laat liggen. De streepjes zijn de grenzen 10, 25 en 50 tussen klein,
-            beperkt, duidelijk en veel; de lichte band is de marge. Het woord hoort bij de voorzichtige kant van de marge, niet bij het
-            getal zelf; daarom kan een balk voorbij een streepje lopen en toch het lagere woord krijgen. Klik op een onderdeel voor de
-            onderbouwing.
+            Hoe langer de balk, hoe groter het verschil met het beste beleid dat de AI vond. De lichte band is de marge. Het woord
+            eronder is voorzichtig gekozen: het hoort bij de onderkant van de marge. Klik op een onderdeel voor de onderbouwing.
           </p>
         </Kaart>
       </Blok>

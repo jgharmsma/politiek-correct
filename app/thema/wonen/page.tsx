@@ -19,16 +19,19 @@ const standKleur = (n: number) =>
   n < 20 ? "var(--score-kritiek)" : n < 40 ? "var(--score-matig)" : n < 80 ? "var(--score-redelijk)" : "var(--score-goed)";
 
 const klem = (n: number) => Math.min(100, Math.max(0, n));
-const pct = (n: number) => `${klem(n)}%`;
 
-/** Balk op een schaal van 0 tot 100, met optioneel de marge als lichtere band. */
-function Balk({ waarde, kleur, marge }: { waarde: number; kleur: string; marge?: { van: number; tot: number } }) {
+/** Verbeterruimte met plusteken, zodat hij niet als cijfer van 100 leest. */
+const plus = (n: number) => (Math.round(n) > 0 ? `+${fmt(n)}` : fmt(n));
+
+/** Balk van 0 tot max (standaard 100), met optioneel de marge als lichtere band. */
+function Balk({ waarde, kleur, marge, max = 100 }: { waarde: number; kleur: string; marge?: { van: number; tot: number }; max?: number }) {
+  const pct = (n: number) => `${klem((n / max) * 100)}%`;
   return (
     <div className="relative h-2.5 w-full rounded-full" style={{ background: "var(--band-bg)", border: "1px solid var(--card-border)" }} aria-hidden>
       {marge ? (
         <div
           className="absolute inset-y-0 rounded-full opacity-30"
-          style={{ left: pct(marge.van), width: pct(klem(marge.tot) - klem(marge.van)), background: kleur }}
+          style={{ left: pct(marge.van), width: `${klem((marge.tot / max) * 100) - klem((marge.van / max) * 100)}%`, background: kleur }}
         />
       ) : null}
       <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: pct(waarde), background: kleur }} />
@@ -58,6 +61,8 @@ export default function WonenPagina() {
   );
   const metBeter = gepubliceerd.filter((s) => s.maat === "som" && (s.duiding ?? "geen") !== "geen").length;
   const meetpunten = gepubliceerd.flatMap(standSubdoelen);
+  // De balken voor verbeterruimte lopen tot boven de grootste marge: de punten tellen op en hebben geen maximum van 100.
+  const schaalMax = Math.max(100, Math.ceil(Math.max(...gepubliceerd.map((s) => s.achterstand.p90)) / 20) * 20);
   const slecht = meetpunten.filter((d) => d.nu < 20).length;
 
   return (
@@ -106,7 +111,7 @@ export default function WonenPagina() {
           {ruimte ? (
             <p className="text-sm leading-relaxed pt-2" style={{ color: "var(--muted)", borderTop: "1px solid var(--card-border)" }}>
               <span className="block pt-3">
-                Gemiddeld verschil: <strong style={{ color: "var(--foreground)" }}>{fmt(ruimte.p50)} punten</strong> (marge{" "}
+                Gemiddelde verbeterruimte: <strong style={{ color: "var(--foreground)" }}>{plus(ruimte.p50)} punten</strong> (marge{" "}
                 {fmt(ruimte.p10)} tot {fmt(ruimte.p90)}). Dit is geen rapportcijfer: bij 0 vond de AI niets beters, en hoe hoger het
                 getal, hoe meer er te winnen valt.
               </span>
@@ -115,7 +120,12 @@ export default function WonenPagina() {
         </div>
       </Kaart>
 
-      <Blok titel="De onderdelen in één oogopslag">
+      <Blok titel="Hoeveel beter kan het, per onderdeel">
+        <Tekst>
+          <strong style={{ color: "var(--foreground)" }}>Verbeterruimte</strong>: hoeveel beter het beste beleid dat de AI vond uitpakt
+          dan het huidige beleid. Hoger betekent meer te verbeteren. Het is geen cijfer van 100: de punten van doelen, kosten en
+          bijeffecten tellen op en kunnen boven de 100 uitkomen.
+        </Tekst>
         <Kaart className="space-y-5">
           {onderdelen.map((s) => (
             <Link key={s.subthema} href={`/thema/wonen/${s.subthema}`} className="block space-y-1.5 group">
@@ -125,7 +135,7 @@ export default function WonenPagina() {
                 </span>
                 <span className="shrink-0 tabular-nums">
                   <span className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
-                    {fmt(s.maat === "som" ? s.achterstand.p50 : s.beleidsscore.p50)}
+                    {s.maat === "som" ? plus(s.achterstand.p50) : fmt(s.beleidsscore.p50)}
                   </span>{" "}
                   <span className="text-sm" style={{ color: "var(--muted)" }}>
                     {s.maat === "som" ? "punten" : "oude score"}
@@ -133,24 +143,31 @@ export default function WonenPagina() {
                 </span>
               </div>
               {s.maat === "som" ? (
-                <Balk waarde={s.achterstand.p50} kleur="var(--link)" marge={{ van: s.achterstand.p10, tot: s.achterstand.p90 }} />
+                <Balk waarde={s.achterstand.p50} kleur="var(--link)" marge={{ van: s.achterstand.p10, tot: s.achterstand.p90 }} max={schaalMax} />
               ) : null}
               <p className="text-sm" style={{ color: "var(--muted)" }}>
                 {s.maat === "som" ? DUIDING[s.duiding ?? "geen"] : "oude berekening, wordt herzien"}
                 {s.robuust ? "" : ", gevoelig voor keuzes"}
               </p>
+              {s.maat === "som" && s.uitsplitsing ? (
+                <p className="text-xs" style={{ color: "var(--subtle)" }}>
+                  Uit doelen {fmt(s.uitsplitsing.meetcijfers)}, lagere kosten {fmt(s.uitsplitsing.kosten)} en bijeffecten{" "}
+                  {fmt(s.uitsplitsing.bijeffecten)} punten (afgerond)
+                </p>
+              ) : null}
             </Link>
           ))}
           <p className="text-xs pt-1" style={{ color: "var(--subtle)" }}>
-            Hoe langer de balk, hoe groter het verschil met het beste beleid dat de AI vond. De lichte band is de marge. Het woord
-            eronder is voorzichtig gekozen: het hoort bij de onderkant van de marge. Klik op een onderdeel voor de onderbouwing.
+            De balk loopt tot {schaalMax} punten; de lichte band is de marge. Het woord eronder is voorzichtig gekozen: het hoort bij
+            de onderkant van de marge. Klik op een onderdeel voor de onderbouwing.
           </p>
         </Kaart>
       </Blok>
 
-      <Blok titel="Hoe het ervoor staat">
+      <Blok titel="Hoe het nu gaat">
         <Tekst>
-          Los van het beleid: op <strong style={{ color: "var(--foreground)" }}>{slecht} van de {meetpunten.length}</strong>{" "}
+          Een ander getal: elk meetpunt staat op een schaal van <strong style={{ color: "var(--foreground)" }}>0 tot 100, hoger is
+          beter</strong>. Op <strong style={{ color: "var(--foreground)" }}>{slecht} van de {meetpunten.length}</strong>{" "}
           meetpunten staat Nederland er slecht voor, met minder dan 20 van de 100. Dat is bij de zwakste landen van Europa, ver van
           het doel of bij de slechtste jaren.
         </Tekst>
@@ -164,8 +181,8 @@ export default function WonenPagina() {
                     <span style={{ color: "var(--foreground)" }} className="font-semibold">
                       {SUBDOEL[d.id] ?? d.id}
                     </span>
-                    <span className="font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>
-                      {fmt(d.nu)}
+                    <span className="shrink-0 tabular-nums" style={{ color: "var(--muted)" }}>
+                      <strong style={{ color: "var(--foreground)" }}>{fmt(d.nu)}</strong> van 100
                     </span>
                   </div>
                   <Balk waarde={d.nu} kleur={standKleur(d.nu)} />
@@ -190,7 +207,7 @@ export default function WonenPagina() {
                   </h3>
                   <span className="shrink-0 text-right tabular-nums">
                     <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
-                      {fmt(s.maat === "som" ? s.achterstand.p50 : s.beleidsscore.p50)}
+                      {s.maat === "som" ? plus(s.achterstand.p50) : fmt(s.beleidsscore.p50)}
                     </span>{" "}
                     <span className="text-sm" style={{ color: "var(--muted)" }}>
                       {s.maat === "som" ? "punten" : "oude score"}
@@ -237,7 +254,7 @@ export default function WonenPagina() {
             </p>
             <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
               0 betekent dat we geen combinatie van maatregelen vonden die met voldoende zekerheid beter is dan het huidige beleid.
-              Dat is iets anders dan perfect beleid. Hoe het in Nederland gaat, staat apart bij &quot;Hoe het ervoor staat&quot;. De AI
+              Dat is iets anders dan perfect beleid. Hoe het in Nederland gaat, staat apart bij &quot;Hoe het nu gaat&quot;. De AI
               is geen partij en vergelijkt alleen met het huidige kabinetsbeleid.
             </p>
             <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>

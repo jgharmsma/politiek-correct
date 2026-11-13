@@ -169,7 +169,7 @@ const NIET: { titel: string; tekst: string }[] = [
   {
     titel: "Geen perfect beleid",
     tekst:
-      "Het AI-beleid is het beste pakket uit de onderzochte opties. Score 100 betekent dat we geen aantoonbaar beter alternatief vonden.",
+      "Het AI-beleid is het beste pakket uit de onderzochte opties. Een verbeterruimte van 0 betekent dat we geen aantoonbaar beter alternatief vonden, niet dat het beleid perfect is. Er kan beter beleid bestaan dat we niet onderzochten.",
   },
   {
     titel: "Geen zekerheid",

@@ -130,7 +130,7 @@ export function LeesRuimte({ thema = false }: { thema?: boolean }) {
         Het getal zegt hoeveel beter het beste alternatief dat we konden onderbouwen uitpakt dan het huidige beleid, opgeteld over
         de doelen {thema ? "van een onderdeel" : "van dit onderdeel"}, de kosten en de bijeffecten. Eén punt is één punt op de meetlat van één doel. Ter vergelijking: een klein effect op één doel
         is 2 punten, een groot effect 10, en 100 euro per huishouden per jaar ook 10. 0 betekent dat we geen beter beleid vonden; dat
-        is iets anders dan perfect beleid. Hoe het gaat, staat bij &quot;Hoe het ervoor staat&quot;.
+        is iets anders dan perfect beleid. Hoe het gaat, staat bij &quot;{thema ? "Hoe het nu gaat" : "Hoe het ervoor staat"}&quot;.
       </p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
         De woorden volgen vaste grenzen op de voorzichtige schatting: onder 10 klein verschil, 10 tot 25 beperkt beter beleid, 25

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getWonenAlle, getWonenSubthemas, standSubdoelen, themaRuimte, themaScore } from "@/lib/data/publicatie";
-import { Blok, DUIDING, fmt, Kaart, Label, LeesRuimte, LeesUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "./onderdelen";
+import { getWonenAlle, getWonenSubthemas, standSubdoelen, themaRuimte } from "@/lib/data/publicatie";
+import { Blok, DUIDING, fmt, Kaart, Label, LeesRuimte, standWoord, SUBDOEL, Tekst } from "./onderdelen";
 
-// Themapagina Wonen (methodiek H10, laag 1). Themascore = gemiddelde van de gepubliceerde subthema's (4.3).
+// Themapagina Wonen (methodiek H10, laag 1). Ruimte voor beter beleid per thema = gemiddelde van de subthema's (4.3, v1.13).
 
 const BESCHRIJVING = "Hoe dicht zit het huidige woonbeleid bij het best verdedigbare beleid? Vijf onderdelen, door AI onderzocht en doorgerekend.";
 
@@ -14,86 +14,71 @@ export const metadata: Metadata = {
   openGraph: { title: "Wonen | PolitiekCorrect.com", description: BESCHRIJVING, url: "/thema/wonen" },
 };
 
+/** Kleur van een stand op de meetlat (0-100): rood bij de zwakste, groen bij de beste. */
+const standKleur = (n: number) =>
+  n < 20 ? "var(--score-kritiek)" : n < 40 ? "var(--score-matig)" : n < 80 ? "var(--score-redelijk)" : "var(--score-goed)";
+
+const klem = (n: number) => Math.min(100, Math.max(0, n));
+const pct = (n: number) => `${klem(n)}%`;
+
+/** Balk op een schaal van 0 tot 100, met optioneel de marge als lichtere band. */
+function Balk({ waarde, kleur, marge }: { waarde: number; kleur: string; marge?: { van: number; tot: number } }) {
+  return (
+    <div className="relative h-2.5 w-full rounded-full" style={{ background: "var(--band-bg)", border: "1px solid var(--card-border)" }} aria-hidden>
+      {marge ? (
+        <div
+          className="absolute inset-y-0 rounded-full opacity-30"
+          style={{ left: pct(marge.van), width: pct(klem(marge.tot) - klem(marge.van)), background: kleur }}
+        />
+      ) : null}
+      <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: pct(waarde), background: kleur }} />
+    </div>
+  );
+}
+
+function Kopje({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--subtle)" }}>
+      {children}
+    </p>
+  );
+}
+
 export default function WonenPagina() {
   const gepubliceerd = getWonenSubthemas();
   const nogNiet = getWonenAlle().filter((s) => !s.publiek);
   // v1.13: een themagetal alleen als alle onderdelen met dezelfde maat zijn berekend.
-  const metSom = gepubliceerd.filter((s) => s.maat === "som").length;
   const ruimte = themaRuimte(gepubliceerd);
-  const score = metSom === 0 ? themaScore(gepubliceerd) : null;
-  const gemengd = metSom > 0 && !ruimte;
+  const onderdelen = [...gepubliceerd].sort((a, b) => b.achterstand.p50 - a.achterstand.p50);
   const meetpunten = gepubliceerd.flatMap(standSubdoelen);
   const slecht = meetpunten.filter((d) => d.nu < 20).length;
 
   return (
-    <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
-      <header className="space-y-4">
-        <p className="text-sm font-semibold" style={{ color: "var(--subtle)" }}>
-          Thema
-        </p>
-        <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
-          Wonen
-        </h1>
-        <Tekst>
-          Huur, nieuwbouw, kopen, verduurzamen en dakloosheid. Per onderdeel zocht de AI uit hoe het nu gaat, wat het kabinet
-          doet en welke combinatie van maatregelen volgens de cijfers het meeste oplevert. Per onderdeel tonen we hoeveel ruimte er
-          is voor beter beleid: hoeveel beter die combinatie uitpakt dan het huidige beleid. Onderdelen die nog volgens de oude
-          regels zijn berekend, tonen tijdelijk een beleidsscore van 0 tot 100. Geen van beide getallen zegt hoe goed het in
-          Nederland gaat: dat staat hieronder eerst.
-        </Tekst>
-      </header>
-
-      <Blok titel="Hoe het ervoor staat">
-        <Tekst>
-          Op {slecht} van de {meetpunten.length} meetpunten staat Nederland er slecht voor, met minder dan 20 van de 100: bij de
-          zwakste landen van Europa, ver van het doel of bij de slechtste jaren. Per onderdeel staat welke meetlat we gebruiken.
-        </Tekst>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
-          {meetpunten.map((d) => (
-            <p key={d.id} className="flex items-baseline justify-between gap-3 text-sm" style={{ color: "var(--muted)" }}>
-              <span>
-                <strong style={{ color: "var(--foreground)" }}>{SUBDOEL[d.id] ?? d.id}</strong>: {standWoord(d.nu, d.schaalBasis)}
-              </span>
-              <span className="font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>
-                {fmt(d.nu)}
-              </span>
-            </p>
-          ))}
+    <div className="pagina min-h-full py-12 space-y-14" style={{ background: "var(--background)" }}>
+      <header className="grid gap-6 md:grid-cols-5 md:items-center">
+        <div className="space-y-4 md:col-span-3">
+          <p className="text-sm font-semibold" style={{ color: "var(--subtle)" }}>
+            Thema
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
+            Wonen
+          </h1>
+          <Tekst>
+            Huur, nieuwbouw, kopen, verduurzamen en dakloosheid. Per onderdeel zocht de AI uit hoe het nu gaat, wat het kabinet doet
+            en welke combinatie van maatregelen volgens de cijfers het meeste oplevert.
+          </Tekst>
+          <Tekst>
+            Het getal per onderdeel is de <strong style={{ color: "var(--foreground)" }}>ruimte voor beter beleid</strong>: hoeveel
+            beter die combinatie uitpakt dan het huidige beleid. Hoe hoger, hoe meer er te winnen valt.
+          </Tekst>
         </div>
-      </Blok>
-
-      {score ? (
-        <section className="grid gap-4 md:grid-cols-3 md:items-start">
-          <Kaart className="md:col-span-1">
-            <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-              Beleidsscore Wonen (oude berekening)
-            </p>
-            <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
-              {fmt(score.p50)}
-            </p>
-            <p className="text-sm" style={{ color: "var(--muted)" }}>
-              marge {fmt(score.p10)} tot {fmt(score.p90)}
-            </p>
-          </Kaart>
-          <div className="space-y-3 md:col-span-2">
-            <Tekst>
-              Het gemiddelde van {gepubliceerd.length} onderdelen, die even zwaar tellen. Het huidige beleid laat gemiddeld ongeveer{" "}
-              {fmt(100 - score.p50)} punten liggen ten opzichte van het beste pakket dat de AI per onderdeel vond. De marge is het
-              gemiddelde van de marges per onderdeel.
-            </Tekst>
-            <LeesUitleg herzien={gepubliceerd.some((s) => wordtHerzien(s.methodiek))} />
-          </div>
-        </section>
-      ) : null}
-
-      {ruimte ? (
-        <section className="grid gap-4 md:grid-cols-3 md:items-start">
-          <Kaart className="md:col-span-1">
+        {ruimte ? (
+          <Kaart className="md:col-span-2 space-y-2">
             <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
               Ruimte voor beter beleid, Wonen
             </p>
             <p className="flex items-baseline gap-2">
-              <span className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
+              <span className="text-6xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
                 {fmt(ruimte.p50)}
               </span>
               <span className="text-lg" style={{ color: "var(--muted)" }}>
@@ -101,71 +86,121 @@ export default function WonenPagina() {
               </span>
             </p>
             <p className="text-sm" style={{ color: "var(--muted)" }}>
-              gemiddeld over {gepubliceerd.length} onderdelen · marge {fmt(ruimte.p10)} tot {fmt(ruimte.p90)}
+              gemiddeld over {gepubliceerd.length} onderdelen, marge {fmt(ruimte.p10)} tot {fmt(ruimte.p90)}
             </p>
           </Kaart>
-          <div className="md:col-span-2">
-            <LeesRuimte thema />
-          </div>
-        </section>
-      ) : null}
-
-      {gemengd ? (
-        <section className="grid gap-4 md:grid-cols-2 md:items-start">
-          <Kaart>
+        ) : (
+          <Kaart className="md:col-span-2 space-y-2">
             <p className="font-semibold" style={{ color: "var(--foreground)" }}>
               Nog geen getal voor heel Wonen
             </p>
             <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-              We hebben de manier van schatten en van uitdrukken herzien. {metSom} van de {gepubliceerd.length} onderdelen zijn
-              volgens de nieuwe regels berekend; de andere worden opnieuw onderzocht en stellen het huidige beleid waarschijnlijk te
-              gunstig voor. Zolang de onderdelen verschillend zijn berekend, middelen we ze niet tot één getal.
+              Niet alle onderdelen zijn volgens dezelfde regels berekend. Zolang dat zo is, middelen we ze niet tot één getal.
             </p>
           </Kaart>
-          <LeesRuimte thema />
-        </section>
-      ) : null}
+        )}
+      </header>
 
-      <Blok titel="De onderdelen">
+      <Blok titel="De onderdelen in één oogopslag">
+        <Kaart className="space-y-5">
+          {onderdelen.map((s) => (
+            <Link key={s.subthema} href={`/thema/wonen/${s.subthema}`} className="block space-y-1.5 group">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="font-semibold group-hover:underline" style={{ color: "var(--foreground)" }}>
+                  {s.publiek!.naam}
+                </span>
+                <span className="shrink-0 tabular-nums">
+                  <span className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
+                    {fmt(s.maat === "som" ? s.achterstand.p50 : s.beleidsscore.p50)}
+                  </span>{" "}
+                  <span className="text-sm" style={{ color: "var(--muted)" }}>
+                    {s.maat === "som" ? "punten" : "oude score"}
+                  </span>
+                </span>
+              </div>
+              {s.maat === "som" ? (
+                <Balk waarde={s.achterstand.p50} kleur="var(--link)" marge={{ van: s.achterstand.p10, tot: s.achterstand.p90 }} />
+              ) : null}
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
+                {s.maat === "som" ? DUIDING[s.duiding ?? "geen"] : "oude berekening, wordt herzien"}
+                {s.robuust ? "" : ", gevoelig voor keuzes"}
+              </p>
+            </Link>
+          ))}
+          <p className="text-xs pt-1" style={{ color: "var(--subtle)" }}>
+            De lichte band is de marge. Schaal 0 tot 100 punten. Klik op een onderdeel voor de onderbouwing.
+          </p>
+        </Kaart>
+      </Blok>
+
+      <Blok titel="Hoe het ervoor staat">
+        <Tekst>
+          Los van het beleid: op <strong style={{ color: "var(--foreground)" }}>{slecht} van de {meetpunten.length}</strong>{" "}
+          meetpunten staat Nederland er slecht voor, met minder dan 20 van de 100. Dat is bij de zwakste landen van Europa, ver van
+          het doel of bij de slechtste jaren.
+        </Tekst>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {gepubliceerd.map((s) => (
-            <Kaart key={s.subthema} className="flex h-full flex-col gap-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
-                  {s.publiek!.naam}
-                </h3>
-                {s.maat === "som" ? (
-                  <span className="text-right">
+            <Kaart key={s.subthema} className="space-y-3">
+              <Kopje>{s.publiek!.naam}</Kopje>
+              {standSubdoelen(s).map((d) => (
+                <div key={d.id} className="space-y-1">
+                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                    <span style={{ color: "var(--foreground)" }} className="font-semibold">
+                      {SUBDOEL[d.id] ?? d.id}
+                    </span>
+                    <span className="font-semibold tabular-nums" style={{ color: "var(--foreground)" }}>
+                      {fmt(d.nu)}
+                    </span>
+                  </div>
+                  <Balk waarde={d.nu} kleur={standKleur(d.nu)} />
+                  <p className="text-xs" style={{ color: "var(--muted)" }}>
+                    {standWoord(d.nu, d.schaalBasis)}
+                  </p>
+                </div>
+              ))}
+            </Kaart>
+          ))}
+        </div>
+      </Blok>
+
+      <Blok titel="Per onderdeel">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {onderdelen.map((s) => (
+            <Kaart key={s.subthema} className="flex h-full flex-col gap-4">
+              <div className="space-y-2">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
+                    {s.publiek!.naam}
+                  </h3>
+                  <span className="shrink-0 text-right tabular-nums">
                     <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
-                      {fmt(s.achterstand.p50)}
+                      {fmt(s.maat === "som" ? s.achterstand.p50 : s.beleidsscore.p50)}
                     </span>{" "}
                     <span className="text-sm" style={{ color: "var(--muted)" }}>
-                      punten
+                      {s.maat === "som" ? "punten" : "oude score"}
                     </span>
                   </span>
-                ) : (
-                  <span className="text-right">
-                    <span className="block text-2xl font-bold" style={{ color: "var(--subtle)" }}>
-                      {fmt(s.beleidsscore.p50)}
-                    </span>
-                    <span className="block text-xs" style={{ color: "var(--subtle)" }}>
-                      oude beleidsscore, van 100
-                    </span>
-                  </span>
-                )}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {s.maat === "som" ? <Label>{DUIDING[s.duiding ?? "geen"]}</Label> : <Label>oude berekening, wordt herzien</Label>}
+                  <Label>{s.verschilAantoonbaar ? "op de meetcijfers aantoonbaar" : "op de meetcijfers niet aantoonbaar"}</Label>
+                  <Label>{s.robuust ? "robuust" : "gevoelig voor keuzes"}</Label>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {s.maat === "som" ? <Label>{DUIDING[s.duiding ?? "geen"]}</Label> : <Label>oude berekening, wordt herzien</Label>}
-                <Label>{s.verschilAantoonbaar ? "op de meetcijfers aantoonbaar" : "op de meetcijfers niet aantoonbaar"}</Label>
-                <Label>{s.robuust ? "robuust" : "gevoelig voor keuzes"}</Label>
+              <div className="space-y-1">
+                <Kopje>Hoe het nu gaat</Kopje>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                  {s.publiek!.situatie}
+                </p>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                <strong style={{ color: "var(--foreground)" }}>Hoe het nu gaat:</strong> {s.publiek!.situatie}
-              </p>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                {s.publiek!.kernzin}
-              </p>
-              <div className="mt-auto pt-2">
+              <div className="space-y-1">
+                <Kopje>Wat het voorstel doet</Kopje>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                  {s.publiek!.kernzin}
+                </p>
+              </div>
+              <div className="mt-auto pt-1">
                 <Link href={`/thema/wonen/${s.subthema}`} className="text-sm font-semibold text-link">
                   Lees de onderbouwing →
                 </Link>
@@ -174,26 +209,33 @@ export default function WonenPagina() {
           ))}
         </div>
         {nogNiet.length ? (
-          <Tekst>Nog niet gepubliceerd: {nogNiet.map((s) => s.naam).join(", ")}. Die tellen nog niet mee in de score.</Tekst>
+          <Tekst>Nog niet gepubliceerd: {nogNiet.map((s) => s.naam).join(", ")}. Die tellen nog niet mee in het getal.</Tekst>
         ) : null}
-        <div className="pt-2" />
-        <Tekst>
-          Grond en ruimte is geen apart onderdeel: het tekort en de bouwtijd die daarbij horen, zijn dezelfde cijfers als bij
-          woningbouw. Grondbeleid zit daar als maatregel in.
-        </Tekst>
       </Blok>
 
       <Blok titel="Hoe lees je dit">
-        <Tekst>
-          Bij de ruimte voor beter beleid betekent 0 dat we geen combinatie van maatregelen vonden die met voldoende zekerheid
-          beter is dan het huidige beleid; hoe hoger het getal, hoe meer beter beleid er volgens de cijfers bestaat. Bij de oude
-          beleidsscore van 0 tot 100 is het omgekeerd: 100 betekent geen beter beleid gevonden. Geen van beide betekent perfect
-          beleid. De AI is geen partij en vergelijkt alleen met het huidige kabinetsbeleid.{" "}
-          <Link href="/methodiek" className="text-link">
-            Zo rekenen we
-          </Link>
-          .
-        </Tekst>
+        <div className="grid gap-4 md:grid-cols-2 md:items-start">
+          <LeesRuimte thema />
+          <Kaart className="space-y-2">
+            <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+              Wat de getallen niet zeggen
+            </p>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+              0 betekent dat we geen combinatie van maatregelen vonden die met voldoende zekerheid beter is dan het huidige beleid.
+              Dat is iets anders dan perfect beleid. Hoe het in Nederland gaat, staat apart bij &quot;Hoe het ervoor staat&quot;. De AI
+              is geen partij en vergelijkt alleen met het huidige kabinetsbeleid.
+            </p>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+              Grond en ruimte is geen apart onderdeel: het tekort en de bouwtijd die daarbij horen, zijn dezelfde cijfers als bij
+              woningbouw. Grondbeleid zit daar als maatregel in.
+            </p>
+            <p className="text-sm">
+              <Link href="/methodiek" className="text-link font-semibold">
+                Zo rekenen we →
+              </Link>
+            </p>
+          </Kaart>
+        </div>
       </Blok>
     </div>
   );

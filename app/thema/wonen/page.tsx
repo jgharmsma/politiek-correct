@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getWonenAlle, getWonenSubthemas, standSubdoelen, themaRuimte } from "@/lib/data/publicatie";
-import { Blok, DUIDING, fmt, Kaart, Label, LeesRuimte, standWoord, SUBDOEL, Tekst } from "./onderdelen";
+import { Blok, DUIDING, fmt, Kaart, Label, LeesRuimte, plus, standWoord, SUBDOEL, Tekst } from "./onderdelen";
 
 // Themapagina Wonen (methodiek H10, laag 1). Ruimte voor beter beleid per thema = gemiddelde van de subthema's (4.3, v1.13).
 
@@ -19,9 +19,6 @@ const standKleur = (n: number) =>
   n < 20 ? "var(--score-kritiek)" : n < 40 ? "var(--score-matig)" : n < 80 ? "var(--score-redelijk)" : "var(--score-goed)";
 
 const klem = (n: number) => Math.min(100, Math.max(0, n));
-
-/** Verbeterruimte met plusteken, zodat hij niet als cijfer van 100 leest. */
-const plus = (n: number) => (Math.round(n) > 0 ? `+${fmt(n)}` : fmt(n));
 
 /** Balk van 0 tot max (standaard 100), met optioneel de marge als lichtere band. */
 function Balk({ waarde, kleur, marge, max = 100 }: { waarde: number; kleur: string; marge?: { van: number; tot: number }; max?: number }) {

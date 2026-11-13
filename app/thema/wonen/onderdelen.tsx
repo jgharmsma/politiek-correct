@@ -107,6 +107,9 @@ export function meetlatUitleg(basis: string | null): string {
   return (MEETLAT[basis ?? ""] ?? MEETLAT_ONBEKEND).uitleg;
 }
 
+/** Verbeterruimte met plusteken, zodat hij niet als cijfer van 100 leest. */
+export const plus = (n: number) => (Math.round(n) > 0 ? `+${fmt(n)}` : fmt(n));
+
 /** Vóór methodiek 1.12 berekend: de score wordt herzien (v1.12, eerlijk schatten). */
 export const wordtHerzien = (methodiek: string) => methodiek.split(".").map(Number).reduce((a, x, i) => a + x / 1000 ** i, 0) < 1.012;
 
@@ -124,13 +127,13 @@ export function LeesRuimte({ thema = false }: { thema?: boolean }) {
   return (
     <Kaart className="space-y-2">
       <p className="font-semibold" style={{ color: "var(--foreground)" }}>
-        Hoe je de ruimte voor beter beleid leest
+        Hoe je de verbeterruimte leest
       </p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-        Het getal zegt hoeveel beter het beste alternatief dat we konden onderbouwen uitpakt dan het huidige beleid, opgeteld over
+        De verbeterruimte (in de methodiek: ruimte voor beter beleid) zegt hoeveel beter het beste alternatief dat we konden onderbouwen uitpakt dan het huidige beleid, opgeteld over
         de doelen {thema ? "van een onderdeel" : "van dit onderdeel"}, de kosten en de bijeffecten. Eén punt is één punt op de meetlat van één doel. Ter vergelijking: een klein effect op één doel
         is 2 punten, een groot effect 10, en 100 euro per huishouden per jaar ook 10. 0 betekent dat we geen beter beleid vonden; dat
-        is iets anders dan perfect beleid. Hoe het gaat, staat bij &quot;{thema ? "Hoe het nu gaat" : "Hoe het ervoor staat"}&quot;.
+        is iets anders dan perfect beleid. Het is geen cijfer van 100: hoger betekent meer te verbeteren, en het getal kan boven de 100 uitkomen. Hoe het gaat, staat bij &quot;Hoe het nu gaat&quot;, op een eigen schaal van 0 tot 100 waar hoger beter is.
       </p>
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
         De woorden volgen vaste grenzen op de voorzichtige schatting: onder 10 klein verschil, 10 tot 25 beperkt beter beleid, 25

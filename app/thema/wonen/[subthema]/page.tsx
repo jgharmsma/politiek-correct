@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getWonenSubthema, getWonenSubthemas, standSubdoelen, SubthemaPublicatie, Wijziging } from "@/lib/data/publicatie";
-import { Alineas, Blok, DUIDING, fmt, GROEP, Kaart, Label, LeesRuimte, LeesUitleg, meetlatUitleg, standWoord, SUBDOEL, Tekst, wordtHerzien } from "../onderdelen";
+import { Alineas, Blok, DUIDING, fmt, GROEP, Kaart, Label, LeesRuimte, LeesUitleg, meetlatUitleg, plus, standWoord, SUBDOEL, Tekst, wordtHerzien } from "../onderdelen";
 
 // Subthemapagina (methodiek H10, laag 2). Getallen uit lib/data/publicatie/wonen-<subthema>.json (scripts/publicatie.py),
 // teksten uit het veld `publiek` (onderzoek/wonen/<subthema>/publiek.json, getoetst door de toetser, controle 9).
@@ -138,8 +138,11 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
         <Tekst>{p.vraag}</Tekst>
       </header>
 
-      <Blok titel="Hoe het ervoor staat">
+      <Blok titel="Hoe het nu gaat">
         <Tekst>{p.situatie}</Tekst>
+        <p className="text-sm" style={{ color: "var(--subtle)" }}>
+          Elk meetpunt staat op een schaal van 0 tot 100: hoger is beter.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {stand.map((d) => (
             <Kaart key={d.id} className="flex h-full flex-col gap-2">
@@ -181,74 +184,79 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
         </div>
       </Blok>
 
-      <section className="grid gap-4 md:grid-cols-3 md:items-start">
-        {som ? (
-          <Kaart className="md:col-span-1">
-            <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-              Ruimte voor beter beleid
-            </p>
-            <p className="flex items-baseline gap-2">
-              <span className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
-                {fmt(ach.p50)}
-              </span>
-              <span className="text-lg" style={{ color: "var(--muted)" }}>
-                punten
-              </span>
-            </p>
-            {s.duiding ? (
-              <p className="font-semibold" style={{ color: "var(--foreground)" }}>
-                {DUIDING[s.duiding]}
+      <Blok titel="Hoeveel beter kan het">
+        <section className="grid gap-4 md:grid-cols-3 md:items-start">
+          {som ? (
+            <Kaart className="md:col-span-1">
+              <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
+                Verbeterruimte
               </p>
-            ) : null}
-            {drager && ach.p50 > 0.5 ? (
-              <p className="text-sm mb-1" style={{ color: "var(--muted)" }}>
-                vooral door {drager}
-                {s.verschilAantoonbaar ? "" : "; op de meetcijfers alleen niet aantoonbaar"}
+              <p className="flex items-baseline gap-2">
+                <span className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
+                  {plus(ach.p50)}
+                </span>
+                <span className="text-lg" style={{ color: "var(--muted)" }}>
+                  punten
+                </span>
               </p>
-            ) : null}
-            <p className="text-sm" style={{ color: "var(--muted)" }}>
-              marge {fmt(ach.p10)} tot {fmt(ach.p90)}, opgeteld over doelen, kosten en bijeffecten
-            </p>
-          </Kaart>
-        ) : (
-          <Kaart className="md:col-span-1">
-            <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
-              Beleidsscore
-            </p>
-            <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
-              {fmt(bs.p50)}
-            </p>
-            <p className="text-sm" style={{ color: "var(--muted)" }}>
-              hoe dicht het huidige beleid bij het beste gevonden alternatief zit · marge {fmt(bs.p10)} tot {fmt(bs.p90)}
-            </p>
-          </Kaart>
-        )}
-        <div className="space-y-3 md:col-span-2">
-          <Tekst>
-            {(som ? ach.p50 <= 0.5 : bs.p50 >= 99.5)
-              ? "We vonden geen pakket dat met voldoende zekerheid beter is dan het huidige beleid. Dat betekent niet dat het beleid perfect is."
-              : som
-                ? `Het huidige beleid laat ongeveer ${fmt(ach.p50)} punten liggen ten opzichte van het beste pakket dat de AI vond, opgeteld over de doelen van dit onderdeel en de kosten.`
-                : `Het huidige beleid zit ongeveer ${fmt(ach.p50)} punten onder het beste pakket dat de AI vond. Bij 100 hadden we geen alternatief gevonden dat met voldoende zekerheid beter is.`}{" "}
-            {s.verschilAantoonbaar
-              ? ""
-              : s.controle && s.controle.voorzichtig > 0
-                ? `Op de cijfers die we meten, is het verschil tussen het voorstel en het huidige beleid niet met voldoende zekerheid aan te tonen. De voorsprong van het voorstel komt vooral ${
-                    !s.uitsplitsing ? "uit kosten of bijeffecten" : s.uitsplitsing.bijeffecten >= s.uitsplitsing.kosten ? "uit bijeffecten op andere doelen" : "uit lagere kosten"
-                  }.`
-                : "Het verschil tussen het voorstel en het huidige beleid is niet met voldoende zekerheid aan te tonen."}
-          </Tekst>
-          {s.uitsplitsing && s.uitsplitsing.totaal >= 0.5 ? (
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
+                hoger is meer te verbeteren; geen cijfer van 100
+              </p>
+              {s.duiding ? (
+                <p className="font-semibold" style={{ color: "var(--foreground)" }}>
+                  {DUIDING[s.duiding]}
+                </p>
+              ) : null}
+              {drager && ach.p50 > 0.5 ? (
+                <p className="text-sm mb-1" style={{ color: "var(--muted)" }}>
+                  vooral door {drager}
+                  {s.verschilAantoonbaar ? "" : "; op de meetcijfers alleen niet aantoonbaar"}
+                </p>
+              ) : null}
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
+                marge {fmt(ach.p10)} tot {fmt(ach.p90)}, opgeteld over doelen, kosten en bijeffecten
+              </p>
+            </Kaart>
+          ) : (
+            <Kaart className="md:col-span-1">
+              <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
+                Beleidsscore
+              </p>
+              <p className="text-6xl font-bold" style={{ color: "var(--foreground)" }}>
+                {fmt(bs.p50)}
+              </p>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
+                hoe dicht het huidige beleid bij het beste gevonden alternatief zit · marge {fmt(bs.p10)} tot {fmt(bs.p90)}
+              </p>
+            </Kaart>
+          )}
+          <div className="space-y-3 md:col-span-2">
             <Tekst>
-              <strong style={{ color: "var(--foreground)" }}>Waar de punten vandaan komen:</strong> ongeveer{" "}
-              {fmt(s.uitsplitsing.meetcijfers)} uit de cijfers die we meten, {fmt(s.uitsplitsing.kosten)} uit kosten en{" "}
-              {fmt(s.uitsplitsing.bijeffecten)} uit bijeffecten op andere doelen, zoals regeldruk of inkomen. Bijeffecten zijn inschattingen
-              van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
+              {(som ? ach.p50 <= 0.5 : bs.p50 >= 99.5)
+                ? "We vonden geen pakket dat met voldoende zekerheid beter is dan het huidige beleid. Dat betekent niet dat het beleid perfect is."
+                : som
+                  ? `Het huidige beleid laat ongeveer ${fmt(ach.p50)} punten liggen ten opzichte van het beste pakket dat de AI vond, opgeteld over de doelen van dit onderdeel en de kosten.`
+                  : `Het huidige beleid zit ongeveer ${fmt(ach.p50)} punten onder het beste pakket dat de AI vond. Bij 100 hadden we geen alternatief gevonden dat met voldoende zekerheid beter is.`}{" "}
+              {s.verschilAantoonbaar
+                ? ""
+                : s.controle && s.controle.voorzichtig > 0
+                  ? `Op de cijfers die we meten, is het verschil tussen het voorstel en het huidige beleid niet met voldoende zekerheid aan te tonen. De voorsprong van het voorstel komt vooral ${
+                      !s.uitsplitsing ? "uit kosten of bijeffecten" : s.uitsplitsing.bijeffecten >= s.uitsplitsing.kosten ? "uit bijeffecten op andere doelen" : "uit lagere kosten"
+                    }.`
+                  : "Het verschil tussen het voorstel en het huidige beleid is niet met voldoende zekerheid aan te tonen."}
             </Tekst>
-          ) : null}
-          {som ? <LeesRuimte /> : <LeesUitleg herzien={wordtHerzien(s.methodiek)} />}
-        </div>
-      </section>
+            {s.uitsplitsing && s.uitsplitsing.totaal >= 0.5 ? (
+              <Tekst>
+                <strong style={{ color: "var(--foreground)" }}>Waar de punten vandaan komen:</strong> ongeveer{" "}
+                {fmt(s.uitsplitsing.meetcijfers)} uit de cijfers die we meten, {fmt(s.uitsplitsing.kosten)} uit kosten en{" "}
+                {fmt(s.uitsplitsing.bijeffecten)} uit bijeffecten op andere doelen, zoals regeldruk of inkomen. Bijeffecten zijn inschattingen
+                van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
+              </Tekst>
+            ) : null}
+            {som ? <LeesRuimte /> : <LeesUitleg herzien={wordtHerzien(s.methodiek)} />}
+          </div>
+        </section>
+      </Blok>
 
       <Blok titel="Wat we meten">
         <Alineas teksten={p.watWeMeten} />

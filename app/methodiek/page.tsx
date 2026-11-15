@@ -8,12 +8,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/methodiek" },
 };
 
-// Houd deze pagina gelijk met docs/methodiek.md (v1.13). Gewone taal; het jargon staat alleen in het volledige document.
-const VERSIE = "1.13";
-const VASTGESTELD = "9 november 2026";
+// Houd deze pagina gelijk met docs/methodiek.md. Gewone taal; het jargon staat alleen in het volledige document.
+const VERSIE = "1.15";
+const VASTGESTELD = "15 november 2026";
 
 const NAV: { href: string; label: string }[] = [
   { href: "#stappen", label: "Stappen" },
+  { href: "#argumenten", label: "Argumenten" },
   { href: "#beleidsscore", label: "Het getal" },
   { href: "#kaders", label: "Kaders" },
   { href: "#harde-regels", label: "Harde regels" },
@@ -31,7 +32,7 @@ const STAPPEN: { titel: string; tekst: string }[] = [
   {
     titel: "Alle opties verzamelen",
     tekst:
-      "We verzamelen wat het kabinet nu doet, en alle serieuze alternatieven: uit de programma's van alle partijen in de Tweede Kamer, van planbureaus en adviesraden, en wat in andere landen werkt of juist niet.",
+      "We verzamelen wat het kabinet nu doet, en alle serieuze alternatieven: uit de programma's van alle partijen in de Tweede Kamer, van planbureaus en adviesraden, en wat in andere landen werkt of juist niet. Daarnaast halen we toetsbare argumenten uit het publieke debat. Dat is geen peiling. Een argument telt door wat het zegt, niet door wie het zegt of hoe vaak het terugkomt.",
   },
   {
     titel: "Blind beoordelen",
@@ -136,7 +137,7 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
   {
     titel: "Wat mensen zelf ervaren",
     tekst:
-      "Per thema zoeken we welke problemen mensen en organisaties van alle kanten zelf noemen, en of ons onderzoek die ziet. Zo'n controle verandert de score niet, maar een probleem dat breed gevoeld wordt en nergens in de berekening zit, moet eerst een plek krijgen.",
+      "Per thema zoeken we welke problemen mensen en organisaties van alle kanten zelf noemen, en of ons onderzoek die ziet. Publieke discussies leveren daarnaast onderzoeksvragen, ook als de deelnemers niet representatief zijn. We halen de emotie en de politieke formulering eraf en toetsen de hypothese. Zo'n bijdrage volgt de publieke opinie niet en zet zelf geen punten op de score. Een probleem dat breed gevoeld wordt en nergens in de berekening zit, moet eerst een plek krijgen.",
   },
   {
     titel: "Hangt het af van een keuze?",
@@ -233,7 +234,7 @@ export default function MethodiekPagina() {
           en welke keuzes vastliggen.
         </p>
         <p className="text-sm" style={{ color: "var(--subtle)", maxWidth: "none" }}>
-          Methodiek versie {VERSIE}, vastgesteld op {VASTGESTELD}. Wie wat doet staat op{" "}
+          Methodiek versie {VERSIE}, vastgesteld op {VASTGESTELD}. Versie 1.14 voegde regels toe over hoger recht en kosten die van een andere maatregel afhangen. Versie 1.15 voegt de publieke argumententoets toe. Doelen, gewichten en scorelogica blijven gelijk. Wie wat doet staat op{" "}
           <Link href="/werkwijze" className="text-link">
             Hoe de AI werkt
           </Link>
@@ -282,6 +283,57 @@ export default function MethodiekPagina() {
             </li>
           ))}
         </ol>
+      </Sectie>
+
+      <Sectie titel="Publieke argumenten" id="argumenten">
+        <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+          Als er over een wet, een belasting of een kabinetsplan wordt gepraat, kan daar een bruikbaar argument in zitten.
+          We gebruiken dat debat als bron van onderzoeksvragen. We volgen er de publieke opinie niet mee.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {[
+            ["Geen peiling", "Deelnemers hoeven niet representatief te zijn. Hoe vaak een argument terugkomt, telt niet."],
+            ["Geen personen", "Politieke achtergrond en identiteit spelen geen rol. We onderzoeken het argument, niet de auteur."],
+            ["Eerst neutraliseren", "De AI haalt emotie en politieke formulering eraf en houdt de inhoudelijke claim over."],
+            ["Geen directe score", "Een bijdrage zet zelf geen punten. Alleen een vastgesteld effect of een gecorrigeerde aanname kan de berekening veranderen."],
+            ["Ook als het niet klopt", "Een serieus onderzocht argument levert kennis op, ook wanneer het wordt weerlegd."],
+            ["Zelfde regels", "De acht doelen, de gewichten en de harde regels blijven. Nieuwe inzichten gaan door het bestaande onderzoek."],
+          ].map(([titel, tekst]) => (
+            <Kaart key={titel}>
+              <p className="font-semibold mb-1" style={{ color: "var(--foreground)" }}>
+                {titel}
+              </p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                {tekst}
+              </p>
+            </Kaart>
+          ))}
+        </div>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+          De eerste proef, over een belastingmaatregel, staat op{" "}
+          <Link href="/argumenten" className="text-link">
+            Publieke argumenten
+          </Link>
+          . Daar is te zien wat er is onderzocht en wat dat heeft opgeleverd. Zonder gegevens tonen we geen aantallen.
+        </p>
+        <details className="rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+          <summary className="cursor-pointer font-semibold" style={{ color: "var(--foreground)" }}>
+            Hoe een argument wordt verwerkt
+          </summary>
+          <div className="mt-4">
+            <Lijst
+              items={[
+                "We koppelen een beleidsontwikkeling aan een bestaand dossier, of noteren een kandidaat voor een nieuw dossier. Wat er is voorgesteld of besloten, komt uit een primaire bron.",
+                "Bijdragen komen alleen binnen via een toegestane weg: handmatig aangeleverd, met toestemming ingestuurd, of later via een koppeling die de gebruiksvoorwaarden toestaat. Automatisch pagina's uitlezen of reageren op sociale media doen we niet.",
+                "Uit een lang bericht halen we de toetsbare zin. Beledigingen en politieke labels blijven buiten de hypothese. Een praktijkverhaal kan wel een reëel probleem beschrijven.",
+                "Gelijke argumenten worden samengevoegd. Een verschil in reikwijdte, bijvoorbeeld alleen kleine ondernemers of alle bedrijven, blijft apart. Eén uniek argument is genoeg om te onderzoeken.",
+                "Een hypothese wordt nieuw onderzoek, een herbeoordeling, al onderzocht, te mager, buiten het domein, of niet empirisch toetsbaar. Die klasse is na te lezen.",
+                "Klopt een inzicht, dan herberekent het rekenmodel het dossier. De vorige versie blijft staan. Een onbewezen hypothese of een morele voorkeur verandert de score niet.",
+                "Een bericht aan de auteur is een onderzoeksupdate, wordt door een mens gecontroleerd en handmatig geplaatst. We noemen de auteur niet in het openbaar zonder grondslag.",
+              ]}
+            />
+          </div>
+        </details>
       </Sectie>
 
       <Sectie titel="Wat het getal betekent" id="beleidsscore">

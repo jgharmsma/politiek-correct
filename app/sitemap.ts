@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getWonenSubthemas } from "@/lib/data/publicatie";
 import { SITE_URL } from "@/lib/site";
 
-const STATISCHE_PADEN = ["", "/methodiek", "/werkwijze", "/over", "/contact"] as const;
+const STATISCHE_PADEN = ["", "/methodiek", "/argumenten", "/werkwijze", "/over", "/contact"] as const;
 
 
 export default function sitemap(): MetadataRoute.Sitemap {

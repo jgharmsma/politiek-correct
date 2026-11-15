@@ -159,6 +159,12 @@ Het bronscript controleert of `citaat` in de bron voorkomt. Bij datasets is `cit
 
 Brontypen: `gemeten` (representatief onderzoek), `instantie` (ombudsman, commissies, toezichthouders), `burger` (initiatieven, petities, protesten), `belangenorganisatie`, `media`. Het rekenmodel leest dit bestand niet.
 
+## argumenten (methodiek 5.6, v1.15)
+
+Interne registers staan in `onderzoek/argumenten/`. Het rekenmodel leest ze niet. Publieke aantallen en hypothesen komen uit `lib/data/argumenten/`, gevuld met `npx tsx scripts/argumenten.ts publiceer`. Formaat en grenzen: `docs/argumententoets.md`.
+
+Een register bevat bijdragen, unieke argumenten, een klasse, een levensloop, eventueel een herziening en concepten voor terugkoppeling. De publieke export bevat geen afzender, geen ruwe tekst en geen score. `verkrijging: "scrape"` en `"api"` worden geweigerd.
+
 ## inventaris.json
 
 ```json

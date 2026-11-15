@@ -11,6 +11,7 @@ export default function SiteFooter() {
         <PageFooterNav
           links={[
             { href: "/methodiek", label: "Methodiek" },
+            { href: "/argumenten", label: "Argumenten" },
             { href: "/werkwijze", label: "Werkwijze" },
             { href: "/over", label: "Over" },
             { href: "/contact", label: "Contact" },

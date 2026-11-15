@@ -76,7 +76,7 @@ const STAPPEN: { titel: string; tekst: string }[] = [
   {
     titel: "Inventaris",
     tekst:
-      "Per subthema: wat doet het kabinet nu, en welke andere maatregelen liggen er, van alle partijen in de Tweede Kamer, planbureaus, adviesraden en het buitenland. Ook het sterkste argument van elke politieke stroming wordt opgeschreven.",
+      "Per subthema: wat doet het kabinet nu, en welke andere maatregelen liggen er, van alle partijen in de Tweede Kamer, planbureaus, adviesraden en het buitenland. Ook het sterkste argument van elke politieke stroming wordt opgeschreven. Toetsbare argumenten uit het publieke debat komen hierbij, zonder de afzender. Die veranderen de score pas als het rekenmodel een effect opnieuw vaststelt.",
   },
   {
     titel: "Neutraal herschrijven",

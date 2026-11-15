@@ -1,6 +1,6 @@
 # Stappenplan en overdracht
 
-Laatst bijgewerkt: 2026-11-11. Dit is het startpunt voor elke nieuwe sessie, ook vanuit een ander Claude-account of een andere tool: wat het project is, hoe we werken, wat er staat en wat de volgende taken zijn. Werk het bij aan het eind van elke sessie: pas "Stand" en "Volgende taken" aan, zet besluiten in de tabel en laat oude verslagen weg (die staan in git). Oudere historie: `docs/historie.md`.
+Laatst bijgewerkt: 2026-11-15. Dit is het startpunt voor elke nieuwe sessie, ook vanuit een ander Claude-account of een andere tool: wat het project is, hoe we werken, wat er staat en wat de volgende taken zijn. Werk het bij aan het eind van elke sessie: pas "Stand" en "Volgende taken" aan, zet besluiten in de tabel en laat oude verslagen weg (die staan in git). Oudere historie: `docs/historie.md`.
 
 ## In het kort
 
@@ -37,9 +37,11 @@ Deze staan ook in het Claude-geheugen van één account; hier zijn ze voor ieder
 
 Deploy naar Homelab1: `~/homelab/apps/politiek-correct.md` (staging, build, back-up, rsync met verwachte exitcode 23, `homelab-appctl restart`, curl lokaal en publiek).
 
-## Stand (2026-11-11)
+## Stand (2026-11-15)
 
-Wonen is volledig gepubliceerd. Live sinds 2026-11-11 08:34, back-up van de vorige versie: `~/backups/politiek-correct-20261111-083340.tar.gz` op Homelab1 (`cursor-admin`). Laatste commit: "Wonen-pagina's: kostenlabel bij schrappen, kleine kosten en waarden op de schaalrand."
+Methodiek 1.15 (publieke argumententoets) staat in de repo en is niet gedeployed. De gepubliceerde Wonen-scores zijn niet herberekend. De site toont een proef op `/argumenten`: 13 zelf aangeleverde inzendingen, geen uitspraak over het belastingstelsel, geen wijziging van een beleidsscore. Technische grenzen: `docs/argumententoets.md`.
+
+Wonen is volledig gepubliceerd. Live sinds 2026-11-11 08:34, back-up van de vorige versie: `~/backups/politiek-correct-20261111-083340.tar.gz` op Homelab1 (`cursor-admin`). Laatste gepubliceerde commit vóór 1.15: "Wonen-pagina's: kostenlabel bij schrappen, kleine kosten en waarden op de schaalrand."
 
 | Subthema | Methodiek | Ruimte voor beter beleid (P50) | Duiding | Robuust | Toetsen |
 |---|---|---|---|---|---|
@@ -62,18 +64,20 @@ Losse branch: `task/task_60e645daa3` (rooktest runnerketen, 31-10), niet samenge
 
 In volgorde van belang. Kleine punten mogen samen in één ronde.
 
-1. **Themapagina Wonen bijwerken.** De intro zegt nog dat onderdelen "volgens de oude regels" een beleidsscore van 0 tot 100 tonen; alle vijf staan nu op 1.13 of 1.14. Tekst en eventueel het themagetal nalopen (methodiek 1.13: themagetal pas als alle onderdelen op de nieuwe maat staan). Sofie en Juno, deploy na akkoord.
-2. **Vaste modelvarianten in het rekenmodel.** Toetsers vroegen bij drie subthema's naar uitkomsten "zonder het deel boven 100" en "pakket zonder bijeffecten". Die mogen nu niet in teksten omdat ze niet uit datavelden komen. Laat `reken.ts`/`publicatie.py` ze vast berekenen en opslaan, zodat publieksteksten ze kunnen gebruiken.
-3. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; het label "Besparing door schrappen" bij afbouw; afronding 0,2 tegenover 0,3 bij woningbouw.
-4. **Ijkpunt planbureaus bijwerken.** `onderzoek/wonen/*/ijkpunt.json` staat nog op concept en kent de nieuwe voorstellen van de 1.14-ronde niet.
-5. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
-6. **Woningbouw naar 1.14?** Nagaan of 1.14 (verplicht door hoger recht, afhankelijke kosten, pakket met variant) woningbouw raakt. Zo niet: zo laten en vastleggen.
-7. **Volgende thema's.** De oudere kaders opnieuw opzetten volgens de werkwijze van Wonen (methodiek 1.14), te beginnen met de thema's waarvan het kader al goedgekeurd is. Runner-taken kosten geld: eerst akkoord van Jaap.
+1. **Argumententoets live zetten, na akkoord.** Methodiek 1.15 en `/argumenten` deployen volgens `~/homelab/apps/politiek-correct.md`. Nog niet live: bronkoppelingen, een steekproef door mensen op de classificaties, en een herberekening van een echt dossier.
+2. **Themapagina Wonen bijwerken.** De intro zegt nog dat onderdelen "volgens de oude regels" een beleidsscore van 0 tot 100 tonen; alle vijf staan nu op 1.13 of 1.14. Tekst en eventueel het themagetal nalopen (methodiek 1.13: themagetal pas als alle onderdelen op de nieuwe maat staan). Sofie en Juno, deploy na akkoord.
+3. **Vaste modelvarianten in het rekenmodel.** Toetsers vroegen bij drie subthema's naar uitkomsten "zonder het deel boven 100" en "pakket zonder bijeffecten". Die mogen nu niet in teksten omdat ze niet uit datavelden komen. Laat `reken.ts`/`publicatie.py` ze vast berekenen en opslaan, zodat publieksteksten ze kunnen gebruiken.
+4. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; het label "Besparing door schrappen" bij afbouw; afronding 0,2 tegenover 0,3 bij woningbouw.
+5. **Ijkpunt planbureaus bijwerken.** `onderzoek/wonen/*/ijkpunt.json` staat nog op concept en kent de nieuwe voorstellen van de 1.14-ronde niet.
+6. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
+7. **Woningbouw naar 1.14?** Nagaan of 1.14 (verplicht door hoger recht, afhankelijke kosten, pakket met variant) woningbouw raakt. Zo niet: zo laten en vastleggen.
+8. **Volgende thema's.** De oudere kaders opnieuw opzetten volgens de werkwijze van Wonen (methodiek 1.14), te beginnen met de thema's waarvan het kader al goedgekeurd is. Runner-taken kosten geld: eerst akkoord van Jaap.
 
 ## Besluiten (recent)
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-15 | Methodiek 1.15: publieke argumententoets als bron van hypotheses onder stap 2. Geen score zonder nieuw dossier en rekenmodel. Niet gedeployed. |
 | 2026-11-11 | Wonen huur, koopmarkt, verduurzaming en dakloosheid onder 1.14 gepubliceerd (akkoord Jaap) |
 | 2026-11-10 | Methodiek 1.14: verplicht door hoger recht (6.2 regel 2), afhankelijke kosten (H11.60), pakket met variant laat het vervangen deel vallen (6.1) |
 | 2026-11-10 | Hoofdagent: getallen en duiding in publieksteksten alleen uit datavelden |

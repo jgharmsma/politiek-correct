@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArgumentenBlok } from "@/app/components/ArgumentenBlok";
+import { argumentenVoorSubthema, type PubliekBestand } from "@/lib/argumenten/publiek";
+import argumentenBestand from "@/lib/data/argumenten/proef.json";
 import { getWonenSubthema, getWonenSubthemas, standSubdoelen, SubthemaPublicatie, Wijziging } from "@/lib/data/publicatie";
 import { Alineas, Blok, DUIDING, fmt, GROEP, Kaart, Label, LeesRuimte, LeesUitleg, meetlatUitleg, plus, standWoord, SUBDOEL, Tekst, wordtHerzien } from "../onderdelen";
 
@@ -102,6 +105,7 @@ function WijzigingKaart({ w, s }: { w: Wijziging; s: SubthemaPublicatie }) {
 export default async function SubthemaPagina({ params }: { params: Promise<{ subthema: string }> }) {
   const s = getWonenSubthema((await params).subthema);
   if (!s?.publiek) notFound();
+  const publiekeArgumenten = argumentenVoorSubthema(argumentenBestand as PubliekBestand, "wonen", s.subthema);
   const p = s.publiek;
   const bs = s.beleidsscore;
   const toevoegen = s.wijzigingen.filter((w) => w.actie === "toevoegen");
@@ -283,6 +287,8 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
           </ul>
         </Blok>
       ) : null}
+
+      {publiekeArgumenten ? <ArgumentenBlok dossier={publiekeArgumenten} /> : null}
 
       <Blok titel="Wat het kabinet nu doet">
         <Alineas teksten={p.watHetKabinetDoet} />

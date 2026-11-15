@@ -42,6 +42,13 @@ export default function SiteNav() {
             Werkwijze
           </Link>
           <Link
+            href="/argumenten"
+            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
+            style={{ color: "var(--muted)" }}
+          >
+            Argumenten
+          </Link>
+          <Link
             href="/methodiek"
             className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
             style={{ color: "var(--muted)" }}

@@ -1,0 +1,41 @@
+# Proef: omslagpunt woningzoekenden bij Betaalbaarheid huur
+
+Datum: 2026-11-17. Uitgevoerd door de hoofdagent naar aanleiding van een externe review (stappenplan, taak 1). Kosten: alleen CPU, ongeveer 15 minuten rekentijd, geen runner-taken. Script: `scripts/omslagpunt.ts`.
+
+## Vraag
+
+Woningzoekenden tellen bij huur alleen als bijeffect mee: het kader meet de woonlasten van wie al een woning heeft, en `toegang-huurwoning` is context zonder schaal (geen indicator die aan H11.22 en H11.26 voldoet). Hoe groot moet een extra nadeel voor woningzoekenden zijn voordat het gekozen pakket verandert?
+
+## Opzet
+
+- Dossier, trekkingen (1000, vaste seed) en alle andere aannames blijven gelijk.
+- Tien maatregelen hebben in de mediaan van de runs een negatief bijeffect op gelijke kansen (D4, toegang tot wonen). Elk krijgt er een extra nadeel van P punten bij, met dezelfde onzekerheid als een bijeffect. Ter vergelijking: een klein bijeffect is 2 punten, een groot 10 (H11.56). Deze maatregelen hebben nu al -1 op D4, dus 2 punten nadeel.
+- P = 0 geeft precies het gepubliceerde pakket en een achterstand van 91,2 (controle).
+
+## Uitkomst
+
+| Extra nadeel P | Achterstand P10 / P50 | Valt uit het pakket |
+|---|---|---|
+| 0 | 67,6 / 91,2 | niets (gepubliceerd pakket) |
+| 1 | 66,3 / 89,3 | lokale referentiehuur (Mietspiegel-model) |
+| 2 tot 5 | ongeveer 66 / 88 | referentiehuur, uitbreiding huurregulering tot 250 WWS-punten |
+| 7 tot 30 | 67 tot 81 / 91 tot 115 | daarnaast de eenmalige verlaging van sociale huren met 10% |
+| 50 | 90,4 / 134,6 | daarnaast het verlaagde btw-tarief op nieuwbouw sociale en middenhuur |
+
+Bij P = 2 en 3 komt actieve handhaving van maximale huurprijzen erbij. Bij P = 15 valt ook het afschaffen van de huursombenadering weg. Die twee wisselingen staan op de rand en zijn ruis van de lokale zoektocht.
+
+## Wat dit zegt
+
+1. **Het hoofdgetal en de duiding zijn robuust.** De voorzichtige schatting blijft bij elk extra nadeel boven 50, dus "veel beter beleid gevonden" blijft staan. Bij een groot nadeel wordt de ruimte zelfs groter, omdat het huidige beleid ook een maatregel met een D4-nadeel bevat (de vermogenstoets) die het voorstel schrapt.
+2. **De samenstelling van het pakket is dat niet.** Twee maatregelen voor huurregulering staan in het pakket met een marge van 1 tot 2 punten. Het omslagpunt ligt bij een totaal D4-nadeel van 3 tot 4 punten, tussen een klein (2) en een groot (10) bijeffect.
+3. **Het omslagpunt ligt binnen het plausibele bereik.** Bronnen over vergelijkbare regulering wijzen op een merkbaar aanbodeffect: in San Francisco 15% minder huuraanbod bij getroffen verhuurders (al in de inventaris); in Nederland daalde het aantal vrijkomende vrije-sectorwoningen in het kwartaal na de Wet betaalbare huur met 37,6% (JLL), en kromp de private huursector sinds 2024 met ongeveer 13.000 woningen (Kamerantwoord). Het kabinet wijst die krimp niet alleen aan de wet toe; de cijfers verschillen per bron. Een nadeel tussen klein en groot is dus goed verdedigbaar. Precies hier loont verder onderzoek: wat doen een lokale referentiehuur en regulering tot 250 punten met het aanbod voor woningzoekenden.
+4. **De keuze voor deze twee maatregelen is een afweging tussen zittende huurders en woningzoekenden** die het model nu bijna op gelijkspel zet. Dat staat nog niet op de pagina.
+
+Bronnen bij punt 3: [JLL](https://www.jll.com/nl-nl/insights/huurwoningen-prinsjesdag-2026), [NOS](https://nos.nl/l/2621195), [Kamerantwoord](https://zoek.officielebekendmakingen.nl/ah-tk-20252026-1580.pdf). Nog niet via het bronscript gecontroleerd; voor een dossier eerst `scripts/bronnencheck`.
+
+## Besluiten van de hoofdagent
+
+- **De pagina verandert nu niet.** De uitkomsten van de proef komen niet uit datavelden van de publicatie, en het hoofdgetal en de duiding blijven staan.
+- **Vaste uitvoer in het rekenmodel (methodiek 1.16, samen met de vaste modelvarianten):** per maatregel in het voorstel de marge, het kleinste extra nadeel waarbij hij uit het pakket valt. Een maatregel met een marge onder een klein bijeffect (2 punten) staat op de pagina als "op het randje", met de afweging die hem daar zet.
+- **Gericht onderzoek, alleen voor deze twee maatregelen:** het aanbodeffect van een lokale referentiehuur en van regulering tot 250 WWS-punten, met bronnen, als gerichte herscoring van D4 (alleen de geraakte laag). Dat is een runner-taak en kost geld: eerst akkoord van Jaap.
+- **De proef werkt als methode:** in ongeveer een half uur bleek waar intensief onderzoek loont en waar niet. Bij nieuwe subthema's de beslissende aanname (stappenplan, taak 4) zo toetsen voordat er extra toetsrondes komen.

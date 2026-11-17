@@ -1,6 +1,6 @@
 # Stappenplan en overdracht
 
-Laatst bijgewerkt: 2026-11-15. Dit is het startpunt voor elke nieuwe sessie, ook vanuit een ander Claude-account of een andere tool: wat het project is, hoe we werken, wat er staat en wat de volgende taken zijn. Werk het bij aan het eind van elke sessie: pas "Stand" en "Volgende taken" aan, zet besluiten in de tabel en laat oude verslagen weg (die staan in git). Oudere historie: `docs/historie.md`.
+Laatst bijgewerkt: 2026-11-17. Dit is het startpunt voor elke nieuwe sessie, ook vanuit een ander Claude-account of een andere tool: wat het project is, hoe we werken, wat er staat en wat de volgende taken zijn. Werk het bij aan het eind van elke sessie: pas "Stand" en "Volgende taken" aan, zet besluiten in de tabel en laat oude verslagen weg (die staan in git). Oudere historie: `docs/historie.md`.
 
 ## In het kort
 
@@ -62,21 +62,26 @@ Losse branch: `task/task_60e645daa3` (rooktest runnerketen, 31-10), niet samenge
 
 ## Volgende taken
 
-In volgorde van belang. Kleine punten mogen samen in één ronde.
+In volgorde van belang. Kleine punten mogen samen in één ronde. Aanleiding voor 1 tot en met 5: externe review (OpenAI Astra, 2026-11-17), beoordeeld door de hoofdagent. Kern: de grootste winst zit in de keuze van de vraag en de aannames, niet in meer toetsrondes.
 
-1. **Argumententoets verder uitbouwen.** Live staan methodiek 1.15 en `/argumenten`. Nog niet gebouwd: bronkoppelingen, een steekproef door mensen op de classificaties, en een herberekening van een echt dossier.
-2. **Themapagina Wonen bijwerken.** De intro zegt nog dat onderdelen "volgens de oude regels" een beleidsscore van 0 tot 100 tonen; alle vijf staan nu op 1.13 of 1.14. Tekst en eventueel het themagetal nalopen (methodiek 1.13: themagetal pas als alle onderdelen op de nieuwe maat staan). Daarna deployen.
-3. **Vaste modelvarianten in het rekenmodel.** Toetsers vroegen bij drie subthema's naar uitkomsten "zonder het deel boven 100" en "pakket zonder bijeffecten". Die mogen nu niet in teksten omdat ze niet uit datavelden komen. Laat `reken.ts`/`publicatie.py` ze vast berekenen en opslaan, zodat publieksteksten ze kunnen gebruiken.
-4. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; het label "Besparing door schrappen" bij afbouw; afronding 0,2 tegenover 0,3 bij woningbouw.
-5. **Ijkpunt planbureaus bijwerken.** `onderzoek/wonen/*/ijkpunt.json` staat nog op concept en kent de nieuwe voorstellen van de 1.14-ronde niet.
-6. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
-7. **Woningbouw naar 1.14?** Nagaan of 1.14 (verplicht door hoger recht, afhankelijke kosten, pakket met variant) woningbouw raakt. Zo niet: zo laten en vastleggen.
-8. **Volgende thema's.** De oudere kaders opnieuw opzetten volgens de werkwijze van Wonen (methodiek 1.14), te beginnen met de thema's waarvan het kader al goedgekeurd is. Runner-taken kosten geld: eerst akkoord van Jaap.
+1. **Omslagpunt-proef Betaalbaarheid huur (alleen CPU).** Woningzoekenden tellen nu alleen als bijeffect mee: `toegang-huurwoning` is context zonder schaal, want er is geen indicator die aan H11.22 en H11.26 voldoet. Houd het dossier vast, voeg in het rekenmodel een oplopend extra nadeel voor woningzoekenden toe aan de maatregelen die aanbod verkleinen, en zoek bij welke omvang het gekozen pakket verandert. Vergelijk dat omslagpunt daarna met wat een bron kan onderbouwen. Uitkomst vastleggen als: pakket verandert, alleen de uitleg verandert, of niets; plus hoeveel tijd het kostte. Pas daarna beslissen of dit een methodiekregel wordt (1.16).
+2. **Vaste modelvarianten in het rekenmodel**, met voorrang voor "effecten begrensd op de schaal van 100". Bij huur geeft dat 54,7 in plaats van 91,2 (toetser, `publiek.toets-6.md`). Laat `reken.ts`/`publicatie.py` dit vast berekenen en opslaan. Verandert de duiding erdoor, dan staat de variant bij de hoofdconclusie op de pagina en niet alleen in de toelichting. Ook "pakket zonder bijeffecten".
+3. **Toetsen sneller routeren (methodiek 1.16, op te nemen bij H11.47-48).** Drie routes: (a) een fout die de pakketkeuze kan veranderen gaat terug naar de onderzoeker; (b) een woordkeuze herstelt de hoofdagent direct, zonder nieuwe publiekstoets; (c) een vraag die bij meerdere toetsen terugkomt, wordt een vaste uitvoer van de code (zoals taak 2). Aanleiding: huur had 5 dossiertoetsen en 7 publiekstoetsen.
+4. **Beslissende aanname per subthema.** Bij het kader of de inventaris één vraag beantwoorden: welke aanname kan ons het verkeerde pakket laten kiezen? Wat je als eerste uitzoekt hangt af van het soort vraag: verdeling (rekenvoorbeelden van huishoudens, bereik, niet-gebruik), toegang en capaciteit (de beperkende factor, verschuiving van de wachtrij), lange termijn (de beslissende maatregel onder twee plausibele ontwikkelingen), rechten en bestuur (bevoegdheid, afruil, welke keuze een waardeoordeel is). Een richtlijn voor de volgende thema's, geen extra verplichte toets.
+5. **Doorlooptijd meten bij huur.** Uit git-historie en toetsrapporten: hoeveel tijd ging naar nieuw inzicht en hoeveel naar het opnieuw verpakken of controleren van een bekend inzicht. Dat bepaalt of rekencode, onderzoek of redactie het meest oplevert.
+6. **Argumententoets en ijkpunt.** Live staan methodiek 1.15 en `/argumenten`. Nog niet gebouwd: bronkoppelingen, een steekproef door mensen op de classificaties, en een herberekening van een echt dossier. Per dossier de sterkste concrete tegenwerping van een uitvoerder, expert of betrokkene vastleggen (welke groep, welk effect, welke termijn): gaat zij over hetzelfde als het model, toets de aanname; gaat zij over een andere groep of uitkomst, maak zichtbaar wat het advies daarover kan zeggen. `onderzoek/wonen/*/ijkpunt.json` staat nog op concept en kent de 1.14-voorstellen niet.
+7. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; het label "Besparing door schrappen" bij afbouw; afronding 0,2 tegenover 0,3 bij woningbouw.
+8. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
+9. **Woningbouw naar 1.14?** Nagaan of 1.14 (verplicht door hoger recht, afhankelijke kosten, pakket met variant) woningbouw raakt. Zo niet: zo laten en vastleggen.
+10. **Volgende thema's.** De oudere kaders opnieuw opzetten volgens de werkwijze van Wonen, met de beslissende aanname uit taak 4, te beginnen met de thema's waarvan het kader al goedgekeurd is. Runner-taken kosten geld: eerst akkoord van Jaap.
+
+Afgerond: themapagina en subthemapagina's Wonen tonen verbeterruimte (+getal) en stand nu (van 100) als twee aparte getallen (commits `26836cd` tot `e36df96`).
 
 ## Besluiten (recent)
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-17 | Externe review (Astra) beoordeeld: geen extra controles vooraf voor alle thema's. Eerst een omslagpunt-proef op huur en vaste modelvarianten; toetsroutering en beslissende aanname worden methodiek 1.16 als de proef ze onderbouwt. |
 | 2026-11-15 | Gewone deploy na tests, build en back-up hoort bij het AI-onderhoud. Geen apart akkoord. |
 | 2026-11-15 | Methodiek 1.15 live: publieke argumententoets als bron van hypotheses onder stap 2. Geen score zonder nieuw dossier en rekenmodel. Commit `a9f192b`, back-up `politiek-correct-20261115-095223`. |
 | 2026-11-11 | Wonen huur, koopmarkt, verduurzaming en dakloosheid onder 1.14 gepubliceerd (akkoord Jaap) |

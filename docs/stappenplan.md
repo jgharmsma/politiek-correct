@@ -46,7 +46,7 @@ Wonen is volledig gepubliceerd. Live sinds 2026-11-11 08:34, back-up van de vori
 | Subthema | Methodiek | Ruimte voor beter beleid (P50) | Duiding | Robuust | Toetsen |
 |---|---|---|---|---|---|
 | Woningbouw en aanbod | 1.13 | 37,7 | duidelijk | ja | dossier 8, publiek 5 |
-| Betaalbaarheid huur | 1.14 | 91,2 | veel | ja | dossier 5, publiek 7 |
+| Betaalbaarheid huur | 1.14 | 91,2 | veel | ja | dossier 7, publiek 7 |
 | Koopmarkt en starters | 1.14 | 66,3 | veel | ja | dossier 5, publiek 4 |
 | Verduurzaming woningvoorraad | 1.14 | 31,4 | beperkt | ja | dossier 5, publiek 3 |
 | Dakloosheid en sociale huur | 1.14 | 14,1 | beperkt | nee | dossier 4, publiek 3 |
@@ -64,7 +64,7 @@ Losse branch: `task/task_60e645daa3` (rooktest runnerketen, 31-10), niet samenge
 
 In volgorde van belang. Kleine punten mogen samen in één ronde. Aanleiding voor 1 tot en met 5: externe review (OpenAI Astra, 2026-11-17), beoordeeld door de hoofdagent. Kern: de grootste winst zit in de keuze van de vraag en de aannames, niet in meer toetsrondes.
 
-1. **Huur dossier v6 afronden en publiceren.** Gerichte D4-herscoring is klaar en samengevoegd (`docs/proef-omslagpunt-huur.md`, vervolg). Concept: 87,4 "veel", referentiehuur, regulering tot 250 punten en het btw-tarief op nieuwbouw vallen uit het pakket. Eerst nagaan waarom het btw-tarief uitvalt. Daarna beperkte dossiertoets op deze wijziging, definitief rekenen, `publicatie.py`, publiekstekst en publiekstoets op de geraakte zinnen, deploy.
+1. **Marge per maatregel op de pagina (na taak 2).** De omslagpunt-proef en de gerichte herscoring van huur zijn klaar (`docs/proef-omslagpunt-huur.md`): dossier versie 7, uitkomst ongewijzigd (91,2, "veel"), maar de lokale referentiehuur en regulering tot 250 punten staan met een kleine marge in het pakket. Toon dat zodra de marge vaste uitvoer is.
 2. **Vaste modelvarianten in het rekenmodel**, met voorrang voor "effecten begrensd op de schaal van 100". Bij huur geeft dat 54,7 in plaats van 91,2 (toetser, `publiek.toets-6.md`). Laat `reken.ts`/`publicatie.py` dit vast berekenen en opslaan. Verandert de duiding erdoor, dan staat de variant bij de hoofdconclusie op de pagina en niet alleen in de toelichting. Ook "pakket zonder bijeffecten", en per maatregel in het voorstel de marge (het kleinste extra nadeel waarbij hij uitvalt; methode in `scripts/omslagpunt.ts`). Een marge onder 2 punten toont de pagina als "op het randje".
 3. **Toetsen sneller routeren (methodiek 1.16, op te nemen bij H11.47-48).** Drie routes: (a) een fout die de pakketkeuze kan veranderen gaat terug naar de onderzoeker; (b) een woordkeuze herstelt de hoofdagent direct, zonder nieuwe publiekstoets; (c) een vraag die bij meerdere toetsen terugkomt, wordt een vaste uitvoer van de code (zoals taak 2). Aanleiding: huur had 5 dossiertoetsen en 7 publiekstoetsen.
 4. **Beslissende aanname per subthema.** Bij het kader of de inventaris één vraag beantwoorden: welke aanname kan ons het verkeerde pakket laten kiezen? Wat je als eerste uitzoekt hangt af van het soort vraag: verdeling (rekenvoorbeelden van huishoudens, bereik, niet-gebruik), toegang en capaciteit (de beperkende factor, verschuiving van de wachtrij), lange termijn (de beslissende maatregel onder twee plausibele ontwikkelingen), rechten en bestuur (bevoegdheid, afruil, welke keuze een waardeoordeel is). Een richtlijn voor de volgende thema's, geen extra verplichte toets.
@@ -81,6 +81,7 @@ Afgerond: themapagina en subthemapagina's Wonen tonen verbeterruimte (+getal) en
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-18 | Huur dossier v7: gerichte D4-herscoring (na toets zonder verrekening van huurvoordeel) houdt het nadeel voor woningzoekenden op klein; pakket en uitkomst ongewijzigd, geen deploy nodig. Opdrachten aan scorers vragen nooit iets te verrekenen dat een subdoel al meet. |
 | 2026-11-17 | Omslagpunt-proef huur: pakket wisselt bij 1 tot 2 punten extra nadeel voor woningzoekenden, hoofdgetal en duiding niet. Pagina blijft; marge per maatregel wordt vaste uitvoer (1.16). |
 | 2026-11-17 | Externe review (Astra) beoordeeld: geen extra controles vooraf voor alle thema's. Eerst een omslagpunt-proef op huur en vaste modelvarianten; toetsroutering en beslissende aanname worden methodiek 1.16 als de proef ze onderbouwt. |
 | 2026-11-15 | Gewone deploy na tests, build en back-up hoort bij het AI-onderhoud. Geen apart akkoord. |

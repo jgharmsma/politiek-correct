@@ -52,3 +52,20 @@ Harvey (Grok, runner) herscoorde in vier blinde runs alleen het D4-neveneffect v
 Alle nieuwe bronverwijzingen (`SCR-*-H2-*`) slagen in het bronscript. Het dossier is versie 6 (concept). Conceptberekening: de verbeterruimte gaat van 91,2 naar 87,4 (P10 66,7), duiding blijft "veel", robuust. Uit het pakket vallen beide maatregelen, zoals de proef voorspelde, en ook het verlaagde btw-tarief op nieuwbouw sociale en middenhuur. Dat laatste lag in de proef pas bij 50 punten; de oorzaak (samenhang met de regulering) is nog niet uitgezocht.
 
 Nog te doen voor publicatie: beperkte dossiertoets op deze wijziging, definitief rekenen, `publicatie.py`, publiekstekst bijwerken, publiekstoets op de geraakte zinnen, deploy.
+
+## Herstel na dossiertoets en eindstand (2026-11-18)
+
+Dossiertoets 6 keurde af op één punt: alle acht nieuwe D4-scores verrekenden de lagere aanvangshuur, terwijl de subdoelen dat voordeel al meten (dubbele telling, H11.6). De oorzaak lag in de opdracht van de hoofdagent, die vroeg die aanvangshuur mee te wegen. Harvey scoorde het D4-item opnieuw zonder die verrekening, met de herstelpunten van de toets (taken `task_5b5e60fbb7`, `task_d54f798be6`, `task_46edc75f10`, `task_0857910919`).
+
+| Maatregel | Run 1 | Run 2 | Run 3 | Spiegel | Mediaan normale runs |
+|---|---|---|---|---|---|
+| Regulering tot 250 WWS-punten | -1,5 | -1 | -1 | -1,5 | -1 (2 punten) |
+| Lokale referentiehuur | -1 | -1 | -1 | -1 | -1 (2 punten) |
+
+Zonder verrekening schatten de runs het toegangsnadeel als klein: het plafond bindt lang niet overal (72 procent van de vrije huur lag al onder het puntenmaximum; het instrument begrenst de stijging op 20 procent in drie jaar), en het Duitse onderzoek vindt op korte termijn geen aanbodeffect. Dossiertoets 7: goedgekeurd met herstelpunten. Dossier versie 7, goedgekeurd, definitief gerekend.
+
+**Eindstand:** `resultaat.json` is gelijk aan de gepubliceerde berekening (91,2, "veel", hetzelfde pakket van 12 toegevoegde maatregelen). In de publicatiedata verandert alleen de peildatum, die de site niet toont; er is geen deploy nodig. De publiekstekst blijft geldig.
+
+**Wat de proef opleverde:** de vraag van de review is nu beantwoord met bronnen. Het omslagpunt (3 tot 4 punten) ligt boven het onderbouwde nadeel (2 punten), maar niet ver: beide maatregelen blijven in het pakket met een kleine marge. Dat hoort op de pagina zodra de marge per maatregel vaste uitvoer van het rekenmodel is (stappenplan, taak 2). Leerpunt voor opdrachten aan scorers: vraag bij een neveneffect nooit om iets te verrekenen dat een subdoel al meet.
+
+Open herstelpunt uit toets 7: bij run 2 S32 staat de Duitse opslag van 10 procent als kanttekening in de tekst. Een neveneffect heeft geen veld `aanname` (alleen effecten op subdoelen hebben dat); de tekstuele markering volstaat.

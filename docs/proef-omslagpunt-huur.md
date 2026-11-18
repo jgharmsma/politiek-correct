@@ -39,3 +39,16 @@ Bronnen bij punt 3: [JLL](https://www.jll.com/nl-nl/insights/huurwoningen-prinsj
 - **Vaste uitvoer in het rekenmodel (methodiek 1.16, samen met de vaste modelvarianten):** per maatregel in het voorstel de marge, het kleinste extra nadeel waarbij hij uit het pakket valt. Een maatregel met een marge onder een klein bijeffect (2 punten) staat op de pagina als "op het randje", met de afweging die hem daar zet.
 - **Gericht onderzoek, alleen voor deze twee maatregelen:** het aanbodeffect van een lokale referentiehuur en van regulering tot 250 WWS-punten, met bronnen, als gerichte herscoring van D4 (alleen de geraakte laag). Dat is een runner-taak en kost geld: eerst akkoord van Jaap.
 - **De proef werkt als methode:** in ongeveer een half uur bleek waar intensief onderzoek loont en waar niet. Bij nieuwe subthema's de beslissende aanname (stappenplan, taak 4) zo toetsen voordat er extra toetsrondes komen.
+
+## Vervolg: gerichte herscoring (2026-11-18)
+
+Harvey (Grok, runner) herscoorde in vier blinde runs alleen het D4-neveneffect van beide maatregelen, met bronnen (CBS, Kadaster, CPB, Stec en Brink voor BZK, studies naar San Francisco, Catalonië, de Duitse Mietpreisbremse en de Berlijnse huurstop). Taken `task_acfcc77438`, `task_fc37f3cbbe`, `task_012dac25c5`, `task_b59bd4e379`.
+
+| Maatregel | Oud | Run 1 | Run 2 | Run 3 | Spiegel | Mediaan normale runs |
+|---|---|---|---|---|---|---|
+| Regulering tot 250 WWS-punten | -1 | -1,5 | -1,5 | -1 | -1,5 | -1,5 (6 punten) |
+| Lokale referentiehuur | -1 | -1 | -1,5 | -1,5 | -0,5 | -1,5 (6 punten) |
+
+Alle nieuwe bronverwijzingen (`SCR-*-H2-*`) slagen in het bronscript. Het dossier is versie 6 (concept). Conceptberekening: de verbeterruimte gaat van 91,2 naar 87,4 (P10 66,7), duiding blijft "veel", robuust. Uit het pakket vallen beide maatregelen, zoals de proef voorspelde, en ook het verlaagde btw-tarief op nieuwbouw sociale en middenhuur. Dat laatste lag in de proef pas bij 50 punten; de oorzaak (samenhang met de regulering) is nog niet uitgezocht.
+
+Nog te doen voor publicatie: beperkte dossiertoets op deze wijziging, definitief rekenen, `publicatie.py`, publiekstekst bijwerken, publiekstoets op de geraakte zinnen, deploy.

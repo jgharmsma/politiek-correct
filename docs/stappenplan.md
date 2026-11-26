@@ -79,6 +79,10 @@ In volgorde van belang.
 
 Afgerond: omslagpunt-proef en gerichte herscoring huur (`docs/proef-omslagpunt-huur.md`); methodiek 1.16 met vaste varianten en marge per maatregel in het rekenmodel en live op vier Wonen-pagina's (26-11, back-up `politiek-correct-20261126-133354`), uitgebreide voorcheck, `scripts/getallencheck.py`, verkenningsmodus en zelfcontrole in `pc-onderzoeker.md`, toetsroutes in `pc-toetser.md`.
 
+## Ideeënradar (1.17)
+
+Dagelijkse user-timer `politiekcorrect-radar.timer` (06:20) op Homelab3 draait `scripts/radar.sh`: voegt een afgeronde radar-taak samen in `onderzoek/ideeen/register.json` (alleen bij een schone werkmap op main en als `scripts/ideeencheck.py` slaagt) en dient eens per week een nieuwe taak in bij Harvey (Grok). Log en status: `~/.local/state/politiekcorrect-radar/` (`radar.log`, `mislukt` als een samenvoeging faalde). Bij elke inventaris de ideeën met status `nieuw` meenemen (`onderzoek/ideeen/README.md`).
+
 ## Werkwijze per subthema: controles door de maker (1.16)
 
 - Onderzoeker draait vóór oplevering zelf: geldige JSON, `scripts/voorcheck.py` (dossiertaken), `npm run -s bronnencheck -- <thema> <bestanden>`. Werkbestanden in `/tmp`.
@@ -89,6 +93,7 @@ Afgerond: omslagpunt-proef en gerichte herscoring huur (`docs/proef-omslagpunt-h
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-26 | Methodiek 1.17: ideeënregister met wekelijkse radar, systeemalternatieven en AI-ideeën in de verkenning; afwijzen alleen om vorm. |
 | 2026-11-26 | Geen Claude-subagents voor onderzoek of toetsen (kost Jaaps Claude-tegoed). Onderzoeker en toetser draaien als runner-taak via Cursor/Grok of Codex. |
 | 2026-11-26 | Methodiek 1.16: verkenning vooraf (oplossingen buiten partijprogramma's, sterkste tegenwerpingen, beslissende aannames, peilingen als context), pilot-subthema eerst, zelfcontrole door de maker, toetsroutes, vaste varianten en marge per maatregel. Tweede thema: bestaanszekerheid, pilot minimuminkomen-armoede. |
 | 2026-11-18 | Huur dossier v7: gerichte D4-herscoring (na toets zonder verrekening van huurvoordeel) houdt het nadeel voor woningzoekenden op klein; pakket en uitkomst ongewijzigd, geen deploy nodig. Opdrachten aan scorers vragen nooit iets te verrekenen dat een subdoel al meet. |

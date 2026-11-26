@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Controle op het ideeënregister (v1.17): formaat, verplichte velden, dubbele ID's en mogelijke dubbele ideeën.
+
+Gebruik: python3 scripts/ideeencheck.py
+
+FOUT (eerst herstellen) en SIGNAAL (mogelijk dubbel idee). Exitcode 1 bij een FOUT. Wijzigt niets.
+"""
+import json
+import re
+import sys
+from difflib import SequenceMatcher
+from pathlib import Path
+
+THEMAS = {"wonen", "bestaanszekerheid", "economie", "zorg", "onderwijs", "jeugd-gezin", "klimaat-energie", "landbouw-natuur",
+          "mobiliteit", "veiligheid", "migratie", "europa-defensie", "digitalisering", "democratie"}
+SOORT = {"bijstelling", "systeemalternatief"}
+HERKOMST = {"wetenschap", "student", "opinie", "denktank", "partijbureau", "uitvoerder", "belangenorganisatie", "burger",
+            "buitenland", "journalistiek", "ai"}
+STATUS = {"nieuw", "in-inventaris", "afgewezen"}
+VERPLICHT = ("id", "datum", "thema", "instrument", "probleem", "mechanisme", "soort", "herkomst", "bewijs", "bronnen", "status")
+
+map_ = Path("onderzoek/ideeen")
+reg = json.load(open(map_ / "register.json", encoding="utf8"))
+bronIds = {b["id"] for b in json.load(open(map_ / "bronnen-ideeen.json", encoding="utf8"))["bronnen"]}
+fouten, signalen = [], []
+gezien = set()
+for x in reg["ideeen"]:
+    i = x.get("id", "?")
+    for v in VERPLICHT:
+        if x.get(v) in (None, "", []) and not (v == "bronnen" and (x.get("herkomst") or {}).get("soort") == "ai"):
+            fouten.append(f"{i}: {v} ontbreekt")
+    if not re.fullmatch(r"IDEE-\d{4}", i):
+        fouten.append(f"{i}: id heeft niet de vorm IDEE-nnnn")
+    if i in gezien:
+        fouten.append(f"{i}: id komt dubbel voor")
+    gezien.add(i)
+    if x.get("thema") not in THEMAS:
+        fouten.append(f"{i}: onbekend thema {x.get('thema')}")
+    if x.get("soort") not in SOORT:
+        fouten.append(f"{i}: soort {x.get('soort')} niet in {sorted(SOORT)}")
+    if (x.get("herkomst") or {}).get("soort") not in HERKOMST:
+        fouten.append(f"{i}: herkomst.soort {(x.get('herkomst') or {}).get('soort')} niet in {sorted(HERKOMST)}")
+    if x.get("status") not in STATUS:
+        fouten.append(f"{i}: status {x.get('status')} niet in {sorted(STATUS)}")
+    if x.get("status") in ("afgewezen", "in-inventaris") and not x.get("reden"):
+        fouten.append(f"{i}: status {x['status']} zonder reden")
+    for b in x.get("bronnen") or []:
+        if b.get("id") not in bronIds:
+            fouten.append(f"{i}: bron {b.get('id')} staat niet in bronnen-ideeen.json")
+        if not b.get("citaat") or not b.get("vindplaats"):
+            fouten.append(f"{i}: bron {b.get('id')} zonder citaat of vindplaats")
+    if chr(0x2014) in json.dumps(x, ensure_ascii=False):
+        fouten.append(f"{i}: bevat een em dash")
+
+norm = lambda t: re.sub(r"[^a-z0-9 ]", "", (t or "").lower())
+lijst = reg["ideeen"]
+for a in range(len(lijst)):
+    for b in range(a + 1, len(lijst)):
+        x, y = lijst[a], lijst[b]
+        if x.get("thema") == y.get("thema") and SequenceMatcher(None, norm(x.get("instrument")), norm(y.get("instrument"))).ratio() > 0.75:
+            signalen.append(f"{x.get('id')} en {y.get('id')} lijken hetzelfde instrument: samenvoegen?")
+
+for f in fouten:
+    print("FOUT", f)
+for s in signalen:
+    print("SIGNAAL", s)
+print(f"ideeencheck: {len(lijst)} ideeën, {len(fouten)} fouten, {len(signalen)} signalen")
+sys.exit(1 if fouten else 0)

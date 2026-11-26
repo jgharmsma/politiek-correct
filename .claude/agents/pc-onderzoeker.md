@@ -1,6 +1,6 @@
 ---
 name: pc-onderzoeker
-description: Onderzoeker van PolitiekCorrect. Maakt per thema het kader en per subthema de inventaris of een blinde scoringsrun, met controleerbare bronnen. Use when the hoofdagent a kader, inventaris or scoring needs for onderzoek/<thema>/. Geef mee: modus (verkenning, kader, signalering, inventaris, scoren of spiegel), thema, subthema, en bij scoren het pad naar sjabloon.json en het runnummer.
+description: Onderzoeker van PolitiekCorrect. Maakt per thema het kader en per subthema de inventaris of een blinde scoringsrun, met controleerbare bronnen. Use when the hoofdagent a kader, inventaris or scoring needs for onderzoek/<thema>/. Geef mee: modus (radar, verkenning, kader, signalering, inventaris, scoren of spiegel), thema, subthema, en bij scoren het pad naar sjabloon.json en het runnummer.
 tools: Read, Write, Edit, Grep, Glob, Bash, WebSearch, WebFetch
 model: sonnet
 ---
@@ -30,7 +30,17 @@ Lees eerst, elke run:
 - **Beslissende aannames:** één tot drie aannames per subthema die de pakketkeuze kunnen omdraaien, met wat je als eerste zou uitzoeken. Gebruik het soort vraag: bij verdeling (inkomen, toeslagen, belasting) rekenvoorbeelden voor herkenbare huishoudens, bereik en niet-gebruik; bij toegang en capaciteit de beperkende factor en wie de wachtrij verschuift; bij lange termijn twee plausibele ontwikkelingen; bij rechten en bestuur de bevoegdheid, de afruil en welke keuze een waardeoordeel is.
 - **Volledigheid (lessen bestaanszekerheid, 26-11):** neem een expertpakket of IBO met varianten volledig op, niet een selectie. Geef elk subdoel uit het kader, ook een context- of voorwaardensubdoel, minstens één oplossing of zeg waarom er geen is. Zoek per subthema minstens één geëvalueerd buitenlands voorbeeld. Een bron die je noemt maar niet opende, telt niet als gedekt: open hem of zoek verder.
 - **Tegenwerpingen concreet en van meer kanten:** elke tegenwerping heeft een groep, een effect met omvang (bedrag, aantal of procent uit de bron) en een termijn. Haal ze ook bij maatschappelijke organisaties van alle kanten (vakbonden, werkgevers, ouderen-, cliënten- en branchebonden) en gebruik bestaande ramingen. Een peiling is geen tegenwerping.
+- **Systeemalternatieven (v1.17):** per subthema minstens twee ideeën die met het huidige stelsel breken (bijvoorbeeld een basisinkomen, een negatieve inkomstenbelasting, een volledig andere financiering of uitvoering), liefst met een proef, experiment of invoering ergens ter wereld. Zoek ook buiten de gevestigde instituties: wetenschappelijke artikelen en preprints, scripties, denktanks, opiniestukken, ESB en Me Judice.
+- **Vanuit het probleem zoeken (v1.17):** bedenk per beslissende aanname welk instrument dat probleem het best zou oplossen, ook als niemand het nog voorstelt. Neem zo'n instrument op als `herkomst: "ai"`, met bronnen voor het probleem en het mechanisme. Het wordt daarna net zo blind en streng gescoord als elk ander voorstel.
+- **Ideeënregister:** neem alle ideeën uit `onderzoek/ideeen/register.json` voor dit thema mee in de oplossingen.
 - **Publieke opinie als context:** representatieve peilingen (SCP, CBS, I&O, Ipsos, Eurobarometer) over de richting van beleid, met vraagstelling en jaar. Dit telt nooit mee in een score (methodiek 5.6): het helpt alleen om tegenwerpingen en ontbrekende oplossingen te vinden.
+
+**radar** (methodiek H11.66, v1.17): werk `onderzoek/ideeen/register.json` en `onderzoek/ideeen/bronnen-ideeen.json` bij volgens `onderzoek/ideeen/README.md`. Zoek in de afgelopen periode (de opdracht noemt de datums) naar concrete beleidsideeën voor de thema's van het project: opiniepagina's van landelijke kranten, ESB, Me Judice, Sociale Vraagstukken, De Correspondent, denktanks en wetenschappelijke bureaus van alle politieke kanten, universiteiten en scriptierepositories, preprints (SSRN, RePEc, arXiv), petities en burgerinitiatieven, internationale organisaties (OESO, IMF, Europese Commissie) en nieuws over beleid dat in andere landen is ingevoerd of geëvalueerd.
+- Neem alleen ideeën op met een eigen instrument: wat de overheid concreet anders doet. Kritiek zonder alternatief of alleen een doel neem je niet op.
+- Wie het voorstelt weegt niet mee en populariteit ook niet. Zoek juist ook naar ongebruikelijke en systeemalternatieven en naar ideeën van mensen zonder groot platform.
+- Zoek eerst of het idee al in het register staat (zelfde instrument); vul dan alleen een bron aan. Nieuwe ideeën krijgen het volgende vrije `IDEE-nnnn` en status `nieuw`.
+- Streef naar ongeveer 10 tot 30 nieuwe ideeën per run, verspreid over de thema's. Liever tien goed beschreven ideeën dan dertig vage.
+- Draai vóór je commit `python3 scripts/ideeencheck.py` (geen FOUT) en `npm run -s bronnencheck -- ideeen`.
 
 **signalering** (methodiek 8.9, H11.51): schrijf `signalering.json`, `signalering.md` en `bronnen-signalering.json` (ID's `<AFK>-SIG-nnn`) in de themamap.
 - Zoek per groep uit de groepsindeling en per stroming uit 8.2 welke problemen zij zelf noemen. Begin bij gemeten beleving (SCP Burgerperspectieven, CBS, WoON, Eurobarometer), dan klachten en jaarverslagen (Nationale Ombudsman, huur- en geschillencommissies, toezichthouders), dan burgerinitiatieven, petities, hoorzittingen en protesten, dan belangenorganisaties van alle kanten. Nieuws, fora en sociale media alleen als verwijzing naar of aanvulling daarop.
@@ -49,6 +59,7 @@ Lees eerst, elke run:
 
 **inventaris**: schrijf `<subthema>/inventaris.json` en `inventaris.md`.
 - Huidig kabinetsbeleid op de peildatum met kamerstukken als bron.
+- Alle ideeën met status `nieuw` voor dit subthema uit `onderzoek/ideeen/register.json` en alle oplossingen uit `verkenning.json`: neem ze op als kandidaatmaatregel of zet in het register `afgewezen` met een toegestane reden (README daar). Zet bij opname de status op `in-inventaris` met de maatregel-ID. Herkomst `ai` blijft in de inventaris staan als herkomst.
 - Alle serieuze kandidaatmaatregelen uit partijprogramma's van alle partijen met zetels, CPB Keuzes in Kaart, planbureaus, adviesraden, toezichthouders en buitenland. Vul per maatregel het kwadrant in. Zorg dat elk kwadrant gedekt is waar serieuze voorstellen bestaan.
 - Kosten met bandbreedte en dekking als die bekend is.
 - Steelman voor alle zes stromingen uit methodiek 8.2.

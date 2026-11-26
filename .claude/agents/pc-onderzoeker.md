@@ -131,6 +131,6 @@ Lees eerst, elke run:
 
 ## Oplevering
 
-Controleer vóór je commit zelf (v1.16): geldige JSON; bij een dossiertaak `python3 scripts/voorcheck.py onderzoek/<thema>/<subthema>` zonder FOUT; `npm run -s bronnencheck -- <thema> <jouw bestanden>` zonder fout bij je eigen nieuwe bronnen; werkbestanden (downloads, zoekresultaten) in `/tmp`, niet in de repo. Wat je niet kon oplossen, meld je in het verslag.
+Controleer vóór je commit zelf (v1.16): geldige JSON; bij een inventaris- of dossiertaak `python3 scripts/voorcheck.py onderzoek/<thema>/<subthema>` zonder FOUT, en elk SIGNAAL opgelost of in het verslag beantwoord (zonder dossier controleert het de inventaris); `npm run -s bronnencheck -- <thema> <jouw bestanden>` zonder fout bij je eigen nieuwe bronnen; werkbestanden (downloads, zoekresultaten) in `/tmp`, niet in de repo. Wat je niet kon oplossen, meld je in het verslag.
 
 Eindig met een kort verslag aan de hoofdagent: welke bestanden je schreef, hoeveel bronnen, welke kennislacunes, waar je twijfelt en wat je niet kon vinden.

@@ -2,6 +2,7 @@
 """Voorcheck op een dossier (v1.14, uitgebreid in v1.16): mechanische fouten vangen vóór rekenen en toetsen.
 
 Gebruik: python3 scripts/voorcheck.py onderzoek/<thema>/<subthema>
+Zonder dossier.json controleert het alleen de inventaris (v1.17); de onderzoeker draait dat vóór oplevering.
 
 Leest inventaris.json en dossier.json. Meldt FOUT (eerst herstellen) en SIGNAAL (hoofdagent beslist, toetser kijkt mee).
 Exitcode 1 bij een FOUT. Wijzigt niets. De toetser besteedt zijn tijd daarna aan het oordeel, niet aan deze punten.
@@ -14,6 +15,72 @@ from collections import defaultdict
 D = sys.argv[1]
 lees = lambda f: json.load(open(f"{D}/{f}", encoding="utf8"))
 inv = lees("inventaris.json")
+import os
+
+
+def inventarischeck(inv):
+    """v1.17: controles op de inventaris zelf, ook vóór er een dossier is (de onderzoeker draait dit vóór oplevering)."""
+    f, s = [], []
+    ms = {m["id"]: m for m in inv["maatregelen"]}
+    ls = lambda x: [] if not x else x if isinstance(x, list) else [x]
+    conf = {frozenset((i, c)) for i, m in ms.items() for c in ls(m.get("conflicteertMet"))}
+    for i, m in ms.items():
+        for veld in ("kosten", "budgettair"):
+            b = m.get(veld)
+            if not isinstance(b, dict) or not isinstance(b.get("mlnPerJaar"), (int, float)):
+                if not (veld == "budgettair" and m.get("doelBuitenSubthema")):
+                    f.append(f"{i}: {veld}.mlnPerJaar ontbreekt")
+                continue
+            w = b["mlnPerJaar"]
+            if not b.get("laag", w) <= w <= b.get("hoog", w):
+                f.append(f"{i}: {veld} band klopt niet (laag {b.get('laag')}, waarde {w}, hoog {b.get('hoog')})")
+            t = json.dumps(b.get("toelichting") or "", ensure_ascii=False)
+            if veld == "budgettair" and w != 0 and re.search(r"incidenteel|eenmalig|alleen (in )?20\d\d|daarna vervalt|tijdelijk", t, re.I):
+                s.append(f"{i}: budgettair noemt een tijdelijk of eenmalig bedrag; is {w} het gemiddelde jaarbedrag in 2030 en 2035 (H11.53)?")
+        k = m.get("kosten") or {}
+        if not k.get("kostenStatus"):
+            f.append(f"{i}: kosten.kostenStatus ontbreekt")
+        if k.get("mlnPerJaar") == 0 and k.get("kostenStatus") == "bron" and not m.get("onderdeelHuidigBeleid"):
+            s.append(f"{i}: kosten exact nul als bronwaarde; is de uitvoering aantoonbaar kosteloos (les 28)? Anders schatten.")
+        if not m.get("onderdeelHuidigBeleid") and not m.get("dekking") and not m.get("doelBuitenSubthema"):
+            f.append(f"{i}: dekking ontbreekt (4.4)")
+        for veld, doelen in (("vervangt", ls(m.get("vervangt"))), ("conflicteertMet", ls(m.get("conflicteertMet"))),
+                             ("dekking.vereist", ls((m.get("dekking") or {}).get("vereist"))),
+                             ("kostenAfhankelijkVan", ls((m.get("kostenAfhankelijkVan") or {}).get("id")))):
+            for d in doelen:
+                if d not in ms:
+                    f.append(f"{i}.{veld} verwijst naar {d}, die niet in de inventaris staat")
+        for h in ls(m.get("vervangt")):
+            if h in ms and not ms[h].get("onderdeelHuidigBeleid"):
+                f.append(f"{i}.vervangt wijst naar {h}, dat geen huidig beleid is (H11.52e); gebruik conflicteertMet")
+        ver = [x for x in ls((m.get("dekking") or {}).get("vereist")) if x in ms]
+        for a in [i] + ver:
+            for b2 in ver:
+                if a != b2 and frozenset((a, b2)) in conf:
+                    f.append(f"{i}: vereiste dekking {b2} conflicteert met {a}; het pakket kan nooit ontstaan")
+        if re.search(r"pakket", (i + " " + (m.get("naam") or "")), re.I):
+            s.append(f"{i}: lijkt een heel pakket als één maatregel; leg de onderdelen apart vast en de set onder pakketten (5.1)")
+    for p in inv.get("pakketten") or []:
+        ids_p = p.get("maatregelIds") or []
+        for x in ids_p:
+            if x not in ms:
+                f.append(f"pakket {p.get('id')}: {x} staat niet in de inventaris")
+        for a in ids_p:
+            for b2 in ids_p:
+                if a < b2 and frozenset((a, b2)) in conf and not (b2 in ls(ms.get(a, {}).get("vervangt")) or a in ls(ms.get(b2, {}).get("vervangt"))):
+                    f.append(f"pakket {p.get('id')} bevat {a} en {b2}, die elkaar uitsluiten")
+    return f, s
+
+
+if not os.path.exists(f"{D}/dossier.json"):
+    f, s = inventarischeck(inv)
+    for x in f:
+        print("FOUT", x)
+    for x in dict.fromkeys(s):
+        print("SIGNAAL", x)
+    print(f"voorcheck inventaris {D}: {len(f)} fouten, {len(dict.fromkeys(s))} signalen")
+    sys.exit(1 if f else 0)
+
 dos = lees("dossier.json")
 im = {m["id"]: m for m in inv["maatregelen"]}
 ids = {m["id"] for m in dos["maatregelen"]}

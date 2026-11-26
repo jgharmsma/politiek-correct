@@ -64,3 +64,24 @@ SCP Burgerperspectieven 2025 bericht 3 (BES-VK-015): in het narratief economisch
 - NVVK-jaarverslag 2023 zelf: 2024-cijfers wel geopend.
 
 Het IBO heet in de bron "Vereenvoudiging Sociale Zekerheid" (BES-VK-003, BES-VK-016), niet "Vereenvoudiging inkomensondersteuning".
+
+## Aanvulling methodiek 1.17 (systeemalternatieven en AI-ideeën)
+
+Peildatum aanvulling: 2026-11-26. Status blijft concept. Bestaande tekst hierboven is ongewijzigd. Nieuwe bronnen: BES-VK-027 tot BES-VK-042. Ideeënregister was leeg.
+
+**Minimuminkomen.** Twee stelselbreuken: wettelijke werkgarantie (India MGNREGA/NREGS, geevalueerd, BES-VK-027, BES-VK-028) en onvoorwaardelijk inwonerdividend (Alaska PFD, BES-VK-029, BES-VK-030). AI bij a-mia-01: bijstand per volwassene zonder huishoudentoets (BES-VK-042). AI bij a-mia-02: ambtshalve bijstand op inkomensregistratie (BES-VK-041).
+
+**Schulden.** Twee stelselbreuken: IJslandse hypotheekafschrijving tot 110 procent LTV (BES-VK-031) en Zweedse skuldsanering via Kronofogden (BES-VK-032, BES-VK-033). AI bij a-sch-01: landelijke uitvoerder met behandeltermijn. AI bij a-sch-02: inkomensbodem na schone lei.
+
+**AOW.** Twee stelselbreuken: Nieuw-Zeelandse Super zonder premiejaren (BES-VK-034) en Franse carrière longue (BES-VK-035). AI bij a-aow-01: AOW-leeftijd op arbeidsjaren. AI bij a-aow-02: AIO ambtshalve zonder vermogenstoets.
+
+**Toeslagen.** Twee stelselbreuken: jaarlijkse EITC zonder voorschot (BES-VK-036, BES-VK-037) en universele kinderbijslag met fiscale clawback (BES-VK-038). AI bij a-tsl-01: nabetaling op gerealiseerd inkomen. AI bij a-tsl-02: universeel basisbedrag met fiscale terugvordering.
+
+**Arbeidsongeschiktheid.** Twee stelselbreuken: Nieuw-Zeelandse no-fault ACC (BES-VK-040) en Deens fleksjob (BES-VK-039). AI bij a-ao-01: doorlopende loonderving tot het WIA-besluit zonder terugvordering. AI bij a-ao-02: loonkostensubsidie zonder AO-keuring als poort.
+
+## Niet gevonden (aanvulling 1.17)
+
+- IMF-evaluatie van de IJslandse hypotheekafschrijving: PDF-URL's gaven geen leesbaar bestand.
+- Ex-post evaluatie van New Zealand Super op de Nederlandse armoedegrens; OECD 2025 noemt een hoog relatief armoederisico 65-plus in Nieuw-Zeeland, de Retirement Commission noemt NZ Super effectief. Beide staan hierboven, zonder keuze wie gelijk heeft.
+- Nederlandse raming van werkgarantie, inwonerdividend, ACC of fleksjob.
+- Peer-reviewed evaluatie van de Franse carrière longue op armoede.

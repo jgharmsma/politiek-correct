@@ -157,6 +157,25 @@ for r in dos["scoringen"]:
 for paar, rs in sorted(hoog.items(), key=lambda x: sorted(x[0])):
     signalen.append(f"overlap 0,7 of meer tussen {' en '.join(sorted(paar))} (run {', '.join(sorted(rs))}): conflict (H11.45)?")
 
+# v1.17: samenloop. Veel maatregelen met een positief effect op hetzelfde subdoel zonder onderlinge overlap tellen in een
+# pakket op alsof ze andere huishoudens raken (dossiertoets pilot bestaanszekerheid, 26-11).
+for r in normaal:
+    per = defaultdict(set)
+    paren = set()
+    for m in r["maatregelen"]:
+        for e in m.get("effecten") or []:
+            w = (e.get("2030") or {}).get("waarde")
+            if e.get("richting") == "positief" or (isinstance(w, (int, float)) and w != 0):
+                per[e["subdoel"]].add(m["id"])
+        for o in m.get("overlapMet") or []:
+            paren.add((frozenset((m["id"], o.get("maatregel"))), o.get("subdoel")))
+    for sd, ms in per.items():
+        n = len(ms)
+        mogelijk = n * (n - 1) // 2
+        gedekt = sum(1 for p, s2 in paren if s2 == sd and p <= ms)
+        if n >= 6 and gedekt < 0.1 * mogelijk:
+            signalen.append(f"run {r['run']['nummer']}: {n} maatregelen werken op {sd}, maar slechts {gedekt} van {mogelijk} paren hebben overlapMet; raken ze dezelfde mensen (H11.45)?")
+
 # Pakketten met een vast conflict, na de stap van het rekenmodel: een variant in het pakket laat de maatregel die hij vervangt vallen (6.1).
 doelVan = {frozenset((i, h)) for i, m in dm.items() for h in lijst(m.get("vervangt"))}
 for p in dos.get("pakketten") or []:

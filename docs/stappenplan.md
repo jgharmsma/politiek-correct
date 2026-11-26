@@ -22,7 +22,7 @@ Deze staan ook in het Claude-geheugen van één account; hier zijn ze voor ieder
 |---|---|---|
 | Hoofdagent | Claude (Opus) in een sessie in deze map | regie, methodiek, rekenmodel, site, samenvoegen, deploy |
 | Onderzoeker | Harvey (Grok) via de Specialist Runner, zie `AGENTS.md` | `.claude/agents/pc-onderzoeker.md` |
-| Toetser | runner-taak, nooit een Claude-subagent op Jaaps account (tegoed). Codex/GPT via de runner (`AGENTS.md`); reserve GPT via Cursor | rapporten `*.toets-N.md` |
+| Toetser | runner-taak, nooit een Claude-subagent op Jaaps account (tegoed). GPT-6 Luna via Codex in de runner (`AGENTS.md`); Sol alleen als Luna tekortschiet (Codex-pool); reserve GPT via Cursor | rapporten `*.toets-N.md` |
 | Visuele review / QA | subagents `sofie` en `juno`, alleen op verzoek | |
 
 ## Werkwijze per subthema (methodiek 1.16)
@@ -94,6 +94,7 @@ Dagelijkse user-timer `politiekcorrect-radar.timer` (06:20) op Homelab3 draait `
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-26 | Toetser op GPT-6 Luna via Codex in plaats van GPT-6.1 Sol: Sol gebruikte te veel van de Codex-pool (81% na vier toetsen). |
 | 2026-11-26 | Jaap: de hoofdagent mag de runner-taken van de pilot bestaanszekerheid (Grok via Cursor, Codex) zelf indienen. Geen Claude-subagents. |
 | 2026-11-26 | Methodiek 1.17: ideeënregister met wekelijkse radar, systeemalternatieven en AI-ideeën in de verkenning; afwijzen alleen om vorm. |
 | 2026-11-26 | Geen Claude-subagents voor onderzoek of toetsen (kost Jaaps Claude-tegoed). Onderzoeker en toetser draaien als runner-taak via Cursor/Grok of Codex. |

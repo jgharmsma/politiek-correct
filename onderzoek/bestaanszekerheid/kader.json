@@ -1,6 +1,6 @@
 {
   "thema": "bestaanszekerheid",
-  "versie": 2,
+  "versie": 3,
   "status": "goedgekeurd",
   "peildatum": "2026-11-26",
   "huishoudens": {
@@ -21,7 +21,7 @@
     "dimensie": "sociaaleconomische categorie",
     "peiljaar": 2024,
     "kwetsbaarCriterium": {
-      "omschrijving": "Twee regels. H11.13: een groep met een bekend armoedepercentage is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Geen SEC-groep met een percentage haalt 50 procent. Het hoogste aandeel is 21,6 procent bij ontvangers van een sociale voorziening (2024, definitief). H11.29: een groep zonder dat percentage geldt als kwetsbaar, met een kennislacune (H9.12). Dat zijn institutioneel en de rest. Geen groep is groter dan 80 procent van de bevolking: werknemers zijn de grootste groep, 7.099.700 van 17.942.942 (39,6 procent). Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Dat regelt het rekenmodel.",
+      "omschrijving": "Twee regels. H11.13: een groep met een bekend armoedepercentage is kwetsbaar als meer dan de helft onder de CBS-armoedegrens valt, of als de groep per definitie zonder buffer is. Geen SEC-groep met een percentage haalt 50 procent. Het hoogste aandeel is 21,6 procent bij ontvangers van een sociale voorziening (2024, definitief). H11.29: een groep zonder dat percentage geldt als kwetsbaar, met een kennislacune (H9.12). Dat zijn institutioneel en de rest. Geen groep is groter dan 80 procent van de bevolking: werknemers zijn de grootste groep, 7.099.700 van 17.942.942 (39,6 procent). De acht afgeronde SEC-bladcategorieen plus institutioneel en rest tellen 200 personen minder dan totaalPersonen (KL-BES-006). Harde regel 6.2.1 geldt daarnaast altijd voor de laagste inkomensgroep. Dat regelt het rekenmodel.",
       "regel": "methodiek H11.13 en H11.29",
       "bron": {
         "id": "BES-017",
@@ -242,7 +242,7 @@
         "vindplaats": "83932NED, Inkomensklassen=T001226, verder hetzelfde filter, ParticuliereHuishoudens_1 (x 1 000)"
       },
       "hardeRegel": "Harde regel 6.2.1 (methodiek H11.13) geldt voor de groep laag.",
-      "toelichting": "Een kwintiel is de som van twee opeenvolgende 10%-groepen. De tabel telt 8.262.200 particuliere huishoudens in 2024. Dat is niet de 8.474.674 huishoudens op 1 januari 2026 en niet de bevolking van 17.942.942. De Eurostat-grens van 60 procent van de mediaan is een andere afbakening dan het eerste kwintiel."
+      "toelichting": "Een kwintiel is de som van twee opeenvolgende 10%-groepen. De tabel telt 8.262.200 particuliere huishoudens in 2024. De som van de drie afgeronde kwintielen (1.652.400 + 4.957.200 + 1.652.400) is 200 huishoudens lager dan dat tabeltotaal. Dat is afronding, geen ontbrekende groep. Dat is niet de 8.474.674 huishoudens op 1 januari 2026 en niet de bevolking van 17.942.942. De Eurostat-grens van 60 procent van de mediaan is een andere afbakening dan het eerste kwintiel."
     },
     "bronTabeltitel": {
       "id": "BES-022",
@@ -340,7 +340,7 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "H11.20: dit subdoel meet het aandeel mensen onder 60 procent van de mediaan. Dat is inkomenspositie (D1), niet toegang tot onderwijs, zorg, wonen of werk (D4). D4 staat er niet op. H11.6: neveneffecten op D4, op werkaanbod en op de koopkracht van middeninkomens blijven apart te scoren voor het deel dat deze indicator niet meet (KL-BES-014). Definitie: de indicator meet geen vermogen (BES-003). Het besteedbaar inkomen achter de indicator telt de besparing van een eigen woning niet mee: imputed rent is uitgesloten (BES-041). Studenten (3,0 procent) en zelfstandigen (3,9 procent) hebben in de CBS-tabel een laag aandeel onder de CBS-grens (groepsindeling). Dat is een andere grens dan Eurostat. Of dat door vermogen komt, is niet vastgesteld (KL-BES-013). Geen planbureauprognose gevonden; daarom standaardtrend, niet prognose+trend (H11.28, KL-BES-001). Het midden blijft binnen het gemeten bereik 12,1 tot 14,5. De band is smaller dan de jaarlijkse schommeling 12,1 tot 14,5. Dat volgt uit H11.27 en is geen extra zekerheid. NL 13,4 ligt tussen P10 (12,04) en P25 (13,40); P25 is gelijk aan de Nederlandse waarde. De bevolkingsgewogen EU27_2020-waarde in dezelfde dataset is 16,3 en telt niet mee in de percentielen. De CBS-armoedegrens is een andere definitie: 3,1 procent in 2024, voorlopig (KL-BES-003).",
+          "toelichting": "H11.20: dit subdoel meet het aandeel mensen onder 60 procent van de mediaan. Dat is inkomenspositie (D1), niet toegang tot onderwijs, zorg, wonen of werk (D4). D4 staat er niet op. H11.6: neveneffecten op D4, op werkaanbod en op de koopkracht van middeninkomens blijven apart te scoren voor het deel dat deze indicator niet meet (KL-BES-014). Definitie: de indicator meet geen vermogen (BES-003). Het besteedbaar inkomen achter de indicator telt de besparing van een eigen woning niet mee: imputed rent is uitgesloten (BES-041). Studenten (2,7 procent) en zelfstandigen (3,4 procent) hebben in de CBS-tabel een laag aandeel onder de CBS-grens (groepsindeling). Dat is een andere grens dan Eurostat. Of dat door vermogen komt, is niet vastgesteld (KL-BES-013). Geen planbureauprognose gevonden; daarom standaardtrend, niet prognose+trend (H11.28, KL-BES-001). Het midden blijft binnen het gemeten bereik 12,1 tot 14,5. De band is smaller dan de jaarlijkse schommeling 12,1 tot 14,5. Dat volgt uit H11.27 en is geen extra zekerheid. NL 13,4 ligt tussen P10 (12,04) en P25 (13,40); P25 is gelijk aan de Nederlandse waarde. De bevolkingsgewogen EU27_2020-waarde in dezelfde dataset is 16,3 en telt niet mee in de percentielen. De CBS-armoedegrens is een andere definitie: 3,0 procent in 2024, definitief (KL-BES-003).",
           "bereik": {
             "min": 0,
             "max": 100
@@ -550,7 +550,7 @@
     {
       "id": "schulden",
       "naam": "Schulden",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "betalingsachterstand",
@@ -755,9 +755,9 @@
         {
           "id": "rondkomen-subjectief",
           "rol": "context",
-          "omschrijving": "Huishoudens die minstens enige moeite hebben om rond te komen",
-          "indicator": "Som van Eurostat ilc_mdes09, huishoudens, lev_diff GRT + DIF + SOME (grote moeite, moeite, enige moeite). Andere definitie dan betalingsachterstand (ilc_mdes05).",
-          "eenheid": "% van de huishoudens",
+          "omschrijving": "Mensen in particuliere huishoudens die minstens enige moeite hebben om rond te komen",
+          "indicator": "Som van Eurostat ilc_mdes09, personen (persoonsweging RB050a), lev_diff GRT + DIF + SOME (grote moeite, moeite, enige moeite). De vraag is een huishoudensantwoord; de noemer is personen in particuliere huishoudens. Andere definitie dan betalingsachterstand (ilc_mdes05).",
+          "eenheid": "% van de personen in particuliere huishoudens",
           "bereik": {
             "min": 0,
             "max": 100
@@ -770,7 +770,14 @@
               "citaat": "Inability to make ends meet",
               "vindplaats": "ilc_mdes09, datasetlabel"
             },
-            "toelichting": "Lager-beter volgt uit de definitie inability to make ends meet. Datasetlabel alleen is zwak (H11.25); de richting is niet omstreden. Context zodat dit niet meetelt naast betalingsachterstand (H11.30, andere definitie, P-04)."
+            "toelichting": "Lager-beter volgt uit de definitie inability to make ends meet. Datasetlabel alleen is zwak (H11.25); de richting is niet omstreden. Context zodat dit niet meetelt naast betalingsachterstand (H11.30, andere definitie, P-04). De noemer is personen, niet huishoudens (BES-052).",
+            "aanvullend": [
+              {
+                "id": "BES-052",
+                "citaat": "The indicator on inability to make ends meet refers to the percentage of persons in the total population who are in the state of enforced inability to make ends meet",
+                "vindplaats": "EU-SILC methodology economic strain, Description, inability to make ends meet. Calculation method 9 gebruikt de persoonsweging RB050a."
+              }
+            ]
           },
           "huidig": {
             "waarde": 19.8,
@@ -778,7 +785,7 @@
             "bron": {
               "id": "BES-049",
               "citaat": "\"0\":1.7",
-              "vindplaats": "ilc_mdes09, geo=NL, unit=PC, hhcomp=TOTAL, rskpovth=TOTAL, time=2025, lev_diff GRT=1,7; SOME=12,5; DIF=5,6. Som 19,8. Nibud 38 procent (P-04) is een andere vraag en populatie, niet optellen."
+              "vindplaats": "ilc_mdes09, geo=NL, unit=PC, hhcomp=TOTAL, rskpovth=TOTAL, time=2025, lev_diff GRT=1,7; SOME=12,5; DIF=5,6. Som 19,8 procent van de personen in particuliere huishoudens (BES-052). Nibud 38 procent (P-04) is een andere vraag en populatie, niet optellen."
             }
           },
           "schaal": null,
@@ -794,7 +801,7 @@
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Kaderaanvulling na signalering P-04. Telt niet mee. De drie categorieën moeite zijn 1,7 + 5,6 + 12,5 = 19,8. Fairly easy 23,8, easy 36,1, very easy 20,3 staan in dezelfde bron."
+          "toelichting": "Kaderaanvulling na signalering P-04. Telt niet mee. De drie categorieen moeite zijn 1,7 + 5,6 + 12,5 = 19,8 procent van de personen, niet van de huishoudens. Fairly easy 23,8, easy 36,1, very easy 20,3 staan in dezelfde bron. H6: koppeling P-04 blijft dit subdoel."
         },
         {
           "id": "financiele-zorgen",
@@ -842,9 +849,9 @@
         },
         {
           "id": "problematische-schulden-register",
-          "rol": "context",
-          "omschrijving": "Huishoudens met een geregistreerde problematische schuld",
-          "indicator": "CBS, aandeel particuliere huishoudens met geregistreerde problematische schulden op 1 januari.",
+          "rol": "doel",
+          "omschrijving": "Minder huishoudens hebben een geregistreerde problematische schuld",
+          "indicator": "Aandeel particuliere huishoudens met geregistreerde problematische schulden op 1 januari (CBS). Andere definitie dan ilc_mdes05 (enqueteachterstand onder 60 procent van de mediaan).",
           "eenheid": "% van de huishoudens",
           "bereik": {
             "min": 0,
@@ -858,7 +865,7 @@
               "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
               "vindplaats": "CBS SDG 1 Geen armoede, alinea over geregistreerde problematische schulden"
             },
-            "toelichting": "Lager-beter is niet omstreden. Context: andere definitie dan ilc_mdes05 (P-24). Geen open reeks van 10 jaargetallen geopend, dus geen NL-schaal (KL-BES-018)."
+            "toelichting": "Lager-beter is niet omstreden. Meetellend doel naast de verdeling betalingsachterstand-lage-inkomens. H11.30: ander kenmerk (register versus SILC-achterstand) en andere groep (alle huishoudens versus personen onder 60 procent van de mediaan). Geen EU-27. Drie geopende metingen (2015, 2018, 2025), geen tien; ankerschaal (H11.50). P-24, H1."
           },
           "huidig": {
             "waarde": 8.6,
@@ -869,20 +876,45 @@
               "vindplaats": "CBS SDG 1 Geen armoede, alinea over geregistreerde problematische schulden"
             }
           },
-          "schaal": null,
-          "schaalAlternatief": null,
+          "schaal": {
+            "p10": 0,
+            "p90": 8.6,
+            "basis": "anker",
+            "jaar": 2025,
+            "bron": {
+              "id": "BES-059",
+              "citaat": "Op 1 januari 2015 was het aandeel huishoudens met geregistreerde problematische schulden 8,6 procent (661 730 huishoudens)",
+              "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 8, bullets. Hoogste geopende meting samen met 8,6 in 2025 (BES-048). Natuurlijke ondergrens 0 (H11.50)."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 2.15,
+            "p75": 6.45
+          },
           "politiekDoel": null,
           "basislijn": {
-            "2030": null,
-            "2035": null,
+            "2030": {
+              "waarde": 8.6,
+              "laag": 8.6,
+              "hoog": 8.92
+            },
+            "2035": {
+              "waarde": 8.6,
+              "laag": 8.6,
+              "hoog": 9.04
+            },
             "methode": "standaardtrend",
-            "bron": null,
-            "toelichting": "Geen schaal. Context (signalering P-24)."
+            "bron": {
+              "id": "BES-048",
+              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
+              "vindplaats": "CBS SDG 1 Geen armoede, alinea over geregistreerde problematische schulden. Aanvullend 2018: 8,3 procent (BES-059). Helling 2018-2025: (8,6-8,3)/7 = 0,04286 procentpunt per jaar. Gemeten bereik van de drie geopende jaren 8,3 tot 8,6. Midden begrensd op 8,6 (H11.23). Band = geen verandering tot onbegrensde trend maal 1,5 (H11.27)."
+            },
+            "toelichting": "Drie metingen, geen tien (H11.22). Ankerschaal 0 tot 8,6 (H11.50, minstens drie metingen). 2017 (7,8 procent) in dezelfde PDF heeft een registratievoorbehoud en telt niet als anker-0. Dashboard 2019-2024 niet als open jaartabel geopend."
           },
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Kaderaanvulling na signalering P-24. Telt niet mee. Dashboard Schuldenproblematiek in beeld 2025 bestaat; de jaargetallen 2015-2024 zijn in deze run niet als open tabel geopend (KL-BES-018). Niet optellen met ilc_mdes05 of NVVK-aanmeldingen."
+          "toelichting": "H1: tweede meetellende uitkomst in schulden. D1, niet D4. H11.33: overlap met SILC-achterstand onder 60 procent van de mediaan is niet gekwantificeerd; scoringsruns vullen overlapMet in. H6: koppeling P-24 blijft dit subdoel."
         },
         {
           "id": "maatschappelijke-kosten",
@@ -945,7 +977,7 @@
     {
       "id": "aow-ouderen",
       "naam": "AOW en ouderen",
-      "status": "goedgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "armoederisico-65plus",
@@ -1051,9 +1083,9 @@
         },
         {
           "id": "niet-gebruik-aio",
-          "rol": "verdeling",
+          "rol": "doel",
           "omschrijving": "Minder AOW-gerechtigden met recht op AIO laten die ongebruikt",
-          "indicator": "Niet-gebruik van de Aanvullende inkomensvoorziening ouderen. Snapshot 2018.",
+          "indicator": "Niet-gebruik van de Aanvullende inkomensvoorziening ouderen: aandeel (potentieel) rechthebbende huishoudens dat de AIO niet ontvangt. CBS/SVB-methode, peildatum 1 januari 2018. De Rekenkamer publiceert een andere schatting voor 2017.",
           "eenheid": "% van de rechthebbenden",
           "bereik": {
             "min": 0,
@@ -1067,31 +1099,63 @@
               "citaat": "Er is sprake van niet-gebruik wanneer de burger wel recht heeft op een regeling maar hier bewust of onbewust geen gebruik van maakt.",
               "vindplaats": "Synthesestudie niet-gebruik, par. 2, definitie"
             },
-            "toelichting": "H11.21: armoederisico-65plus meet inkomen, niet of de AIO rechthebbenden bereikt (aanname a-aow-02). Lager niet-gebruik betekent dat meer rechthebbenden de AIO ontvangen. Een meting, 2018. Geen reeks, geen EU-27, ankerschaal niet (H11.50). Telt niet mee (KL-BES-020)."
+            "toelichting": "H11.21: armoederisico-65plus meet inkomen, niet of de AIO rechthebbenden bereikt (aanname a-aow-02). Lager niet-gebruik betekent dat meer rechthebbenden de AIO ontvangen. H11.25: geen soort wet. Twee methoden naast elkaar in BES-046 (H11.50). Ankerschaal 0 tot 56. Telt mee (H1).",
+            "aanvullend": [
+              {
+                "id": "BES-056",
+                "citaat": "Het onderzoek wijst uit dat 48 % tot 56 % van deze ouderen de aanvulling AIO niet krijgen, terwijl zij er wel recht op hebben.",
+                "vindplaats": "Algemene Rekenkamer, Ouderdomsregelingen ontleed, pagina Circa helft AOW'ers met recht op aanvulling krijgen die niet. Peil 2017, microdata CBS."
+              }
+            ]
           },
           "huidig": {
-            "waarde": 30,
+            "waarde": 29.8,
+            "jaar": 2018,
+            "bron": {
+              "id": "BES-057",
+              "citaat": "een geschat niet-gebruik van 29,8% van de (potentieel) rechthebbenden. Bij het niet-gebruik gaat het om",
+              "vindplaats": "SZW-notitie bijstand/AIO (open.overheid ronl-57ba2a75), bijlage, CBS Recht en gebruik AIO, peildatum 1 januari 2018"
+            }
+          },
+          "schaal": {
+            "p10": 0,
+            "p90": 56,
+            "basis": "anker",
             "jaar": 2018,
             "bron": {
               "id": "BES-046",
-              "citaat": "CBS-data laten echter zien dat het niet-gebruik van de AIO in 2018 circa 30% was.",
-              "vindplaats": "Synthesestudie niet-gebruik, par. 3.1.2 (voetnoot 10 bij de zin)"
+              "citaat": "gebruik van de AIO in 2017 tussen 48 en 56%.",
+              "vindplaats": "Synthesestudie niet-gebruik, par. 3.1.2 (PDF-regelbreuk na 'niet-'). CBS circa 30% in 2018 in dezelfde alinea. Slechtste gepubliceerde waarde 56; natuurlijke ondergrens 0 (H11.50)."
             }
           },
-          "schaal": null,
-          "schaalAlternatief": null,
+          "schaalAlternatief": {
+            "p25": 14,
+            "p75": 42
+          },
           "politiekDoel": null,
           "basislijn": {
-            "2030": null,
-            "2035": null,
+            "2030": {
+              "waarde": 29.8,
+              "laag": 29.8,
+              "hoog": 56
+            },
+            "2035": {
+              "waarde": 29.8,
+              "laag": 29.8,
+              "hoog": 56
+            },
             "methode": "standaardtrend",
-            "bron": null,
-            "toelichting": "Geen reeks. Telt niet mee."
+            "bron": {
+              "id": "BES-046",
+              "citaat": "CBS-data laten echter zien dat het niet-gebruik van de AIO in 2018 circa 30% was.",
+              "vindplaats": "Synthesestudie niet-gebruik, par. 3.1.2. Geen helling: CBS 2017 en 2018 zijn dezelfde methode, maar 2017 is in de geopende notitie niet als totaalpercentage herhaald. Rekenkamer 2017 is een andere berekeningswijze (BES-057). Minder dan vijf vergelijkbare meetjaren: midden geen verandering (H11.12). Band tot de Rekenkamer-bovenkant 56, die dezelfde synthesestudie naast de CBS-waarde zet (H11.50)."
+            },
+            "toelichting": "H11.50: reeks korter dan 3 vergelijkbare metingen, anker alleen met band. Band is methodenverschil, geen OLS-trend."
           },
           "uitkomstdoelen": [
             "D1"
           ],
-          "toelichting": "Toegangskant van het ouderdomsinkomen. AOW zelf heeft 0,04 procent niet-gebruik in 2017 in dezelfde synthesestudie; dat is een andere regeling. D4 staat er niet op."
+          "toelichting": "H1: tweede meetellende uitkomst in aow-ouderen (toegang tot de AIO). D1, niet D4. H5: CBS 29,8 procent in 2018 (SVB-aansluiting) en Rekenkamer 48 tot 56 procent in 2017 (andere inkomensbestanden) allebei genoemd. Niet optellen."
         },
         {
           "id": "relatief-mediaaninkomen-65plus",
@@ -1250,13 +1314,163 @@
     {
       "id": "toeslagenstelsel",
       "naam": "Toeslagenstelsel",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
-          "id": "niet-gebruik",
+          "id": "niet-gebruik-zorgtoeslag",
+          "rol": "doel",
+          "omschrijving": "Minder personen die recht hebben op zorgtoeslag laten die ongebruikt",
+          "indicator": "Niet-gebruik van de zorgtoeslag: aandeel rechthebbende personen dat de toeslag niet ontvangt. CPB, 2018-2021. Panteia/Leiden telt toeslagpartners als 1 en komt voor 2021 op 11,8 procent.",
+          "eenheid": "% van de rechthebbende personen",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "BES-040",
+              "citaat": "Everyone without sufficient resources has the right to adequate minimum income ensuring a life in dignity, with support for labour market inclusion where possible.",
+              "vindplaats": "European Pillar of Social Rights, principe 14 Minimum income, pagina 20 principes van de Europese Commissie"
+            },
+            "aanvullend": [
+              {
+                "id": "BES-005",
+                "citaat": "De bestaanszekerheid der bevolking en spreiding van welvaart zijn voorwerp van zorg der overheid.",
+                "vindplaats": "Grondwet, artikel 20 lid 1. Context: de wet noemt deze indicator niet (H11.25)."
+              }
+            ],
+            "toelichting": "H11.25: artikel 20 noemt niet-gebruik niet, dus geen soort wet. Principe 14 draagt een recht op toereikend minimuminkomen. Geen EU-27. Vier onderzoeksjaren 2018-2021, twee gepubliceerde totalen (11 en 12,4). Ankerschaal met band (H11.50)."
+          },
+          "huidig": {
+            "waarde": 12.4,
+            "jaar": 2021,
+            "bron": {
+              "id": "BES-054",
+              "citaat": "Het aantal niet-gebruikers in de zorgtoeslag ligt met 12,4% aanzienlijk hoger bij het CPB.",
+              "vindplaats": "Panteia/Universiteit Leiden, Monitor niet-gebruik toeslagen 2021, par. 2.8, vergelijking met CPB"
+            }
+          },
+          "schaal": {
+            "p10": 0,
+            "p90": 19.4,
+            "basis": "anker",
+            "jaar": 2021,
+            "bron": {
+              "id": "BES-053",
+              "citaat": "Het niet-gebruik van de zorgtoeslag is door de jaren heen licht gestegen van bijna 11% tot iets meer dan 12% van de personen die er recht op hadden.",
+              "vindplaats": "CPB Onbenut recht, maart 2025, p. 3. Anker-0 is de bovenkant van de basislijn 2035 (H11.50), niet alleen de slechtste meting."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 4.85,
+            "p75": 14.55
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 12.4,
+              "laag": 12.4,
+              "hoog": 15.9
+            },
+            "2035": {
+              "waarde": 12.4,
+              "laag": 12.4,
+              "hoog": 19.4
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-053",
+              "citaat": "Het relatieve niet-gebruik van de zorgtoeslag is tussen 2018 en 2021 licht gestegen.",
+              "vindplaats": "CPB Onbenut recht, par. 5.3.1. Totalen infographic 2018 ongeveer 11, 2021 12; Panteia noemt CPB 12,4 in 2021. Helling (12,4-11)/3 = 0,4667 procentpunt per jaar. Gemeten bereik 11 tot 12,4. Midden begrensd op 12,4 (H11.23). Band = geen verandering tot trend maal 1,5 (H11.27)."
+            }
+          },
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "toelichting": "B1: meetellende uitkomst voor zorgtoeslag. D1, niet D4. Panteia 11,8 procent (2021) is een andere telling van toeslagpartners, niet optellen. Geen planbureauprognose tot 2030."
+        },
+        {
+          "id": "niet-gebruik-huurtoeslag",
           "rol": "verdeling",
+          "omschrijving": "Minder huishoudens die recht hebben op huurtoeslag laten die ongebruikt",
+          "indicator": "Niet-gebruik van de huurtoeslag: aandeel rechthebbende huishoudens dat de toeslag niet ontvangt. CPB, 2018-2021. Panteia/Leiden komt voor 2021 op 11,0 procent.",
+          "eenheid": "% van de rechthebbende huishoudens",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "BES-040",
+              "citaat": "Everyone in need has the right to access social housing or housing support.",
+              "vindplaats": "European Pillar of Social Rights, principe 19 Housing and assistance for the homeless"
+            },
+            "aanvullend": [
+              {
+                "id": "BES-040",
+                "citaat": "Everyone without sufficient resources has the right to adequate minimum income ensuring a life in dignity, with support for labour market inclusion where possible.",
+                "vindplaats": "European Pillar of Social Rights, principe 14 Minimum income"
+              }
+            ],
+            "toelichting": "H11.25: geen soort wet. Principe 19 draagt huisvestingssteun. Huurtoeslag is die steun. H11.30: andere populatie dan zorgtoeslag (huishoudens versus personen). Panteia tabel: overlap van niet-gebruikers is 37.210 van 173.832 huur-niet-gebruikers (21,4 procent), onder de helft (H11.33)."
+          },
+          "huidig": {
+            "waarde": 12.0,
+            "jaar": 2021,
+            "bron": {
+              "id": "BES-054",
+              "citaat": "Het percentage niet-gebruikers in de huurtoeslag is in de monitor 11,0%, terwijl het in de CPB-rapportage op 12,0% ligt.",
+              "vindplaats": "Panteia/Universiteit Leiden, Monitor niet-gebruik toeslagen 2021, par. 2.8"
+            }
+          },
+          "schaal": {
+            "p10": 0,
+            "p90": 22.0,
+            "basis": "anker",
+            "jaar": 2021,
+            "bron": {
+              "id": "BES-053",
+              "citaat": "Het niet-gebruik van de huurtoeslag nam in de periode 2018 tot en met 2021 toe van 10% naar 12% van de huishoudens met",
+              "vindplaats": "CPB Onbenut recht, p. 3. Anker-0 is de bovenkant van de basislijn 2035 (H11.50)."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 5.5,
+            "p75": 16.5
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 12.0,
+              "laag": 12.0,
+              "hoog": 17.0
+            },
+            "2035": {
+              "waarde": 12.0,
+              "laag": 12.0,
+              "hoog": 22.0
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-053",
+              "citaat": "Het niet-gebruik onder alle huishoudens met recht op huurtoeslag lag in 2018 en 2019 rond de 10%, in de",
+              "vindplaats": "CPB Onbenut recht, par. 5.1.1. Helling (12-10)/3 = 0,6667 procentpunt per jaar. Gemeten bereik 10 tot 12. Midden begrensd op 12 (H11.23). Band = geen verandering tot trend maal 1,5 (H11.27)."
+            }
+          },
+          "uitkomstdoelen": [
+            "D1"
+          ],
+          "toelichting": "B1: meetellende uitkomst voor huurtoeslag. D1, niet D4 (woonlasten van wie al huurt). De SZW-synthese (BES-046) heeft voor huur- en zorgtoeslag geen rij met na; die bron is hier niet gebruikt."
+        },
+        {
+          "id": "niet-gebruik",
+          "rol": "context",
           "omschrijving": "Minder mensen die recht hebben op een toeslag laten die ongebruikt",
-          "indicator": "Niet-gebruik van het kindgebonden budget (aandeel rechthebbenden dat het niet ontvangt). Huurtoeslag en zorgtoeslag hebben in de geopende synthesestudie geen percentage (na).",
+          "indicator": "Niet-gebruik van het kindgebonden budget. CPB: 8,5 procent in 2021, bijna 15 procent in 2016. Snapshot SZW-synthese: 7 procent in 2020 (Athmer et al.). Context zodat zorg- en huurtoeslag de meetellende set vormen zonder drie overlappende niet-gebruikpercentages (H11.38, H11.33).",
           "eenheid": "% van de rechthebbenden",
           "richting": "lager-beter",
           "richtingOnderbouwing": {
@@ -1273,15 +1487,15 @@
                 "vindplaats": "Grondwet, artikel 20 lid 1. Context: de wet noemt deze indicator niet (H11.25)."
               }
             ],
-            "toelichting": "H11.25: artikel 20 noemt niet-gebruik niet, dus geen soort wet. Principe 14 draagt een recht op een toereikend minimuminkomen. Snapshot 7 procent in 2020 voor het kindgebonden budget (BES-046). CPB 2016 noemt 17 procent voor dezelfde regeling; dat is een andere bron en geen doorlopende reeks. Ankerschaal (H11.50) vraagt 3 metingen van dezelfde indicator; die zijn er niet. Huurtoeslag en zorgtoeslag: geen percentage in de tabel (na). Schaal null, telt niet mee (KL-BES-005)."
+            "toelichting": "Lager-beter via principe 14. Context, geen meetellende schaal, om dubbel meten van niet-gebruik te beperken (H11.33)."
           },
           "huidig": {
-            "waarde": 7,
-            "jaar": 2020,
+            "waarde": 8.5,
+            "jaar": 2021,
             "bron": {
-              "id": "BES-046",
-              "citaat": "budget 7% is (2020; Athmer et al., 2022).",
-              "vindplaats": "Synthesestudie niet-gebruik inkomensondersteunende regelingen SZW, par. 3.1.1"
+              "id": "BES-053",
+              "citaat": "Bij het kindgebonden budget nam het niet-gebruik in de periode 2016 tot en met 2021 af van bijna 15% naar 8,5%.",
+              "vindplaats": "CPB Onbenut recht, p. 3"
             }
           },
           "schaal": null,
@@ -1291,7 +1505,8 @@
             "2030": null,
             "2035": null,
             "methode": "standaardtrend",
-            "bron": null
+            "bron": null,
+            "toelichting": "Context. Telt niet mee."
           },
           "uitkomstdoelen": [
             "D1"
@@ -1299,7 +1514,8 @@
           "bereik": {
             "min": 0,
             "max": 100
-          }
+          },
+          "toelichting": "Context. Panteia 8,0 procent in 2021 (BES-054). SZW-synthese 7 procent in 2020 (BES-046) is Athmer et al., andere bron."
         },
         {
           "id": "terugvorderingen-toeslagen",
@@ -1394,7 +1610,7 @@
     {
       "id": "arbeidsongeschiktheid",
       "naam": "Arbeidsongeschiktheid",
-      "status": "afgekeurd",
+      "status": "concept",
       "subdoelen": [
         {
           "id": "armoede-arbeidsongeschikten",
@@ -1417,7 +1633,7 @@
                 "vindplaats": "Grondwet, artikel 20 lid 1. Context: de wet noemt deze indicator niet (H11.25)."
               }
             ],
-            "toelichting": "H11.25: artikel 20 noemt dit percentage niet, dus geen soort wet. Principe 17 draagt dat mensen met een beperking recht hebben op inkomenssteun. Lager aandeel in armoede sluit daarop aan. Acht metingen 2018-2025, geen EU-27 van deze SEC. Ankerschaal (H11.50): 0 is het optimum (geen armoede), 14,4 is de slechtste meting. 2025 is voorlopig (BES-017)."
+            "toelichting": "H11.25: artikel 20 noemt dit percentage niet, dus geen soort wet. Principe 17 draagt dat mensen met een beperking recht hebben op inkomenssteun. Lager aandeel in armoede sluit daarop aan. Acht metingen 2018-2025, geen EU-27 van deze SEC. Ankerschaal (H11.50): 0 is het optimum (geen armoede), 14,4 is de slechtste meting. 2025 is voorlopig (BES-017). H3: de CBS/SCP/Nibud-methode is een meetwijziging ten opzichte van de oude reeks (H11.16). Na die breuk telt alleen 2018-2025. Dat zijn acht metingen, minstens vijf, dus de standaardtrend op de periode na de breuk (H11.16). H11.50 geeft geen vrijstelling voor die trend."
           },
           "huidig": {
             "waarde": 4.8,
@@ -1459,7 +1675,7 @@
             "bron": {
               "id": "BES-044",
               "citaat": "\"PersonenArmRelatief_22\":4.8",
-              "vindplaats": "Reeks 2018-2025 (Leeftijd 10000, kenmerk 2017350): 14,4; 12,4; 9,1; 9,9; 6,1; 4,1; 5,1; 4,8. Acht metingen, niet tien (H11.26, KL-BES-007). OLS-helling -1,458333 procentpunt per jaar. Onbegrensd midden 2030 en 2035 onder het gemeten minimum 4,1; midden begrensd op 4,1 (H11.23). Band: geen verandering (4,8) tot trend maal 1,5, binnen 0 tot 100 (H11.27)."
+              "vindplaats": "Reeks 2018-2025 (Leeftijd 10000, kenmerk 2017350): 14,4; 12,4; 9,1; 9,9; 6,1; 4,1; 5,1; 4,8. Acht metingen na de meetwijziging, minstens vijf (H11.16), niet tien (H11.26, KL-BES-007). OLS-helling -1,458333 procentpunt per jaar. Onbegrensd midden 2030 en 2035 onder het gemeten minimum 4,1; midden begrensd op 4,1 (H11.23). Band: geen verandering (4,8) tot trend maal 1,5, binnen 0 tot 100 (H11.27)."
             }
           },
           "uitkomstdoelen": [
@@ -1469,7 +1685,75 @@
             "min": 0,
             "max": 100
           },
-          "toelichting": "H11.20: D1, niet D4. De WIA-poort blijft context (H11.24). Eurostat hlth_dpe010 (AROPE bij activiteitsbeperking) is een andere populatie en niet als schaal gebruikt. Cijfers 2024 zijn definitief herzien (5,1 procent, 544,3 duizend personen) ten opzichte van de eerdere voorlopige 5,4 procent."
+          "toelichting": "H11.20: D1, niet D4. De WIA-poort blijft context (H11.24). Eurostat hlth_dpe010 (AROPE bij activiteitsbeperking) is een andere populatie en niet als schaal gebruikt. Cijfers 2024 zijn definitief herzien (5,1 procent, 544,3 duizend personen) ten opzichte van de eerdere voorlopige 5,4 procent. H3: basislijn is de standaardtrend na de reeksbreuk van de nieuwe armoedemaat, niet een vrijstelling van H11.11."
+        },
+        {
+          "id": "participatie-wga-gedeeltelijk",
+          "rol": "doel",
+          "omschrijving": "Meer mensen met een gedeeltelijke WGA-uitkering hebben betaald werk",
+          "indicator": "Aandeel werkenden einde jaar onder gedeeltelijk arbeidsgeschikten WGA (35-80 procent), UWV Monitor arbeidsparticipatie. Dit is geen WIA-drempel (H11.24).",
+          "eenheid": "% van de WGA-gedeeltelijk-gerechtigden",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          },
+          "richting": "hoger-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "BES-040",
+              "citaat": "People with disabilities have the right to income support, accessible services, and adapted working conditions to ensure full participation in society.",
+              "vindplaats": "European Pillar of Social Rights, principe 17 Inclusion of people with disabilities"
+            },
+            "toelichting": "Hoger-beter: principe 17 draagt volledige participatie voor mensen met een beperking die arbeidsmogelijkheden hebben. De WGA-gedeeltelijk-groep is de groep van wie UWV verwacht dat zij verdiencapaciteit benutten. De poort (35-procentdrempel) blijft context (H11.24, wia-toegang). Geen soort wet (H11.25)."
+          },
+          "huidig": {
+            "waarde": 48.3,
+            "jaar": 2024,
+            "bron": {
+              "id": "BES-055",
+              "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+              "vindplaats": "UWV Monitor arbeidsparticipatie van mensen met een arbeidsbeperking 2025, tabel 1.2, rij Gedeeltelijk arbeidsgeschikt WGA, kolom 2024"
+            }
+          },
+          "schaal": {
+            "p10": 46.3,
+            "p90": 100,
+            "basis": "anker",
+            "jaar": 2024,
+            "bron": {
+              "id": "BES-055",
+              "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+              "vindplaats": "UWV Monitor 2025, tabel 1.2. Slechtste meting 46,3 procent (2020). Optimum 100: bij 100 procent werkt iedereen in deze groep met resterende verdiencapaciteit (H11.50, natuurlijke bovengrens bij hoger-beter)."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 59.7,
+            "p75": 86.6
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 49.2,
+              "laag": 48.3,
+              "hoog": 51.98
+            },
+            "2035": {
+              "waarde": 49.2,
+              "laag": 48.3,
+              "hoog": 55.04
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "BES-055",
+              "citaat": "In 2023 en 2024 daalt de arbeidsparticipatie voor alle groepen licht, behalve voor de groep",
+              "vindplaats": "UWV Monitor 2025, p. 6 bij tabel 1.2. Reeks 2019-2024: 47,2; 46,3; 47,9; 49,2; 48,8; 48,3. Zes metingen, niet tien (H11.26). OLS-helling +0,40857 procentpunt per jaar. Onbegrensd midden 2030 50,75 en 2035 52,79, boven het gemeten maximum 49,2; midden begrensd op 49,2 (H11.23). Band = geen verandering (48,3) tot trend maal 1,5 (H11.27)."
+            }
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "B2: tweede meetellende uitkomst, participatie, niet de WIA-poort. D4 (toegang tot werk van wie in de WGA-gedeeltelijk-groep zit). H11.30: ander kenmerk dan armoede-arbeidsongeschikten (werk versus CBS-armoede) en andere groep (WGA 35-80 versus SEC arbeidsongeschikte, die ook IVA, WAO en Wajong bevat). H11.6: een werkaanbod-effect buiten deze groep blijft bijeffect."
         },
         {
           "id": "maatschappelijke-kosten",
@@ -1553,17 +1837,17 @@
     },
     {
       "id": "KL-BES-005",
-      "omschrijving": "Toeslagenstelsel heeft geen meetellend subdoel. Niet-gebruik van het kindgebonden budget is 7 procent in 2020 (BES-046); huurtoeslag en zorgtoeslag hebben in die tabel geen percentage. Geen reeks van 10 metingen en geen drie metingen van dezelfde toeslag voor een ankerschaal (H11.50). Terugvorderingen zijn context zonder waarde, omdat de richting omstreden is. Uitvoeringslast is niet gemeten.",
-      "benodigdeData": "Niet-gebruik per toeslag met een vaste definitie en minstens 3, liever 10, jaren, plus een lastenmeting van aanvraag en terugvordering."
+      "omschrijving": "Toeslagenstelsel telt mee via niet-gebruik van zorgtoeslag (12,4 procent, CPB 2021) en huurtoeslag (12,0 procent, CPB 2021), ankerschaal met band (H11.50). Kindgebonden budget is context (8,5 procent in 2021). Panteia 2021: 11,8 / 11,0 / 8,0. Geen EU-27. Terugvorderingen blijven context (richting omstreden). Uitvoeringslast is niet gemeten.",
+      "benodigdeData": "Een jaarlijkse reeks van tien metingen per toeslag met een vaste definitie, of een EU-vergelijking. Een lastenmeting van aanvraag en terugvordering."
     },
     {
       "id": "KL-BES-006",
-      "omschrijving": "De acht SEC-bladcategorieën tellen in 2024 op tot 17.511.500 personen (afronding x 1 000); de tabeltotaal T009002 is 17.511.700. Institutioneel (289.000) en de rest (142.242) maken het bevolkingstotaal van 17.942.942 vol. Voor die twee groepen is armoede niet bekend. H11.29: zij gelden daarom als kwetsbaar. Of dakloze mensen in de rest of in institutioneel vallen, is niet getoetst. Geen groep is groter dan 80 procent.",
+      "omschrijving": "De acht SEC-bladcategorieen tellen in 2024 op tot 17.511.500 personen (afronding x 1 000); de tabeltotaal T009002 is 17.511.700. Institutioneel (289.000) en de rest (142.242) maken het bevolkingstotaal van 17.942.942 niet exact vol: de afgeronde bladsom plus institutioneel plus rest is 200 lager dan totaalPersonen. Voor die twee groepen is armoede niet bekend. H11.29: zij gelden daarom als kwetsbaar. Of dakloze mensen in de rest of in institutioneel vallen, is niet getoetst. Geen groep is groter dan 80 procent.",
       "benodigdeData": "Een CBS-tekst die de SEC-codes als uitsluitende indeling definieert, en een armoedecijfer voor institutionele huishoudens."
     },
     {
       "id": "KL-BES-007",
-      "omschrijving": "Arbeidsongeschiktheid: acht CBS-metingen 2018-2025, niet tien (H11.22, H11.26). Ankerschaal 0 tot 14,4 (H11.50). De helling leunt op de daling van 14,4 naar 4,1. 2025 is voorlopig. Geen EU-27 van de SEC arbeidsongeschikte. De WIA-poort blijft context zonder waarde (aanname a-ao-01: wachtrij als beperkende factor is niet als reeks geopend).",
+      "omschrijving": "Arbeidsongeschiktheid: acht CBS-metingen 2018-2025 na de meetwijziging, niet tien (H11.22, H11.26). Ankerschaal armoede 0 tot 14,4 (H11.50). De helling leunt op de daling van 14,4 naar 4,1. H3: H11.16 is van toepassing (minstens vijf metingen na de breuk), H11.50 geeft geen vrijstelling. Tweede meetellende indicator: WGA-gedeeltelijk werkenden, zes UWV-jaren 2019-2024, anker 46,3 tot 100. 2025 CBS-armoede is voorlopig. De WIA-poort blijft context zonder waarde (aanname a-ao-01).",
       "benodigdeData": "Twee extra meetjaren voor een Nederlandse schaal, of een EU-vergelijkbare reeks van precies deze SEC. Een wachttijdreeks van de WIA-poort."
     },
     {
@@ -1593,17 +1877,17 @@
     },
     {
       "id": "KL-BES-013",
-      "omschrijving": "Definitie-asymmetrie bij het relatieve armoederisico, het sterkst bij 65-plussers. Eurostat meet laag inkomen ten opzichte van andere inwoners en niet vermogen (BES-003). Imputed rent, de besparing van een eigen woning of een huur onder de marktprijs, zit niet in EU-SILC-variabele HY020 (BES-041). Pensioenontvangers: 1,4 procent onder de CBS-grens in 2024 (BES-016). Eurostat 65-plus: 15,2 procent in 2025. Het verschil is ongeveer een factor tien. Welk deel door eigen woning, vermogen of woonlasten komt, is niet vastgesteld. De glossary van het equivalent besteedbaar inkomen noemt als aftrek belastingen en sociale premies. Woonlasten staan daar niet bij. Bij het totale armoederisico geldt hetzelfde inkomensbegrip. Zelfstandigen (3,9 procent) en schoolkinderen en studenten (3,0 procent) zitten laag op de CBS-grens. Of dat door vermogen komt, is niet vastgesteld.",
+      "omschrijving": "Definitie-asymmetrie bij het relatieve armoederisico, het sterkst bij 65-plussers. Eurostat meet laag inkomen ten opzichte van andere inwoners en niet vermogen (BES-003). Imputed rent, de besparing van een eigen woning of een huur onder de marktprijs, zit niet in EU-SILC-variabele HY020 (BES-041). Pensioenontvangers: 1,4 procent onder de CBS-grens in 2024 (BES-016). Eurostat 65-plus: 15,2 procent in 2025. Het verschil is ongeveer een factor tien. Welk deel door eigen woning, vermogen of woonlasten komt, is niet vastgesteld. De glossary van het equivalent besteedbaar inkomen noemt als aftrek belastingen en sociale premies. Woonlasten staan daar niet bij. Bij het totale armoederisico geldt hetzelfde inkomensbegrip. Zelfstandigen (3,4 procent) en schoolkinderen en studenten (2,7 procent) zitten laag op de CBS-grens in 2024. Of dat door vermogen komt, is niet vastgesteld.",
       "benodigdeData": "Een vergelijking voor Nederland van het Eurostat-armoederisico met en zonder imputed rent, en een CBS-cijfer van vermogen naar SEC, in het bijzonder voor pensioenontvangers, zelfstandigen en studenten."
     },
     {
       "id": "KL-BES-014",
-      "omschrijving": "D1 op de meetellende subdoelen dekt hier de inkomenspositie aan de onderkant, niet werkaanbod, de koopkracht van middeninkomens of de belastingdruk. Die laatste zit op het kosten-subdoel als last per huishouden. H11.6: neveneffecten op het niet gemeten deel van D1 blijven meetellen. Een participatie-indicator met een breed gedragen richting is niet als meetellend subdoel opgenomen. Bij ouderen is participatie context, omdat de richting omstreden is.",
+      "omschrijving": "D1 op de meetellende subdoelen dekt hier de inkomenspositie aan de onderkant, niet werkaanbod, de koopkracht van middeninkomens of de belastingdruk. Belastingen, premies en toeslagen zijn overdrachten (4.4): ze horen bij inkomen en groepen, bij budgettair, en bij het deel van de bijeffecten dat geen subdoel al telt. Ze horen niet bij maatschappelijke-kosten. H11.6: neveneffecten op het niet gemeten deel van D1 blijven meetellen. Participatie van WGA-gedeeltelijk telt mee in arbeidsongeschiktheid. Bij ouderen is arbeidsparticipatie context, omdat de richting omstreden is.",
       "benodigdeData": "Een besluit of een participatie- of uitstroomindicator met een breed gedragen richting aan een subthema wordt toegevoegd, of de vaststelling dat D1 hier de inkomenspositie dekt en de rest neveneffect is."
     },
     {
       "id": "KL-BES-015",
-      "omschrijving": "Niet-gebruik van de bijstand is gemeten op 1 januari 2018: 35 procent (smalle definitie, Inspectie SZW). Geen latere landelijke meting met dezelfde definitie geopend. Geen schaal (H11.22, H11.50). Het subdoel telt niet mee.",
+      "omschrijving": "Niet-gebruik van de bijstand is gemeten op 1 januari 2018: 35 procent (smalle definitie, Inspectie SZW). Geen latere landelijke meting met dezelfde definitie geopend. H11.50 sluit een ankerschaal bij minder dan drie metingen niet categorisch uit, mits de basislijn een band heeft. Voor deze ene meting is geen onderbouwde band gevonden; schaal blijft null. Het subdoel telt niet mee. Dit heropent de goedgekeurde inkomenskern niet.",
       "benodigdeData": "Een reeks van niet-gebruik van de bijstand met een vaste definitie, minstens 10 metingen of een EU-27-vergelijking."
     },
     {
@@ -1618,7 +1902,7 @@
     },
     {
       "id": "KL-BES-018",
-      "omschrijving": "Geregistreerde problematische schulden: 8,6 procent van de huishoudens op 1 januari 2025 (BES-048). Het dashboard Schuldenproblematiek in beeld 2025 bevat 2015-2025, maar de jaargetallen zijn in deze run niet als open, gefilterde tabel geopend. Daarom geen Nederlandse schaal. Context-subdoel problematische-schulden-register (P-24).",
+      "omschrijving": "Geregistreerde problematische schulden tellen mee (H1) met ankerschaal 0 tot 8,6. Geopende metingen: 8,6 procent op 1 januari 2015, 8,3 procent op 1 januari 2018 (BES-059), 8,6 procent op 1 januari 2025 (BES-048). Dashboardjaren 2019-2024 niet als open tabel geopend. 2017 (7,8 procent) heeft een registratievoorbehoud.",
       "benodigdeData": "Een open StatLine- of OData-reeks van het landelijke percentage per 1 januari, minstens 10 metingen, met unieke jaargetallen."
     },
     {
@@ -1628,12 +1912,12 @@
     },
     {
       "id": "KL-BES-020",
-      "omschrijving": "Niet-gebruik van de AIO is circa 30 procent in 2018 (BES-046). Een meting, geen schaal. Subdoel niet-gebruik-aio telt niet mee. Beslissende aanname a-aow-02.",
+      "omschrijving": "Niet-gebruik van de AIO telt mee (H1) met ankerschaal 0 tot 56. CBS/SVB: 29,8 procent op 1 januari 2018 (BES-057). Rekenkamer: 48 tot 56 procent in 2017, andere inkomensbestanden (BES-056, BES-046). H5: beide genoemd. H11.50: korte reeks, anker met band (methodenverschil, geen OLS).",
       "benodigdeData": "Een herhaalde CBS-meting van AIO-niet-gebruik met dezelfde definitie."
     },
     {
       "id": "KL-BES-021",
-      "omschrijving": "Rondkomen (ilc_mdes09, som 19,8 procent in 2025) en financiële zorgen (28,1 procent van 18+ in 2025) zijn als context toegevoegd (P-04, P-23). Geen EU-percentielen van de som GRT+DIF+SOME berekend, omdat het subdoel niet meetelt.",
+      "omschrijving": "Rondkomen (ilc_mdes09, som 19,8 procent van de personen in 2025) en financiele zorgen (28,1 procent van 18+ in 2025) blijven context (P-04, P-23). B3: de noemer van rondkomen is personen, niet huishoudens (BES-052). H6: P-04 koppelt aan rondkomen-subjectief, P-23 aan financiele-zorgen, P-24 aan problematische-schulden-register (nu meetellend). De signalering.json is in deze kaderherstelronde niet gewijzigd.",
       "benodigdeData": "Alleen nodig als een latere versie deze indicatoren laat meetellen: EU-27 van dezelfde som, of een Nibud-reeks van 10 metingen."
     }
   ]

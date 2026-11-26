@@ -1,4 +1,4 @@
-// Gedeelde bouwstenen voor de Wonen-pagina's (methodiek H10, laag 1 en 2).
+// Gedeelde bouwstenen voor de themapagina's (methodiek H10, laag 1 en 2); begonnen bij Wonen.
 
 export const GROEP: Record<string, string> = {
   "eigenaar-bewoner": "Eigenaar-bewoners",
@@ -8,6 +8,16 @@ export const GROEP: Record<string, string> = {
   "dak-en-thuisloos": "Dak- en thuislozen",
   "overig-particulier": "Overige inwoners",
   "particuliere-verhuurders": "Particuliere verhuurders",
+  // Bestaanszekerheid (indeling naar voornaamste inkomensbron, CBS).
+  werknemer: "Werknemers",
+  zelfstandige: "Zelfstandigen",
+  werkloosheidsuitkering: "Mensen met een WW-uitkering",
+  "sociale-voorziening": "Mensen met bijstand of een andere sociale voorziening",
+  arbeidsongeschikt: "Arbeidsongeschikten",
+  pensioen: "Gepensioneerden",
+  "schoolkind-student": "Scholieren en studenten",
+  "overig-zonder-inkomen": "Overige mensen zonder inkomen",
+  "overig-buiten-statistiek": "Overige inwoners",
 };
 
 export const fmt = (n: number, d = 0) => {
@@ -66,6 +76,9 @@ export function Kaart({ children, className = "" }: { children: React.ReactNode;
 
 /** Korte publieksnaam per meetellend subdoel; de volledige definitie staat in het veld indicator. */
 export const SUBDOEL: Record<string, string> = {
+  armoederisico: "Armoederisico",
+  armoedekloof: "Hoe ver mensen onder de armoedegrens zitten",
+  "niet-gebruik-bijstand": "Bijstand die mensen niet aanvragen",
   woningtekort: "Woningtekort",
   "overbewoning-lage-inkomens": "Te krap wonen, lage inkomens",
   "overbewoning-jongvolwassenen": "Te krap wonen, twintigers",

@@ -5,6 +5,7 @@ import woningbouw from "./publicatie/wonen-woningbouw-aanbod.json";
 import koopmarkt from "./publicatie/wonen-koopmarkt-starters.json";
 import dakloosheid from "./publicatie/wonen-dakloosheid-sociale-huur.json";
 import verduurzaming from "./publicatie/wonen-verduurzaming-woningvoorraad.json";
+import minimuminkomen from "./publicatie/bestaanszekerheid-minimuminkomen-armoede.json";
 
 export interface Band {
   p10: number;
@@ -113,6 +114,28 @@ export function getWonenSubthemas(): SubthemaPublicatie[] {
 
 export function getWonenSubthema(id: string): SubthemaPublicatie | undefined {
   return getWonenSubthemas().find((s) => s.subthema === id);
+}
+
+// Overige thema's (v1.17): per thema de berekende subthema's in de volgorde van het kader. Wonen heeft eigen pagina's.
+const THEMAS: Record<string, { naam: string; subthemas: SubthemaPublicatie[] }> = {
+  bestaanszekerheid: { naam: "Bestaanszekerheid", subthemas: [minimuminkomen] as unknown as SubthemaPublicatie[] },
+};
+
+export function themaNaam(thema: string): string | undefined {
+  return thema === "wonen" ? "Wonen" : THEMAS[thema]?.naam;
+}
+
+/** Subthema's met goedgekeurde publiekstekst van een thema (niet Wonen). */
+export function getSubthemas(thema: string): SubthemaPublicatie[] {
+  return (THEMAS[thema]?.subthemas ?? []).filter((s) => s.publiek);
+}
+
+export function getSubthema(thema: string, id: string): SubthemaPublicatie | undefined {
+  return getSubthemas(thema).find((s) => s.subthema === id);
+}
+
+export function getThemasMetSubthemas(): string[] {
+  return Object.keys(THEMAS).filter((t) => getSubthemas(t).length > 0);
 }
 
 /** Subdoelen met een positie op de meetlat: die bepalen de stand van zaken (methodiek H10, v1.11.1). */

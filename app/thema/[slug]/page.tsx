@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThema } from "@/lib/data";
+import { getSubthemas } from "@/lib/data/publicatie";
 import { Thema, Subthema, BELANGENGROEPEN } from "@/lib/data/types";
 import Accordion from "./Accordion";
 import AiAdviesContent from "./AiAdviesContent";
@@ -255,6 +256,26 @@ export default async function ThemaPagina({
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
       <div className="pagina leestekst py-8 space-y-8">
         <ThemaHeader thema={thema} />
+        {getSubthemas(slug).length ? (
+          <section className="space-y-3 rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+            <h2 className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
+              Onderzocht met de nieuwe werkwijze
+            </h2>
+            <p className="text-base leading-relaxed" style={{ color: "var(--muted)" }}>
+              Deze onderdelen zijn opnieuw onderzocht en doorgerekend, zoals bij Wonen. De rest van deze pagina is een eerdere,
+              beperktere analyse.
+            </p>
+            <ul className="space-y-1">
+              {getSubthemas(slug).map((s) => (
+                <li key={s.subthema}>
+                  <Link href={`/thema/${slug}/${s.subthema}`} className="text-link">
+                    {s.publiek?.naam ?? s.naam}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         <AiAdviesBlok advies={thema.aiAdvies} />
 
         <section className="space-y-3">

@@ -94,6 +94,7 @@ Dagelijkse user-timer `politiekcorrect-radar.timer` (06:20) op Homelab3 draait `
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-26 | Pilot: dossiertoets 2 afgekeurd op samenloop (overlapfactoren per run geschat, zonder onderbouwing per paar). Besluit hoofdagent: doelgroepoverlap als gedeelde, onderbouwde invoer voor alle runs (feit over de bevolking, geen oordeel over een maatregel). Laatste herstelronde volgens 7 stap 5; bij een derde afkeuring wordt het subthema niet gepubliceerd, met de reden op de site. |
 | 2026-11-26 | Toetser op GPT-6 Luna via Codex in plaats van GPT-6.1 Sol: Sol gebruikte te veel van de Codex-pool (81% na vier toetsen). |
 | 2026-11-26 | Jaap: de hoofdagent mag de runner-taken van de pilot bestaanszekerheid (Grok via Cursor, Codex) zelf indienen. Geen Claude-subagents. |
 | 2026-11-26 | Methodiek 1.17: ideeënregister met wekelijkse radar, systeemalternatieven en AI-ideeën in de verkenning; afwijzen alleen om vorm. |

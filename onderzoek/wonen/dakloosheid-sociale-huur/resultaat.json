@@ -644,7 +644,77 @@
     "kosten": 1.9400969211404089,
     "bijeffecten": 3.531624511281777
   },
-  "berekend": "2026-11-10T20:53:55.144Z",
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 9.411208036327016,
+        "p50": 14.085670531630356,
+        "p90": 18.872152904551807
+      },
+      "voorzichtig": 10.871514710164991,
+      "duiding": "beperkt"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 6.286234929649311,
+        "p50": 10.55404602034858,
+        "p90": 14.740883419216368
+      }
+    }
+  },
+  "marges": [
+    {
+      "id": "m-voorrang-daklozen-sp",
+      "wijziging": "toegevoegd",
+      "marge": null,
+      "randje": false,
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "id": "m-briefadres-volt",
+      "wijziging": "toegevoegd",
+      "marge": 1.7104496196167656,
+      "randje": true
+    },
+    {
+      "id": "m-delen-hospita",
+      "wijziging": "toegevoegd",
+      "marge": 0.7455945127344759,
+      "randje": true
+    },
+    {
+      "id": "m-no-ambulant",
+      "wijziging": "toegevoegd",
+      "marge": 0.42510422480719967,
+      "randje": true
+    },
+    {
+      "id": "m-terugkeer-cda",
+      "wijziging": "toegevoegd",
+      "marge": 0.35550146102050384,
+      "randje": true
+    },
+    {
+      "id": "m-dumo-opvang",
+      "wijziging": "geschrapt",
+      "marge": 1.1158933107722309,
+      "randje": true
+    },
+    {
+      "id": "m-urgentie-wet",
+      "wijziging": "geschrapt",
+      "marge": null,
+      "randje": false,
+      "reden": "conflict: m-voorrang-daklozen-sp en m-urgentie-wet"
+    },
+    {
+      "id": "m-vroegsignalering",
+      "wijziging": "geschrapt",
+      "marge": 2.0733062144656174,
+      "randje": false
+    }
+  ],
+  "berekend": "2026-11-26T11:57:26.983Z",
   "kaderVersie": 6,
   "methodiek": "1.14",
   "dossierMethodiek": "1.14",

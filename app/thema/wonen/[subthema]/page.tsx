@@ -56,7 +56,7 @@ function WijzigingKaart({ w, s }: { w: Wijziging; s: SubthemaPublicatie }) {
       <div className="space-y-1">
         <div className="flex flex-wrap gap-1.5">
           <Label>{actieLabel(w, s)}</Label>
-          {w.randje ? <Label>Op het randje</Label> : null}
+          {w.randje ? <Label>Kleine marge</Label> : null}
         </div>
         <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
           {tekst?.naam ?? w.naam}
@@ -67,7 +67,7 @@ function WijzigingKaart({ w, s }: { w: Wijziging; s: SubthemaPublicatie }) {
       </p>
       {w.randje ? (
         <p className="text-sm" style={{ color: "var(--muted)" }}>
-          Deze keuze staat op het randje: een klein extra nadeel, minder dan het kleinste effect dat we meten, kan haar omdraaien.
+          Het voorstel kiest hier met een kleine marge: een iets ander oordeel over één effect, kleiner dan het kleinste effect dat we meten, kan deze keuze omdraaien.
         </p>
       ) : null}
       {vervanger ? (
@@ -274,10 +274,9 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
             ) : null}
             {s.wijzigingen.some((w) => w.randje) ? (
               <Tekst>
-                <strong style={{ color: "var(--foreground)" }}>Op het randje:</strong>{" "}
-                {s.wijzigingen.filter((w) => w.randje).length === 1 ? "één wijziging staat" : `${s.wijzigingen.filter((w) => w.randje).length} wijzigingen staan`}{" "}
-                met een kleine marge in het voorstel. Een iets ander oordeel over een effect kan die keuze omdraaien. Ze zijn bij de
-                maatregelen gemarkeerd.
+                <strong style={{ color: "var(--foreground)" }}>Kleine marges:</strong> bij {s.wijzigingen.filter((w) => w.randje).length} van
+                de {s.wijzigingen.length} wijzigingen is het verschil klein: een iets ander oordeel over één effect kan die keuze omdraaien.
+                Ze zijn bij de maatregelen gemarkeerd.
               </Tekst>
             ) : null}
             {som ? <LeesRuimte /> : <LeesUitleg herzien={wordtHerzien(s.methodiek)} />}

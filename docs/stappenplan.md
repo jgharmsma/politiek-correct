@@ -71,13 +71,13 @@ In volgorde van belang.
    3. **Pilot minimuminkomen-armoede** tot en met publicatie: inventaris (met alle oplossingen uit de verkenning), voorcheck, toets, sjabloon, drie blinde runs en een spiegelrun in een nieuwe blinde repo, dossier, voorcheck, rekenen, dossiertoets, publiekstekst met getallencheck, publiekstoets, deploy.
    4. **Overige vier subthema's**, met de lessen uit de pilot in de opdrachten.
    Schatting tot en met de pilot: 10 tot 15 runner-taken plus toetsen.
-2. **Woningbouw naar 1.14?** De uitgebreide voorcheck meldt bij woningbouw (dossier onder 1.13) twee maatregelen zonder budgettair effect. Nagaan of 1.14 woningbouw raakt; zo niet, vastleggen.
+2. **Woningbouw naar 1.14.** Met de huidige rekencode kiest het model bij woningbouw een ander pakket dan gepubliceerd (het dossier staat onder 1.13 en is sinds de 1.14-rekenregels niet herrekend). Daarom heeft woningbouw nog geen varianten en marges op de pagina. De voorcheck meldt twee maatregelen zonder budgettair effect (`m-atad-corporaties`, `m-de-grundsteuer-c`). Nagaan wat het verschil veroorzaakt, budgettair aanvullen, herrekenen, gerichte dossiertoets en publiekstekst bijwerken.
 3. **Argumententoets en ijkpunt.** Bronkoppelingen, een steekproef door mensen op de classificaties, een herberekening van een echt dossier. `onderzoek/wonen/*/ijkpunt.json` staat nog op concept.
 4. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; afronding 0,2 tegenover 0,3 bij woningbouw.
 5. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
 6. **Doorlooptijd meten** (uit de externe review): bij het pilot-subthema per fase bijhouden hoeveel tijd naar nieuw inzicht ging en hoeveel naar herstel.
 
-Afgerond: omslagpunt-proef en gerichte herscoring huur (`docs/proef-omslagpunt-huur.md`); methodiek 1.16 met vaste varianten en marge per maatregel in het rekenmodel en op de pagina's, uitgebreide voorcheck, `scripts/getallencheck.py`, verkenningsmodus en zelfcontrole in `pc-onderzoeker.md`, toetsroutes in `pc-toetser.md`.
+Afgerond: omslagpunt-proef en gerichte herscoring huur (`docs/proef-omslagpunt-huur.md`); methodiek 1.16 met vaste varianten en marge per maatregel in het rekenmodel en live op vier Wonen-pagina's (26-11, back-up `politiek-correct-20261126-133354`), uitgebreide voorcheck, `scripts/getallencheck.py`, verkenningsmodus en zelfcontrole in `pc-onderzoeker.md`, toetsroutes in `pc-toetser.md`.
 
 ## Werkwijze per subthema: controles door de maker (1.16)
 

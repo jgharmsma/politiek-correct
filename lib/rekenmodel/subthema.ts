@@ -573,9 +573,13 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   );
 
   // Voorcheck (v1.14): een subdoel ver voorbij het beste tiende van Europa wijst meestal op opgestapelde effecten.
+  // v1.17: gemeten vanaf het hoogste van 100 en de huidige stand; staat Nederland al voorbij de schaal, dan zegt een
+  // score boven 110 op zich niets over opgestapelde effecten (pilot bestaanszekerheid, armoedekloof nu 106).
   subdoelen.forEach((sd, s) => {
     const m = mediaan(Array.from({ length: N }, (_, i) => subdoelScores(i, beste, false)[s]));
-    if (m > 110) waarschuwingen.push(`Subdoel ${sd.id} komt in het voorstel onbegrensd op ${Math.round(m)}: controleer samenloop van effecten.`);
+    const nu = mediaan(Array.from({ length: N }, (_, i) => subdoelScores(i, huidigLijst, false)[s]));
+    if (m > Math.max(100, nu) + 10)
+      waarschuwingen.push(`Subdoel ${sd.id} komt in het voorstel onbegrensd op ${Math.round(m)} (huidig beleid ${Math.round(nu)}): controleer samenloop van effecten.`);
   });
 
   const nuScores = subdoelen.map((sd) => (sd.huidig ? schaalScore(sd.huidig.waarde, sd, variant) : null));

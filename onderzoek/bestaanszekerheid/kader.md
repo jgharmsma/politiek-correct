@@ -1,140 +1,105 @@
-# Kader Bestaanszekerheid en sociale zekerheid (versie 1, herstelronde 1)
+# Kader Bestaanszekerheid en sociale zekerheid (versie 2)
 
-Peildatum: 2026-10-31. Bronnen gecontroleerd: 2026-10-31. Status: concept.
-Methode: `docs/methodiek.md` v1.2, hoofdstuk 4, 5.4 en H11 punten 1 tot en met 31. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (BES-001 tot en met BES-043).
+Peildatum: 2026-11-26. Bronnen gecontroleerd: 2026-11-26. Status: concept (thema en elk subthema).
+Methode: `docs/methodiek.md` v1.17, hoofdstuk 4, 9 en H11. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (BES-001 tot en met BES-051).
 
-Herstelronde 1 na afkeuring. De cijfers van ronde 1 zijn blijven staan, behalve de onderkant van de band van `betalingsachterstand-lage-inkomens` in 2030 (9,25 in plaats van 9,26). De Nederlandse reeksen 2016-2025 zijn in deze run opnieuw gelezen. De EU-doorsneden zijn op de gefilterde URL gecontroleerd aan de hand van Nederland en een aantal andere landen. De percentielen zijn niet herberekend: de toetser van ronde 1 had ze al nagemeten.
+## Wat veranderde ten opzichte van versie 1
 
-De startlijst uit methodiek H3 is aangehouden. Drie subthema's zijn uitgewerkt tot schaal en basislijn. Twee blijven voorlopig (H11.17). Alle statussen staan op concept.
+Versie 1 (31-10-2026, methodiek 1.2) blijft de bron van de EU-27-percentielen, de Nederlandse reeksen 2016-2025 en de basislijnen van armoederisico, armoedekloof, betalingsachterstand en armoederisico-65plus. Die cijfers zijn in deze run niet herberekend.
+
+1. Het kostensubdoel heet overal `maatschappelijke-kosten`. De id `netto-budgettaire-last` is verwijderd. De omschrijving volgt 4.4 (H11.1, H11.39, les 10 en 20). Labels D1 en D8 zijn van dit subdoel gehaald (H11.20, zelfde tekst als jeugd-gezin).
+2. `arbeidsongeschiktheid` is uitgewerkt tot ankerschaal (H11.50) en basislijn op acht CBS-metingen 2018-2025. Geen EU-27 van deze SEC. Daarom blijft het subthema `concept` tot de toetser oordeelt. 2025 is voorlopig; 2024 is definitief herzien (5,1 procent, niet 5,4).
+3. `toeslagenstelsel` is niet tot een meetellende schaal gebracht: het kindgebonden budget heeft één snapshot (7 procent in 2020), huur- en zorgtoeslag hebben in de synthesestudie geen percentage, en drie metingen van dezelfde indicator ontbreken (H11.50). Terugvorderingen zijn als context toegevoegd (richting omstreden, aanname a-tsl-01). Het subthema blijft `concept` (H11.17).
+4. Signalering (goedgekeurd): drie contextindicatoren in `schulden` voor P-04, P-23 en P-24. P-17 (stigma) en P-19 (studeschuld) als kennislacune KL-BES-019, koppeling `geen`.
+5. Verkenning: niet-gebruik bijstand (35 procent, 2018) en AIO (30 procent, 2018) als toegangsindicatoren zonder schaal (a-mia-02, a-aow-02).
+6. Groepsindeling 2024 bijgewerkt na CBS-actualisering 25-11-2026. Restgroep 142.242 (onder 5 procent, H11.32).
+7. Regeerakkoord Aan de slag: inzet zonder getal voor deze indicatoren (BES-050). Geen `politiekDoel`.
+8. Richting betalingsachterstand: glossary Material deprivation noemt payment arrears als deprivatie (BES-051), naast principes 19 en 20.
 
 ## 0. Volledigheid
 
 | Subthema | Status | Wat af is | Wat niet |
 |---|---|---|---|
-| `minimuminkomen-armoede` | concept | armoederisico en armoedekloof: EU-27-schaal, richting consensus, basislijn, kosten. Niet-gebruik van de bijstand benoemd, zonder schaal | voorwaarden bijstand (context). Geen numeriek politiek doel |
-| `schulden` | concept | achterstand onder 60% mediaan telt mee. Totaal is context (H11.30), met schaal en basislijn wel ingevuld. Toegang tot schuldhulp benoemd, zonder schaal | voorwaarden schuldhulp (context) |
-| `aow-ouderen` | concept | armoederisico 65-plus telt mee. Inkomensverhouding en arbeidsparticipatie zijn context. Kosten-subdoel | AOW-leeftijd en participatie zonder waarde |
-| `toeslagenstelsel` | concept, voorlopig | kosten-subdoel zonder eurobedrag | niet-gebruik en uitvoeringslast: geen waarde, geen schaal |
-| `arbeidsongeschiktheid` | concept, voorlopig | CBS-snapshot 2024 (5,4%) en kosten-subdoel | geen EU-schaal, geen basislijn. WIA-poort is context |
+| `minimuminkomen-armoede` | concept | armoederisico en armoedekloof: EU-27, richting consensus, basislijn. Niet-gebruik bijstand: 35% in 2018, zonder schaal. Kosten. | Voorwaarden bijstand (context). Geen numeriek politiek doel. Geen participatie-indicator (KL-BES-014) |
+| `schulden` | concept | achterstand onder 60% mediaan telt mee. Totaal is context (H11.30). Drie contextindicatoren na signalering | Toegang tot schuldhulp zonder meting. Registerschulden zonder jaarreeks (KL-BES-018) |
+| `aow-ouderen` | concept | armoederisico 65-plus telt mee. Niet-gebruik AIO: 30% in 2018, zonder schaal | AOW-leeftijd en participatie zonder waarde |
+| `toeslagenstelsel` | concept | snapshot kindgebonden budget 7% (2020), kosten, vrijheid benoemd | Geen meetellende schaal. Huur- en zorgtoeslag zonder percentage. Terugvordering zonder waarde |
+| `arbeidsongeschiktheid` | concept | CBS-reeks 2018-2025, ankerschaal 0 tot 14,4, basislijn, kosten | Acht metingen, niet tien. Geen EU-27. WIA-poort context |
 
 ## 1. Schaal en basislijn
 
-P10, P25, P75 en P90 zijn percentielen van de 27 lidstaten, elk land één waarneming, niet bevolkingsgewogen. Formule: positie = (n-1) x p, lineaire interpolatie, gelijk aan Excel PERCENTILE.INC. In `kader.json` is p10 het kleinste getal. Bij lager-beter hoort 100 bij p10. Dat omkeren doet het rekenmodel.
+P10, P25, P75 en P90 van de zes Eurostat-indicatoren uit versie 1 zijn percentielen van de 27 lidstaten, elk land één waarneming, niet bevolkingsgewogen. Formule: positie = (n-1) x p, lineaire interpolatie. In `kader.json` is p10 het kleinste getal.
 
-De API geeft bij een jaar zonder geo-filter ook landen buiten de EU-27. Die tellen niet mee in de percentielen. Vlag p (voorlopig) en vlag b (breuk) in de doorsnede 2025 halen een land niet uit de schaal (KL-BES-012). De landenwaarden en een gefilterde URL per indicator en jaar staan in paragraaf 7 (H11.31).
+Ankerschaal bij `armoede-arbeidsongeschikten`: 0 is het optimum (geen armoede in de groep, H11.50), 14,4 is de hoogste CBS-meting (2018). Gevoeligheid: beide ankers een kwart naar binnen (3,6 en 10,8). Geen Europese vergelijking.
 
-De Nederlandse tijdreeksen hebben een breukvlag op 2016, het eerste van tien meetjaren (H11.26). Daarna is er geen breukvlag. Zoals bij wonen telt 2016 mee als start van de reeks. Geen planbureauprognose gevonden (KL-BES-001). H11.28 (prognose+trend) is daarom niet gebruikt. De basislijn is de standaardtrend: kleinste kwadraten over 2016-2025, start op de laatste meting. Het midden gaat niet voorbij de laagste of hoogste waarde in die periode (H11.23). De band loopt van geen verandering tot de onbegrensde trend maal 1,5, en blijft binnen het fysieke bereik (H11.27). Bij een percentage is dat 0 tot 100.
-
-Een kaal getal in `kader.json` komt uit een URL met land, jaar en, waar de dataset die heeft, eenheid (H11.31). De doorsnede zonder landfilter laat 13,4 twee keer zien (Nederland en Finland) en 3,5 vaker dan één keer. Die getallen hangen daarom aan een op Nederland gefilterde bron.
+Geen planbureauprognose gevonden voor de Eurostat-indicatoren (KL-BES-001). De basislijn daar is de standaardtrend over 2016-2025, ongewijzigd ten opzichte van versie 1. Bij arbeidsongeschikten: acht metingen, helling -1,458333 procentpunt per jaar, midden begrensd op 4,1, band 0 tot 4,8.
 
 ## 2. Minimuminkomen en armoede
 
-Uitgewerkt. Status blijft concept tot de toetser goedkeurt.
+Ongewijzigd meetellend: armoederisico 13,4% (2025) en armoedekloof 16,0% (2025), EU-27-schaal en basislijn uit versie 1. H11.20: D1, niet D4.
 
-**armoederisico** (doel, telt mee). Aandeel personen onder 60% van de nationale mediaan, na sociale overdrachten (BES-003). NL 2025: 13,4% (BES-028). EU-27: P10 12,04, P25 13,40, P75 19,05, P90 20,24. Nederland zit op P25. De bevolkingsgewogen waarde EU27_2020 in dezelfde dataset is 16,3 en telt niet mee in de percentielen.
+**niet-gebruik-bijstand** (verdeling, telt niet mee). Inspectie SZW, smalle definitie, 1 januari 2018: 35 procent van de rechthebbende huishoudens (BES-047). De synthesestudie herhaalt 35 procent en dateert de cel als 2021, het publicatiejaar van de Inspectie; de peildatum van de microdata is 2018. Geen latere landelijke meting met dezelfde definitie geopend. Geen schaal (KL-BES-015).
 
-Richting lager-beter, soort consensus (H11.25). Artikel 20 van de Grondwet noemt dit percentage niet en is alleen context (BES-005). Principe 14 van de Europese pijler van sociale rechten draagt de richting: wie onvoldoende middelen heeft, heeft recht op een toereikend minimuminkomen (BES-040). Het principe noemt de grens van 60% niet. Het EU2030-doel van minstens 15 miljoen mensen minder met een armoederisico of sociale uitsluiting wordt gevolgd via AROPE, niet via dit percentage (BES-004). Daarom geen politiekDoel (KL-BES-002). Het kabinet noemt een brede aanpak van armoede en schulden en geen getal voor deze indicator (BES-042).
+**Kosten:** `maatschappelijke-kosten`, zonder eurobedrag (H11.1). Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (BES-023).
 
-H11.20: het subdoel meet inkomenspositie (D1), niet toegang tot onderwijs, zorg, wonen of werk (D4). D4 staat er niet op. Werkprikkels en de koopkracht van middeninkomens zijn geen onderdeel van deze meting. Die effecten blijven neveneffect (H11.6, KL-BES-014).
-
-Definitie. De indicator meet geen vermogen (BES-003). Imputed rent, de besparing doordat iemand in een eigen woning woont of goedkoper huurt dan de markt, zit niet in het inkomen achter dit percentage (BES-041). In de CBS-tabel zitten zelfstandigen op 3,9% en schoolkinderen en studenten op 3,0% onder de CBS-grens. Dat is een andere grens. Of het verschil door vermogen komt, is niet vastgesteld (KL-BES-013).
-
-Reeks NL 2016-2025: 12,7 (vlag b), 13,2, 13,3, 13,2, 13,4, 14,4, 14,5, 13,0, 12,1, 13,4. Helling +0,012121 procentpunt per jaar. Basislijn 2030: 13,46 (13,40 tot 13,49). Basislijn 2035: 13,52 (13,40 tot 13,58). Het midden blijft binnen 12,1 en 14,5. De band is veel smaller dan de schommeling in de reeks. Dat is de regel van H11.27, geen extra zekerheid.
-
-Controle, geen subdoel: CBS-armoede 2024 is 3,1% (BES-016, T009002, voorlopig). Andere definitie (CBS/SCP/Nibud) en een ander jaar (KL-BES-003).
-
-**armoedekloof** (verdeling, telt mee). Afstand van het mediane inkomen van mensen onder de drempel tot die drempel, in procenten van de drempel (BES-008). NL 2025: 16,0% (BES-030). P10 16,62, P25 18,35, P75 24,50, P90 26,36. Nederland ligt onder P10. De getoonde score loopt tegen 100 aan. De pakketkeuze rekent onbegrensd door (H11.15).
-
-Richting lager-beter, soort consensus. De glossary definieert de kloof en draagt de richting niet. Principe 14 draagt toereikendheid: mensen zitten minder ver onder een toereikend niveau (BES-040). H11.30: de kloof is een ander kenmerk dan het aandeel, dus beide kunnen meetellen.
-
-Scoringsinstructie. De kloof gaat alleen over mensen die al onder de drempel zitten. Een maatregel die het armoederisico verlaagt, kan de kloof laten stijgen, doordat mensen die net onder de grens zaten uit de groep verdwijnen. Dat is dan geen verslechtering van dezelfde mensen.
-
-Reeks: 17,3 (vlag b), 17,8, 18,3, 17,1, 17,6, 19,0, 19,2, 17,4, 17,3, 16,0. Helling -0,072727. Het onbegrensde midden zakt onder 16,0, de laagste meting. H11.23 zet het midden op 16,0 voor 2030 en 2035. Band 2030: 15,45 tot 16. Band 2035: 14,91 tot 16. De onderkant ligt onder het gemeten minimum en boven 0.
-
-H11.20: D1, niet D4.
-
-**niet-gebruik-bijstand** (verdeling, telt niet mee). H11.21: de twee indicatoren hierboven meten de inkomenspositie, niet of rechthebbenden de bijstand bereiken. Geen reeks, dus geen schaal (H11.22, KL-BES-015). Richting lager-beter steunt op principe 14, dat het recht noemt en niet-gebruik niet.
-
-**Kosten.** Verplicht subdoel, zonder eurobedrag (H11.1). Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (BES-023, BES-024). Bereik leeg: de eurolast heeft geen percentagebereik. H11.1 begrenst de score, niet het eurobedrag.
-
-**Vrijheid.** Voorwaarden in de bijstand zijn context. Geen meting van administratieve lasten bij gelijk doelbereik (KL-BES-004).
+**Vrijheid:** voorwaarden bijstand blijven context (KL-BES-004).
 
 ## 3. Schulden
 
-Uitgewerkt.
+Meetellend ongewijzigd: `betalingsachterstand-lage-inkomens` 11,2% (2025). Het totaal 3,5% is context (H11.30). Richting lager-beter: principes 19 en 20, plus glossary Material deprivation (BES-051).
 
-**betalingsachterstand** (context, telt niet mee). Aandeel personen in een huishouden met een achterstand op hypotheek of huur, energie of afbetaling. NL 2025: 3,5% (BES-032). P10 4,22, P25 5,95, P75 10,55, P90 15,20. Nederland ligt onder P10.
+Drie contextindicatoren na de signaleringscheck (8.9, H11.51):
 
-H11.30: dit totaal en de indicator onder 60% van de mediaan meten hetzelfde kenmerk, en de totale bevolking bevat die deelgroep. Eén van de twee wordt context. Het totaal is context. De deelgroep telt mee, omdat het subthema een verdelingsindicator moet houden. De richting van het totaal is niet omstreden. De waarden blijven staan (KL-BES-017).
+- `rondkomen-subjectief`: ilc_mdes09, NL 2025, som GRT 1,7 + DIF 5,6 + SOME 12,5 = 19,8 procent van de huishoudens (BES-049). Nibud 38 procent is een andere vraag (18-75, zelfstandig huishouden); niet optellen (P-04, KL-BES-021).
+- `financiele-zorgen`: 28,1 procent van 18+ in 2025 (BES-048, P-23).
+- `problematische-schulden-register`: 8,6 procent van de huishoudens op 1 januari 2025 (BES-048, P-24). Dashboard 2015-2025 niet als open jaartabel geopend (KL-BES-018).
 
-Richting lager-beter, soort consensus. Artikel 20 lid 3 noemt achterstanden niet (BES-005, alleen context). Principe 20 noemt energie en andere essentiële diensten. Principe 19 noemt huisvestingssteun (BES-040). Huurkoop staat in de indicator en niet in die principes. Het datasetlabel draagt de richting niet.
-
-Reeks totaal: 5,0 (vlag b), 4,6, 3,8, 4,0, 3,2, 2,6, 2,9, 2,6, 3,9, 3,5. Helling -0,171515. Basislijn 2030: 2,64 (2,21 tot 3,5). Het onbegrensde midden 2035 (1,78) ligt onder het minimum 2,6, dus het midden 2035 is 2,6 (0,93 tot 3,5).
-
-De indicator omvat huur en hypotheek en overlapt met wonen (KL-BES-009).
-
-**betalingsachterstand-lage-inkomens** (verdeling, telt mee). Dezelfde achterstand onder 60% van de mediaan. NL 2025: 11,2% (BES-034). P10 10,64, P25 13,35, P75 23,00, P90 31,98. H11.20: D1, niet D4. Toegang tot schuldhulp is een apart subdoel zonder schaal.
-
-Reeks: 12,8 (vlag b), 14,1, 10,4, 13,1, 9,8, 9,1, 7,9, 7,7, 14,3, 11,2. Helling -0,259394. Basislijn 2030: 9,90 (9,25 tot 11,2). Basislijn 2035: 8,61 (7,31 tot 11,2). De onderkant 2030 is 9,25: 11,2 min 0,259394 maal 5 maal 1,5. In ronde 1 stond 9,26. De sprong van 7,7 (2023) naar 14,3 (2024) heeft geen breukvlag. Een meetwijziging is niet vastgesteld, dus de tien jaren blijven in de trend.
-
-De grens van 60% mediaan is niet het eerste kwintiel (H11.18).
-
-**toegang-schuldhulp** (context, telt niet mee). H11.21: de achterstandsindicatoren meten mensen die al een achterstand hebben, niet of zij schuldhulp bereiken. Geen wachttijdreeks geopend en geen bron die een richting voor die wachttijd draagt (KL-BES-010).
-
-**Kosten** en **voorwaarden schuldhulp** (context) zoals in het JSON-bestand.
+Toegang tot schuldhulp blijft zonder meting (KL-BES-010, aanname a-sch-01).
 
 ## 4. AOW en ouderen
 
-Het scorende subdoel is uitgewerkt. De inkomensverhouding en de arbeidsparticipatie zijn ingevuld als context of alleen benoemd.
+Meetellend ongewijzigd: armoederisico 65-plus 15,2% (2025). Definitie-asymmetrie blijft (KL-BES-013). CBS-pensioenontvangers 2024: 1,4 procent onder de CBS-grens (definitief, 3.347.100 personen).
 
-**armoederisico-65plus** (verdeling, telt mee). Personen van 65 jaar of ouder onder 60% van de mediaan. NL 2025: 15,2% (BES-036). P10 8,94, P25 11,80, P75 25,25, P90 35,90. Nederland zit tussen P25 en P75, terwijl het totale armoederisico op P25 ligt. 65-plussers zitten in beide subthema's. H11.30 geldt binnen een subthema, niet tussen subthema's (KL-BES-011). De klasse Y_GE65 is niet de Nederlandse AOW-leeftijd (KL-BES-008).
+**niet-gebruik-aio** (verdeling, telt niet mee): circa 30 procent in 2018 (BES-046). Eén meting, geen schaal (KL-BES-020, a-aow-02).
 
-Richting lager-beter, soort consensus. Principe 15 draagt een toereikend pensioen en een waardig bestaan op oudere leeftijd (BES-040). Artikel 20 noemt dit percentage en deze leeftijd niet.
+Relatief mediaaninkomen, arbeidsparticipatie en AOW-leeftijd blijven context.
 
-H11.20: D1, niet D4. Toegang tot werk van ouderen is het context-subdoel arbeidsparticipatie, zonder cijfer, omdat de richting omstreden is (KL-BES-016).
+## 5. Toeslagenstelsel
 
-Definitie-asymmetrie (les 7, KL-BES-013). De indicator meet geen vermogen (BES-003). Imputed rent zit niet in het inkomen (BES-041): de besparing van een eigen woning of een huur onder de marktprijs telt niet mee. De metadata noemt als aftrek belastingen en sociale premies. Woonlasten staan in die zin niet. CBS, andere grens: 1,4% van de pensioenontvangers viel in 2024 onder de CBS-armoedegrens (BES-016, SEC 2017554, 3.343.000 personen). Eurostat komt voor 65-plussers op 15,2%. Het verschil is ongeveer een factor tien. Welk deel door eigen woning, vermogen of woonlasten komt, is niet vastgesteld. De twee cijfers mogen niet als dezelfde meting worden gelezen.
+Niet tot meetellende schaal gebracht (H11.17). Kindgebonden budget: niet-gebruik 7 procent in 2020 (BES-046, Athmer et al.). CPB 2016 noemt 17 procent voor dezelfde regeling; dat is geen doorlopende reeks van één bron. Huurtoeslag, zorgtoeslag en Toeslagenwet: in de tabel "na". Ankerschaal vraagt drie metingen van dezelfde indicator.
 
-Reeks: 9,0 (vlag b), 10,0, 10,8, 11,8, 11,6, 16,4, 17,1, 12,6, 12,4, 15,2. Helling +0,62 procentpunt per jaar. Gemeten bereik 9,0 tot 17,1. Onbegrensd midden 2030 is 18,3 en 2035 is 21,4. H11.23 zet het midden op 17,1. Band 2030: 15,2 tot 19,85. Band 2035: 15,2 tot 24,5. De sprong van 11,6 in 2020 naar 16,4 in 2021 heeft geen breukvlag. Een meetwijziging is niet vastgesteld. De helling leunt daardoor op die niveauverschuiving (KL-BES-012). De band is breed. Geen planbureauprognose gevonden.
+Terugvorderingen: context, richting omstreden (minder fouten of minder correcties). Uitvoeringslast: vrijheid, niet gemeten. Kosten: `maatschappelijke-kosten`.
 
-**relatief-mediaaninkomen-65plus** (context). Verhouding van het mediane gestandaardiseerde inkomen van mensen van 65 jaar of ouder tot dat van mensen jonger dan 65 (BES-013). De glossary zegt aged above 65. De dataset gebruikt Y_GE65, label 65 years or over (KL-BES-008). NL 2025: 0,76 (BES-038). P10 0,66, P25 0,76, P75 0,91, P90 0,99. De richting is omstreden: hoe dicht het oudereninkomen bij het inkomen onder 65 moet liggen, is de pensioendiscussie. Daarom context, met de cijfers wel ingevuld. Reeks 2016-2025 daalt van 0,82 naar 0,76. Midden 2030 en 2035 begrensd op 0,73. Fysiek bereik 0 tot 5, omdat de verhouding boven 1 kan liggen (Luxemburg 1,12 in 2025) en 5 de Nederlandse band niet afsnijdt.
+## 6. Arbeidsongeschiktheid
 
-**arbeidsparticipatie-ouderen** en **aow-leeftijd** zijn context zonder waarde. De AOW-leeftijd is een middel (H11.24).
+Uitgewerkt tot ankerschaal, status blijft concept.
 
-## 5. Toeslagen en arbeidsongeschiktheid
+CBS 86127NED, SEC arbeidsongeschikte, leeftijd totaal. Reeks 2018-2025: 14,4; 12,4; 9,1; 9,9; 6,1; 4,1; 5,1; 4,8. 2018-2024 definitief, 2025 voorlopig (BES-017). Huidig: 4,8 procent in 2025 (BES-044). Anker: 0 tot 14,4 (BES-045). Basislijn 2030 en 2035: midden 4,1, band 0 tot 4,8. Acht metingen, niet tien (KL-BES-007).
 
-Voorlopig (H11.17). Geen subdoel dat meetelt, behalve dat het kosten-subdoel later de pakketkeuze voedt.
+Richting lager-beter via principe 17, niet via artikel 20. D1, niet D4. WIA-poort is context (middel, omstreden, a-ao-01). Eurostat hlth_dpe010 (AROPE bij activiteitsbeperking) is een andere populatie en niet als schaal gebruikt.
 
-Toeslagen: niet-gebruik en uitvoeringslast zijn benoemd, niet gemeten (KL-BES-005). Richting van niet-gebruik is consensus via principe 14, niet via de Grondwet. D4 staat er niet op (H11.20). Terugvorderingen zijn niet als doel opgenomen. Minder terugvorderingen kunnen minder fouten of minder correcties zijn. Die richting is omstreden.
+## 7. Groepen en inkomen
 
-Arbeidsongeschiktheid: 5,4% van de personen met SEC arbeidsongeschikte woonde in 2024 in een arm huishouden volgens de CBS-grens (BES-016, 544,0 duizend personen, voorlopig). Richting consensus via principe 17 (recht op inkomenssteun), niet via artikel 20. D4 staat er niet op. Geen EU-schaal (KL-BES-007). De WIA-poort is context: de poort is een middel, en de richting is omstreden. Wie de uitkering niet bereikt, zit niet in het armoedepercentage (H11.21). Een aparte toegangsreeks ontbreekt.
-
-## 6. Groepen en inkomen
-
-Dimensie: sociaaleconomische categorie van de persoon, 1 januari 2024 (BES-018). De tabel heet Bevolking; kerncijfers voor het bevolkingstotaal (BES-022). De acht bladcodes tellen op tot 17.507.300, het totaal van 86127NED. Daar komen 289.000 personen in institutionele huishoudens bij (BES-020, BES-021, x 1 000) en een rest van 146.642. Som: 17.942.942, de bevolking in 2024 (BES-020, eenheid aantal). Op 1 januari 2026 telt de bevolking 18.130.208 en institutioneel 335 duizend. Die latere cijfers zitten niet in de indeling, omdat de armoedetabel stopt in 2024.
+Dimensie: sociaaleconomische categorie van de persoon, 1 januari 2024, na actualisering 25-11-2026 (BES-016, BES-017). Acht bladcodes: 7.099,7 + 1.474,3 + 72,2 + 572,5 + 544,3 + 3.347,1 + 3.993,3 + 408,1 = 17.511,5 duizend. Tabeltotaal T009002: 17.511,7 duizend. Institutioneel: 289 duizend (BES-020). Rest: 142.242. Som: 17.942.942 (BES-020).
 
 | Groep | Personen | CBS-armoede 2024 | Kwetsbaar |
 |---|---|---|---|
-| werknemer | 7.097.000 | 1,7% | nee |
-| zelfstandige | 1.465.700 | 3,9% | nee |
-| werkloosheidsuitkering | 73.300 | 9,5% | nee |
-| sociale voorziening | 573.600 | 21,6% | nee |
-| arbeidsongeschikt | 544.000 | 5,4% | nee |
-| pensioen | 3.343.000 | 1,4% | nee |
-| schoolkind of student | 3.993.800 | 3,0% | nee |
-| overig zonder inkomen | 416.900 | 12,5% | nee |
+| werknemer | 7.099.700 | 1,6% | nee |
+| zelfstandige | 1.474.300 | 3,4% | nee |
+| werkloosheidsuitkering | 72.200 | 8,5% | nee |
+| sociale voorziening | 572.500 | 21,6% | nee |
+| arbeidsongeschikt | 544.300 | 5,1% | nee |
+| pensioen | 3.347.100 | 1,4% | nee |
+| schoolkind of student | 3.993.300 | 2,7% | nee |
+| overig zonder inkomen | 408.100 | 12,1% | nee |
 | institutioneel | 289.000 | onbekend | ja, data ontbreekt (H11.29) |
-| rest | 146.642 | onbekend | ja, data ontbreekt (H11.29) |
+| rest | 142.242 | onbekend | ja, data ontbreekt (H11.29) |
 
-21,6% is het hoogste bekende aandeel, onder de helft (H11.13). Geen groep is per definitie zonder buffer vastgesteld. Zonder armoedecijfer geldt de groep toch als kwetsbaar (H11.29, H9.12, KL-BES-006). Of dakloze mensen in de rest of in institutioneel vallen, is niet getoetst. De grootste groep, werknemers, is 7.097.000 van 17.942.942, dat is 39,6%. Geen groep haalt 80% (H11.29). Werkenden en niet-werkenden zijn allebei zichtbaar.
+Hoogste bekende aandeel 21,6%, onder de helft (H11.13). Grootste groep 39,6%. Rest 0,8% van de bevolking (H11.32). Inkomensindeling 2024 ongewijzigd (BES-025): laag 1.652.400, midden 4.957.200, hoog 1.652.400 huishoudens.
 
-Studentenhuishoudens staan apart en horen niet bij de armen of de niet-armen (BES-017). Ze zitten wel in het persoonsaantal. De codes "Bron:" in dezelfde tabel (bijstand 503,5 duizend personen) zijn de voornaamste inkomensbron van het huishouden. Die indeling is niet gebruikt: ze deelt personen anders in dan de SEC van de persoon.
+## 8. EU-27, 2025
 
-Inkomen naast de SEC (H11.18), besteedbaar huishoudinkomen 2024 (BES-025, BES-026, BES-027): laag 1.652.400, midden 4.957.200, hoog 1.652.400 huishoudens. Totaal in die tabel: 8.262.200. Dat is niet 8.474.674 huishoudens op 1 januari 2026. De harde regel geldt voor laag. Midden is 60% van de huishoudens in die tabel, onder 80%.
-
-## 7. EU-27, 2025
-
-Gesorteerd van laag naar hoog. Elke regel heeft een URL gefilterd op jaar en, waar de dataset die heeft, op eenheid. Zonder geo, zodat alle landen in één antwoord staan. Percentielen gebruiken alleen de 27 lidstaten.
+Ongewijzigd ten opzichte van versie 1 (nagekeken door de toetser op 31-10-2026). Gesorteerd van laag naar hoog. Percentielen gebruiken alleen de 27 lidstaten.
 
 - **Armoederisico** (BES-001): `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?format=JSON&lang=EN&unit=PC&sex=T&age=TOTAL&statinfo=MED_EI&rskpovth=B_60&time=2025`
   CZ 9,6, BE 10,9, DK 11,8, SK 12,2 (b), IE 13, PL 13,2, NL 13,4, FI 13,4, HU 14, SI 14,3, LU 14,8 (b), CY 14,9, PT 15,4, SE 15,6, AT 15,9, DE 16,1, FR 16,3, MT 16,9, RO 18,4, IT 18,6, EE 19,5, ES 19,5, HR 19,5, EL 19,6, BG 21,2, LV 22, LT 22,6 (p).
@@ -149,26 +114,26 @@ Gesorteerd van laag naar hoog. Elke regel heeft een URL gefilterd op jaar en, wa
 - **Inkomensverhouding 65-plus, context** (BES-011): `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pnp2?format=JSON&lang=EN&sex=T&statinfo=R_MED_I&age=Y_GE65&time=2025`
   LV 0,61, LT 0,62 (p), EE 0,65, HR 0,66, MT 0,72, CY 0,75, SI 0,75, NL 0,76, BG 0,77, DK 0,77, BE 0,80, CZ 0,82, DE 0,83, SE 0,84, FI 0,85, HU 0,86, IE 0,87, EL 0,88, PL 0,89, PT 0,91, RO 0,91, AT 0,93, FR 0,97, SK 0,98, IT 1,00, ES 1,06, LU 1,12 (b).
 
-Nederlandse reeksen, gelezen op 2026-10-31, gefilterd op geo=NL en de eenheid of de statistiek van de indicator, jaren 2016 tot en met 2025:
+ilc_mdes09 Nederland 2025 (context, geen percentielen): GRT 1,7, SOME 12,5, DIF 5,6, FEASY 23,8, EASY 36,1, VEASY 20,3 (BES-049).
 
-- Armoederisico: `ilc_li02?unit=PC&sex=T&age=TOTAL&statinfo=MED_EI&rskpovth=B_60&geo=NL&sinceTimePeriod=2016&untilTimePeriod=2025`
-- Armoedekloof: `ilc_li11?statinfo=MED_EI&rskpovth=B_60&sex=T&age=TOTAL&unit=PC&geo=NL&sinceTimePeriod=2016&untilTimePeriod=2025`
-- Achterstand totaal: `ilc_mdes05?unit=PC&hhcomp=TOTAL&rskpovth=TOTAL&geo=NL&sinceTimePeriod=2016&untilTimePeriod=2025`
-- Achterstand onder 60%: `ilc_mdes05?unit=PC&hhcomp=TOTAL&rskpovth=B_60&geo=NL&sinceTimePeriod=2016&untilTimePeriod=2025`
-- Armoederisico 65-plus: `ilc_li02?unit=PC&sex=T&age=Y_GE65&statinfo=MED_EI&rskpovth=B_60&geo=NL&sinceTimePeriod=2016&untilTimePeriod=2025`
-- Inkomensverhouding: `ilc_pnp2?sex=T&statinfo=R_MED_I&age=Y_GE65&geo=NL&sinceTimePeriod=2016&untilTimePeriod=2025`
+CBS-reeks arbeidsongeschikten, gelezen op 2026-11-26: `86127NED`, filter Geslacht T001038, Leeftijd 10000, kenmerk 2017350, Perioden 2018JJ00 tot 2025JJ00.
 
-Het aangehaalde jaar in `kader.json` (2016 voor de reeks, 2025 voor de actuele waarde) heeft een eigen URL met `time=` zodat het getal één keer in de bron staat.
+## 9. Lessen 11 tot en met 23 (deze versie)
 
-## 8. Wat deze ronde aan v1.2 heeft gezet
+- Les 11 / H11.20: meetellende inkomens- en achterstandsindicatoren alleen D1. Kosten zonder D1/D8.
+- Les 12 / H11.23, 27: AO-midden begrensd op 4,1; band binnen 0 tot 100.
+- Les 13 / H11.22, 26: Eurostat-schalen 10 metingen. AO acht metingen, daarom anker, geen `nl-25jaar`.
+- Les 14 / H11.24: AOW-leeftijd en WIA-poort blijven middel/context.
+- Les 15 / H11.25: nergens soort wet. Regeerakkoord draagt geen getal.
+- Les 16 / H11.29: groepen onder 80%, kwetsbaar bij ontbrekende data.
+- Les 17 / H11.31: nieuwe kale getallen aan gefilterde URL's (BES-044, BES-045, BES-049).
+- Les 18 / H11.21: niet-gebruik bijstand, AIO, toegang schuldhulp, WIA-poort benoemd. Participatie blijft lacune (KL-BES-014).
+- Les 19: geen prognose, geen prognose+trend.
+- Les 20 / 4.4: maatschappelijke kosten, geen netto budgettaire last.
+- Les 21: verdeling is gemeten (armoedekloof, achterstand laag, AO, 65-plus).
+- Les 22: onderkant van inkomen meetelt; bovenkant/participatie is kennislacune of context, niet weggelaten zonder noemen.
+- Les 23: rest onder 5%. Geen twee meetellende subdoelen met overlap boven de helft toegevoegd.
 
-- H11.6 en H11.20: labels alleen voor wat de indicator direct meet. D4 is van de inkomens- en achterstandsindicatoren gehaald. Neveneffecten blijven meetellen voor het deel dat een subdoel niet meet.
-- H11.21: niet-gebruik van de bijstand, toegang tot schuldhulp en arbeidsparticipatie van ouderen zijn benoemd. Zonder schaal tellen ze niet mee.
-- H11.23 en H11.27: midden begrensd op het gemeten bereik. Band van geen verandering tot trend maal 1,5, binnen het bereik. Elk subdoel heeft een veld `bereik` (null bij euro per huishouden en bij een nog niet vastgelegde eenheid).
-- H11.24: AOW-leeftijd en WIA-poort blijven context, want het zijn middelen.
-- H11.25: nergens nog soort wet. De dragende bron is de Europese pijler. De Grondwet blijft context.
-- H11.26: tien metingen, 2016 tot en met 2025. De breukvlag staat op het eerste jaar.
-- H11.28: geen prognose, dus geen prognose+trend.
-- H11.29: institutioneel en de rest zijn kwetsbaar omdat het armoedecijfer ontbreekt. Geen groep boven 80%.
-- H11.30: binnen schulden telt alleen de achterstand onder 60% van de mediaan. Het totaal is context.
-- H11.31: kale getallen hangen aan een URL met land, jaar en eenheid. De landenlijst staat hierboven.
+## 10. Wat versie 1 al aan v1.2 had gezet
+
+H11.6, H11.20 tot en met H11.31 uit de herstelronde van 31-10-2026 blijven gelden voor de Eurostat-subdoelen. Zie het toetsrapport van ronde 2.

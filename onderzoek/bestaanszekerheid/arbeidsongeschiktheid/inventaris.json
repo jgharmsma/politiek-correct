@@ -2,7 +2,7 @@
   "thema": "bestaanszekerheid",
   "subthema": "arbeidsongeschiktheid",
   "methodiekVersie": "1.17",
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-11-26",
   "huidigBeleid": {
     "omschrijving": "Op 26 november 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA), minister SZW J.A. Vijlbrief. De Tweede Kamer telt 17 fracties (PRO 20, PVV 19 na afsplitsing Groep-Markuszower). WIA met IVA en WGA, drempel 35 procent; WAO/WAZ gesloten; Wajong op artikel 4. Bestand IVA/WGA/WAO 654 duizend in 2027. Premie-uitgaven artikel 3 in 2030 23,7 mld; Wajong 5,0 mld. Aangekondigd en in de begroting: IVA afschaffen voor nieuwe gevallen per 2030 (CA 54, 2030 min 53 mln, structureel min 1.151), taakherschikking, voorwaarden herbeoordelingen (formulier sinds 1 april 2026), BAZ met opt-out, CRTV-LAO afschaffen vanaf 2028, tegemoetkoming AO uitgesteld naar 2029 daarna afgeschaft, maximumdagloon min 20 procent teruggedraaid, CA 58 min 100 mln re-integratie. Lange termijn: gesprek over een stelsel met focus op re-integratie.",
@@ -17,6 +17,7 @@
       "m-herbeoordeling-voorwaarden",
       "m-baz",
       "m-crtv-lao",
+      "m-reintegratie-korting",
       "m-loondoorbetaling-104",
       "m-arbeidsinspectie-preventie",
       "m-terugvaloptie"
@@ -46,6 +47,16 @@
         "id": "BES-INV-ARB-001",
         "citaat": "Wet Basisverzekering arbeidsongeschiktheid",
         "vindplaats": "Zelfstandig werkenden"
+      },
+      {
+        "id": "BES-INV-ARB-002",
+        "citaat": "In het coalitieakkoord is een ombuiging van € 100 miljoen opgenomen.",
+        "vindplaats": "artikel 3, CA 58 / Re-integratie WIA/WAO/WAZ/ZW/WW"
+      },
+      {
+        "id": "BES-INV-ARB-010",
+        "citaat": "verlagen we de re-integratiebudgetten met 100 miljoen euro.",
+        "vindplaats": "punt 58"
       }
     ]
   },
@@ -691,6 +702,68 @@
       },
       "dekking": {
         "omschrijving": "Besparing op de SZW-begroting.",
+        "eigen": true,
+        "vereist": []
+      }
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-reintegratie-korting",
+      "naam": "Korting van 100 miljoen op UWV-re-integratiemiddelen vanaf 2028",
+      "omschrijving": "Coalitiepunt CA 58: vanaf 2028 structureel 100 mln minder re-integratiebudget. De SZW-begroting 2027 boekt de ombuiging voorlopig op de premiegefinancierde re-integratiemiddelen van artikel 3. UWV koopt daarvan trajecten en voorzieningen in voor uitkeringsgerechtigden in onder meer de WIA, WAO, WAZ en ZW (en WW). De verdeling over die regelingen is nog niet ingevuld. Tegenover de ombuiging staat een verhoging van Leven Lang Ontwikkelen op de Aanvullende Post bij Financiën, buiten dit subthema.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Kabinet-Jetten, coalitieakkoord CA 58 en begroting SZW 2027",
+          "bron": {
+            "id": "BES-INV-ARB-002",
+            "citaat": "CA 58 Ombuiging re-integratiemiddelen",
+            "vindplaats": "artikel 3, kop CA 58"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": -100,
+        "laag": -100,
+        "hoog": -100,
+        "kostenStatus": "bron",
+        "toelichting": "Re-integratie-inkoop is dienstverlening, geen overdracht. De coalitietabel en de begroting zetten de ombuiging op min 100 mln per jaar vanaf 2028, ook structureel. Horizon 2030/2035: min 100. De LLO-verhoging telt niet mee in dit subthema.",
+        "bronnen": [
+          {
+            "id": "BES-INV-ARB-010",
+            "citaat": "verlagen we de re-integratiebudgetten met 100 miljoen euro.",
+            "vindplaats": "punt 58"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": -100,
+        "laag": -100,
+        "hoog": -100,
+        "toelichting": "CA 58: 2028 tot en met 2030 en structureel elk min 100. Voorlopig gereserveerd op artikel 3; WW valt deels buiten dit subthema maar de boeking staat op dit artikel.",
+        "bronnen": [
+          {
+            "id": "BES-INV-ARB-010",
+            "citaat": "58 Re-integratiemiddelen                                                                  -100   -100    -100 -100",
+            "vindplaats": "budgettaire tabel"
+          },
+          {
+            "id": "BES-INV-ARB-002",
+            "citaat": "In het coalitieakkoord is een ombuiging van € 100 miljoen opgenomen.",
+            "vindplaats": "artikel 3, Re-integratie WIA/WAO/WAZ/ZW/WW"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Eigen besparing op UWV-re-integratie; de LLO-tegenpost staat op de Aanvullende Post.",
         "eigen": true,
         "vereist": []
       }
@@ -2264,7 +2337,7 @@
       "kostenAfhankelijkVan": null,
       "id": "m-reintegratie-wia-plus",
       "naam": "Intensivering re-integratie voor WIA-gerechtigden",
-      "omschrijving": "D66: taakstellend 0,2 mld extra re-integratie voor WIA'ers. Coalitie CA 58 bezuinigt 0,1 mld op re-integratie; deze kandidaat draait die richting om voor de WIA-groep.",
+      "omschrijving": "D66: taakstellend 0,2 mld extra re-integratie voor WIA'ers. Bovenop huidige m-reintegratie-korting (CA 58, min 0,1 mld vanaf 2028 op UWV-re-integratie voor onder meer WIA/WAO/WAZ/ZW). Deze kandidaat draait die richting om, alleen voor de WIA-groep, en is groter dan de korting.",
       "herkomst": [
         {
           "soort": "partij",

@@ -1,6 +1,6 @@
 # Inventaris Bestaanszekerheid: AOW en ouderen
 
-Status in `inventaris.json`: concept. Methodiekversie 1.17. Peildatum: 26 november 2026. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's BES-INV-AOW-001 tot en met BES-INV-AOW-032).
+Status in `inventaris.json`: concept. Methodiekversie 1.17. Peildatum: 26 november 2026. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's BES-INV-AOW-001 tot en met BES-INV-AOW-032). BES-INV-AOW-008 wijst naar de Wayback-kopie van 17 april 2026 van dezelfde CPB-PDF (stabiele vindplaats na een 404 op de live CPB-link; live CPB-PDF gaf op 26 november 2026 HTTP 200).
 
 Afbakening: hoogte, leeftijd, opbouw en toegang van de AOW, AIO, ouderenkorting, RVU tot de AOW-leeftijd, en stelselalternatieven voor het basispensioen. Tweede pijler alleen waar die de AOW-franchise of zwaar werk raakt. Minimumloon en bijstand horen bij minimuminkomen-armoede, tenzij een bron de AOW-doorwerking als eigen instrument beschrijft.
 
@@ -25,7 +25,7 @@ Scorebare huidige maatregelen: `m-aow-uitkering`, `m-aow-leeftijd-23`, `m-aio`, 
 
 ## 2. Kandidaatmaatregelen
 
-35 maatregelen, waarvan 6 huidig beleid.
+37 maatregelen, waarvan 6 huidig beleid.
 
 | ID | Maatregel | Huidig | Kwadrant | Budgettair mln/jaar | Kosten mln/jaar |
 |---|---|---|---|---|---|
@@ -59,6 +59,8 @@ Scorebare huidige maatregelen: `m-aow-uitkering`, `m-aow-leeftijd-23`, `m-aio`, 
 | `m-aio-ambtshalve` | Ambtshalve of vereenvoudigde toekenning van de AIO | nee | overheid / vernieuwend | 350 (88 tot 1400) | 90 (geschat) |
 | `m-ouderenkortring-verzilverbaar` | Ouderenkorting verzilverbaar maken (Kansrijk O1a) | nee | overheid / vernieuwend | 880 (440 tot 1760) | 80 (geschat) |
 | `m-zorgtoeslag-ouderen` | Zorgtoeslag alleen voor ouderen verhogen (Kansrijk O3a) | nee | overheid / behoudend | 320 (160 tot 640) | 20 (geschat) |
+| `m-aftrek-zorgkosten-ouderen` | Aftrek specifieke zorgkosten voor ouderen verhogen (Kansrijk O2) | nee | overheid / behoudend | 320 (160 tot 640) | 20 (geschat) |
+| `m-aio-armoedegrens` | AIO verhogen tot de armoedegrens (Kansrijk O4) | nee | overheid / behoudend | 30 (15 tot 60) | 8 (geschat) |
 | `m-partnertoeslag-afschaffen-rest` | Restant AOW-partnertoeslag voor bestaande gevallen afschaffen | nee | markt / behoudend | 0 (0 tot 50) | 2 (geschat) |
 | `m-nz-super` | Residentieel vlak basispensioen zonder middelentoets (NZ Super) | nee | overheid / vernieuwend | 0 (-20000 tot 20000) | 400 (geschat) |
 | `m-fr-carriere-longue` | Vervroegd AOW-recht op loopbaanstart (Frans carrière-longue-model) | nee | overheid / vernieuwend | 1800 (450 tot 7200) | 70 (geschat) |
@@ -71,7 +73,7 @@ Alle elf oplossingen o-aow-01 tot en met o-aow-11 zijn opgenomen:
 - o-aow-01: `m-aow-leeftijd-1op1` (ook Denemarken o-aow-07)
 - o-aow-02: `m-aow-leeftijd-23`
 - o-aow-03: `m-aio-ambtshalve`
-- o-aow-04: `m-ouderenkortring-verzilverbaar` en `m-zorgtoeslag-ouderen`
+- o-aow-04: `m-ouderenkortring-verzilverbaar`, `m-zorgtoeslag-ouderen`, plus herstel `m-aftrek-zorgkosten-ouderen` (O2) en `m-aio-armoedegrens` (O4) uit dezelfde Kansrijk-hoofdstuk
 - o-aow-05: `m-partnertoeslag-afschaffen-rest` (`zelfdeAlsSchrappen` van de huidige partnertoeslag)
 - o-aow-06: `m-rvu-drempel`
 - o-aow-07: herkomst buitenland bij `m-aow-leeftijd-1op1`
@@ -84,13 +86,13 @@ Ideeënregister: geen record met subthema `aow-ouderen`. IDEE-0003 is toeslagens
 
 ## 4. Expertpakketten
 
-Geen `p-expert-*`. Kansrijk O1a en O3a zijn losse fiches, geen door de bron gekozen samenhangend pakket (les 32). De Studiegroep noemt 1-op-1 als optie, geen set. IBO 1G is één fiche. Commissie sociaal minimum-pakketten 1 en 2 zitten in het subthema minimuminkomen-armoede (WML, bijstand, kind, huur), niet hier.
+Geen `p-expert-*`. Kansrijk O1a, O2, O3a en O4 zijn losse fiches, geen door de bron gekozen samenhangend pakket (les 32). De Studiegroep noemt 1-op-1 als optie, geen set. IBO 1G is één fiche. Commissie sociaal minimum-pakketten 1 en 2 zitten in het subthema minimuminkomen-armoede (WML, bijstand, kind, huur), niet hier.
 
 ## 5. Kwadranten
 
-{"overheid/behoudend": 10, "markt/midden": 1, "markt/behoudend": 5, "markt/vernieuwend": 6, "overheid/vernieuwend": 12, "overheid/midden": 1}
+{"overheid/behoudend": 12, "markt/midden": 1, "markt/behoudend": 5, "markt/vernieuwend": 6, "overheid/vernieuwend": 12, "overheid/midden": 1}
 
-Gedekt: overheid/behoudend (AOW, AIO, leeftijd 65), overheid/vernieuwend (ambtshalve AIO, NZ Super, arbeidsjaren), markt/behoudend (1-op-1, netto-AOW min 1 procent), markt/vernieuwend (later laten ingaan, ontkoppeling extra WML).
+Gedekt: overheid/behoudend (AOW, AIO, leeftijd 65, Kansrijk O2 en O4), overheid/vernieuwend (ambtshalve AIO, NZ Super, arbeidsjaren), markt/behoudend (1-op-1, netto-AOW min 1 procent), markt/vernieuwend (later laten ingaan, ontkoppeling extra WML).
 
 ## 6. Twijfel, signalen en niet gevonden
 
@@ -98,6 +100,8 @@ Gedekt: overheid/behoudend (AOW, AIO, leeftijd 65), overheid/vernieuwend (ambtsh
 - Uitvoering AOW/AIO heeft een bron in tabel 116; nieuwe fiscale kortingen zijn geschat (les 28).
 - PVV/SP/50PLUS/FvD/DENK/BBB staan niet in KiK; hun euro's zijn schattingen.
 - Ouderenkorting 2026-bedrag op belastingdienst.nl niet geopend (pagina niet gevonden); 1.600 euro is Kansrijk 2020, 5,5 mld is KiK-afschaffing.
+- Kansrijk O4-budget: bron noemt "beperkt" en niet doorgerekend; schatting 30 mln uit 59 duizend huishoudens (tabel 39) maal 39 euro per maand (midden 31/47 euro, 2017). Gap in 2030 onbekend.
+- Hersteltoets 26-11: O2 en O4 toegevoegd; KiK-URL van 008 via Wayback 20260417061303. Overige kosten van niet-beslissende maatregelen niet opnieuw nagecijferd (H11.49).
 - ANBO-PCOB is een panel, geen steekproef van alle pensioenontvangers.
 - Geen expertpakket in dit subthema; dat is een vondst, geen weglating van een bronpakket.
 

@@ -2,7 +2,7 @@
   "thema": "bestaanszekerheid",
   "subthema": "aow-ouderen",
   "methodiekVersie": "1.17",
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-11-26",
   "huidigBeleid": {
     "omschrijving": "Op 26 november 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA), minister van SZW is Hans Vijlbrief. De Tweede Kamer telt 17 fracties, waaronder PRO (20, opvolger GroenLinks-PvdA), Groep-Markuszower (7) en Groep-Keijzer (1). AOW: volksverzekering, 70/50 procent van het WML-normbedrag, bruto 1.662,16 / 1.139,39 euro per 1 juli 2026, volume 3.823 duizend in 2027, uitgaven inclusief nominaal 71,1 mld in 2030. Leeftijd 67 jaar in 2026-2027 en 67 jaar en 3 maanden vanaf 2028 tot en met 2032, via de wettelijke 2/3-koppeling. De een-op-eenkoppeling per 2033 uit het coalitieakkoord gaat volgens de begroting 2027 definitief niet door. AIO: 581,6 mln en 59 duizend huishoudens in 2027, niet-gebruik 30 procent in 2018. Partnertoeslag gesloten voor nieuwe instroom sinds 1 april 2015. RVU-drempel en ouderenkorting lopen door. IO-AOW is 0 vanaf 2026.",
@@ -2244,7 +2244,8 @@
         "m-aow-arbeidsjaren",
         "m-aio-ambtshalve",
         "m-aio-zonder-vermogen",
-        "m-aow-dertiende-maand"
+        "m-aow-dertiende-maand",
+        "m-aio-armoedegrens"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -2461,6 +2462,145 @@
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-aftrek-zorgkosten-ouderen",
+      "naam": "Aftrek specifieke zorgkosten voor ouderen verhogen (Kansrijk O2)",
+      "omschrijving": "Kansrijk O2: de verhogingsfactor in de bestaande aftrek specifieke zorgkosten verder verhogen, gericht op ouderen met een relatief laag inkomen en zorgkosten. In 2020 is de factor 113 procent bij AOW-leeftijd en gezamenlijk drempelinkomen tot 35.375 euro. Het budget van de aftrek stijgt met 0,3 mld euro. Armoede in personen min 0,2 procent, onder ouderen min 1,6 procent (ex-ante 2020). Dit is een andere maatregel dan een hogere zorgtoeslag voor ouderen (O3a).",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "CPB en SCP Kansrijk armoedebeleid",
+          "bron": {
+            "id": "BES-INV-AOW-009",
+            "citaat": "De voorgestelde beleidsoptie betreft het verder verhogen van de verhogingsfactor binnen",
+            "vindplaats": "paragraaf O2"
+          }
+        },
+        {
+          "soort": "adviesorgaan",
+          "naam": "CPB en SCP Kansrijk armoedebeleid",
+          "bron": {
+            "id": "BES-INV-AOW-009",
+            "citaat": "Het budget voor de aftrek wordt met 0,3 mld euro verhoogd.",
+            "vindplaats": "paragraaf O2"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 20,
+        "laag": 5,
+        "hoog": 80,
+        "kostenStatus": "geschat",
+        "toelichting": "Aanpassing van een bestaande fiscale parameter. Kansrijk raamt de overdracht, niet de uitvoering. Schatting 20 mln, zelfde orde als O3a. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-AOW-009",
+            "citaat": "voor ouderen met een inkomen tot ongeveer 35.000 euro een verhogingsfactor van 113%.28",
+            "vindplaats": "paragraaf O2"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 320,
+        "laag": 160,
+        "hoog": 640,
+        "toelichting": "Kansrijk 0,3 mld plus 20 mln uitvoering. Band helft tot dubbel. Prijspeil 2020.",
+        "bronnen": [
+          {
+            "id": "BES-INV-AOW-009",
+            "citaat": "Het budget voor de aftrek wordt met 0,3 mld euro verhoogd.",
+            "vindplaats": "paragraaf O2"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Niet gedekt; standaarddekking 4.4.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-aio-armoedegrens",
+      "naam": "AIO verhogen tot de armoedegrens (Kansrijk O4)",
+      "omschrijving": "Kansrijk O4: de AIO verhogen tot de armoedegrens. Het sociaal minimum voor ouderen lag in 2017 onder die grens: 31 euro per maand voor een alleenstaande en 47 euro voor een paar. Gebruik 36.900 tot 39.600 huishoudens in 2017. Armoede onder AIO-huishoudens daalt volgens de bron met meer dan 30 procent van 105.000 arme ouderen; armoede in personen daalt met 0,5 procent. Het budgettair beslag is in de bron niet doorgerekend (beperkt). Dit wijzigt de hoogte van het sociaal minimum, niet de toegang (ambtshalve AIO).",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "CPB en SCP Kansrijk armoedebeleid",
+          "bron": {
+            "id": "BES-INV-AOW-009",
+            "citaat": "De beleidsoptie is het verhogen van de AIO tot aan de armoedegrens.",
+            "vindplaats": "paragraaf O4"
+          }
+        },
+        {
+          "soort": "adviesorgaan",
+          "naam": "CPB en SCP Kansrijk armoedebeleid",
+          "bron": {
+            "id": "BES-INV-AOW-009",
+            "citaat": "Het budgettair beslag kan niet worden doorgerekend, mede doordat er sprake is van een",
+            "vindplaats": "paragraaf O4"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 8,
+        "laag": 2,
+        "hoog": 32,
+        "kostenStatus": "geschat",
+        "toelichting": "Uitvoering SVB past normbedragen aan. Schatting 8 mln bovenop de huidige AIO-uitvoering. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-AOW-009",
+            "citaat": "tussen de 36.900 en 39.600 volgens de Algemene Rekenkamer (2019a).",
+            "vindplaats": "paragraaf O4"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 30,
+        "laag": 15,
+        "hoog": 60,
+        "toelichting": "Bron: beperkt, niet doorgerekend. Schatting: 59 duizend AIO-huishoudens in 2027 maal 39 euro per maand (midden van 31 en 47 euro in 2017). 59.000 x 39 x 12 = 27,6 mln, afgerond 30. Mix alleenstaand/paar en gap in 2030 onbekend; band helft tot dubbel. Prijspeil 2017. Overdracht; uitvoering in kosten.",
+        "bronnen": [
+          {
+            "id": "BES-INV-AOW-009",
+            "citaat": "minimum voor ouderen is in 2017 afgerond 31 euro per maand voor een alleenstaande en",
+            "vindplaats": "paragraaf O4"
+          },
+          {
+            "id": "BES-INV-AOW-001",
+            "citaat": "Aantal huishoudens AIO (x 1.000, jaargemiddelde)                                                55              57             59",
+            "vindplaats": "Tabel 39, raming 2027"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Niet gedekt; standaarddekking 4.4.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": "m-aio",
+      "conflicteertMet": [
+        "m-nz-super"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
     }
   ],
   "pakketten": [
@@ -2507,9 +2647,11 @@
       "maatregelIds": [
         "m-aio-ambtshalve",
         "m-ouderenkortring-verzilverbaar",
-        "m-zorgtoeslag-ouderen"
+        "m-zorgtoeslag-ouderen",
+        "m-aftrek-zorgkosten-ouderen",
+        "m-aio-armoedegrens"
       ],
-      "toelichting": "Kansrijk plus uitvoerders: AIO automatisch, verzilverbare ouderenkorting, hogere zorgtoeslag voor ouderen. Verzilveren vervangt de huidige korting."
+      "toelichting": "Kansrijk plus uitvoerders: AIO automatisch, AIO tot de armoedegrens, verzilverbare ouderenkorting, hogere zorgtoeslag en hogere aftrek zorgkosten voor ouderen. Verzilveren vervangt de huidige korting; hogere AIO vervangt de huidige AIO-norm."
     },
     {
       "id": "p-gl-fiscaal",
@@ -2649,7 +2791,7 @@
     },
     {
       "naam": "Belastingdienst",
-      "positie": "Voert ouderenkorting, AHK, verzilvering en AOW-fiscalisering uit."
+      "positie": "Voert ouderenkorting, AHK, verzilvering, AOW-fiscalisering en de aftrek specifieke zorgkosten uit."
     },
     {
       "naam": "Sociale partners",

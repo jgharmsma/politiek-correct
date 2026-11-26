@@ -24,7 +24,7 @@ Scorebare huidige maatregelen: `m-zorgtoeslag`, `m-huurtoeslag`, `m-wkb`, `m-die
 
 ## 2. Kandidaatmaatregelen
 
-44 maatregelen.
+46 maatregelen.
 
 | ID | Maatregel | Huidig | Kwadrant | Budgettair mln/jaar | Kosten mln/jaar |
 |---|---|---|---|---|---|
@@ -65,6 +65,8 @@ Scorebare huidige maatregelen: `m-zorgtoeslag`, `m-huurtoeslag`, `m-wkb`, `m-die
 | `m-cda-kind-samenvoeg` | Samenvoegen WKB en kinderbijslag met schuif in bedragen (CDA) | nee | overheid / midden | 740 (370 tot 1480) | 40 (geschat) |
 | `m-cda-huur-eigen-bijdrage-omlaag` | Eigen bijdrage huurtoeslag 13 euro per maand lager (CDA) | nee | overheid / behoudend | 300 (150 tot 600) | 5 (geschat) |
 | `m-cu-huursubsidie-t2` | Huursubsidie op inkomen t-2 met vangnet (ChristenUnie) | nee | overheid / vernieuwend | 950 (475 tot 1900) | 50 (geschat) |
+| `m-cu-verzilverbare-basiskorting` | Verzilverbare basiskorting 5.000 euro voor een alleenstaande (ChristenUnie) | nee | markt / vernieuwend | 64550 (63500 tot 65600) | 80 (geschat) |
+| `m-cu-verzilverbare-kinderkorting` | Verzilverbare kinderkorting 4.500 euro per kind (ChristenUnie) | nee | markt / vernieuwend | 13900 (6950 tot 27800) | 40 (geschat) |
 | `m-nsc-kindregeling` | Kindregeling 4.519 euro per kind (NSC) | nee | overheid / vernieuwend | 9540 (4770 tot 19080) | 40 (geschat) |
 | `m-nsc-premie-zorg` | Lagere nominale zorgpremie waardoor de zorgtoeslag vervalt (NSC) | nee | markt / vernieuwend | -8400 (-16800 tot -4200) | 20 (geschat) |
 | `m-esb-zorg-premie-algemeen` | Zorgtoeslag afschaffen en nominale premie uit algemene middelen (ESB) | nee | markt / vernieuwend | 0 (-8400 tot 8400) | 20 (geschat) |
@@ -99,7 +101,9 @@ Ideeënregister: IDEE-0003 opgenomen als `m-esb-zorg-premie-algemeen` en `m-esb-
 - `p-expert-c2`: IBO pakket C2, zorgtoeslag via hoger sociaal minimum plus WKB in de kinderbijslag. WML zelf staat in minimuminkomen-armoede.
 - `p-expert-2`: Commissie sociaal minimum, voorbeeldpakket 2, twee toeslaginstrumenten. Gezamenlijk ongeveer 6,0 mld hoort in het ijkpunt.
 
-Overige pakketten zijn politiek of stelsel: `p-huidig-kabinet`, `p-d66-kind-zorg`, `p-vvd-versoberen`, `p-cu-huur`, `p-stelsel-clawback`, `p-stelsel-volt`.
+Overige pakketten zijn politiek of stelsel: `p-huidig-kabinet`, `p-d66-kind-zorg`, `p-vvd-versoberen`, `p-cu-huur` (huursubsidie t-2 plus CU_102 en CU_103), `p-stelsel-clawback`, `p-stelsel-volt`.
+
+Herstelronde 26-11 (inventaristoets): `m-cu-verzilverbare-basiskorting` (CU_102_a/b) en `m-cu-verzilverbare-kinderkorting` (CU_103_a/b) als eigen kandidaten. Budgettair is de som van het uitgavendeel en het lastendeel; `m-jaarlijkse-belastingkorting` blijft het algemene jaarlijkse-credit-alternatief zonder deze bedragen.
 
 ## 5. Kwadranten
 
@@ -109,11 +113,12 @@ Gedekt: overheid/behoudend (lopende toeslagen, commissie-plus), overheid/vernieu
 
 - Nationale ombudsman 2017 (o-tsl-04, 232 gezinnen): pdf niet geopend in deze run; de maatregel steunt op IBO deel 1 over uitvoering.
 - Splinter, Elwell en Xu, Advance Tax Credits: niet geopend; o-tsl-10/12 steunen op IRS en IBO.
-- KiK-maatregelenbestand als open data: niet geopend; alleen het PDF-rapport.
+- KiK-maatregelenbestand als open data: niet geopend; alleen het PDF-rapport. CU_102 en CU_103 staan in dat PDF (paragraaf 13.8).
+- IBO C1 optie 20: de bron rekent geen kosten of inkomenseffecten; uitvoeringskosten blijven een schatting. Die onzekerheid hoort bij het dossier zichtbaar te blijven.
 - Uitvoeringskosten van de Awir-varianten in euro's buiten artikel 13: geen regel, daarom geschat.
 - Actueel niet-gebruik zorgtoeslag en huurtoeslag na de kadermeting: niet opnieuw gemeten.
 - PVV/BBB/PvdD/DENK/FvD: geen concrete toeslagparameter in de geopende bronnen.
 
 ## 7. SIGNAAL uit voorcheck
 
-`python3 scripts/voorcheck.py onderzoek/bestaanszekerheid/toeslagenstelsel`: 0 fouten, 0 signalen.
+`python3 scripts/voorcheck.py onderzoek/bestaanszekerheid/toeslagenstelsel`: 0 fouten, 0 signalen. Geen SIGNAAL om te beantwoorden.

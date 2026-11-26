@@ -10,7 +10,9 @@ Kosten volgens methodiek 4.4: uitkeringen zijn overdrachten (`budgettair`); uitv
 
 Op 26 november 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA), minister SZW J.A. Vijlbrief. De Tweede Kamer telt 17 fracties (PRO 20, PVV 19 na afsplitsing Groep-Markuszower). WIA met IVA en WGA, drempel 35 procent; WAO/WAZ gesloten; Wajong op artikel 4. Bestand IVA/WGA/WAO 654 duizend in 2027. Premie-uitgaven artikel 3 in 2030 23,7 mld; Wajong 5,0 mld. Aangekondigd en in de begroting: IVA afschaffen voor nieuwe gevallen per 2030 (CA 54, 2030 min 53 mln, structureel min 1.151), taakherschikking, voorwaarden herbeoordelingen (formulier sinds 1 april 2026), BAZ met opt-out, CRTV-LAO afschaffen vanaf 2028, tegemoetkoming AO uitgesteld naar 2029 daarna afgeschaft, maximumdagloon min 20 procent teruggedraaid, CA 58 min 100 mln re-integratie. Lange termijn: gesprek over een stelsel met focus op re-integratie.
 
-Scorebare huidige maatregelen: `m-wia-iva`, `m-wia-wga`, `m-wao`, `m-wajong`, `m-tegemoetkoming-ao`, `m-iva-afschaffen-nieuw`, `m-taakherschikking`, `m-herbeoordeling-voorwaarden`, `m-baz`, `m-crtv-lao`, `m-loondoorbetaling-104`, `m-arbeidsinspectie-preventie`, `m-terugvaloptie`.
+Scorebare huidige maatregelen: `m-wia-iva`, `m-wia-wga`, `m-wao`, `m-wajong`, `m-tegemoetkoming-ao`, `m-iva-afschaffen-nieuw`, `m-taakherschikking`, `m-herbeoordeling-voorwaarden`, `m-baz`, `m-crtv-lao`, `m-reintegratie-korting`, `m-loondoorbetaling-104`, `m-arbeidsinspectie-preventie`, `m-terugvaloptie`.
+
+**CA 58 (`m-reintegratie-korting`).** Coalitiepunt 58 verlaagt de re-integratiebudgetten met 100 miljoen euro vanaf 2028, structureel min 100 (BES-INV-ARB-010, budgettaire tabel en toelichting punt 58). De Memorie van toelichting SZW 2027 noemt dit "CA 58 Ombuiging re-integratiemiddelen": de ombuiging is voorlopig geboekt op de re-integratiemiddelen van artikel 3; het kabinet werkt de invulling nog uit (BES-INV-ARB-002). UWV gebruikt dat premiegefinancierde budget voor inkoop van trajecten en voorzieningen voor uitkeringsgerechtigden in de WIA, WAO, WAZ, ZW en WW. De verdeling van de korting over die regelingen is nog niet vastgelegd. Tegenover de ombuiging staat een verhoging van Leven Lang Ontwikkelen op de Aanvullende Post bij Financiën, buiten dit subthema. Kandidaat `m-reintegratie-wia-plus` (D66, plus 0,2 mld voor WIA) keert de richting om voor de WIA-groep en is groter dan deze korting.
 
 **VerplichtDoor.** Bij alle maatregelen `null`. ILO 159 en EPSR principe 17 eisen inkomenssteun en participatie, niet dit WIA-regime, deze drempel of de IVA. De gekozen vorm staat in nationale wet.
 
@@ -20,10 +22,11 @@ Scorebare huidige maatregelen: `m-wia-iva`, `m-wia-wga`, `m-wao`, `m-wajong`, `m
 - Nederlandse raming van ACC, fleksjob, 15-procentdrempel, BAZ-basispad.
 - Groep-Markuszower en Groep-Keijzer: geen programma. PVV: geen WIA-instrument in het geopende programma (gecontroleerd op WIA/Wajong/arbeidsongeschikt).
 - NSC heeft geen zetels; NSC_185 is alleen gebruikt als raming voor de 25-procentdrempel.
+- Verdeling van CA 58 over WIA, WAO, WAZ, ZW en WW: de begroting reserveert 100 mln op artikel 3, zonder uitsplitsing.
 
 ## 2. Kandidaatmaatregelen
 
-41 maatregelen, waarvan 13 huidig beleid.
+42 maatregelen, waarvan 14 huidig beleid.
 
 | ID | Maatregel | Huidig | Kwadrant | Budgettair mln/jaar | Kosten mln/jaar |
 |---|---|---|---|---|---|
@@ -37,6 +40,7 @@ Scorebare huidige maatregelen: `m-wia-iva`, `m-wia-wga`, `m-wao`, `m-wajong`, `m
 | `m-herbeoordeling-voorwaarden` | Voorwaarden aan WIA-herbeoordelingen | ja | midden / behoudend | 8 | 8 (geschat) |
 | `m-baz` | Voortzetting behandeling wet BAZ met private opt-out | ja | midden / vernieuwend | 100 | 50 (geschat) |
 | `m-crtv-lao` | Afschaffen compensatie transitievergoeding na langdurige arbeidsongeschiktheid | ja | markt / behoudend | -242 | 5 (geschat) |
+| `m-reintegratie-korting` | Korting van 100 miljoen op UWV-re-integratiemiddelen vanaf 2028 | ja | overheid / behoudend | -100 | -100 (bron) |
 | `m-loondoorbetaling-104` | Loondoorbetaling bij ziekte gedurende 104 weken | ja | markt / behoudend | 0 | 200 (geschat) |
 | `m-wia-drempel-25` | WIA-drempel van 35 naar 25 procent verlies verdiencapaciteit | nee | overheid / vernieuwend | 250 | 30 (geschat) |
 | `m-wia-drempel-15` | WIA-drempel naar 15 procent arbeidsongeschiktheid | nee | overheid / vernieuwend | 600 | 50 (geschat) |
@@ -95,7 +99,7 @@ Ideeënregister: geen record met subthema `arbeidsongeschiktheid` of status `nie
 
 ## 5. Kwadranten
 
-{"overheid/behoudend": 11, "overheid/vernieuwend": 14, "midden/behoudend": 1, "midden/vernieuwend": 3, "markt/behoudend": 9, "markt/vernieuwend": 2, "midden/midden": 1}
+{"overheid/behoudend": 12, "overheid/vernieuwend": 14, "midden/behoudend": 1, "midden/vernieuwend": 3, "markt/behoudend": 9, "markt/vernieuwend": 2, "midden/midden": 1}
 
 Gedekt: overheid/behoudend (IVA, WGA, Wajong), overheid/vernieuwend (drempel, één regime, re-integratie eerst), markt/behoudend (functiebestand, dagloon, FvD geen AOV), markt/vernieuwend (loondoorbetaling 1 jaar klein, Volt-korting), midden (herbeoordeling, fleksjob, DENK).
 

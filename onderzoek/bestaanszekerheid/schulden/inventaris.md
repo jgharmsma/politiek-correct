@@ -1,6 +1,6 @@
 # Inventaris Bestaanszekerheid: schulden
 
-Status in `inventaris.json`: concept. Methodiekversie 1.17. Peildatum: 26 november 2026. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's BES-INV-SCH-001 tot en met BES-INV-SCH-027, zonder 015, 020 en 021).
+Status in `inventaris.json`: concept. Methodiekversie 1.17. Peildatum: 26 november 2026. Machineleesbare versie: `inventaris.json`. Bronnen: `bronnen-inventaris.json` (ID's BES-INV-SCH-001 tot en met BES-INV-SCH-028, zonder 015, 020 en 021).
 
 Afbakening: ontstaan, oploop en oplossing van problematische schulden van huishoudens: schuldhulp (Wgs/Wsnp), vroegsignalering, overheidsincasso, civiele invordering, krediet- en BNPL-regels, preferentie, beslagvrije voet. Toereikend minimuminkomen als schuldenpreventie (verkenning o-sch-04) hoort bij subthema minimuminkomen-armoede (H11.54): het hoofddoel is het sociaal minimum, niet de schuldenketen. Dat instrument is hier niet als kandidaat opgenomen.
 
@@ -17,9 +17,13 @@ Scorebare huidige maatregelen: `m-wgs-schuldhulp`, `m-wsnp`, `m-vroegsignalering
 **Wat ik niet zeker weet.**
 - Of Wet schuldregelen vóór 2030 in werking is; de begroting noemt het wetsvoorstel, geen datum.
 - Aansluiting Belastingdienst/Toeslagen op de Betalingsregeling Rijk (bronnen buiten deze run noemen 2030; hier niet als citaat gebruikt).
-- Gemeentelijke Wgs-uitvoeringskosten landelijk: geen regel in de geopende SZW-tabellen, daarom geschat.
+- Het aandeel vroegsignalering binnen de 199 mln gemeentelijke minnelijke uitgaven (Divosa 2022). Extra 20 mln vanaf 2027 staat apart bij `m-vroegsignalering`.
 - Keuzes in Kaart 2027-2030 bevat in de geopende PDF geen aparte schuldhulpfiches; partijvarianten komen uit de programma's.
 - NSC heeft geen zetels; Groep-Markuszower en Groep-Keijzer hebben geen eigen programma.
+
+**Herstel inventaristoets (26-11, blokkerend).**
+1. `m-wgs-schuldhulp` en `m-financiele-educatie`: 12,3 mln is de hele SZW-envelop Geldzorgen, Armoede en Schulden in 2027, niet Wgs en niet educatie, en de reeks is 1,524 mln in 2030 en 0 vanaf 2031 (tabel 24 en tabel 143). Die envelop is nergens dubbel als horizonbedrag geboekt. Wgs: 199 mln gemeentelijke uitvoering (IBO-achtergrondrapport, Divosa-benchmark 2022). Financiële educatie: horizon 0 (H11.53), hoog 1,5 als bovengrens van het restant 2030.
+2. `m-integraal-schuldenoverzicht`: IBO Ov1 30-50 mln in 2030 en 10-20 mln structureel. Horizongemiddelde 27,5 mln (laag 20, hoog 35).
 
 ## 2. Kandidaatmaatregelen
 
@@ -63,13 +67,13 @@ Geen maatregelen toegevoegd die de bron niet noemt. Partijvarianten zitten in an
 
 ## 5. SIGNAAL van de voorcheck
 
-Na herschrijven van drie toelichtingen: 0 fouten, 0 signalen. Eerdere treffers kwamen door het woord "tijdelijk" of "eenmalig" in een budgettoelichting terwijl het horizonbedrag niet nul was. De bedragen zijn horizonbedragen 2030/2035; het SP-pardon staat wel op 0.
+Na de herstelronde: `python3 scripts/voorcheck.py onderzoek/bestaanszekerheid/schulden`: 0 fouten, 0 signalen. De bedragen zijn horizonbedragen 2030/2035; het SP-pardon en de huidige financiële educatie staan op 0.
 
 ## 6. Twijfel en niet gevonden
 
 - Nederlandse raming van IJslandse LTV-afschrijving, Zweedse skuldsanering en Britse Breathing Space: niet gevonden (gratis bronnen).
 - IBO-fiches I4, I7, I8, I9, I10: PM of leeg; uitvoering geschat.
-- Gemeentelijke Wgs-uitvoering in euro's: niet in de geopende SZW-begroting.
+- Aparte SZW-regel voor alleen Wgs of alleen financiële educatie op 2030/2035: niet gevonden. Wel de aflopende envelop Geldzorgen, Armoede en Schulden en de gemeentelijke 199 mln (2022).
 - Concrete schuldhulpfiches in Keuzes in Kaart: niet gevonden in de geopende PDF.
 - PVV, FvD, JA21, BBB: geen eigen schuldhulpinstrument in de geopende programma's; steelman nationaal-conservatief heeft `geenStandpunt`.
 - Evaluatie vroegsignalering 2025 en Ombudsmanrapport: genoemd in het nieuwsbericht, in deze run niet als pdf geopend.

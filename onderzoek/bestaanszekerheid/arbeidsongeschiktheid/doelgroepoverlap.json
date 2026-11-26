@@ -1,0 +1,2045 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "arbeidsongeschiktheid",
+  "status": "concept",
+  "versie": 1,
+  "peildatum": "2026-11-27",
+  "methodiek": "H11.45 doelgroepoverlap, gedeelde invoer voor scoringsruns",
+  "populaties": [
+    {
+      "id": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "definitie": "Personen met een lopende AO-uitkering van UWV eind 2024: WIA (IVA en WGA), WAO, WAZ of Wajong. Dit is de groep die een inkomensmaatregel op die regelingen raakt.",
+      "aantalPersonen": 859023,
+      "jaar": 2024,
+      "statusCijfer": "realisatie UWV",
+      "toelichting": "Jaarverslag 2024: 859.023 lopende AO-uitkeringen. CBS 85692NED telt 813.930 personen in december 2024 (andere eenheid: personen, en bij twee AO-uitkeringen van dezelfde soort eenmaal). De kaderindicator gebruikt SEC arbeidsongeschikte (544,3 duizend, 1 januari 2024): een deelverzameling, omdat werkende uitkeringsgerechtigden vaak als werknemer tellen en institutionele huishoudens buiten 86127NED vallen. De mix naar IVA/WGA/Wajong binnen die SEC is niet openbaar.",
+      "bron": {
+        "id": "BES-DO-ARB-016",
+        "citaat": "Arbeidsongeschiktheidswetten                   859.023                         840.706                       2%",
+        "vindplaats": "UWV jaarverslag 2024, tabel Lopende uitkeringen, rij Arbeidsongeschiktheidswetten, kolom 2024"
+      }
+    },
+    {
+      "id": "sec-arbeidsongeschikten",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "definitie": "Personen in particuliere huishoudens met waargenomen inkomen en sociaaleconomische categorie arbeidsongeschikte, CBS/SCP/Nibud-armoede, 1 januari van het verslagjaar.",
+      "aantalPersonen": 544300,
+      "aantalPersonenX1000": 544.3,
+      "aantalArm": 27900,
+      "aandeelArm": 0.051,
+      "jaar": 2024,
+      "statusCijfer": "definitief",
+      "grens": "CBS/SCP/Nibud-armoedegrens",
+      "toelichting": "Dit is de noemer van het kader-subdoel. 2025 is voorlopig: 558,5 duizend personen, 4,8 procent arm. Scoring van armoede gebruikt 2024 definitief tenzij het kader 2025 voorschrijft.",
+      "bron": {
+        "id": "BES-DO-ARB-013",
+        "citaat": "\"PersonenTotaal_1\":544.3",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000 (twee spaties), kenmerk 2017350, PersonenTotaal_1 (x 1 000)"
+      }
+    },
+    {
+      "id": "wga-gedeeltelijk",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "definitie": "Gerechtigden WGA 35-80 procent einde jaar.",
+      "aantalPersonen": 73780,
+      "jaar": 2024,
+      "statusCijfer": "realisatie UWV",
+      "toelichting": "Kaderindicator: aandeel werkenden einde jaar. Monitor 73,8 duizend; KI 73.780.",
+      "bron": {
+        "id": "BES-DO-ARB-017",
+        "citaat": "WGA gedeeltelijk                    11,7     21,5     34,3     43,9     51,7     55,7     59,3      62,9     65,1     67,8     69,7     71,1     73,8",
+        "vindplaats": "UWV Monitor 2025, tabel 1.1, rij WGA gedeeltelijk, kolom 2024 (x 1.000)"
+      }
+    },
+    {
+      "id": "wia-35min",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "definitie": "Mensen van wie de WIA-aanvraag is afgewezen omdat het inkomensverlies onder 35 procent lag, geschatte voorraad einde jaar.",
+      "aantalPersonen": 82000,
+      "jaar": 2024,
+      "statusCijfer": "schatting UWV",
+      "toelichting": "Buiten de armoede-indicator (geen SEC AO) en buiten WGA-gedeeltelijk. Relevant voor drempelmaatregelen. Overlap met AO-uitkeringen is 0.",
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "Naar schatting vielen er eind 2024 82.000 mensen in de groep WIA 35",
+        "vindplaats": "UWV Monitor 2025, p. 5"
+      }
+    }
+  ],
+  "gebruikVoorScoring": {
+    "regel": "H11.45: bij twee maatregelen op hetzelfde subdoel wordt het kleinste effect verminderd met de overlapfactor. Bij een vaste armoedegrens telt een huishouden dat de grens passeert maar een keer.",
+    "formuleOverlapfactor": "overlapfactor ≈ aandeel_beide / min(bereikA, bereikB)",
+    "toelichting": "IVA, WGA, WAO, WAZ en Wajong zijn een partitie van het UWV-AO-bestand: tel armoede-effecten van die regelingen niet op alsof het verschillende mensen zijn. De tegemoetkoming overlapt vrijwel volledig met WIA en Wajong. Re-integratie en werk binnen WGA-gedeeltelijk overlappen deels. De kader-SEC is kleiner dan het UWV-bestand; een inkomensmaatregel raakt alleen het deel van een regeling dat in de SEC zit (onbekend per wet, wel: werkenden zitten vaker buiten de SEC)."
+  },
+  "regelingen": [
+    {
+      "id": "iva",
+      "naam": "IVA-uitkering (volledig en duurzaam arbeidsongeschikt)",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "wga-volledig",
+      "naam": "WGA volledig (80-100 procent, niet duurzaam)",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "wga-gedeeltelijk",
+      "naam": "WGA gedeeltelijk (35-80 procent)",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "wga",
+      "naam": "WGA totaal (volledig plus gedeeltelijk)",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "wia",
+      "naam": "WIA totaal (IVA plus WGA)",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "wao",
+      "naam": "WAO-uitkering (zittend bestand)",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "waz",
+      "naam": "WAZ-uitkering (zittend bestand zelfstandigen)",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "wajong",
+      "naam": "Wajong-uitkering",
+      "type": "uitkering-ao"
+    },
+    {
+      "id": "wajong-arbeidsvermogen",
+      "naam": "Wajong met arbeidsvermogen (niet duurzaam geen arbeidsvermogen)",
+      "type": "uitkering-deelgroep"
+    },
+    {
+      "id": "tegemoetkoming-ao",
+      "naam": "Tegemoetkoming arbeidsongeschikten (ambtshalve, peil 1 juli)",
+      "type": "toeslag-ao"
+    },
+    {
+      "id": "werkend-wga-gedeeltelijk",
+      "naam": "WGA gedeeltelijk met betaald werk einde jaar",
+      "type": "werk-deelgroep"
+    },
+    {
+      "id": "niet-werkend-wga-gedeeltelijk",
+      "naam": "WGA gedeeltelijk zonder betaald werk einde jaar",
+      "type": "werk-deelgroep"
+    },
+    {
+      "id": "re-integratie-wia",
+      "naam": "Ingekochte re-integratiedienst WIA in het verslagjaar",
+      "type": "dienstverlening"
+    },
+    {
+      "id": "wia-35min",
+      "naam": "WIA-aanvraag afgewezen onder de drempel van 35 procent (voorraad)",
+      "type": "buiten-ao-uitkering"
+    },
+    {
+      "id": "arm-sec",
+      "naam": "Personen met SEC arbeidsongeschikte in een arm huishouden",
+      "type": "armoede"
+    },
+    {
+      "id": "huurtoeslag",
+      "naam": "Huurtoeslag (binnen SEC arbeidsongeschikte)",
+      "type": "toeslag"
+    },
+    {
+      "id": "zorgtoeslag",
+      "naam": "Zorgtoeslag (binnen SEC arbeidsongeschikte)",
+      "type": "toeslag"
+    },
+    {
+      "id": "fleksjob",
+      "naam": "Deens fleksjob-achtig loonkostensupplement (niet ingevoerd in Nederland)",
+      "type": "niet-ingevoerd"
+    }
+  ],
+  "bereik": [
+    {
+      "regeling": "iva",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.2117,
+      "laag": 0.2117,
+      "hoog": 0.2117,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Lopende IVA-uitkeringen 181843 op 859023 AO-uitkeringen eind 2024. IVA, WGA deels, WGA volledig, WAO, WAZ en Wajong tellen tot dit bestand.",
+      "bron": {
+        "id": "BES-DO-ARB-001",
+        "citaat": "Totaal lopende IVA-uitkeringen      181.843   169.847    7,1%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, WIA, rij Totaal lopende IVA-uitkeringen, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wga-volledig",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.2317,
+      "laag": 0.2317,
+      "hoog": 0.2317,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "WGA volledig 199021 op 859023.",
+      "bron": {
+        "id": "BES-DO-ARB-002",
+        "citaat": "WGA volledig                                                                                      199.021     181.942        9,4%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, WIA, Naar uitkeringspercentage, rij WGA volledig, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wga-gedeeltelijk",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.0859,
+      "laag": 0.0859,
+      "hoog": 0.0859,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "WGA deels 73780 op 859023. Zelfde aantal als Monitor tabel 1.1, 73,8 duizend.",
+      "bron": {
+        "id": "BES-DO-ARB-003",
+        "citaat": "WGA deels                                                                                           73.780      71.061       3,8%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, WIA, Naar uitkeringspercentage, rij WGA deels, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.3176,
+      "laag": 0.3176,
+      "hoog": 0.3176,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "WGA totaal 272801 = deels plus volledig.",
+      "bron": {
+        "id": "BES-DO-ARB-004",
+        "citaat": "Totaal lopende WGA-uitkeringen                                                                     272.801     253.003         7,8%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, WIA, rij Totaal lopende WGA-uitkeringen, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.5293,
+      "laag": 0.5293,
+      "hoog": 0.5293,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "WIA 454644 = IVA plus WGA.",
+      "bron": {
+        "id": "BES-DO-ARB-005",
+        "citaat": "WIA                                             454.644                         422.850                      8%",
+        "vindplaats": "UWV jaarverslag 2024, tabel Lopende uitkeringen, rij WIA, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wao",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.1775,
+      "laag": 0.1775,
+      "hoog": 0.1775,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "WAO 152441 op 859023.",
+      "bron": {
+        "id": "BES-DO-ARB-006",
+        "citaat": "Totaal lopende WAO-uitkeringen               152.441   166.670    -8,5%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, WAO, rij Totaal lopende WAO-uitkeringen, kolom 2024"
+      }
+    },
+    {
+      "regeling": "waz",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.0059,
+      "laag": 0.0059,
+      "hoog": 0.0059,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "WAZ 5088 op 859023.",
+      "bron": {
+        "id": "BES-DO-ARB-007",
+        "citaat": "Totaal lopende WAZ-uitkeringen        5.088   5.792   -12,2%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, WAZ, rij Totaal lopende WAZ-uitkeringen, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.2874,
+      "laag": 0.2874,
+      "hoog": 0.2874,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Wajong 246850 op 859023.",
+      "bron": {
+        "id": "BES-DO-ARB-008",
+        "citaat": "Totaal lopende Wajong uitkeringen             246.850   245.394    0,6%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, Wajong, rij Totaal lopende Wajong uitkeringen, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wajong-arbeidsvermogen",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 0.1203,
+      "laag": 0.1203,
+      "hoog": 0.1203,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Monitor tabel 1.1: 103,3 duizend Wajong met arbeidsvermogen eind 2024. KI: niet duurzaam geen arbeidsvermogen 103.281.",
+      "bron": {
+        "id": "BES-DO-ARB-009",
+        "citaat": "Niet duurzaam geen arbeidsvermogen          103.281   105.338    -2,0%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, Wajong, Naar arbeidsvermogen, kolom 2024"
+      }
+    },
+    {
+      "regeling": "tegemoetkoming-ao",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.9616,
+      "laag": 0.92,
+      "hoog": 1.0,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "826 duizend ontvangers in 2024 (peil 1 juli) op 859 duizend lopende AO-uitkeringen eind 2024. Verschil door peildatum en WAO/WAZ onder 35 procent. Band 0,92-1,00.",
+      "bron": {
+        "id": "BES-DO-ARB-010",
+        "citaat": "In 2024 hebben 826 duizend",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 4 Gevolgen van het voorstel"
+      }
+    },
+    {
+      "regeling": "re-integratie-wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 0.0146,
+      "laag": 0.0116,
+      "hoog": 0.0233,
+      "eenheid": "aandeel van AO-uitkeringsontvangers UWV",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "12.533 ingekochte WIA-re-integratiediensten in 2024, niet het aantal unieke personen in het bestand. Onderkant 10 duizend, bovenkant 20 duizend personen.",
+      "bron": {
+        "id": "BES-DO-ARB-011",
+        "citaat": "WIA                                                                  12.533                              11.415",
+        "vindplaats": "UWV jaarverslag 2024, tabel Ingekochte re-integratiediensten, rij WIA, kolom 2024"
+      }
+    },
+    {
+      "regeling": "wia-35min",
+      "populatie": "wia-35min",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 1.0,
+      "laag": 1.0,
+      "hoog": 1.0,
+      "eenheid": "aandeel van de WIA-35-min-voorraad",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Geschatte voorraad 82.000 eind 2024. Deze groep heeft geen AO-uitkering en zit niet in de SEC-arbeidsongeschikte van het armoedesubdoel.",
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "Naar schatting vielen er eind 2024 82.000 mensen in de groep WIA 35",
+        "vindplaats": "UWV Monitor arbeidsparticipatie 2025, p. 5, alinea onder tabel 1.1"
+      }
+    },
+    {
+      "regeling": "arm-sec",
+      "populatie": "sec-arbeidsongeschikten",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.0513,
+      "laag": 0.0513,
+      "hoog": 0.0513,
+      "eenheid": "aandeel van personen met SEC arbeidsongeschikte",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "27,9 duizend arme personen op 544,3 duizend met SEC arbeidsongeschikte. Dit is de noemer van het kader-subdoel armoede-arbeidsongeschikten (5,1 procent).",
+      "bron": {
+        "id": "BES-DO-ARB-013",
+        "citaat": "\"PersonenArmRelatief_22\":5.1",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000 (twee spaties), kenmerk 2017350, PersonenArmRelatief_22"
+      }
+    },
+    {
+      "regeling": "huurtoeslag",
+      "populatie": "sec-arbeidsongeschikten",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.3,
+      "laag": 0.15,
+      "hoog": 0.45,
+      "eenheid": "aandeel van personen met SEC arbeidsongeschikte",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel SEC maal huurtoeslag. Onder alle armen is huurtoeslag 42,7 procent (86127NED). SEC-AO bevat ook hogere IVA-inkomens. Midden 0,30.",
+      "bron": {
+        "id": "BES-DO-ARB-014",
+        "citaat": "\"PersonenArm_2\":27.9",
+        "vindplaats": "86127NED, 2024JJ00, kenmerk 2017350, PersonenArm_2 (x 1 000); geen huurtoeslagkruising in deze cel"
+      },
+      "aanname": "Huurtoeslag onder SEC-AO lager dan onder alle armen, band 0,15-0,45."
+    },
+    {
+      "regeling": "zorgtoeslag",
+      "populatie": "sec-arbeidsongeschikten",
+      "subdoel": "armoede-arbeidsongeschikten",
+      "aandeel": 0.75,
+      "laag": 0.55,
+      "hoog": 0.9,
+      "eenheid": "aandeel van personen met SEC arbeidsongeschikte",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Wajong en lagere WGA-uitkeringen vallen vaak onder de zorgtoeslaggrens; IVA op 75 procent van het oude loon vaker daarboven.",
+      "aanname": "Zorgtoeslag onder SEC-AO 0,75 (0,55-0,90)."
+    },
+    {
+      "regeling": "werkend-wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 0.483,
+      "laag": 0.483,
+      "hoog": 0.483,
+      "eenheid": "aandeel van WGA-gedeeltelijk-gerechtigden",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Aandeel werkenden einde jaar, UWV Monitor tabel 1.2, 2024. Dit is de noemer van het kader-subdoel participatie-wga-gedeeltelijk.",
+      "bron": {
+        "id": "BES-DO-ARB-015",
+        "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+        "vindplaats": "UWV Monitor arbeidsparticipatie 2025, tabel 1.2, rij Gedeeltelijk arbeidsgeschikt WGA, kolom 2024"
+      }
+    },
+    {
+      "regeling": "niet-werkend-wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 0.517,
+      "laag": 0.517,
+      "hoog": 0.517,
+      "eenheid": "aandeel van WGA-gedeeltelijk-gerechtigden",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Complement van 48,3 procent werkenden.",
+      "bron": {
+        "id": "BES-DO-ARB-015",
+        "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+        "vindplaats": "UWV Monitor arbeidsparticipatie 2025, tabel 1.2; complement van kolom 2024"
+      }
+    },
+    {
+      "regeling": "re-integratie-wia",
+      "populatie": "wga-gedeeltelijk",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 0.046,
+      "laag": 0.02,
+      "hoog": 0.17,
+      "eenheid": "aandeel van WGA-gedeeltelijk-gerechtigden",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "12.533 WIA-diensten op 272.801 WGA is 4,6 procent. Onbekend welk deel naar WGA-gedeeltelijk gaat. Band: 2 procent tot alle 12.533 op 73.780 (17 procent).",
+      "bron": {
+        "id": "BES-DO-ARB-011",
+        "citaat": "WIA                                                                  12.533                              11.415",
+        "vindplaats": "UWV jaarverslag 2024, tabel Ingekochte re-integratiediensten, rij WIA; omgezet naar WGA-gedeeltelijk met aanname"
+      },
+      "aanname": "Zelfde intensiteit als WGA-totaal (4,6 procent), band 2-17 procent."
+    },
+    {
+      "regeling": "fleksjob",
+      "populatie": "wga-gedeeltelijk",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van WGA-gedeeltelijk-gerechtigden",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Geen Nederlandse fleksjob-regeling. Bereik nu 0. Overlap met bestaande groepen is 0 tot invoering.",
+      "bron": {
+        "id": "BES-DO-ARB-016",
+        "citaat": "Arbeidsongeschiktheidswetten                   859.023                         840.706                       2%",
+        "vindplaats": "UWV jaarverslag 2024, tabel Lopende uitkeringen, rij Arbeidsongeschiktheidswetten; geen fleksjob-rij"
+      }
+    },
+    {
+      "regeling": "wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 1.0,
+      "laag": 1.0,
+      "hoog": 1.0,
+      "eenheid": "aandeel van WGA-gedeeltelijk-gerechtigden",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "De hele populatie van het participatiesubdoel.",
+      "bron": {
+        "id": "BES-DO-ARB-017",
+        "citaat": "WGA gedeeltelijk                    11,7     21,5     34,3     43,9     51,7     55,7     59,3      62,9     65,1     67,8     69,7     71,1     73,8",
+        "vindplaats": "UWV Monitor arbeidsparticipatie 2025, tabel 1.1, rij WGA gedeeltelijk, kolom 2024 (x 1.000)"
+      }
+    },
+    {
+      "regeling": "iva",
+      "populatie": "iva",
+      "subdoel": "participatie-wga-gedeeltelijk",
+      "aandeel": 0.03,
+      "laag": 0.03,
+      "hoog": 0.03,
+      "eenheid": "aandeel werkenden binnen IVA",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "3,0 procent van de IVA-gerechtigden heeft werk. IVA-ontvangers zitten daardoor vaker in de SEC arbeidsongeschikte dan WGA-gedeeltelijk.",
+      "bron": {
+        "id": "BES-DO-ARB-018",
+        "citaat": "Aandeel werkend IVA                                                                                   3,0%        2,9%     5,4%",
+        "vindplaats": "UWV Kwantitatieve informatie 2024, Aanvullende gegevens WIA, rij Aandeel werkend IVA, kolom 2024"
+      }
+    }
+  ],
+  "overlap": [
+    {
+      "regelingA": "iva",
+      "regelingB": "wga-volledig",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0472,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "iva",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.1164,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "iva",
+      "regelingB": "wao",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0563,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "iva",
+      "regelingB": "waz",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "iva",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0472,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-volledig",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.1164,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-volledig",
+      "regelingB": "wao",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0563,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-volledig",
+      "regelingB": "waz",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-volledig",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0432,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-gedeeltelijk",
+      "regelingB": "wao",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.1164,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-gedeeltelijk",
+      "regelingB": "waz",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-gedeeltelijk",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.1164,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wao",
+      "regelingB": "waz",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wao",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0563,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "waz",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "iva",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0472,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wao",
+      "regelingB": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0563,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "waz",
+      "regelingB": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wajong",
+      "regelingB": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0348,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wao",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0563,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "waz",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wajong",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Juridisch en administratief gescheiden regelingen. CBS telt twee AO-uitkeringen van dezelfde soort eenmaal. Zeldzame samenloop van twee verschillende AO-wetten is niet openbaar; bovenkant 0,01.",
+      "bronOfAanname": "Partitie van het UWV-AO-bestand; CBS telt dubbele AO-uitkeringen van dezelfde soort eenmaal.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0348,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-019",
+        "citaat": "Het totaal aantal personen dat een arbeidsongeschiktheidsuitkering (WAO, WIA, WAZ, Wajong, Wet Wajong) ontvangt.",
+        "vindplaats": "85692NED, DataProperties, Key ArbeidsongeschiktheidTotaal_7, Description. De totalen tellen een persoon met twee AO-uitkeringen van dezelfde soort eenmaal."
+      }
+    },
+    {
+      "regelingA": "wga-gedeeltelijk",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0859,
+      "laag": 0.0859,
+      "hoog": 0.0859,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "WGA deels is deel van WGA.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-004",
+        "citaat": "Totaal lopende WGA-uitkeringen                                                                     272.801     253.003         7,8%",
+        "vindplaats": "KI 2024: WGA-totaal is de som van deels en volledig"
+      }
+    },
+    {
+      "regelingA": "wga-volledig",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.2317,
+      "laag": 0.2317,
+      "hoog": 0.2317,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "WGA volledig is deel van WGA.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-004",
+        "citaat": "Totaal lopende WGA-uitkeringen                                                                     272.801     253.003         7,8%",
+        "vindplaats": "KI 2024: WGA-totaal is de som van deels en volledig"
+      }
+    },
+    {
+      "regelingA": "wga",
+      "regelingB": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.3176,
+      "laag": 0.3176,
+      "hoog": 0.3176,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "WGA is deel van WIA.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-004",
+        "citaat": "Totaal lopende WGA-uitkeringen                                                                     272.801     253.003         7,8%",
+        "vindplaats": "KI 2024: WGA-totaal is de som van deels en volledig"
+      }
+    },
+    {
+      "regelingA": "iva",
+      "regelingB": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.2117,
+      "laag": 0.2117,
+      "hoog": 0.2117,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "IVA is deel van WIA.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-004",
+        "citaat": "Totaal lopende WGA-uitkeringen                                                                     272.801     253.003         7,8%",
+        "vindplaats": "KI 2024: WGA-totaal is de som van deels en volledig"
+      }
+    },
+    {
+      "regelingA": "wajong-arbeidsvermogen",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.1203,
+      "laag": 0.1203,
+      "hoog": 0.1203,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wajong met arbeidsvermogen is deel van Wajong.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-004",
+        "citaat": "Totaal lopende WGA-uitkeringen                                                                     272.801     253.003         7,8%",
+        "vindplaats": "KI 2024: WGA-totaal is de som van deels en volledig"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "iva",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.2117,
+      "laag": 0.2011,
+      "hoog": 0.2117,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie op 1 juli recht heeft op WIA of Wajong krijgt de tegemoetkoming ambtshalve. Overlap is het bereik van de kleinere groep.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.95,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "wga-volledig",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.2317,
+      "laag": 0.2201,
+      "hoog": 0.2317,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie op 1 juli recht heeft op WIA of Wajong krijgt de tegemoetkoming ambtshalve. Overlap is het bereik van de kleinere groep.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.95,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0859,
+      "laag": 0.0816,
+      "hoog": 0.0859,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie op 1 juli recht heeft op WIA of Wajong krijgt de tegemoetkoming ambtshalve. Overlap is het bereik van de kleinere groep.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.95,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.3176,
+      "laag": 0.3017,
+      "hoog": 0.3176,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie op 1 juli recht heeft op WIA of Wajong krijgt de tegemoetkoming ambtshalve. Overlap is het bereik van de kleinere groep.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.95,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.5293,
+      "laag": 0.5028,
+      "hoog": 0.5293,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie op 1 juli recht heeft op WIA of Wajong krijgt de tegemoetkoming ambtshalve. Overlap is het bereik van de kleinere groep.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.95,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.2874,
+      "laag": 0.273,
+      "hoog": 0.2874,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie op 1 juli recht heeft op WIA of Wajong krijgt de tegemoetkoming ambtshalve. Overlap is het bereik van de kleinere groep.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.95,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "wajong-arbeidsvermogen",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.1203,
+      "laag": 0.1143,
+      "hoog": 0.1203,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie op 1 juli recht heeft op WIA of Wajong krijgt de tegemoetkoming ambtshalve. Overlap is het bereik van de kleinere groep.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.95,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      }
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "wao",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.1598,
+      "laag": 0.1331,
+      "hoog": 0.1775,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "WAO/WAZ: alleen bij minstens 35 procent. Deels-WAO is 34.727 van 152.441; een deel daarvan kan onder 35 procent vallen.",
+      "bronOfAanname": "Aanname: 90 procent van de WAO-gerechtigden haalt 35 procent (band 75-100).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9003,
+        "laag": 0.7499,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-021",
+        "citaat": "Deels arbeidsongeschikt                     34.727    38.804   -10,5%",
+        "vindplaats": "UWV KI 2024, WAO, Naar mate van arbeidsongeschiktheid, kolom 2024"
+      },
+      "aanname": "90 procent van WAO heeft minstens 35 procent arbeidsongeschiktheid."
+    },
+    {
+      "regelingA": "tegemoetkoming-ao",
+      "regelingB": "waz",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0053,
+      "laag": 0.0041,
+      "hoog": 0.0059,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfde 35-procentdrempel als WAO. Bestand is klein (5.088).",
+      "bronOfAanname": "Aanname 90 procent van WAZ.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8983,
+        "laag": 0.6949,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "90 procent van WAZ heeft minstens 35 procent arbeidsongeschiktheid."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "iva",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0009,
+      "laag": 0.0,
+      "hoog": 0.0146,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel diensten maal regeling. Midden is onafhankelijkheid maal 0.3 (meer bij WGA-gedeeltelijk, minder bij IVA/WAO). Band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid met richting, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0616,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Samenhangfactor 0.3 op het product van de aandelen."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "wga-volledig",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0037,
+      "laag": 0.0,
+      "hoog": 0.0146,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel diensten maal regeling. Midden is onafhankelijkheid maal 1.1 (meer bij WGA-gedeeltelijk, minder bij IVA/WAO). Band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid met richting, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.2534,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Samenhangfactor 1.1 op het product van de aandelen."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0018,
+      "laag": 0.0,
+      "hoog": 0.0146,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel diensten maal regeling. Midden is onafhankelijkheid maal 1.4 (meer bij WGA-gedeeltelijk, minder bij IVA/WAO). Band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid met richting, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1233,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Samenhangfactor 1.4 op het product van de aandelen."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "wga",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0055,
+      "laag": 0.0,
+      "hoog": 0.0146,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel diensten maal regeling. Midden is onafhankelijkheid maal 1.2 (meer bij WGA-gedeeltelijk, minder bij IVA/WAO). Band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid met richting, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.3767,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Samenhangfactor 1.2 op het product van de aandelen."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "wia",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0077,
+      "laag": 0.0,
+      "hoog": 0.0146,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel diensten maal regeling. Midden is onafhankelijkheid maal 1.0 (meer bij WGA-gedeeltelijk, minder bij IVA/WAO). Band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid met richting, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5274,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Samenhangfactor 1.0 op het product van de aandelen."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "wajong",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0021,
+      "laag": 0.0,
+      "hoog": 0.0146,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel diensten maal regeling. Midden is onafhankelijkheid maal 0.5 (meer bij WGA-gedeeltelijk, minder bij IVA/WAO). Band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid met richting, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1438,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Samenhangfactor 0.5 op het product van de aandelen."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "wao",
+      "populatie": "ao-uitkeringsontvangers",
+      "aandeel": 0.0005,
+      "laag": 0.0,
+      "hoog": 0.0146,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel diensten maal regeling. Midden is onafhankelijkheid maal 0.2 (meer bij WGA-gedeeltelijk, minder bij IVA/WAO). Band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid met richting, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0342,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Samenhangfactor 0.2 op het product van de aandelen."
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "iva",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "wga-volledig",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "wga",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "wia",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "wajong",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "wao",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "wia-35min",
+      "regelingB": "tegemoetkoming-ao",
+      "populatie": "gemengd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie onder de 35-procentdrempel is afgewezen, heeft geen WIA-uitkering en geen tegemoetkoming AO.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-020",
+        "citaat": "De persoon die op 1 juli van een kalenderjaar recht heeft op een arbeidsongeschiktheidsuitkering op basis van de WAO, WIA, WAZ of Wajong",
+        "vindplaats": "Memorie van toelichting Wet afschaffen tegemoetkoming arbeidsongeschikten, par. 1.3 Huidige situatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-012",
+        "citaat": "omdat hun inkomensverlies ten opzichte van het oude inkomen minder dan 35% is",
+        "vindplaats": "UWV Monitor 2025, p. 4, definitie groep WIA 35-min"
+      }
+    },
+    {
+      "regelingA": "werkend-wga-gedeeltelijk",
+      "regelingB": "niet-werkend-wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Partitie van WGA-gedeeltelijk naar werk einde jaar.",
+      "bronOfAanname": {
+        "id": "BES-DO-ARB-015",
+        "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+        "vindplaats": "Monitor 2025 tabel 1.2; werkend en niet-werkend sluiten elkaar uit"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-015",
+        "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+        "vindplaats": "Monitor 2025 tabel 1.2"
+      }
+    },
+    {
+      "regelingA": "werkend-wga-gedeeltelijk",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.483,
+      "laag": 0.483,
+      "hoog": 0.483,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Werkenden zijn een deel van WGA-gedeeltelijk.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-015",
+        "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+        "vindplaats": "Monitor 2025 tabel 1.2"
+      }
+    },
+    {
+      "regelingA": "niet-werkend-wga-gedeeltelijk",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.517,
+      "laag": 0.517,
+      "hoog": 0.517,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Niet-werkenden zijn een deel van WGA-gedeeltelijk.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-015",
+        "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+        "vindplaats": "Monitor 2025 tabel 1.2"
+      }
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "werkend-wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.0222,
+      "laag": 0.0,
+      "hoog": 0.046,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Diensten kunnen werkenden en niet-werkenden raken. Geen kruistabel. Midden onafhankelijkheid, band Frechet.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.4826,
+        "laag": 0.0,
+        "hoog": 0.4826,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "niet-werkend-wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.0238,
+      "laag": 0.0,
+      "hoog": 0.17,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Rest van re-integratie onder niet-werkenden. Band tot de bovenkant van het re-integratiebereik.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5174,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden."
+    },
+    {
+      "regelingA": "re-integratie-wia",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.046,
+      "laag": 0.02,
+      "hoog": 0.17,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfde aandeel als het bereik van re-integratie binnen deze populatie.",
+      "bronOfAanname": "Deel van de populatie met een ingekochte WIA-dienst.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.4348,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "4,6 procent van WGA-gedeeltelijk heeft een ingekochte WIA-dienst (band 2-17)."
+    },
+    {
+      "regelingA": "fleksjob",
+      "regelingB": "werkend-wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Fleksjob bestaat in Nederland niet. Overlap 0 tot invoering.",
+      "bronOfAanname": "Niet ingevoerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-016",
+        "citaat": "Arbeidsongeschiktheidswetten                   859.023                         840.706                       2%",
+        "vindplaats": "Jaarverslag 2024; geen fleksjob in het AO-bestand"
+      }
+    },
+    {
+      "regelingA": "fleksjob",
+      "regelingB": "niet-werkend-wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Fleksjob bestaat in Nederland niet. Overlap 0 tot invoering.",
+      "bronOfAanname": "Niet ingevoerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-016",
+        "citaat": "Arbeidsongeschiktheidswetten                   859.023                         840.706                       2%",
+        "vindplaats": "Jaarverslag 2024; geen fleksjob in het AO-bestand"
+      }
+    },
+    {
+      "regelingA": "fleksjob",
+      "regelingB": "wga-gedeeltelijk",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Fleksjob bestaat in Nederland niet. Overlap 0 tot invoering.",
+      "bronOfAanname": "Niet ingevoerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-016",
+        "citaat": "Arbeidsongeschiktheidswetten                   859.023                         840.706                       2%",
+        "vindplaats": "Jaarverslag 2024; geen fleksjob in het AO-bestand"
+      }
+    },
+    {
+      "regelingA": "fleksjob",
+      "regelingB": "re-integratie-wia",
+      "populatie": "wga-gedeeltelijk",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Fleksjob bestaat in Nederland niet. Overlap 0 tot invoering.",
+      "bronOfAanname": "Niet ingevoerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-ARB-016",
+        "citaat": "Arbeidsongeschiktheidswetten                   859.023                         840.706                       2%",
+        "vindplaats": "Jaarverslag 2024; geen fleksjob in het AO-bestand"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "zorgtoeslag",
+      "populatie": "sec-arbeidsongeschikten",
+      "aandeel": 0.2625,
+      "laag": 0.0,
+      "hoog": 0.45,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Toeslagen hangen positief samen. Midden tussen onafhankelijkheid en de bovengrens.",
+      "bronOfAanname": "Positieve samenhang, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.875,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "arm-sec",
+      "regelingB": "huurtoeslag",
+      "populatie": "sec-arbeidsongeschikten",
+      "aandeel": 0.0333,
+      "laag": 0.0,
+      "hoog": 0.0513,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Onder armen is huurtoeslag waarschijnlijk hoger dan onder alle SEC-AO. Geen kruistabel.",
+      "bronOfAanname": "Positieve samenhang, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.6491,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen product en bovengrens."
+    },
+    {
+      "regelingA": "arm-sec",
+      "regelingB": "zorgtoeslag",
+      "populatie": "sec-arbeidsongeschikten",
+      "aandeel": 0.0449,
+      "laag": 0.0,
+      "hoog": 0.0513,
+      "eenheid": "aandeel van de populatie dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Armen zitten onder de zorgtoeslaggrens; niet-gebruik blijft mogelijk.",
+      "bronOfAanname": "Positieve samenhang, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8752,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen product en bovengrens."
+    }
+  ],
+  "afstand": [
+    {
+      "groep": "arbeidsongeschiktheid-hoofdbon",
+      "mediaanProcentVanGrens": 11,
+      "p25": 5,
+      "p75": 23,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Mediane kloof van personen in armoede met arbeidsongeschiktheid als voornaamste inkomstenbron van het huishouden. Dit is 1013800, niet de SEC 2017350. Geen uitsplitsing naar IVA/WGA/Wajong.",
+      "bron": {
+        "id": "BES-DO-ARB-022",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":11",
+        "vindplaats": "86130NED, VoornaamsteInkomstenbron 1013800, DuurArmoede A028721, 2024JJ00, 50e percentiel"
+      }
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-DO-ARB-001",
+      "omschrijving": "Geen openbare kruistabel van SEC arbeidsongeschikte maal WIA-regime (IVA, WGA volledig, WGA deels), WAO of Wajong.",
+      "benodigdeData": "CBS-maatwerk of UWV-polis gekoppeld aan 86127NED."
+    },
+    {
+      "id": "KL-DO-ARB-002",
+      "omschrijving": "Geen openbare kruistabel armoede of huurtoeslag/zorgtoeslag binnen SEC arbeidsongeschikte of binnen IVA/WGA/Wajong.",
+      "benodigdeData": "CBS 86127NED-kruising of MIMOSI."
+    },
+    {
+      "id": "KL-DO-ARB-003",
+      "omschrijving": "Geen openbaar aandeel WGA-gedeeltelijk in ingekochte re-integratie of in loonkostensubsidie/banenafspraak.",
+      "benodigdeData": "UWV-uitvraag re-integratie naar WGA-klasse en doelgroepregister."
+    },
+    {
+      "id": "KL-DO-ARB-004",
+      "omschrijving": "Samenloop van twee verschillende AO-wetten (bijvoorbeeld WAO plus Wajong) is in open tabellen niet gekwantificeerd.",
+      "benodigdeData": "UWV-microdata of CBS 85692NED-toelichting met dubbeltelling."
+    }
+  ]
+}

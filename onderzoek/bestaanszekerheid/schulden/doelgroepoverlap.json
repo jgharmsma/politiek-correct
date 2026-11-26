@@ -1,0 +1,2033 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "schulden",
+  "status": "concept",
+  "versie": 1,
+  "peildatum": "2026-11-27",
+  "methodiek": "H11.45 doelgroepoverlap, gedeelde invoer voor scoringsruns",
+  "populatie": {
+    "definitie": "Particuliere huishoudens met geregistreerde problematische schulden volgens het CBS-dashboard Schuldenproblematiek in beeld, peil 1 januari 2025. Dit is de groep die het meetellende subdoel problematische-schulden-register telt.",
+    "aantalHuishoudens": 724110,
+    "aandeelVanAlleHuishoudens": 0.086,
+    "noemerHuishoudens": 8430352,
+    "jaar": 2025,
+    "statusCijfer": "dashboard, weergegeven als 8,6 procent; absoluut aantal via Divosa-weergave van hetzelfde dashboard",
+    "grens": "CBS-definitie geregistreerde problematische schulden (Wsnp, BKR-regeling of -achterstand, zorgpremie, CJIB, toeslagen, overige belasting, DUO, bijstand/UWV/SVB/CAK bij lange openstaande vordering)",
+    "bronAandeel": {
+      "id": "BES-DO-SCH-001",
+      "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
+      "vindplaats": "CBS SDG 1 Geen armoede, alinea over geregistreerde problematische schulden"
+    },
+    "bronAantal": {
+      "id": "BES-DO-SCH-003",
+      "citaat": "Op 1 januari 2025 stond de teller op 8,6% (724.110 huishoudens), vergeleken met 8,9% een jaar eerder.",
+      "vindplaats": "Divosa, CBS-Dashboard geeft gemeenten meer inzicht in de schulden van inwoners, alinea over 1 januari 2025"
+    },
+    "bronNoemer": {
+      "id": "BES-DO-SCH-002",
+      "citaat": "\"TotaalParticuliereHuishoudens_1\":8430352",
+      "vindplaats": "71486ned, 2025JJ00, RegioS NL01, LeeftijdReferentiepersoon 10000, TotaalParticuliereHuishoudens_1"
+    },
+    "andereSubdoel": {
+      "id": "betalingsachterstand-lage-inkomens",
+      "naam": "Eurostat-achterstand onder 60 procent van de mediaan",
+      "waarde": 11.2,
+      "eenheid": "% van de personen onder 60% mediaan",
+      "jaar": 2025,
+      "armoederisico": 13.4,
+      "achterstandTotaal": 3.5,
+      "toelichting": "Andere definitie (enquete, huur/hypotheek/energie/huurkoop) en andere groep (personen onder 60 procent van de mediaan) dan de registervoorraad. Geen openbare kruistabel. 8,6 maal 8430352 is 725010, 900 hoger dan 724110; gebruik 724110 als noemer van deze file.",
+      "bron": {
+        "id": "BES-DO-SCH-004",
+        "citaat": "\"0\":11.2",
+        "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+      },
+      "bronArmoederisico": {
+        "id": "BES-DO-SCH-006",
+        "citaat": "\"0\":13.4",
+        "vindplaats": "ilc_li02, MED_EI, B_60, unit=PC, sex=T, age=TOTAL, geo=NL, time=2025"
+      },
+      "bronAchterstandTotaal": {
+        "id": "BES-DO-SCH-005",
+        "citaat": "\"0\":3.5",
+        "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=TOTAL, geo=NL, time=2025"
+      }
+    },
+    "toelichting": "Maatregelen in dit subthema grijpen aan op de schuldenketen, niet op het sociaal minimum (H11.54). De gedeelde noemer is daarom de registervoorraad, niet alle huishoudens en niet de Eurostat-armen. 724.110 / 8.430.352 = 8,59 procent, afgerond 8,6 procent."
+  },
+  "gebruikVoorScoring": {
+    "regel": "H11.45: bij twee maatregelen op hetzelfde subdoel wordt het kleinste effect verminderd met de overlapfactor. Bij een vaste registergrens telt een huishouden dat uit de registratie stroomt maar een keer.",
+    "formuleOverlapfactor": "overlapfactor ≈ aandeel_beide / min(bereikA, bereikB)",
+    "tweeSubdoelen": {
+      "toelichting": "De twee meetellende uitkomsten (register en SILC-achterstand onder 60 procent van de mediaan) meten niet dezelfde mensen. Een pakket mag het effect op beide tellen, minus de overlap tussen de groepen. Er is geen kruistabel. CBS: 31 procent van de CBS-armen (andere, smallere grens) had in 2023 registerschulden. Onder 60 procent van de mediaan is ruimer; het aandeel met registerschuld ligt aannemelijk tussen het bevolkingscijfer 10 procent (2023, personen) en 31 procent.",
+      "aandeelRegisterOnderCbsArm": 0.305,
+      "aandeelRegisterOnderCbsArmBron": {
+        "id": "BES-DO-SCH-007",
+        "citaat": "Arm 29,5 31,4 30,5",
+        "vindplaats": "CBS nieuwsbericht 27 juli 2025, tabel Mensen in huishouden met geregistreerde problematische schulden, rij Arm, kolom 2023*"
+      },
+      "aannameAandeelRegisterOnderB60": {
+        "waarde": 0.18,
+        "laag": 0.12,
+        "hoog": 0.28,
+        "aanname": "Tussen 10 procent van alle personen (CBS 2023) en 31 procent van de CBS-armen; B_60 is ruimer dan CBS-armoede."
+      },
+      "aannameOverlapSilcB60EnRegister": {
+        "waarde": 0.5,
+        "laag": 0.3,
+        "hoog": 0.8,
+        "eenheid": "aandeel van de personen onder 60 procent mediaan mét SILC-achterstand dat ook in een huishouden met registerschuld zit",
+        "aanname": "Beide meten betalingsproblemen, maar SILC telt huur/energie/huurkoop en het register telt BKR/zorg/belasting/CJIB. Geen identiteit. Midden 50 procent, ruime band."
+      }
+    },
+    "iboNietGebruik": {
+      "bron": {
+        "id": "BES-DO-SCH-014",
+        "citaat": "(ongeveer 80.000 huishoudens per jaar).",
+        "vindplaats": "IBO Problematische schulden, 2024, samenvatting keten, bullet over niet-gebruik schuldhulpverlening"
+      }
+    },
+    "toelichting": "Gebruik dezelfde bereik- en overlapcijfers in alle scoringsruns. Tel Wsnp en minnelijke regeling niet op alsof het dezelfde huishoudens in hetzelfde jaar zijn. Vroegsignalering is grotendeels een andere instroom dan de langdurige registervoorraad. Een indicator met een vaste drempel telt een uitstromer een keer."
+  },
+  "regelingen": [
+    {
+      "id": "minnelijke-aanmelding",
+      "naam": "Aanmelding bij gemeentelijke of NVVK-schuldhulp",
+      "type": "schuldhulp-instroom"
+    },
+    {
+      "id": "minnelijke-schuldregeling",
+      "naam": "Minnelijke schuldregeling (saneringskrediet, schuldbemiddeling of betalingsregeling)",
+      "type": "schuldhulp-regeling"
+    },
+    {
+      "id": "wsnp",
+      "naam": "Wettelijke schuldsanering natuurlijke personen",
+      "type": "wettelijk-traject"
+    },
+    {
+      "id": "schuldhulp-in-beeld",
+      "naam": "Bewind, curatele, minnelijk BKR-traject of Wsnp (in beeld bij hulpverlening)",
+      "type": "schuldhulp-voorraad"
+    },
+    {
+      "id": "vroegsignalering",
+      "naam": "Signaal van achterstand op huur, zorgpremie, energie of drinkwater aan de gemeente",
+      "type": "preventie"
+    },
+    {
+      "id": "bkr-achterstand",
+      "naam": "Bij BKR geregistreerde betalingsachterstand",
+      "type": "registratie"
+    },
+    {
+      "id": "zorgpremie-wanbetaler",
+      "naam": "Wanbetaler zorgverzekeringswet (zes maanden of langer)",
+      "type": "registratie"
+    },
+    {
+      "id": "belasting-aanslag",
+      "naam": "Openstaande overige belastingaanslag (CBS-definitie problematisch)",
+      "type": "registratie"
+    },
+    {
+      "id": "belasting-toeslagen",
+      "naam": "Toeslagschuld bij de Belastingdienst of Dienst Toeslagen",
+      "type": "registratie"
+    },
+    {
+      "id": "cjib",
+      "naam": "Achterstand Wet Mulder-boete bij het CJIB",
+      "type": "registratie"
+    },
+    {
+      "id": "bijstand",
+      "naam": "Huishouden met bijstandsuitkering",
+      "type": "uitkering"
+    },
+    {
+      "id": "arm-cbs",
+      "naam": "Huishouden onder de CBS/SCP/Nibud-armoedegrens",
+      "type": "inkomen"
+    },
+    {
+      "id": "langdurig-3jaar",
+      "naam": "Drie peilmomenten op rij geregistreerde problematische schulden",
+      "type": "duur"
+    },
+    {
+      "id": "budgetbeheer",
+      "naam": "Budgetbeheerrekening bij een NVVK-lid",
+      "type": "begeleiding"
+    }
+  ],
+  "bereik": [
+    {
+      "regeling": "minnelijke-aanmelding",
+      "aandeel": 0.113,
+      "laag": 0.08,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "82.120 aanmeldingen bij NVVK-leden in 2024 op 724.110 huishoudens met geregistreerde problematische schulden op 1 januari 2025. Instroom in een jaar is geen voorraad. IBO 2023: ongeveer 80.000 meldingen op 726.210 huishoudens. Band vangt ontbrekende NVVK-leden, dubbele aanmeldingen en het jaarsverschil.",
+      "bron": {
+        "id": "BES-DO-SCH-016",
+        "citaat": "82.120",
+        "vindplaats": "NVVK jaarverslag 2024, tabel Aantal aanmeldingen, kolom 2024"
+      },
+      "aanname": "Jaarlijkse aanmeldingen als benadering van het aandeel van de voorraad dat in dat jaar om hulp vraagt."
+    },
+    {
+      "regeling": "minnelijke-schuldregeling",
+      "aandeel": 0.024,
+      "laag": 0.018,
+      "hoog": 0.05,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "17.179 minnelijke regelingen in 2024 (NVVK) op 724.110. Dat is instroom of afronding, geen voorraad. In 2018 zat 1 op de 10 schuldhuishoudens in een BKR-minnelijk traject of Wsnp. De bovenkant van de band (0,05) ligt onder dat oude gecombineerde aandeel minus de huidige Wsnp-voorraad.",
+      "bron": {
+        "id": "BES-DO-SCH-017",
+        "citaat": "totaal 17.179",
+        "vindplaats": "NVVK jaarverslag 2024, tabel Schulden oplossen, rij totaal, kolom 2024"
+      },
+      "aanname": "Jaarvolume minnelijke regelingen gedeeld door de voorraad problematische schulden."
+    },
+    {
+      "regeling": "wsnp",
+      "aandeel": 0.012,
+      "laag": 0.012,
+      "hoog": 0.013,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "8.381 lopende Wsnp-zaken in 2024 (Raad voor Rechtsbijstand, Monitor Wsnp) op 724.110 huishoudens. Een zaak die in het jaar start of eindigt telt mee. Instroom 2.355 is kleiner. Hoog 0,013 vangt twee personen in één huishouden.",
+      "bron": {
+        "id": "BES-DO-SCH-019",
+        "citaat": "In 2024 liepen er totaal 8.381 schuldsaneringszaken.",
+        "vindplaats": "Monitor Wsnp 2024, paragraaf 3.2 Lopende zaken, tabel 7"
+      }
+    },
+    {
+      "regeling": "schuldhulp-in-beeld",
+      "aandeel": 0.144,
+      "laag": 0.1,
+      "hoog": 0.18,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2018,
+      "soort": "aanname",
+      "toelichting": "Op 1 januari 2018 was 14,4 procent van de huishoudens met geregistreerde problematische schulden in beeld via bewind/curatele, BKR-minnelijk traject of Wsnp. 63.840 huishoudens (1 op 10) zaten in minnelijk of Wsnp. Geen update van die kruising voor 2025. Band omdat Wsnp-voorraad sindsdien sterk daalde.",
+      "bron": {
+        "id": "BES-DO-SCH-010",
+        "citaat": "Dit geldt voor 14,4 procent van de huishoudens met geregistreerde problematische schulden.",
+        "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 14, par. 3.4"
+      },
+      "aanname": "Het aandeel in beeld bij hulpverlening in 2018 blijft de middenwaarde voor 2025, met lagere onderkant omdat de Wsnp-voorraad kromp."
+    },
+    {
+      "regeling": "vroegsignalering",
+      "aandeel": 0.25,
+      "laag": 0.1,
+      "hoog": 0.4,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Ongeveer 1 miljoen signalen per jaar; circa 705.000 opgepakte meldingen in 2024. Unieke huishoudens ontbreken. 66 procent van de registerschuld is al drie jaar aanwezig en valt buiten beginnende achterstand. Midden: een kwart van de registerschuldhuishoudens krijgt in een jaar een vroegsignaal. Contact is gemiddeld 1 op 5 van wie benaderd wordt, niet van deze noemer.",
+      "bron": {
+        "id": "BES-DO-SCH-022",
+        "citaat": "het aantal meldingen in 2024 (ca. 705.000).",
+        "vindplaats": "Staatscourant 2026, 34611, noot 4 bij de bestuurlijke afspraken vroegsignalering"
+      },
+      "aanname": "Deel van de registervoorraad dat in een jaar ook een vroegsignaal van vaste lasten krijgt."
+    },
+    {
+      "regeling": "bkr-achterstand",
+      "aandeel": 0.5,
+      "laag": 0.4,
+      "hoog": 0.55,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2018,
+      "soort": "bron",
+      "toelichting": "Op 1 januari 2018 had de helft van de huishoudens met geregistreerde problematische schulden een BKR-betalingsachterstand. Onder armen met zulke schulden in 2023 was dat 39,9 procent. Onderkant 0,40 volgt die latere meting; bovenkant 0,55 volgt de 2018-helft plus afronding.",
+      "bron": {
+        "id": "BES-DO-SCH-011",
+        "citaat": "heeft de helft van de huishoudens met geregistreerde problematische schulden een bij BKR geregistreerde betalingsachterstand.",
+        "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 12, par. 3.3"
+      }
+    },
+    {
+      "regeling": "zorgpremie-wanbetaler",
+      "aandeel": 0.33,
+      "laag": 0.3,
+      "hoog": 0.4,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2018,
+      "soort": "bron",
+      "toelichting": "2018: ruim een derde wanbetaler zorgverzekering. Armen met schulden 2023: 39,9 procent. Midden 0,33, bovenkant 0,40.",
+      "bron": {
+        "id": "BES-DO-SCH-011",
+        "citaat": "Ruim een derde is geregistreerd als wanbetaler voor de zorgverzekering",
+        "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 12, par. 3.3"
+      }
+    },
+    {
+      "regeling": "belasting-aanslag",
+      "aandeel": 0.33,
+      "laag": 0.3,
+      "hoog": 0.53,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2018,
+      "soort": "aanname",
+      "toelichting": "2018: nog eens een derde openstaande overige aanslag. Armen met schulden 2023: 52,5 procent. Midden volgt 2018; bovenkant de meting onder armen in 2023.",
+      "bron": {
+        "id": "BES-DO-SCH-011",
+        "citaat": "en nog eens een derde heeft een lang openstaande schuld voor een overige aanslag bij de Belastingdienst.",
+        "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 12, par. 3.3"
+      },
+      "aanname": "Midden op de 2018-meting voor alle schuldhuishoudens; de 2023-waarde geldt alleen armen."
+    },
+    {
+      "regeling": "belasting-toeslagen",
+      "aandeel": 0.15,
+      "laag": 0.08,
+      "hoog": 0.22,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2023,
+      "soort": "aanname",
+      "toelichting": "Geen open totaalaandeel voor 2025. Onder armen met schulden in 2023 had 22,4 procent een toeslagschuld. In 2018 was toeslagen als enige grond 3 procent, plus combinaties. Midden 15 procent van alle registerschuldhuishoudens.",
+      "bron": {
+        "id": "BES-DO-SCH-009",
+        "citaat": "Belastingdienst - toeslagen 22,4 20,8",
+        "vindplaats": "CBS nieuwsbericht 27 juli 2025, tabel Problematische schulden per schuldregistratie 2023, rij Belastingdienst - toeslagen, kolom Arm"
+      },
+      "aanname": "Toeslagschuld onder alle registerschuldhuishoudens lager dan onder armen, hoger dan de 2018-enkele-grond."
+    },
+    {
+      "regeling": "cjib",
+      "aandeel": 0.15,
+      "laag": 0.08,
+      "hoog": 0.28,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2023,
+      "soort": "aanname",
+      "toelichting": "2018: CJIB als enige grond 4 procent, plus combinaties. Armen met schulden 2023: 28,4 procent. Midden 15 procent.",
+      "bron": {
+        "id": "BES-DO-SCH-009",
+        "citaat": "Wet Mulder-boetes (CJIB) 28,4 19,5",
+        "vindplaats": "CBS nieuwsbericht 27 juli 2025, tabel Problematische schulden per schuldregistratie 2023, rij Wet Mulder-boetes (CJIB), kolom Arm"
+      },
+      "aanname": "CJIB-aandeel onder alle registerschuldhuishoudens tussen de 2018-enkele-grond en de 2023-armenmeting."
+    },
+    {
+      "regeling": "bijstand",
+      "aandeel": 0.26,
+      "laag": 0.22,
+      "hoog": 0.35,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2018,
+      "soort": "bron",
+      "toelichting": "2018: ruim een kwart van de huishoudens met geregistreerde problematische schulden had minstens één bijstandsuitkering. 2023: 29 procent van de bijstandsontvangers had problematische schulden (omgekeerde noemer). Band vangt de omkering en het jaarsverschil.",
+      "bron": {
+        "id": "BES-DO-SCH-012",
+        "citaat": "Ruim een kwart van de huishoudens met geregistreerde problematische schulden hadden minimaal één persoon met een bijstandsuitkering",
+        "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 29, par. 6.2"
+      }
+    },
+    {
+      "regeling": "arm-cbs",
+      "aandeel": 0.09,
+      "laag": 0.07,
+      "hoog": 0.16,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2023,
+      "soort": "aanname",
+      "toelichting": "163 duizend arme personen met registerschulden in 2023, op 9,9 procent van de bevolking met zulke schulden. 163 / (0,099 maal de bevolking) is ongeveer 9 procent van de personen in schuldhuishoudens. SCP 2021: 1,4 procent van Nederland had armoede én schuld; dat is een hogere bovenkant als de armoededefinitie ruimer is. Dit is niet het aandeel van de Eurostat-groep onder 60 procent van de mediaan.",
+      "bron": {
+        "id": "BES-DO-SCH-007",
+        "citaat": "Van de 540 duizend mensen die in armoede leven, had 31 procent met geregistreerde problematische schulden te maken in 2023. Dat komt neer op 163 duizend mensen.",
+        "vindplaats": "CBS nieuwsbericht 27 juli 2025, lead"
+      },
+      "aanname": "Omrekening van arme personen met schulden naar aandeel van de registerschuldgroep."
+    },
+    {
+      "regeling": "langdurig-3jaar",
+      "aandeel": 0.66,
+      "laag": 0.61,
+      "hoog": 0.66,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Divosa vat het CBS-dashboard 1 januari 2025: het aandeel van de registerschuldhuishoudens dat al minstens drie jaar achtereen schulden heeft, steeg van 61 naar 66 procent.",
+      "bron": {
+        "id": "BES-DO-SCH-026",
+        "citaat": "van 61% naar 66%",
+        "vindplaats": "Divosa, CBS-Dashboard geeft gemeenten meer inzicht in de schulden van inwoners, alinea Zorgwekkende trend"
+      }
+    },
+    {
+      "regeling": "budgetbeheer",
+      "aandeel": 0.065,
+      "laag": 0.04,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "47.011 huishoudens met een budgetbeheerrekening bij NVVK-leden op de peildatum 2024, op 724.110. Niet alle gemeenten zijn NVVK-lid. Band voor ontbrekende leden en overlap met mensen zonder registerschuld.",
+      "bron": {
+        "id": "BES-DO-SCH-018",
+        "citaat": "47.011",
+        "vindplaats": "NVVK jaarverslag 2024, tabel Budgetbeheerrekeningen, kolom 2024"
+      },
+      "aanname": "NVVK-budgetbeheer gedeeld door de landelijke registervoorraad."
+    }
+  ],
+  "overlap": [
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "minnelijke-schuldregeling",
+      "aandeel": 0.024,
+      "laag": 0.018,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Een minnelijke regeling volgt op een hulpvraag. Aandeel beide is het bereik van de regeling. Overlapfactor 1 op de kleinste groep.",
+      "bronOfAanname": "Deelverzameling: geen minnelijke regeling zonder eerdere hulpvraag in dezelfde keten.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.75,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Een minnelijke regeling volgt op een hulpvraag. Aandeel beide is het bereik van de regeling. Overlapfactor 1 op de kleinste groep."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "wsnp",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.001). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.08,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "schuldhulp-in-beeld",
+      "aandeel": 0.016,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.016). Band is het Frechet-interval [0.0, 0.113].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.14,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "vroegsignalering",
+      "aandeel": 0.071,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.028) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "bkr-achterstand",
+      "aandeel": 0.085,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.057) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.75,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "zorgpremie-wanbetaler",
+      "aandeel": 0.075,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.037) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.66,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "belasting-aanslag",
+      "aandeel": 0.075,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.037) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.66,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.065,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.017) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "cjib",
+      "aandeel": 0.065,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.017) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "bijstand",
+      "aandeel": 0.071,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.029) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.05,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.01) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.56,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.094,
+      "laag": 0.0,
+      "hoog": 0.113,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.075) en de Frechet-bovengrens (0.113), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-aanmelding",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.007,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.007). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.11,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "wsnp",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Wsnp start als het minnelijke spoor niet tot een regeling leidt. Gelijktijdige voorraad is per ontwerp nagenoeg leeg. Opeenvolging in de tijd is geen dubbele telling in één peilmoment.",
+      "bronOfAanname": "Juridische volgorde minnelijk dan wettelijk; geen open kruistabel van gelijktijdige voorraad.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Wsnp start als het minnelijke spoor niet tot een regeling leidt. Gelijktijdige voorraad is per ontwerp nagenoeg leeg. Opeenvolging in de tijd is geen dubbele telling in één peilmoment."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "schuldhulp-in-beeld",
+      "aandeel": 0.024,
+      "laag": 0.018,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Een BKR-geregistreerde minnelijke regeling valt onder de CBS-definitie in beeld bij hulpverlening. Aandeel beide is het regelingsbereik.",
+      "bronOfAanname": "Deelverzameling volgens de CBS-definitie van 2018, toegepast op het NVVK-volume 2024.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.75,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Een BKR-geregistreerde minnelijke regeling valt onder de CBS-definitie in beeld bij hulpverlening. Aandeel beide is het regelingsbereik."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "vroegsignalering",
+      "aandeel": 0.006,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.006). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "bkr-achterstand",
+      "aandeel": 0.012,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.012). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "zorgpremie-wanbetaler",
+      "aandeel": 0.008,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.008). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.33,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "belasting-aanslag",
+      "aandeel": 0.008,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.008). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.33,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.004,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.004). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.17,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "cjib",
+      "aandeel": 0.004,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.004). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.17,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "bijstand",
+      "aandeel": 0.006,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.006). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.08,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.016,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.016). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "minnelijke-schuldregeling",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.024,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.0, 0.024].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.08,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "schuldhulp-in-beeld",
+      "aandeel": 0.012,
+      "laag": 0.012,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wsnp is een van de drie registraties waarmee CBS 2018 'in beeld bij hulpverlening' meet. Aandeel beide is het Wsnp-bereik.",
+      "bronOfAanname": {
+        "id": "BES-DO-SCH-010",
+        "citaat": "een bij BKR gemeld minnelijktraject doorloopt of in een WSNP-traject zit",
+        "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 14, par. 3.4"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-SCH-010",
+        "citaat": "een bij BKR gemeld minnelijktraject doorloopt of in een WSNP-traject zit",
+        "vindplaats": "CBS Schuldenproblematiek in beeld 2015-2018, p. 14, par. 3.4"
+      }
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "vroegsignalering",
+      "aandeel": 0.003,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.003). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "bkr-achterstand",
+      "aandeel": 0.006,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.006). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "zorgpremie-wanbetaler",
+      "aandeel": 0.004,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.004). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.33,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "belasting-aanslag",
+      "aandeel": 0.004,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.004). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.33,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.17,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "cjib",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.17,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "bijstand",
+      "aandeel": 0.003,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.003). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.001). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.08,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.008,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.008). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "wsnp",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.001). Band is het Frechet-interval [0.0, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.08,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "vroegsignalering",
+      "aandeel": 0.036,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.036). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "bkr-achterstand",
+      "aandeel": 0.072,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.072). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "zorgpremie-wanbetaler",
+      "aandeel": 0.048,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.048). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.33,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "belasting-aanslag",
+      "aandeel": 0.048,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.048). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.33,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.022,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.022). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "cjib",
+      "aandeel": 0.022,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.022). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "bijstand",
+      "aandeel": 0.037,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.037). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.26,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.013,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.013). Band is het Frechet-interval [0.0, 0.09].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.14,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.095,
+      "laag": 0.0,
+      "hoog": 0.144,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.095). Band is het Frechet-interval [0.0, 0.144].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.66,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "schuldhulp-in-beeld",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.009,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.009). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.14,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "bkr-achterstand",
+      "aandeel": 0.188,
+      "laag": 0.0,
+      "hoog": 0.25,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.125) en de Frechet-bovengrens (0.25), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.75,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "zorgpremie-wanbetaler",
+      "aandeel": 0.166,
+      "laag": 0.0,
+      "hoog": 0.25,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.083) en de Frechet-bovengrens (0.25), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.66,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "belasting-aanslag",
+      "aandeel": 0.166,
+      "laag": 0.0,
+      "hoog": 0.25,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.083) en de Frechet-bovengrens (0.25), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.66,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.094,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.038) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "cjib",
+      "aandeel": 0.094,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.038) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "bijstand",
+      "aandeel": 0.158,
+      "laag": 0.0,
+      "hoog": 0.25,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.065) en de Frechet-bovengrens (0.25), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.056,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.023) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.62,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.208,
+      "laag": 0.0,
+      "hoog": 0.25,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.165) en de Frechet-bovengrens (0.25), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "vroegsignalering",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.016,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.016). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "zorgpremie-wanbetaler",
+      "aandeel": 0.248,
+      "laag": 0.0,
+      "hoog": 0.33,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.165) en de Frechet-bovengrens (0.33), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.75,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "belasting-aanslag",
+      "aandeel": 0.248,
+      "laag": 0.0,
+      "hoog": 0.33,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.165) en de Frechet-bovengrens (0.33), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.75,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.113,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.075) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.75,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "cjib",
+      "aandeel": 0.113,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.075) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.75,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "bijstand",
+      "aandeel": 0.195,
+      "laag": 0.0,
+      "hoog": 0.26,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.13) en de Frechet-bovengrens (0.26), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.75,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.068,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.045) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.76,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.415,
+      "laag": 0.16,
+      "hoog": 0.5,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.33) en de Frechet-bovengrens (0.5), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.32,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bkr-achterstand",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.033,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.033). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.51,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "zorgpremie-wanbetaler",
+      "regelingB": "belasting-aanslag",
+      "aandeel": 0.219,
+      "laag": 0.0,
+      "hoog": 0.33,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.109) en de Frechet-bovengrens (0.33), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.66,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "zorgpremie-wanbetaler",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.1,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.05) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "zorgpremie-wanbetaler",
+      "regelingB": "cjib",
+      "aandeel": 0.1,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.05) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "zorgpremie-wanbetaler",
+      "regelingB": "bijstand",
+      "aandeel": 0.173,
+      "laag": 0.0,
+      "hoog": 0.26,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.086) en de Frechet-bovengrens (0.26), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "zorgpremie-wanbetaler",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.06,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.03) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "zorgpremie-wanbetaler",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.274,
+      "laag": 0.0,
+      "hoog": 0.33,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.218) en de Frechet-bovengrens (0.33), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "zorgpremie-wanbetaler",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.021,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.021). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.32,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-aanslag",
+      "regelingB": "belasting-toeslagen",
+      "aandeel": 0.1,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.05) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-aanslag",
+      "regelingB": "cjib",
+      "aandeel": 0.1,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.05) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-aanslag",
+      "regelingB": "bijstand",
+      "aandeel": 0.173,
+      "laag": 0.0,
+      "hoog": 0.26,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.086) en de Frechet-bovengrens (0.26), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-aanslag",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.06,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.03) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.67,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-aanslag",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.274,
+      "laag": 0.0,
+      "hoog": 0.33,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.218) en de Frechet-bovengrens (0.33), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-aanslag",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.021,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.021). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.32,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-toeslagen",
+      "regelingB": "cjib",
+      "aandeel": 0.086,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.023) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.57,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-toeslagen",
+      "regelingB": "bijstand",
+      "aandeel": 0.095,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.039) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-toeslagen",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.052,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.014) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-toeslagen",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.125,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.099) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "belasting-toeslagen",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.01,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.01). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "cjib",
+      "regelingB": "bijstand",
+      "aandeel": 0.095,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.039) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "cjib",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.052,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.014) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "cjib",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.125,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.099) en de Frechet-bovengrens (0.15), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "cjib",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.01,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.01). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "arm-cbs",
+      "aandeel": 0.057,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.023) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.216,
+      "laag": 0.0,
+      "hoog": 0.26,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.172) en de Frechet-bovengrens (0.26), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.017,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.017). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.26,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "arm-cbs",
+      "regelingB": "langdurig-3jaar",
+      "aandeel": 0.075,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid (0.059) en de Frechet-bovengrens (0.09), omdat inkomens- en registratiekenmerken positief samenhangen. Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.83,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "arm-cbs",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.006,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.006). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.09,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    },
+    {
+      "regelingA": "langdurig-3jaar",
+      "regelingB": "budgetbeheer",
+      "aandeel": 0.043,
+      "laag": 0.0,
+      "hoog": 0.065,
+      "eenheid": "aandeel van huishoudens met geregistreerde problematische schulden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.043). Band is het Frechet-interval [0.0, 0.065].",
+      "bronOfAanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.66,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid of midden naar de bovengrens als midden, Frechet als band."
+    }
+  ]
+}

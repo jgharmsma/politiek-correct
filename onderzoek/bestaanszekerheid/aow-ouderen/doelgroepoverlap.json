@@ -1,0 +1,2261 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "aow-ouderen",
+  "status": "concept",
+  "versie": 1,
+  "peildatum": "2026-11-27",
+  "methodiek": "H11.45 doelgroepoverlap, gedeelde invoer voor scoringsruns",
+  "meetellendeSubdoelen": [
+    "armoederisico-65plus",
+    "niet-gebruik-aio"
+  ],
+  "populatie": {
+    "id": "cbs-arm-65plus",
+    "subdoel": "armoederisico-65plus",
+    "definitie": "Personen van 65 jaar of ouder in particuliere huishoudens met waargenomen inkomen die volgens de CBS/SCP/Nibud-methode in een arm huishouden zitten. Som van de klassen 65 tot 75, 75 tot 85 en 85 jaar of ouder.",
+    "aantalPersonen": 53800,
+    "aantalPersonenX1000": 53.8,
+    "jaar": 2024,
+    "statusCijfer": "definitief",
+    "grens": "CBS/SCP/Nibud-armoedegrens",
+    "andereGrens": {
+      "naam": "Eurostat at-risk-of-poverty 60 procent van de mediane equivalente inkomens, 65 jaar of ouder",
+      "waarde": 15.2,
+      "aantalPersonenX1000": 549,
+      "eenheid": "% van de personen van 65 jaar of ouder",
+      "jaar": 2025,
+      "bron": {
+        "id": "BES-DO-AOW-029",
+        "citaat": "\"0\":15.2",
+        "vindplaats": "Eurostat ilc_li02, MED_EI, B_60, unit=PC, sex=T, age=Y_GE65, geo=NL, time=2025"
+      },
+      "bronAantal": {
+        "id": "BES-DO-AOW-030",
+        "citaat": "\"0\":549",
+        "vindplaats": "Eurostat ilc_pnp1, unit=THS_PER, age=Y_GE65, geo=NL, time=2025, B_60"
+      }
+    },
+    "toelichting": "Het kader meet armoederisico-65plus met Eurostat 15,2 procent (549 duizend personen in 2025). Openbare toeslagenkruisingen bestaan alleen voor de CBS-grens. Deze file gebruikt daarom 53,8 duizend CBS-arme 65-plussers in 2024 als operationele noemer. Het verschil is ongeveer een factor tien (kader, definitie-asymmetrie). Geen openbare kruistabel Eurostat 65-plus maal huurtoeslag, AIO of ouderenkorting.",
+    "bron": {
+      "id": "BES-DO-AOW-001",
+      "citaat": "\"PersonenArm_2\":31.8",
+      "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 53925 (65 tot 75), kenmerk T009002, PersonenArm_2. Som met 16,7 (75-85) en 5,3 (85+) = 53,8"
+    }
+  },
+  "populatieAio": {
+    "id": "aio-rechthebbenden",
+    "subdoel": "niet-gebruik-aio",
+    "definitie": "Huishoudens in Nederland met minstens een persoon vanaf de AOW-leeftijd die in januari 2023 (potentieel) recht hadden op AIO, CBS/SVB-methode.",
+    "aantalHuishoudens": 73500,
+    "jaar": 2023,
+    "nietGebruikAandeel": 0.287,
+    "nietGebruikKader": {
+      "waarde": 29.8,
+      "jaar": 2018,
+      "bron": {
+        "id": "BES-DO-AOW-032",
+        "citaat": "een geschat niet-gebruik van 29,8% van de (potentieel) rechthebbenden. Bij het niet-gebruik gaat het om",
+        "vindplaats": "SZW-notitie bijstand/AIO, geschat bereik van de AIO, peildatum 1 januari 2018"
+      }
+    },
+    "andereMethode": {
+      "naam": "Algemene Rekenkamer 2017",
+      "waardeLaag": 48,
+      "waardeHoog": 56,
+      "bron": {
+        "id": "BES-DO-AOW-034",
+        "citaat": "Het onderzoek wijst uit dat 48 % tot 56 % van deze ouderen de aanvulling AIO niet krijgen, terwijl zij er wel recht op hebben.",
+        "vindplaats": "Algemene Rekenkamer, Ouderdomsregelingen ontleed, kop Circa helft AOW'ers met recht op aanvulling krijgen die niet"
+      }
+    },
+    "toelichting": "Dashboard 2023 is een andere methode dan 2017-2018. Niet optellen. Het kader gebruikt 29,8 procent (2018) als huidige waarde en 56 als ankerbovenkant.",
+    "bron": {
+      "id": "BES-DO-AOW-031",
+      "citaat": "Totaal 2 319 800 73 500 21 100 52 400",
+      "vindplaats": "CBS-dashboard AIO 2023, Tabel 1, rij Totaal"
+    }
+  },
+  "gebruikVoorScoring": {
+    "regel": "H11.45: bij twee maatregelen op hetzelfde subdoel wordt het kleinste effect verminderd met de overlapfactor. Bij een vaste armoedegrens telt een huishouden dat de grens passeert maar één keer.",
+    "formuleOverlapfactor": "overlapfactor ≈ aandeel_beide / min(bereikA, bereikB)",
+    "cpbWaarschuwing": {
+      "bron": {
+        "id": "BES-DO-AOW-037",
+        "citaat": "Er ontstaan interacties als maatregelen worden gecombineerd, waardoor de hier gerapporteerde effecten op armoede per maatregel niet kunnen worden opgeteld.",
+        "vindplaats": "CPB, Doorrekening beleidsopties voor terugdringen armoede, juni 2023, pagina 3 en pagina 16"
+      }
+    },
+    "toelichting": "Gebruik dezelfde bereik- en overlapcijfers in alle scoringsruns. Huur en eigen woning, huurtoeslag en huur zonder huurtoeslag, AIO-ontvangst en AIO-niet-gebruik, en de huishoudenstypen alleenstaand/paar/onder-AOW zijn partities: tel hun effecten niet op alsof het verschillende mensen zijn. AOW-hoogte, AIO, huurtoeslag, zorgtoeslag en ouderenkorting overlappen wel. Eurostat-65-plus heeft geen open toeslagenkruising; gebruik de CBS-noemer als bovengrens van overlap in doelgroep, niet als identieke groep."
+  },
+  "regelingen": [
+    {
+      "id": "pensioen-hoofdbon",
+      "naam": "Pensioen of AOW als voornaamste inkomstenbron van het huishouden",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "huurtoeslag",
+      "naam": "Huurtoeslag (huishouden in huurwoning met huurtoeslag)",
+      "type": "toeslag"
+    },
+    {
+      "id": "huur-zonder-huurtoeslag",
+      "naam": "Huurwoning zonder huurtoeslag",
+      "type": "woonsituatie"
+    },
+    {
+      "id": "eigen-woning",
+      "naam": "Eigen woning",
+      "type": "woonsituatie"
+    },
+    {
+      "id": "huur",
+      "naam": "Huurwoning (met of zonder huurtoeslag)",
+      "type": "woonsituatie"
+    },
+    {
+      "id": "alleenstaand-aow",
+      "naam": "Alleenstaande vanaf de AOW-leeftijd",
+      "type": "huishoudenstype"
+    },
+    {
+      "id": "paar-aow",
+      "naam": "Paar zonder kind vanaf de AOW-leeftijd",
+      "type": "huishoudenstype"
+    },
+    {
+      "id": "alleenstaand-onder-aow",
+      "naam": "Alleenstaande onder de AOW-leeftijd (binnen 65-plus, vooral 65-66 jaar)",
+      "type": "huishoudenstype"
+    },
+    {
+      "id": "bijstand-hoofdbon",
+      "naam": "Bijstand als voornaamste inkomstenbron",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "aio",
+      "naam": "Aanvullende inkomensvoorziening ouderen, ontvangers",
+      "type": "uitkering-ontvangst"
+    },
+    {
+      "id": "aio-niet-gebruik",
+      "naam": "Rechthebbenden die de AIO niet ontvangen",
+      "type": "niet-gebruik"
+    },
+    {
+      "id": "aow-onvolledig",
+      "naam": "Onvolledige AOW-opbouw",
+      "type": "opbouw"
+    },
+    {
+      "id": "zorgtoeslag",
+      "naam": "Zorgtoeslag",
+      "type": "toeslag"
+    },
+    {
+      "id": "ouderenkortring",
+      "naam": "Ouderenkorting in de inkomstenbelasting",
+      "type": "belastingkorting"
+    }
+  ],
+  "bereik": [
+    {
+      "regeling": "pensioen-hoofdbon",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.768,
+      "laag": 0.768,
+      "hoog": 0.768,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "41,3 duizend arme 65-plussers met pensioen als voornaamste bron, op 53,8 duizend. Som van 21,2 + 15,2 + 4,9.",
+      "bron": {
+        "id": "BES-DO-AOW-016",
+        "citaat": "\"PersonenArm_2\":21.2",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1013850; plus 15,2 (75-85) en 4,9 (85+)"
+      }
+    },
+    {
+      "regeling": "huurtoeslag",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.42,
+      "laag": 0.42,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "22,6 duizend op 53,8. Som 14,1 + 6,8 + 1,7.",
+      "bron": {
+        "id": "BES-DO-AOW-004",
+        "citaat": "\"PersonenArm_2\":14.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014900; plus 6,8 (75-85) en 1,7 (85+)"
+      }
+    },
+    {
+      "regeling": "huur-zonder-huurtoeslag",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.385,
+      "laag": 0.385,
+      "hoog": 0.385,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "20,7 duizend op 53,8. Som 11,8 + 6,3 + 2,6.",
+      "bron": {
+        "id": "BES-DO-AOW-007",
+        "citaat": "\"PersonenArm_2\":11.8",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014950; plus 6,3 (75-85) en 2,6 (85+)"
+      }
+    },
+    {
+      "regeling": "eigen-woning",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.19,
+      "laag": 0.19,
+      "hoog": 0.19,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "10,2 duizend op 53,8. Som 5,8 + 3,5 + 0,9.",
+      "bron": {
+        "id": "BES-DO-AOW-010",
+        "citaat": "\"PersonenArm_2\":5.8",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014800; plus 3,5 (75-85) en 0,9 (85+)"
+      }
+    },
+    {
+      "regeling": "huur",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.807,
+      "laag": 0.807,
+      "hoog": 0.807,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "43,4 duizend op 53,8. Som 25,9 + 13,1 + 4,4. Huur plus eigen woning telt tot 53,6 door afronding.",
+      "bron": {
+        "id": "BES-DO-AOW-013",
+        "citaat": "\"PersonenArm_2\":25.9",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014850; plus 13,1 (75-85) en 4,4 (85+)"
+      }
+    },
+    {
+      "regeling": "alleenstaand-aow",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.422,
+      "laag": 0.422,
+      "hoog": 0.422,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "22,7 duizend op 53,8. Som 10,4 + 8,7 + 3,6.",
+      "bron": {
+        "id": "BES-DO-AOW-019",
+        "citaat": "\"PersonenArm_2\":10.4",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk A043012; plus 8,7 (75-85) en 3,6 (85+)"
+      }
+    },
+    {
+      "regeling": "paar-aow",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.31,
+      "laag": 0.31,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "16,7 duizend op 53,8. Som 9,1 + 6,4 + 1,2.",
+      "bron": {
+        "id": "BES-DO-AOW-022",
+        "citaat": "\"PersonenArm_2\":9.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1017800; plus 6,4 (75-85) en 1,2 (85+)"
+      }
+    },
+    {
+      "regeling": "alleenstaand-onder-aow",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.106,
+      "laag": 0.106,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "5,7 duizend, alleen in 65 tot 75 (AOW-leeftijd was 67 in 2024).",
+      "bron": {
+        "id": "BES-DO-AOW-025",
+        "citaat": "\"PersonenArm_2\":5.7",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk A043011"
+      }
+    },
+    {
+      "regeling": "bijstand-hoofdbon",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.061,
+      "laag": 0.061,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "3,3 duizend op 53,8. Som 2,9 + 0,3 + 0,1.",
+      "bron": {
+        "id": "BES-DO-AOW-026",
+        "citaat": "\"PersonenArm_2\":2.9",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1013950; plus 0,3 (75-85) en 0,1 (85+)"
+      }
+    },
+    {
+      "regeling": "aio",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.11,
+      "laag": 0.08,
+      "hoog": 0.22,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2023,
+      "soort": "aanname",
+      "toelichting": "5.900 AIO-ontvangerhuishoudens onder de CBS-armoedegrens in januari 2023, noemer 53,8 duizend arme 65-plussers in 2024. Aanname: een huishouden is een tot twee personen. Jaarverschil 2023-2024 in de band.",
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard AIO 2023, tabel Armoedegrens, kolom AIO-ontvanger 5 900"
+      },
+      "aanname": "5.900 AIO-ontvangerhuishoudens onder de CBS-armoedegrens in januari 2023, noemer 53,8 duizend arme 65-plussers in 2024. Aanname: een huishouden is een tot twee personen. Jaarverschil 2023-2024 in de band."
+    },
+    {
+      "regeling": "aio-niet-gebruik",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.154,
+      "laag": 0.1,
+      "hoog": 0.25,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2023,
+      "soort": "aanname",
+      "toelichting": "8.300 huishoudens met (potentieel) AIO-recht onder de armoedegrens in januari 2023, niet-ontvangers, op 53,8 duizend. Omrekening huishouden-persoon en jaarverschil in de band.",
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard AIO 2023, tabel Armoedegrens, kolom niet-ontvanger potentieel gerechtigd 8 300"
+      },
+      "aanname": "8.300 huishoudens met (potentieel) AIO-recht onder de armoedegrens in januari 2023, niet-ontvangers, op 53,8 duizend. Omrekening huishouden-persoon en jaarverschil in de band."
+    },
+    {
+      "regeling": "aow-onvolledig",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.7,
+      "laag": 0.55,
+      "hoog": 0.9,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen StatLine-kruising. CBS-longread: resterende armoede boven de AOW-leeftijd is meestal onvolledige AOW zonder veel aanvullend pensioen. Midden 0,70.",
+      "bron": {
+        "id": "BES-DO-AOW-038",
+        "citaat": "Is er toch armoede, dan gaat het meestal om mensen in huishoudens met een onvolledige AOW-opbouw en weinig of geen aanvullend pensioen.",
+        "vindplaats": "Leven in Armoede 2025, par. 2.3, alinea boven AOW-leeftijd"
+      },
+      "aanname": "Geen StatLine-kruising. CBS-longread: resterende armoede boven de AOW-leeftijd is meestal onvolledige AOW zonder veel aanvullend pensioen. Midden 0,70."
+    },
+    {
+      "regeling": "zorgtoeslag",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.85,
+      "laag": 0.7,
+      "hoog": 0.95,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. CBS-arme 65-plussers zitten onder de inkomens- en vermogensgrens van de zorgtoeslag; niet-gebruik onbekend.",
+      "bron": {
+        "id": "BES-DO-AOW-001",
+        "citaat": "\"PersonenArm_2\":31.8",
+        "vindplaats": "86127NED 65 tot 75 totaal; geen zorgtoeslagkruising. Aanname: CBS-armen zitten onder de inkomens- en vermogensgrens van de zorgtoeslag."
+      },
+      "aanname": "Geen kruistabel. CBS-arme 65-plussers zitten onder de inkomens- en vermogensgrens van de zorgtoeslag; niet-gebruik onbekend."
+    },
+    {
+      "regeling": "ouderenkortring",
+      "populatie": "cbs-arm-65plus",
+      "subdoel": "armoederisico-65plus",
+      "aandeel": 0.7,
+      "laag": 0.4,
+      "hoog": 0.9,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. De korting geldt voor AOW-gerechtigden met belastbaar inkomen; bij lage inkomens is verzilvering onvolledig. Midden 0,70.",
+      "bron": {
+        "id": "BES-DO-AOW-016",
+        "citaat": "\"PersonenArm_2\":21.2",
+        "vindplaats": "Geen openbare kruising ouderenkorting maal armoede 65-plus. Aanname: groot deel van AOW-huishoudens, lager bij niet-verzilveren."
+      },
+      "aanname": "Geen kruistabel. De korting geldt voor AOW-gerechtigden met belastbaar inkomen; bij lage inkomens is verzilvering onvolledig. Midden 0,70."
+    }
+  ],
+  "bereikAioRechthebbenden": [
+    {
+      "regeling": "aio",
+      "populatie": "aio-rechthebbenden",
+      "subdoel": "niet-gebruik-aio",
+      "aandeel": 0.713,
+      "laag": 0.713,
+      "hoog": 0.713,
+      "eenheid": "aandeel van (potentieel) AIO-rechthebbende huishoudens",
+      "peiljaar": 2023,
+      "soort": "bron",
+      "toelichting": "52.400 AIO-ontvangerhuishoudens op 73.500 (potentieel) gerechtigden in januari 2023. Gebruik 71,3 procent; niet-gebruik 28,7 procent. De kadermeting is 29,8 procent in 2018 (andere peildatum).",
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Totaal 2 319 800 73 500 21 100 52 400",
+        "vindplaats": "CBS-dashboard AIO 2023, Tabel 1, rij Totaal"
+      }
+    },
+    {
+      "regeling": "aio-niet-gebruik",
+      "populatie": "aio-rechthebbenden",
+      "subdoel": "niet-gebruik-aio",
+      "aandeel": 0.287,
+      "laag": 0.287,
+      "hoog": 0.287,
+      "eenheid": "aandeel van (potentieel) AIO-rechthebbende huishoudens",
+      "peiljaar": 2023,
+      "soort": "bron",
+      "toelichting": "21.100 niet-ontvangers met (potentieel) recht op 73.500. CBS/SVB 2018: 19.300 op 64.600 (29,8 procent).",
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Totaal 2 319 800 73 500 21 100 52 400",
+        "vindplaats": "CBS-dashboard AIO 2023, Tabel 1, rij Totaal, kolom niet-ontvanger potentieel gerechtigd"
+      }
+    },
+    {
+      "regeling": "aow-onvolledig",
+      "populatie": "aio-rechthebbenden",
+      "subdoel": "niet-gebruik-aio",
+      "aandeel": 0.95,
+      "laag": 0.85,
+      "hoog": 1.0,
+      "eenheid": "aandeel van (potentieel) AIO-rechthebbende huishoudens",
+      "peiljaar": 2023,
+      "soort": "aanname",
+      "toelichting": "Een volledige AOW voor een alleenstaande of paar ligt boven het sociaal minimum. Recht op AIO vereist onvolledige opbouw of een jongere partner met weinig inkomen. Geen openbare splitsing van die twee redenen in 2023.",
+      "bron": {
+        "id": "BES-DO-AOW-032",
+        "citaat": "ouderen met een jongere, nog niet-AOW-gerechtigde partner met weinig tot geen",
+        "vindplaats": "SZW-notitie bijstand/AIO, toelichting op AIO-recht"
+      },
+      "aanname": "Minstens 85 procent van de rechthebbenden heeft onvolledige AOW; de rest is vooral de jongere-partnergroep."
+    }
+  ],
+  "overlap": [
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.371,
+      "laag": 0.188,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal huurtoeslag onder arme 65-plussers. Midden 0.371. Band is het Frechet-interval [0.188, 0.420].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.883,
+        "laag": 0.448,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.341,
+      "laag": 0.153,
+      "hoog": 0.385,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal huur-zonder-huurtoeslag onder arme 65-plussers. Midden 0.341. Band is het Frechet-interval [0.153, 0.385].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.886,
+        "laag": 0.397,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "eigen-woning",
+      "aandeel": 0.168,
+      "laag": 0.0,
+      "hoog": 0.19,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal eigen-woning onder arme 65-plussers. Midden 0.168. Band is het Frechet-interval [0.000, 0.190].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.884,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "huur",
+      "aandeel": 0.694,
+      "laag": 0.575,
+      "hoog": 0.768,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal huur onder arme 65-plussers. Midden 0.694. Band is het Frechet-interval [0.575, 0.768].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.904,
+        "laag": 0.749,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "alleenstaand-aow",
+      "aandeel": 0.324,
+      "laag": 0.19,
+      "hoog": 0.422,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal alleenstaand-aow onder arme 65-plussers. Midden 0.324. Band is het Frechet-interval [0.190, 0.422].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.768,
+        "laag": 0.45,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "paar-aow",
+      "aandeel": 0.238,
+      "laag": 0.078,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal paar-aow onder arme 65-plussers. Midden 0.238. Band is het Frechet-interval [0.078, 0.310].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.768,
+        "laag": 0.252,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "alleenstaand-onder-aow",
+      "aandeel": 0.081,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal alleenstaand-onder-aow onder arme 65-plussers. Midden 0.081. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.764,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.047,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.047. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.77,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "aio",
+      "aandeel": 0.11,
+      "laag": 0.08,
+      "hoog": 0.22,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "AIO is een aanvulling op AOW/pensioen. Overlap is het AIO-bereik.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard AIO 2023, tabel Armoedegrens"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.727,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard AIO 2023, tabel Armoedegrens"
+      },
+      "aanname": "Arme AIO-huishoudens hebben pensioen of AOW als hoofdbon."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.136,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal aio-niet-gebruik onder arme 65-plussers. Midden 0.136. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.883,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.619,
+      "laag": 0.468,
+      "hoog": 0.7,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal aow-onvolledig onder arme 65-plussers. Midden 0.619. Band is het Frechet-interval [0.468, 0.700].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.884,
+        "laag": 0.669,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.711,
+      "laag": 0.618,
+      "hoog": 0.768,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal zorgtoeslag onder arme 65-plussers. Midden 0.711. Band is het Frechet-interval [0.618, 0.768].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.926,
+        "laag": 0.805,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "pensioen-hoofdbon",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.619,
+      "laag": 0.468,
+      "hoog": 0.7,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor pensioen-hoofdbon maal ouderenkortring onder arme 65-plussers. Midden 0.619. Band is het Frechet-interval [0.468, 0.700].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.884,
+        "laag": 0.669,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Partitie binnen huurders: met of zonder huurtoeslag.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-004",
+        "citaat": "\"PersonenArm_2\":14.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014900 huurwoning met huurtoeslag"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-004",
+        "citaat": "\"PersonenArm_2\":14.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014900 huurwoning met huurtoeslag"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "eigen-woning",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Huurtoeslag vereist een huurwoning.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-004",
+        "citaat": "\"PersonenArm_2\":14.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014900"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-004",
+        "citaat": "\"PersonenArm_2\":14.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014900"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "huur",
+      "aandeel": 0.42,
+      "laag": 0.42,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Huurtoeslag is een deelverzameling van huurders. Overlap is het bereik van huurtoeslag.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-004",
+        "citaat": "\"PersonenArm_2\":14.1",
+        "vindplaats": "86127NED som 65-plus huurtoeslag 22,6 op 53,8 arme 65-plussers"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-004",
+        "citaat": "\"PersonenArm_2\":14.1",
+        "vindplaats": "86127NED som 65-plus huurtoeslag 22,6 op 53,8 arme 65-plussers"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "alleenstaand-aow",
+      "aandeel": 0.298,
+      "laag": 0.0,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal alleenstaand-aow onder arme 65-plussers. Midden 0.298. Band is het Frechet-interval [0.000, 0.420].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.71,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "paar-aow",
+      "aandeel": 0.22,
+      "laag": 0.0,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal paar-aow onder arme 65-plussers. Midden 0.220. Band is het Frechet-interval [0.000, 0.310].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.71,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "alleenstaand-onder-aow",
+      "aandeel": 0.075,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal alleenstaand-onder-aow onder arme 65-plussers. Midden 0.075. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.708,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.043,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.043. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.705,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "aio",
+      "aandeel": 0.078,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal aio onder arme 65-plussers. Midden 0.078. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.709,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.11,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal aio-niet-gebruik onder arme 65-plussers. Midden 0.110. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.357,
+      "laag": 0.12,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal aow-onvolledig onder arme 65-plussers. Midden 0.357. Band is het Frechet-interval [0.120, 0.420].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.85,
+        "laag": 0.286,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.388,
+      "laag": 0.27,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal zorgtoeslag onder arme 65-plussers. Midden 0.388. Band is het Frechet-interval [0.270, 0.420].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.924,
+        "laag": 0.643,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.357,
+      "laag": 0.12,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huurtoeslag maal ouderenkortring onder arme 65-plussers. Midden 0.357. Band is het Frechet-interval [0.120, 0.420].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.85,
+        "laag": 0.286,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "eigen-woning",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Huur zonder huurtoeslag sluit eigen woning uit.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-007",
+        "citaat": "\"PersonenArm_2\":11.8",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014950"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-007",
+        "citaat": "\"PersonenArm_2\":11.8",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014950"
+      }
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "huur",
+      "aandeel": 0.385,
+      "laag": 0.385,
+      "hoog": 0.385,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Huur zonder huurtoeslag is een deelverzameling van huurders.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-007",
+        "citaat": "\"PersonenArm_2\":11.8",
+        "vindplaats": "86127NED 65 tot 75, kenmerk 1014950"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-007",
+        "citaat": "\"PersonenArm_2\":11.8",
+        "vindplaats": "86127NED 65 tot 75, kenmerk 1014950"
+      }
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "alleenstaand-aow",
+      "aandeel": 0.274,
+      "laag": 0.0,
+      "hoog": 0.385,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal alleenstaand-aow onder arme 65-plussers. Midden 0.274. Band is het Frechet-interval [0.000, 0.385].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.712,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "paar-aow",
+      "aandeel": 0.214,
+      "laag": 0.0,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal paar-aow onder arme 65-plussers. Midden 0.214. Band is het Frechet-interval [0.000, 0.310].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.69,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "alleenstaand-onder-aow",
+      "aandeel": 0.073,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal alleenstaand-onder-aow onder arme 65-plussers. Midden 0.073. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.689,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.042,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.042. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.689,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "aio",
+      "aandeel": 0.076,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal aio onder arme 65-plussers. Midden 0.076. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.691,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.106,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal aio-niet-gebruik onder arme 65-plussers. Midden 0.106. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.688,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.327,
+      "laag": 0.085,
+      "hoog": 0.385,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal aow-onvolledig onder arme 65-plussers. Midden 0.327. Band is het Frechet-interval [0.085, 0.385].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.849,
+        "laag": 0.221,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.356,
+      "laag": 0.235,
+      "hoog": 0.385,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal zorgtoeslag onder arme 65-plussers. Midden 0.356. Band is het Frechet-interval [0.235, 0.385].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.925,
+        "laag": 0.61,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur-zonder-huurtoeslag",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.327,
+      "laag": 0.085,
+      "hoog": 0.385,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur-zonder-huurtoeslag maal ouderenkortring onder arme 65-plussers. Midden 0.327. Band is het Frechet-interval [0.085, 0.385].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.849,
+        "laag": 0.221,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "huur",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Partitie woningbezit: huur tegenover eigen woning.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-013",
+        "citaat": "\"PersonenArm_2\":25.9",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014850 huurwoning"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-013",
+        "citaat": "\"PersonenArm_2\":25.9",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1014850 huurwoning"
+      }
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "alleenstaand-aow",
+      "aandeel": 0.135,
+      "laag": 0.0,
+      "hoog": 0.19,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal alleenstaand-aow onder arme 65-plussers. Midden 0.135. Band is het Frechet-interval [0.000, 0.190].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.711,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "paar-aow",
+      "aandeel": 0.124,
+      "laag": 0.0,
+      "hoog": 0.19,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal paar-aow onder arme 65-plussers. Midden 0.124. Band is het Frechet-interval [0.000, 0.190].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.653,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "alleenstaand-onder-aow",
+      "aandeel": 0.063,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal alleenstaand-onder-aow onder arme 65-plussers. Midden 0.063. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.594,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.036,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.036. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.59,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "aio",
+      "aandeel": 0.066,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal aio onder arme 65-plussers. Midden 0.066. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.6,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.091,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal aio-niet-gebruik onder arme 65-plussers. Midden 0.091. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.591,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.162,
+      "laag": 0.0,
+      "hoog": 0.19,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal aow-onvolledig onder arme 65-plussers. Midden 0.162. Band is het Frechet-interval [0.000, 0.190].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.853,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.176,
+      "laag": 0.04,
+      "hoog": 0.19,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal zorgtoeslag onder arme 65-plussers. Midden 0.176. Band is het Frechet-interval [0.040, 0.190].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.926,
+        "laag": 0.211,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "eigen-woning",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.162,
+      "laag": 0.0,
+      "hoog": 0.19,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor eigen-woning maal ouderenkortring onder arme 65-plussers. Midden 0.162. Band is het Frechet-interval [0.000, 0.190].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.853,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "alleenstaand-aow",
+      "aandeel": 0.382,
+      "laag": 0.229,
+      "hoog": 0.422,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal alleenstaand-aow onder arme 65-plussers. Midden 0.382. Band is het Frechet-interval [0.229, 0.422].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.905,
+        "laag": 0.543,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "paar-aow",
+      "aandeel": 0.28,
+      "laag": 0.117,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal paar-aow onder arme 65-plussers. Midden 0.280. Band is het Frechet-interval [0.117, 0.310].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.903,
+        "laag": 0.377,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "alleenstaand-onder-aow",
+      "aandeel": 0.096,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal alleenstaand-onder-aow onder arme 65-plussers. Midden 0.096. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.906,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.055,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.055. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.902,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "aio",
+      "aandeel": 0.1,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal aio onder arme 65-plussers. Midden 0.100. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.909,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.139,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal aio-niet-gebruik onder arme 65-plussers. Midden 0.139. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.903,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.632,
+      "laag": 0.507,
+      "hoog": 0.7,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal aow-onvolledig onder arme 65-plussers. Midden 0.632. Band is het Frechet-interval [0.507, 0.700].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.903,
+        "laag": 0.724,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.747,
+      "laag": 0.657,
+      "hoog": 0.807,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal zorgtoeslag onder arme 65-plussers. Midden 0.747. Band is het Frechet-interval [0.657, 0.807].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.926,
+        "laag": 0.814,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "huur",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.632,
+      "laag": 0.507,
+      "hoog": 0.7,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor huur maal ouderenkortring onder arme 65-plussers. Midden 0.632. Band is het Frechet-interval [0.507, 0.700].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.903,
+        "laag": 0.724,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "paar-aow",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Huishoudenstypen sluiten elkaar uit.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-019",
+        "citaat": "\"PersonenArm_2\":10.4",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk A043012"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-019",
+        "citaat": "\"PersonenArm_2\":10.4",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk A043012"
+      }
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "alleenstaand-onder-aow",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Onder en vanaf de AOW-leeftijd sluiten elkaar uit.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-025",
+        "citaat": "\"PersonenArm_2\":5.7",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk A043011"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-025",
+        "citaat": "\"PersonenArm_2\":5.7",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk A043011"
+      }
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.026,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-aow maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.026. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.426,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "aio",
+      "aandeel": 0.078,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-aow maal aio onder arme 65-plussers. Midden 0.078. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.709,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.11,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-aow maal aio-niet-gebruik onder arme 65-plussers. Midden 0.110. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.358,
+      "laag": 0.122,
+      "hoog": 0.422,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-aow maal aow-onvolledig onder arme 65-plussers. Midden 0.358. Band is het Frechet-interval [0.122, 0.422].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.848,
+        "laag": 0.289,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.39,
+      "laag": 0.272,
+      "hoog": 0.422,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-aow maal zorgtoeslag onder arme 65-plussers. Midden 0.390. Band is het Frechet-interval [0.272, 0.422].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.924,
+        "laag": 0.645,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-aow",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.358,
+      "laag": 0.122,
+      "hoog": 0.422,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-aow maal ouderenkortring onder arme 65-plussers. Midden 0.358. Band is het Frechet-interval [0.122, 0.422].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.848,
+        "laag": 0.289,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "paar-aow",
+      "regelingB": "alleenstaand-onder-aow",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Paar vanaf AOW-leeftijd sluit alleenstaande onder AOW-leeftijd uit.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-022",
+        "citaat": "\"PersonenArm_2\":9.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1017800"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-022",
+        "citaat": "\"PersonenArm_2\":9.1",
+        "vindplaats": "86127NED, 2024JJ00, 65 tot 75, kenmerk 1017800"
+      }
+    },
+    {
+      "regelingA": "paar-aow",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.019,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor paar-aow maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.019. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.311,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "paar-aow",
+      "regelingB": "aio",
+      "aandeel": 0.072,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor paar-aow maal aio onder arme 65-plussers. Midden 0.072. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.655,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "paar-aow",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.101,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor paar-aow maal aio-niet-gebruik onder arme 65-plussers. Midden 0.101. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.656,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "paar-aow",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.264,
+      "laag": 0.01,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor paar-aow maal aow-onvolledig onder arme 65-plussers. Midden 0.264. Band is het Frechet-interval [0.010, 0.310].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.852,
+        "laag": 0.032,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "paar-aow",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.287,
+      "laag": 0.16,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor paar-aow maal zorgtoeslag onder arme 65-plussers. Midden 0.287. Band is het Frechet-interval [0.160, 0.310].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.926,
+        "laag": 0.516,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "paar-aow",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.264,
+      "laag": 0.01,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor paar-aow maal ouderenkortring onder arme 65-plussers. Midden 0.264. Band is het Frechet-interval [0.010, 0.310].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.852,
+        "laag": 0.032,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-onder-aow",
+      "regelingB": "bijstand-hoofdbon",
+      "aandeel": 0.006,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-onder-aow maal bijstand-hoofdbon onder arme 65-plussers. Midden 0.006. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.098,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "alleenstaand-onder-aow",
+      "regelingB": "aio",
+      "aandeel": 0.059,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-onder-aow maal aio onder arme 65-plussers. Midden 0.059. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.557,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-onder-aow",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.061,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-onder-aow maal aio-niet-gebruik onder arme 65-plussers. Midden 0.061. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.575,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-onder-aow",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.09,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-onder-aow maal aow-onvolledig onder arme 65-plussers. Midden 0.090. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.849,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-onder-aow",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.098,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-onder-aow maal zorgtoeslag onder arme 65-plussers. Midden 0.098. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.925,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "alleenstaand-onder-aow",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.09,
+      "laag": 0.0,
+      "hoog": 0.106,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor alleenstaand-onder-aow maal ouderenkortring onder arme 65-plussers. Midden 0.090. Band is het Frechet-interval [0.000, 0.106].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.849,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "bijstand-hoofdbon",
+      "regelingB": "aio",
+      "aandeel": 0.034,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor bijstand-hoofdbon maal aio onder arme 65-plussers. Midden 0.034. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.557,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "bijstand-hoofdbon",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.035,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor bijstand-hoofdbon maal aio-niet-gebruik onder arme 65-plussers. Midden 0.035. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.574,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "bijstand-hoofdbon",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.052,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor bijstand-hoofdbon maal aow-onvolledig onder arme 65-plussers. Midden 0.052. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.852,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "bijstand-hoofdbon",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.056,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor bijstand-hoofdbon maal zorgtoeslag onder arme 65-plussers. Midden 0.056. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.918,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "bijstand-hoofdbon",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.052,
+      "laag": 0.0,
+      "hoog": 0.061,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor bijstand-hoofdbon maal ouderenkortring onder arme 65-plussers. Midden 0.052. Band is het Frechet-interval [0.000, 0.061].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.852,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "aio-niet-gebruik",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wie de AIO ontvangt, is geen niet-gebruiker van de AIO.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-040",
+        "citaat": "Er is sprake van niet-gebruik wanneer de burger wel recht heeft op een regeling maar hier bewust of onbewust geen gebruik van maakt.",
+        "vindplaats": "Synthesestudie niet-gebruik, par. 2, definitie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-040",
+        "citaat": "Er is sprake van niet-gebruik wanneer de burger wel recht heeft op een regeling maar hier bewust of onbewust geen gebruik van maakt.",
+        "vindplaats": "Synthesestudie niet-gebruik, par. 2, definitie"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.11,
+      "laag": 0.08,
+      "hoog": 0.22,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "AIO vult een onvolledige AOW of een huishouden met een jongere partner aan tot het sociaal minimum. Overlap is gelijk aan het AIO-bereik onder armen, met band voor huishouden naar persoon.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard Recht en gebruik AIO 2023, tabel Armoedegrens, kolom AIO-ontvanger"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.727,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard Recht en gebruik AIO 2023, tabel Armoedegrens, kolom AIO-ontvanger"
+      },
+      "aanname": "Arme AIO-huishoudens (5.900 in januari 2023) vallen onder onvolledige AOW of jongere partner."
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.102,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor aio maal zorgtoeslag onder arme 65-plussers. Midden 0.102. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.927,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.093,
+      "laag": 0.0,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor aio maal ouderenkortring onder arme 65-plussers. Midden 0.093. Band is het Frechet-interval [0.000, 0.110].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.845,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "aio-niet-gebruik",
+      "regelingB": "aow-onvolledig",
+      "aandeel": 0.154,
+      "laag": 0.1,
+      "hoog": 0.25,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Niet-gebruikers van de AIO hebben per definitie (potentieel) recht, dus onvolledige AOW of een jongere partner.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard AIO 2023, kolom niet-ontvanger potentieel gerechtigd 8 300"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.649,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard AIO 2023, kolom niet-ontvanger potentieel gerechtigd 8 300"
+      },
+      "aanname": "De 8.300 arme niet-gebruikershuishoudens in januari 2023 vallen onder onvolledige AOW of jongere partner."
+    },
+    {
+      "regelingA": "aio-niet-gebruik",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.143,
+      "laag": 0.004,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor aio-niet-gebruik maal zorgtoeslag onder arme 65-plussers. Midden 0.143. Band is het Frechet-interval [0.004, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.929,
+        "laag": 0.026,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "aio-niet-gebruik",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.131,
+      "laag": 0.0,
+      "hoog": 0.154,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor aio-niet-gebruik maal ouderenkortring onder arme 65-plussers. Midden 0.131. Band is het Frechet-interval [0.000, 0.154].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.851,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "aow-onvolledig",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.647,
+      "laag": 0.55,
+      "hoog": 0.7,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor aow-onvolledig maal zorgtoeslag onder arme 65-plussers. Midden 0.647. Band is het Frechet-interval [0.550, 0.700].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.924,
+        "laag": 0.786,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "aow-onvolledig",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.595,
+      "laag": 0.4,
+      "hoog": 0.7,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor aow-onvolledig maal ouderenkortring onder arme 65-plussers. Midden 0.595. Band is het Frechet-interval [0.400, 0.700].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.85,
+        "laag": 0.571,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    },
+    {
+      "regelingA": "zorgtoeslag",
+      "regelingB": "ouderenkortring",
+      "aandeel": 0.647,
+      "laag": 0.55,
+      "hoog": 0.7,
+      "eenheid": "aandeel van arme personen van 65 jaar of ouder dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel voor zorgtoeslag maal ouderenkortring onder arme 65-plussers. Midden 0.647. Band is het Frechet-interval [0.550, 0.700].",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.924,
+        "laag": 0.786,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Midden tussen onafhankelijkheid en de Frechet-bovengrens, omdat inkomensregelingen positief samenhangen."
+    }
+  ],
+  "overlapAioRechthebbenden": [
+    {
+      "regelingA": "aio",
+      "regelingB": "aio-niet-gebruik",
+      "populatie": "aio-rechthebbenden",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van AIO-rechthebbende huishoudens",
+      "soort": "bron",
+      "toelichting": "Ontvangers en niet-gebruikers vormen een partitie van de rechthebbenden.",
+      "bronOfAanname": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Totaal 2 319 800 73 500 21 100 52 400",
+        "vindplaats": "CBS-dashboard AIO 2023, Tabel 1: 21 100 + 52 400 = 73 500"
+      },
+      "bron": {
+        "id": "BES-DO-AOW-031",
+        "citaat": "Totaal 2 319 800 73 500 21 100 52 400",
+        "vindplaats": "CBS-dashboard AIO 2023, Tabel 1"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    }
+  ],
+  "kloof": [
+    {
+      "groep": "pensioen-hoofdbon",
+      "mediaanProcentVanGrens": 18,
+      "p25": 7,
+      "p75": 46,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "86130NED heeft geen leeftijdssplit. Dit is de kloof van alle arme pensioenhuishoudens, niet alleen 65-plus.",
+      "bron": {
+        "id": "BES-DO-AOW-039",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":18",
+        "vindplaats": "86130NED, kenmerk 1013850, A028721, 2024JJ00, 50e percentiel"
+      }
+    }
+  ],
+  "nietGevonden": [
+    "Openbare kruistabel Eurostat 60-procent-mediaan 65-plus maal huurtoeslag, zorgtoeslag, AIO of ouderenkorting.",
+    "Armoede 65-plus maal wettelijke ouderenkorting of verzilvering.",
+    "Actuele niet-gebruikcijfers van huur- en zorgtoeslag onder 65-plus.",
+    "AIO-personen in plaats van huishoudens onder de CBS-grens in 2024.",
+    "Pairwise ontvangst van twee uitkeringen als neveninkomen (alleen hoofdbon is openbaar).",
+    "Betaalde microdata (CBS Remote Access, MIMOSI intern bij CPB) zijn geen gratis route."
+  ]
+}

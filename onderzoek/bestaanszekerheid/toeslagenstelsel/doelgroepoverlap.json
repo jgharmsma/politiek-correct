@@ -1,0 +1,2704 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "toeslagenstelsel",
+  "status": "concept",
+  "versie": 1,
+  "peildatum": "2026-11-27",
+  "methodiek": "H11.45 doelgroepoverlap, gedeelde invoer voor scoringsruns",
+  "meetellendeSubdoelen": [
+    {
+      "id": "niet-gebruik-zorgtoeslag",
+      "rol": "doel",
+      "populatie": "zt-rechthebbenden",
+      "eenheidIndicator": "% van de rechthebbende personen"
+    },
+    {
+      "id": "niet-gebruik-huurtoeslag",
+      "rol": "verdeling",
+      "populatie": "ht-rechthebbenden",
+      "eenheidIndicator": "% van de rechthebbende huishoudens"
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "rol": "kosten",
+      "populatie": null,
+      "toelichting": "Geen persoonsgroep. Gedeelde Awir-uitvoering telt eenmaal; overlap in overdrachten is geen maatschappelijke kostenooverlap (methodiek 4.4)."
+    }
+  ],
+  "populaties": [
+    {
+      "id": "zt-rechthebbenden",
+      "subdoel": "niet-gebruik-zorgtoeslag",
+      "definitie": "Personen of toeslagpartners met berekend recht op zorgtoeslag in 2021 volgens Panteia/Universiteit Leiden. Toeslagpartners tellen als 1. Dit is de noemer van het meetellende subdoel niet-gebruik-zorgtoeslag.",
+      "aantal": 5064334,
+      "jaar": 2021,
+      "statusCijfer": "schatting monitor",
+      "andereTelling": {
+        "naam": "CPB Onbenut recht, personen (partners apart)",
+        "nietGebruikAantal": 679000,
+        "nietGebruikProcent": 12.4,
+        "jaar": 2021
+      },
+      "toelichting": "Panteia 11,8 procent niet-gebruik, 595.826 op 5.064.334. CPB 12,4 procent, 679 duizend personen. Het kader gebruikt CPB 12,4 als huidig cijfer; de overlapcellen komen uit Panteia omdat alleen die kruistabellen heeft. CBS 4.480.350 personen 18+ met zorgtoeslag in 2024 is ontvangst, geen recht.",
+      "bron": {
+        "id": "BES-DO-TOE-006",
+        "citaat": "Totaal                                             4.468.508                   595.826                  5.064.334                      11,8",
+        "vindplaats": "Panteia tabel 16, totaalregel rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "id": "ht-rechthebbenden",
+      "subdoel": "niet-gebruik-huurtoeslag",
+      "definitie": "Huishoudens met berekend recht op huurtoeslag in 2021 volgens Panteia/Universiteit Leiden. Noemer van het meetellende subdoel niet-gebruik-huurtoeslag.",
+      "aantal": 1581762,
+      "jaar": 2021,
+      "statusCijfer": "schatting monitor",
+      "andereTelling": {
+        "naam": "CPB Onbenut recht, huishoudens",
+        "nietGebruikAantal": 196000,
+        "nietGebruikProcent": 12.0,
+        "jaar": 2021
+      },
+      "toelichting": "Panteia 11,0 procent, 173.832 op 1.581.762. CPB 12,0 procent, 196 duizend huishoudens. Dienst Toeslagen 2025: 1,60 miljoen individuele huurtoeslagen (ontvangst, later jaar).",
+      "bron": {
+        "id": "BES-DO-TOE-010",
+        "citaat": "Totaal                                              1.407.930                   173.832                 1.581.762                       11,0",
+        "vindplaats": "Panteia tabel 37, totaalregel rechthebbenden huurtoeslag 2021"
+      }
+    },
+    {
+      "id": "wkb-rechthebbenden",
+      "subdoel": "niet-gebruik",
+      "definitie": "Rechthebbenden kindgebonden budget 2021 (Panteia). Context-subdoel, telt niet mee in de pakketscore (H11.33, H11.38).",
+      "aantal": 1248599,
+      "jaar": 2021,
+      "statusCijfer": "schatting monitor",
+      "toelichting": "8,0 procent niet-gebruik (100.473). CPB 8,5 procent, 99 duizend huishoudens.",
+      "bron": {
+        "id": "BES-DO-TOE-012",
+        "citaat": "Totaal                                             1.148.126                  100.473                 1.248.599                        8,0",
+        "vindplaats": "Panteia tabel 58, totaalregel rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "id": "unieke-toeslaghuishoudens",
+      "subdoel": null,
+      "definitie": "Unieke huishoudens die in 2025 minstens een Awir-toeslag ontvingen. Ontvangst, geen recht. Bruikbaar voor overlap van bestaande toeslagen, niet als noemer van de niet-gebruikindicatoren.",
+      "aantal": 6000000,
+      "jaar": 2025,
+      "statusCijfer": "voorlopig",
+      "toelichting": "6,0 miljoen unieke huishoudens, ruim 8,1 miljoen toeslagen. Gemiddeld 1,35 toeslag per huishouden. 2,1 miljoen toeslagen zijn extra op huishoudens die er al een hebben. CBS 8.474.674 particuliere huishoudens in 2026: ongeveer 71 procent van de huishoudens zit in deze groep.",
+      "bron": {
+        "id": "BES-DO-TOE-032",
+        "citaat": "In 2025 heeft Dienst Toeslagen 6,0 miljoen huishoudens bediend.",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1 Reguliere uitvoering van Toeslagen"
+      }
+    }
+  ],
+  "gebruikVoorScoring": {
+    "regel": "H11.45: bij twee maatregelen op hetzelfde subdoel wordt het kleinste effect verminderd met de overlapfactor. De twee meetellende uitkomstsubdoelen hebben verschillende noemers (personen zorgtoeslag versus huishoudens huurtoeslag) en mogen niet tot een gezamenlijke populatie worden gerekend (H11.30).",
+    "formuleOverlapfactor": "overlapfactor ≈ aandeel_beide / min(bereikA, bereikB)",
+    "cpbWaarschuwing": {
+      "bron": {
+        "id": "BES-DO-TOE-029",
+        "citaat": "Door de automatische koppeling ontvangen bijstandsgerechtigden",
+        "vindplaats": "CPB Onbenut recht, par. 5.2.2, kindgebonden budget en bijstand"
+      },
+      "toelichting": "Wie al een toeslag ontvangt, krijgt kindgebonden budget vaak automatisch. Effecten van automatisch uitkeren en van attenderen op een tweede toeslag tellen dezelfde huishoudens. Tel niet-gebruikdalingen op zorgtoeslag en huurtoeslag niet op alsof het dezelfde indicator is."
+    },
+    "toelichting": "Gebruik de overlap binnen zt-rechthebbenden voor het subdoel niet-gebruik-zorgtoeslag, en binnen ht-rechthebbenden voor niet-gebruik-huurtoeslag. Een maatregel die beide toeslagen automatisch toekent, heeft op zorgtoeslag een kleine overlap met een huurtoeslagmaatregel (6,8 procent van de zorgtoeslag-niet-gebruikers heeft ook huurtoeslag-niet-gebruik) en op huurtoeslag een grote overlap met zorgtoeslagontvangst (73 procent van de 50.844 zorgtoeslag-niet-gebruikers onder huurtoeslagrechthebbenden gebruikt ook huurtoeslag niet, en 127.277 huurtoeslag-niet-gebruikers hebben al zorgtoeslag)."
+  },
+  "regelingen": [
+    {
+      "id": "zt-niet-gebruik",
+      "naam": "Rechthebbenden zorgtoeslag die de toeslag niet ontvangen",
+      "type": "niet-gebruik"
+    },
+    {
+      "id": "zt-ontvangst",
+      "naam": "Huishoudens of toeslagpartners die zorgtoeslag ontvangen",
+      "type": "toeslag"
+    },
+    {
+      "id": "ht-recht",
+      "naam": "Recht op huurtoeslag (gebruik of niet-gebruik)",
+      "type": "recht"
+    },
+    {
+      "id": "ht-ontvangst",
+      "naam": "Ontvangst van huurtoeslag",
+      "type": "toeslag"
+    },
+    {
+      "id": "ht-niet-gebruik",
+      "naam": "Rechthebbenden huurtoeslag die de toeslag niet ontvangen",
+      "type": "niet-gebruik"
+    },
+    {
+      "id": "wkb-recht",
+      "naam": "Recht op kindgebonden budget",
+      "type": "recht"
+    },
+    {
+      "id": "wkb-ontvangst",
+      "naam": "Ontvangst van kindgebonden budget",
+      "type": "toeslag"
+    },
+    {
+      "id": "wkb-niet-gebruik",
+      "naam": "Rechthebbenden kindgebonden budget die het niet ontvangen",
+      "type": "niet-gebruik"
+    },
+    {
+      "id": "kot-ontvangst",
+      "naam": "Ontvangst van kinderopvangtoeslag",
+      "type": "toeslag"
+    },
+    {
+      "id": "zelfstandige",
+      "naam": "Belangrijkste inkomstenbron dga, zelfstandige of meewerkend gezinslid",
+      "type": "werk-hoofdbon"
+    },
+    {
+      "id": "ww-bijstand",
+      "naam": "Belangrijkste inkomstenbron WW of bijstand",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "pensioen",
+      "naam": "Belangrijkste inkomstenbron pensioen",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "eenoudergezin",
+      "naam": "Eenoudergezin",
+      "type": "huishouden"
+    },
+    {
+      "id": "werknemer",
+      "naam": "Belangrijkste inkomstenbron werknemer",
+      "type": "werk-hoofdbon"
+    },
+    {
+      "id": "huur-corporatie",
+      "naam": "Huurwoning van een woningcorporatie",
+      "type": "woonsituatie"
+    },
+    {
+      "id": "huur-privaat",
+      "naam": "Huurwoning van een private verhuurder",
+      "type": "woonsituatie"
+    }
+  ],
+  "bereik": [
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "zt-niet-gebruik",
+      "aandeel": 0.118,
+      "laag": 0.118,
+      "hoog": 0.124,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "595.826 niet-gebruikers op 5.064.334 rechthebbenden (11,8 procent). Bovenkant van de band: CPB 12,4 procent, 679 duizend personen op circa 5,48 miljoen personen.",
+      "bron": {
+        "id": "BES-DO-TOE-001",
+        "citaat": "Zorgtoeslag (ZT)                                                                11,8              595.826                      515.348",
+        "vindplaats": "Panteia/Universiteit Leiden, Monitor niet-gebruik toeslagen 2021, tabel 1, regel zorgtoeslag"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "zt-ontvangst",
+      "aandeel": 0.882,
+      "laag": 0.882,
+      "hoog": 0.882,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "4.468.508 gebruikers. Complement van niet-gebruik in dezelfde telling (toeslagpartners tellen als 1).",
+      "bron": {
+        "id": "BES-DO-TOE-006",
+        "citaat": "Totaal                                             4.468.508                   595.826                  5.064.334                      11,8",
+        "vindplaats": "Panteia tabel 16, totaalregel rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "ht-recht",
+      "aandeel": 0.351,
+      "laag": 0.351,
+      "hoog": 0.351,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.594.354 plus 184.584 = 1.778.938 rechthebbenden huurtoeslag onder de zorgtoeslagpopulatie (35,1 procent).",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "ht-ontvangst",
+      "aandeel": 0.315,
+      "laag": 0.315,
+      "hoog": 0.315,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.594.354 rechthebbenden zorgtoeslag die huurtoeslag ontvangen. Niet-gebruik zorgtoeslag in deze klasse is 1,6 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "ht-niet-gebruik",
+      "aandeel": 0.036,
+      "laag": 0.036,
+      "hoog": 0.036,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "184.584 rechthebbenden zorgtoeslag met niet-gebruik huurtoeslag (3,6 procent van de zorgtoeslagpopulatie).",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "wkb-recht",
+      "aandeel": 0.099,
+      "laag": 0.099,
+      "hoog": 0.099,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "483.203 plus 18.683 = 501.886 met recht op kindgebonden budget (9,9 procent).",
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "wkb-ontvangst",
+      "aandeel": 0.095,
+      "laag": 0.095,
+      "hoog": 0.095,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "483.203 ontvangers kindgebonden budget onder rechthebbenden zorgtoeslag.",
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "wkb-niet-gebruik",
+      "aandeel": 0.0037,
+      "laag": 0.0037,
+      "hoog": 0.0037,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "18.683 niet-gebruikers kindgebonden budget onder rechthebbenden zorgtoeslag (0,37 procent).",
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "zelfstandige",
+      "aandeel": 0.064,
+      "laag": 0.064,
+      "hoog": 0.064,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "323.800 rechthebbenden zorgtoeslag met inkomstenbron zelfstandige; niet-gebruik 23,7 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "ww-bijstand",
+      "aandeel": 0.08,
+      "laag": 0.08,
+      "hoog": 0.08,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "407.439 met WW of bijstand als hoofdbon; niet-gebruik zorgtoeslag 3,2 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-015",
+        "citaat": "Uitkering WW/bijstand                                     394.376                 13.063                    407.439                       3,2",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "pensioen",
+      "aandeel": 0.251,
+      "laag": 0.251,
+      "hoog": 0.251,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.269.147 met pensioen als hoofdbon; niet-gebruik 13,6 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-016",
+        "citaat": "Uitkering pensioen                                     1.096.664                172.483                   1.269.147                      13,6",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering pensioen"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "eenoudergezin",
+      "aandeel": 0.134,
+      "laag": 0.134,
+      "hoog": 0.134,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "677.430 eenoudergezinnen onder rechthebbenden zorgtoeslag; niet-gebruik 6,8 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-017",
+        "citaat": "Eenoudergezin                                631.446                        45.984                     677.430                            6,8",
+        "vindplaats": "Panteia tabel 5, zorgtoeslag 2021 naar huishoudtype, klasse Eenoudergezin"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regeling": "werknemer",
+      "aandeel": 0.27,
+      "laag": 0.27,
+      "hoog": 0.27,
+      "eenheid": "aandeel van zt-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.366.426 werknemers onder rechthebbenden zorgtoeslag (tabel 6).",
+      "bron": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "ht-niet-gebruik",
+      "aandeel": 0.11,
+      "laag": 0.11,
+      "hoog": 0.12,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "173.832 niet-gebruikers op 1.581.762 rechthebbenden (11,0 procent). Bovenkant: CPB 12,0 procent, 196 duizend huishoudens.",
+      "bron": {
+        "id": "BES-DO-TOE-002",
+        "citaat": "Huurtoeslag (HT)                                                                11,0              173.832                      473.575",
+        "vindplaats": "Panteia/Universiteit Leiden, Monitor niet-gebruik toeslagen 2021, tabel 1, regel huurtoeslag"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "ht-ontvangst",
+      "aandeel": 0.89,
+      "laag": 0.89,
+      "hoog": 0.89,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.407.930 gebruikers huurtoeslag in de Panteia-telling 2021.",
+      "bron": {
+        "id": "BES-DO-TOE-010",
+        "citaat": "Totaal                                              1.407.930                   173.832                 1.581.762                       11,0",
+        "vindplaats": "Panteia tabel 37, totaalregel rechthebbenden huurtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "zt-ontvangst",
+      "aandeel": 0.857,
+      "laag": 0.857,
+      "hoog": 0.857,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.355.940 rechthebbenden huurtoeslag die zorgtoeslag ontvangen (85,7 procent). Samen met 50.844 niet-gebruik zorgtoeslag heeft 88,9 procent recht op zorgtoeslag.",
+      "bron": {
+        "id": "BES-DO-TOE-009",
+        "citaat": "Niet-gebruik van ZT                                     13.634                   37.210                      50.844                     73,2",
+        "vindplaats": "Panteia tabel 37, klasse Niet-gebruik van ZT onder rechthebbenden huurtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "zt-niet-gebruik",
+      "aandeel": 0.032,
+      "laag": 0.032,
+      "hoog": 0.032,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "50.844 met recht op zorgtoeslag zonder ontvangst (3,2 procent van de huurtoeslagpopulatie).",
+      "bron": {
+        "id": "BES-DO-TOE-009",
+        "citaat": "Niet-gebruik van ZT                                     13.634                   37.210                      50.844                     73,2",
+        "vindplaats": "Panteia tabel 37, klasse Niet-gebruik van ZT onder rechthebbenden huurtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "wkb-recht",
+      "aandeel": 0.091,
+      "laag": 0.091,
+      "hoog": 0.091,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "142.032 plus 2.286 = 144.318 met recht op kindgebonden budget (9,1 procent).",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "wkb-ontvangst",
+      "aandeel": 0.09,
+      "laag": 0.09,
+      "hoog": 0.09,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "142.032 ontvangers kindgebonden budget onder rechthebbenden huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "wkb-niet-gebruik",
+      "aandeel": 0.0014,
+      "laag": 0.0014,
+      "hoog": 0.0014,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "2.286 niet-gebruikers kindgebonden budget onder rechthebbenden huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "zelfstandige",
+      "aandeel": 0.036,
+      "laag": 0.036,
+      "hoog": 0.036,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "56.745; niet-gebruik huurtoeslag 24,7 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "ww-bijstand",
+      "aandeel": 0.151,
+      "laag": 0.151,
+      "hoog": 0.151,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "238.562; niet-gebruik 3,3 procent. CPB: bijstand alleen 2,2 procent in 2021.",
+      "bron": {
+        "id": "BES-DO-TOE-019",
+        "citaat": "Uitkering WW/bijstand                                  230.673                   7.889                  238.562                        3,3",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "pensioen",
+      "aandeel": 0.333,
+      "laag": 0.333,
+      "hoog": 0.333,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "527.044; niet-gebruik 13,8 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-022",
+        "citaat": "Uitkering pensioen                                     454.296                 72.748                   527.044                      13,8",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering pensioen"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "eenoudergezin",
+      "aandeel": 0.153,
+      "laag": 0.153,
+      "hoog": 0.153,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "242.265; niet-gebruik 4,5 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-023",
+        "citaat": "Eenouder gezin                              231.279                      10.986                     242.265                            4,5",
+        "vindplaats": "Panteia, huurtoeslag 2021 naar huishoudtype, klasse Eenouder gezin"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "werknemer",
+      "aandeel": 0.173,
+      "laag": 0.173,
+      "hoog": 0.173,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "273.983 werknemers onder rechthebbenden huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "huur-corporatie",
+      "aandeel": 0.808,
+      "laag": 0.808,
+      "hoog": 0.808,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.278.312 corporatiehuur; niet-gebruik 9,3 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-020",
+        "citaat": "Huurwoning                               1.159.171                       119.141                  1.278.312                              9,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021 naar woonsituatie, klasse Huurwoning corporatie"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regeling": "huur-privaat",
+      "aandeel": 0.139,
+      "laag": 0.139,
+      "hoog": 0.139,
+      "eenheid": "aandeel van ht-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "220.072 private huur; niet-gebruik 19,3 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-021",
+        "citaat": "Huurwoning                                  177.591                       42.481                     220.072                           19,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021, klasse Huurwoning privaat"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "wkb-niet-gebruik",
+      "aandeel": 0.08,
+      "laag": 0.08,
+      "hoog": 0.085,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "100.473 op 1.248.599 (8,0 procent). CPB: 8,5 procent, 99 duizend huishoudens. Context-subdoel, telt niet mee.",
+      "bron": {
+        "id": "BES-DO-TOE-003",
+        "citaat": "Kindgebonden Budget (KGB)                                                         8,0             100.473                      163.815",
+        "vindplaats": "Panteia/Universiteit Leiden, Monitor niet-gebruik toeslagen 2021, tabel 1, regel kindgebonden budget. Hetzelfde drietal staat in de samenvattingstabel van hoofdstuk 3; de claim is het percentage 8,0 met 100.473 niet-gebruikers."
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "wkb-ontvangst",
+      "aandeel": 0.92,
+      "laag": 0.92,
+      "hoog": 0.92,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "1.148.126 ontvangers kindgebonden budget 2021.",
+      "bron": {
+        "id": "BES-DO-TOE-012",
+        "citaat": "Totaal                                             1.148.126                  100.473                 1.248.599                        8,0",
+        "vindplaats": "Panteia tabel 58, totaalregel rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "zt-ontvangst",
+      "aandeel": 0.402,
+      "laag": 0.402,
+      "hoog": 0.402,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "502.527 ontvangers zorgtoeslag onder rechthebbenden kindgebonden budget (40,2 procent). 678.437 heeft geen recht op zorgtoeslag.",
+      "bron": {
+        "id": "BES-DO-TOE-011",
+        "citaat": "Niet-gebruik van ZT                                    52.466                   15.170                    67.636                     22,4",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van ZT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "zt-niet-gebruik",
+      "aandeel": 0.054,
+      "laag": 0.054,
+      "hoog": 0.054,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "67.636 met recht op zorgtoeslag zonder ontvangst.",
+      "bron": {
+        "id": "BES-DO-TOE-011",
+        "citaat": "Niet-gebruik van ZT                                    52.466                   15.170                    67.636                     22,4",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van ZT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "ht-ontvangst",
+      "aandeel": 0.267,
+      "laag": 0.267,
+      "hoog": 0.267,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "333.929 ontvangers huurtoeslag onder rechthebbenden kindgebonden budget (26,7 procent).",
+      "bron": {
+        "id": "BES-DO-TOE-013",
+        "citaat": "Niet-gebruik van HT                                    17.146                    1.318                    18.464                       7,1",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van HT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "ht-niet-gebruik",
+      "aandeel": 0.015,
+      "laag": 0.015,
+      "hoog": 0.015,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "18.464 met recht op huurtoeslag zonder ontvangst.",
+      "bron": {
+        "id": "BES-DO-TOE-013",
+        "citaat": "Niet-gebruik van HT                                    17.146                    1.318                    18.464                       7,1",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van HT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "zelfstandige",
+      "aandeel": 0.136,
+      "laag": 0.136,
+      "hoog": 0.136,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "169.510; niet-gebruik kindgebonden budget 12,5 procent.",
+      "bron": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "ww-bijstand",
+      "aandeel": 0.101,
+      "laag": 0.101,
+      "hoog": 0.101,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "126.669; niet-gebruik 1,4 procent, in lijn met automatische koppeling.",
+      "bron": {
+        "id": "BES-DO-TOE-025",
+        "citaat": "Uitkering WW/bijstand                                   124.936                  1.733                   126.669                       1,4",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regeling": "werknemer",
+      "aandeel": 0.597,
+      "laag": 0.597,
+      "hoog": 0.597,
+      "eenheid": "aandeel van wkb-rechthebbenden",
+      "peiljaar": 2021,
+      "soort": "bron",
+      "toelichting": "745.528 werknemers onder rechthebbenden kindgebonden budget.",
+      "bron": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regeling": "zt-ontvangst",
+      "aandeel": 0.798,
+      "laag": 0.747,
+      "hoog": 0.813,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "4,79 miljoen individuele zorgtoeslagen op 6,0 miljoen unieke huishoudens (0,798). Band: CBS 4,48 miljoen personen 18+ in 2024 tot Dienst Toeslagen 4,88 miljoen in 2024. Eenheid is toeslagen, niet personen.",
+      "bron": {
+        "id": "BES-DO-TOE-034",
+        "citaat": "Zorgtoeslag: circa 6,54 miljard (4,79 miljoen individuele toeslagen);",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1, opsomming 2025"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regeling": "ht-ontvangst",
+      "aandeel": 0.267,
+      "laag": 0.252,
+      "hoog": 0.283,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "1,60 miljoen huurtoeslagen op 6,0 miljoen unieke huishoudens (0,267).",
+      "bron": {
+        "id": "BES-DO-TOE-033",
+        "citaat": "Huurtoeslag: circa 5,29 miljard (1,60 miljoen individuele toeslagen);",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1, opsomming uitgekeerde bedragen toeslagjaar 2025"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regeling": "wkb-ontvangst",
+      "aandeel": 0.18,
+      "laag": 0.18,
+      "hoog": 0.194,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "1,08 miljoen kindgebonden budget op 6,0 miljoen unieke huishoudens (0,180).",
+      "bron": {
+        "id": "BES-DO-TOE-035",
+        "citaat": "Kindgebonden budget: circa 4,62 miljard (1,08 miljoen individuele toeslagen).",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1, opsomming 2025"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regeling": "kot-ontvangst",
+      "aandeel": 0.12,
+      "laag": 0.12,
+      "hoog": 0.12,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,72 miljoen kinderopvangtoeslagen. Hoofddoel opvang, buiten de beoordeling van dit subthema.",
+      "bron": {
+        "id": "BES-DO-TOE-036",
+        "citaat": "Kinderopvangtoeslag: circa 5,14 miljard (0,72 miljoen individuele toeslagen);",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1, opsomming 2025"
+      }
+    }
+  ],
+  "overlap": [
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "zt-ontvangst",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement: gebruik en niet-gebruik van dezelfde toeslag in dezelfde telling sluiten elkaar uit.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-006",
+        "citaat": "Totaal                                             4.468.508                   595.826                  5.064.334                      11,8",
+        "vindplaats": "Panteia tabel 16, totaalregel rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-006",
+        "citaat": "Totaal                                             4.468.508                   595.826                  5.064.334                      11,8",
+        "vindplaats": "Panteia tabel 16, totaalregel rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ht-ontvangst",
+      "regelingB": "ht-niet-gebruik",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement binnen recht op huurtoeslag.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ht-recht",
+      "regelingB": "ht-ontvangst",
+      "aandeel": 0.315,
+      "laag": 0.315,
+      "hoog": 0.315,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Ontvangst is deelverzameling van recht.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ht-recht",
+      "regelingB": "ht-niet-gebruik",
+      "aandeel": 0.036,
+      "laag": 0.036,
+      "hoog": 0.036,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Niet-gebruik is deelverzameling van recht.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "wkb-ontvangst",
+      "regelingB": "wkb-niet-gebruik",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement binnen recht op kindgebonden budget.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "wkb-recht",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.095,
+      "laag": 0.095,
+      "hoog": 0.095,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Ontvangst is deelverzameling van recht.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "wkb-recht",
+      "regelingB": "wkb-niet-gebruik",
+      "aandeel": 0.0037,
+      "laag": 0.0037,
+      "hoog": 0.0037,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Niet-gebruik is deelverzameling van recht.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "ht-niet-gebruik",
+      "aandeel": 0.008,
+      "laag": 0.008,
+      "hoog": 0.008,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "40.442 personen in beide niet-gebruikklassen, 0,80 procent van de zorgtoeslagpopulatie. Van de kleinere groep (huurtoeslag-niet-gebruik) heeft 21,9 procent ook niet-gebruik zorgtoeslag. Van de zorgtoeslag-niet-gebruikers heeft 6,8 procent ook niet-gebruik huurtoeslag. Onder de helft (H11.33).",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.219,
+        "laag": 0.153,
+        "hoog": 0.252,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "ht-ontvangst",
+      "aandeel": 0.0052,
+      "laag": 0.0052,
+      "hoog": 0.0052,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "26.240 niet-gebruikers zorgtoeslag die wel huurtoeslag ontvangen. Niet-gebruik zorgtoeslag onder huurtoeslagontvangers is 1,6 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.044,
+        "laag": 0.031,
+        "hoog": 0.051,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "ht-recht",
+      "aandeel": 0.013,
+      "laag": 0.013,
+      "hoog": 0.013,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "66.682 niet-gebruikers zorgtoeslag met recht op huurtoeslag (11,2 procent van de zorgtoeslag-niet-gebruikers). 88,8 procent van de zorgtoeslag-niet-gebruikers heeft geen recht op huurtoeslag.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.112,
+        "laag": 0.078,
+        "hoog": 0.129,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "wkb-niet-gebruik",
+      "aandeel": 0.0029,
+      "laag": 0.0029,
+      "hoog": 0.0029,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "14.646 in beide niet-gebruikklassen. 78,4 procent van de (kleine) WKB-niet-gebruikgroep onder zorgtoeslagrechthebbenden gebruikt ook de zorgtoeslag niet.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.784,
+        "laag": 0.549,
+        "hoog": 0.902,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.01,
+      "laag": 0.01,
+      "hoog": 0.01,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "51.567 niet-gebruikers zorgtoeslag die wel kindgebonden budget ontvangen.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.107,
+        "laag": 0.075,
+        "hoog": 0.123,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-007",
+        "citaat": "Niet-gebruik van KGB                                      4.037                  14.646                     18.683                     78,4",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van KGB onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.015,
+      "laag": 0.015,
+      "hoog": 0.015,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "76.600 zelfstandigen zonder zorgtoeslag. 12,9 procent van alle zorgtoeslag-niet-gebruikers. Niet-gebruik binnen de groep 23,7 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.237,
+        "laag": 0.166,
+        "hoog": 0.272,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.0026,
+      "laag": 0.0026,
+      "hoog": 0.0026,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "13.063. Niet-gebruik binnen WW/bijstand 3,2 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-015",
+        "citaat": "Uitkering WW/bijstand                                     394.376                 13.063                    407.439                       3,2",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.032,
+        "laag": 0.022,
+        "hoog": 0.037,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-015",
+        "citaat": "Uitkering WW/bijstand                                     394.376                 13.063                    407.439                       3,2",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "pensioen",
+      "aandeel": 0.034,
+      "laag": 0.034,
+      "hoog": 0.034,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "172.483. 29 procent van de zorgtoeslag-niet-gebruikers heeft pensioen als hoofdbon.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-016",
+        "citaat": "Uitkering pensioen                                     1.096.664                172.483                   1.269.147                      13,6",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering pensioen"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.289,
+        "laag": 0.203,
+        "hoog": 0.333,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-016",
+        "citaat": "Uitkering pensioen                                     1.096.664                172.483                   1.269.147                      13,6",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering pensioen"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "eenoudergezin",
+      "aandeel": 0.0091,
+      "laag": 0.0091,
+      "hoog": 0.0091,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "45.984. Niet-gebruik binnen eenoudergezinnen 6,8 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-017",
+        "citaat": "Eenoudergezin                                631.446                        45.984                     677.430                            6,8",
+        "vindplaats": "Panteia tabel 5, zorgtoeslag 2021 naar huishoudtype, klasse Eenoudergezin"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.077,
+        "laag": 0.054,
+        "hoog": 0.089,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-017",
+        "citaat": "Eenoudergezin                                631.446                        45.984                     677.430                            6,8",
+        "vindplaats": "Panteia tabel 5, zorgtoeslag 2021 naar huishoudtype, klasse Eenoudergezin"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zt-niet-gebruik",
+      "regelingB": "werknemer",
+      "aandeel": 0.033,
+      "laag": 0.033,
+      "hoog": 0.033,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "167.912 werknemers zonder zorgtoeslag terwijl zij er recht op hebben.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.282,
+        "laag": 0.197,
+        "hoog": 0.324,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie op persoonsniveau in tabel 6.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "pensioen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-014",
+        "citaat": "Dga / zelfstandige /                                      247.200                 76.600                    323.800                      23,7",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021 naar belangrijkste inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ww-bijstand",
+      "regelingB": "pensioen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-015",
+        "citaat": "Uitkering WW/bijstand                                     394.376                 13.063                    407.439                       3,2",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-015",
+        "citaat": "Uitkering WW/bijstand                                     394.376                 13.063                    407.439                       3,2",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ww-bijstand",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-015",
+        "citaat": "Uitkering WW/bijstand                                     394.376                 13.063                    407.439                       3,2",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-015",
+        "citaat": "Uitkering WW/bijstand                                     394.376                 13.063                    407.439                       3,2",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "pensioen",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-016",
+        "citaat": "Uitkering pensioen                                     1.096.664                172.483                   1.269.147                      13,6",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering pensioen"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-016",
+        "citaat": "Uitkering pensioen                                     1.096.664                172.483                   1.269.147                      13,6",
+        "vindplaats": "Panteia tabel 6, zorgtoeslag 2021, klasse Uitkering pensioen"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.019,
+      "laag": 0.0,
+      "hoog": 0.036,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel zelfstandige maal huurtoeslag-niet-gebruik binnen de zorgtoeslagpopulatie. Positieve samenhang: beide groepen hebben hoog niet-gebruik.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.532,
+        "laag": 0.372,
+        "hoog": 0.612,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.0015,
+      "laag": 0.0,
+      "hoog": 0.036,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Bijstand heeft laag niet-gebruik; Frechet met neerwaartse middenwaarde.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.04,
+        "laag": 0.028,
+        "hoog": 0.046,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ht-ontvangst",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.053,
+      "laag": 0.0,
+      "hoog": 0.08,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Bijstand heeft hoog gebruik; midden tussen onafhankelijkheid en bovengrens.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.657,
+        "laag": 0.46,
+        "hoog": 0.756,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "ht-ontvangst",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.063,
+      "laag": 0.0,
+      "hoog": 0.095,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen driehoekskruising in tabel 16. Positieve samenhang van inkomensregelingen.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.657,
+        "laag": 0.46,
+        "hoog": 0.756,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.0037,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Zelfstandigen hebben hoger niet-gebruik bij alle toeslagen.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.532,
+        "laag": 0.372,
+        "hoog": 0.612,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "eenoudergezin",
+      "regelingB": "wkb-recht",
+      "aandeel": 0.056,
+      "laag": 0.0,
+      "hoog": 0.099,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Eenoudergezinnen hebben vaker recht op kindgebonden budget; geen cel in tabel 16.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.567,
+        "laag": 0.397,
+        "hoog": 0.652,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "eenoudergezin",
+      "regelingB": "ht-recht",
+      "aandeel": 0.09,
+      "laag": 0.0,
+      "hoog": 0.134,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel eenouder maal huurrecht binnen zorgtoeslag.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.676,
+        "laag": 0.473,
+        "hoog": 0.777,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "pensioen",
+      "regelingB": "ht-recht",
+      "aandeel": 0.169,
+      "laag": 0.0,
+      "hoog": 0.251,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Pensioen is een grote groep onder huurtoeslagrechthebbenden in de andere populatie.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.676,
+        "laag": 0.473,
+        "hoog": 0.777,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "zt-rechthebbenden",
+      "regelingA": "pensioen",
+      "regelingB": "wkb-recht",
+      "aandeel": 0.012,
+      "laag": 0.0,
+      "hoog": 0.099,
+      "eenheid": "aandeel van zt-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Kindgebonden budget is zeldzaam bij pensioen (8.828 in de WKB-tabel); lage overlap.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.125,
+        "laag": 0.088,
+        "hoog": 0.144,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-005",
+        "citaat": "Niet-gebruik van HT                                   144.142                    40.442                   184.584                      21,9",
+        "vindplaats": "Panteia tabel 16, klasse Niet-gebruik van HT onder rechthebbenden zorgtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "ht-ontvangst",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement in dezelfde telling.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-010",
+        "citaat": "Totaal                                              1.407.930                   173.832                 1.581.762                       11,0",
+        "vindplaats": "Panteia tabel 37, totaalregel rechthebbenden huurtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-010",
+        "citaat": "Totaal                                              1.407.930                   173.832                 1.581.762                       11,0",
+        "vindplaats": "Panteia tabel 37, totaalregel rechthebbenden huurtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "zt-niet-gebruik",
+      "aandeel": 0.024,
+      "laag": 0.024,
+      "hoog": 0.024,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "37.210 van 173.832 huurtoeslag-niet-gebruikers gebruiken ook de zorgtoeslag niet (21,4 procent). Dit is de cel uit het kader (H11.33). Overlapfactor richtlijn 0,73 van de kleinere zorgtoeslag-niet-gebruikgroep binnen deze populatie (73,2 procent in de tabel).",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-009",
+        "citaat": "Niet-gebruik van ZT                                     13.634                   37.210                      50.844                     73,2",
+        "vindplaats": "Panteia tabel 37, klasse Niet-gebruik van ZT onder rechthebbenden huurtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.732,
+        "laag": 0.512,
+        "hoog": 0.842,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-009",
+        "citaat": "Niet-gebruik van ZT                                     13.634                   37.210                      50.844                     73,2",
+        "vindplaats": "Panteia tabel 37, klasse Niet-gebruik van ZT onder rechthebbenden huurtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "zt-ontvangst",
+      "aandeel": 0.08,
+      "laag": 0.08,
+      "hoog": 0.08,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "127.277 huurtoeslag-niet-gebruikers ontvangen wel zorgtoeslag. Automatisch uitkeren van huurtoeslag aan zorgtoeslagontvangers raakt dus het grootste deel van het huurtoeslag-niet-gebruik.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-009",
+        "citaat": "Niet-gebruik van ZT                                     13.634                   37.210                      50.844                     73,2",
+        "vindplaats": "Panteia tabel 37, klasse Niet-gebruik van ZT onder rechthebbenden huurtoeslag 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.732,
+        "laag": 0.513,
+        "hoog": 0.842,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-009",
+        "citaat": "Niet-gebruik van ZT                                     13.634                   37.210                      50.844                     73,2",
+        "vindplaats": "Panteia tabel 37, klasse Niet-gebruik van ZT onder rechthebbenden huurtoeslag 2021"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "wkb-niet-gebruik",
+      "aandeel": 0.0007,
+      "laag": 0.0007,
+      "hoog": 0.0007,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "1.089 in beide niet-gebruikklassen. 47,6 procent van de WKB-niet-gebruikers onder huurtoeslagrechthebbenden gebruikt ook huurtoeslag niet, maar de groep is klein (2.286).",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.476,
+        "laag": 0.333,
+        "hoog": 0.548,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.0089,
+      "laag": 0.0089,
+      "hoog": 0.0089,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "14.014. 8,1 procent van de huurtoeslag-niet-gebruikers is zelfstandige; binnen zelfstandigen is het niet-gebruik 24,7 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.247,
+        "laag": 0.173,
+        "hoog": 0.284,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.005,
+      "laag": 0.005,
+      "hoog": 0.005,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "7.889. CPB bijstand alleen: 2,2 procent niet-gebruik, 6 duizend huishoudens.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-019",
+        "citaat": "Uitkering WW/bijstand                                  230.673                   7.889                  238.562                        3,3",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.045,
+        "laag": 0.032,
+        "hoog": 0.052,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-019",
+        "citaat": "Uitkering WW/bijstand                                  230.673                   7.889                  238.562                        3,3",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "pensioen",
+      "aandeel": 0.046,
+      "laag": 0.046,
+      "hoog": 0.046,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "72.748. 42 procent van de huurtoeslag-niet-gebruikers heeft pensioen als hoofdbon.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-022",
+        "citaat": "Uitkering pensioen                                     454.296                 72.748                   527.044                      13,8",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering pensioen"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.418,
+        "laag": 0.293,
+        "hoog": 0.481,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-022",
+        "citaat": "Uitkering pensioen                                     454.296                 72.748                   527.044                      13,8",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering pensioen"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "eenoudergezin",
+      "aandeel": 0.0069,
+      "laag": 0.0069,
+      "hoog": 0.0069,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "10.986. Niet-gebruik binnen eenoudergezinnen 4,5 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-023",
+        "citaat": "Eenouder gezin                              231.279                      10.986                     242.265                            4,5",
+        "vindplaats": "Panteia, huurtoeslag 2021 naar huishoudtype, klasse Eenouder gezin"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.063,
+        "laag": 0.044,
+        "hoog": 0.073,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-023",
+        "citaat": "Eenouder gezin                              231.279                      10.986                     242.265                            4,5",
+        "vindplaats": "Panteia, huurtoeslag 2021 naar huishoudtype, klasse Eenouder gezin"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "werknemer",
+      "aandeel": 0.026,
+      "laag": 0.026,
+      "hoog": 0.026,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "41.162 werknemers zonder huurtoeslag terwijl zij er recht op hebben.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.237,
+        "laag": 0.166,
+        "hoog": 0.272,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "huur-corporatie",
+      "aandeel": 0.075,
+      "laag": 0.075,
+      "hoog": 0.075,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "119.141. 68,5 procent van de huurtoeslag-niet-gebruikers huurt bij een corporatie, maar het percentage niet-gebruik is daar 9,3 tegen 19,3 in de private huur.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-020",
+        "citaat": "Huurwoning                               1.159.171                       119.141                  1.278.312                              9,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021 naar woonsituatie, klasse Huurwoning corporatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.685,
+        "laag": 0.48,
+        "hoog": 0.788,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-020",
+        "citaat": "Huurwoning                               1.159.171                       119.141                  1.278.312                              9,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021 naar woonsituatie, klasse Huurwoning corporatie"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "huur-privaat",
+      "aandeel": 0.027,
+      "laag": 0.027,
+      "hoog": 0.027,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "42.481. 24,4 procent van de huurtoeslag-niet-gebruikers huurt privaat.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-021",
+        "citaat": "Huurwoning                                  177.591                       42.481                     220.072                           19,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021, klasse Huurwoning privaat"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.244,
+        "laag": 0.171,
+        "hoog": 0.281,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-021",
+        "citaat": "Huurwoning                                  177.591                       42.481                     220.072                           19,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021, klasse Huurwoning privaat"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "huur-corporatie",
+      "regelingB": "huur-privaat",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Woonsituatie is een partitie in tabel 38 (plus koop en onbekend).",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-020",
+        "citaat": "Huurwoning                               1.159.171                       119.141                  1.278.312                              9,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021 naar woonsituatie, klasse Huurwoning corporatie"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-020",
+        "citaat": "Huurwoning                               1.159.171                       119.141                  1.278.312                              9,3",
+        "vindplaats": "Panteia tabel 38, huurtoeslag 2021 naar woonsituatie, klasse Huurwoning corporatie"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "pensioen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-018",
+        "citaat": "Dga / zelfstandige /                                     42.731                14.014                     56.745                     24,7",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021 naar inkomstenbron, klasse Dga/zelfstandige/meewerkend gezinslid"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ww-bijstand",
+      "regelingB": "pensioen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-019",
+        "citaat": "Uitkering WW/bijstand                                  230.673                   7.889                  238.562                        3,3",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-019",
+        "citaat": "Uitkering WW/bijstand                                  230.673                   7.889                  238.562                        3,3",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ww-bijstand",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-019",
+        "citaat": "Uitkering WW/bijstand                                  230.673                   7.889                  238.562                        3,3",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-019",
+        "citaat": "Uitkering WW/bijstand                                  230.673                   7.889                  238.562                        3,3",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "pensioen",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-022",
+        "citaat": "Uitkering pensioen                                     454.296                 72.748                   527.044                      13,8",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering pensioen"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-022",
+        "citaat": "Uitkering pensioen                                     454.296                 72.748                   527.044                      13,8",
+        "vindplaats": "Panteia tabel 27, huurtoeslag 2021, klasse Uitkering pensioen"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "zt-ontvangst",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.078,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen driehoekscel zorg maal kindgebonden budget onder huurtoeslagrechthebbenden. Aanname: zelfde aandeel zorgtoeslagontvangst als in de hele huurtoeslagpopulatie (85,7 tot 88,9 procent).",
+      "bronOfAanname": "0,87 keer het WKB-ontvangstaandeel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.87,
+        "laag": 0.609,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "0,87 keer het WKB-ontvangstaandeel.",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "ht-niet-gebruik",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.0049,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Tabel 37: niet-gebruik huurtoeslag onder WKB-gebruik is 9,6 procent, dicht bij het totaal; kleine cel.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.055,
+        "laag": 0.038,
+        "hoog": 0.063,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "huur-privaat",
+      "aandeel": 0.02,
+      "laag": 0.0,
+      "hoog": 0.036,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Beide groepen hebben hoog niet-gebruik.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.57,
+        "laag": 0.399,
+        "hoog": 0.655,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "eenoudergezin",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.052,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Eenoudergezinnen hebben vaker kindgebonden budget; geen cel.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.577,
+        "laag": 0.404,
+        "hoog": 0.663,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "ht-rechthebbenden",
+      "regelingA": "pensioen",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.015,
+      "laag": 0.0,
+      "hoog": 0.09,
+      "eenheid": "aandeel van ht-rechthebbenden dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Kindgebonden budget is zeldzaam bij pensioen.",
+      "bronOfAanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.167,
+        "laag": 0.117,
+        "hoog": 0.192,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet-interval; midden afhankelijk van verwachte samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-008",
+        "citaat": "Bij gerechtigden voor meerdere toeslagen, is in tabel 37 te zien dat er een sterk verband bestaat",
+        "vindplaats": "Panteia, inleiding bij tabel 37, overlap huurtoeslag met zorgtoeslag en kindgebonden budget"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-012",
+        "citaat": "Totaal                                             1.148.126                  100.473                 1.248.599                        8,0",
+        "vindplaats": "Panteia tabel 58, totaalregel rechthebbenden kindgebonden budget 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-012",
+        "citaat": "Totaal                                             1.148.126                  100.473                 1.248.599                        8,0",
+        "vindplaats": "Panteia tabel 58, totaalregel rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "zt-niet-gebruik",
+      "aandeel": 0.012,
+      "laag": 0.012,
+      "hoog": 0.012,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "15.170. 15,1 procent van de WKB-niet-gebruikers gebruikt ook zorgtoeslag niet. 22,4 procent niet-gebruik WKB onder ZT-niet-gebruik in deze populatie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-011",
+        "citaat": "Niet-gebruik van ZT                                    52.466                   15.170                    67.636                     22,4",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van ZT onder rechthebbenden kindgebonden budget 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.224,
+        "laag": 0.157,
+        "hoog": 0.258,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-011",
+        "citaat": "Niet-gebruik van ZT                                    52.466                   15.170                    67.636                     22,4",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van ZT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "ht-niet-gebruik",
+      "aandeel": 0.0011,
+      "laag": 0.0011,
+      "hoog": 0.0011,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "1.318. Weinig gezamenlijk niet-gebruik: wie huurtoeslag misloopt onder WKB-rechthebbenden is een kleine groep, en WKB-niet-gebruik onder HT-ontvangst is 0,9 procent (automatische koppeling).",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-013",
+        "citaat": "Niet-gebruik van HT                                    17.146                    1.318                    18.464                       7,1",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van HT onder rechthebbenden kindgebonden budget 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.071,
+        "laag": 0.05,
+        "hoog": 0.082,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-013",
+        "citaat": "Niet-gebruik van HT                                    17.146                    1.318                    18.464                       7,1",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van HT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "zt-ontvangst",
+      "aandeel": 0.0036,
+      "laag": 0.0036,
+      "hoog": 0.0036,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "4.477 WKB-niet-gebruikers die wel zorgtoeslag ontvangen. Niet-gebruik WKB onder ZT-ontvangst is 0,9 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-011",
+        "citaat": "Niet-gebruik van ZT                                    52.466                   15.170                    67.636                     22,4",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van ZT onder rechthebbenden kindgebonden budget 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.045,
+        "laag": 0.031,
+        "hoog": 0.051,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-011",
+        "citaat": "Niet-gebruik van ZT                                    52.466                   15.170                    67.636                     22,4",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van ZT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "ht-ontvangst",
+      "aandeel": 0.0024,
+      "laag": 0.0024,
+      "hoog": 0.0024,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "2.980 WKB-niet-gebruikers die wel huurtoeslag ontvangen. Niet-gebruik WKB onder HT-ontvangst is 0,9 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-013",
+        "citaat": "Niet-gebruik van HT                                    17.146                    1.318                    18.464                       7,1",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van HT onder rechthebbenden kindgebonden budget 2021"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.03,
+        "laag": 0.021,
+        "hoog": 0.034,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-013",
+        "citaat": "Niet-gebruik van HT                                    17.146                    1.318                    18.464                       7,1",
+        "vindplaats": "Panteia tabel 58, klasse Niet-gebruik van HT onder rechthebbenden kindgebonden budget 2021"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.017,
+      "laag": 0.017,
+      "hoog": 0.017,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "21.230. 21 procent van de WKB-niet-gebruikers is zelfstandige.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.211,
+        "laag": 0.148,
+        "hoog": 0.243,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "wkb-niet-gebruik",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.0014,
+      "laag": 0.0014,
+      "hoog": 0.0014,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "1.733. Automatische koppeling: niet-gebruik 1,4 procent.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-025",
+        "citaat": "Uitkering WW/bijstand                                   124.936                  1.733                   126.669                       1,4",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.017,
+        "laag": 0.012,
+        "hoog": 0.02,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-025",
+        "citaat": "Uitkering WW/bijstand                                   124.936                  1.733                   126.669                       1,4",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "ww-bijstand",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "zelfstandige",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-024",
+        "citaat": "Dga / zelfstandige /                                    148.280                 21.230                   169.510                     12,5",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021 naar inkomstenbron"
+      }
+    },
+    {
+      "populatie": "wkb-rechthebbenden",
+      "regelingA": "ww-bijstand",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van wkb-rechthebbenden dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron is een partitie.",
+      "bronOfAanname": {
+        "id": "BES-DO-TOE-025",
+        "citaat": "Uitkering WW/bijstand                                   124.936                  1.733                   126.669                       1,4",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021, klasse Uitkering WW/bijstand"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "BES-DO-TOE-025",
+        "citaat": "Uitkering WW/bijstand                                   124.936                  1.733                   126.669                       1,4",
+        "vindplaats": "Panteia tabel 48, kindgebonden budget 2021, klasse Uitkering WW/bijstand"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regelingA": "zt-ontvangst",
+      "regelingB": "ht-ontvangst",
+      "aandeel": 0.232,
+      "laag": 0.065,
+      "hoog": 0.267,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen openbare Venn-diagram 2025. Aanname: 87 procent van de huurtoeslagontvangers ontvangt zorgtoeslag, gelijk aan Panteia 2021 (1.228.663 van 1.407.930). Dat is 1,39 miljoen van 6,0 miljoen unieke huishoudens (0,232). Band is het Frechet-interval.",
+      "bronOfAanname": "Panteia-aandeel 2021 toegepast op Dienst Toeslagen-volumes 2025.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.87,
+        "laag": 0.609,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Panteia-aandeel 2021 toegepast op Dienst Toeslagen-volumes 2025.",
+      "bron": {
+        "id": "BES-DO-TOE-032",
+        "citaat": "In 2025 heeft Dienst Toeslagen 6,0 miljoen huishoudens bediend.",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1 Reguliere uitvoering van Toeslagen"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regelingA": "zt-ontvangst",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.078,
+      "laag": 0.0,
+      "hoog": 0.18,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Panteia 2021: 498.050 van 1.148.126 WKB-gebruikers ontvangt zorgtoeslag (43,4 procent). Toegepast op 1,08 miljoen in 2025: 0,078 van de unieke huishoudens.",
+      "bronOfAanname": "Panteia-aandeel 2021 op volumes 2025.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.434,
+        "laag": 0.304,
+        "hoog": 0.499,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Panteia-aandeel 2021 op volumes 2025.",
+      "bron": {
+        "id": "BES-DO-TOE-035",
+        "citaat": "Kindgebonden budget: circa 4,62 miljard (1,08 miljoen individuele toeslagen).",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1, opsomming 2025"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regelingA": "ht-ontvangst",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.052,
+      "laag": 0.0,
+      "hoog": 0.18,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Panteia 2021: 330.949 van 1.148.126 WKB-gebruikers ontvangt huurtoeslag (28,8 procent). Toegepast op 2025: 0,052 van de unieke huishoudens.",
+      "bronOfAanname": "Panteia-aandeel 2021 op volumes 2025.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.288,
+        "laag": 0.202,
+        "hoog": 0.331,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Panteia-aandeel 2021 op volumes 2025.",
+      "bron": {
+        "id": "BES-DO-TOE-033",
+        "citaat": "Huurtoeslag: circa 5,29 miljard (1,60 miljoen individuele toeslagen);",
+        "vindplaats": "Dienst Toeslagen, Jaarrapportage 2025, par. 1.1, opsomming uitgekeerde bedragen toeslagjaar 2025"
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regelingA": "kot-ontvangst",
+      "regelingB": "zt-ontvangst",
+      "aandeel": 0.108,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Panteia: geen betrouwbare kruising kinderopvangtoeslag met andere toeslagen (steekproef). Frechet met positieve samenhang.",
+      "bronOfAanname": "Frechet, positieve samenhang, geen bronkruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.899,
+        "laag": 0.629,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet, positieve samenhang, geen bronkruising.",
+      "bron": {
+        "id": "BES-DO-TOE-026",
+        "citaat": "Kinderopvangtoeslag (KOT)                                                         3,4               13.908                   onbekend",
+        "vindplaats": "Panteia tabel 1, regel kinderopvangtoeslag. Steekproef, geen kruising met andere toeslagen."
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regelingA": "kot-ontvangst",
+      "regelingB": "ht-ontvangst",
+      "aandeel": 0.076,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen bronkruising. Frechet met positieve samenhang.",
+      "bronOfAanname": "Frechet, positieve samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.633,
+        "laag": 0.443,
+        "hoog": 0.728,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet, positieve samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-026",
+        "citaat": "Kinderopvangtoeslag (KOT)                                                         3,4               13.908                   onbekend",
+        "vindplaats": "Panteia tabel 1, regel kinderopvangtoeslag. Steekproef, geen kruising met andere toeslagen."
+      }
+    },
+    {
+      "populatie": "unieke-toeslaghuishoudens",
+      "regelingA": "kot-ontvangst",
+      "regelingB": "wkb-ontvangst",
+      "aandeel": 0.071,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van unieke-toeslaghuishoudens dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Beide kindregelingen, waarschijnlijk hoge samenhang, maar geen kruistabel. Frechet.",
+      "bronOfAanname": "Frechet, positieve samenhang.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.59,
+        "laag": 0.413,
+        "hoog": 0.679,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Frechet, positieve samenhang.",
+      "bron": {
+        "id": "BES-DO-TOE-026",
+        "citaat": "Kinderopvangtoeslag (KOT)                                                         3,4               13.908                   onbekend",
+        "vindplaats": "Panteia tabel 1, regel kinderopvangtoeslag. Steekproef, geen kruising met andere toeslagen."
+      }
+    }
+  ],
+  "nietGevonden": [
+    "Openbare kruistabel 2024 of 2025 van recht of niet-gebruik tussen zorgtoeslag en huurtoeslag (alleen 2021 bij Panteia).",
+    "SCP-tabel met toeslagenkruising van rechthebbenden.",
+    "Inspectie SZW, UWV, SVB of NVVK: geen toeslagenkruistabel gevonden.",
+    "Driehoeksverdeling zorg maal huur maal kindgebonden budget in een cel.",
+    "Kruising kinderopvangtoeslag met de andere drie toeslagen (Panteia: steekproef, niet betrouwbaar).",
+    "Eurostat-equivalent van Awir-niet-gebruik.",
+    "CBS StatLine-kruistabel armoede of SEC maal alle vier de toeslagen tegelijk (86127NED heeft wel huurtoeslag onder armen, niet zorgtoeslag).",
+    "Betaalde microdata (CBS Remote Access, MIMOSI) zijn geen gratis route."
+  ]
+}

@@ -3,7 +3,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { berekenSubthema, Dossier, Kader, uitsplitsing } from "../lib/rekenmodel";
+import { berekenSubthema, Dossier, Kader, marges, uitsplitsing, varianten } from "../lib/rekenmodel";
 
 const [thema, ...vlaggen] = process.argv.slice(2);
 if (!thema) {
@@ -33,10 +33,13 @@ for (const st of kader.subthemas) {
   }
   const r = berekenSubthema(kader, dossier);
   const u = uitsplitsing(kader, dossier, r.voorstel.maatregelIds);
+  // v1.16: vaste varianten en marge per wijziging, zodat publieksteksten die uit datavelden kunnen halen.
+  const v = varianten(kader, dossier, r.voorstel.maatregelIds);
+  const mg = marges(kader, dossier, r.voorstel);
   const dossierMethodiek = dossier.methodiekVersie ?? "1.11";
   const mengvorm = versieGetal(methodiek) >= versieGetal("1.12") && versieGetal(dossierMethodiek) < versieGetal("1.12");
   if (mengvorm) console.log(`${st.id}: dossier onder methodiek ${dossierMethodiek}, gerekend met ${methodiek}: mengvorm, niet publiceerbaar`);
-  const uit = { ...r, uitsplitsing: u, berekend: new Date().toISOString(), kaderVersie: kader.versie, methodiek, dossierMethodiek, mengvorm, concept: kader.status !== "goedgekeurd" || dossier.status !== "goedgekeurd" };
+  const uit = { ...r, uitsplitsing: u, varianten: v, marges: mg, berekend: new Date().toISOString(), kaderVersie: kader.versie, methodiek, dossierMethodiek, mengvorm, concept: kader.status !== "goedgekeurd" || dossier.status !== "goedgekeurd" };
   fs.writeFileSync(path.join(map, st.id, "resultaat.json"), JSON.stringify(uit, null, 2) + "\n");
   const f = (v: { p10: number; p50: number; p90: number }) => `${v.p50.toFixed(0)} (${v.p10.toFixed(0)}-${v.p90.toFixed(0)})`;
   console.log(

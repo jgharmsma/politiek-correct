@@ -40,6 +40,9 @@ export interface Wijziging {
   ijkpunt: { overeenstemming: string; toelichting?: string | null } | null;
   vervangt?: string | null;
   afbouwJaren?: number | null;
+  /** v1.16 (H11.64): punten die de wijziging kan dragen voordat zij uit het pakket valt; randje onder één klein bijeffect. */
+  marge?: number | null;
+  randje?: boolean;
 }
 
 export interface SubdoelPublicatie {
@@ -73,6 +76,11 @@ export interface SubthemaPublicatie {
   duiding?: "geen" | "klein" | "beperkt" | "duidelijk" | "veel" | null;
   /** Mediane achterstand en het deel uit meetcijfers, kosten en bijeffecten (rekenmodel uitsplitsing). */
   uitsplitsing?: { totaal: number; meetcijfers: number; kosten: number; bijeffecten: number } | null;
+  /** v1.16 (H11.63): het gekozen pakket met subdoelen begrensd op de schaal, en zonder bijeffecten. */
+  varianten?: {
+    begrensd: { achterstand: Band; voorzichtig: number | null; duiding: "geen" | "klein" | "beperkt" | "duidelijk" | "veel" };
+    zonderBijeffecten: { achterstand: Band };
+  } | null;
   bewijs: { aandeelGekwantificeerd: number; label: string };
   nuEuropa: number | null;
   verschilAantoonbaar: boolean;

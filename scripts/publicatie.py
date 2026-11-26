@@ -36,6 +36,7 @@ def per_run(mid):
 
 
 afbouw = {a["id"]: a["jaren"] for a in res["voorstel"].get("afgebouwd", [])}
+marge = {x["id"]: x for x in res.get("marges") or []}
 
 
 def maatregel(mid, actie):
@@ -58,6 +59,8 @@ def maatregel(mid, actie):
         "vervangt": m.get("vervangt"),
         # H11.55: geschrapte regeling die wordt afgebouwd, met de termijn in jaren (anders None: direct).
         "afbouwJaren": afbouw.get(mid) if actie == "schrappen" else None,
+        # v1.16 (H11.64): marge in punten voordat de wijziging uit het pakket valt; randje onder één klein bijeffect.
+        "marge": marge.get(mid, {}).get("marge"), "randje": marge.get(mid, {}).get("randje", False),
     }
 
 
@@ -74,7 +77,7 @@ def waarden(sd):
 uit = {
     "thema": thema, "subthema": subthema, "naam": st.get("naam"), "peildatum": res.get("berekend"),
     "kaderVersie": res.get("kaderVersie"), "methodiek": res.get("methodiek") or "1.11",  # rekenversie uit resultaat.json; oudere resultaten zijn onder 1.11 berekend
-    "beleidsscore": res["beleidsscore"], "uitsplitsing": res.get("uitsplitsing"), "bewijs": res["bewijs"], "nuEuropa": res["nu"],
+    "beleidsscore": res["beleidsscore"], "uitsplitsing": res.get("uitsplitsing"), "varianten": res.get("varianten"), "bewijs": res["bewijs"], "nuEuropa": res["nu"],
     # v1.13: ruimte voor beter beleid als som (achterstand), met duiding; oudere resultaten hebben maat "gemiddelde".
     "maat": res.get("maat") or "gemiddelde", "onderdelen": res.get("onderdelen"), "achterstand": res["achterstand"], "duiding": res.get("duiding"),
     "huidigBeleid": res["huidigBeleid"], "aiVoorstel": res["aiVoorstel"], "verschilAantoonbaar": res["verschilAantoonbaar"],

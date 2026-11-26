@@ -66,6 +66,8 @@ export interface Opties {
   /** Alleen dit pakket naast huidig beleid beoordelen (voor de controle met nieuwe trekkingen). */
   vastPakket?: string[];
   controle?: boolean;
+  /** v1.16: subdoelen ook in de pakketwaarde begrenzen op de schaal (0-100); alleen voor de vaste variant. */
+  begrensPakket?: boolean;
 }
 
 export interface Pakket {
@@ -430,7 +432,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   const nevenHuidig = Array.from({ length: N }, (_, i) => nevenSom(i, huidigLijst));
 
   function pakketwaarde(i: number, set: string[]): number {
-    const scores = subdoelScores(i, set, false);
+    const scores = subdoelScores(i, set, opties.begrensPakket === true);
     if (heeftKosten) scores.push(50 - (kostenPerHh(i, set) / KOSTEN_EURO_PER_50_PUNTEN) * 50);
     // v1.13: som, niet gemiddelde. Eén punt is één punt op de meetlat van één doel; de keuze verandert niet.
     const som = scores.reduce((a, b) => a + b, 0);
@@ -700,4 +702,69 @@ export function uitsplitsing(
   const a = ach(zonderNeven);
   const b = ach(zonderKosten);
   return { totaal, meetcijfers: b, kosten: a - b, bijeffecten: totaal - a };
+}
+
+/**
+ * Vaste modelvarianten (v1.16, H11.63): het gekozen pakket opnieuw doorgerekend met subdoelen begrensd op de schaal
+ * (het deel voorbij het beste tiende van Europa telt niet), en zonder bijeffecten. Zo komen terugkerende vragen van
+ * toetsers uit de data in plaats van uit een eigen herberekening. Verandert de keuze niet.
+ */
+export function varianten(
+  kader: Kader,
+  dossier: Dossier,
+  voorstel: string[],
+  opties: Opties = {}
+): { begrensd: { achterstand: Verdeling; voorzichtig: number | null; duiding: Duiding }; zonderBijeffecten: { achterstand: Verdeling } } {
+  const opt: Opties = { ...opties, gevoeligheid: false, controle: false, vastPakket: voorstel };
+  const voorzichtigVan = (r: SubthemaResultaat) =>
+    r.kandidaten.find((k) => k.maatregelIds.length === voorstel.length && k.maatregelIds.every((id) => voorstel.includes(id)))?.voorzichtig ?? null;
+  const b = berekenSubthema(kader, dossier, { ...opt, begrensPakket: true });
+  const zonderNeven: Dossier = structuredClone(dossier);
+  for (const r of zonderNeven.scoringen) for (const m of r.maatregelen) { m.neveneffecten = []; m.checks = {}; }
+  const z = berekenSubthema(kader, zonderNeven, opt);
+  const vb = voorzichtigVan(b);
+  return { begrensd: { achterstand: b.achterstand, voorzichtig: vb, duiding: duidingVan(vb) }, zonderBijeffecten: { achterstand: z.achterstand } };
+}
+
+/** Een maatregel staat "op het randje" (v1.16, H11.64) als zijn marge kleiner is dan één klein bijeffect (2 punten). */
+export const MARGE_RANDJE = BIJEFFECT_STAP[1] * 100;
+
+/**
+ * Marge per wijziging van het voorstel (v1.16, H11.64): hoeveel de voorzichtige verbetering daalt als een toegevoegde
+ * maatregel eruit gaat of een geschrapte maatregel terugkomt. Dat is het extra nadeel dat de maatregel kan dragen
+ * voordat hij uit het pakket valt (de omslagpunt-proef van huur, 2026-11-17). Null als de verandering een harde regel
+ * of een vereiste dekking schendt; dan is de keuze geen afweging.
+ */
+export function marges(
+  kader: Kader,
+  dossier: Dossier,
+  voorstel: Pakket,
+  opties: Opties = {}
+): { id: string; wijziging: "toegevoegd" | "geschrapt"; marge: number | null; randje: boolean; reden?: string }[] {
+  const opt: Opties = { ...opties, gevoeligheid: false, controle: false };
+  const voorzichtig = (set: string[]): { v: number | null; reden?: string } => {
+    const r = berekenSubthema(kader, dossier, { ...opt, vastPakket: set });
+    const k = r.kandidaten.find((x) => x.maatregelIds.length === set.length && x.maatregelIds.every((id) => set.includes(id)));
+    if (k) return { v: k.voorzichtig };
+    return { v: null, reden: r.uitgesloten.find((u) => u.maatregelIds.length === set.length && u.maatregelIds.every((id) => set.includes(id)))?.reden };
+  };
+  const basis = voorzichtig(voorstel.maatregelIds).v;
+  const uit: ReturnType<typeof marges> = [];
+  const lijst: [string, "toegevoegd" | "geschrapt", string[]][] = [
+    ...voorstel.toegevoegd.map((id): [string, "toegevoegd", string[]] => [id, "toegevoegd", voorstel.maatregelIds.filter((x) => x !== id)]),
+    ...voorstel.geschrapt.map((id): [string, "geschrapt", string[]] => [id, "geschrapt", [...voorstel.maatregelIds, id]]),
+  ];
+  // Een geschrapte maatregel die een variant in het voorstel vervangt (H11.52e), is geen losse keuze.
+  const variantVan = (id: string) => dossier.maatregelen.find((m) => voorstel.maatregelIds.includes(m.id) && [m.vervangt ?? []].flat().includes(id))?.id;
+  for (const [id, wijziging, set] of lijst) {
+    const v = wijziging === "geschrapt" ? variantVan(id) : undefined;
+    if (v) {
+      uit.push({ id, wijziging, marge: null, randje: false, reden: `vervangen door variant ${v}` });
+      continue;
+    }
+    const a = voorzichtig(set);
+    const marge = basis === null || a.v === null ? null : basis - a.v;
+    uit.push({ id, wijziging, marge, randje: marge !== null && marge < MARGE_RANDJE, ...(a.reden ? { reden: a.reden } : {}) });
+  }
+  return uit;
 }

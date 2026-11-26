@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { rekenFormule } from "./expressie";
-import { berekenSubthema, bijeffectPunten, duidingVan, INDICATIEF_KLASSE, schaalScore, telAlsBewijs, uitsplitsing } from "./subthema";
+import { berekenSubthema, bijeffectPunten, duidingVan, INDICATIEF_KLASSE, marges, MARGE_RANDJE, schaalScore, telAlsBewijs, uitsplitsing, varianten } from "./subthema";
 import { maakRng, mediaan, trekKosten } from "./kans";
 import { Dossier, DossierMaatregel, Kader, ScoringMaatregel } from "./types";
 
@@ -723,4 +723,34 @@ test("v1.14: een pakket met een variant naast de vervangen huidige maatregel rek
   const r = berekenSubthema(kader, d, opties);
   assert.ok(r.kandidaten.some((k) => k.maatregelIds.length === 1 && k.maatregelIds[0] === "aftrek-laag"));
   assert.deepEqual(r.voorstel.toegevoegd, ["aftrek-laag"]);
+});
+
+test("v1.16: marge per maatregel; een kleine winst staat op het randje, een grote niet", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "groot", onderdeelHuidigBeleid: false, kosten: gratis },
+      { id: "klein", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("groot", 20), maatregel("klein", 0, { neveneffecten: [{ uitkomstdoel: "D5", score: 0.5 }] })]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  assert.deepEqual([...r.voorstel.toegevoegd].sort(), ["groot", "klein"]);
+  const m = new Map(marges(kader, d, r.voorstel, opties).map((x) => [x.id, x]));
+  assert.ok(m.get("groot")!.marge! > MARGE_RANDJE && !m.get("groot")!.randje);
+  assert.ok(m.get("klein")!.marge! > 0 && m.get("klein")!.marge! < MARGE_RANDJE && m.get("klein")!.randje);
+});
+
+test("v1.16: variant begrensd telt het deel voorbij de schaal niet, zonder bijeffecten laat ze weg", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("b", 80, { neveneffecten: [{ uitkomstdoel: "D5", score: 2 }] })]
+  );
+  const r = berekenSubthema(kader, d, opties);
+  const v = varianten(kader, d, r.voorstel.maatregelIds, opties);
+  assert.ok(v.begrensd.achterstand.p50 < r.achterstand.p50 - 5, `begrensd ${v.begrensd.achterstand.p50} tegen ${r.achterstand.p50}`);
+  assert.ok(v.zonderBijeffecten.achterstand.p50 < r.achterstand.p50 - 5);
 });

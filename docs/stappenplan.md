@@ -1,6 +1,6 @@
 # Stappenplan en overdracht
 
-Laatst bijgewerkt: 2026-11-17. Dit is het startpunt voor elke nieuwe sessie, ook vanuit een ander Claude-account of een andere tool: wat het project is, hoe we werken, wat er staat en wat de volgende taken zijn. Werk het bij aan het eind van elke sessie: pas "Stand" en "Volgende taken" aan, zet besluiten in de tabel en laat oude verslagen weg (die staan in git). Oudere historie: `docs/historie.md`.
+Laatst bijgewerkt: 2026-11-26. Dit is het startpunt voor elke nieuwe sessie, ook vanuit een ander Claude-account of een andere tool: wat het project is, hoe we werken, wat er staat en wat de volgende taken zijn. Werk het bij aan het eind van elke sessie: pas "Stand" en "Volgende taken" aan, zet besluiten in de tabel en laat oude verslagen weg (die staan in git). Oudere historie: `docs/historie.md`.
 
 ## In het kort
 
@@ -25,8 +25,9 @@ Deze staan ook in het Claude-geheugen van één account; hier zijn ze voor ieder
 | Toetser | in de 1.14-ronde: Claude Sonnet-subagent (general-purpose) die `.claude/agents/pc-toetser.md` volgt; Codex/GPT via de runner als dat tegoed heeft | rapporten `*.toets-N.md` |
 | Visuele review / QA | subagents `sofie` en `juno`, alleen op verzoek | |
 
-## Werkwijze per subthema (methodiek 1.14)
+## Werkwijze per subthema (methodiek 1.16)
 
+0. Per thema eerst signalering en verkenning (modus `signalering` en `verkenning`), dan het kader. Eén pilot-subthema helemaal tot publicatie, daarna de rest.
 1. Inventaris (`inventaris.json`/`.md`) met vaste structuur: `vervangt`, `conflicteertMet`, `dekking.vereist`, `zelfdeAlsSchrappen`, `verplichtDoor`, `kostenAfhankelijkVan`.
 2. Neutraal `sjabloon.json`, blind scoren in een aparte blinde repo (drie runs en een spiegelrun). Blinde repo's: `politiek-correct-blind` (huur), `-blind-2` (dakloosheid), `-blind-3` (koopmarkt), `-blind-4` (verduurzaming). De sleutel (`sjabloon-sleutel.json`) nooit naar een blinde repo.
 3. `python3 scripts/dossier.py onderzoek/wonen/<subthema> <versie> [toelichting]` bouwt `dossier.json`; daarna `python3 scripts/voorcheck.py onderzoek/wonen/<subthema>` (FOUT eerst herstellen).
@@ -62,25 +63,33 @@ Losse branch: `task/task_60e645daa3` (rooktest runnerketen, 31-10), niet samenge
 
 ## Volgende taken
 
-In volgorde van belang. Kleine punten mogen samen in één ronde. Aanleiding voor 1 tot en met 5: externe review (OpenAI Astra, 2026-11-17), beoordeeld door de hoofdagent. Kern: de grootste winst zit in de keuze van de vraag en de aannames, niet in meer toetsrondes.
+In volgorde van belang.
 
-1. **Marge per maatregel op de pagina (na taak 2).** De omslagpunt-proef en de gerichte herscoring van huur zijn klaar (`docs/proef-omslagpunt-huur.md`): dossier versie 7, uitkomst ongewijzigd (91,2, "veel"), maar de lokale referentiehuur en regulering tot 250 punten staan met een kleine marge in het pakket. Toon dat zodra de marge vaste uitvoer is.
-2. **Vaste modelvarianten in het rekenmodel**, met voorrang voor "effecten begrensd op de schaal van 100". Bij huur geeft dat 54,7 in plaats van 91,2 (toetser, `publiek.toets-6.md`). Laat `reken.ts`/`publicatie.py` dit vast berekenen en opslaan. Verandert de duiding erdoor, dan staat de variant bij de hoofdconclusie op de pagina en niet alleen in de toelichting. Ook "pakket zonder bijeffecten", en per maatregel in het voorstel de marge (het kleinste extra nadeel waarbij hij uitvalt; methode in `scripts/omslagpunt.ts`). Een marge onder 2 punten toont de pagina als "op het randje".
-3. **Toetsen sneller routeren (methodiek 1.16, op te nemen bij H11.47-48).** Drie routes: (a) een fout die de pakketkeuze kan veranderen gaat terug naar de onderzoeker; (b) een woordkeuze herstelt de hoofdagent direct, zonder nieuwe publiekstoets; (c) een vraag die bij meerdere toetsen terugkomt, wordt een vaste uitvoer van de code (zoals taak 2). Aanleiding: huur had 5 dossiertoetsen en 7 publiekstoetsen.
-4. **Beslissende aanname per subthema.** Bij het kader of de inventaris één vraag beantwoorden: welke aanname kan ons het verkeerde pakket laten kiezen? Wat je als eerste uitzoekt hangt af van het soort vraag: verdeling (rekenvoorbeelden van huishoudens, bereik, niet-gebruik), toegang en capaciteit (de beperkende factor, verschuiving van de wachtrij), lange termijn (de beslissende maatregel onder twee plausibele ontwikkelingen), rechten en bestuur (bevoegdheid, afruil, welke keuze een waardeoordeel is). Een richtlijn voor de volgende thema's, geen extra verplichte toets.
-5. **Doorlooptijd meten bij huur.** Uit git-historie en toetsrapporten: hoeveel tijd ging naar nieuw inzicht en hoeveel naar het opnieuw verpakken of controleren van een bekend inzicht. Dat bepaalt of rekencode, onderzoek of redactie het meest oplevert.
-6. **Argumententoets en ijkpunt.** Live staan methodiek 1.15 en `/argumenten`. Nog niet gebouwd: bronkoppelingen, een steekproef door mensen op de classificaties, en een herberekening van een echt dossier. Per dossier de sterkste concrete tegenwerping van een uitvoerder, expert of betrokkene vastleggen (welke groep, welk effect, welke termijn): gaat zij over hetzelfde als het model, toets de aanname; gaat zij over een andere groep of uitkomst, maak zichtbaar wat het advies daarover kan zeggen. `onderzoek/wonen/*/ijkpunt.json` staat nog op concept en kent de 1.14-voorstellen niet.
-7. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; het label "Besparing door schrappen" bij afbouw; afronding 0,2 tegenover 0,3 bij woningbouw.
-8. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
-9. **Woningbouw naar 1.14?** Nagaan of 1.14 (verplicht door hoger recht, afhankelijke kosten, pakket met variant) woningbouw raakt. Zo niet: zo laten en vastleggen.
-10. **Volgende thema's.** De oudere kaders opnieuw opzetten volgens de werkwijze van Wonen, met de beslissende aanname uit taak 4, te beginnen met de thema's waarvan het kader al goedgekeurd is. Runner-taken kosten geld: eerst akkoord van Jaap.
+1. **Tweede thema: bestaanszekerheid (methodiek 1.16).** Akkoord van Jaap op de aanpak (26-11). Runner-taken kosten geld: elke golf eerst kort melden. Fasen:
+   1. **Verkenning en signalering** (2 runner-taken, tegelijk): wachtrij `onderzoek/runner/2026-11-26-bestaanszekerheid-golf1.jsonl` staat klaar, nog niet ingediend. Daarna toets (Sonnet-subagent of Codex).
+   2. **Kader herzien** (1 taak): kader v1 is van 31-10 onder methodiek 1.2. Bekende punten: het kostensubdoel heet `netto-budgettaire-last` terwijl het sinds 1.4 maatschappelijke kosten meet; toeslagenstelsel en arbeidsongeschiktheid staan op concept; lessen 11 tot en met 23 uit `pc-onderzoeker.md` nalopen; signalering en verkenning verwerken. Daarna kadertoets.
+   3. **Pilot minimuminkomen-armoede** tot en met publicatie: inventaris (met alle oplossingen uit de verkenning), voorcheck, toets, sjabloon, drie blinde runs en een spiegelrun in een nieuwe blinde repo, dossier, voorcheck, rekenen, dossiertoets, publiekstekst met getallencheck, publiekstoets, deploy.
+   4. **Overige vier subthema's**, met de lessen uit de pilot in de opdrachten.
+   Schatting tot en met de pilot: 10 tot 15 runner-taken plus toetsen.
+2. **Woningbouw naar 1.14?** De uitgebreide voorcheck meldt bij woningbouw (dossier onder 1.13) twee maatregelen zonder budgettair effect. Nagaan of 1.14 woningbouw raakt; zo niet, vastleggen.
+3. **Argumententoets en ijkpunt.** Bronkoppelingen, een steekproef door mensen op de classificaties, een herberekening van een echt dossier. `onderzoek/wonen/*/ijkpunt.json` staat nog op concept.
+4. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; afronding 0,2 tegenover 0,3 bij woningbouw.
+5. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
+6. **Doorlooptijd meten** (uit de externe review): bij het pilot-subthema per fase bijhouden hoeveel tijd naar nieuw inzicht ging en hoeveel naar herstel.
 
-Afgerond: themapagina en subthemapagina's Wonen tonen verbeterruimte (+getal) en stand nu (van 100) als twee aparte getallen (commits `26836cd` tot `e36df96`).
+Afgerond: omslagpunt-proef en gerichte herscoring huur (`docs/proef-omslagpunt-huur.md`); methodiek 1.16 met vaste varianten en marge per maatregel in het rekenmodel en op de pagina's, uitgebreide voorcheck, `scripts/getallencheck.py`, verkenningsmodus en zelfcontrole in `pc-onderzoeker.md`, toetsroutes in `pc-toetser.md`.
+
+## Werkwijze per subthema: controles door de maker (1.16)
+
+- Onderzoeker draait vóór oplevering zelf: geldige JSON, `scripts/voorcheck.py` (dossiertaken), `npm run -s bronnencheck -- <thema> <bestanden>`. Werkbestanden in `/tmp`.
+- Hoofdagent draait vóór een publiekstoets `python3 scripts/getallencheck.py <thema> <subthema>` en herstelt woordkeuzes zelf (route redactie).
+- Opdrachten aan scorers vragen nooit iets te verrekenen dat een subdoel al meet (les 33). Voorbeelden van goede opdrachten: `onderzoek/runner/2026-11-18-huur-d4-herstel.jsonl` en `2026-11-26-bestaanszekerheid-golf1.jsonl`.
 
 ## Besluiten (recent)
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-26 | Methodiek 1.16: verkenning vooraf (oplossingen buiten partijprogramma's, sterkste tegenwerpingen, beslissende aannames, peilingen als context), pilot-subthema eerst, zelfcontrole door de maker, toetsroutes, vaste varianten en marge per maatregel. Tweede thema: bestaanszekerheid, pilot minimuminkomen-armoede. |
 | 2026-11-18 | Huur dossier v7: gerichte D4-herscoring (na toets zonder verrekening van huurvoordeel) houdt het nadeel voor woningzoekenden op klein; pakket en uitkomst ongewijzigd, geen deploy nodig. Opdrachten aan scorers vragen nooit iets te verrekenen dat een subdoel al meet. |
 | 2026-11-17 | Omslagpunt-proef huur: pakket wisselt bij 1 tot 2 punten extra nadeel voor woningzoekenden, hoofdgetal en duiding niet. Pagina blijft; marge per maatregel wordt vaste uitvoer (1.16). |
 | 2026-11-17 | Externe review (Astra) beoordeeld: geen extra controles vooraf voor alle thema's. Eerst een omslagpunt-proef op huur en vaste modelvarianten; toetsroutering en beslissende aanname worden methodiek 1.16 als de proef ze onderbouwt. |

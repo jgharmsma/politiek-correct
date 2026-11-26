@@ -54,7 +54,10 @@ function WijzigingKaart({ w, s }: { w: Wijziging; s: SubthemaPublicatie }) {
   return (
     <Kaart className="flex h-full flex-col gap-3">
       <div className="space-y-1">
-        <Label>{actieLabel(w, s)}</Label>
+        <div className="flex flex-wrap gap-1.5">
+          <Label>{actieLabel(w, s)}</Label>
+          {w.randje ? <Label>Op het randje</Label> : null}
+        </div>
         <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
           {tekst?.naam ?? w.naam}
         </h3>
@@ -62,6 +65,11 @@ function WijzigingKaart({ w, s }: { w: Wijziging; s: SubthemaPublicatie }) {
       <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
         {tekst?.tekst}
       </p>
+      {w.randje ? (
+        <p className="text-sm" style={{ color: "var(--muted)" }}>
+          Deze keuze staat op het randje: een klein extra nadeel, minder dan het kleinste effect dat we meten, kan haar omdraaien.
+        </p>
+      ) : null}
       {vervanger ? (
         <p className="text-sm" style={{ color: "var(--muted)" }}>
           In plaats daarvan: {s.publiek!.maatregelen[vervanger.id]?.naam ?? vervanger.naam}.
@@ -255,6 +263,21 @@ export default async function SubthemaPagina({ params }: { params: Promise<{ sub
                 {fmt(s.uitsplitsing.meetcijfers)} uit de cijfers die we meten, {fmt(s.uitsplitsing.kosten)} uit kosten en{" "}
                 {fmt(s.uitsplitsing.bijeffecten)} uit bijeffecten op andere doelen, zoals regeldruk of inkomen. Bijeffecten zijn inschattingen
                 van richting en grootte, geen metingen. Een negatief getal werkt in het nadeel van het voorstel.
+              </Tekst>
+            ) : null}
+            {s.varianten && s.duiding && s.varianten.begrensd.duiding !== s.duiding ? (
+              <Tekst>
+                <strong style={{ color: "var(--foreground)" }}>Als het deel voorbij de schaal niet meetelt:</strong> een deel van de
+                winst ligt voorbij het beste tiende van Europa. Telt dat deel niet mee, dan is de verbeterruimte ongeveer{" "}
+                {plus(s.varianten.begrensd.achterstand.p50)} punten: {DUIDING[s.varianten.begrensd.duiding]}.
+              </Tekst>
+            ) : null}
+            {s.wijzigingen.some((w) => w.randje) ? (
+              <Tekst>
+                <strong style={{ color: "var(--foreground)" }}>Op het randje:</strong>{" "}
+                {s.wijzigingen.filter((w) => w.randje).length === 1 ? "één wijziging staat" : `${s.wijzigingen.filter((w) => w.randje).length} wijzigingen staan`}{" "}
+                met een kleine marge in het voorstel. Een iets ander oordeel over een effect kan die keuze omdraaien. Ze zijn bij de
+                maatregelen gemarkeerd.
               </Tekst>
             ) : null}
             {som ? <LeesRuimte /> : <LeesUitleg herzien={wordtHerzien(s.methodiek)} />}

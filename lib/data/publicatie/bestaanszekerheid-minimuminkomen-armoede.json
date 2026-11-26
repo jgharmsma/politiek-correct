@@ -1,0 +1,1509 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "minimuminkomen-armoede",
+  "naam": "Minimuminkomen en armoede",
+  "peildatum": "2026-11-26T20:10:15.454Z",
+  "kaderVersie": 2,
+  "methodiek": "1.14",
+  "beleidsscore": {
+    "p10": 75.31854049287489,
+    "p50": 84.44977353108138,
+    "p90": 91.93403747531298
+  },
+  "uitsplitsing": {
+    "totaal": 15.550226468918623,
+    "meetcijfers": 10.68082656595709,
+    "kosten": -0.18946417110944935,
+    "bijeffecten": 5.058864074070982
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 3.1815933654348556,
+        "p50": 8.184826096497417,
+        "p90": 15.048055880610908
+      },
+      "voorzichtig": 4.652091305116108,
+      "duiding": "klein"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 3.2992933460357934,
+        "p50": 10.491362394847641,
+        "p90": 19.133829451351875
+      }
+    }
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "nuEuropa": 91.70731707317073,
+  "maat": "som",
+  "onderdelen": 3,
+  "achterstand": {
+    "p10": 8.065962524687029,
+    "p50": 15.550226468918623,
+    "p90": 24.681459507125112
+  },
+  "duiding": "beperkt",
+  "huidigBeleid": {
+    "p10": 91.093191801253,
+    "p50": 91.24235781422806,
+    "p90": 91.42730670034551
+  },
+  "aiVoorstel": {
+    "p10": 90.97410668104976,
+    "p50": 92.91102857476993,
+    "p90": 95.99792244577671
+  },
+  "verschilAantoonbaar": true,
+  "robuust": true,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-commissie-huurtoeslag-plus",
+        "m-commissie-wkb-103-114",
+        "m-bijstand-participatiewet",
+        "m-participatiewet-begeleiding",
+        "m-wkb-afbouw-steiler",
+        "m-noodfonds-energie",
+        "m-ambtshalve-bijstand",
+        "m-bijstand-niet-willen-werken",
+        "m-partnertoets-afschaffen",
+        "m-wml-5-gekoppeld",
+        "m-verrekening-vast-variabel"
+      ],
+      "overlap": 0.9285714285714286,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel armoederisico",
+      "voorstel": [
+        "m-bijstand-participatiewet",
+        "m-noodfonds-energie",
+        "m-participatiewet-begeleiding",
+        "m-wkb-afbouw-steiler",
+        "m-ambtshalve-bijstand",
+        "m-bijstand-niet-willen-werken",
+        "m-commissie-huurtoeslag-plus",
+        "m-partnertoets-afschaffen",
+        "m-koppeling-handhaven",
+        "m-wml-18-gekoppeld",
+        "m-verrekening-vast-variabel"
+      ],
+      "overlap": 0.6875,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel armoedekloof",
+      "voorstel": [
+        "m-bijstand-participatiewet",
+        "m-noodfonds-energie",
+        "m-participatiewet-begeleiding",
+        "m-wkb-afbouw-steiler",
+        "m-bijstand-niet-willen-werken",
+        "m-ambtshalve-bijstand",
+        "m-partnertoets-afschaffen",
+        "m-commissie-huurtoeslag-plus",
+        "m-wml-5-gekoppeld"
+      ],
+      "overlap": 0.9230769230769231,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 10.242808179366506,
+    "verwacht": 15.150816087300484
+  },
+  "kostenPerHuishouden": {
+    "p10": -4.51134450744892,
+    "p50": 0.32820426553088605,
+    "p90": 6.458029561103453
+  },
+  "breedte": {
+    "positief": 0.7493837898354666,
+    "negatief": 0.22255795686077412,
+    "neutraal": 0.02805825330375926,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": 2
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": 1
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": 0
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": 2
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": 1
+      },
+      {
+        "groep": "pensioen",
+        "netto": 2
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": -1
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": 2
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "armoederisico",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "% van de personen",
+      "indicator": "At-risk-of-poverty rate: aandeel personen met een gestandaardiseerd besteedbaar inkomen na sociale overdrachten onder 60 procent van de nationale mediaan (Eurostat ilc_li02, statinfo MED_EI, rskpovth B_60, leeftijd totaal)",
+      "huidig": {
+        "waarde": 13.4,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-028",
+          "citaat": "13.4",
+          "vindplaats": "ilc_li02, statinfo=MED_EI, rskpovth=B_60, unit=PC, sex=T, age=TOTAL, geo=NL, time=2025. H11.31: gefilterd op land, jaar en eenheid. In de doorsnede zonder geo komt 13.4 twee keer voor (NL en FI)."
+        }
+      },
+      "schaalBasis": "eu27",
+      "nu": 83.41463414634146,
+      "huidigBeleid": {
+        "p10": 82.186383602506,
+        "p50": 82.48471562845612,
+        "p90": 82.85461340069102
+      },
+      "aiVoorstel": {
+        "p10": 81.94821336209952,
+        "p50": 85.82205714953986,
+        "p90": 91.9958448915534
+      },
+      "waardeHuidigBeleid": 13.476253318466597,
+      "waardeVoorstel": 13.20259131373773
+    },
+    {
+      "id": "armoedekloof",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de armoedegrens",
+      "indicator": "Relative median at-risk-of-poverty gap: afstand tussen het mediane gestandaardiseerde inkomen van mensen onder de drempel en de drempel, als percentage van de drempel (ilc_li11, MED_EI, B_60, leeftijd totaal)",
+      "huidig": {
+        "waarde": 16.0,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-030",
+          "citaat": "16.0",
+          "vindplaats": "ilc_li11, statinfo=MED_EI, rskpovth=B_60, sex=T, age=TOTAL, unit=PC, geo=NL, time=2025"
+        }
+      },
+      "schaalBasis": "eu27",
+      "nu": 100,
+      "huidigBeleid": {
+        "p10": 100,
+        "p50": 100,
+        "p90": 100
+      },
+      "aiVoorstel": {
+        "p10": 100,
+        "p50": 100,
+        "p90": 100
+      },
+      "waardeHuidigBeleid": 16.62,
+      "waardeVoorstel": 16.62
+    },
+    {
+      "id": "niet-gebruik-bijstand",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de rechthebbenden",
+      "indicator": "Niet-gebruik van de algemene bijstand: aandeel rechthebbende huishoudens (smalle definitie Inspectie SZW) dat de bijstand niet ontvangt. Een meting, 1 januari 2018.",
+      "huidig": {
+        "waarde": 35,
+        "jaar": 2018,
+        "bron": {
+          "id": "BES-047",
+          "citaat": "Volgens de smalle definitie zijn er 170 duizend huishoudens die waarschijnlijk recht hebben op bijstand en hier geen gebruik van maken, dit komt neer op circa 35% van de rechthebbende huishoudens.",
+          "vindplaats": "Inspectie SZW, Niet-gebruik van de algemene bijstand, 30 april 2021, p. 15, smalle definitie, peildatum 1 januari 2018"
+        }
+      },
+      "schaalBasis": null
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null,
+      "schaalBasis": null
+    },
+    {
+      "id": "voorwaarden-bijstand",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "niet vastgesteld",
+      "indicator": "Mate van verplichtingen, tegenprestatie of sanctionering in de bijstand bij gelijk doelbereik van het minimuminkomen. Niet gemeten.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "werknemer",
+      "naam": "Werknemer",
+      "aantalPersonen": 7099700,
+      "kwetsbaar": false
+    },
+    {
+      "id": "zelfstandige",
+      "naam": "Zelfstandige",
+      "aantalPersonen": 1474300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "werkloosheidsuitkering",
+      "naam": "Ontvanger van een werkloosheidsuitkering",
+      "aantalPersonen": 72200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "sociale-voorziening",
+      "naam": "Ontvanger van een sociale voorziening",
+      "aantalPersonen": 572500,
+      "kwetsbaar": false
+    },
+    {
+      "id": "arbeidsongeschikt",
+      "naam": "Arbeidsongeschikte",
+      "aantalPersonen": 544300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "pensioen",
+      "naam": "Pensioenontvanger",
+      "aantalPersonen": 3347100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "schoolkind-student",
+      "naam": "Schoolkind of student",
+      "aantalPersonen": 3993300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "overig-zonder-inkomen",
+      "naam": "Overige personen zonder inkomen",
+      "aantalPersonen": 408100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-buiten-statistiek",
+      "naam": "Overige inwoners buiten de armoedestatistiek en buiten institutionele huishoudens",
+      "aantalPersonen": 142242,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [],
+  "wijzigingen": [
+    {
+      "id": "m-ambtshalve-bijstand",
+      "actie": "toevoegen",
+      "naam": "Ambtshalve toekenning van de bijstandsnorm op inkomensregistratie",
+      "instrument": {
+        "instrument": "Ambtshalve toekenning van de bijstandsnorm zodra het inkomen onder de norm valt, op gegevens van de Belastingdienst en UWV, zonder aanvraag. Wetswijziging en volledige leefvormgegevens zijn voorwaarden. Analogie: de Toeslagenwet blokkeert ambtshalve toekenning zolang leefvormgegevens ontbreken. Werking voor de bijstand is niet bewezen.",
+        "doelgroep": "Huishoudens met inkomen onder de bijstandsnorm die nu geen aanvraag doen.",
+        "omvang": "Sluit een groot deel van het niet-gebruik. Conflict met S24.",
+        "looptijd": "Doorlopend na wetswijziging en gegevenskoppeling."
+      },
+      "kosten": {
+        "waarde": 90,
+        "laag": 22.5,
+        "hoog": 360
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 1500,
+        "laag": 375,
+        "hoog": 6000
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-bijstand",
+          "soorten": [
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 1
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 2
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 6.832744179455717,
+      "randje": false
+    },
+    {
+      "id": "m-commissie-huurtoeslag-plus",
+      "actie": "toevoegen",
+      "naam": "Huurtoeslag plus 149 euro per maand",
+      "instrument": {
+        "instrument": "Huurtoeslag plus 149 euro per maand voor alle huishoudtypen in de tabel. De werking is extra besteedbaar inkomen, niet een wooninstrument buiten dit subthema.",
+        "doelgroep": "Ontvangers van huurtoeslag.",
+        "omvang": "Pakket van ongeveer 6,0 miljard. In een vergelijkbare raming kost 77 euro huurtoeslagverhoging 1,5 miljard; 149/77 keer 1,5 miljard is circa 2,90 miljard. Conflict met S32.",
+        "looptijd": "Doorlopend na parameterwijziging."
+      },
+      "kosten": {
+        "waarde": 15,
+        "laag": 3.75,
+        "hoog": 60
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 2915,
+        "laag": 1500,
+        "hoog": 6000
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 2
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.9403042405058848,
+      "randje": true
+    },
+    {
+      "id": "m-bijstand-niet-willen-werken",
+      "actie": "toevoegen",
+      "naam": "Geen bijstand voor wie kan maar niet wil werken",
+      "instrument": {
+        "instrument": "Voor wie kan maar niet wil werken vervalt het recht op bijstand. Gemeenten en UWV krijgen middelen om beter te toetsen. Alleen wie zelf niet kan rondkomen houdt recht op een uitkering.",
+        "doelgroep": "Bijstandsontvangers van wie wordt beoordeeld dat zij kunnen maar niet willen werken.",
+        "omvang": "Geen raming van het aantal gevallen. Conflict met S09. Een verhoging van de bijstand staat apart (S22).",
+        "looptijd": "Doorlopend na aanscherping."
+      },
+      "kosten": {
+        "waarde": 20,
+        "laag": 5,
+        "hoog": 80
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -150,
+        "laag": -600,
+        "hoog": -37.5
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": -1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 1.7746552865793426,
+      "randje": true
+    },
+    {
+      "id": "m-partnertoets-afschaffen",
+      "actie": "toevoegen",
+      "naam": "Partnertoets in de bijstand schrappen",
+      "instrument": {
+        "instrument": "De partnertoets in de bijstand vervalt, zodat samenwonenden dezelfde bijstand krijgen als alleenstaanden. Dit is ruimer dan alleen het schrappen van de kostendelersnorm (S45).",
+        "doelgroep": "Samenwonenden waarvan een of beide partners bijstand zou kunnen krijgen.",
+        "omvang": "Geen raming. Ruimer dan de kostendelersnorm van 0,4 miljard, omdat ook partners van werkenden bijstand kunnen krijgen. Conflict met S45 en S39.",
+        "looptijd": "Doorlopend na wetswijziging."
+      },
+      "kosten": {
+        "waarde": 20,
+        "laag": 5.0,
+        "hoog": 80
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 820,
+        "laag": 200,
+        "hoog": 3200
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 2
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.8743845602997915,
+      "randje": true
+    },
+    {
+      "id": "m-commissie-wkb-103-114",
+      "actie": "toevoegen",
+      "naam": "Kindgebonden budget plus 103 tot 114 euro per kind per maand",
+      "instrument": {
+        "instrument": "Kindgebonden budget plus 103 tot 114 euro per kind per maand, afhankelijk van het aantal kinderen.",
+        "doelgroep": "Ontvangers van kindgebonden budget.",
+        "omvang": "Rest van een pakket van ongeveer 6,0 miljard na het huurtoeslagdeel S12. Vervangt S04. Conflict met S10, S25, S36, S20 en S37.",
+        "looptijd": "Doorlopend na parameterwijziging."
+      },
+      "kosten": {
+        "waarde": 10,
+        "laag": 2.5,
+        "hoog": 40
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 3110,
+        "laag": 775,
+        "hoog": 6000
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 2
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": "m-wkb",
+      "afbouwJaren": null,
+      "marge": 0.9476095921764056,
+      "randje": true
+    },
+    {
+      "id": "m-wml-5-gekoppeld",
+      "actie": "toevoegen",
+      "naam": "Minimumloon plus 5 procent, bijstand en AOW gekoppeld",
+      "instrument": {
+        "instrument": "Wettelijk minimumloon plus 5 procent (17,88 euro per uur in 2030). AOW, bijstand, Wajong en huurtoeslag koppelen mee; de grens van het volwassenloon gaat naar 18 jaar. Een smallere variant koppelt alleen de bijstand.",
+        "doelgroep": "Werknemers op het wettelijk minimumloon en ontvangers van de meekoppelende uitkeringen.",
+        "omvang": "Brede koppeling 3,5 miljard euro. Alleen bijstand 0,4 miljard. Vervangt S27. Conflict met S13, S41, S43 en S32.",
+        "looptijd": "Naar 17,88 euro in 2030; daarna doorlopend."
+      },
+      "kosten": {
+        "waarde": 15,
+        "laag": 3.75,
+        "hoog": 60
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 3515,
+        "laag": 400,
+        "hoog": 7000
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 2
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": "m-wml-indexatie",
+      "afbouwJaren": null,
+      "marge": 0.48801596310840445,
+      "randje": true
+    },
+    {
+      "id": "m-akw",
+      "actie": "schrappen",
+      "naam": "Algemene Kinderbijslagwet (kinderbijslag)",
+      "instrument": {
+        "instrument": "Kinderbijslag op de begroting sociale zaken, artikel 10.",
+        "doelgroep": "Huishoudens met kinderen die recht hebben op kinderbijslag.",
+        "omvang": "Uitgaven 5.127,685 miljoen euro in 2027 en 5.049,130 miljoen in 2030. Conflict met S20, S36 en S17.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 40,
+        "laag": 10.0,
+        "hoog": 160
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 5089,
+        "laag": 5049,
+        "hoog": 5128
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 2
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.44086021432012323,
+      "randje": true
+    },
+    {
+      "id": "m-basisniveau-gemeente",
+      "actie": "schrappen",
+      "naam": "Basisniveau aanvullende gemeentelijke armoederegelingen",
+      "instrument": {
+        "instrument": "In overleg met gemeenten komen vereenvoudiging en een minimum basisniveau van aanvullende gemeentelijke regelingen, zodat het aanbod minder van de postcode afhangt.",
+        "doelgroep": "Huishoudens die lokale minimaregelingen gebruiken, en gemeenten.",
+        "omvang": "Geen raming.",
+        "looptijd": "Na afspraak met gemeenten, doorlopend."
+      },
+      "kosten": {
+        "waarde": 50,
+        "laag": 12.5,
+        "hoog": 200
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 50,
+        "laag": 12.5,
+        "hoog": 200
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.5239238846058871,
+      "randje": true
+    },
+    {
+      "id": "m-kindregeling-samenvoeging",
+      "actie": "schrappen",
+      "naam": "Kinderbijslag en kindgebonden budget samenvoegen tot één kindregeling",
+      "instrument": {
+        "instrument": "Kinderbijslag en kindgebonden budget worden samengevoegd tot één kindregeling met een hoger vast en een lager variabel bedrag, bij één uitvoerder, met maandelijkse gezamenlijke storting.",
+        "doelgroep": "Huishoudens met kinderen die nu kinderbijslag of kindgebonden budget ontvangen.",
+        "omvang": "Vervangt S19 en S04. Een ruimere inkomensafhankelijke kindregeling van 7,2 miljard is een andere omvang en zit niet in dit midden. Conflict met S36, S25, S37, S19, S10 en S21.",
+        "looptijd": "Na uitwerking en overgang; geen eindjaar genoemd."
+      },
+      "kosten": {
+        "waarde": 40,
+        "laag": 10,
+        "hoog": 160
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 40,
+        "laag": 10,
+        "hoog": 160
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 1
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": [
+        "m-akw",
+        "m-wkb"
+      ],
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-proactief-bijstand",
+      "actie": "schrappen",
+      "naam": "Uitbreiding proactieve dienstverlening algemene bijstand",
+      "instrument": {
+        "instrument": "Gegevensdeling tussen publieke dienstverleners wordt mogelijk gemaakt voor de algemene bijstand, zodat rechthebbenden actief kunnen worden gewezen op hun recht. Het kader voor de uitvoeringstoets is gedeeld (Kamerstukken II 2025/26, 36 799, nr. 8).",
+        "doelgroep": "Rechthebbenden op algemene bijstand die nu niet aanvragen.",
+        "omvang": "Uitgaven 8,2 miljoen euro in 2027, oplopend tot 30,1 miljoen structureel. Gedekt uit S42.",
+        "looptijd": "Oplopend tot structureel in 2030."
+      },
+      "kosten": {
+        "waarde": 30,
+        "laag": 15,
+        "hoog": 60
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 30,
+        "laag": 15,
+        "hoog": 60
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-bijstand",
+          "soorten": [
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.46317329443554733,
+      "randje": true
+    },
+    {
+      "id": "m-wkb",
+      "actie": "schrappen",
+      "naam": "Wet op het kindgebonden budget",
+      "instrument": {
+        "instrument": "Inkomensafhankelijk kindgebonden budget op de begroting sociale zaken, artikel 10.",
+        "doelgroep": "Huishoudens met kinderen tot de inkomensgrens van de regeling.",
+        "omvang": "Uitgaven 4.985,120 miljoen euro in 2027 en 4.575,031 miljoen in 2030. De steilere afbouw (S42) is een aparte parameterwijziging.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 40,
+        "laag": 10.0,
+        "hoog": 160
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 4598,
+        "laag": 4541,
+        "hoog": 4985
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 2
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-wkb-knikpunt-verzachting",
+      "actie": "schrappen",
+      "naam": "Verzachting tweede knikpunt kindgebonden budget 2027",
+      "instrument": {
+        "instrument": "De stap in 2027 naar een hoger afbouwpercentage van het kindgebonden budget vanaf het tweede knikpunt wordt verzacht: 9,95 procent in 2027 en 12,8 procent per 2028.",
+        "doelgroep": "Ontvangers van kindgebonden budget rond het tweede knikpunt.",
+        "omvang": "Incidentele meerkosten 150 miljoen euro in 2027.",
+        "looptijd": "2027, met het hogere percentage vanaf 2028 volgens de bestaande afbouw."
+      },
+      "kosten": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 5
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.013205108637174945,
+      "randje": true
+    },
+    {
+      "id": "m-wml-indexatie",
+      "actie": "schrappen",
+      "naam": "Wettelijke indexatie van het minimumuurloon",
+      "instrument": {
+        "instrument": "Het wettelijk minimumuurloon volgt de contractloonontwikkeling (artikel 14 van de wet op het minimumloon). Per 1 januari 2027 is het 15,29 euro per uur (plus 2,00 procent ten opzichte van 14,99 euro op 1 juli 2026). Het referentiemaandloon is 2.385 euro en dient voor de indexatie van uitkeringen. De minimumjeugdlonen volgen een hogere staffel; voor de beroepsbegeleidende leerweg gelden geen aparte staffels meer.",
+        "doelgroep": "Werknemers op het wettelijk minimumloon en, via het referentiemaandloon, ontvangers van gekoppelde uitkeringen.",
+        "omvang": "Uurloon 15,29 euro per 1 januari 2027. Conflict met S13, S29, S41 en S32.",
+        "looptijd": "Halfjaarlijkse wettelijke indexatie, doorlopend."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 2,
+        "hoog": 32
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "armoedekloof",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    }
+  ],
+  "aantalMaatregelen": 45,
+  "aantalPakketten": 254,
+  "uitgesloten": 9,
+  "buitenBeoordeling": [
+    {
+      "id": "m-noodfonds-energie",
+      "naam": "Noodfonds Energie winter 2026-2027",
+      "thema": "klimaat-energie",
+      "reden": "De post is energiekosten in één winter. Armoede-effect is mogelijk, maar meer dan de helft van het geld dient de energierekening, niet het structurele minimuminkomen."
+    }
+  ],
+  "publiek": null
+}

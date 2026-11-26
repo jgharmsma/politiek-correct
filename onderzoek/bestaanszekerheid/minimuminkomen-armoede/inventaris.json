@@ -2,13 +2,15 @@
   "thema": "bestaanszekerheid",
   "subthema": "minimuminkomen-armoede",
   "methodiekVersie": "1.17",
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-11-26",
   "huidigBeleid": {
-    "omschrijving": "Op de peildatum 26 november 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA), minister van SZW is J.A. Vijlbrief. De Tweede Kamer telt 17 fracties, waaronder PRO (20 zetels, opvolger GroenLinks-PvdA), Groep-Markuszower (7, uit PVV) en Groep-Keijzer (1, uit BBB). Wettelijk kader: WML-indexatie (15,29 euro per uur per 1 januari 2027), algemene bijstand Participatiewet met kostendelersnorm (netto 2.027,79 euro paar en 1.419,46 euro alleenstaande per 1 juli 2026), volume 354 duizend huishoudens in 2027, uitgaven algemene bijstand 7,39 mld euro. Aangekondigd: proactieve dienstverlening bijstand (8 tot 30 mln), gedekt uit steilere WKB-afbouw; verzachting tweede knikpunt WKB (150 mln in 2027); samenvoegen kinderbijslag en WKB; hervorming Participatiewet (begeleiding, vertrouwen, taaleis); basisniveau gemeentelijke regelingen; Noodfonds Energie (105 mln in de begroting, 193 mln in het nieuwsbericht). Koopkracht 2027: arbeidskorting plus 173 euro; armoede gelijk op 2,6 procent. Uitgesteld: onder meer WW-duurverkorting. Besparing bijstand asiel uit kabinet-Schoof komt in 2027 niet (111 mln).",
+    "omschrijving": "Op de peildatum 26 november 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA), minister van SZW is J.A. Vijlbrief. De Tweede Kamer telt 17 fracties, waaronder PRO (20 zetels, opvolger GroenLinks-PvdA), Groep-Markuszower (7, uit PVV) en Groep-Keijzer (1, uit BBB). Wettelijk kader: WML-indexatie (15,29 euro per uur per 1 januari 2027), algemene bijstand Participatiewet met kostendelersnorm (netto 2.027,79 euro paar en 1.419,46 euro alleenstaande per 1 juli 2026), volume 354 duizend huishoudens in 2027, uitgaven algemene bijstand 7,39 mld euro. Aangekondigd: proactieve dienstverlening bijstand (8 tot 30 mln), gedekt uit steilere WKB-afbouw; verzachting tweede knikpunt WKB (150 mln in 2027); samenvoegen kinderbijslag en WKB; hervorming Participatiewet (begeleiding, vertrouwen, taaleis); basisniveau gemeentelijke regelingen; Noodfonds Energie (105 mln in de begroting, 193 mln in het nieuwsbericht). Koopkracht 2027: arbeidskorting plus 173 euro; armoede gelijk op 2,6 procent. Uitgesteld: onder meer WW-duurverkorting. Besparing bijstand asiel uit kabinet-Schoof komt in 2027 niet (111 mln). Bestaande kindregelingen op artikel 10: Algemene Kinderbijslagwet circa 5.128 mln euro in 2027 en 5.049 mln in 2030; kindgebonden budget circa 4.985 mln in 2027 en 4.575 mln in 2030.",
     "maatregelIds": [
       "m-wml-indexatie",
       "m-bijstand-participatiewet",
+      "m-akw",
+      "m-wkb",
       "m-proactief-bijstand",
       "m-wkb-afbouw-steiler",
       "m-wkb-knikpunt-verzachting",
@@ -52,6 +54,16 @@
         "id": "BES-INV-028",
         "citaat": "Het aantal personen dat in armoede leeft blijft nu naar verwachting gelijk",
         "vindplaats": "Koopkracht"
+      },
+      {
+        "id": "BES-INV-002",
+        "citaat": "Algemene Kinderbijslagwet (AKW)    4.772.971      4.896.821       5.127.685",
+        "vindplaats": "Tabel 101, artikel 10, rij AKW"
+      },
+      {
+        "id": "BES-INV-002",
+        "citaat": "Wet op het Kindgebonden            5.255.560      5.235.759       4.985.120",
+        "vindplaats": "Tabel 101, artikel 10, rij WKB"
       }
     ]
   },
@@ -121,7 +133,8 @@
       "conflicteertMet": [
         "m-wml-18-gekoppeld",
         "m-wml-5-gekoppeld",
-        "m-wml-volt-ontkoppeld"
+        "m-wml-volt-ontkoppeld",
+        "m-commissie-wml-7pct"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -203,6 +216,124 @@
       "afbouw": {
         "reden": "Huishoudens baseren hun maandelijkse uitgaven op een toegekende bijstandsuitkering."
       }
+    },
+    {
+      "id": "m-akw",
+      "naam": "Algemene Kinderbijslagwet (kinderbijslag)",
+      "omschrijving": "Bestaande kinderbijslag op artikel 10 SZW. Uitgaven 5.127,685 mln euro in 2027 en 5.049,130 mln in 2030. Draagt bij aan het sociaal minimum van huishoudens met kinderen. Uitvoering grotendeels SVB.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Kabinet-Jetten, begroting SZW 2027",
+          "bron": {
+            "id": "BES-INV-002",
+            "citaat": "Algemene Kinderbijslagwet (AKW)    4.772.971      4.896.821       5.127.685",
+            "vindplaats": "Tabel 101, artikel 10"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 40,
+        "laag": 10.0,
+        "hoog": 160,
+        "kostenStatus": "geschat",
+        "toelichting": "Kinderbijslag is een overdracht. Uitvoering SVB telt wel. Geen aparte uitvoeringsregel voor alleen de AKW in de geopende tabel. Schatting 40 mln per jaar. Volume van handelingen onbekend. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-002",
+            "citaat": "De uitvoering van de AKW en WKB verloopt grotendeels",
+            "vindplaats": "artikel 10, uitvoering"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 5089,
+        "laag": 5049,
+        "hoog": 5128,
+        "toelichting": "Horizon H11.53: gemiddelde van 2030 (5.049,130 mln) en 2031 (5.049,333 mln) is 5.049. Plus geschatte uitvoering 40. Midden 5.089. Band van de overdracht 5.049 tot 5.128 (2027) plus uitvoering in het midden.",
+        "bronnen": [
+          {
+            "id": "BES-INV-002",
+            "citaat": "Algemene Kinderbijslagwet (AKW)    4.772.971      4.896.821       5.127.685",
+            "vindplaats": "Tabel 101, kolommen 2027 en 2030"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Staat op de SZW-begroting artikel 10.",
+        "eigen": true,
+        "vereist": []
+      },
+      "vervangt": null,
+      "conflicteertMet": [
+        "m-kindregeling-samenvoeging",
+        "m-kind-4500",
+        "m-huishoudtoelage-volt"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-wkb",
+      "naam": "Wet op het kindgebonden budget",
+      "omschrijving": "Bestaand inkomensafhankelijk kindgebonden budget op artikel 10 SZW. Uitgaven 4.985,120 mln euro in 2027 en 4.575,031 mln in 2030. Draagt bij aan het sociaal minimum. Uitvoering Dienst Toeslagen.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Kabinet-Jetten, begroting SZW 2027",
+          "bron": {
+            "id": "BES-INV-002",
+            "citaat": "Wet op het Kindgebonden            5.255.560      5.235.759       4.985.120",
+            "vindplaats": "Tabel 101, artikel 10"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 40,
+        "laag": 10.0,
+        "hoog": 160,
+        "kostenStatus": "geschat",
+        "toelichting": "Kindgebonden budget is een overdracht. Uitvoering Dienst Toeslagen telt wel. Schatting 40 mln per jaar. Volume onbekend. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-002",
+            "citaat": "De Dienst Toeslagen voert de WKB uit in opdracht van het Ministerie van",
+            "vindplaats": "artikel 10"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 4598,
+        "laag": 4541,
+        "hoog": 4985,
+        "toelichting": "Horizon: 4.575,031 mln in 2030 en 4.541,147 mln in 2031, gemiddelde 4.558, plus uitvoering 40. Midden 4.598. Hoog 4.985 (2027). De steilere afbouw (m-wkb-afbouw-steiler) is een aparte parameterwijziging, niet van dit basissaldo afgetrokken.",
+        "bronnen": [
+          {
+            "id": "BES-INV-002",
+            "citaat": "Wet op het Kindgebonden            5.255.560      5.235.759       4.985.120",
+            "vindplaats": "Tabel 101, kolommen 2027 en 2030"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Staat op de SZW-begroting artikel 10.",
+        "eigen": true,
+        "vereist": []
+      },
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
     },
     {
       "id": "m-proactief-bijstand",
@@ -293,11 +424,11 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Het kindgebonden budget is een overdracht. Geen aparte extra uitvoering aangetoond naast de bestaande toeslaguitvoering.",
+        "mlnPerJaar": 5,
+        "laag": 1.25,
+        "hoog": 20,
+        "kostenStatus": "geschat",
+        "toelichting": "Het kindgebonden budget is een overdracht. Extra uitvoering van een steilere afbouw is klein maar niet aantoonbaar nul. Schatting 5 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-002",
@@ -307,10 +438,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": -30,
+        "mlnPerJaar": -25,
         "laag": -60,
         "hoog": -15,
-        "toelichting": "Opbrengst ongeveer 30 mln per jaar vanaf 2027 (tabel 6, 31,176 mln in 2027).",
+        "toelichting": "Opbrengst ongeveer 30 mln per jaar vanaf 2027 (tabel 6), minus geschatte extra uitvoering 5. Horizon ongeveer -25.",
         "bronnen": [
           {
             "id": "BES-INV-002",
@@ -326,7 +457,6 @@
       },
       "vervangt": null,
       "conflicteertMet": [
-        "m-wkb-ouder-kinderen",
         "m-kind-4500"
       ],
       "verplichtDoor": null,
@@ -355,9 +485,9 @@
       "kosten": {
         "mlnPerJaar": 0,
         "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdracht via het kindgebonden budget.",
+        "hoog": 5,
+        "kostenStatus": "geschat",
+        "toelichting": "Overdracht via het kindgebonden budget. Incidentele parameterwijziging in 2027. Extra uitvoering 5 mln als schatting, niet als bronnul. Op de horizon 2030/2035 is de post inhoudelijk afgelopen; uitvoering daarna 0. Midden 0 op de horizon, hoog 5 voor nasleep.",
         "bronnen": [
           {
             "id": "BES-INV-002",
@@ -367,10 +497,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 150,
+        "mlnPerJaar": 0,
         "laag": 0,
-        "hoog": 150,
-        "toelichting": "150 mln in 2027 volgens tabel 6. Daarna 0 in dezelfde tabelregel. Horizon: incidenteel, midden 75 als jaargemiddelde tot 2030 is te hoog. We zetten 150 voor 2027 en band 0 tot 150 omdat de post daarna wegvalt.",
+        "hoog": 0,
+        "toelichting": "Tabel 6 boekt 150 mln alleen in 2027; daarna 0. H11.53: gemiddelde jaarbedrag in 2030 en 2035 is 0. Geen voortzetting in de bron. De band is geen kaspad.",
         "bronnen": [
           {
             "id": "BES-INV-002",
@@ -392,7 +522,7 @@
     {
       "id": "m-kindregeling-samenvoeging",
       "naam": "Kinderbijslag en kindgebonden budget samenvoegen tot één kindregeling",
-      "omschrijving": "Coalitieakkoord: kinderbijslag en kindgebonden budget worden samengevoegd tot één kindregeling met een hoger vast en een lager variabel bedrag, bij één uitvoerder, maandelijkse gezamenlijke storting. D66 heeft in Keuzes in Kaart een inkomensafhankelijke kindregeling.",
+      "omschrijving": "Coalitieakkoord: kinderbijslag en kindgebonden budget worden samengevoegd tot één kindregeling met een hoger vast en een lager variabel bedrag, bij één uitvoerder, maandelijkse gezamenlijke storting. Vervangt de bestaande AKW en WKB. D66 heeft in Keuzes in Kaart een ruimere inkomensafhankelijke kindregeling; dat is een andere omvang en staat niet in deze post.",
       "herkomst": [
         {
           "soort": "kabinet",
@@ -433,27 +563,34 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 7200,
-        "toelichting": "Het coalitieakkoord noemt geen extra budgettair saldo; D66 boekt in KiK een intensivering van 7,2 mld voor een ruimere inkomensafhankelijke kindregeling. Dat is een andere omvang. Voor de coalitievariant: saldo 0 tot nader raming, band 0 tot 7200 als bovenkant uit de D66-fiche.",
+        "mlnPerJaar": 40,
+        "laag": 10,
+        "hoog": 160,
+        "toelichting": "Coalitie noemt geen extra overdrachtssaldo. Publieke uitvoering van de samenvoeging 40 mln (zelfde als kosten). Band 10 tot 160. De D66-intensivering van 7,2 mld is een andere omvang en zit niet in dit midden.",
         "bronnen": [
           {
-            "id": "BES-INV-005",
-            "citaat": "Dit is een intensivering van 7,2 mld euro.",
-            "vindplaats": "D66 kindregeling"
+            "id": "BES-INV-001",
+            "citaat": "Door de regeling bij één uitvoerder neer te leggen,",
+            "vindplaats": "Meer ondersteuning voor gezinnen met kinderen"
           }
         ]
       },
       "dekking": {
-        "omschrijving": "Nader te dekken bij uitwerking; coalitie noemt geen dekking.",
-        "eigen": true,
+        "omschrijving": "Nader te dekken bij uitwerking; coalitie noemt geen dekking. Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
-      "vervangt": null,
+      "vervangt": [
+        "m-akw",
+        "m-wkb"
+      ],
       "conflicteertMet": [
         "m-kind-4500",
-        "m-wkb-ouder-kinderen"
+        "m-wkb-ouder-kinderen",
+        "m-commissie-akw-plus",
+        "m-akw",
+        "m-commissie-wkb-plus",
+        "m-commissie-wkb-103-114"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -506,8 +643,8 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Nader te dekken; geen post in tabel 6 onder deze naam.",
-        "eigen": true,
+        "omschrijving": "Nader te dekken; geen post in tabel 6 onder deze naam. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
@@ -563,8 +700,8 @@
         "bronnen": []
       },
       "dekking": {
-        "omschrijving": "Nader te dekken met gemeenten.",
-        "eigen": true,
+        "omschrijving": "Nader te dekken met gemeenten. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
@@ -604,9 +741,9 @@
       "kosten": {
         "mlnPerJaar": 0,
         "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Steun aan huishoudens is een overdracht. Uitvoering van het fonds is niet apart geraamd; verwaarloosbaar gezet tegenover de overdracht.",
+        "hoog": 5,
+        "kostenStatus": "geschat",
+        "toelichting": "Steun is een overdracht. Uitvoering van het fonds is niet apart geraamd. Schatting 5 mln in het steunjaar, niet als bronnul. Op de horizon 2030/2035 is de winterregeling afgelopen: midden 0.",
         "bronnen": [
           {
             "id": "BES-INV-028",
@@ -616,10 +753,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 105,
-        "laag": 52.5,
-        "hoog": 193,
-        "toelichting": "Begroting 2027 boekt 105 mln. Het nieuwsbericht noemt 193 mln. Midden 105 (begrotingsregel), hoog 193, laag 52,5.",
+        "mlnPerJaar": 0,
+        "laag": 0,
+        "hoog": 0,
+        "toelichting": "Noodfonds Energie is een winterpost 2026-2027 (105 mln in de begroting 2027, 193 mln in het nieuwsbericht). H11.53: op 2030 en 2035 is het jaarbedrag 0 zonder expliciete voortzetting.",
         "bronnen": [
           {
             "id": "BES-INV-002",
@@ -709,11 +846,11 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Loonsverhoging en gekoppelde uitkeringen zijn overdrachten. Extra inspectie verwaarloosbaar ten opzichte van 5,3 mld.",
+        "mlnPerJaar": 25,
+        "laag": 6.25,
+        "hoog": 100,
+        "kostenStatus": "geschat",
+        "toelichting": "Loonsverhoging en gekoppelde uitkeringen zijn overdrachten. Extra inspectie en bekendmaking zijn niet verwaarloosbaar tot een bronnul. Schatting 25 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -723,10 +860,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 5300,
+        "mlnPerJaar": 5325,
         "laag": 2650,
         "hoog": 10600,
-        "toelichting": "KiK 5,3 mld in 2030, inclusief gekoppelde uitkeringen. Band helft tot dubbel.",
+        "toelichting": "KiK 5,3 mld in 2030, inclusief gekoppelde uitkeringen. Band helft tot dubbel. Inclusief geschatte publieke uitvoering 25 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -736,15 +873,16 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen; partijen dekken in hun hele pakket.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt in deze maatregel alleen; partijen dekken in hun hele pakket. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": "m-wml-indexatie",
       "conflicteertMet": [
         "m-wml-5-gekoppeld",
         "m-wml-volt-ontkoppeld",
-        "m-bijstand-index-inflatie"
+        "m-bijstand-index-inflatie",
+        "m-commissie-wml-7pct"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -788,11 +926,11 @@
         "behoudend-vernieuwend": "midden"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdracht via loon en uitkeringen.",
+        "mlnPerJaar": 15,
+        "laag": 3.75,
+        "hoog": 60,
+        "kostenStatus": "geschat",
+        "toelichting": "Overdracht via loon en uitkeringen. Extra uitvoering van de indexatie-omslag. Schatting 15 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -802,10 +940,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 3500,
+        "mlnPerJaar": 3515,
         "laag": 400,
         "hoog": 7000,
-        "toelichting": "D66-fiche 3,5 mld (brede koppeling). CU-fiche 0,4 mld (alleen bijstand) als onderkant van de band.",
+        "toelichting": "D66-fiche 3,5 mld (brede koppeling). CU-fiche 0,4 mld (alleen bijstand) als onderkant van de band. Inclusief geschatte publieke uitvoering 15 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -815,15 +953,16 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt in deze maatregel alleen. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": "m-wml-indexatie",
       "conflicteertMet": [
         "m-wml-18-gekoppeld",
         "m-wml-volt-ontkoppeld",
-        "m-bijstand-index-inflatie"
+        "m-bijstand-index-inflatie",
+        "m-commissie-wml-7pct"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -858,11 +997,11 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Loonsverhoging is een overdracht werkgever-werknemer. Geen gekoppelde uitgaven.",
+        "mlnPerJaar": 10,
+        "laag": 2.5,
+        "hoog": 40,
+        "kostenStatus": "geschat",
+        "toelichting": "Loonsverhoging is overdracht. Extra bekendmaking en naleving. Schatting 10 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -872,10 +1011,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 0,
+        "mlnPerJaar": 10,
         "laag": 0,
         "hoog": 200,
-        "toelichting": "KiK tabelregel 0,0 mld. Band 0 tot 200 als 'beperkte intensivering'.",
+        "toelichting": "KiK tabelregel 0,0 mld. Band 0 tot 200 als 'beperkte intensivering'. Inclusief geschatte publieke uitvoering 10 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -892,7 +1031,8 @@
       "vervangt": "m-wml-indexatie",
       "conflicteertMet": [
         "m-wml-18-gekoppeld",
-        "m-wml-5-gekoppeld"
+        "m-wml-5-gekoppeld",
+        "m-commissie-wml-7pct"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -945,11 +1085,11 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Hogere bijstand is een overdracht. Extra uitvoering beperkt.",
+        "mlnPerJaar": 15,
+        "laag": 3.75,
+        "hoog": 60,
+        "kostenStatus": "geschat",
+        "toelichting": "Hogere bijstand is overdracht. Aanpassen van de huishoudtoets. Schatting 15 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -959,10 +1099,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 400,
+        "mlnPerJaar": 415,
         "laag": 200,
         "hoog": 800,
-        "toelichting": "KiK 0,4 mld bij vijf partijen. Kansrijk U1b is 1,8 tot 3,7 mld voor een ruimere per-persoon-norm; dat is m-bijstand-70pct-pp.",
+        "toelichting": "KiK 0,4 mld bij vijf partijen. Kansrijk U1b is 1,8 tot 3,7 mld voor een ruimere per-persoon-norm; dat is m-bijstand-70pct-pp. Inclusief geschatte publieke uitvoering 15 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -972,8 +1112,8 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt in deze maatregel alleen. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
@@ -1013,11 +1153,11 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdracht. Uitvoering wijzigt de normberekening, geen aparte raming.",
+        "mlnPerJaar": 20,
+        "laag": 5.0,
+        "hoog": 80,
+        "kostenStatus": "geschat",
+        "toelichting": "Overdracht. Wijziging van de norm per volwassene. Schatting 20 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1027,10 +1167,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 1800,
+        "mlnPerJaar": 1820,
         "laag": 900,
         "hoog": 3700,
-        "toelichting": "1,8 mld zonder gedrag, 3,7 mld met gedrag als bovenkant.",
+        "toelichting": "1,8 mld zonder gedrag, 3,7 mld met gedrag als bovenkant. Inclusief geschatte publieke uitvoering 20 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1040,14 +1180,15 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt in deze maatregel alleen. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": "m-bijstand-participatiewet",
       "conflicteertMet": [
         "m-kostendelersnorm-afschaffen",
-        "m-bijstand-naar-aow"
+        "m-bijstand-naar-aow",
+        "m-commissie-bijstand-plus"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1091,11 +1232,11 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdracht.",
+        "mlnPerJaar": 15,
+        "laag": 3.75,
+        "hoog": 60,
+        "kostenStatus": "geschat",
+        "toelichting": "Overdracht. Parameterwijziging. Schatting 15 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1105,10 +1246,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 1400,
+        "mlnPerJaar": 1415,
         "laag": 700,
         "hoog": 2900,
-        "toelichting": "1,4 mld zonder gedrag, 2,9 mld met gedrag als hoog.",
+        "toelichting": "1,4 mld zonder gedrag, 2,9 mld met gedrag als hoog. Inclusief geschatte publieke uitvoering 15 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1118,14 +1259,15 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt in deze maatregel alleen. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": "m-bijstand-participatiewet",
       "conflicteertMet": [
         "m-bijstand-70pct-pp",
-        "m-bijstand-index-inflatie"
+        "m-bijstand-index-inflatie",
+        "m-commissie-bijstand-plus"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1133,7 +1275,7 @@
     {
       "id": "m-bijstand-index-inflatie",
       "naam": "Bijstand twee jaar niet indexeren, daarna inflatie in plaats van WML",
-      "omschrijving": "VVD: in 2027 en 2028 geen indexatie van de bijstand; vanaf 2029 indexatie met inflatie in plaats van het minimumloon. KiK VVD_337: ombuiging 0,6 mld in 2030, structureel 2,2 mld in 2060. VVD_105 koppelt overige uitkeringen (niet AOW/WIA) eveneens aan inflatie.",
+      "omschrijving": "VVD: in 2027 en 2028 geen indexatie van de bijstand; vanaf 2029 indexatie met inflatie in plaats van het minimumloon. KiK VVD_337: ombuiging 0,6 mld euro in 2030. VVD_105 koppelt overige uitkeringen (niet AOW/WIA) eveneens aan inflatie. Het bedrag 2,2 mld in 2060 is een ander horizonjaar en wordt hier niet als band voor 2030/2035 gebruikt.",
       "herkomst": [
         {
           "soort": "partij",
@@ -1160,11 +1302,11 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Lagere uitkering is een overdracht de andere kant op.",
+        "mlnPerJaar": 8,
+        "laag": 2.0,
+        "hoog": 32,
+        "kostenStatus": "geschat",
+        "toelichting": "Lagere uitkering is overdracht de andere kant op. Aanpassen van de indexatieregel. Schatting 8 mln uitvoering (positief), los van de ombuiging.",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -1174,10 +1316,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": -600,
-        "laag": -2200,
-        "hoog": -300,
-        "toelichting": "0,6 mld ombuiging in 2030; structureel tot 2,2 mld in 2060 als onderkant van een lange-termijnband.",
+        "mlnPerJaar": -592,
+        "laag": -1200,
+        "hoog": -292,
+        "toelichting": "Ombuiging 0,6 mld in 2030 (bron). Uitvoering plus 8. Saldo midden -592. Band voor 2030/2035: helft tot dubbel van 0,6 mld, minus/plus uitvoering, zonder het 2060-bedrag.",
         "bronnen": [
           {
             "id": "BES-INV-005",
@@ -1196,7 +1338,8 @@
         "m-wml-18-gekoppeld",
         "m-wml-5-gekoppeld",
         "m-bijstand-naar-aow",
-        "m-koppeling-handhaven"
+        "m-koppeling-handhaven",
+        "m-commissie-bijstand-plus"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1231,11 +1374,11 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
+        "mlnPerJaar": 2,
         "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Geen extra instrument ten opzichte van de wettelijke koppeling.",
+        "hoog": 8,
+        "kostenStatus": "geschat",
+        "toelichting": "Geen nieuw instrument ten opzichte van de wettelijke koppeling. Schatting 2 mln voor het in stand houden van de indexatieregel, niet een bronnul.",
         "bronnen": []
       },
       "budgettair": {
@@ -1390,8 +1533,8 @@
     },
     {
       "id": "m-wkb-ouder-kinderen",
-      "naam": "Kindgebonden budget verhogen, vooral voor oudere kinderen",
-      "omschrijving": "Kansrijk K3: combinatie K1a (hogere kindbedragen vanaf het derde kind) en K2 (WKB voor alleenstaanden). Budgettair 0,3 mld, armoede personen min 3,5 procent. Commissie: voorkeur voor WKB bij gerichtheid.",
+      "naam": "Kindgebonden budget verhogen voor derde kind en alleenstaande ouders (K3)",
+      "omschrijving": "Kansrijk K3: combinatie K1a (hogere kindbedragen vanaf het derde kind) en K2 (WKB voor alleenstaande ouders). Niet een leeftijdsvariant voor oudere kinderen. Budgettair 0,3 mld, armoede personen min 3,5 procent. Commissie noemt daarnaast een voorkeur voor WKB bij gerichtheid, inclusief oudere kinderen; dat is een ander instrument en staat hier niet.",
       "herkomst": [
         {
           "soort": "adviesorgaan",
@@ -1418,11 +1561,11 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdracht.",
+        "mlnPerJaar": 10,
+        "laag": 2.5,
+        "hoog": 40,
+        "kostenStatus": "geschat",
+        "toelichting": "Overdracht. Parameterwijziging WKB. Schatting 10 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1432,10 +1575,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 300,
+        "mlnPerJaar": 310,
         "laag": 150,
         "hoog": 600,
-        "toelichting": "0,3 mld. Band helft tot dubbel.",
+        "toelichting": "0,3 mld. Band helft tot dubbel. Inclusief geschatte publieke uitvoering 10 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1445,15 +1588,16 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt in deze maatregel alleen. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
       "conflicteertMet": [
         "m-kindregeling-samenvoeging",
         "m-kind-4500",
-        "m-wkb-afbouw-steiler"
+        "m-commissie-wkb-plus",
+        "m-commissie-wkb-103-114"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1479,11 +1623,11 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdracht.",
+        "mlnPerJaar": 40,
+        "laag": 10.0,
+        "hoog": 160,
+        "kostenStatus": "geschat",
+        "toelichting": "Overdracht. Omzetten van AKW en WKB naar een vast bedrag vergt uitvoering. Schatting 40 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-016",
@@ -1493,10 +1637,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 0,
+        "mlnPerJaar": 40,
         "laag": -2000,
         "hoog": 2000,
-        "toelichting": "Vervangt bestaande kindregelingen. Saldo hangt af van de huidige AKW+WKB-uitgaven minus 4500 euro maal het aantal kinderen. Geen eigen KiK-saldo voor alleen deze post. Schatting saldo 0, band min 2000 tot plus 2000.",
+        "toelichting": "Vervangt bestaande kindregelingen. Saldo hangt af van de huidige AKW+WKB-uitgaven minus 4500 euro maal het aantal kinderen. Geen eigen KiK-saldo voor alleen deze post. Schatting saldo 0, band min 2000 tot plus 2000. Inclusief geschatte publieke uitvoering 40 mln (niet als bronnul).",
         "bronnen": []
       },
       "dekking": {
@@ -1504,10 +1648,17 @@
         "eigen": true,
         "vereist": []
       },
-      "vervangt": "m-kindregeling-samenvoeging",
+      "vervangt": [
+        "m-akw",
+        "m-wkb"
+      ],
       "conflicteertMet": [
         "m-wkb-ouder-kinderen",
-        "m-kindregeling-samenvoeging"
+        "m-kindregeling-samenvoeging",
+        "m-commissie-akw-plus",
+        "m-akw",
+        "m-commissie-wkb-plus",
+        "m-commissie-wkb-103-114"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1542,11 +1693,11 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Verzilverbare korting is een overdracht.",
+        "mlnPerJaar": 80,
+        "laag": 20.0,
+        "hoog": 320,
+        "kostenStatus": "geschat",
+        "toelichting": "Verzilverbare AHK is een overdracht. Extra uitvoering in de inkomstenbelasting. Geen eurobedrag in Kansrijk A1a. Schatting 80 mln. Volume onbekend. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1556,10 +1707,10 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 4800,
+        "mlnPerJaar": 4880,
         "laag": 2100,
         "hoog": 9600,
-        "toelichting": "A1a 4,8 mld. D66-variant 2,1 mld als onderkant van de band.",
+        "toelichting": "A1a 4,8 mld. D66-variant 2,1 mld als onderkant van de band. Inclusief geschatte publieke uitvoering 80 mln (niet als bronnul).",
         "bronnen": [
           {
             "id": "BES-INV-006",
@@ -1569,15 +1720,16 @@
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt in deze maatregel alleen. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
       "conflicteertMet": [
         "m-basiskorting-gl",
         "m-basisinkomen",
-        "m-nib"
+        "m-nib",
+        "m-basiskorting-gl-lasten"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1585,7 +1737,7 @@
     {
       "id": "m-basiskorting-gl",
       "naam": "Inkomensonafhankelijke verzilverbare basiskorting per huishouden en kind",
-      "omschrijving": "GroenLinks-PvdA: basiskorting 2.320 euro per huishouden, plus 2.400 voor een alleenstaande ouder, plus leeftijdsafhankelijke kindbedragen. Uitkeringsdeel 4,0 mld in 2030 en 2,0 mld structureel.",
+      "omschrijving": "GroenLinks-PvdA voert een inkomensonafhankelijke verzilverbare basiskorting in: 2.320 euro per huishouden, plus 2.400 voor een alleenstaande ouder, plus 3.840 tot 4.320 euro per kind naar leeftijd. Het instrument heeft twee boekingen die samen horen: uitkeringsdeel 4,0 mld in 2030 en 2,0 mld structureel (GL-PvdA_234_b) en verrekenbaar belastingdeel 31,4 mld in 2030 en 33,8 mld structureel (GL-PvdA_234_a, m-basiskorting-gl-lasten). Horizon: gemiddelde van 2030 en structureel.",
       "herkomst": [
         {
           "soort": "partij",
@@ -1603,36 +1755,38 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdracht.",
+        "mlnPerJaar": 80,
+        "laag": 20.0,
+        "hoog": 320,
+        "kostenStatus": "geschat",
+        "toelichting": "De korting is een overdracht. Extra uitvoering van een nieuw verzilverbaar kortingssysteem (Belastingdienst/Toeslagen). Schatting 80 mln. Volume onbekend. Band kwart tot vier keer. Niet nog eens bij het belastingdeel.",
         "bronnen": [
           {
             "id": "BES-INV-005",
-            "citaat": "Dit is een intensivering van 4,0 mld euro in 2030 en 2,0 mld euro structureel.",
+            "citaat": "een intensivering van 4,0 mld euro in 2030 en 2,0 mld euro structureel.",
             "vindplaats": "GL-PvdA_234_b"
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 4000,
+        "mlnPerJaar": 3080,
         "laag": 2000,
         "hoog": 8000,
-        "toelichting": "4,0 mld in 2030, 2,0 structureel als onderkant.",
+        "toelichting": "Uitkeringsdeel: 4,0 mld in 2030 en 2,0 mld structureel, gemiddelde 3,0 mld plus uitvoering 80. Laag het structurele bronbedrag. Hoog dubbel 4,0 mld. Het belastingdeel 32,6 mld staat in m-basiskorting-gl-lasten.",
         "bronnen": [
           {
             "id": "BES-INV-005",
-            "citaat": "Dit is een intensivering van 4,0 mld euro in 2030 en 2,0 mld euro structureel.",
+            "citaat": "een intensivering van 4,0 mld euro in 2030 en 2,0 mld euro structureel.",
             "vindplaats": "GL-PvdA_234_b"
           }
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
-        "vereist": []
+        "omschrijving": "Geen eigen dekking in deze maatregel alleen. Onlosmakelijk met het belastingdeel. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": [
+          "m-basiskorting-gl-lasten"
+        ]
       },
       "vervangt": null,
       "conflicteertMet": [
@@ -1644,9 +1798,73 @@
       "kostenAfhankelijkVan": null
     },
     {
+      "id": "m-basiskorting-gl-lasten",
+      "naam": "Verzilverbare basiskorting, verrekenbaar belastingdeel",
+      "omschrijving": "Hetzelfde instrument als m-basiskorting-gl: inkomensonafhankelijke verzilverbare basiskorting (2.320 euro per huishouden, plus 2.400 voor een alleenstaande ouder, plus leeftijdsafhankelijke kindbedragen). Dit is het deel dat via de belasting wordt verrekend: lastenverlichting 31,4 mld euro in 2030 en 33,8 mld structureel (GL-PvdA_234_a). Hoort onlosmakelijk bij het uitkeringsdeel.",
+      "herkomst": [
+        {
+          "soort": "partij",
+          "naam": "GroenLinks-PvdA (Keuzes in Kaart)",
+          "bron": {
+            "id": "BES-INV-005",
+            "citaat": "een lastenverlichting voor gezinnen van 31,4 mld euro in 2030 en 33,8 mld euro structureel.",
+            "vindplaats": "GL-PvdA_234_a"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 0,
+        "laag": 0.0,
+        "hoog": 0,
+        "kostenStatus": "geschat",
+        "toelichting": "Lastenverlichting is een overdracht (methodiek 4.4). Extra uitvoering van hetzelfde nieuwe kortingssysteem staat bij m-basiskorting-gl, niet nog eens hier.",
+        "bronnen": [
+          {
+            "id": "BES-INV-005",
+            "citaat": "Het betreft hierbij het deel van de basiskorting dat via de belasting wordt verrekend.",
+            "vindplaats": "GL-PvdA_234_a"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 32600,
+        "laag": 31400,
+        "hoog": 67600,
+        "toelichting": "Horizon H11.53: gemiddelde van 31,4 mld in 2030 en 33,8 mld structureel (2035) is 32,6 mld. Laag het 2030-bedrag. Hoog dubbel het gemiddelde. Overdracht, niet maatschappelijke kosten.",
+        "bronnen": [
+          {
+            "id": "BES-INV-005",
+            "citaat": "een lastenverlichting voor gezinnen van 31,4 mld euro in 2030 en 33,8 mld euro structureel.",
+            "vindplaats": "GL-PvdA_234_a"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Onlosmakelijk deel van de verzilverbare basiskorting. Geen eigen dekking in deze post alleen. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": [
+          "m-basiskorting-gl"
+        ]
+      },
+      "vervangt": null,
+      "conflicteertMet": [
+        "m-ahk-verzilverbaar",
+        "m-basisinkomen",
+        "m-nib",
+        "m-huishoudtoelage-volt"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
       "id": "m-niet-gebruik-bijstand",
       "naam": "Terugdringen niet-gebruik bijstand via eenvoudiger aanvraag",
-      "omschrijving": "Commissie en verkenning o-mia-03: minder niet-gebruik van bijstand en minimaregelingen. Synthese: algemeen bijstand niet-gebruik 35 procent (2021). Instrument: eenvoudiger aanvraag en brede inkomenscheck, zonder ambtshalve toekenning (die staat apart).",
+      "omschrijving": "Commissie en verkenning o-mia-03: minder niet-gebruik van bijstand en minimaregelingen. Inspectie SZW meet 35 procent niet-gebruik van de algemene bijstand (smalle definitie) per 1 januari 2018; het rapport is van 30 april 2021. Instrument: eenvoudiger aanvraag en brede inkomenscheck, zonder ambtshalve toekenning (die staat apart) en zonder de IBO-verrekenservice.",
       "herkomst": [
         {
           "soort": "adviesorgaan",
@@ -1664,6 +1882,15 @@
             "id": "BES-INV-002",
             "citaat": "Hierdoor gaat het niet-gebruik van",
             "vindplaats": "Armoede en schulden"
+          }
+        },
+        {
+          "soort": "adviesorgaan",
+          "naam": "Inspectie SZW",
+          "bron": {
+            "id": "BES-INV-032",
+            "citaat": "circa 35% van de rechthebbende huishoudens",
+            "vindplaats": "smalle definitie, peildatum 1 januari 2018, p. 15"
           }
         }
       ],
@@ -1694,8 +1921,8 @@
         "bronnen": []
       },
       "dekking": {
-        "omschrijving": "Niet gedekt; hogere uitkeringslast.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt; hogere uitkeringslast. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
@@ -1754,8 +1981,8 @@
         "bronnen": []
       },
       "dekking": {
-        "omschrijving": "Niet gedekt.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
@@ -1816,14 +2043,136 @@
         "bronnen": []
       },
       "dekking": {
-        "omschrijving": "Niet gedekt.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
       "conflicteertMet": [
         "m-bijstand-geen-nederlands",
         "m-participatiewet-begeleiding"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": {
+        "id": "m-bijstand-participatiewet",
+        "mlnPerJaar": -10,
+        "reden": "De geschatte handhavingsbesparing van 10 mln bestaat alleen zolang de bijstandsuitvoering (m-bijstand-participatiewet) in het pakket blijft."
+      }
+    },
+    {
+      "id": "m-verrekenservice",
+      "naam": "Gemeentelijke verrekenservice bij werken naast de bijstand",
+      "omschrijving": "IBO vereenvoudiging, optie 2B: elke gemeente biedt verplicht een verrekenservice aan voor burgers in de bijstand die werken, zodat het recht op uitkering naast loon beter wordt berekend. Eigen instrument, niet dezelfde als een brede inkomenscheck bij de aanvraag, een basisbaan of een stelsel met een inkomensregeling.",
+      "herkomst": [
+        {
+          "soort": "ibo",
+          "naam": "IBO Vereenvoudiging sociale zekerheid",
+          "bron": {
+            "id": "BES-INV-009",
+            "citaat": "Laat alle gemeenten een verrekenservice aanbieden bij werken naast de bijstand",
+            "vindplaats": "beleidsopties, 2b, p. 91"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 50,
+        "laag": 12.5,
+        "hoog": 200,
+        "kostenStatus": "geschat",
+        "toelichting": "IBO boekt de budgettaire post als PM. Uitvoering door alle gemeenten (berekenen recht naast loon). Schatting 50 mln per jaar. Volume onbekend. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-009",
+            "citaat": "Laat alle gemeenten een verrekenservice aanbieden bij werken naast de bijstand",
+            "vindplaats": "tabel beleidsopties 2B"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 50,
+        "laag": 12.5,
+        "hoog": 200,
+        "toelichting": "Zelfde schatting als de uitvoering; IBO: PM. Geen overdrachtsbedrag in de bron.",
+        "bronnen": [
+          {
+            "id": "BES-INV-009",
+            "citaat": "kleiner (bijv. biedt in alle gemeenten een verrekenservice aan).",
+            "vindplaats": "overzicht p. 8-9"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": null,
+      "conflicteertMet": [
+        "m-basisinkomen"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-verrekening-vast-variabel",
+      "naam": "Verrekening van bijverdiensten met een vast en een variabel bedrag",
+      "omschrijving": "IBO vereenvoudiging, optie 2A: naast de bestaande inkomstenverrekening een vast vrijgelaten bedrag als iemand werkt naast de uitkering, plus een variabel deel. Doel: zekerheid dat werken loont. Geldt in ieder geval voor vangnetregelingen. Eigen instrument, niet dezelfde als de verrekenservice.",
+      "herkomst": [
+        {
+          "soort": "ibo",
+          "naam": "IBO Vereenvoudiging sociale zekerheid",
+          "bron": {
+            "id": "BES-INV-009",
+            "citaat": "Bied mensen zekerheid dat ze erop vooruit gaan als ze werken: werk met een vast en",
+            "vindplaats": "beleidsopties, 2a, p. 91"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 15,
+        "laag": 3.75,
+        "hoog": 60,
+        "kostenStatus": "geschat",
+        "toelichting": "Aanpassing van de verrekenregel in de Participatiewet. Extra uitvoering (voorlichting, systemen). Schatting 15 mln. Volume onbekend. Band kwart tot vier keer. De overdracht zelf staat in budgettair.",
+        "bronnen": [
+          {
+            "id": "BES-INV-009",
+            "citaat": "werk met een vast en variabel",
+            "vindplaats": "overzicht p. 8-9"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 15,
+        "laag": -20,
+        "hoog": 50,
+        "toelichting": "IBO 2A: structureel tussen min 20 mln en 50 mln, afhankelijk van de variant. Midden 15. Uitvoering 15 zit in het midden; de band volgt de bron.",
+        "bronnen": [
+          {
+            "id": "BES-INV-009",
+            "citaat": "mln. en 50 mln.",
+            "vindplaats": "tabel beleidsopties 2A, kolom budget"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": null,
+      "conflicteertMet": [
+        "m-basisinkomen"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1879,8 +2228,8 @@
         "bronnen": []
       },
       "dekking": {
-        "omschrijving": "Niet gedekt.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": "m-bijstand-participatiewet",
@@ -1894,7 +2243,7 @@
     {
       "id": "m-basisinkomen",
       "naam": "Universeel basisinkomen op bijstandsniveau, bijstand afgeschaft",
-      "omschrijving": "Kansrijk variant 1: basisinkomen geijkt op de netto bijstand, bijstand en Wajong afgeschaft, hogere uitkeringen verrekend, heffingskortingen afgeschaft, tarieven box 1 omhoog zodat de stelselwijziging budgetneutraal is. Finland 2017-2018: werkgelegenheid iets hoger, interpretatie bemoeilijkt door het activation model van 2018. Verkenning o-mia-05.",
+      "omschrijving": "Kansrijk variant 1: universeel basisinkomen geijkt op de netto bijstand (alleenstaande 12.722 euro, prijzen 2021). Bijstand en Wajong afgeschaft; AOW en Anw verrekend; WW, ZW en WIA verrekend; alle box-1-kortingen afgeschaft behalve de groene-beleggingskorting in box 3; hypotheekrenteaftrek en eigenwoningforfait afgeschaft; studiefinanciering afgeschaft; toeslagen blijven. Tarieven box 1 omhoog van 37,1 naar 52,7 procent en van 49,5 naar 70,2 procent zodat de stelselwijziging budgetneutraal is (lastenverlichting 61,8 mld voor tariefcompensatie). Finland 2017-2018: werkgelegenheid iets hoger, interpretatie bemoeilijkt door het activation model van 2018. Verkenning o-mia-05. Hypotheekrenteaftrek, eigenwoningforfait en studiefinanciering horen inhoudelijk bij andere subthema's; ze maken deel uit van deze bronvariant en worden hier niet als aparte huidige maatregelen van dit subthema vervangen.",
       "herkomst": [
         {
           "soort": "adviesorgaan",
@@ -1953,15 +2302,20 @@
         "vereist": []
       },
       "vervangt": [
-        "m-bijstand-participatiewet",
-        "m-ahk-verzilverbaar"
+        "m-bijstand-participatiewet"
       ],
       "conflicteertMet": [
         "m-nib",
         "m-inwonerdividend",
         "m-een-inkomensregeling",
         "m-huishoudtoelage-volt",
-        "m-basisbaan"
+        "m-basisbaan",
+        "m-ahk-verzilverbaar",
+        "m-basiskorting-gl",
+        "m-basiskorting-gl-lasten",
+        "m-verrekenservice",
+        "m-verrekening-vast-variabel",
+        "m-commissie-bijstand-plus"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null,
@@ -1972,7 +2326,7 @@
     {
       "id": "m-nib",
       "naam": "Negatieve inkomstenbelasting via verzilverbare box-1-kortingen",
-      "omschrijving": "Kansrijk: eenvoudigste NIB is alle kortingen in box 1 verzilverbaar maken (gericht, inkomensafhankelijk). Friedman 1962; VS/Canada-experimenten 1968-1982. Overlap met A1a; hier de stelselvariant die de bijstand deels vervangt.",
+      "omschrijving": "Kansrijk armoedebeleid, paragraaf 5.2.2: alle box-1-kortingen verzilverbaar maken (AHK, arbeidskorting, IACK, ouderenkorting, alleenstaandeouderenkorting, jonggehandicaptenkorting). Structureel 6,2 mld euro onbenutte korting (prijzen 2021) wordt uitgekeerd. Dekking in de bronvariant: schijftarieven omhoog van 37,1 naar 38,5 procent en van 49,5 naar 51,3 procent, zodat de variant budgetneutraal is. Dit is niet optie A1a (alleen AHK, 4,8 mld) en schaft de bijstand niet af; uitgebreidere NIB-varianten met afschaffen van bijstand noemt de bron als nader onderzoek.",
       "herkomst": [
         {
           "soort": "adviesorgaan",
@@ -1980,7 +2334,7 @@
           "bron": {
             "id": "BES-INV-006",
             "citaat": "seren we de simpelste variant van een negatieve inkomstenbelasting door alle kortingen",
-            "vindplaats": "paragraaf over NIB"
+            "vindplaats": "paragraaf 5.2.2"
           }
         }
       ],
@@ -1990,34 +2344,34 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "NIB is een overdracht, vergelijkbaar met A1a. Extra stelselkosten in de uitvoering van de inkomstenbelasting.",
+        "mlnPerJaar": 120,
+        "laag": 30.0,
+        "hoog": 480,
+        "kostenStatus": "geschat",
+        "toelichting": "De uitkering van onbenutte kortingen is een overdracht. Extra stelselkosten in de inkomstenbelasting (verzilveren van zes kortingen). Geen eurobedrag in de bron. Schatting 120 mln. Volume onbekend. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-006",
             "citaat": "in box 1 verzilverbaar te maken, zie paragraaf 5.2.2.",
-            "vindplaats": "NIB"
+            "vindplaats": "inleiding NIB / 5.2.2"
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 4800,
-        "laag": 2400,
-        "hoog": 9600,
-        "toelichting": "Zelfde orde als A1a als alle kortingen verzilverbaar worden.",
+        "mlnPerJaar": 120,
+        "laag": -2000,
+        "hoog": 2000,
+        "toelichting": "Bronvariant is budgetneutraal via hogere schijftarieven. Midden is alleen de geschatte uitvoering 120. Band min 2000 tot plus 2000 voor gedrag en tariefonzekerheid, niet de 4,8 mld van A1a.",
         "bronnen": [
           {
             "id": "BES-INV-006",
-            "citaat": "A1a    Verzilverbaar maken van AHK                                              – 4,8            – 16,0",
-            "vindplaats": "tabel 0.1"
+            "citaat": "Om deze variant budgetneutraal te maken, worden de schijf-",
+            "vindplaats": "paragraaf 5.2.2"
           }
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
+        "omschrijving": "Gedekt in de bronvariant door hogere box-1-schijftarieven (37,1 naar 38,5 procent en 49,5 naar 51,3 procent).",
         "eigen": true,
         "vereist": []
       },
@@ -2025,7 +2379,8 @@
       "conflicteertMet": [
         "m-basisinkomen",
         "m-ahk-verzilverbaar",
-        "m-basiskorting-gl"
+        "m-basiskorting-gl",
+        "m-basiskorting-gl-lasten"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -2081,8 +2436,8 @@
         "bronnen": []
       },
       "dekking": {
-        "omschrijving": "Nader te dekken bij uitwerking.",
-        "eigen": true,
+        "omschrijving": "Nader te dekken bij uitwerking. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": "m-bijstand-participatiewet",
@@ -2153,7 +2508,7 @@
     {
       "id": "m-huishoudtoelage-volt",
       "naam": "Inkomensonafhankelijke huishoudtoelage in plaats van toeslagen",
-      "omschrijving": "Volt schaft toeslagen en de meeste heffingskortingen af en voert een huishoudtoelage in (vast bedrag per huishouden, volwassene en kind, extra voor alleenstaande ouders). JA21 wil een vereenvoudigd stelsel van toelagen dat niet primair inkomensafhankelijk is.",
+      "omschrijving": "Volt schaft toeslagen en de meeste heffingskortingen af en voert een huishoudtoelage in (vast bedrag per huishouden, volwassene en kind, extra voor alleenstaande ouders). JA21 wil een vereenvoudigd stelsel van toelagen dat niet primair inkomensafhankelijk is. In dit subthema vervangt de toelage de bestaande AKW en WKB; overige toeslagen horen bij het subthema toeslagenstelsel.",
       "herkomst": [
         {
           "soort": "partij",
@@ -2205,12 +2560,18 @@
         "eigen": true,
         "vereist": []
       },
-      "vervangt": null,
+      "vervangt": [
+        "m-akw",
+        "m-wkb"
+      ],
       "conflicteertMet": [
         "m-basisinkomen",
         "m-basiskorting-gl",
         "m-een-inkomensregeling",
-        "m-kindregeling-samenvoeging"
+        "m-kindregeling-samenvoeging",
+        "m-basiskorting-gl-lasten",
+        "m-commissie-akw-plus",
+        "m-akw"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null,
@@ -2239,11 +2600,11 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Hogere uitkering is overdracht.",
+        "mlnPerJaar": 20,
+        "laag": 5.0,
+        "hoog": 80,
+        "kostenStatus": "geschat",
+        "toelichting": "Hogere uitkering is overdracht. Extra toetsing van huishoudsamenstelling vervalt deels, maar omzetting van de partnertoets vergt uitvoering. Schatting 20 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-018",
@@ -2253,15 +2614,15 @@
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 800,
+        "mlnPerJaar": 820,
         "laag": 200,
         "hoog": 3200,
-        "toelichting": "Ruimer dan alleen de kostendelersnorm (0,4 mld), omdat ook partners van werkenden bijstand kunnen krijgen. Geen raming. Schatting 800 mln. Band 200 tot 3200.",
+        "toelichting": "Ruimer dan alleen de kostendelersnorm (0,4 mld), omdat ook partners van werkenden bijstand kunnen krijgen. Geen raming. Schatting 800 mln. Band 200 tot 3200. Inclusief geschatte publieke uitvoering 20 mln (niet als bronnul).",
         "bronnen": []
       },
       "dekking": {
-        "omschrijving": "Niet gedekt.",
-        "eigen": true,
+        "omschrijving": "Niet gedekt. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
@@ -2326,9 +2687,258 @@
       "kostenAfhankelijkVan": null
     },
     {
-      "id": "m-huurtoeslag-plus-wkb",
-      "naam": "Huurtoeslag plus 149 euro per maand en hoger kindgebonden budget",
-      "omschrijving": "Commissie sociaal minimum, voorbeeldpakket 2: huurtoeslag plus 149 euro per maand en WKB plus 103 tot 114 euro per kind per maand. Budgettair effect van het pakket circa 6 mld. De huurtoeslag hoort deels bij wonen; hier als inkomensinstrument van de commissie.",
+      "id": "m-commissie-wml-7pct",
+      "naam": "Wettelijk minimumloon plus 7 procent, gedeeltelijk ontkoppeld",
+      "omschrijving": "Commissie sociaal minimum, onderdeel van voorbeeldpakket 1: wettelijk minimumloon plus 7 procent. In de CPB-doorrekening voor de commissie is dat de variant waarin alleen minimumuitkeringen en een aantal fiscale parameters koppelen; die variant kost 1,5 mld euro.",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "Commissie sociaal minimum, voorbeeldpakket 1",
+          "bron": {
+            "id": "BES-INV-007",
+            "citaat": "Het eerste pakket bevat een verhoging van het wettelijk minimumloon met 7",
+            "vindplaats": "paragraaf 4.5 / voorbeeldpakketten"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "midden"
+      },
+      "kosten": {
+        "mlnPerJaar": 15,
+        "laag": 3.75,
+        "hoog": 60,
+        "kostenStatus": "geschat",
+        "toelichting": "Loonsverhoging is een overdracht. Extra naleving en bekendmaking. Schatting 15 mln. Volume onbekend. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "fiscale parameters zijn gekoppeld. In deze variant stijgt het mini-",
+            "vindplaats": "kader 4.1"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 1515,
+        "laag": 750,
+        "hoog": 3000,
+        "toelichting": "CPB-variant WML plus 7 procent met gedeeltelijke koppeling: 1,5 mld. Plus uitvoering 15. Band helft tot dubbel rond 1,5 mld. Niet het pakkettotaal van 6,2 mld.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "1,5 miljard euro kosten:",
+            "vindplaats": "kader 4.1, WML-varianten"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": "m-wml-indexatie",
+      "conflicteertMet": [
+        "m-wml-18-gekoppeld",
+        "m-wml-5-gekoppeld",
+        "m-wml-volt-ontkoppeld",
+        "m-wml-indexatie",
+        "m-commissie-huurtoeslag-plus"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-commissie-bijstand-plus",
+      "naam": "Bijstand plus 94 euro per maand voor alleenstaanden en plus 135 euro voor paren",
+      "omschrijving": "Commissie sociaal minimum, onderdeel van voorbeeldpakket 1: bijstand plus 7,4 procent, 94 euro per maand voor alleenstaanden en 135 euro voor paren. CPB-doorrekening: terugdraaien van de afbouw van de dubbele AHK in de bijstand, 1,7 mld euro.",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "Commissie sociaal minimum, voorbeeldpakket 1",
+          "bron": {
+            "id": "BES-INV-007",
+            "citaat": "een verhoging van de bijstand met 94 euro per maand voor alleenstaan",
+            "vindplaats": "voorbeeldpakket 1"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 10,
+        "laag": 2.5,
+        "hoog": 40,
+        "kostenStatus": "geschat",
+        "toelichting": "Hogere uitkering is overdracht. Parameterwijziging in bestaande uitvoering. Schatting 10 mln. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "Deze maatregel kost 1,7 miljard euro.",
+            "vindplaats": "kader 4.1, bijstand"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 1710,
+        "laag": 850,
+        "hoog": 3400,
+        "toelichting": "Bron 1,7 mld voor deze bijstandsverhoging, plus uitvoering 10. Band helft tot dubbel rond 1,7 mld. Niet het pakkettotaal.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "Deze maatregel kost 1,7 miljard euro.",
+            "vindplaats": "kader 4.1"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": "m-bijstand-participatiewet",
+      "conflicteertMet": [
+        "m-bijstand-70pct-pp",
+        "m-bijstand-naar-aow",
+        "m-bijstand-index-inflatie",
+        "m-basisinkomen"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-commissie-akw-plus",
+      "naam": "Kinderbijslag plus 90 tot 128 euro per kind per kwartaal",
+      "omschrijving": "Commissie sociaal minimum, onderdeel van voorbeeldpakket 1: kinderbijslag plus 90 tot 128 euro per kind per kwartaal, afhankelijk van de leeftijd. De commissie telt CPB-bedragen van de kindregelingen op tot het pakket van ongeveer 6,2 mld; deze post is het AKW-deel daarvan.",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "Commissie sociaal minimum, voorbeeldpakket 1",
+          "bron": {
+            "id": "BES-INV-007",
+            "citaat": "een verhoging van de kinderbijslag met 90 tot 128 euro per kind per kwartaal",
+            "vindplaats": "paragraaf 4.5"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 10,
+        "laag": 2.5,
+        "hoog": 40,
+        "kostenStatus": "geschat",
+        "toelichting": "Hogere kinderbijslag is overdracht. Parameterwijziging SVB. Schatting 10 mln. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "een verhoging van de kinderbijslag met 90 tot 128 euro per kind per kwartaal",
+            "vindplaats": "paragraaf 4.5"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 1510,
+        "laag": 375,
+        "hoog": 3000,
+        "toelichting": "Pakket 1 is ongeveer 6,2 mld. WML-deel 1,5 mld en bijstandsdeel 1,7 mld komen letterlijk uit kader 4.1. Rest 3,0 mld voor AKW plus WKB. Gelijk verdeeld: 1,5 mld per kindregeling, plus uitvoering 10. Split is schatting; de bron geeft geen aparte euroregel per kindinstrument in het pakket. Band kwart tot dubbel van 1,5 mld.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "Het benodigde budget voor dit pakket is ongeveer 6,2 miljard euro.",
+            "vindplaats": "paragraaf 4.5"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": "m-akw",
+      "conflicteertMet": [
+        "m-kindregeling-samenvoeging",
+        "m-kind-4500",
+        "m-huishoudtoelage-volt",
+        "m-commissie-wkb-103-114"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-commissie-wkb-plus",
+      "naam": "Kindgebonden budget plus 51 tot 62 euro per kind per maand",
+      "omschrijving": "Commissie sociaal minimum, onderdeel van voorbeeldpakket 1: kindgebonden budget plus 51 euro per maand voor het eerste kind en plus 62 euro voor volgende kinderen (gelijktrekken en daarna verhogen). Split van het pakketbudget: zie m-commissie-akw-plus.",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "Commissie sociaal minimum, voorbeeldpakket 1",
+          "bron": {
+            "id": "BES-INV-007",
+            "citaat": "en een verhoging van het kindgebonden budget met 51 tot 62 euro per kind per",
+            "vindplaats": "voorbeeldpakket 1"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "behoudend"
+      },
+      "kosten": {
+        "mlnPerJaar": 10,
+        "laag": 2.5,
+        "hoog": 40,
+        "kostenStatus": "geschat",
+        "toelichting": "Hoger kindgebonden budget is overdracht. Parameterwijziging Toeslagen. Schatting 10 mln. Band kwart tot vier keer.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "stijgt het bedrag voor het eerste kind met 51 euro per maand",
+            "vindplaats": "voetnoot 119"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 1510,
+        "laag": 375,
+        "hoog": 3000,
+        "toelichting": "Zelfde splitsing als m-commissie-akw-plus: 1,5 mld plus uitvoering 10. Schatting van het kinderdeel binnen 6,2 mld. Niet optellen tot een tweede pakketraming in het ijkpunt.",
+        "bronnen": [
+          {
+            "id": "BES-INV-007",
+            "citaat": "Het benodigde budget voor dit pakket is ongeveer 6,2 miljard euro.",
+            "vindplaats": "paragraaf 4.5"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
+        "vereist": []
+      },
+      "vervangt": "m-wkb",
+      "conflicteertMet": [
+        "m-wkb-ouder-kinderen",
+        "m-commissie-wkb-103-114",
+        "m-kind-4500",
+        "m-kindregeling-samenvoeging"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null
+    },
+    {
+      "id": "m-commissie-huurtoeslag-plus",
+      "naam": "Huurtoeslag plus 149 euro per maand",
+      "omschrijving": "Commissie sociaal minimum, onderdeel van voorbeeldpakket 2: huurtoeslag plus 149 euro per maand voor alle huishoudtypen in de tabel. De commissie beschrijft dit als verhoging van het besteedbaar inkomen, niet als woonbeleid. Armoede-indicatoren van dit subthema meten dat inkomenseffect. Geen doelBuitenSubthema: de bron verdeelt het pakketbudget van 6,0 mld niet in meer dan de helft huur tegenover kind, en de werking is extra besteedbaar inkomen.",
       "herkomst": [
         {
           "soort": "adviesorgaan",
@@ -2336,15 +2946,6 @@
           "bron": {
             "id": "BES-INV-007",
             "citaat": "Het tweede pakket bevat een verhoging van de huurtoeslag met 149 euro per",
-            "vindplaats": "voorbeeldpakketten"
-          }
-        },
-        {
-          "soort": "adviesorgaan",
-          "naam": "Commissie sociaal minimum",
-          "bron": {
-            "id": "BES-INV-007",
-            "citaat": "Beide pakketten hebben een budgettair effect van circa 6 miljard euro.",
             "vindplaats": "voorbeeldpakketten"
           }
         }
@@ -2355,123 +2956,103 @@
         "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Toeslagverhoging is overdracht.",
+        "mlnPerJaar": 15,
+        "laag": 3.75,
+        "hoog": 60,
+        "kostenStatus": "geschat",
+        "toelichting": "Toeslagverhoging is overdracht. Parameterwijziging. Schatting 15 mln uitvoering. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-007",
-            "citaat": "Beide pakketten hebben een budgettair effect van circa 6 miljard euro.",
-            "vindplaats": "voorbeeldpakketten"
+            "citaat": "Het tweede pakket bevat een verhoging van de huurtoeslag met 149 euro per",
+            "vindplaats": "voorbeeldpakket 2"
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 6000,
-        "laag": 3000,
-        "hoog": 12000,
-        "toelichting": "Pakket 2 als geheel circa 6 mld. Deze maatregel bundelt de twee instrumenten van dat pakket.",
+        "mlnPerJaar": 2915,
+        "laag": 1500,
+        "hoog": 6000,
+        "toelichting": "Pakket 2 is ongeveer 6,0 mld. In kader 4.1 kost 77 euro huurtoeslagverhoging 1,5 mld; 149/77 keer 1,5 mld is circa 2,90 mld. Plus uitvoering 15. Split is schatting; de bron geeft geen aparte euroregel. Laag 1,5 mld (de 77-eurovariant). Hoog het hele pakket.",
         "bronnen": [
           {
             "id": "BES-INV-007",
-            "citaat": "Beide pakketten hebben een budgettair effect van circa 6 miljard euro.",
-            "vindplaats": "voorbeeldpakketten"
+            "citaat": "Het benodigde budget voor dit pakket is ongeveer 6,0 miljard euro.",
+            "vindplaats": "paragraaf 4.5"
           }
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
       "vervangt": null,
       "conflicteertMet": [
-        "m-wkb-ouder-kinderen"
+        "m-commissie-wml-7pct"
       ],
       "verplichtDoor": null,
-      "kostenAfhankelijkVan": null,
-      "doelBuitenSubthema": {
-        "reden": "De huurtoeslagverhoging is een groot deel van de 6 mld en meet woonlasten, die dit subthema niet als indicator heeft. Het kinderdeel wel. Meer dan de helft van het geld is huurtoeslag.",
-        "thema": "wonen",
-        "bron": {
-          "id": "BES-INV-007",
-          "citaat": "Het tweede pakket bevat een verhoging van de huurtoeslag met 149 euro per",
-          "vindplaats": "voorbeeldpakketten"
-        }
-      }
+      "kostenAfhankelijkVan": null
     },
     {
-      "id": "m-commissie-pakket-wml-bijstand-kind",
-      "naam": "Verhoging WML 7 procent, bijstand en kinderregelingen",
-      "omschrijving": "Commissie sociaal minimum, voorbeeldpakket 1: WML plus 7 procent, bijstand plus 94 euro per maand voor alleenstaanden en plus 135 euro voor paren, kinderbijslag plus 90 tot 128 euro per kind per kwartaal, WKB plus 51 tot 62 euro per kind per maand. Pakket circa 6 mld.",
+      "id": "m-commissie-wkb-103-114",
+      "naam": "Kindgebonden budget plus 103 tot 114 euro per kind per maand",
+      "omschrijving": "Commissie sociaal minimum, onderdeel van voorbeeldpakket 2: kindgebonden budget plus 103 tot 114 euro per kind per maand, afhankelijk van het aantal kinderen. Rest van het pakketbudget van ongeveer 6,0 mld na het huurtoeslagdeel.",
       "herkomst": [
         {
           "soort": "adviesorgaan",
-          "naam": "Commissie sociaal minimum, voorbeeldpakket 1",
+          "naam": "Commissie sociaal minimum, voorbeeldpakket 2",
           "bron": {
             "id": "BES-INV-007",
-            "citaat": "Het eerste pakket bevat een verhoging van het wettelijk minimumloon met 7",
-            "vindplaats": "voorbeeldpakketten"
-          }
-        },
-        {
-          "soort": "adviesorgaan",
-          "naam": "Commissie sociaal minimum",
-          "bron": {
-            "id": "BES-INV-007",
-            "citaat": "Beide pakketten hebben een budgettair effect van circa 6 miljard euro.",
-            "vindplaats": "voorbeeldpakketten"
+            "citaat": "en een verhoging van het kindgebonden budget met 103 tot 114 euro per",
+            "vindplaats": "voorbeeldpakket 2"
           }
         }
       ],
       "onderdeelHuidigBeleid": false,
       "kwadrant": {
         "markt-overheid": "overheid",
-        "behoudend-vernieuwend": "midden"
+        "behoudend-vernieuwend": "behoudend"
       },
       "kosten": {
-        "mlnPerJaar": 0,
-        "laag": 0,
-        "hoog": 0,
-        "kostenStatus": "bron",
-        "toelichting": "Overdrachten.",
+        "mlnPerJaar": 10,
+        "laag": 2.5,
+        "hoog": 40,
+        "kostenStatus": "geschat",
+        "toelichting": "Hoger kindgebonden budget is overdracht. Parameterwijziging. Schatting 10 mln. Band kwart tot vier keer.",
         "bronnen": [
           {
             "id": "BES-INV-007",
-            "citaat": "een verhoging van de bijstand met 94 euro per maand voor alleenstaan",
-            "vindplaats": "voorbeeldpakket 1"
+            "citaat": "een verhoging van het kindgebonden budget met 103 tot 114 euro per",
+            "vindplaats": "voorbeeldpakket 2"
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 6000,
-        "laag": 3000,
-        "hoog": 12000,
-        "toelichting": "Pakket 1 als geheel circa 6 mld. Niet optellen bij de losse WML- en bijstandsvarianten in hetzelfde pakket.",
+        "mlnPerJaar": 3110,
+        "laag": 775,
+        "hoog": 6000,
+        "toelichting": "6,0 mld minus het geschatte huurtoeslagdeel 2,90 mld is 3,10 mld, plus uitvoering 10. Schatting. Laag kwart van 3,10. Hoog het hele pakket. Niet het pakkettotaal als maatregelbudget.",
         "bronnen": [
           {
             "id": "BES-INV-007",
-            "citaat": "Beide pakketten hebben een budgettair effect van circa 6 miljard euro.",
-            "vindplaats": "voorbeeldpakketten"
+            "citaat": "Het benodigde budget voor dit pakket is ongeveer 6,0 miljard euro.",
+            "vindplaats": "paragraaf 4.5"
           }
         ]
       },
       "dekking": {
-        "omschrijving": "Niet gedekt in deze maatregel alleen.",
-        "eigen": true,
+        "omschrijving": "Geen eigen dekking gevonden. Standaarddekkingen: generieke lastenverzwaring naar draagkracht, en generieke uitgavenverlaging.",
+        "eigen": false,
         "vereist": []
       },
-      "vervangt": [
-        "m-wml-indexatie",
-        "m-bijstand-participatiewet"
-      ],
+      "vervangt": "m-wkb",
       "conflicteertMet": [
-        "m-wml-18-gekoppeld",
-        "m-wml-5-gekoppeld",
-        "m-bijstand-naar-aow",
-        "m-wkb-ouder-kinderen"
+        "m-commissie-wkb-plus",
+        "m-wkb-ouder-kinderen",
+        "m-kind-4500",
+        "m-kindregeling-samenvoeging",
+        "m-commissie-akw-plus"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -2483,6 +3064,8 @@
       "maatregelIds": [
         "m-wml-indexatie",
         "m-bijstand-participatiewet",
+        "m-akw",
+        "m-wkb",
         "m-proactief-bijstand",
         "m-wkb-afbouw-steiler",
         "m-wkb-knikpunt-verzachting",
@@ -2490,7 +3073,7 @@
         "m-participatiewet-begeleiding",
         "m-basisniveau-gemeente"
       ],
-      "toelichting": "Aangekondigd en wettelijk kabinetsbeleid op de peildatum, zonder het Noodfonds Energie (doel buiten het subthema). De WKB-afbouw is de dekking van de proactieve bijstand."
+      "toelichting": "Wettelijk kabinetsbeleid op de peildatum inclusief bestaande AKW en WKB, plus aangekondigde wijzigingen. Zonder Noodfonds Energie (tijdelijk, horizon 0). De WKB-afbouw is de dekking van de proactieve bijstand. De kindregeling-samenvoeging vervangt AKW en WKB als variant."
     },
     {
       "id": "p-hoger-wml-gekoppeld",
@@ -2498,7 +3081,8 @@
         "m-wml-18-gekoppeld",
         "m-kostendelersnorm-afschaffen",
         "m-minder-sancties",
-        "m-basiskorting-gl"
+        "m-basiskorting-gl",
+        "m-basiskorting-gl-lasten"
       ],
       "toelichting": "Lijn PRO/GroenLinks-PvdA: 18 euro WML met koppeling, afschaffen kostendelersnorm, minder sancties, verzilverbare basiskorting. Geen commissiepakket 1 (andere percentages)."
     },
@@ -2516,9 +3100,10 @@
       "maatregelIds": [
         "m-wkb-ouder-kinderen",
         "m-proactief-bijstand",
+        "m-wkb-afbouw-steiler",
         "m-niet-gebruik-bijstand"
       ],
-      "toelichting": "Gericht via kindregelingen en bereik, zonder nominale bijstandssprong."
+      "toelichting": "Gericht via K3 (derde kind en alleenstaande ouders) en bereik. Bevat de vereiste WKB-afbouw als dekking van de proactieve bijstand. Die afbouw is combineerbaar met K3."
     },
     {
       "id": "p-eenvoud-verzilveren",
@@ -2526,9 +3111,11 @@
         "m-ahk-verzilverbaar",
         "m-kind-4500",
         "m-kostendelersnorm-afschaffen",
-        "m-wml-5-gekoppeld"
+        "m-wml-5-gekoppeld",
+        "m-verrekenservice",
+        "m-verrekening-vast-variabel"
       ],
-      "toelichting": "Lijn ChristenUnie/D66: verzilveren, kindbedrag of kindregeling, 5 procent WML, geen kostendelersnorm."
+      "toelichting": "Lijn ChristenUnie/D66 plus IBO-instrumenten voor werken naast de bijstand: verzilveren, kindbedrag, 5 procent WML, geen kostendelersnorm, verrekenservice en vast/variabel verrekenen."
     },
     {
       "id": "p-stelsel-basisinkomen",
@@ -2557,16 +3144,20 @@
     {
       "id": "p-expert-1",
       "maatregelIds": [
-        "m-commissie-pakket-wml-bijstand-kind"
+        "m-commissie-wml-7pct",
+        "m-commissie-bijstand-plus",
+        "m-commissie-akw-plus",
+        "m-commissie-wkb-plus"
       ],
-      "toelichting": "Commissie sociaal minimum, voorbeeldpakket 1, zoals de bron het als samenhangend voorstel noemt. Circa 6 mld. Niet aangevuld met andere maatregelen."
+      "toelichting": "Commissie sociaal minimum, voorbeeldpakket 1, precies de vier instrumenten van de bron. Gezamenlijk ongeveer 6,2 mld hoort in het ijkpunt, niet als extra maatregelbudget. Niet aangevuld met andere maatregelen."
     },
     {
       "id": "p-expert-2",
       "maatregelIds": [
-        "m-huurtoeslag-plus-wkb"
+        "m-commissie-huurtoeslag-plus",
+        "m-commissie-wkb-103-114"
       ],
-      "toelichting": "Commissie sociaal minimum, voorbeeldpakket 2. Circa 6 mld. De huurtoeslagpost heeft doelBuitenSubthema; het pakket blijft staan zoals de bron het noemt."
+      "toelichting": "Commissie sociaal minimum, voorbeeldpakket 2, precies de twee instrumenten van de bron. Gezamenlijk ongeveer 6,0 mld hoort in het ijkpunt. Geen doelBuitenSubthema: de bron verhoogt besteedbaar inkomen."
     }
   ],
   "steelman": [

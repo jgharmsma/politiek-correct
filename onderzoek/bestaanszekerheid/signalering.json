@@ -1,6 +1,6 @@
 {
   "thema": "bestaanszekerheid",
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-11-26",
   "zoektocht": [
     {
@@ -15,12 +15,12 @@
     },
     {
       "groepOfStroming": "werkloosheidsuitkering",
-      "gezocht": "GroenLinks-PvdA WW/WIA, VVD koppeling uitkeringen, CBS SEC werkloosheid in armoedestatistiek. Geen aparte representatieve enquête van WW-ontvangers geopend.",
+      "gezocht": "GroenLinks-PvdA WW/WIA, VVD koppeling uitkeringen, CBS SEC werkloosheid in armoedestatistiek, SearXNG UWV WW-enquête rondkomen. Herstel: opnieuw gezocht; geen representatieve enquête van WW-ontvangers geopend.",
       "gevonden": true
     },
     {
       "groepOfStroming": "sociale-voorziening",
-      "gezocht": "CBS koopkracht bijstand 0,2 procent, CDA en GroenLinks-PvdA kostendelersnorm, D66 bijstand",
+      "gezocht": "CBS koopkracht bijstand 0,2 procent, CDA en GroenLinks-PvdA kostendelersnorm, D66 bijstand, PvdD kostendelersnorm, Iederin bestaansonzekerheid, Landelijke Armoedecoalitie, Voedselbanken Nederland.",
       "gevonden": true
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "groepOfStroming": "schoolkind-student",
-      "gezocht": "Kinderombudsman in jaarverslag Nationale ombudsman 1 op 28 kinderen, CDA leenstelselgeneratie. LSVb-pagina niet als primaire tekst geopend.",
+      "gezocht": "Kinderombudsman in jaarverslag Nationale ombudsman 1 op 28 kinderen, CDA leenstelselgeneratie, LSVb-pagina acties leenstelsel. Herstel: LSVb-actiepagina geopend.",
       "gevonden": true
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "groepOfStroming": "groen",
-      "gezocht": "GroenLinks-PvdA-programma (toeslagen, kostendelersnorm, AOV). PvdD-pdf gedownload maar niet als doorzoekbare tekst geopend.",
+      "gezocht": "GroenLinks-PvdA-programma (toeslagen, kostendelersnorm, AOV) en PvdD-programma oktober 2025 (kostendelersnorm, WIA-drempel, armoede en schulden). Herstel: PvdD-pdf met pdftotext geopend.",
       "gevonden": true
     },
     {
@@ -81,6 +81,11 @@
     {
       "groepOfStroming": "nationaal-conservatief",
       "gezocht": "PVV-programma 2025, armoedegrens, AOW-leeftijd 65, btw boodschappen",
+      "gevonden": true
+    },
+    {
+      "groepOfStroming": "burger",
+      "gezocht": "Herstel dunne opbrengst: Iederin verkiezingspagina, LSVb-actie leenstelsel, Landelijke Armoedecoalitie via MIND, Voedselbanken Nederland jaarverslag 2025. Petities.nl niet opnieuw als primaire tekst geopend.",
       "gevonden": true
     }
   ],
@@ -195,38 +200,63 @@
     },
     {
       "id": "P-04",
-      "omschrijving": "Eurostat meet dat 1,7 procent van de Nederlandse huishoudens in 2025 grote moeite had om rond te komen (inability to make ends meet, niveau Great, alle huishoudens). Dit is zelfrapportage, geen inkomensgrens.",
+      "omschrijving": "Eurostat meet voor Nederlandse huishoudens in 2025 de beleving van rondkomen (inability to make ends meet, alle huishoudens, risico-armoede TOTAL). Categorieën: grote moeite (Great) 1,7 procent, moeite (Difficult) 5,6 procent, enige moeite (Some) 12,5 procent, vrij makkelijk 23,8, makkelijk 36,1, zeer makkelijk 20,3. Samen 19,8 procent met minstens enige moeite en 7,3 procent met moeite of grote moeite. Dit is zelfrapportage, geen inkomensgrens en geen betalingsachterstand. Nibud meet in Geldzaken in de praktijk 2026 (survey onder 2.515 personen van 18 tot en met 75 jaar, gewogen naar geslacht en leeftijd, zelfstandige huishoudens) dat 38 procent (zeer) moeilijk of eerder moeilijk dan makkelijk rondkomt: 13 procent (zeer) moeilijk en 25 procent eerder moeilijk dan makkelijk. De twee metingen hebben een andere vraag en populatie en mogen niet worden opgeteld.",
       "genoemdDoor": [],
       "brontypen": [
         "gemeten"
       ],
-      "klasse": "signaal",
+      "klasse": "breed",
       "omvang": {
-        "waarde": 1.7,
-        "eenheid": "procent van de huishoudens met grote moeite om rond te komen, NL 2025",
+        "waarde": 19.8,
+        "eenheid": "procent van de huishoudens met minstens enige moeite om rond te komen (Some 12,5 plus Difficult 5,6 plus Great 1,7), NL 2025, Eurostat ilc_mdes09",
         "bron": {
           "id": "BES-SIG-017",
-          "citaat": "\"0\":1.7",
-          "vindplaats": "ilc_mdes09, geo=NL, time=2025, lev_diff=GRT, hhcomp=TOTAL, rskpovth=TOTAL"
+          "citaat": "\"1\":12.5",
+          "vindplaats": "ilc_mdes09, geo=NL, time=2025, lev_diff=SOME, hhcomp=TOTAL, rskpovth=TOTAL, value-index 1"
         }
       },
       "bronnen": [
         {
           "id": "BES-SIG-017",
           "citaat": "\"0\":1.7",
-          "vindplaats": "ilc_mdes09, geo=NL, time=2025, lev_diff=GRT, hhcomp=TOTAL, rskpovth=TOTAL"
+          "vindplaats": "ilc_mdes09, geo=NL, time=2025, lev_diff=GRT, hhcomp=TOTAL, rskpovth=TOTAL, value-index 0"
+        },
+        {
+          "id": "BES-SIG-017",
+          "citaat": "\"1\":12.5",
+          "vindplaats": "ilc_mdes09, geo=NL, time=2025, lev_diff=SOME, hhcomp=TOTAL, rskpovth=TOTAL, value-index 1"
+        },
+        {
+          "id": "BES-SIG-017",
+          "citaat": "\"2\":5.6",
+          "vindplaats": "ilc_mdes09, geo=NL, time=2025, lev_diff=DIF, hhcomp=TOTAL, rskpovth=TOTAL, value-index 2"
         },
         {
           "id": "BES-SIG-017",
           "citaat": "\"GRT\":\"Great\"",
           "vindplaats": "dimension lev_diff, category label"
+        },
+        {
+          "id": "BES-SIG-019",
+          "citaat": "In 2026 geeft 38 procent van de huishoudens aan (zeer) moeilijk of eerder moeilijk dan",
+          "vindplaats": "paragraaf 2.1 Rondkomen door de jaren heen"
+        },
+        {
+          "id": "BES-SIG-019",
+          "citaat": "Als we het verder uitsplitsen, dan zien we dat 13 procent zegt (zeer) moeilijk rond",
+          "vindplaats": "paragraaf 2.1 Rondkomen door de jaren heen"
+        },
+        {
+          "id": "BES-SIG-019",
+          "citaat": "Voor dit onderzoek zijn 2.515 Nederlanders in de leeftijd van 18 tot en met 75 jaar",
+          "vindplaats": "paragraaf 1.2 Methode"
         }
       ],
       "koppeling": {
-        "soort": "geen",
-        "id": "",
-        "subthema": "minimuminkomen-armoede",
-        "toelichting": "Het kader heeft armoederisico (inkomen) en betalingsachterstand, niet de beleving van rondkomen. 1,7 procent is geen groot aandeel; de cel SOME is in deze run niet als aparte bron geopend. Geen nieuwe indicator voorgesteld zolang de omvang klein blijft."
+        "soort": "subdoel",
+        "id": "betalingsachterstand",
+        "subthema": "schulden",
+        "toelichting": "Het kader meet betalingsachterstand (Eurostat ilc_mdes05, personen, 3,5 procent in 2025) en armoederisico, niet de beleving van rondkomen. ilc_mdes09 en Nibud zijn andere definities. Subdoel betalingsachterstand is context (H11.30) en telt niet mee; het meetellende subdoel is betalingsachterstand-lage-inkomens. Voorstel voor het kader: een contextindicator of kennislacune voor subjectief rondkomen, omdat de omvang breed is. Nibud en Eurostat niet optellen."
       }
     },
     {
@@ -370,7 +400,7 @@
       "klasse": "signaal",
       "omvang": {
         "waarde": 46,
-        "eenheid": "procent van de 65-plussers in het ANBO-PCOB-bericht dat zich weleens zorgen maakt, panel",
+        "eenheid": "procent van de deelnemers aan het Nationaal Seniorenpanel (6.786 senioren) dat zich weleens zorgen maakt; geen steekproef van alle 65-plussers. Het bericht rekent 46 procent door naar 3,7 miljoen 65-plussers",
         "bron": {
           "id": "BES-SIG-015",
           "citaat": "Van de 3,7 miljoen 65-plussers in Nederland maakt 46% (2,2 miljoen) zich weleens zorgen over hun huidige financiële situatie en 13% heeft zelfs geen financiële buffer.",
@@ -524,13 +554,18 @@
           "id": "BES-SIG-005",
           "citaat": "De kostendelersnorm schaffen we af.",
           "vindplaats": "programma GroenLinks-PvdA 2025"
+        },
+        {
+          "id": "BES-SIG-020",
+          "citaat": "dus we schrappen de kostendelersnorm en partner-",
+          "vindplaats": "pagina 58, Zorgeloos meedoen: sociale zekerheid die werkt"
         }
       ],
       "koppeling": {
         "soort": "subdoel",
         "id": "voorwaarden-bijstand",
         "subthema": "minimuminkomen-armoede",
-        "toelichting": "Voorwaarden van de bijstand zijn context (KL-BES-004). Geen meting van het aantal huishoudens dat de kostendelersnorm raakt."
+        "toelichting": "Voorwaarden van de bijstand zijn een contextindicator zonder schaal (KL-BES-004), geen meetellend subdoel. Geen meting van het aantal huishoudens dat de kostendelersnorm raakt. Partijposities, inclusief PvdD."
       }
     },
     {
@@ -598,13 +633,18 @@
           "id": "BES-SIG-018",
           "citaat": "Daarnaast heeft een verplichte AOV voor zzp’ers geen draagvlak onder onze achterban.",
           "vindplaats": "paragraaf BAZ (verplichte AOV)"
+        },
+        {
+          "id": "BES-SIG-020",
+          "citaat": "Het recht op WIA wordt toegankelijker: vanaf 15%",
+          "vindplaats": "pagina 58, Zorgeloos meedoen: sociale zekerheid die werkt"
         }
       ],
       "koppeling": {
         "soort": "subdoel",
         "id": "wia-toegang",
         "subthema": "arbeidsongeschiktheid",
-        "toelichting": "Poort en verzekeringsplicht voor zelfstandigen staan niet als meetellende indicator. KL-BES-007."
+        "toelichting": "wia-toegang is een contextindicator zonder waarde of schaal (KL-BES-007), geen meetellend subdoel. Poort en verzekeringsplicht voor zelfstandigen staan niet als meetellende indicator. PvdD noemt een drempel vanaf 15 procent arbeidsongeschiktheid."
       }
     },
     {
@@ -685,7 +725,7 @@
       "omschrijving": "SCP beschrijft etnografisch hoe morele veroordeling van mensen met schulden bijdraagt aan schaamte, isolatie en bestaansonzekerheid. Het is geen representatieve omvang.",
       "genoemdDoor": [],
       "brontypen": [
-        "gemeten"
+        "instantie"
       ],
       "klasse": "signaal",
       "omvang": {
@@ -709,7 +749,7 @@
         "soort": "geen",
         "id": "",
         "subthema": "schulden",
-        "toelichting": "Stigma en schaamte zitten niet in het kader. Geen voorstel tot nieuw meetellend subdoel: de bron is etnografisch, geen steekproef. Wel een mogelijke latere kennislacune."
+        "toelichting": "Stigma en schaamte zitten niet in het kader. Geen voorstel tot nieuw meetellend subdoel: de bron is etnografisch, geen steekproef. Brontype instantie (kwalitatief SCP), niet gemeten beleving in de zin van 8.9. Wel een mogelijke latere kennislacune."
       }
     },
     {
@@ -724,7 +764,7 @@
       "klasse": "signaal",
       "omvang": {
         "waarde": 0.2,
-        "eenheid": "procent doorsnee koopkrachtstijging bijstandshuishoudens, 2024",
+        "eenheid": "procent doorsnee koopkrachtstijging van personen in bijstandshuishoudens, 2024",
         "bron": {
           "id": "BES-SIG-011",
           "citaat": "De koopkrachtstijging van mensen in een bijstandshuishouden bedroeg 0,2 procent.",
@@ -757,7 +797,9 @@
         "christendemocratisch",
         "schoolkind-student"
       ],
-      "brontypen": [],
+      "brontypen": [
+        "belangenorganisatie"
+      ],
       "klasse": "signaal",
       "omvang": {
         "waarde": null,
@@ -769,13 +811,18 @@
           "id": "BES-SIG-009",
           "citaat": "Een grote groep studenten van de leenstelselgeneratie heeft schulden opgebouwd",
           "vindplaats": "paragraaf 5, studieschulden"
+        },
+        {
+          "id": "BES-SIG-022",
+          "citaat": "Het leenstelsel zorgt voor een generatie die diep in de schulden zit",
+          "vindplaats": "pagina LSVb actie, 2018 Weg met het schuldenstelsel"
         }
       ],
       "koppeling": {
         "soort": "geen",
         "id": "",
         "subthema": "schulden",
-        "toelichting": "Studieschuld is geen betalingsachterstand in de Eurostat-indicator. Geen kader-subdoel. Partijclaim zonder geopende omvang."
+        "toelichting": "Studieschuld is geen betalingsachterstand in de Eurostat-indicator. Geen kader-subdoel. Partijclaim (CDA) plus LSVb-actie; geen geopende bevolkingsomvang."
       }
     },
     {
@@ -855,7 +902,7 @@
       "klasse": "signaal",
       "omvang": {
         "waarde": null,
-        "eenheid": "",
+        "eenheid": "kleine koopkrachtdaling van gepensioneerden in de laagste decielgroep, 2024; geen percentage in de bronzin",
         "bron": {}
       },
       "bronnen": [
@@ -870,6 +917,220 @@
         "id": "pensioen",
         "subthema": "aow-ouderen",
         "toelichting": "Aanvulling op P-08. Subdoel armoederisico-65plus meet relatief inkomen, niet deciel-koopkracht."
+      }
+    },
+    {
+      "id": "P-23",
+      "omschrijving": "CBS (SDG 1): 28,1 procent van de bevolking van 18 jaar of ouder maakt zich in 2025 veel zorgen over de financiële toekomst. Nibud meet in 2026 dat 33 procent van de huishoudens zich zorgen maakt over de financiële situatie (was 27 procent). Dit is beleving, geen inkomensgrens.",
+      "genoemdDoor": [],
+      "brontypen": [
+        "gemeten"
+      ],
+      "klasse": "breed",
+      "omvang": {
+        "waarde": 28.1,
+        "eenheid": "procent van de bevolking van 18 jaar of ouder dat zich in 2025 veel zorgen maakt over de financiële toekomst",
+        "bron": {
+          "id": "BES-SIG-010",
+          "citaat": "In 2025 nam het aandeel van de bevolking dat zich veel zorgen maakt over de financiële toekomst weer toe tot 28,1 procent.",
+          "vindplaats": "SDG 1, alinea Beleving"
+        }
+      },
+      "bronnen": [
+        {
+          "id": "BES-SIG-010",
+          "citaat": "In 2025 nam het aandeel van de bevolking dat zich veel zorgen maakt over de financiële toekomst weer toe tot 28,1 procent.",
+          "vindplaats": "SDG 1, alinea Beleving"
+        },
+        {
+          "id": "BES-SIG-010",
+          "citaat": "28,1% van de bevolking van 18+ maakt zich veel zorgen in 2025",
+          "vindplaats": "SDG 1, dashboardindicator financiële zorgen"
+        },
+        {
+          "id": "BES-SIG-019",
+          "citaat": "ook het aandeel mensen dat zich zorgen maakt over hun financiële situatie is toegenomen",
+          "vindplaats": "Conclusies, Einde aan positieve trend"
+        }
+      ],
+      "koppeling": {
+        "soort": "subdoel",
+        "id": "betalingsachterstand",
+        "subthema": "schulden",
+        "toelichting": "Het kader meet achterstand en armoederisico, niet financiële zorgen. Subdoel betalingsachterstand is context. Voorstel voor het kader: een contextindicator of kennislacune voor financiële zorgen van 18-plussers. CBS 28,1 procent (personen 18+) en Nibud 33 procent (huishoudens) zijn andere vragen; niet optellen."
+      }
+    },
+    {
+      "id": "P-24",
+      "omschrijving": "CBS (SDG 1): op 1 januari 2025 had 8,6 procent van alle huishoudens een geregistreerde problematische schuld. Dat is een afname ten opzichte van een jaar eerder. Dit is een registratie, geen Eurostat-achterstand en geen NVVK-aanmelding.",
+      "genoemdDoor": [],
+      "brontypen": [
+        "gemeten"
+      ],
+      "klasse": "breed",
+      "omvang": {
+        "waarde": 8.6,
+        "eenheid": "procent van alle huishoudens met geregistreerde problematische schulden op 1 januari 2025",
+        "bron": {
+          "id": "BES-SIG-010",
+          "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
+          "vindplaats": "SDG 1, alinea over geregistreerde problematische schulden"
+        }
+      },
+      "bronnen": [
+        {
+          "id": "BES-SIG-010",
+          "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
+          "vindplaats": "SDG 1, alinea over geregistreerde problematische schulden"
+        },
+        {
+          "id": "BES-SIG-010",
+          "citaat": "8,6% van alle huishoudens heeft problematische schulden op 1 januari in 2025",
+          "vindplaats": "SDG 1, dashboardindicator Geregistreerde problematische schulden"
+        }
+      ],
+      "koppeling": {
+        "soort": "subdoel",
+        "id": "betalingsachterstand",
+        "subthema": "schulden",
+        "toelichting": "Het kader meet Eurostat-achterstand op huur, hypotheek, energie of afbetaling (3,5 procent van de personen in 2025), niet CBS-geregistreerde problematische schulden van huishoudens. Subdoel betalingsachterstand is context; toegang-schuldhulp heeft geen meting (KL-BES-010). Voorstel voor het kader: een contextindicator of kennislacune voor geregistreerde problematische schulden, omdat 8,6 procent een substantieel deel van de huishoudens is. Niet optellen met ilc_mdes05 of met NVVK-aanmeldingen (P-05)."
+      }
+    },
+    {
+      "id": "P-25",
+      "omschrijving": "De Partij voor de Dieren schrijft dat honderdduizenden mensen in Nederland in armoede of met problematische schulden leven. Zij wil de kostendelersnorm en de partnertoets schrappen, de WIA toegankelijker maken vanaf 15 procent arbeidsongeschiktheid, en inzetten op vroegsignalering van betalingsachterstanden. Dat is een partijpositie, geen meting.",
+      "genoemdDoor": [
+        "groen"
+      ],
+      "brontypen": [],
+      "klasse": "signaal",
+      "omvang": {
+        "waarde": null,
+        "eenheid": "",
+        "bron": {}
+      },
+      "bronnen": [
+        {
+          "id": "BES-SIG-020",
+          "citaat": "honderdduizenden mensen in Nederland in armoede",
+          "vindplaats": "pagina 59, Bestaanszekerheid door autonomie"
+        },
+        {
+          "id": "BES-SIG-020",
+          "citaat": "dat betalingsachterstanden uitgroeien tot",
+          "vindplaats": "pagina 59, Bestaanszekerheid door autonomie"
+        }
+      ],
+      "koppeling": {
+        "soort": "subdoel",
+        "id": "betalingsachterstand",
+        "subthema": "schulden",
+        "toelichting": "Partijzin, geen omvang. De kostendelersnorm staat bij P-12 (context voorwaarden-bijstand). De WIA-drempel staat bij P-14 (context wia-toegang)."
+      }
+    },
+    {
+      "id": "P-26",
+      "omschrijving": "Iederin stelt dat veel mensen met een beperking grote bestaansonzekerheid ervaren: niet of nauwelijks rondkomen van een minimuminkomen, niet kunnen samenwonen vanwege regels of eigen bijdragen, meerkosten, en afhankelijkheid van giften van naasten om niet in de schulden te raken. Dat is een belangenpositie, geen steekproefomvang.",
+      "genoemdDoor": [
+        "arbeidsongeschikt",
+        "sociale-voorziening"
+      ],
+      "brontypen": [
+        "belangenorganisatie"
+      ],
+      "klasse": "signaal",
+      "omvang": {
+        "waarde": null,
+        "eenheid": "",
+        "bron": {}
+      },
+      "bronnen": [
+        {
+          "id": "BES-SIG-021",
+          "citaat": "Veel mensen met een beperking ervaren grote bestaansonzekerheid.",
+          "vindplaats": "paragraaf 1 Garandeer bestaanszekerheid"
+        },
+        {
+          "id": "BES-SIG-021",
+          "citaat": "Afhankelijk zijn van giften van naasten om niet in de schulden te raken.",
+          "vindplaats": "paragraaf 1 Garandeer bestaanszekerheid"
+        }
+      ],
+      "koppeling": {
+        "soort": "groep",
+        "id": "arbeidsongeschikt",
+        "subthema": "minimuminkomen-armoede",
+        "toelichting": "Het kader heeft armoede-arbeidsongeschikten als voorlopig subdoel (KL-BES-007). Iederin meet geen percentage. Groep institutioneel is in het kader een andere CBS-categorie."
+      }
+    },
+    {
+      "id": "P-27",
+      "omschrijving": "Voedselbanken Nederland meldt dat in 2025 155.600 mensen voedselhulp ontvingen, 7,5 procent meer dan 144.500 in 2024. De organisatie koppelt dat aan CBS-armoede (551.000 mensen) en stelt dat ruim 70 procent van de mensen in armoede de voedselbank niet bereikt. Dit is een hulpcriterium, geen bevolkingssteekproef van armoede.",
+      "genoemdDoor": [],
+      "brontypen": [
+        "belangenorganisatie",
+        "burger"
+      ],
+      "klasse": "signaal",
+      "omvang": {
+        "waarde": 155600,
+        "eenheid": "mensen die in 2025 voedselhulp van aangesloten voedselbanken ontvingen",
+        "bron": {
+          "id": "BES-SIG-023",
+          "citaat": "In 2025 ontvingen 155.600 mensen hulp van de voedselbank",
+          "vindplaats": "persbericht jaarverslag 2025, opsomming"
+        }
+      },
+      "bronnen": [
+        {
+          "id": "BES-SIG-023",
+          "citaat": "In 2025 ontvingen 155.600 mensen hulp van de voedselbank",
+          "vindplaats": "persbericht jaarverslag 2025, opsomming"
+        },
+        {
+          "id": "BES-SIG-023",
+          "citaat": "weet ruim 70% van de mensen die in armoede leven ons nog niet te vinden",
+          "vindplaats": "persbericht jaarverslag 2025, alinea over CBS-armoede"
+        }
+      ],
+      "koppeling": {
+        "soort": "subdoel",
+        "id": "armoederisico",
+        "subthema": "minimuminkomen-armoede",
+        "toelichting": "Voedselhulp is geen inkomensgrens. Het kader meet armoederisico, niet het bereik van voedselbanken. Signaal, geen bevolkingsprevalentie."
+      }
+    },
+    {
+      "id": "P-28",
+      "omschrijving": "De Landelijke Armoedecoalitie (brief aan de Tweede Kamer, weergegeven door MIND) maakt zich zorgen over het groeiende aantal mensen dat moeite heeft om rond te komen en roept op tot investeren in bestaanszekerheid, schuldenpreventie en uitvoering van de Commissie Sociaal Minimum. Dat is een coalitiepositie, geen eigen meting.",
+      "genoemdDoor": [],
+      "brontypen": [
+        "belangenorganisatie",
+        "burger"
+      ],
+      "klasse": "signaal",
+      "omvang": {
+        "waarde": null,
+        "eenheid": "",
+        "bron": {}
+      },
+      "bronnen": [
+        {
+          "id": "BES-SIG-024",
+          "citaat": "De coalitie maakt zich zorgen over het groeiende aantal mensen dat moeite heeft om rond te komen.",
+          "vindplaats": "MIND-bericht 14 oktober 2026, Steeds meer mensen in financiële problemen"
+        },
+        {
+          "id": "BES-SIG-024",
+          "citaat": "te investeren in bestaanszekerheid, schulden te voorkomen en mensen tijdig te ondersteunen.",
+          "vindplaats": "MIND-bericht 14 oktober 2026, Steeds meer mensen in financiële problemen"
+        }
+      ],
+      "koppeling": {
+        "soort": "subdoel",
+        "id": "betalingsachterstand",
+        "subthema": "schulden",
+        "toelichting": "Geen eigen omvang. De brede metingen staan bij P-04, P-23 en P-24. Dit is een burger- en belangenpositie bij hetzelfde probleem."
       }
     }
   ]

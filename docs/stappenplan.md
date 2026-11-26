@@ -94,6 +94,7 @@ Dagelijkse user-timer `politiekcorrect-radar.timer` (06:20) op Homelab3 draait `
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-26 | Jaap: de hoofdagent mag de runner-taken van de pilot bestaanszekerheid (Grok via Cursor, Codex) zelf indienen. Geen Claude-subagents. |
 | 2026-11-26 | Methodiek 1.17: ideeënregister met wekelijkse radar, systeemalternatieven en AI-ideeën in de verkenning; afwijzen alleen om vorm. |
 | 2026-11-26 | Geen Claude-subagents voor onderzoek of toetsen (kost Jaaps Claude-tegoed). Onderzoeker en toetser draaien als runner-taak via Cursor/Grok of Codex. |
 | 2026-11-26 | Methodiek 1.16: verkenning vooraf (oplossingen buiten partijprogramma's, sterkste tegenwerpingen, beslissende aannames, peilingen als context), pilot-subthema eerst, zelfcontrole door de maker, toetsroutes, vaste varianten en marge per maatregel. Tweede thema: bestaanszekerheid, pilot minimuminkomen-armoede. |

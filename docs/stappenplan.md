@@ -22,7 +22,7 @@ Deze staan ook in het Claude-geheugen van één account; hier zijn ze voor ieder
 |---|---|---|
 | Hoofdagent | Claude (Opus) in een sessie in deze map | regie, methodiek, rekenmodel, site, samenvoegen, deploy |
 | Onderzoeker | Harvey (Grok) via de Specialist Runner, zie `AGENTS.md` | `.claude/agents/pc-onderzoeker.md` |
-| Toetser | in de 1.14-ronde: Claude Sonnet-subagent (general-purpose) die `.claude/agents/pc-toetser.md` volgt; Codex/GPT via de runner als dat tegoed heeft | rapporten `*.toets-N.md` |
+| Toetser | runner-taak, nooit een Claude-subagent op Jaaps account (tegoed). Codex/GPT via de runner (`AGENTS.md`); reserve GPT via Cursor | rapporten `*.toets-N.md` |
 | Visuele review / QA | subagents `sofie` en `juno`, alleen op verzoek | |
 
 ## Werkwijze per subthema (methodiek 1.16)
@@ -66,7 +66,7 @@ Losse branch: `task/task_60e645daa3` (rooktest runnerketen, 31-10), niet samenge
 In volgorde van belang.
 
 1. **Tweede thema: bestaanszekerheid (methodiek 1.16).** Akkoord van Jaap op de aanpak (26-11). Runner-taken kosten geld: elke golf eerst kort melden. Fasen:
-   1. **Verkenning en signalering** (2 runner-taken, tegelijk): wachtrij `onderzoek/runner/2026-11-26-bestaanszekerheid-golf1.jsonl` staat klaar, nog niet ingediend. Daarna toets (Sonnet-subagent of Codex).
+   1. **Verkenning en signalering** (2 runner-taken, tegelijk): wachtrij `onderzoek/runner/2026-11-26-bestaanszekerheid-golf1.jsonl` staat klaar, nog niet ingediend. Daarna toets als runner-taak.
    2. **Kader herzien** (1 taak): kader v1 is van 31-10 onder methodiek 1.2. Bekende punten: het kostensubdoel heet `netto-budgettaire-last` terwijl het sinds 1.4 maatschappelijke kosten meet; toeslagenstelsel en arbeidsongeschiktheid staan op concept; lessen 11 tot en met 23 uit `pc-onderzoeker.md` nalopen; signalering en verkenning verwerken. Daarna kadertoets.
    3. **Pilot minimuminkomen-armoede** tot en met publicatie: inventaris (met alle oplossingen uit de verkenning), voorcheck, toets, sjabloon, drie blinde runs en een spiegelrun in een nieuwe blinde repo, dossier, voorcheck, rekenen, dossiertoets, publiekstekst met getallencheck, publiekstoets, deploy.
    4. **Overige vier subthema's**, met de lessen uit de pilot in de opdrachten.
@@ -89,6 +89,7 @@ Afgerond: omslagpunt-proef en gerichte herscoring huur (`docs/proef-omslagpunt-h
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-26 | Geen Claude-subagents voor onderzoek of toetsen (kost Jaaps Claude-tegoed). Onderzoeker en toetser draaien als runner-taak via Cursor/Grok of Codex. |
 | 2026-11-26 | Methodiek 1.16: verkenning vooraf (oplossingen buiten partijprogramma's, sterkste tegenwerpingen, beslissende aannames, peilingen als context), pilot-subthema eerst, zelfcontrole door de maker, toetsroutes, vaste varianten en marge per maatregel. Tweede thema: bestaanszekerheid, pilot minimuminkomen-armoede. |
 | 2026-11-18 | Huur dossier v7: gerichte D4-herscoring (na toets zonder verrekening van huurvoordeel) houdt het nadeel voor woningzoekenden op klein; pakket en uitkomst ongewijzigd, geen deploy nodig. Opdrachten aan scorers vragen nooit iets te verrekenen dat een subdoel al meet. |
 | 2026-11-17 | Omslagpunt-proef huur: pakket wisselt bij 1 tot 2 punten extra nadeel voor woningzoekenden, hoofdgetal en duiding niet. Pagina blijft; marge per maatregel wordt vaste uitvoer (1.16). |

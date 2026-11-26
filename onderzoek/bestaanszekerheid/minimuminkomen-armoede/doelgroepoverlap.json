@@ -1,0 +1,3293 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "minimuminkomen-armoede",
+  "status": "concept",
+  "versie": 1,
+  "peildatum": "2026-11-26",
+  "methodiek": "H11.45 doelgroepoverlap, gedeelde invoer voor scoringsruns",
+  "populatie": {
+    "definitie": "Personen in particuliere huishoudens met waargenomen inkomen die volgens de CBS/SCP/Nibud-methode in een arm huishouden zitten. Studentenhuishoudens tellen niet als arm of niet-arm.",
+    "aantalPersonen": 523800,
+    "aantalPersonenX1000": 523.8,
+    "jaar": 2024,
+    "statusCijfer": "definitief",
+    "grens": "CBS/SCP/Nibud-armoedegrens",
+    "andereGrens": {
+      "naam": "Eurostat at-risk-of-poverty 60 procent van de mediane equivalente inkomens",
+      "waarde": 13.4,
+      "eenheid": "% van de personen",
+      "jaar": 2025,
+      "bron": {
+        "id": "BES-DO-029",
+        "citaat": "13.4",
+        "vindplaats": "Eurostat ilc_li02, MED_EI, B_60, unit=PC, sex=T, age=TOTAL, geo=NL, time=2025"
+      }
+    },
+    "toelichting": "De longread Leven in Armoede 2025 gebruikte het voorlopige cijfer 551,3 duizend (3,1 procent) voor 2024. StatLine 25 november 2026 zet 2024 op 523,8 duizend (3,0 procent), definitief. Deze file gebruikt StatLine als noemer. Eurostat 60 procent mediaan is een andere groep (13,4 procent in 2025) zonder toeslagenkruising in de open tabellen.",
+    "bron": {
+      "id": "BES-DO-001",
+      "citaat": "\"PersonenArm_2\":523.8",
+      "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk T009002 Totaal personen, PersonenArm_2"
+    }
+  },
+  "gebruikVoorScoring": {
+    "regel": "H11.45: bij twee maatregelen op hetzelfde subdoel wordt het kleinste effect verminderd met de overlapfactor. Bij een vaste armoedegrens telt een huishouden dat de grens passeert maar één keer.",
+    "formuleOverlapfactor": "overlapfactor ≈ aandeel_beide / min(bereikA, bereikB)",
+    "cpbWaarschuwing": {
+      "bron": {
+        "id": "BES-DO-024",
+        "citaat": "Er ontstaan interacties als maatregelen worden gecombineerd, waardoor de hier gerapporteerde effecten op armoede per maatregel niet kunnen worden opgeteld.",
+        "vindplaats": "CPB, Doorrekening beleidsopties voor terugdringen armoede, juni 2023, pagina 3 en pagina 16"
+      }
+    },
+    "toelichting": "Gebruik dezelfde bereik- en overlapcijfers in alle scoringsruns. Hoofdbonnen uit 86127NED zijn een partitie: tel hun armoede-effecten niet op alsof het verschillende mensen zijn. Toeslagen overlappen wél met uitkeringen en met elkaar. Een indicator met een vaste grens telt iemand die de grens passeert maar één keer; de kloof van wie achterblijft kan stijgen."
+  },
+  "regelingen": [
+    {
+      "id": "bijstand",
+      "naam": "Bijstand (voornaamste inkomstenbron huishouden)",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "sociale-voorziening",
+      "naam": "Sociale voorziening inclusief bijstand (voornaamste inkomstenbron)",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "aio",
+      "naam": "Aanvullende inkomensvoorziening ouderen",
+      "type": "uitkering-ontvangst"
+    },
+    {
+      "id": "aow-pensioen",
+      "naam": "Pensioen of AOW (voornaamste inkomstenbron)",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "ww",
+      "naam": "Werkloosheidsuitkering (voornaamste inkomstenbron)",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "arbeidsongeschiktheid",
+      "naam": "Arbeidsongeschiktheidsuitkering (voornaamste inkomstenbron)",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "werknemer",
+      "naam": "Inkomen als werknemer (voornaamste inkomstenbron)",
+      "type": "werk-hoofdbon"
+    },
+    {
+      "id": "werknemer-minimumloon",
+      "naam": "Werknemers op of rond het wettelijk minimumloon",
+      "type": "werk-deelgroep"
+    },
+    {
+      "id": "zelfstandige",
+      "naam": "Inkomen als zelfstandige (voornaamste inkomstenbron)",
+      "type": "werk-hoofdbon"
+    },
+    {
+      "id": "student",
+      "naam": "Studiefinanciering (voornaamste inkomstenbron)",
+      "type": "uitkering-hoofdbon"
+    },
+    {
+      "id": "huurtoeslag",
+      "naam": "Huurtoeslag (huishouden in huurwoning met huurtoeslag)",
+      "type": "toeslag"
+    },
+    {
+      "id": "zorgtoeslag",
+      "naam": "Zorgtoeslag",
+      "type": "toeslag"
+    },
+    {
+      "id": "kindgebonden-budget",
+      "naam": "Kindgebonden budget",
+      "type": "toeslag"
+    },
+    {
+      "id": "kinderbijslag",
+      "naam": "Kinderbijslag",
+      "type": "toeslag"
+    },
+    {
+      "id": "kostendelers",
+      "naam": "Kostendelersnorm (bijstand met kostendelers)",
+      "type": "voorwaarde"
+    },
+    {
+      "id": "niet-gebruik-bijstand",
+      "naam": "Rechthebbenden die de bijstand niet ontvangen",
+      "type": "niet-gebruik"
+    },
+    {
+      "id": "huur-zonder-huurtoeslag",
+      "naam": "Huurwoning zonder huurtoeslag",
+      "type": "woonsituatie"
+    }
+  ],
+  "bereik": [
+    {
+      "regeling": "bijstand",
+      "aandeel": 0.208,
+      "laag": 0.208,
+      "hoog": 0.303,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "108,8 duizend personen in een arm huishouden met bijstand als voornaamste inkomstenbron, op 523,8 duizend armen. De bovenkant van de band is sociale voorziening als voornaamste bron (158,6 duizend), omdat die Wajong, IOAW/IOAZ en bijstand samen neemt. SEC-ontvanger van een sociale voorziening (123,8 duizend) telt alleen de persoon zelf, niet meelevende kinderen.",
+      "bron": {
+        "id": "BES-DO-002",
+        "citaat": "\"PersonenArm_2\":108.8",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000 (twee spaties), kenmerk 1013950 Bron: Uitkering bijstand, kolom PersonenArm_2 (x 1 000)"
+      }
+    },
+    {
+      "regeling": "sociale-voorziening",
+      "aandeel": 0.303,
+      "laag": 0.303,
+      "hoog": 0.303,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "158,6 duizend armen in huishoudens met een sociale voorziening als voornaamste bron, inclusief bijstand.",
+      "bron": {
+        "id": "BES-DO-009",
+        "citaat": "\"PersonenArm_2\":158.6",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1013900 Bron: Uitkering sociale voorziening, PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "aio",
+      "aandeel": 0.012,
+      "laag": 0.01,
+      "hoog": 0.025,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2023,
+      "soort": "aanname",
+      "toelichting": "CBS-dashboard AIO, januari 2023, huishoudens: 5.900 AIO-ontvangers onder de CBS-armoedegrens, op 52.400 AIO-ontvangerhuishoudens. De noemer armen in 2023 is 476,7 duizend personen. Aanname: 5.900 huishoudens zijn 5.900 tot 12.000 personen (alleenstaande tot paar). Midden 0,012 is 5.900/476,7. De band vangt de omrekening huishouden-persoon. Geen kruising met 2024.",
+      "bron": {
+        "id": "BES-DO-027",
+          "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard Recht en gebruik AIO 2023, tabel Armoedegrens, kolom AIO-ontvanger, rij onder de armoedegrens"
+      },
+      "aanname": "Omrekening van 5.900 arme AIO-huishoudens naar een aandeel van alle arme personen, noemer 476,7 duizend in 2023."
+    },
+    {
+      "regeling": "aow-pensioen",
+      "aandeel": 0.126,
+      "laag": 0.126,
+      "hoog": 0.126,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "66,1 duizend armen in huishoudens met pensioen als voornaamste bron. Volledige AOW plus gemiddelde huurtoeslag ligt volgens bijlage B boven de CBS-grens; resterende armoede is vooral onvolledige AOW zonder veel aanvullend pensioen.",
+      "bron": {
+        "id": "BES-DO-006",
+        "citaat": "\"PersonenArm_2\":66.1",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1013850 Bron: Uitkering pensioen, PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "ww",
+      "aandeel": 0.016,
+      "laag": 0.016,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "8,4 duizend armen in huishoudens met een werkloosheidsuitkering als voornaamste bron. Klein volume; overlap met andere uitkeringen als hoofdbon is per definitie nul.",
+      "bron": {
+        "id": "BES-DO-004",
+        "citaat": "\"PersonenArm_2\":8.4",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1013750 Bron: Uitkering werkloosheid, PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "arbeidsongeschiktheid",
+      "aandeel": 0.085,
+      "laag": 0.085,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "44,5 duizend armen in huishoudens met een arbeidsongeschiktheidsuitkering als voornaamste bron.",
+      "bron": {
+        "id": "BES-DO-005",
+        "citaat": "\"PersonenArm_2\":44.5",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1013800 Bron: Uitkering arbeidsongeschiktheid, PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "werknemer",
+      "aandeel": 0.323,
+      "laag": 0.323,
+      "hoog": 0.323,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "169,2 duizend armen in huishoudens met loon als voornaamste bron. Samen met zelfstandigen is werk de grootste groep onder de armen (CBS-longread: ongeveer de helft).",
+      "bron": {
+        "id": "BES-DO-007",
+        "citaat": "\"PersonenArm_2\":169.2",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1013400 Bron: Inkomen als werknemer, PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "werknemer-minimumloon",
+      "aandeel": 0.12,
+      "laag": 0.06,
+      "hoog": 0.2,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen StatLine-kruising van armoede en wettelijk minimumloon. 32,3 procent van de armen heeft loon als hoofdbon. Een deel daarvan zit op of rond het minimumloon, een deel daarboven met hoge vaste lasten of deeltijd. CPB 2023: een WML-verhoging van 2,2 procent met koppeling verlaagt personenarmoede met 0,2 punt, kleiner dan huurtoeslag of bijstand. Dat past bij een kleinere WML-groep onder de armen dan alle werkende armen. Midden 12 procent van de armen, band 6 tot 20.",
+      "bron": {
+        "id": "BES-DO-024",
+          "citaat": "Beleidsmatige verhoging van het minimumloon",
+          "vindplaats": "CPB, Doorrekening beleidsopties voor terugdringen armoede, juni 2023, lijst van zeven maatregelen"
+      },
+      "aanname": "Aandeel arme personen in huishoudens op of rond het wettelijk minimumloon, tussen een kwart en twee derde van de werkende armen."
+    },
+    {
+      "regeling": "zelfstandige",
+      "aandeel": 0.138,
+      "laag": 0.138,
+      "hoog": 0.138,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "72,3 duizend armen in huishoudens met zelfstandigeninkomen als voornaamste bron.",
+      "bron": {
+        "id": "BES-DO-008",
+        "citaat": "\"PersonenArm_2\":72.3",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1013601 Bron: Inkomen als zelfstandige (totaal), PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "student",
+      "aandeel": 0.009,
+      "laag": 0.0,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Studentenhuishoudens worden niet als arm of niet-arm ingedeeld (232,6 duizend personen). 4,7 duizend armen hebben studiefinanciering als voornaamste bron van het huishouden (niet een zuiver studentenhuishouden). De onderkant van de band is 0 omdat de doelgroep studenten grotendeels buiten de armoedestatistiek valt. SEC schoolkind of student (108,9 duizend armen) zijn vooral minderjarigen in arme gezinnen, geen zelfstandige studenten.",
+      "bron": {
+        "id": "BES-DO-012",
+        "citaat": "\"PersonenArm_2\":4.7",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1014050 Bron: Studiefinanciering, PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "huurtoeslag",
+      "aandeel": 0.427,
+      "laag": 0.427,
+      "hoog": 0.427,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "223,9 duizend armen in een huurwoning met huurtoeslag. 88,0 procent van de armen huurt; 45,2 procent huurt zonder huurtoeslag. Dit is ontvangst, geen hoofdbon.",
+      "bron": {
+        "id": "BES-DO-003",
+        "citaat": "\"PersonenArm_2\":223.9",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1014900 Woningbezit: huurwoning met huurtoeslag, PersonenArm_2"
+      }
+    },
+    {
+      "regeling": "zorgtoeslag",
+      "aandeel": 0.82,
+      "laag": 0.7,
+      "hoog": 0.93,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen StatLine-kruising armoede maal zorgtoeslag. CBS-armen hebben een vermogensbuffer onder twaalf maanden armoedegrens (ver onder de vermogensgrens van de zorgtoeslag) en een inkomen onder de armoedegrens (ver onder de inkomensgrens van de zorgtoeslag). Synthesestudie: geen percentage niet-gebruik zorgtoeslag (na). Toeslagen worden via de Belastingdienst uitbetaald. Aanname: 82 procent van de armen leeft in een huishouden dat zorgtoeslag ontvangt. Band 70 tot 93 procent voor niet-verzekerden, niet-gebruik en meetverschil huishouden-persoon.",
+      "bron": {
+        "id": "BES-DO-026",
+          "citaat": "Niet voor alle regelingen zijn cijfers beschikbaar (aangegeven met ‘na’ in de tabel).",
+          "vindplaats": "Synthesestudie niet-gebruik inkomensondersteunende regelingen, par. 3.1, toelichting bij tabel 1. Zorgtoeslag staat niet in de tabel."
+      },
+      "aanname": "Bijna alle CBS-armen zijn rechthebbend voor zorgtoeslag; 18 procentpunt ruimte voor niet-gebruik en uitzonderingen."
+    },
+    {
+      "regeling": "kindgebonden-budget",
+      "aandeel": 0.16,
+      "laag": 0.1,
+      "hoog": 0.25,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "81,9 duizend arme kinderen tot 18 jaar (15,6 procent van de armen). Personen in eenoudergezinnen of paren waarvan alle kinderen minderjarig zijn: 128,6 duizend (24,6 procent). CBS: eenoudergezinnen op bijstand met huurtoeslag en kindgebonden budget komen meestal boven de grens; de resterende arme eenoudergezinnen zijn vooral gezinnen zonder die toeslagen. Niet-gebruik WKB 7 procent in 2020 (synthesestudie). Aanname: 16 procent van alle armen ontvangt WKB, lager dan het aandeel in een gezin met minderjarige kinderen, omdat wie WKB plus huurtoeslag heeft vaker boven de grens zit.",
+      "bron": {
+        "id": "BES-DO-023",
+        "citaat": "Eenoudergezinnen die afhankelijk zijn van de bijstand, ontvangen meestal huurtoeslag en kindgebonden budget en komen dan net boven de armoedegrens uit (bijlage B).",
+        "vindplaats": "CBS Leven in Armoede 2025, Wie zitten er net boven de armoedegrens, paragraaf bijna-armoede in eenoudergezinnen"
+      },
+      "aanname": "WKB-ontvangst onder armen is lager dan het aandeel armen in gezinnen met minderjarige kinderen."
+    },
+    {
+      "regeling": "kinderbijslag",
+      "aandeel": 0.26,
+      "laag": 0.245,
+      "hoog": 0.38,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Kinderbijslag is universeel bij minderjarige kinderen; niet-gebruik is laag (synthesestudie). Onderkant: 128,6 duizend personen in huishoudens waarvan alle kinderen minderjarig zijn (24,5 procent). Bovenkant: 89,4 plus 110,4 duizend in eenoudergezinnen of paren met kind(eren), inclusief meerderjarige kinderen (38,1 procent). Midden 26 procent: de groep met zeker een minderjarig kind, plus een klein deel gemengde huishoudens.",
+      "bron": {
+        "id": "BES-DO-013",
+        "citaat": "\"PersonenArm_2\":81.9",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1016445 Positie hh: kind < 18 jaar, PersonenArm_2"
+      },
+      "aanname": "Aandeel arme personen in een huishouden met recht op kinderbijslag, tussen de groep 'alle kinderen minderjarig' en alle huishoudens met kinderen."
+    },
+    {
+      "regeling": "kostendelers",
+      "aandeel": 0.022,
+      "laag": 0.015,
+      "hoog": 0.05,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Verkenning kostendelersnorm: 36.210 van 343.950 bijstandshuishoudens, 10,5 procent, heeft de kostendelersnorm. Geen kruising met armoede. Aanname: het aandeel onder arme personen is 10,5 procent van de bijstand-armen (0,105 maal 0,208 is 0,022). Bovenkant 5 procent als kostendelers vaker arm zijn omdat hun uitkering lager is.",
+      "bron": {
+        "id": "BES-DO-028",
+        "citaat": "36.210 huishoudens (10,5%)",
+        "vindplaats": "Verkenning kostendelersnorm, open.overheid.nl, tabel regelingen met kostendelersnorm, rij algemene bijstandsuitkering"
+      },
+      "aanname": "10,5 procent van de bijstand-armen valt onder de kostendelersnorm; geen StatLine-armoedekruising."
+    },
+    {
+      "regeling": "niet-gebruik-bijstand",
+      "aandeel": 0.15,
+      "laag": 0.08,
+      "hoog": 0.3,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2018,
+      "soort": "aanname",
+      "toelichting": "Inspectie SZW: 170 duizend huishoudens, circa 35 procent van de rechthebbenden (smalle definitie), peil 1 januari 2018. Dat is geen aandeel van de huidige armen. Een deel van de huidige armen is werkend of zelfstandige en heeft geen bijstandsrecht. Aanname: 8 tot 30 procent van de armen in 2024 zit in een huishouden dat bijstand zou kunnen krijgen maar die niet ontvangt. Midden 15 procent. Mutual exclusief met bijstand-ontvangst.",
+      "bron": {
+        "id": "BES-DO-025",
+        "citaat": "Volgens de smalle definitie zijn er 170 duizend huishoudens die waarschijnlijk recht hebben op bijstand en hier geen gebruik van maken, dit komt neer op circa 35% van de rechthebbende huishoudens.",
+        "vindplaats": "Inspectie SZW, Niet-gebruik van de algemene bijstand, 30 april 2021, p. 15, smalle definitie, peildatum 1 januari 2018"
+      },
+      "aanname": "Omzetting van 35 procent niet-gebruik onder rechthebbenden in 2018 naar een aandeel van de armen in 2024."
+    },
+    {
+      "regeling": "huur-zonder-huurtoeslag",
+      "aandeel": 0.452,
+      "laag": 0.452,
+      "hoog": 0.452,
+      "eenheid": "aandeel van arme personen",
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "236,9 duizend armen in een huurwoning zonder huurtoeslag. Dat is niet-gebruik plus geen recht (huur boven de grens, geen zelfstandige woonruimte, andere uitsluiting). 51 procent van de arme huurders heeft geen huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-010",
+        "citaat": "\"PersonenArm_2\":236.9",
+        "vindplaats": "86127NED, 2024JJ00, T001038, Leeftijd 10000, kenmerk 1014950 Woningbezit: huurwoning geen huurtoeslag, PersonenArm_2"
+      }
+    }
+  ],
+  "overlap": [
+    {
+      "regelingA": "bijstand",
+      "regelingB": "sociale-voorziening",
+      "aandeel": 0.208,
+      "laag": 0.208,
+      "hoog": 0.208,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Bijstand is een deel van sociale voorziening als voornaamste bron. Overlap is het hele bijstandsaandeel.",
+      "bronOfAanname": {
+        "id": "BES-DO-002",
+        "citaat": "\"PersonenArm_2\":108.8",
+        "vindplaats": "86127NED, kenmerk 1013950 is deelverzameling van 1013900"
+      },
+      "bron": {
+        "id": "BES-DO-002",
+        "citaat": "\"PersonenArm_2\":108.8",
+        "vindplaats": "86127NED, kenmerk 1013950 is deelverzameling van 1013900"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.999,
+        "laag": 0.999,
+        "hoog": 0.999,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "aio",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.208,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "aow-pensioen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "ww",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "arbeidsongeschiktheid",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "werknemer-minimumloon",
+      "aandeel": 0.025,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.025). Band is het Frechet-interval [0.000, 0.120].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.208,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "student",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.12,
+      "laag": 0.08,
+      "hoog": 0.18,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Bovengrens is min(20,8; 42,7)=20,8 procent. CBS: arme eenoudergezinnen op bijstand zijn vooral gezinnen zonder huurtoeslag of WKB; mét die toeslagen komen zij boven de grens. Alleenwonenden tot AOW op het sociaal minimum inclusief gemiddelde huurtoeslag zitten in 2024 nét onder de grens (bijlage B: 1.575 tegen 1.600 euro). Aanname: ongeveer 55 tot 60 procent van de bijstand-armen heeft huurtoeslag (singles en paren zonder kinderen wel, een deel van de gezinnen niet). 0,208 maal 0,58 is 0,12.",
+      "bronOfAanname": "58 procent van de bijstand-armen ontvangt huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-021",
+        "citaat": "Het gaat hierbij vooral om bijstandsgezinnen die geen kindgebonden budget of huurtoeslag ontvingen. Mét deze toelagen komt hun inkomen wel boven de armoedegrens uit (zie bijlage B).",
+        "vindplaats": "CBS Leven in Armoede 2025, Hoeveel mensen zijn arm, paragraaf Armoede grootst onder alleenwonenden tot AOW-leeftijd"
+      },
+      "aanname": "58 procent van de bijstand-armen ontvangt huurtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.577,
+        "laag": 0.385,
+        "hoog": 0.865,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.18,
+      "laag": 0.14,
+      "hoog": 0.2,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Bijstand-armen hebben laag inkomen en weinig vermogen. Zorgtoeslag hoort bij het CBS-sociaal minimum (bijlage B). Aanname: 85 procent van de bijstand-armen ontvangt zorgtoeslag. 0,208 maal 0,85 is 0,18.",
+      "bronOfAanname": "85 procent van de bijstand-armen ontvangt zorgtoeslag.",
+      "bron": {
+        "id": "BES-DO-022",
+        "citaat": "In de CBS-definitie bestaat het sociaal minimum uit een bijstandsuitkering of (voor ouderen) een AOW-uitkering, aangevuld met eventuele kinderbijslag, kindgebonden budget, zorgtoeslag, huurtoeslag",
+        "vindplaats": "CBS Leven in Armoede 2025, Bijlage B, Wat is het sociaal minimum"
+      },
+      "aanname": "85 procent van de bijstand-armen ontvangt zorgtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.865,
+        "laag": 0.673,
+        "hoog": 0.962,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.04,
+      "laag": 0.02,
+      "hoog": 0.08,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "CBS: bijstandsgezinnen mét WKB en huurtoeslag komen meestal boven de grens. De overlap onder de resterende armen is dus kleiner dan het aandeel bijstandskinderen. 184 duizend bijstandskinderen eind 2023 is de hele bijstandspopulatie, niet de armen. Aanname: 2 tot 8 procent van alle armen heeft bijstand als hoofdbon én WKB.",
+      "bronOfAanname": "Lage overlap bijstand en WKB onder degenen die nog arm zijn.",
+      "bron": {
+        "id": "BES-DO-023",
+        "citaat": "Eenoudergezinnen die afhankelijk zijn van de bijstand, ontvangen meestal huurtoeslag en kindgebonden budget en komen dan net boven de armoedegrens uit (bijlage B).",
+        "vindplaats": "CBS Leven in Armoede 2025, bijna-armoede eenoudergezinnen"
+      },
+      "aanname": "Lage overlap bijstand en WKB onder degenen die nog arm zijn.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.125,
+        "hoog": 0.5,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.07,
+      "laag": 0.04,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Een deel van de bijstand-armen heeft minderjarige kinderen. Arme eenoudergezinnen: 53,1 duizend personen (10,1 procent van de armen), niet allemaal bijstand. Aanname: 7 procent van de armen heeft bijstand als hoofdbon en kinderbijslag.",
+      "bronOfAanname": "Ongeveer een derde van de bijstand-armen woont in een huishouden met kinderbijslag.",
+      "bron": {
+        "id": "BES-DO-032",
+        "citaat": "\"PersonenArm_2\":53.1",
+        "vindplaats": "86127NED, 2024JJ00, kenmerk 1050195 Type: Eenouder, alle kinderen < 18 jr, PersonenArm_2"
+      },
+      "aanname": "Ongeveer een derde van de bijstand-armen woont in een huishouden met kinderbijslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.337,
+        "laag": 0.192,
+        "hoog": 0.577,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "kostendelers",
+      "aandeel": 0.022,
+      "laag": 0.015,
+      "hoog": 0.05,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Kostendelersnorm is een voorwaarde op de bijstand. Overlap is gelijk aan het bereik van kostendelers.",
+      "bronOfAanname": "Kostendelers zijn een deelverzameling van bijstand.",
+      "bron": {
+        "id": "BES-DO-028",
+        "citaat": "36.210 huishoudens (10,5%)",
+        "vindplaats": "Verkenning kostendelersnorm, rij algemene bijstand"
+      },
+      "aanname": "Kostendelers zijn een deelverzameling van bijstand.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.682,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+        "regelingA": "bijstand",
+        "regelingB": "niet-gebruik-bijstand",
+        "aandeel": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+        "soort": "bron",
+        "toelichting": "Wie de bijstand ontvangt, is geen niet-gebruiker van de bijstand.",
+        "bronOfAanname": {
+          "id": "BES-DO-026",
+          "citaat": "Er is sprake van niet-gebruik wanneer de burger wel recht heeft op een regeling maar hier bewust of onbewust geen gebruik van maakt.",
+          "vindplaats": "Synthesestudie niet-gebruik, par. 2, definitie"
+        },
+        "bron": {
+          "id": "BES-DO-026",
+          "citaat": "Er is sprake van niet-gebruik wanneer de burger wel recht heeft op een regeling maar hier bewust of onbewust geen gebruik van maakt.",
+          "vindplaats": "Synthesestudie niet-gebruik, par. 2, definitie"
+        },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "bijstand",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.094,
+      "laag": 0.0,
+      "hoog": 0.208,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.094). Band is het Frechet-interval [0.000, 0.208].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "aio",
+      "aandeel": 0.004,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.004). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.303,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "aow-pensioen",
+      "aandeel": 0.038,
+      "laag": 0.0,
+      "hoog": 0.126,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.038). Band is het Frechet-interval [0.000, 0.126].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.303,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "ww",
+      "aandeel": 0.005,
+      "laag": 0.0,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.005). Band is het Frechet-interval [0.000, 0.016].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.303,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "arbeidsongeschiktheid",
+      "aandeel": 0.026,
+      "laag": 0.0,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.026). Band is het Frechet-interval [0.000, 0.085].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.303,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "werknemer",
+      "aandeel": 0.098,
+      "laag": 0.0,
+      "hoog": 0.303,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.098). Band is het Frechet-interval [0.000, 0.303].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.323,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "werknemer-minimumloon",
+      "aandeel": 0.036,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.036). Band is het Frechet-interval [0.000, 0.120].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.303,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.042,
+      "laag": 0.0,
+      "hoog": 0.138,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.042). Band is het Frechet-interval [0.000, 0.138].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.303,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "student",
+      "aandeel": 0.003,
+      "laag": 0.0,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.003). Band is het Frechet-interval [0.000, 0.009].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.303,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.216,
+      "laag": 0.065,
+      "hoog": 0.303,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.303; midden tussen onafhankelijkheid (0.129) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.213,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.276,
+      "laag": 0.124,
+      "hoog": 0.303,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.123 tot 0.303; midden tussen onafhankelijkheid (0.248) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.104,
+      "laag": 0.024,
+      "hoog": 0.16,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.160; midden tussen onafhankelijkheid (0.048) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.651,
+        "laag": 0.151,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.169,
+      "laag": 0.039,
+      "hoog": 0.26,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.260; midden tussen onafhankelijkheid (0.079) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.652,
+        "laag": 0.151,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "kostendelers",
+      "aandeel": 0.014,
+      "laag": 0.003,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.007) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.651,
+        "laag": 0.151,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Niet-gebruik van bijstand sluit bijstand uit. Een kleine rest kan een andere sociale voorziening ontvangen.",
+      "bronOfAanname": "Niet-gebruikers van bijstand ontvangen in de regel geen bijstand; overlap met bredere sociale voorziening is hoogstens klein.",
+      "aanname": "Niet-gebruikers van bijstand ontvangen in de regel geen bijstand; overlap met bredere sociale voorziening is hoogstens klein.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.133,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "sociale-voorziening",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.137,
+      "laag": 0.0,
+      "hoog": 0.303,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.137). Band is het Frechet-interval [0.000, 0.303].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "aio",
+      "aandeel": 0.012,
+      "laag": 0.01,
+      "hoog": 0.025,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "AIO vult een onvolledige AOW aan. Overlap is het AIO-bereik onder armen.",
+      "bronOfAanname": "Arme AIO-huishoudens zitten in de pensioen-hoofdbon.",
+      "bron": {
+        "id": "BES-DO-027",
+          "citaat": "Huishouden heeft inkomen en vermogen onder de armoedegrens 12 600 14 200 8 300 5 900",
+        "vindplaats": "CBS-dashboard AIO 2023, tabel Armoedegrens"
+      },
+      "aanname": "Arme AIO-huishoudens zitten in de pensioen-hoofdbon.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.833,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "ww",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.000). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.016,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "arbeidsongeschiktheid",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.001). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.085,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "werknemer",
+      "aandeel": 0.004,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.004). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.323,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "werknemer-minimumloon",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.001). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.12,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.138,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "student",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.000). Band is het Frechet-interval [0.000, 0.009].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.012,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.009,
+      "laag": 0.003,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.012; midden tussen onafhankelijkheid (0.005) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.213,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.011,
+      "laag": 0.005,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.012; midden tussen onafhankelijkheid (0.010) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.007,
+      "laag": 0.001,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.012; midden tussen onafhankelijkheid (0.002) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.008,
+      "laag": 0.002,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.012; midden tussen onafhankelijkheid (0.003) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "kostendelers",
+      "aandeel": 0.006,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.012; midden tussen onafhankelijkheid (0.000) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.511,
+        "laag": 0.011,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aio",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.005,
+      "laag": 0.0,
+      "hoog": 0.012,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.005). Band is het Frechet-interval [0.000, 0.012].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "ww",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "arbeidsongeschiktheid",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "werknemer-minimumloon",
+      "aandeel": 0.015,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.015). Band is het Frechet-interval [0.000, 0.120].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.126,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "student",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.07,
+      "laag": 0.04,
+      "hoog": 0.11,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "CBS: minima vanaf AOW-leeftijd met volledige AOW en huurtoeslag komen boven de grens. Resterende arme pensioenontvangers hebben vaak onvolledige AOW. Een deel huurt mét toeslag en blijft arm. Aanname: 55 procent van de arme pensioenhuishoudens heeft huurtoeslag. 0,126 maal 0,55 is 0,07.",
+      "bronOfAanname": "55 procent van de arme pensioenhuishoudens ontvangt huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-021",
+        "citaat": "Boven de AOW-leeftijd komen minima (met volledige AOW en huurtoeslag) boven de armoedegrens uit (bijlage B).",
+        "vindplaats": "CBS Leven in Armoede 2025, Hoeveel mensen zijn arm"
+      },
+      "aanname": "55 procent van de arme pensioenhuishoudens ontvangt huurtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.556,
+        "laag": 0.317,
+        "hoog": 0.873,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.115,
+      "laag": 0.052,
+      "hoog": 0.126,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.126; midden tussen onafhankelijkheid (0.103) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.073,
+      "laag": 0.01,
+      "hoog": 0.126,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.126; midden tussen onafhankelijkheid (0.020) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.079,
+      "laag": 0.016,
+      "hoog": 0.126,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.126; midden tussen onafhankelijkheid (0.033) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "kostendelers",
+      "aandeel": 0.012,
+      "laag": 0.001,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.003) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.563,
+        "laag": 0.063,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.019,
+      "laag": 0.0,
+      "hoog": 0.126,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.019). Band is het Frechet-interval [0.000, 0.126].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "aow-pensioen",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.057,
+      "laag": 0.0,
+      "hoog": 0.126,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.057). Band is het Frechet-interval [0.000, 0.126].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "arbeidsongeschiktheid",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "werknemer-minimumloon",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.000, 0.016].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.12,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "student",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.009,
+      "laag": 0.005,
+      "hoog": 0.014,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "WW-armen zijn 1,6 procent. Aanname: 55 procent heeft huurtoeslag.",
+      "bronOfAanname": "55 procent van de WW-armen ontvangt huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-004",
+        "citaat": "\"PersonenArm_2\":8.4",
+        "vindplaats": "86127NED WW armen"
+      },
+      "aanname": "55 procent van de WW-armen ontvangt huurtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.562,
+        "laag": 0.312,
+        "hoog": 0.875,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.015,
+      "laag": 0.007,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.016; midden tussen onafhankelijkheid (0.013) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.009,
+      "laag": 0.001,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.016; midden tussen onafhankelijkheid (0.003) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.01,
+      "laag": 0.002,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.016; midden tussen onafhankelijkheid (0.004) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "kostendelers",
+      "aandeel": 0.008,
+      "laag": 0.0,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.016; midden tussen onafhankelijkheid (0.000) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.511,
+        "laag": 0.011,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.002). Band is het Frechet-interval [0.000, 0.016].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "ww",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.007,
+      "laag": 0.0,
+      "hoog": 0.016,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.007). Band is het Frechet-interval [0.000, 0.016].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "werknemer",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "werknemer-minimumloon",
+      "aandeel": 0.01,
+      "laag": 0.0,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.010). Band is het Frechet-interval [0.000, 0.085].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.12,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "student",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.05,
+      "laag": 0.03,
+      "hoog": 0.075,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "AO-armen 8,5 procent. Uitkeringsgerechtigden huren vaker in de sociale huur (CPB 2023: bijstand en huurtoeslag grijpen op dezelfde groep). Aanname: 60 procent heeft huurtoeslag. 0,085 maal 0,60 is 0,05.",
+      "bronOfAanname": "60 procent van de AO-armen ontvangt huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-024",
+          "citaat": "Verhogingen van de huurtoeslag en de bijstand zijn het meest kosteneffectief om het aantal personen in armoede te verminderen.",
+          "vindplaats": "CPB, Doorrekening beleidsopties voor terugdringen armoede, juni 2023, voorblad"
+      },
+      "aanname": "60 procent van de AO-armen ontvangt huurtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.588,
+        "laag": 0.353,
+        "hoog": 0.882,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.077,
+      "laag": 0.035,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.085; midden tussen onafhankelijkheid (0.070) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.049,
+      "laag": 0.007,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.085; midden tussen onafhankelijkheid (0.014) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.054,
+      "laag": 0.011,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.085; midden tussen onafhankelijkheid (0.022) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "kostendelers",
+      "aandeel": 0.012,
+      "laag": 0.001,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.002) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.542,
+        "laag": 0.043,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.013,
+      "laag": 0.0,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.013). Band is het Frechet-interval [0.000, 0.085].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "arbeidsongeschiktheid",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.038,
+      "laag": 0.0,
+      "hoog": 0.085,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.038). Band is het Frechet-interval [0.000, 0.085].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "werknemer-minimumloon",
+      "aandeel": 0.039,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.039). Band is het Frechet-interval [0.000, 0.120].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.323,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "student",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.16,
+      "laag": 0.1,
+      "hoog": 0.25,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Werkende armen: 32,3 procent. Huurtoeslag: 42,7 procent. Werkenden huren minder vaak met toeslag dan uitkeringsontvangers, maar de helft van de armen heeft werk als hoofdbon en 88 procent van de armen huurt. Aanname: de helft van de werkende armen heeft huurtoeslag. 0,323 maal 0,50 is 0,16.",
+      "bronOfAanname": "50 procent van de arme werknemershuishoudens ontvangt huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-007",
+        "citaat": "\"PersonenArm_2\":169.2",
+        "vindplaats": "86127NED werknemer armen"
+      },
+      "aanname": "50 procent van de arme werknemershuishoudens ontvangt huurtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.495,
+        "laag": 0.31,
+        "hoog": 0.774,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.26,
+      "laag": 0.2,
+      "hoog": 0.31,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Werkende armen blijven onder de zorgtoeslaggrenzen. Aanname: 80 procent van hen ontvangt zorgtoeslag. 0,323 maal 0,80 is 0,26.",
+      "bronOfAanname": "80 procent van de arme werknemershuishoudens ontvangt zorgtoeslag.",
+      "bron": {
+        "id": "BES-DO-007",
+        "citaat": "\"PersonenArm_2\":169.2",
+        "vindplaats": "86127NED werknemer armen"
+      },
+      "aanname": "80 procent van de arme werknemershuishoudens ontvangt zorgtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.805,
+        "laag": 0.619,
+        "hoog": 0.96,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.106,
+      "laag": 0.026,
+      "hoog": 0.16,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.160; midden tussen onafhankelijkheid (0.052) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.661,
+        "laag": 0.162,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.172,
+      "laag": 0.042,
+      "hoog": 0.26,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.260; midden tussen onafhankelijkheid (0.084) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.661,
+        "laag": 0.162,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "kostendelers",
+      "aandeel": 0.015,
+      "laag": 0.004,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.007) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.662,
+        "laag": 0.162,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.048,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.048). Band is het Frechet-interval [0.000, 0.150].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.323,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.146,
+      "laag": 0.0,
+      "hoog": 0.323,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.146). Band is het Frechet-interval [0.000, 0.323].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "zelfstandige",
+      "aandeel": 0.017,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.017). Band is het Frechet-interval [0.000, 0.120].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.138,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "student",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.001). Band is het Frechet-interval [0.000, 0.009].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.12,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.086,
+      "laag": 0.026,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.120; midden tussen onafhankelijkheid (0.051) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.213,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.109,
+      "laag": 0.049,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.120; midden tussen onafhankelijkheid (0.098) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.07,
+      "laag": 0.01,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.120; midden tussen onafhankelijkheid (0.019) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.076,
+      "laag": 0.016,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.120; midden tussen onafhankelijkheid (0.031) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "kostendelers",
+      "aandeel": 0.012,
+      "laag": 0.001,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.003) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.56,
+        "laag": 0.06,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.018,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.018). Band is het Frechet-interval [0.000, 0.120].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "werknemer-minimumloon",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.054,
+      "laag": 0.0,
+      "hoog": 0.12,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.054). Band is het Frechet-interval [0.000, 0.120].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "student",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Voornaamste inkomstenbron van het huishouden is in 86127NED één categorie. Overlap als hoofdbon is 0. Ontvangst van een tweede uitkering als neveninkomen is niet gemeten.",
+      "bronOfAanname": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "bron": {
+        "id": "BES-DO-001",
+        "citaat": "\"PersonenArm_2\":523.8",
+        "vindplaats": "86127NED, kenmerken Bron: zijn een partitie van de voornaamste inkomstenbron"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.05,
+      "laag": 0.02,
+      "hoog": 0.1,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfstandigen zijn vaker eigenaar. 12,0 procent van alle armen is eigenaar. Arme zelfstandigen hebben een groot inkomenstekort (mediaan 32 procent) en weinig huurtoeslagdichtheid. Aanname: 35 procent van de arme zelfstandigen heeft huurtoeslag. 0,138 maal 0,35 is 0,05.",
+      "bronOfAanname": "35 procent van de arme zelfstandigenhuishoudens ontvangt huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-008",
+        "citaat": "\"PersonenArm_2\":72.3",
+        "vindplaats": "86127NED zelfstandige armen"
+      },
+      "aanname": "35 procent van de arme zelfstandigenhuishoudens ontvangt huurtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.362,
+        "laag": 0.145,
+        "hoog": 0.725,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.126,
+      "laag": 0.057,
+      "hoog": 0.138,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.138; midden tussen onafhankelijkheid (0.113) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.08,
+      "laag": 0.011,
+      "hoog": 0.138,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.138; midden tussen onafhankelijkheid (0.022) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.087,
+      "laag": 0.018,
+      "hoog": 0.138,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.138; midden tussen onafhankelijkheid (0.036) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "kostendelers",
+      "aandeel": 0.013,
+      "laag": 0.002,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.003) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.569,
+        "laag": 0.069,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.021,
+      "laag": 0.0,
+      "hoog": 0.138,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.021). Band is het Frechet-interval [0.000, 0.138].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zelfstandige",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.062,
+      "laag": 0.0,
+      "hoog": 0.138,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.062). Band is het Frechet-interval [0.000, 0.138].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "student",
+      "regelingB": "huurtoeslag",
+      "aandeel": 0.006,
+      "laag": 0.002,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.009; midden tussen onafhankelijkheid (0.004) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.213,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "student",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.008,
+      "laag": 0.004,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.009; midden tussen onafhankelijkheid (0.007) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "student",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.005,
+      "laag": 0.001,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.009; midden tussen onafhankelijkheid (0.001) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "student",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.006,
+      "laag": 0.001,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.009; midden tussen onafhankelijkheid (0.002) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "student",
+      "regelingB": "kostendelers",
+      "aandeel": 0.005,
+      "laag": 0.0,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.009; midden tussen onafhankelijkheid (0.000) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.511,
+        "laag": 0.011,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "student",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.001). Band is het Frechet-interval [0.000, 0.009].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.15,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "student",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.004,
+      "laag": 0.0,
+      "hoog": 0.009,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.004). Band is het Frechet-interval [0.000, 0.009].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "zorgtoeslag",
+      "aandeel": 0.39,
+      "laag": 0.32,
+      "hoog": 0.42,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Lage inkomens met huurtoeslag vallen vrijwel altijd in de zorgtoeslag. Aanname: 90 procent van de arme huurtoeslagontvangers heeft ook zorgtoeslag. 0,427 maal 0,90 is 0,38, afgerond 0,39. Bovengrens nabij het hele huurtoeslagbereik.",
+      "bronOfAanname": "90 procent van de arme huurtoeslagontvangers ontvangt zorgtoeslag.",
+      "bron": {
+        "id": "BES-DO-031",
+        "citaat": "De som van deze individuele toeslagen is groter dan het totale aantal huishoudens in het toeslagenstelsel aangezien sommige huishoudens meer dan 1 toeslag ontvangen.",
+        "vindplaats": "Eindrapport Toekomst Toeslagenstelsel, februari 2024, paragraaf over aantallen toeslagen in 2024"
+      },
+      "aanname": "90 procent van de arme huurtoeslagontvangers ontvangt zorgtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.913,
+        "laag": 0.749,
+        "hoog": 0.984,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.1,
+      "laag": 0.06,
+      "hoog": 0.16,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Gezinnen met WKB huren vaker en hebben vaker huurtoeslag, maar mét beide toeslagen komen bijstandsgezinnen vaak boven de grens. Onder de resterende armen is de gezamenlijke ontvangst beperkt. Aanname: 10 procent van de armen heeft beide.",
+      "bronOfAanname": "Beperkte resterende overlap WKB en huurtoeslag onder wie nog arm is.",
+      "bron": {
+        "id": "BES-DO-021",
+        "citaat": "Mét deze toelagen komt hun inkomen wel boven de armoedegrens uit (zie bijlage B).",
+        "vindplaats": "CBS Leven in Armoede 2025, Hoeveel mensen zijn arm"
+      },
+      "aanname": "Beperkte resterende overlap WKB en huurtoeslag onder wie nog arm is.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.625,
+        "laag": 0.375,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.14,
+      "laag": 0.1,
+      "hoog": 0.22,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Armen in gezinnen met kinderen huren vaker dan gemiddeld. Aanname: de helft tot 80 procent van de kinderbijslag-armen heeft huurtoeslag. 0,26 maal 0,55 is 0,14.",
+      "bronOfAanname": "Ongeveer 55 procent van de arme personen met kinderbijslag heeft huurtoeslag.",
+      "bron": {
+        "id": "BES-DO-003",
+        "citaat": "\"PersonenArm_2\":223.9",
+        "vindplaats": "86127NED huurtoeslag onder armen; geen kinderkruising"
+      },
+      "aanname": "Ongeveer 55 procent van de arme personen met kinderbijslag heeft huurtoeslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.538,
+        "laag": 0.385,
+        "hoog": 0.846,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "kostendelers",
+      "aandeel": 0.016,
+      "laag": 0.005,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.009) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.213,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.107,
+      "laag": 0.032,
+      "hoog": 0.15,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.150; midden tussen onafhankelijkheid (0.064) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.714,
+        "laag": 0.213,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "huurtoeslag",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De twee woningkenmerken sluiten elkaar uit in 86127NED.",
+      "bronOfAanname": {
+        "id": "BES-DO-003",
+        "citaat": "\"PersonenArm_2\":223.9",
+        "vindplaats": "86127NED kenmerken 1014900 en 1014950 zijn een partitie van huurders"
+      },
+      "bron": {
+        "id": "BES-DO-003",
+        "citaat": "\"PersonenArm_2\":223.9",
+        "vindplaats": "86127NED kenmerken 1014900 en 1014950 zijn een partitie van huurders"
+      },
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zorgtoeslag",
+      "regelingB": "kindgebonden-budget",
+      "aandeel": 0.146,
+      "laag": 0.066,
+      "hoog": 0.16,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.160; midden tussen onafhankelijkheid (0.131) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zorgtoeslag",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.237,
+      "laag": 0.107,
+      "hoog": 0.26,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.080 tot 0.260; midden tussen onafhankelijkheid (0.213) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zorgtoeslag",
+      "regelingB": "kostendelers",
+      "aandeel": 0.02,
+      "laag": 0.009,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.018) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zorgtoeslag",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.136,
+      "laag": 0.061,
+      "hoog": 0.15,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.150; midden tussen onafhankelijkheid (0.123) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.41,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "zorgtoeslag",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.411,
+      "laag": 0.272,
+      "hoog": 0.452,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.272 tot 0.452; midden tussen onafhankelijkheid (0.371) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.91,
+        "laag": 0.602,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kindgebonden-budget",
+      "regelingB": "kinderbijslag",
+      "aandeel": 0.16,
+      "laag": 0.1,
+      "hoog": 0.25,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "WKB vereist een kind met kinderbijslag. Overlap is gelijk aan het WKB-bereik.",
+      "bronOfAanname": "Elke WKB-ontvanger heeft kinderbijslag.",
+      "bron": {
+        "id": "BES-DO-026",
+          "citaat": "budget 7% is (2020; Athmer et al., 2022).",
+          "vindplaats": "Synthesestudie niet-gebruik, par. 3.1.1"
+      },
+      "aanname": "Elke WKB-ontvanger heeft kinderbijslag.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.625,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kindgebonden-budget",
+      "regelingB": "kostendelers",
+      "aandeel": 0.013,
+      "laag": 0.002,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.004) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kindgebonden-budget",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.087,
+      "laag": 0.012,
+      "hoog": 0.15,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.150; midden tussen onafhankelijkheid (0.024) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.58,
+        "laag": 0.08,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kindgebonden-budget",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.116,
+      "laag": 0.036,
+      "hoog": 0.16,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.160; midden tussen onafhankelijkheid (0.072) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.726,
+        "laag": 0.226,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kinderbijslag",
+      "regelingB": "kostendelers",
+      "aandeel": 0.014,
+      "laag": 0.003,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.006) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kinderbijslag",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.095,
+      "laag": 0.019,
+      "hoog": 0.15,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.150; midden tussen onafhankelijkheid (0.039) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.63,
+        "laag": 0.13,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kinderbijslag",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.189,
+      "laag": 0.059,
+      "hoog": 0.26,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.260; midden tussen onafhankelijkheid (0.118) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.726,
+        "laag": 0.226,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kostendelers",
+      "regelingB": "niet-gebruik-bijstand",
+      "aandeel": 0.013,
+      "laag": 0.002,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.003) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.575,
+        "laag": 0.075,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "kostendelers",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.016,
+      "laag": 0.005,
+      "hoog": 0.022,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Frechet-grenzen 0.000 tot 0.022; midden tussen onafhankelijkheid (0.010) en de bovengrens, omdat inkomensregelingen positief samenhangen.",
+      "bronOfAanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "aanname": "Frechet-interval met positieve samenhang, geen waargenomen kruising.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.726,
+        "laag": 0.226,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    },
+    {
+      "regelingA": "niet-gebruik-bijstand",
+      "regelingB": "huur-zonder-huurtoeslag",
+      "aandeel": 0.068,
+      "laag": 0.0,
+      "hoog": 0.15,
+      "eenheid": "aandeel van arme personen dat beide ontvangt of tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (0.068). Band is het Frechet-interval [0.000, 0.150].",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "aanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.452,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere regeling heeft, bruikbaar als overlapMet-factor (H11.45)"
+      }
+    }
+  ],
+  "afstand": [
+    {
+      "groep": "totaal-armen",
+      "mediaanProcentVanGrens": 18,
+      "p25": 7,
+      "p75": 43,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Mediaan inkomenstekort van personen in armoede, minstens 1 jaar. Longread 2024* noemde 19 procent; StatLine 86130NED definitief 2024 geeft 18.",
+      "bron": {
+        "id": "BES-DO-014",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":18",
+        "vindplaats": "86130NED, VoornaamsteInkomstenbron T001137, DuurArmoede A028721 (ten minste 1 jaar), Perioden 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "bijstand",
+      "mediaanProcentVanGrens": 9,
+      "p25": 3,
+      "p75": 23,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Kleinste mediane tekort van de hoofdbonnen. Past bij bijlage B: singles en paren tot AOW op het sociaal minimum zitten dicht onder de grens.",
+      "bron": {
+        "id": "BES-DO-015",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":9",
+        "vindplaats": "86130NED, kenmerk 1013950 Uitkering bijstand, A028721, 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "sociale-voorziening",
+      "mediaanProcentVanGrens": 13,
+      "p25": 4,
+      "p75": 38,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Inclusief bijstand en overige sociale voorziening.",
+      "bron": {
+        "id": "BES-DO-035",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":13",
+        "vindplaats": "86130NED, kenmerk 1013900, A028721, 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "werknemer",
+      "mediaanProcentVanGrens": 21,
+      "p25": 9,
+      "p75": 46,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Werkende armen zitten verder onder de grens dan bijstandsarmen.",
+      "bron": {
+        "id": "BES-DO-016",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":21",
+        "vindplaats": "86130NED, kenmerk 1013400, A028721, 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "zelfstandige",
+      "mediaanProcentVanGrens": 32,
+      "p25": 14,
+      "p75": 57,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Grootste mediane tekort. Longread: 33 procent in 2024*.",
+      "bron": {
+        "id": "BES-DO-017",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":32",
+        "vindplaats": "86130NED, kenmerk 1013601, A028721, 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "ww",
+      "mediaanProcentVanGrens": 18,
+      "p25": 7,
+      "p75": 39,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Mediaan gelijk aan het totaal.",
+      "bron": {
+        "id": "BES-DO-018",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":18",
+        "vindplaats": "86130NED, kenmerk 1013750, A028721, 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "arbeidsongeschiktheid",
+      "mediaanProcentVanGrens": 11,
+      "p25": 5,
+      "p75": 23,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Klein tekort, vergelijkbaar met bijstand.",
+      "bron": {
+        "id": "BES-DO-019",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":11",
+        "vindplaats": "86130NED, kenmerk 1013800, A028721, 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "aow-pensioen",
+      "mediaanProcentVanGrens": 18,
+      "p25": 7,
+      "p75": 46,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "Mediaan gelijk aan het totaal; de staart (p75) is lang.",
+      "bron": {
+        "id": "BES-DO-020",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":18",
+        "vindplaats": "86130NED, kenmerk 1013850, A028721, 2024JJ00, 50e percentiel"
+      }
+    },
+    {
+      "groep": "werknemer-minimumloon",
+      "mediaanProcentVanGrens": 21,
+      "p25": 9,
+      "p75": 46,
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen aparte reeks. Aanname: gelijk aan alle werkende armen.",
+      "bron": {
+        "id": "BES-DO-016",
+        "citaat": "\"IntensiteitVanArmoede50ePercentiel_2\":21",
+        "vindplaats": "86130NED werknemer, gebruikt als benadering voor minimumloon"
+      },
+      "aanname": "Mediane kloof van minimumloon-armen gelijk gesteld aan die van alle werknemer-armen."
+    },
+    {
+      "groep": "student",
+      "mediaanProcentVanGrens": null,
+      "peiljaar": 2024,
+      "soort": "bron",
+      "toelichting": "86130NED heeft voor studiefinanciering geen intensiteitscijfer (null).",
+      "bron": {
+        "id": "BES-DO-012",
+        "citaat": "\"PersonenArm_2\":4.7",
+        "vindplaats": "86127NED studiefinanciering; 86130NED IntensiteitVanArmoede50ePercentiel_2 is null bij 1014050 in 2024"
+      }
+    },
+    {
+      "groep": "eurostat-60pct-mediaan",
+      "mediaanProcentVanGrens": 16.0,
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Andere populatie en grens dan CBS. Relative median at-risk-of-poverty gap, 60 procent van de mediaan, Nederland 2025. Dit is het kader-subdoel armoedekloof, niet de CBS-kloof.",
+      "bron": {
+        "id": "BES-DO-030",
+        "citaat": "16.0",
+        "vindplaats": "Eurostat ilc_li11, statinfo=MED_EI, rskpovth=B_60, sex=T, age=TOTAL, unit=PC, geo=NL, time=2025"
+      }
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-DO-001",
+      "omschrijving": "Geen openbare kruistabel van armoede maal ontvangst van zorgtoeslag, kindgebonden budget of kinderbijslag.",
+      "benodigdeData": "CBS-maatwerk of MIMOSI-uitdraai: personen onder de CBS-grens naar combinatie van toeslagen."
+    },
+    {
+      "id": "KL-DO-002",
+      "omschrijving": "Geen openbare kruistabel van armoede maal wettelijk minimumloon.",
+      "benodigdeData": "CBS of SZW: armen naar afstand tot het WML."
+    },
+    {
+      "id": "KL-DO-003",
+      "omschrijving": "Eurostat 60-procent-mediaan heeft geen Nederlandse toeslagenkruising in de open API.",
+      "benodigdeData": "EU-SILC microdata of CBS-vergelijking van dezelfde huishoudens op beide grenzen."
+    },
+    {
+      "id": "KL-DO-004",
+      "omschrijving": "Kostendelersnorm is geteld voor bijstandshuishoudens, niet voor armen.",
+      "benodigdeData": "Kruising BUS-Z kostendelers met 86127NED armoede."
+    }
+  ]
+}

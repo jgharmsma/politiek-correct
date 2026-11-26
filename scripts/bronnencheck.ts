@@ -50,7 +50,7 @@ function verzamelRefs(x: unknown, pad: string, uit: { pad: string; ref: BronRef 
   if (Array.isArray(x)) x.forEach((v, i) => verzamelRefs(v, `${pad}[${i}]`, uit));
   else if (x && typeof x === "object") {
     const o = x as Record<string, unknown>;
-    if (typeof o.id === "string" && /^[A-Z]{3}(-[A-Z0-9]+)*-(\d{3,}|[A-Z]\d{2,})$/.test(o.id) && ("citaat" in o || "vindplaats" in o)) uit.push({ pad, ref: o as BronRef });
+    if (typeof o.id === "string" && /^[A-Z]{3,4}(-[A-Z0-9]+)*-(\d{3,}|[A-Z]\d{2,})$/.test(o.id) && ("citaat" in o || "vindplaats" in o)) uit.push({ pad, ref: o as BronRef });
     else for (const [k, v] of Object.entries(o)) verzamelRefs(v, pad ? `${pad}.${k}` : k, uit);
   }
 }

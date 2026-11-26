@@ -63,7 +63,7 @@ function ThemaKaart({ thema, index }: { thema: HomepageThema; index: number }) {
         {thema.pagina ? (
           <div className="mt-auto pt-4">
             <Link href={thema.pagina} className="text-sm font-semibold text-link">
-              Bekijk de analyse →
+              {thema.status === "in-onderzoek" ? "Bekijk het eerste onderdeel →" : "Bekijk de analyse →"}
             </Link>
           </div>
         ) : thema.archiefSlug ? (

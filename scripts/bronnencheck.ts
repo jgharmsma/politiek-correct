@@ -66,6 +66,8 @@ export function normaliseer(s: string): string {
     .replace(/-\s*\n\s*/g, "")
     .replace(/&nbsp;| /g, " ")
     .replace(/\s+/g, " ")
+    // Een spatie vóór leestekens (HTML-weergave als "drempel , die") telt niet.
+    .replace(/ ([,.;:!?)])/g, "$1")
     .toLowerCase()
     .trim()
     // Een citaat dat op een afbreekstreepje eindigt ("CO2-"), staat in een pdf vaak op een regelovergang die hierboven
@@ -108,7 +110,10 @@ async function haalTekst(url: string): Promise<{ tekst?: string; fout?: string }
       if (type.includes("pdf") || url.toLowerCase().endsWith(".pdf")) {
         const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pc-bron-")), "bron.pdf");
         fs.writeFileSync(tmp, buf);
-        uit = { tekst: execFileSync("pdftotext", ["-layout", tmp, "-"], { maxBuffer: 200 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8") };
+        // Beide leeswijzen: -layout houdt tabelrijen bij elkaar, de gewone lezing houdt tekstvakken en kolommen heel.
+        const lees = (args: string[]) =>
+          execFileSync("pdftotext", [...args, tmp, "-"], { maxBuffer: 200 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+        uit = { tekst: lees(["-layout"]) + "\n\n" + lees([]) };
         fs.rmSync(path.dirname(tmp), { recursive: true, force: true });
       } else if (type.includes("json") || type.includes("csv") || type.includes("text/plain")) uit = { tekst: buf.toString("utf8") };
       else uit = { tekst: htmlNaarTekst(buf.toString("utf8")) };
@@ -143,7 +148,13 @@ async function main() {
         regels.push({ bestand: rel, pad, id: ref.id, uitkomst: "niet-leesbaar", detail: `${bron.url} (te weinig tekst, mogelijk dynamische pagina)` });
       // Een koppelteken aan een regeleinde kan een afbreekstreepje zijn (samenvoegen) of een echt koppelteken
       // ("CO2-equivalenten"); probeer beide lezingen van de bron.
-      else if (normaliseer(tekst).includes(normaliseer(ref.citaat)) || normaliseer(tekst.replace(/-\s*\n\s*/g, "-")).includes(normaliseer(ref.citaat))) {
+      // Een citaat met weglating ("[...]" of "...") telt als elk deel letterlijk in de bron staat.
+      else if (
+        ((a, b) => ref.citaat!.split(/\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…)\s*/).filter((d) => d.trim().length >= 8).every((d) => a.includes(normaliseer(d)) || b.includes(normaliseer(d))))(
+          normaliseer(tekst),
+          normaliseer(tekst.replace(/-\s*\n\s*/g, "-"))
+        )
+      ) {
         // Methodiek H11.31: een kaal getal moet eenduidig zijn in de bron.
         const kaal = normaliseer(ref.citaat);
         if (/^[-+]?[\d.,\s%]+$/.test(kaal)) {

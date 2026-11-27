@@ -5,30 +5,30 @@
   "seed": 20261030,
   "nu": 48.687910028116214,
   "huidigBeleid": {
-    "p10": 49.85683745403974,
+    "p10": 49.85617729085395,
     "p50": 50,
     "p90": 50
   },
   "aiVoorstel": {
-    "p10": 50,
-    "p50": 50.11478401041488,
-    "p90": 50.88286049610082
+    "p10": 49.98908593914634,
+    "p50": 50.10876342461616,
+    "p90": 50.870437214457475
   },
   "verschil": {
-    "p10": 7.105427357601002e-15,
-    "p50": 0.6157285912310648,
-    "p90": 1.4757132918276332
+    "p10": 0,
+    "p50": 0.5914933622332867,
+    "p90": 1.44339362364558
   },
-  "verschilAantoonbaar": true,
+  "verschilAantoonbaar": false,
   "beleidsscore": {
-    "p10": 95.39985863092143,
-    "p50": 97.37909299496607,
-    "p90": 98.67065618995858
+    "p10": 95.36955392636803,
+    "p50": 97.3634529059337,
+    "p90": 98.82591825951523
   },
   "achterstand": {
-    "p10": 1.3293438100414166,
-    "p50": 2.620907005033928,
-    "p90": 4.600141369078575
+    "p10": 1.174081740484766,
+    "p50": 2.6365470940663016,
+    "p90": 4.630446073631967
   },
   "maat": "som",
   "onderdelen": 3,
@@ -65,9 +65,9 @@
     ]
   },
   "kostenPerHuishouden": {
-    "p10": -12.35840242365373,
-    "p50": -8.780790010855007,
-    "p90": -6.679708143543741
+    "p10": -11.953633294501703,
+    "p50": -8.616110395603938,
+    "p90": -6.514036302008264
   },
   "breedte": {
     "positief": 0,
@@ -121,12 +121,12 @@
       "id": "betalingsachterstand-lage-inkomens",
       "nu": 97.37582005623243,
       "huidigBeleid": {
-        "p10": 99.71367490807948,
+        "p10": 99.7123545817079,
         "p50": 100,
         "p90": 100
       },
       "aiVoorstel": {
-        "p10": 99.67655513253622,
+        "p10": 99.69145605615543,
         "p50": 100,
         "p90": 100
       }
@@ -141,29 +141,29 @@
       },
       "aiVoorstel": {
         "p10": 0,
-        "p50": 0.29242991508812904,
-        "p90": 1.8257995767665591
+        "p50": 0.2757946002919206,
+        "p90": 1.7982181351717115
       }
     }
   ],
-  "robuust": true,
+  "robuust": false,
   "gevoeligheid": [
     {
       "variant": "schaal P25-P75",
       "voorstel": [
+        "m-een-overheidsincasso",
+        "m-een-schuldentraject",
+        "m-bnpl-leeftijd",
         "m-beslagvrije-voet",
         "m-betaalmomenten",
-        "m-clustering-rijksincasso",
         "m-financiele-educatie",
         "m-vroegsignalering",
         "m-wgs-schuldhulp",
         "m-verjaring-beperken",
-        "m-skuldsanering-besluit",
-        "m-schuldenpardon",
-        "m-bnpl-leeftijd",
-        "m-preferentie-afschaffen"
+        "m-preferentie-afschaffen",
+        "m-schuldenpardon"
       ],
-      "overlap": 0.5,
+      "overlap": 0.42857142857142855,
       "beter": true
     },
     {
@@ -191,8 +191,8 @@
         "m-betaalmomenten",
         "m-clustering-rijksincasso",
         "m-financiele-educatie",
+        "m-pauzeknop-landelijk",
         "m-vroegsignalering",
-        "m-wet-schuldregelen",
         "m-verjaring-beperken",
         "m-skuldsanering-besluit"
       ],
@@ -201,8 +201,8 @@
     }
   ],
   "controle": {
-    "voorzichtig": 1.5717399499907287,
-    "verwacht": 2.610083296730906
+    "voorzichtig": 1.6251217658009467,
+    "verwacht": 2.5811342476691834
   },
   "bewijs": {
     "aandeelGekwantificeerd": 0,
@@ -227,8 +227,8 @@
         "m-wgs-schuldhulp",
         "m-wki"
       ],
-      "voorzichtig": -0.71402590331665,
-      "verwacht": 1.0872668253619509
+      "voorzichtig": -0.4201322892918256,
+      "verwacht": 1.4450284433771685
     },
     {
       "maatregelIds": [
@@ -258,8 +258,8 @@
         "m-kwaliteitskader-wettelijk",
         "m-een-schuldentraject"
       ],
-      "voorzichtig": -4.945744296111303,
-      "verwacht": -0.6423905915041672
+      "voorzichtig": -4.912447759421724,
+      "verwacht": -0.5418249021067538
     },
     {
       "maatregelIds": [
@@ -305,8 +305,8 @@
         "m-wgs-schuldhulp",
         "m-wki"
       ],
-      "voorzichtig": -1.024573949947694,
-      "verwacht": 0.6532920665239885
+      "voorzichtig": -0.835850758736501,
+      "verwacht": 1.046479093613712
     },
     {
       "maatregelIds": [
@@ -354,8 +354,8 @@
         "m-wki",
         "m-een-schuldentraject"
       ],
-      "voorzichtig": -0.35720644119693357,
-      "verwacht": 1.2427419059054898
+      "voorzichtig": -0.24930404702753883,
+      "verwacht": 1.504112383034581
     },
     {
       "maatregelIds": [
@@ -372,44 +372,8 @@
         "m-wgs-schuldhulp",
         "m-wki"
       ],
-      "voorzichtig": 0.4045919002160815,
-      "verwacht": 0.6042693057663939
-    },
-    {
-      "maatregelIds": [
-        "m-basisdienstverlening",
-        "m-beslagvrije-voet",
-        "m-betaalmomenten",
-        "m-clustering-rijksincasso",
-        "m-financiele-educatie",
-        "m-integraal-schuldenoverzicht",
-        "m-pauzeknop-landelijk",
-        "m-preferentie-publiek",
-        "m-vroegsignalering",
-        "m-wet-schuldregelen",
-        "m-wgs-schuldhulp",
-        "m-wki",
-        "m-bkr-failliet-ondernemer"
-      ],
-      "voorzichtig": 0.3753807236406033,
-      "verwacht": 0.5719018895075294
-    },
-    {
-      "maatregelIds": [
-        "m-basisdienstverlening",
-        "m-beslagvrije-voet",
-        "m-betaalmomenten",
-        "m-clustering-rijksincasso",
-        "m-integraal-schuldenoverzicht",
-        "m-pauzeknop-landelijk",
-        "m-preferentie-publiek",
-        "m-vroegsignalering",
-        "m-wet-schuldregelen",
-        "m-wgs-schuldhulp",
-        "m-wki"
-      ],
-      "voorzichtig": -0.0856179853483809,
-      "verwacht": 0.5547039310396116
+      "voorzichtig": 0.3727559691759382,
+      "verwacht": 0.5688864008714631
     },
     {
       "maatregelIds": [
@@ -428,8 +392,44 @@
         "m-wsnp",
         "m-verjaring-beperken"
       ],
-      "voorzichtig": 0.16652863900004036,
-      "verwacht": 0.5164419536465203
+      "voorzichtig": 0.19297721104063045,
+      "verwacht": 0.5378136820121711
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-bkr-failliet-ondernemer"
+      ],
+      "voorzichtig": 0.34693112121361197,
+      "verwacht": 0.5336286700947852
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki"
+      ],
+      "voorzichtig": -0.16711277990091838,
+      "verwacht": 0.5119642243841582
     },
     {
       "maatregelIds": [
@@ -447,8 +447,8 @@
         "m-wki",
         "m-bkr-ondergrens-50"
       ],
-      "voorzichtig": 0.1280502460566538,
-      "verwacht": 0.44988951736550575
+      "voorzichtig": 0.07159399869523216,
+      "verwacht": 0.43748792613614285
     },
     {
       "maatregelIds": [
@@ -466,8 +466,8 @@
         "m-wki",
         "m-collectief-afbetalingsplan"
       ],
-      "voorzichtig": 0.1541823232034517,
-      "verwacht": 0.41022748782140184
+      "voorzichtig": 0.06641710088676975,
+      "verwacht": 0.37463392595300604
     },
     {
       "maatregelIds": [
@@ -485,8 +485,8 @@
         "m-wki",
         "m-aanmaning-verkeer"
       ],
-      "voorzichtig": -0.00896171384977151,
-      "verwacht": 0.35024478871763165
+      "voorzichtig": -0.05031917355818218,
+      "verwacht": 0.34198179161928977
     },
     {
       "maatregelIds": [
@@ -495,17 +495,16 @@
         "m-betaalmomenten",
         "m-clustering-rijksincasso",
         "m-financiele-educatie",
-        "m-integraal-schuldenoverzicht",
         "m-pauzeknop-landelijk",
         "m-preferentie-publiek",
         "m-vroegsignalering",
         "m-wet-schuldregelen",
         "m-wgs-schuldhulp",
         "m-wki",
-        "m-boetes-draagkracht"
+        "m-wsnp"
       ],
-      "voorzichtig": -0.11189386862265564,
-      "verwacht": 0.341125608360187
+      "voorzichtig": 0.22258115302436182,
+      "verwacht": 0.32329603833090914
     }
   ],
   "uitgesloten": [
@@ -579,26 +578,26 @@
   "buitenBeoordeling": [],
   "waarschuwingen": [],
   "uitsplitsing": {
-    "totaal": 2.620907005033928,
-    "meetcijfers": 1.2646605473137242,
-    "kosten": 0.8983672199736219,
-    "bijeffecten": 0.4578792377465817
+    "totaal": 2.6365470940663016,
+    "meetcijfers": 1.3230067355395505,
+    "kosten": 0.7608174825190019,
+    "bijeffecten": 0.5527228760077492
   },
   "varianten": {
     "begrensd": {
       "achterstand": {
-        "p10": 0.9926325410156182,
-        "p50": 1.8887259512611791,
-        "p90": 3.3672699841430616
+        "p10": 0.8736945588578067,
+        "p50": 1.8334405154264033,
+        "p90": 3.393174965855238
       },
-      "voorzichtig": 1.213893324363704,
+      "voorzichtig": 1.1901882970867121,
       "duiding": "klein"
     },
     "zonderBijeffecten": {
       "achterstand": {
-        "p10": 0.9013170512133598,
-        "p50": 2.163027767287346,
-        "p90": 3.891706090033626
+        "p10": 0.8582264406610108,
+        "p50": 2.0838242180585524,
+        "p90": 3.7797543203100843
       }
     }
   },
@@ -613,13 +612,13 @@
     {
       "id": "m-preferentie-afschaffen",
       "wijziging": "toegevoegd",
-      "marge": 0.19200083854362915,
+      "marge": 0.06676472120583976,
       "randje": true
     },
     {
       "id": "m-integraal-schuldenoverzicht",
       "wijziging": "geschrapt",
-      "marge": 0.41712420723500276,
+      "marge": 0.40186413189464365,
       "randje": true
     },
     {
@@ -632,17 +631,17 @@
     {
       "id": "m-wki",
       "wijziging": "geschrapt",
-      "marge": 0.4017052689689422,
+      "marge": 0.3989117621687568,
       "randje": true
     },
     {
       "id": "m-wsnp",
       "wijziging": "geschrapt",
-      "marge": 0.5468432389856617,
+      "marge": 0.5210399968423531,
       "randje": true
     }
   ],
-  "berekend": "2026-11-27T01:31:15.921Z",
+  "berekend": "2026-11-27T01:59:57.883Z",
   "kaderVersie": 3,
   "methodiek": "1.14",
   "dossierMethodiek": "1.17",

@@ -1,10 +1,10 @@
 {
   "thema": "bestaanszekerheid",
   "subthema": "schulden",
-  "versie": 2,
+  "versie": 3,
   "methodiekVersie": "1.17",
-  "status": "afgekeurd",
-  "toelichting": "Methodiek 1.17: herstel na dossiertoets 1.",
+  "status": "concept",
+  "toelichting": "Methodiek 1.17: blinde herscoring S02, S03 en S26 in alle runs (laatste herstel).",
   "kostenOnbekend": [],
   "samengevoegd": [],
   "maatregelen": [
@@ -2680,46 +2680,46 @@
             {
               "subdoel": "betalingsachterstand-lage-inkomens",
               "basis": "zonder-deze-maatregel",
-              "soort": "afgeleid",
-              "2030": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "2035": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
+              "soort": "indicatief",
               "klasse": "klein",
               "richting": "positief",
               "richtingOnzeker": false,
-              "aanname": true,
-              "afleiding": {
-                "variabelen": {
-                  "drempel": {
-                    "waarde": 0.213,
-                    "laag": 0.213,
-                    "hoog": 0.213,
-                    "bron": {
-                      "id": "SCR-1-013",
-                      "citaat": "11.2",
-                      "vindplaats": "Eurostat ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value.0"
-                    }
-                  }
-                },
-                "aannames": [
-                  "Een termijn voor reactie van schuldeisers raakt wie al in een minnelijke regeling zit, niet de SILC-achterstand van mensen onder 60 procent van de mediaan die nog geen regeling hebben. Verwacht effect onder de helft van klein."
-                ],
-                "formule2030": "0",
-                "formule2035": "0"
-              },
-              "toelichting": "Een termijn voor reactie van schuldeisers raakt wie al in een minnelijke regeling zit, niet de SILC-achterstand van mensen onder 60 procent van de mediaan die nog geen regeling hebben. Verwacht effect onder de helft van klein.",
+              "toelichting": "Gezocht: IBO-eindrapport en fiches, Monitor Wsnp dwangakkoord, NVVK-jaarcijfers, CPB/PBL-doorrekening van een reactietermijn op ilc_mdes05. Geen gekwantificeerd effect op deze SILC-indicator. Mechanisme: zonder wettelijke termijn blijft een minnelijke regeling hangen; na afloop volgt een dwangakkoord. IBO: een op de vijf tot zes aanmeldingen wordt een minnelijke regeling. NVVK 2024: 82.120 aanmeldingen en 17.179 regelingen. Monitor: 1.197 dwangakkoordverzoeken, waarvan ongeveer 85 procent slaagt, en het instrument wordt te weinig gebruikt. Extra geslaagde of snellere regelingen vallen in de orde van enkele duizenden personen. Noemer personen onder 60 procent mediaan ongeveer 2,4 miljoen (13,4 procent van 18.044.027). Dat is dichter bij klein (ongeveer 0,43 procentpunt) dan bij de drempel voor nul (helft van klein, 0,21). Klasse klein, richting uit het mechanisme.",
               "bronnen": [
+                {
+                  "id": "SCR-1-018",
+                  "citaat": "Daarnaast zijn er vaste reactietermijnen voor schuldregelaars en schuldeisers, zodat het proces niet vertraagd wordt en schulden sneller en duidelijker worden opgelost.",
+                  "vindplaats": "Internetconsultatie Wet schuldregelen, kop Wat verandert er"
+                },
                 {
                   "id": "SCR-1-001",
                   "citaat": "Slechts één op de vijf à zes aanmeldingen leidt tot een minnelijke schuldenregeling",
-                  "vindplaats": "IBO Problematische schulden 2024, samenvatting keten"
+                  "vindplaats": "IBO Problematische schulden 2024, samenvatting keten, bullet uitval minnelijk"
+                },
+                {
+                  "id": "SCR-1-002",
+                  "citaat": "82.120",
+                  "vindplaats": "NVVK jaarverslag 2024, tabel Aantal aanmeldingen, kolom 2024"
+                },
+                {
+                  "id": "SCR-1-002",
+                  "citaat": "totaal 17.179",
+                  "vindplaats": "NVVK jaarverslag 2024, tabel Schulden oplossen, rij totaal, kolom 2024"
+                },
+                {
+                  "id": "SCR-1-021",
+                  "citaat": "Het dwangakkoord is een van de instrumenten uit uw gereedschapskist waar nog te weinig gebruik van wordt gemaakt.",
+                  "vindplaats": "Bureau Wsnp, Infographic Dwangakkoord, alinea onder de pdf-link"
+                },
+                {
+                  "id": "SCR-1-021",
+                  "citaat": "Uit de monitor Wsnp blijkt dat 85% van de aangevraagde dwangakkoorden slagen",
+                  "vindplaats": "Bureau Wsnp, Infographic Dwangakkoord, kop 85% dwangakkoorden slaagt"
+                },
+                {
+                  "id": "SCR-1-003",
+                  "citaat": "1.197",
+                  "vindplaats": "Monitor Wsnp 2024, tabel B4.5 Afdoeningswijze dwangakkoord per rechtbank 2024, rij Totaal landelijk, kolom Totaal"
                 }
               ]
             },
@@ -3043,14 +3043,14 @@
               "basis": "zonder-deze-maatregel",
               "soort": "afgeleid",
               "2030": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "waarde": -0.243,
+                "laag": -0.139,
+                "hoog": -0.347
               },
               "2035": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
+                "waarde": -0.243,
+                "laag": -0.139,
+                "hoog": -0.347
               },
               "klasse": "klein",
               "richting": "positief",
@@ -3058,29 +3058,70 @@
               "aanname": true,
               "afleiding": {
                 "variabelen": {
-                  "drempel": {
-                    "waarde": 0.213,
-                    "laag": 0.213,
-                    "hoog": 0.213,
+                  "voorraad": {
+                    "waarde": 8381,
+                    "laag": 8381,
+                    "hoog": 8381,
                     "bron": {
-                      "id": "SCR-1-013",
-                      "citaat": "11.2",
-                      "vindplaats": "Eurostat ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value.0"
+                      "id": "SCR-1-003",
+                      "citaat": "In 2024 liepen er totaal 8.381 schuldsaneringszaken.",
+                      "vindplaats": "Monitor Wsnp 2024, paragraaf 3.2 Lopende zaken, tabel 7"
                     }
+                  },
+                  "bevolking": {
+                    "waarde": 18044027,
+                    "laag": 18044027,
+                    "hoog": 18044027,
+                    "bron": {
+                      "id": "SCR-1-020",
+                      "citaat": "18.044.027",
+                      "vindplaats": "CBS StatLine 85496NED Bevolking kerncijfers, rij 2025, kolom Totale bevolking"
+                    }
+                  },
+                  "arop": {
+                    "waarde": 13.4,
+                    "laag": 13.4,
+                    "hoog": 13.4,
+                    "bron": {
+                      "id": "SCR-1-019",
+                      "citaat": "13.4",
+                      "vindplaats": "Eurostat ilc_li02, unit=PC, age=TOTAL, sex=T, statinfo=MED_EI, rskpovth=B_60, geo=NL, time=2025, veld value.0"
+                    }
+                  },
+                  "aandeel": {
+                    "waarde": 0.7,
+                    "laag": 0.4,
+                    "hoog": 1.0,
+                    "aanname": true
                   }
                 },
                 "aannames": [
-                  "Wsnp-voorraad 8.381 is 0,1 procent van de huishoudens. SILC-achterstand onder B60 is een andere groep; de schone lei komt na het traject en telt nauwelijks in de enquete-achterstand op de horizon."
+                  "aandeel: deel van de Wsnp-voorraad dat zonder wettelijke sanering in de SILC-achterstand onder 60 procent mediaan zou staan. Wsnp-debiteuren zijn insolvent; 92 procent van de regelingen eindigt positief en tijdens het traject moeten lopende woon- en energielasten worden betaald. Band 0,4 tot 1,0 omdat het aandeel B60 plus SILC-overlap niet in de monitor staat."
                 ],
-                "formule2030": "0",
-                "formule2035": "0"
+                "formule2030": "-100 * voorraad * aandeel / (bevolking * arop / 100)",
+                "formule2035": "-100 * voorraad * aandeel / (bevolking * arop / 100)"
               },
-              "toelichting": "Wsnp-voorraad 8.381 is 0,1 procent van de huishoudens. SILC-achterstand onder B60 is een andere groep; de schone lei komt na het traject en telt nauwelijks in de enquete-achterstand op de horizon.",
+              "toelichting": "Zonder deze wettelijke sanering blijft de voorraad van 8.381 zaken zonder schone lei. Noemer: 13,4 procent van 18.044.027 personen. Aanname aandeel 0,7 (band 0,4-1,0). Effect -0,243 procentpunt, boven de helft van klein (0,213) en het dichtst bij klasse klein. Gezocht: CPB/PBL-effect van afschaffen Wsnp op ilc_mdes05, niet gevonden.",
               "bronnen": [
                 {
                   "id": "SCR-1-003",
                   "citaat": "In 2024 liepen er totaal 8.381 schuldsaneringszaken.",
                   "vindplaats": "Monitor Wsnp 2024, paragraaf 3.2 Lopende zaken, tabel 7"
+                },
+                {
+                  "id": "SCR-1-003",
+                  "citaat": "De cijfers in hoofdstuk 3 laten zien dat afgerond 92% van de wettelijke schuldsaneringsregelingen in 2024 positief eindigde.",
+                  "vindplaats": "Monitor Wsnp 2024, samenvatting, kop Effectief instrument"
+                },
+                {
+                  "id": "SCR-1-019",
+                  "citaat": "13.4",
+                  "vindplaats": "Eurostat ilc_li02, unit=PC, age=TOTAL, sex=T, statinfo=MED_EI, rskpovth=B_60, geo=NL, time=2025, veld value.0"
+                },
+                {
+                  "id": "SCR-1-020",
+                  "citaat": "18.044.027",
+                  "vindplaats": "CBS StatLine 85496NED Bevolking kerncijfers, rij 2025, kolom Totale bevolking"
                 }
               ]
             },
@@ -14403,46 +14444,21 @@
             {
               "subdoel": "betalingsachterstand-lage-inkomens",
               "basis": "zonder-deze-maatregel",
-              "soort": "afgeleid",
-              "2030": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
-              "2035": {
-                "waarde": 0,
-                "laag": 0,
-                "hoog": 0
-              },
+              "soort": "indicatief",
               "klasse": "klein",
-              "richting": "positief",
-              "richtingOnzeker": false,
-              "aanname": true,
-              "afleiding": {
-                "variabelen": {
-                  "drempel": {
-                    "waarde": 0.213,
-                    "laag": 0.213,
-                    "hoog": 0.213,
-                    "bron": {
-                      "id": "SCR-1-013",
-                      "citaat": "11.2",
-                      "vindplaats": "Eurostat ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value.0"
-                    }
-                  }
-                },
-                "aannames": [
-                  "Rangorde bij beslag verandert niet of SILC-huur/energie openstaat."
-                ],
-                "formule2030": "0",
-                "formule2035": "0"
-              },
-              "toelichting": "Rangorde bij beslag verandert niet of SILC-huur/energie openstaat.",
+              "richting": "negatief",
+              "richtingOnzeker": true,
+              "toelichting": "Gezocht: IBO H5 preferentie, Berenschot 2018 via IBO, CPB/PBL-effect van rangorde op ilc_mdes05. Geen procentpunt gevonden. Mechanisme: publieke preferentie zet private inning stil, inclusief huur en energie (SILC-posten). IBO: een private schuldeiser ontvangt niets zolang de preferente schuld openstaat; kosten lopen bij de debiteur op. Richting negatief (meer achterstand) volgt uit dat mechanisme, niet uit een meting van ilc_mdes05, daarom richtingOnzeker. Orde: merkbare herverdeling bij beslag, niet de hele B60-groep. Klasse klein, niet nul: te voorzichtig zou de IBO-beschrijving negeren.",
               "bronnen": [
                 {
                   "id": "SCR-1-001",
-                  "citaat": "Slechts één op de vijf à zes aanmeldingen leidt tot een minnelijke schuldenregeling",
-                  "vindplaats": "IBO Problematische schulden 2024, samenvatting keten"
+                  "citaat": "een private schuldeiser ontvangt niets zolang de preferente schuld open staat.",
+                  "vindplaats": "IBO Problematische schulden 2024, hoofdstuk 5.2, alinea over preferente vorderingen, pagina 69"
+                },
+                {
+                  "id": "SCR-1-001",
+                  "citaat": "Kortom: Sommige overheidsschuldeisers hebben op verschillende manieren een voorrangspositie wat private partijen op achterstand zet. Hierdoor kunnen de kosten voor private schuldeisers en mensen met schulden hoger oplopen en burgers langer in schulden zitten.",
+                  "vindplaats": "IBO Problematische schulden 2024, hoofdstuk 5, slot van de preferentie-paragraaf"
                 }
               ]
             },
@@ -25589,70 +25605,76 @@
               "basis": "zonder-deze-maatregel",
               "soort": "afgeleid",
               "2030": {
-                "waarde": -0.4159,
-                "laag": -0.915,
-                "hoog": -0.1248
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
               },
               "2035": {
-                "waarde": -0.4575,
-                "laag": -0.9982,
-                "hoog": -0.1248
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
               },
               "richting": "positief",
               "richtingOnzeker": false,
               "aanname": true,
               "afleiding": {
                 "variabelen": {
+                  "extra": {
+                    "waarde": 0,
+                    "laag": 0,
+                    "hoog": 0,
+                    "bron": {
+                      "id": "SCR-2-031",
+                      "citaat": "Voor een overtuigende meerderheid (89%) van de voorgestelde schuldregelingen volgde namelijk een minnelijk akkoord.",
+                      "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, juni 2020, samenvatting p. 5"
+                    }
+                  },
                   "noemer": {
-                    "waarde": 2404354,
-                    "laag": 2404354,
-                    "hoog": 2404354,
+                    "waarde": 2375000,
+                    "laag": 2300000,
+                    "hoog": 2450000,
                     "bron": {
                       "id": "SCR-2-012",
                       "citaat": "13,4% van de bevolking leeft onder Europese armoedegrens (60% mediane inkomen) in 2025",
-                      "vindplaats": "CBS SDG 1, tabel Uitkomsten, Relatieve armoede"
-                    }
-                  },
-                  "n2030": {
-                    "waarde": 10000,
-                    "laag": 3000,
-                    "hoog": 22000,
-                    "bron": {
-                      "id": "SCR-2-002",
-                      "citaat": "\"0\":11.2",
-                      "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-                    }
-                  },
-                  "n2035": {
-                    "waarde": 11000,
-                    "laag": 3000,
-                    "hoog": 24000,
-                    "bron": {
-                      "id": "SCR-2-002",
-                      "citaat": "\"0\":11.2",
-                      "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+                      "vindplaats": "CBS SDG 1 Geen armoede, tabel Uitkomsten, Relatieve armoede"
                     }
                   }
                 },
                 "aannames": [
-                  "Regeling stopt vaak vaste-lastenvorderingen. 10000 personen = 0,42 pp ~ klein."
+                  "Noemer 13,4 procent van de bevolking; 15,8 procent is 2,8 miljoen mensen, dus 13,4 procent is ongeveer 2,375 miljoen. Band op afronding van 2,8 miljoen.",
+                  "Bartels: 89 procent van de voorstellen krijgt een akkoord, circa 8 procent niet. Extra regelingen door een reactietermijn plus dwangakkoord zitten in die rest, hoogstens enkele duizenden. 0,213 procentpunt (helft van klein) vraagt ongeveer 5000 personen in deze noemer. Verwacht volume daaronder, daarom extra 0."
                 ],
-                "formule2030": "0 - 100 * n2030 / noemer",
-                "formule2035": "0 - 100 * n2035 / noemer"
+                "formule2030": "0 - 100 * extra / noemer",
+                "formule2035": "0 - 100 * extra / noemer"
               },
               "bronnen": [
+                {
+                  "id": "SCR-2-031",
+                  "citaat": "Voor een overtuigende meerderheid (89%) van de voorgestelde schuldregelingen volgde namelijk een minnelijk akkoord.",
+                  "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, juni 2020, samenvatting p. 5"
+                },
+                {
+                  "id": "SCR-2-031b",
+                  "citaat": "Uiteindelijk komt circa 8% van de voorgestelde schuldregelingen niet tot een minnelijk akkoord",
+                  "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, juni 2020, par. 3.2"
+                },
+                {
+                  "id": "SCR-2-003",
+                  "citaat": "In 23% van de verzoeken voor een saldo-opgave of een voorstel voor een schuldregeling wordt er niet tijdig gereageerd door schuldeisers.",
+                  "vindplaats": "IBO Problematische schulden 2024, par. 6.2, voetnoot 140 (Bureau Bartels juni 2020)"
+                },
+                {
+                  "id": "SCR-2-033",
+                  "citaat": "Het aantal hulpvragen steeg van 79.514 in 2023 naar 82.120 in 2024. Het aantal schuldregelingen steeg van 15.203 in 2023 naar 17.179 in 2024.",
+                  "vindplaats": "NVVK, Meer schulden opgelost in 2024, alinea Meer hulpvragen, meer oplossingen"
+                },
                 {
                   "id": "SCR-2-002",
                   "citaat": "\"0\":11.2",
                   "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-                },
-                {
-                  "id": "SCR-2-013",
-                  "citaat": "Wordt een schuldregeling getroffen, dan is dat een doeltreffende manier om uit de schulden te komen.",
-                  "vindplaats": "IBO 2024, par. 3.3"
                 }
               ],
-              "toelichting": "Regeling stopt vaak vaste-lastenvorderingen. 10000 personen = 0,42 pp ~ klein."
+              "toelichting": "Schaal 21,34 procentpunt; helft van klein is 0,213 procentpunt (ongeveer 5000 personen onder 60 procent mediaan). Bartels: 89 procent van de voorstellen krijgt al een akkoord, 8 procent niet; 23 procent reageert niet tijdig (vertraging, geen mislukking). NVVK 17179 regelingen in 2024. Extra regelingen door een wettelijke reactietermijn en dwangakkoord blijven in de orde van de 8 procent rest, dus onder de drempel. Geen planbureaudoorrekening op ilc_mdes05 gevonden (IBO, Bartels, NVVK, Monitor Wsnp). Waarde 0."
             }
           ],
           "groepseffecten": [
@@ -26249,70 +26271,66 @@
               "basis": "zonder-deze-maatregel",
               "soort": "afgeleid",
               "2030": {
-                "waarde": -0.2495,
-                "laag": -0.5823,
-                "hoog": -0.0832
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
               },
               "2035": {
-                "waarde": -0.2703,
-                "laag": -0.6239,
-                "hoog": -0.0832
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
               },
               "richting": "positief",
               "richtingOnzeker": false,
               "aanname": true,
               "afleiding": {
                 "variabelen": {
+                  "extra": {
+                    "waarde": 0,
+                    "laag": 0,
+                    "hoog": 0,
+                    "bron": {
+                      "id": "SCR-2-034",
+                      "citaat": "zijn in 2024 2.355 personen toegelaten tot de Wsnp.",
+                      "vindplaats": "Monitor Wsnp 2024, par. 1.1, p. 7"
+                    }
+                  },
                   "noemer": {
-                    "waarde": 2404354,
-                    "laag": 2404354,
-                    "hoog": 2404354,
+                    "waarde": 2375000,
+                    "laag": 2300000,
+                    "hoog": 2450000,
                     "bron": {
                       "id": "SCR-2-012",
                       "citaat": "13,4% van de bevolking leeft onder Europese armoedegrens (60% mediane inkomen) in 2025",
-                      "vindplaats": "CBS SDG 1, tabel Uitkomsten, Relatieve armoede"
-                    }
-                  },
-                  "n2030": {
-                    "waarde": 6000,
-                    "laag": 2000,
-                    "hoog": 14000,
-                    "bron": {
-                      "id": "SCR-2-002",
-                      "citaat": "\"0\":11.2",
-                      "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-                    }
-                  },
-                  "n2035": {
-                    "waarde": 6500,
-                    "laag": 2000,
-                    "hoog": 15000,
-                    "bron": {
-                      "id": "SCR-2-002",
-                      "citaat": "\"0\":11.2",
-                      "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+                      "vindplaats": "CBS SDG 1 Geen armoede, tabel Uitkomsten, Relatieve armoede"
                     }
                   }
                 },
                 "aannames": [
-                  "Deels lage inkomens. 6000 personen = 0,25 pp, net boven geen-effect 0,213."
+                  "Noemer zoals bij S02, uit 13,4 procent en 2,8 miljoen bij 15,8 procent.",
+                  "Zelfs als alle 2355 toelatingen personen onder 60 procent mediaan zijn die anders SILC-achterstand houden, is 2355/2375000*100 = 0,10 procentpunt, onder 0,213. Daarom extra 0. De 92 procent positieve beeindiging verandert die orde niet."
                 ],
-                "formule2030": "0 - 100 * n2030 / noemer",
-                "formule2035": "0 - 100 * n2035 / noemer"
+                "formule2030": "0 - 100 * extra / noemer",
+                "formule2035": "0 - 100 * extra / noemer"
               },
               "bronnen": [
                 {
-                  "id": "SCR-2-002",
-                  "citaat": "\"0\":11.2",
-                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+                  "id": "SCR-2-034",
+                  "citaat": "zijn in 2024 2.355 personen toegelaten tot de Wsnp.",
+                  "vindplaats": "Monitor Wsnp 2024, par. 1.1, p. 7"
                 },
                 {
                   "id": "SCR-2-016",
                   "citaat": "Net als in 2023 is afgerond 92% van de schuldsaneringen op een positieve wijze beëindigd.",
-                  "vindplaats": "Monitor Wsnp 2024, par. 3.3"
+                  "vindplaats": "Monitor Wsnp 2024, par. 3.3, p. 23"
+                },
+                {
+                  "id": "SCR-2-002",
+                  "citaat": "\"0\":11.2",
+                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
                 }
               ],
-              "toelichting": "Deels lage inkomens. 6000 personen = 0,25 pp, net boven geen-effect 0,213."
+              "toelichting": "Wettelijk spoor: 2355 toelatingen in 2024, 92 procent positief beeindigd. Helft van klein is 0,213 procentpunt, ongeveer 5000 personen in de B60-noemer. 2355 personen is 0,10 procentpunt als iedereen in de noemer zit. Geen planbureaudoorrekening op ilc_mdes05. Waarde 0."
             }
           ],
           "groepseffecten": [
@@ -38126,26 +38144,31 @@
               "basis": "zonder-deze-maatregel",
               "soort": "indicatief",
               "klasse": "klein",
-              "richting": "?",
-              "richtingOnzeker": true,
+              "richting": "negatief",
+              "richtingOnzeker": false,
               "bronnen": [
+                {
+                  "id": "SCR-2-032",
+                  "citaat": "Wanneer een vordering preferent is en de crediteur gaat over tot beslaglegging, dan dient de gehele afloscapaciteit te worden benut om de preferente vordering af te lossen. Consequentie daarvan is dat eventuele lopende beslagen van concurrente vorderingen tijdelijk stil komen te liggen.",
+                  "vindplaats": "Contourenschets civiele invordering, par. Preferente vorderingen"
+                },
+                {
+                  "id": "SCR-2-032b",
+                  "citaat": "wat tot gevolg heeft dat de schuldensituatie van de debiteur verder verslechterd.",
+                  "vindplaats": "Contourenschets civiele invordering, par. Preferente vorderingen, laatste zin van die alinea"
+                },
+                {
+                  "id": "SCR-2-003b",
+                  "citaat": "een private schuldeiser ontvangt niets zolang de preferente schuld open staat.",
+                  "vindplaats": "IBO Problematische schulden 2024, par. 5, p. 68"
+                },
                 {
                   "id": "SCR-2-002",
                   "citaat": "\"0\":11.2",
                   "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-                },
-                {
-                  "id": "SCR-2-025",
-                  "citaat": "Het huidige systeem met zowel een minnelijk als wettelijk traject is voor mensen niet goed te begrijpen, werkt strategisch gedrag van betrokken partijen in de hand en maakt de weg naar een schuldenvrije toekomst langer dan nodig.",
-                  "vindplaats": "IBO 2024, samenvatting"
-                },
-                {
-                  "id": "SCR-2-020",
-                  "citaat": "Er is geen goed beeld van welke benaderingen en interventies in de schuldhulpverlening bewezen effectief zijn en welke niet.",
-                  "vindplaats": "IBO 2024, samenvatting"
                 }
               ],
-              "toelichting": "Richting onzeker: snellere publieke inning kan private regelingen blokkeren en achterstand verlengen. Klasse klein, richting ?, mechanisme beide kanten."
+              "toelichting": "SILC telt huur, hypotheek, energie en huurkoop, geen belasting. Voorrang van publieke vorderingen bij aflossing en beslag trekt de afloscapaciteit weg bij die concurrente posten. IBO en contourenschets geven die richting. Geen volume op ilc_mdes05; orde onder middel (1,07 procentpunt). Beste klasse klein. Gezocht via IBO, contourenschets, Berenschot-verwijzing in IBO; geen planbureaudoorrekening van dit instrument op B60-achterstand."
             }
           ],
           "groepseffecten": [
@@ -50423,20 +50446,49 @@
               "soort": "indicatief",
               "richting": "positief",
               "richtingOnzeker": true,
-              "toelichting": "Geen doorrekening op SILC. Dwangakkoord grijpt aan na aanmelding, niet op de enquêteachterstand van mensen die geen hulp vragen.",
+              "toelichting": "Gezocht: IBO 2024, Bureau Bartels 2020, NVVK-jaarcijfers 2024, Monitor Wsnp 2024, Eurostat ilc_mdes05. Geen directe meting op SILC. Bartels: 89% van de voorgestelde regelingen krijgt een minnelijk akkoord; 23% van de saldo-opgaven is niet tijdig. Extra unieke regelingen door een wettelijke termijn plus dwangakkoord bij stilzwijgen blijven naar verwachting in de orde van hooguit enkele duizenden personen per jaar. Noemer personen onder 60% mediaan circa 2,42 miljoen (13,4% van 18.044.027). Klassen: klein 0,43 pp, middel 1,07 pp, helft van klein 0,21 pp. Verwacht effect onder die helft. Expliciete 0. Onbevoegde bemiddelaars: geen volume dat de indicator raakt. Zoektocht leverde geen planbureau-pp op deze SILC-reeks.",
               "bronnen": [
                 {
-                  "id": "SCR-3-001",
-                  "citaat": "Uiteindelijk leidt slechts één op de vijf tot zes aanmeldingen tot een minnelijke schuldregeling",
-                  "vindplaats": "IBO Problematische schulden 2024, samenvatting, p. 5"
+                  "id": "SCR-3-012",
+                  "citaat": "Voor een overtuigende meerderheid (89%) van de voorgestelde schuldregelingen volgde namelijk een minnelijk akkoord.",
+                  "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, managementsamenvatting, p. i"
+                },
+                {
+                  "id": "SCR-3-012",
+                  "citaat": "Uit het data-onderzoek rondom de medewerking van 792 schuldeisers blijkt dat 77% van de schuldeisers tijdig reageert op het verzoek tot opgave van openstaande saldi van de schuldenaar",
+                  "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, par. 2.2, p. 7"
                 },
                 {
                   "id": "SCR-3-001",
-                  "citaat": "Er is geen goed beeld van welke benaderingen en interventies in de schuldhulpverlening bewezen effectief zijn en welke niet.",
-                  "vindplaats": "IBO Problematische schulden 2024, samenvatting, p. 6"
+                  "citaat": "In 23% van de verzoeken voor een saldo-opgave of een voorstel voor een schuldregeling wordt er niet tijdig gereageerd door schuldeisers.",
+                  "vindplaats": "IBO Problematische schulden 2024, par. 6.2, p. 90"
+                },
+                {
+                  "id": "SCR-3-014",
+                  "citaat": "totaal 17.179",
+                  "vindplaats": "NVVK Jaarverslag 2024, De cijfers, tabel Schulden oplossen, kolom 2024"
+                },
+                {
+                  "id": "SCR-3-016",
+                  "citaat": "13.4",
+                  "vindplaats": "ilc_li02, unit=PC, age=TOTAL, sex=T, rskpovth=B_60, statinfo=MED_EI, geo=NL, time=2025"
+                },
+                {
+                  "id": "SCR-3-015",
+                  "citaat": "18.044.027",
+                  "vindplaats": "CBS Bevolking; kerncijfers, perioden 2025, Totale bevolking"
                 }
               ],
-              "klasse": "klein"
+              "2030": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "2035": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              }
             },
             {
               "subdoel": "problematische-schulden-register",
@@ -51112,12 +51164,27 @@
               "basis": "zonder-deze-maatregel",
               "soort": "indicatief",
               "richting": "positief",
-              "richtingOnzeker": true,
-              "toelichting": "Wsnp is een klein spoor (IBO: 1.852 starters in 2023). Weinig extra effect op SILC-achterstand onder 60 procent mediaan.",
+              "richtingOnzeker": false,
+              "toelichting": "Gezocht: Monitor Wsnp 2024, IBO, Eurostat ilc_mdes05. Geen directe SILC-doorrekening. Zonder dit wettelijke spoor geen schone lei via de rechter. Instroom 2.355 toelatingen in 2024; 2.200 schone lei (86% van 2.564 beëindigingen). 2.200 personen is 0,09 pp op circa 2,42 miljoen personen onder 60% mediaan. IBO: wettelijke sanering is doeltreffend om uit de schulden te komen; voorraad problematische schulden blijft hoog. Met meerjarige persistentie zonder schone lei ligt het verwachte effect rond klein (0,43 pp), dichter bij klein dan bij middel (1,07). Klasse klein.",
               "bronnen": [
                 {
+                  "id": "SCR-3-013",
+                  "citaat": "In 2023 werden 1.898 burgers toegelaten tot de Wsnp, in 2024 waren dat er 2.355. Dat is een stijging van 24%.",
+                  "vindplaats": "Monitor Wsnp 2024, samenvatting, p. 2"
+                },
+                {
+                  "id": "SCR-3-013",
+                  "citaat": "In 2024 zijn 2.564 zaken geëindigd, waarvan 2.200 met een schone lei. Dit is 86%.",
+                  "vindplaats": "Monitor Wsnp 2024, par. 3.3, p. 24"
+                },
+                {
+                  "id": "SCR-3-013",
+                  "citaat": "Na het behalen van de schone lei maken zij een nieuwe start, zonder schulden.",
+                  "vindplaats": "Monitor Wsnp 2024, par. 1 Inleiding, p. 7"
+                },
+                {
                   "id": "SCR-3-001",
-                  "citaat": "Het aantal huishoudens met problematische schulden is onverminderd hoog; instroom en uitstroom houden elkaar in evenwicht (726.210 huishoudens op 1 januari 2023).",
+                  "citaat": "Datzelfde geldt voor de wettelijke schuldsanering. Het aantal gestarte Wsnp-trajecten is echter nog veel sterker gedaald, van 9.802 mensen in 2016 naar 1.852 in 2023.",
                   "vindplaats": "IBO Problematische schulden 2024, par. 3.3, p. 39"
                 },
                 {
@@ -66172,12 +66239,17 @@
               "soort": "indicatief",
               "richting": "negatief",
               "richtingOnzeker": true,
-              "toelichting": "Rangorde wijzigt niet of iemand huur/energie achterstallig heeft. Expliciete 0 op SILC. Expliciete 0: verwacht effect onder de helft van klein.",
+              "toelichting": "Gezocht: IBO 2024 over preferente vorderingen, Eurostat ilc_mdes05. Geen getal voor extra SILC-achterstand. Mechanisme: bij voorrang van publieke vorderingen ontvangt een private schuldeiser niets zolang de preferente schuld openstaat; huur, energie en huurkoop in SILC zijn doorgaans concurrent. Dat verschuift wie betaald krijgt bij mensen die al in aflossing of beslag zitten, en die vaak al achterstallig zijn. Extra incidentie onder 60% mediaan naar verwachting onder de helft van klein (0,21 pp). Expliciete 0. Richting van de incidentie volgt uit het mechanisme, niet uit een SILC-meting.",
               "bronnen": [
                 {
                   "id": "SCR-3-001",
-                  "citaat": "Het huidige systeem met zowel een minnelijk als wettelijk traject is voor mensen niet goed te begrijpen, werkt strategisch gedrag van betrokken partijen in de hand en maakt de weg naar een schuldenvrije toekomst langer dan nodig.",
-                  "vindplaats": "IBO Problematische schulden 2024, samenvatting, p. 5"
+                  "citaat": "een private schuldeiser ontvangt niets zolang de preferente schuld open staat.",
+                  "vindplaats": "IBO Problematische schulden 2024, par. 5.2, p. 69"
+                },
+                {
+                  "id": "SCR-3-001",
+                  "citaat": "Kortom: de samenloop van de knelpunten draagt eraan bij dat de kosten voor de burger steeds verder oplopen, terwijl de afloscapaciteit niet verandert.",
+                  "vindplaats": "IBO Problematische schulden 2024, par. 5.2, p. 69"
                 },
                 {
                   "id": "SCR-3-004",
@@ -81097,12 +81169,22 @@
               "soort": "indicatief",
               "richting": "positief",
               "richtingOnzeker": false,
-              "toelichting": "Dwangakkoord met wettelijke reactietermijn trekt de omzetting van aanmelding naar minnelijke regeling omhoog. IBO: nu een op de vijf tot zes aanmeldingen. NVVK: 82.120 aanmeldingen en 17.179 regelingen in 2024. Extra regelingen in de orde van enkele duizenden. SILC-B60: klein is 0,43 procentpunt; de nulgrens is 0,21. Beste schatting: klasse klein. Aanname: een merkelijk deel van de extra regelingen zit bij personen onder 60 procent mediaan met huur- of energielast.",
+              "toelichting": "Expliciete 0. SILC-B60 staat op 11,2 procent van de personen onder 60 procent mediaan. Die groep is 13,4 procent van de bevolking; bij 15,8 procent = 2,8 miljoen mensen is dat circa 2,4 miljoen personen. Klein is 2 procent van de schaal 21,34, dus 0,43 procentpunt (ongeveer 10.000 personen); de nulgrens is 0,21. NVVK 2024: 82.120 aanmeldingen en 17.179 regelingen. IBO: een op de vijf tot zes aanmeldingen wordt minnelijke regeling; uitval heeft meerdere oorzaken. IBO-fiches: 2.137 verzoeken dwangakkoord in 2021. Kamerbrief over medewerking: het overgrote deel van de schuldeisers reageert tijdig. Extra regelingen door een wettelijke reactietermijn plus dwangakkoord blijven in die orde. Na filtering op B60 en SILC-huur/energie blijft het verwachte effect onder 0,21 procentpunt. Gezocht: planbureau-doorrekening van dit instrument op ilc_mdes05 B60; niet gevonden.",
               "bronnen": [
                 {
-                  "id": "SCR-S-002",
-                  "citaat": "Uiteindelijk leidt slechts één op de vijf tot zes",
-                  "vindplaats": "IBO Problematische schulden 2024, samenvatting, alinea over uitval naar minnelijke regeling"
+                  "id": "SCR-S-012",
+                  "citaat": "11.2",
+                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
+                },
+                {
+                  "id": "SCR-S-001",
+                  "citaat": "was 15,8 procent van de bevolking in 2025 (2,8 miljoen mensen).",
+                  "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, risico op armoede of sociale uitsluiting"
+                },
+                {
+                  "id": "SCR-S-001",
+                  "citaat": "Het betrof in 2025 13,4 procent van de bevolking.",
+                  "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, Europese armoedegrens 60 procent mediaan"
                 },
                 {
                   "id": "SCR-S-003",
@@ -81115,17 +81197,31 @@
                   "vindplaats": "NVVK Jaarverslag 2024, De cijfers, tabel Schulden oplossen, totaal 2024"
                 },
                 {
-                  "id": "SCR-S-013",
-                  "citaat": "13.4",
-                  "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
+                  "id": "SCR-S-002",
+                  "citaat": "Uiteindelijk leidt slechts één op de vijf tot zes",
+                  "vindplaats": "IBO Problematische schulden 2024, samenvatting p. 7, alinea over uitval naar minnelijke regeling"
                 },
                 {
-                  "id": "SCR-S-012",
-                  "citaat": "11.2",
-                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
+                  "id": "SCR-S-004",
+                  "citaat": "In 2021 zijn 2.137 verzoeken tot dwangakkoorden ingediend bij de rechter.",
+                  "vindplaats": "Beleidsopties IBO Problematische schulden, fiche S7, Gevolgen begroting, p. 137"
+                },
+                {
+                  "id": "SCR-S-019",
+                  "citaat": "Het overgrote deel van de schuldeisers reageert gedurende de verschillende fases van het proces tijdig op verzoeken tot saldo-opgave en/of op voorstellen voor schuldenregelingen.",
+                  "vindplaats": "Eerste Kamer, bijlage rapport medewerking schuldeisers, kop Conclusies onderzoek, eerste alinea"
                 }
               ],
-              "klasse": "klein",
+              "2030": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "2035": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
               "aanname": true
             },
             {
@@ -81509,7 +81605,7 @@
               "soort": "indicatief",
               "richting": "positief",
               "richtingOnzeker": false,
-              "toelichting": "Wsnp-voorraad 8.381 lopende zaken in 2024. CBS: 15,8 procent van de bevolking is 2,8 miljoen mensen; 13,4 procent onder 60 procent mediaan is daarmee circa 2,4 miljoen personen. 8.381 is 0,35 procentpunt. Nulgrens 0,21; klein 0,43. Beste schatting: klasse klein, niet nul. Aanname: de Wsnp-populatie valt grotendeels in de B60-groep; zonder dit spoor blijven die huur- en energielasten langer in SILC.",
+              "toelichting": "Expliciete 0. Monitor Wsnp: 8.381 lopende zaken in 2024. Ten opzichte van circa 2,4 miljoen personen onder 60 procent mediaan is 8.381 een bovengrens van 0,35 procentpunt, als iedereen in die voorraad tegelijk B60 is en SILC-achterstand (huur, energie, huurkoop) zou houden zonder dit spoor. Instroom 2024: 2.355 nieuwe zaken. SILC meet niet belasting of CJIB; NVVK-topschuldeisers zijn vooral publiek. Na die filtering blijft het verwachte effect onder de nulgrens 0,21 procentpunt. Gezocht: directe meting van Wsnp op ilc_mdes05 B60; niet gevonden.",
               "bronnen": [
                 {
                   "id": "SCR-S-005",
@@ -81517,14 +81613,24 @@
                   "vindplaats": "Monitor Wsnp 2024, paragraaf 3.2 Lopende zaken, pagina 21"
                 },
                 {
+                  "id": "SCR-S-006",
+                  "citaat": "In 2024, het eerste volledige jaar ná de wetswijziging, werden 2.355 nieuwe schuldsaneringszaken uitgesproken.",
+                  "vindplaats": "Bureau Wsnp, bericht instroom Wsnp-zaken 2025, alinea over 2024"
+                },
+                {
                   "id": "SCR-S-001",
                   "citaat": "was 15,8 procent van de bevolking in 2025 (2,8 miljoen mensen).",
                   "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, risico op armoede of sociale uitsluiting"
                 },
                 {
-                  "id": "SCR-S-013",
-                  "citaat": "13.4",
-                  "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
+                  "id": "SCR-S-001",
+                  "citaat": "Het betrof in 2025 13,4 procent van de bevolking.",
+                  "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, Europese armoedegrens 60 procent mediaan"
+                },
+                {
+                  "id": "SCR-S-003",
+                  "citaat": "de gemeenten kwamen terecht op positie 4 in deze top-5 van schuldeisers die we het vaakst tegenkomen in schuldenpakketten.",
+                  "vindplaats": "NVVK Jaarverslag 2024, De cijfers, conclusie bij Meest voorkomende schuldeisers"
                 },
                 {
                   "id": "SCR-S-012",
@@ -81532,7 +81638,16 @@
                   "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
                 }
               ],
-              "klasse": "klein",
+              "2030": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "2035": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
               "aanname": true
             },
             {
@@ -90570,26 +90685,45 @@
               "basis": "zonder-deze-maatregel",
               "soort": "indicatief",
               "richting": "negatief",
-              "richtingOnzeker": true,
-              "toelichting": "Publieke vorderingen gaan voor. IBO: preferente status verlengt het incassoproces. SILC-B60 meet private huur- en energielast; verdringing maakt minnelijke plannen met verhuurders en nutsbedrijven moeilijker. Beste schatting: klasse klein, richting negatief. RichtingOnzeker: overheden kunnen ook soepeler innen. Aanname: de verdringing is groot genoeg voor de nulgrens 0,21 procentpunt.",
+              "richtingOnzeker": false,
+              "toelichting": "Expliciete 0. IBO: preferente status verlengt het incassoproces; een private schuldeiser ontvangt niets zolang de preferente schuld openstaat. Dat kan SILC-huur/energie verdringen. IBO-fiche I10: Berenschot vond geen aanwijzing dat publiek voorrecht minder of meer schuldregelingen oplevert; afschaffen van preferentie draagt in isolatie weinig bij aan het verlagen van problematische schulden. S26 zet alle publieke posten voor op concurrente schuldeisers. Herverdeling tussen schuldeisers verandert de SILC-status alleen als huishoudens daardoor nieuw huur of energie laten liggen. Dat volume is niet gekwantificeerd. Beste schatting onder de nulgrens 0,21 procentpunt. Gezocht: doorrekening van preferentie op ilc_mdes05 B60; niet gevonden.",
               "bronnen": [
                 {
                   "id": "SCR-S-002",
                   "citaat": "Ook de overheid draagt bij aan een lang en duur incassoproces door de preferente status bij bepaalde vorderingen en de sterk oplopende boetestructuur.",
-                  "vindplaats": "IBO Problematische schulden 2024, samenvatting, knelpunten invordering"
+                  "vindplaats": "IBO Problematische schulden 2024, samenvatting p. 7, knelpunten invordering"
+                },
+                {
+                  "id": "SCR-S-002",
+                  "citaat": "een private schuldeiser ontvangt niets zolang de preferente schuld open staat.",
+                  "vindplaats": "IBO Problematische schulden 2024, p. 69, alinea over preferente vorderingen"
+                },
+                {
+                  "id": "SCR-S-004",
+                  "citaat": "Op basis van dit onderzoek zijn er geen aanwijzingen dat in situatie waarbij een debiteur schulden heeft aan publieke crediteuren met een wettelijk voorrecht er minder vaak een schuldregeling tot stand komt.",
+                  "vindplaats": "Beleidsopties IBO Problematische schulden, fiche I10, p. 90, alinea Berenschot"
+                },
+                {
+                  "id": "SCR-S-004",
+                  "citaat": "In isolatie bezien zal afschaffen van de preferente positie van publieke schuldeisers daarom naar verwachting weinig bijdragen in het verlagen van problematische schulden.",
+                  "vindplaats": "Beleidsopties IBO Problematische schulden, fiche I10, doelmatigheid variant 1, p. 91"
                 },
                 {
                   "id": "SCR-S-012",
                   "citaat": "11.2",
                   "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
-                },
-                {
-                  "id": "SCR-S-013",
-                  "citaat": "13.4",
-                  "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
                 }
               ],
-              "klasse": "klein",
+              "2030": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
+              "2035": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0
+              },
               "aanname": true
             },
             {

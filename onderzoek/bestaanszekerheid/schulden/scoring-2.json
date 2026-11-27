@@ -767,70 +767,76 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "2030": {
-            "waarde": -0.4159,
-            "laag": -0.915,
-            "hoog": -0.1248
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": -0.4575,
-            "laag": -0.9982,
-            "hoog": -0.1248
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "richting": "positief",
           "richtingOnzeker": false,
           "aanname": true,
           "afleiding": {
             "variabelen": {
+              "extra": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-2-031",
+                  "citaat": "Voor een overtuigende meerderheid (89%) van de voorgestelde schuldregelingen volgde namelijk een minnelijk akkoord.",
+                  "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, juni 2020, samenvatting p. 5"
+                }
+              },
               "noemer": {
-                "waarde": 2404354,
-                "laag": 2404354,
-                "hoog": 2404354,
+                "waarde": 2375000,
+                "laag": 2300000,
+                "hoog": 2450000,
                 "bron": {
                   "id": "SCR-2-012",
                   "citaat": "13,4% van de bevolking leeft onder Europese armoedegrens (60% mediane inkomen) in 2025",
-                  "vindplaats": "CBS SDG 1, tabel Uitkomsten, Relatieve armoede"
-                }
-              },
-              "n2030": {
-                "waarde": 10000,
-                "laag": 3000,
-                "hoog": 22000,
-                "bron": {
-                  "id": "SCR-2-002",
-                  "citaat": "\"0\":11.2",
-                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-                }
-              },
-              "n2035": {
-                "waarde": 11000,
-                "laag": 3000,
-                "hoog": 24000,
-                "bron": {
-                  "id": "SCR-2-002",
-                  "citaat": "\"0\":11.2",
-                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+                  "vindplaats": "CBS SDG 1 Geen armoede, tabel Uitkomsten, Relatieve armoede"
                 }
               }
             },
             "aannames": [
-              "Regeling stopt vaak vaste-lastenvorderingen. 10000 personen = 0,42 pp ~ klein."
+              "Noemer 13,4 procent van de bevolking; 15,8 procent is 2,8 miljoen mensen, dus 13,4 procent is ongeveer 2,375 miljoen. Band op afronding van 2,8 miljoen.",
+              "Bartels: 89 procent van de voorstellen krijgt een akkoord, circa 8 procent niet. Extra regelingen door een reactietermijn plus dwangakkoord zitten in die rest, hoogstens enkele duizenden. 0,213 procentpunt (helft van klein) vraagt ongeveer 5000 personen in deze noemer. Verwacht volume daaronder, daarom extra 0."
             ],
-            "formule2030": "0 - 100 * n2030 / noemer",
-            "formule2035": "0 - 100 * n2035 / noemer"
+            "formule2030": "0 - 100 * extra / noemer",
+            "formule2035": "0 - 100 * extra / noemer"
           },
           "bronnen": [
+            {
+              "id": "SCR-2-031",
+              "citaat": "Voor een overtuigende meerderheid (89%) van de voorgestelde schuldregelingen volgde namelijk een minnelijk akkoord.",
+              "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, juni 2020, samenvatting p. 5"
+            },
+            {
+              "id": "SCR-2-031b",
+              "citaat": "Uiteindelijk komt circa 8% van de voorgestelde schuldregelingen niet tot een minnelijk akkoord",
+              "vindplaats": "Bureau Bartels, Medewerking schuldeisers minnelijke trajecten, juni 2020, par. 3.2"
+            },
+            {
+              "id": "SCR-2-003",
+              "citaat": "In 23% van de verzoeken voor een saldo-opgave of een voorstel voor een schuldregeling wordt er niet tijdig gereageerd door schuldeisers.",
+              "vindplaats": "IBO Problematische schulden 2024, par. 6.2, voetnoot 140 (Bureau Bartels juni 2020)"
+            },
+            {
+              "id": "SCR-2-033",
+              "citaat": "Het aantal hulpvragen steeg van 79.514 in 2023 naar 82.120 in 2024. Het aantal schuldregelingen steeg van 15.203 in 2023 naar 17.179 in 2024.",
+              "vindplaats": "NVVK, Meer schulden opgelost in 2024, alinea Meer hulpvragen, meer oplossingen"
+            },
             {
               "id": "SCR-2-002",
               "citaat": "\"0\":11.2",
               "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-            },
-            {
-              "id": "SCR-2-013",
-              "citaat": "Wordt een schuldregeling getroffen, dan is dat een doeltreffende manier om uit de schulden te komen.",
-              "vindplaats": "IBO 2024, par. 3.3"
             }
           ],
-          "toelichting": "Regeling stopt vaak vaste-lastenvorderingen. 10000 personen = 0,42 pp ~ klein."
+          "toelichting": "Schaal 21,34 procentpunt; helft van klein is 0,213 procentpunt (ongeveer 5000 personen onder 60 procent mediaan). Bartels: 89 procent van de voorstellen krijgt al een akkoord, 8 procent niet; 23 procent reageert niet tijdig (vertraging, geen mislukking). NVVK 17179 regelingen in 2024. Extra regelingen door een wettelijke reactietermijn en dwangakkoord blijven in de orde van de 8 procent rest, dus onder de drempel. Geen planbureaudoorrekening op ilc_mdes05 gevonden (IBO, Bartels, NVVK, Monitor Wsnp). Waarde 0."
         }
       ],
       "groepseffecten": [
@@ -1427,70 +1433,66 @@
           "basis": "zonder-deze-maatregel",
           "soort": "afgeleid",
           "2030": {
-            "waarde": -0.2495,
-            "laag": -0.5823,
-            "hoog": -0.0832
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "2035": {
-            "waarde": -0.2703,
-            "laag": -0.6239,
-            "hoog": -0.0832
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
           },
           "richting": "positief",
           "richtingOnzeker": false,
           "aanname": true,
           "afleiding": {
             "variabelen": {
+              "extra": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-2-034",
+                  "citaat": "zijn in 2024 2.355 personen toegelaten tot de Wsnp.",
+                  "vindplaats": "Monitor Wsnp 2024, par. 1.1, p. 7"
+                }
+              },
               "noemer": {
-                "waarde": 2404354,
-                "laag": 2404354,
-                "hoog": 2404354,
+                "waarde": 2375000,
+                "laag": 2300000,
+                "hoog": 2450000,
                 "bron": {
                   "id": "SCR-2-012",
                   "citaat": "13,4% van de bevolking leeft onder Europese armoedegrens (60% mediane inkomen) in 2025",
-                  "vindplaats": "CBS SDG 1, tabel Uitkomsten, Relatieve armoede"
-                }
-              },
-              "n2030": {
-                "waarde": 6000,
-                "laag": 2000,
-                "hoog": 14000,
-                "bron": {
-                  "id": "SCR-2-002",
-                  "citaat": "\"0\":11.2",
-                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-                }
-              },
-              "n2035": {
-                "waarde": 6500,
-                "laag": 2000,
-                "hoog": 15000,
-                "bron": {
-                  "id": "SCR-2-002",
-                  "citaat": "\"0\":11.2",
-                  "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+                  "vindplaats": "CBS SDG 1 Geen armoede, tabel Uitkomsten, Relatieve armoede"
                 }
               }
             },
             "aannames": [
-              "Deels lage inkomens. 6000 personen = 0,25 pp, net boven geen-effect 0,213."
+              "Noemer zoals bij S02, uit 13,4 procent en 2,8 miljoen bij 15,8 procent.",
+              "Zelfs als alle 2355 toelatingen personen onder 60 procent mediaan zijn die anders SILC-achterstand houden, is 2355/2375000*100 = 0,10 procentpunt, onder 0,213. Daarom extra 0. De 92 procent positieve beeindiging verandert die orde niet."
             ],
-            "formule2030": "0 - 100 * n2030 / noemer",
-            "formule2035": "0 - 100 * n2035 / noemer"
+            "formule2030": "0 - 100 * extra / noemer",
+            "formule2035": "0 - 100 * extra / noemer"
           },
           "bronnen": [
             {
-              "id": "SCR-2-002",
-              "citaat": "\"0\":11.2",
-              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+              "id": "SCR-2-034",
+              "citaat": "zijn in 2024 2.355 personen toegelaten tot de Wsnp.",
+              "vindplaats": "Monitor Wsnp 2024, par. 1.1, p. 7"
             },
             {
               "id": "SCR-2-016",
               "citaat": "Net als in 2023 is afgerond 92% van de schuldsaneringen op een positieve wijze beëindigd.",
-              "vindplaats": "Monitor Wsnp 2024, par. 3.3"
+              "vindplaats": "Monitor Wsnp 2024, par. 3.3, p. 23"
+            },
+            {
+              "id": "SCR-2-002",
+              "citaat": "\"0\":11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
             }
           ],
-          "toelichting": "Deels lage inkomens. 6000 personen = 0,25 pp, net boven geen-effect 0,213."
+          "toelichting": "Wettelijk spoor: 2355 toelatingen in 2024, 92 procent positief beeindigd. Helft van klein is 0,213 procentpunt, ongeveer 5000 personen in de B60-noemer. 2355 personen is 0,10 procentpunt als iedereen in de noemer zit. Geen planbureaudoorrekening op ilc_mdes05. Waarde 0."
         }
       ],
       "groepseffecten": [
@@ -13304,26 +13306,31 @@
           "basis": "zonder-deze-maatregel",
           "soort": "indicatief",
           "klasse": "klein",
-          "richting": "?",
-          "richtingOnzeker": true,
+          "richting": "negatief",
+          "richtingOnzeker": false,
           "bronnen": [
+            {
+              "id": "SCR-2-032",
+              "citaat": "Wanneer een vordering preferent is en de crediteur gaat over tot beslaglegging, dan dient de gehele afloscapaciteit te worden benut om de preferente vordering af te lossen. Consequentie daarvan is dat eventuele lopende beslagen van concurrente vorderingen tijdelijk stil komen te liggen.",
+              "vindplaats": "Contourenschets civiele invordering, par. Preferente vorderingen"
+            },
+            {
+              "id": "SCR-2-032b",
+              "citaat": "wat tot gevolg heeft dat de schuldensituatie van de debiteur verder verslechterd.",
+              "vindplaats": "Contourenschets civiele invordering, par. Preferente vorderingen, laatste zin van die alinea"
+            },
+            {
+              "id": "SCR-2-003b",
+              "citaat": "een private schuldeiser ontvangt niets zolang de preferente schuld open staat.",
+              "vindplaats": "IBO Problematische schulden 2024, par. 5, p. 68"
+            },
             {
               "id": "SCR-2-002",
               "citaat": "\"0\":11.2",
               "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
-            },
-            {
-              "id": "SCR-2-025",
-              "citaat": "Het huidige systeem met zowel een minnelijk als wettelijk traject is voor mensen niet goed te begrijpen, werkt strategisch gedrag van betrokken partijen in de hand en maakt de weg naar een schuldenvrije toekomst langer dan nodig.",
-              "vindplaats": "IBO 2024, samenvatting"
-            },
-            {
-              "id": "SCR-2-020",
-              "citaat": "Er is geen goed beeld van welke benaderingen en interventies in de schuldhulpverlening bewezen effectief zijn en welke niet.",
-              "vindplaats": "IBO 2024, samenvatting"
             }
           ],
-          "toelichting": "Richting onzeker: snellere publieke inning kan private regelingen blokkeren en achterstand verlengen. Klasse klein, richting ?, mechanisme beide kanten."
+          "toelichting": "SILC telt huur, hypotheek, energie en huurkoop, geen belasting. Voorrang van publieke vorderingen bij aflossing en beslag trekt de afloscapaciteit weg bij die concurrente posten. IBO en contourenschets geven die richting. Geen volume op ilc_mdes05; orde onder middel (1,07 procentpunt). Beste klasse klein. Gezocht via IBO, contourenschets, Berenschot-verwijzing in IBO; geen planbureaudoorrekening van dit instrument op B60-achterstand."
         }
       ],
       "groepseffecten": [

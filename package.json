@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "tsx scripts/consistentie.ts",
     "build": "next build",
     "start": "next start",
     "test": "node --import tsx --test lib/rekenmodel/*.test.ts lib/argumenten/*.test.ts",
     "reken": "tsx scripts/reken.ts",
-    "bronnencheck": "tsx scripts/bronnencheck.ts"
+    "bronnencheck": "tsx scripts/bronnencheck.ts",
+    "consistentie": "tsx scripts/consistentie.ts"
   },
   "dependencies": {
     "next": "16.2.1",

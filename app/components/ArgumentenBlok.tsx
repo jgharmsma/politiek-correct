@@ -18,6 +18,40 @@ const SOORT: Record<string, string> = {
   "politieke-voorkeur": "Politieke of morele voorkeur",
 };
 
+/** Betekenis van elke status, voor de legenda en de badge. */
+export const STATUS_UITLEG: { label: string; uitleg: string }[] = [
+  { label: "Geselecteerd voor onderzoek", uitleg: "Het argument is toetsbaar en wordt onderzocht. Tot er bewijs is, verandert het niets." },
+  { label: "Verwerkt", uitleg: "Het onderzoek is klaar en de uitkomst is meegenomen in de analyse." },
+  { label: "Afgewezen", uitleg: "Het argument is niet met cijfers te toetsen, of valt buiten de onderwerpen van de site." },
+  { label: "Onzeker", uitleg: "Onderzocht, maar er is onvoldoende bewijs om iets aan de berekening te veranderen." },
+];
+
+function StatusBadge({ status }: { status: string }) {
+  const kleur = status === "Verwerkt" ? "var(--ok)" : status === "Afgewezen" ? "var(--subtle)" : "var(--link)";
+  return (
+    <span className="inline-flex text-xs font-semibold px-2 py-0.5 rounded-full" style={{ color: kleur, border: `1px solid ${kleur}` }}>
+      {status}
+    </span>
+  );
+}
+
+export function Legenda() {
+  return (
+    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {STATUS_UITLEG.map((s) => (
+        <div key={s.label} className="rounded-xl p-4" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+          <dt>
+            <StatusBadge status={s.label} />
+          </dt>
+          <dd className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+            {s.uitleg}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function ArgumentenBlok({ dossier }: { dossier: PubliekDossier }) {
   const t = dossier.telling;
   return (
@@ -55,8 +89,19 @@ export function ArgumentenBlok({ dossier }: { dossier: PubliekDossier }) {
       <div className="space-y-3">
         {dossier.hypotheses.map((h) => (
           <details key={h.id} id={h.id} className="rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
-            <summary className="cursor-pointer font-semibold" style={{ color: "var(--foreground)" }}>
-              {h.hypothese}
+            <summary className="cursor-pointer space-y-2">
+              <span className="flex flex-wrap gap-1.5">
+                <StatusBadge status={h.statusLabel} />
+                <span
+                  className="inline-flex text-xs font-semibold px-2 py-0.5 rounded-full"
+                  style={{ color: "var(--muted)", border: "1px solid var(--card-border)" }}
+                >
+                  Effect op de berekening: {h.invloedOpScore === "geen" ? "geen" : "via herberekening"}
+                </span>
+              </span>
+              <span className="block font-semibold" style={{ color: "var(--foreground)" }}>
+                {h.hypothese}
+              </span>
             </summary>
             <div className="mt-4 space-y-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
               <p>
@@ -77,12 +122,14 @@ export function ArgumentenBlok({ dossier }: { dossier: PubliekDossier }) {
                 </span>
                 {h.conclusie}
               </p>
-              <p>
-                <span className="font-semibold" style={{ color: "var(--foreground)" }}>
-                  Onderbouwing.{" "}
-                </span>
-                {h.onderbouwing}
-              </p>
+              {h.onderbouwing && h.onderbouwing !== h.conclusie ? (
+                <p>
+                  <span className="font-semibold" style={{ color: "var(--foreground)" }}>
+                    Onderbouwing.{" "}
+                  </span>
+                  {h.onderbouwing}
+                </p>
+              ) : null}
               <p>
                 <span className="font-semibold" style={{ color: "var(--foreground)" }}>
                   Onzekerheid.{" "}
@@ -90,7 +137,7 @@ export function ArgumentenBlok({ dossier }: { dossier: PubliekDossier }) {
                 {h.onzekerheid}
               </p>
               <p>
-                Invloed op de beleidsscore: {h.invloedOpScore === "geen" ? "geen" : "alleen via een herberekend dossier"}.
+                {h.invloedOpScore === "geen" ? null : "Invloed op de berekening: alleen via een herberekend dossier."}
                 {h.beleidVeranderd === true ? " Het rekenmodel koos daarna een ander pakket." : ""}
                 {h.beleidVeranderd === false ? " Het pakket bleef gelijk." : ""}
               </p>

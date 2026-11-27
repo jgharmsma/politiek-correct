@@ -6,6 +6,7 @@ import { LIMIETEN } from "@/lib/inzending";
 import { Blok, Kaart, Tekst } from "../thema/wonen/onderdelen";
 import { IdeeFormulier } from "./IdeeFormulier";
 import { IdeeenLijst, type PubliekIdee, type InzendStatus } from "./IdeeenLijst";
+import { SubNav } from "../components/SubNav";
 
 export const metadata: Metadata = {
   title: "Ideeën insturen",
@@ -35,6 +36,7 @@ export default function IdeeenPagina() {
   const themas = getHomepageThemas().map((t) => ({ slug: t.slug, naam: t.naam }));
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
+      <SubNav groep="meedoen" actief="/ideeen" />
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Heb je een idee voor beter beleid?
@@ -70,6 +72,26 @@ export default function IdeeenPagina() {
           </Link>
           .
         </p>
+      </Blok>
+
+      <Blok titel="Wat de statussen betekenen">
+        <dl className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {[
+            ["Ontvangen", "Je idee is binnen en wacht op de wekelijkse verwerking."],
+            ["Wacht op doorrekening", "Je idee staat in het register. Het gaat mee zodra het onderwerp wordt doorgerekend."],
+            ["Meegenomen in de doorrekening", "Je idee is als maatregel beoordeeld en doorgerekend. De uitkomst staat bij het onderdeel."],
+            ["Niet opgenomen", "Er stond geen concrete maatregel in, het idee stond er al, of het past bij geen van de veertien thema's. De reden staat erbij."],
+          ].map(([t, u]) => (
+            <Kaart key={t}>
+              <dt className="font-semibold" style={{ color: "var(--foreground)" }}>
+                {t}
+              </dt>
+              <dd className="mt-1 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                {u}
+              </dd>
+            </Kaart>
+          ))}
+        </dl>
       </Blok>
 
       <Blok titel="Ideeën in het register">

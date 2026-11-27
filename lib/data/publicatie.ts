@@ -93,7 +93,7 @@ export interface SubthemaPublicatie {
   controle: { voorzichtig: number; verwacht: number } | null;
   kostenPerHuishouden: Band;
   subdoelen: SubdoelPublicatie[];
-  breedte: { positief: number; negatief: number; neutraal: number };
+  breedte: { positief: number; negatief: number; neutraal: number; perGroep?: { groep: string; netto: number }[] };
   groepen: { id: string; naam: string; aantalPersonen: number; kwetsbaar: boolean }[];
   wijzigingen: Wijziging[];
   aantalMaatregelen: number;

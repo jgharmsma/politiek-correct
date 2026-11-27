@@ -47,6 +47,7 @@ export function IdeeFormulier({ themas, limieten }: { themas: { slug: string; na
   const [melding, setMelding] = useState<string | null>(null);
   const [fouten, setFouten] = useState<Record<string, string>>({});
   const [code, setCode] = useState<string | null>(null);
+  const [gekopieerd, setGekopieerd] = useState(false);
 
   async function haalToken() {
     try {
@@ -94,15 +95,41 @@ export function IdeeFormulier({ themas, limieten }: { themas: { slug: string; na
         <p className="font-semibold" style={{ color: "var(--foreground)" }}>
           Bedankt, je idee is ontvangen.
         </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <span
+            className="rounded-lg px-4 py-2 font-mono text-2xl font-bold tracking-wider"
+            style={{ background: "var(--band-bg)", border: "1px solid var(--card-border)", color: "var(--foreground)" }}
+          >
+            {code}
+          </span>
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(code);
+                setGekopieerd(true);
+              } catch {
+                setGekopieerd(false);
+              }
+            }}
+            className="rounded-lg px-4 py-2 text-sm font-semibold"
+            style={{ border: "1px solid var(--card-border)", color: "var(--foreground)", background: "var(--card-bg)" }}
+          >
+            {gekopieerd ? "Gekopieerd" : "Kopieer code"}
+          </button>
+          <span aria-live="polite" className="sr-only">
+            {gekopieerd ? "Code gekopieerd" : ""}
+          </span>
+        </div>
         <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
-          Je code is <strong className="font-mono text-lg" style={{ color: "var(--foreground)" }}>{code}</strong>. Bewaar die: hiermee
-          zie je onderaan deze pagina wat er met je idee gebeurde. De status verschijnt na de eerstvolgende verwerking, meestal
-          binnen een à twee weken.
+          Bewaar deze code. Daarmee zie je onderaan deze pagina wat er met je idee gebeurde. De status verschijnt na de
+          eerstvolgende verwerking, meestal binnen een à twee weken.
         </p>
         <button
           type="button"
           onClick={() => {
             setCode(null);
+            setGekopieerd(false);
             haalToken();
           }}
           className="text-sm font-semibold text-link"

@@ -1,4 +1,5 @@
-import { PageFooterNav } from "./PageFooterNav";
+import Link from "next/link";
+import { MENU } from "./SubNav";
 
 export default function SiteFooter() {
   return (
@@ -8,17 +9,48 @@ export default function SiteFooter() {
           PolitiekCorrect.com is onafhankelijk en niet gelieerd aan politieke partijen of belangenorganisaties.
           Analyses zijn gebaseerd op openbare data.
         </p>
-        <PageFooterNav
-          links={[
-            { href: "/methodiek", label: "Methodiek" },
-            { href: "/argumenten", label: "Argumenten" },
-            { href: "/werkwijze", label: "Werkwijze" },
-            { href: "/over", label: "Over" },
-            { href: "/contact", label: "Contact" },
-          ]}
-        />
+        <nav aria-label="Voettekst" className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <div>
+            <p className="mb-2 text-sm font-semibold" style={{ color: "var(--foreground)" }}>
+              Thema&apos;s
+            </p>
+            <ul className="space-y-1 text-sm">
+              <li>
+                <Link href="/thema/wonen" className="text-link">
+                  Wonen
+                </Link>
+              </li>
+              <li>
+                <Link href="/thema/bestaanszekerheid" className="text-link">
+                  Bestaanszekerheid
+                </Link>
+              </li>
+              <li>
+                <Link href="/#thema-kaarten" className="text-link">
+                  Alle thema&apos;s
+                </Link>
+              </li>
+            </ul>
+          </div>
+          {Object.values(MENU).map((g) => (
+            <div key={g.label}>
+              <p className="mb-2 text-sm font-semibold" style={{ color: "var(--foreground)" }}>
+                {g.label}
+              </p>
+              <ul className="space-y-1 text-sm">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-link">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
         <p className="text-xs" style={{ color: "var(--subtle)" }}>
-          {new Date().getFullYear()} PolitiekCorrect.com. Eerste thema gepubliceerd: Wonen.
+          {new Date().getFullYear()} PolitiekCorrect.com. Gepubliceerd: Wonen en Bestaanszekerheid.
         </p>
       </div>
     </footer>

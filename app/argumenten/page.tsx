@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArgumentenBlok } from "../components/ArgumentenBlok";
+import { ArgumentenBlok, Legenda } from "../components/ArgumentenBlok";
+import { SubNav } from "../components/SubNav";
 import type { PubliekBestand } from "@/lib/argumenten/publiek";
 import bestand from "@/lib/data/argumenten/proef.json";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Publieke argumenten | PolitiekCorrect.com",
     description:
-      "Argumenten uit het publieke debat worden hypothesen. Ze veranderen een beleidsscore alleen na onafhankelijk onderzoek en een herberekening.",
+      "Argumenten uit het publieke debat worden hypothesen. Ze veranderen een uitkomst alleen na onafhankelijk onderzoek en een herberekening.",
     url: "/argumenten",
   },
 };
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export default function ArgumentenPagina() {
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
+      <SubNav groep="meedoen" actief="/argumenten" />
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Publieke argumenten
@@ -43,6 +45,24 @@ export default function ArgumentenPagina() {
         </p>
       </header>
 
+      <section className="rounded-xl p-5 space-y-2" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+        <h2 className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
+          Wat is dit en waarom zie ik het?
+        </h2>
+        <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
+          Mensen zeggen in het publieke debat soms iets wat onze analyse mist. Op deze pagina laten we zien hoe we zulke argumenten
+          oppakken: we halen de toetsbare bewering eruit, onderzoeken die, en passen de berekening alleen aan als het bewijs er is.
+          De proef hieronder over de vennootschapsbelasting is een test van die werkwijze. Het is geen gepubliceerde analyse.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Wat de statussen betekenen
+        </h2>
+        <Legenda />
+      </section>
+
       <section className="space-y-3">
         <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
           Wat wel en niet meetelt
@@ -51,8 +71,8 @@ export default function ArgumentenPagina() {
           {[
             "Deelnemers hoeven niet representatief te zijn. We meten geen populariteit.",
             "Politieke achtergrond en identiteit spelen geen rol. Emotie blijft buiten de toets, de inhoudelijke claim niet.",
-            "Een bijdrage zet nooit zelf punten op de score. Een nieuw effect of een gecorrigeerde aanname gaat door hetzelfde onderzoek en hetzelfde rekenmodel.",
-            "Een weerlegd argument is ook een uitkomst. Zonder bewijs blijft de score staan.",
+            "Een bijdrage verandert nooit zelf de verbeterruimte. Een nieuw effect of een gecorrigeerde aanname gaat door hetzelfde onderzoek en hetzelfde rekenmodel.",
+            "Een weerlegd argument is ook een uitkomst. Zonder bewijs blijft de berekening staan.",
             "Een reactie naar de auteur wordt door een mens geplaatst. Het systeem publiceert niet zelf op sociale media.",
           ].map((zin) => (
             <li key={zin} className="flex gap-3 leading-relaxed" style={{ color: "var(--muted)" }}>

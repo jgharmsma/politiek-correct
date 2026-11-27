@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { HomepageThema } from "@/lib/data";
 import { FadeInCard } from "./FadeInCard";
 
@@ -21,6 +22,8 @@ function SlotIcoon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+export type ThemaSamenvatting = { ruimte: string; marge: string; conclusie: string };
 
 const STATUS_LABEL: Record<HomepageThema["status"], string> = {
   "nog-niet-geanalyseerd": "Nog niet geanalyseerd",
@@ -44,46 +47,71 @@ function StatusBadge({ status }: { status: HomepageThema["status"] }) {
   );
 }
 
-function ThemaKaart({ thema, index }: { thema: HomepageThema; index: number }) {
+function ThemaKaart({ thema, index, samen }: { thema: HomepageThema; index: number; samen?: ThemaSamenvatting | null }) {
   return (
     <FadeInCard index={index}>
-      <div
-        className="flex h-full flex-col rounded-xl p-6"
-        style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
-      >
+      <div className="flex h-full flex-col rounded-xl p-6" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
         <div className="mb-3">
           <StatusBadge status={thema.status} />
         </div>
-        <h2 className="text-base sm:text-lg font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
+        <h3 className="text-lg sm:text-xl font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
           {thema.naam}
-        </h2>
+        </h3>
+        {samen ? (
+          <div className="mb-3 space-y-1">
+            <p className="tabular-nums">
+              <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
+                {samen.ruimte}
+              </span>{" "}
+              <span className="text-sm" style={{ color: "var(--muted)" }}>
+                punten gemiddelde verbeterruimte
+              </span>
+            </p>
+            <p className="text-xs" style={{ color: "var(--subtle)" }}>
+              Marge {samen.marge}. Hoe hoger, hoe meer het huidige beleid kan verbeteren.
+            </p>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--foreground)" }}>
+              {samen.conclusie}
+            </p>
+          </div>
+        ) : null}
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
           {thema.subthemas.join(" · ")}
         </p>
-        {thema.pagina ? (
-          <div className="mt-auto pt-4">
+        <div className="mt-auto pt-4">
+          {thema.pagina ? (
             <Link href={thema.pagina} className="text-sm font-semibold text-link">
-              {thema.status === "in-onderzoek" ? "Bekijk het eerste onderdeel →" : "Bekijk de analyse →"}
+              Bekijk de analyse<span className="sr-only"> van {thema.naam}</span> →
             </Link>
-          </div>
-        ) : thema.archiefSlug ? (
-          <div className="mt-auto pt-4">
-            <Link href={`/thema/${thema.archiefSlug}`} className="text-sm font-semibold text-link">
-              Bekijk proefversie v0.1 →
-            </Link>
-          </div>
-        ) : (
-          <div className="mt-auto pt-4 flex items-center gap-2 text-xs sm:text-sm" style={{ color: "var(--subtle)" }}>
-            <SlotIcoon className="shrink-0 opacity-80" />
-            <span>Nog geen analyse</span>
-          </div>
-        )}
+          ) : (
+            <span className="text-sm" style={{ color: "var(--subtle)" }}>
+              Analyse volgt
+            </span>
+          )}
+        </div>
       </div>
     </FadeInCard>
   );
 }
 
-export function HomePage({ themas }: { themas: HomepageThema[] }) {
+export function HomePage({
+  themas,
+  samenvatting,
+  methodiek,
+  uitleg,
+}: {
+  themas: HomepageThema[];
+  samenvatting: Record<string, ThemaSamenvatting | null>;
+  methodiek: string;
+  uitleg: ReactNode;
+}) {
+  const uitgelicht = themas.filter((t) => t.status !== "nog-niet-geanalyseerd");
+  const rest = themas.filter((t) => t.status === "nog-niet-geanalyseerd");
+  const tellers = [
+    { getal: String(themas.length), label: "thema's" },
+    { getal: String(themas.filter((t) => t.status === "gepubliceerd").length), label: "gepubliceerd" },
+    { getal: String(themas.filter((t) => t.status === "in-onderzoek").length), label: "in onderzoek" },
+  ].filter((x) => x.getal !== "0");
   return (
     <div className="min-h-full" style={{ background: "var(--background)" }}>
       {/* Hero */}
@@ -97,19 +125,19 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
           die alleen uitkomsten telt
         </h1>
         <p className="text-base sm:text-lg max-w-2xl mb-8" style={{ color: "var(--muted)" }}>
-          AI rekent het best verdedigbare beleid uit, voor iedere bevolkingslaag. Hoe
-          scoort Nederland ten opzichte van het AI-beleid?
+          Per thema: hoeveel beter het beleid kan, en wie erop vooruit of achteruit gaat. De AI rekent het uit, met bronnen en
+          marges erbij.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <a
             href="#thema-kaarten"
             className="inline-flex justify-center items-center rounded-lg px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
-            style={{ background: "linear-gradient(180deg, #f59e0b 0%, #d97706 100%)" }}
+            style={{ background: "linear-gradient(180deg, #b45309 0%, #92400e 100%)" }}
           >
             Bekijk de analyses
           </a>
           <Link
-            href="/methodiek"
+            href="/werkwijze"
             className="inline-flex justify-center items-center rounded-lg px-5 py-3 text-sm font-semibold border-2 transition hover:bg-[var(--hover-bg)]"
             style={{ borderColor: "var(--card-border)", color: "var(--foreground)" }}
           >
@@ -137,10 +165,11 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
                 </svg>
               </div>
               <h3 className="text-lg font-semibold mb-2" style={{ color: "var(--foreground)" }}>
-                De score
+                Verbeterruimte
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Per thema: hoe scoort Nederland ten opzichte van het AI-beleid?
+                Per onderdeel: hoeveel beter het beste beleid dat de AI vond uitpakt dan het huidige, in punten. Hoe hoger, hoe meer te
+                verbeteren.
               </p>
             </div>
             <div className="text-center md:text-left">
@@ -151,10 +180,10 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
                 </svg>
               </div>
               <h3 className="text-lg font-semibold mb-2" style={{ color: "var(--foreground)" }}>
-                Per bevolkingslaag
+                Effect per groep
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Wie gaat erop vooruit, wie levert in? Inzichtelijk per maatregel.
+                Wie gaat erop vooruit, wie levert in? Per maatregel en voor het hele voorstel.
               </p>
             </div>
             <div className="text-center md:text-left">
@@ -183,37 +212,69 @@ export function HomePage({ themas }: { themas: HomepageThema[] }) {
         style={{ background: "var(--stat-bg)", color: "#f8fafc" }}
       >
         <div className="pagina">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+            {tellers.map((x) => (
+              <div key={x.label}>
+                <p className="text-3xl sm:text-4xl font-bold tabular-nums">{x.getal}</p>
+                <p className="text-sm mt-1 opacity-90">{x.label}</p>
+              </div>
+            ))}
             <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">14</p>
-              <p className="text-sm mt-1 opacity-90">thema&apos;s</p>
-            </div>
-            <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">{themas.filter((t) => t.status === "in-onderzoek").length}</p>
-              <p className="text-sm mt-1 opacity-90">in onderzoek</p>
-            </div>
-            <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">{themas.filter((t) => t.status === "gepubliceerd").length}</p>
-              <p className="text-sm mt-1 opacity-90">gepubliceerd</p>
-            </div>
-            <div>
-              <p className="text-3xl sm:text-4xl font-bold tabular-nums">v1.11</p>
-              <p className="text-sm mt-1 opacity-90">methodiek</p>
+              <p className="text-3xl sm:text-4xl font-bold tabular-nums">v{methodiek}</p>
+              <p className="text-sm mt-1 opacity-90">
+                <Link href="/methodiek" className="underline underline-offset-2">
+                  methodiek
+                </Link>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Zo lees je een analyse */}
+      <section className="pagina pt-12" aria-labelledby="kop-zo-lees-je">
+        <h2 id="kop-zo-lees-je" className="text-2xl font-bold mb-2" style={{ color: "var(--foreground)" }}>
+          Zo lees je een analyse
+        </h2>
+        <p className="text-sm mb-6" style={{ color: "var(--muted)" }}>
+          Elke analyse gebruikt dezelfde drie schalen. De getallen hieronder zijn een voorbeeld.{" "}
+          <Link href="/begrippen" className="text-link">
+            Alle begrippen
+          </Link>
+        </p>
+        {uitleg}
+      </section>
+
       {/* Kaarten */}
       <main id="thema-kaarten" className="pagina pt-12 pb-8 scroll-mt-24">
-        <h2 className="text-xl font-semibold mb-6" style={{ color: "var(--foreground)" }}>
+        <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--foreground)" }}>
           Thema&apos;s
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {themas.map((thema, i) => (
-            <ThemaKaart key={thema.slug} thema={thema} index={i} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {uitgelicht.map((thema, i) => (
+            <ThemaKaart key={thema.slug} thema={thema} index={i} samen={samenvatting[thema.slug]} />
           ))}
         </div>
+        {rest.length ? (
+          <div className="mt-8">
+            <h3 className="mb-3 text-base font-semibold" style={{ color: "var(--foreground)" }}>
+              Nog niet geanalyseerd
+            </h3>
+            <ul className="flex flex-wrap gap-2">
+              {rest.map((t) => (
+                <li
+                  key={t.slug}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm"
+                  style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)", color: "var(--muted)" }}
+                  title={t.subthemas.join(", ")}
+                >
+                  <SlotIcoon className="shrink-0 opacity-70" />
+                  {t.naam}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </main>
 
       {/* Waarom blok */}

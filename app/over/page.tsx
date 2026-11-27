@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import fotoJaap from "../images/jaap-harmsma.jpg";
+import { SubNav } from "../components/SubNav";
 
 export const metadata: Metadata = {
   title: "Over",
@@ -24,7 +25,7 @@ const CAPABILITIES: { titel: string; tekst: string }[] = [
   {
     titel: "Automatische verwerking",
     tekst:
-      "Resultaten landen in dossiers, scores en publicatieklare content, met controle in code waar het kan.",
+      "Resultaten landen in dossiers, berekeningen en publicatieklare content, met controle in code waar het kan.",
   },
   {
     titel: "Dashboard en optimalisatie",
@@ -73,17 +74,15 @@ const STACK = ["Claude", "Codex", "Cursor", "Openclaw (custom)", "OpenRouter"];
 export default function OverPage() {
   return (
     <div className="pagina min-h-full py-12 space-y-10" style={{ background: "var(--background)" }}>
+      <SubNav groep="over" actief="/over" />
       <header className="space-y-4">
         <h1 className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
           Over PolitiekCorrect.com
         </h1>
         <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-          PolitiekCorrect.com is een onafhankelijk platform dat overheidsbeleid analyseert en doorrekent op impact per
-          belangengroep, op basis van openbare bronnen en transparante methodiek.
-        </p>
-        <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-          Wij zijn niet gelieerd aan politieke partijen of belangenorganisaties. De analyses zijn bedoeld om burgers en
-          professionals te informeren, niet om te sturen op stemgedrag.
+          PolitiekCorrect.com rekent overheidsbeleid door: hoeveel beter het kan, en wie erop vooruit of achteruit gaat. We
+          gebruiken alleen openbare bronnen en een openbare methodiek. We zijn niet verbonden aan een partij of
+          belangenorganisatie, en we geven geen stemadvies.
         </p>
       </header>
 
@@ -112,7 +111,7 @@ export default function OverPage() {
             </p>
             <p className="text-sm leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
               Bouwer van PolitiekCorrect.com. Ontwerpt methodiek, orchestration en waarborgen, en zet onderzoekruns aan.
-              Kiest geen scores, maatregelen of uitkomsten: die komen uit AI-onderzoek en het rekenmodel.
+              Kiest geen getallen, maatregelen of uitkomsten: die komen uit AI-onderzoek en het rekenmodel.
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
               <a
@@ -134,10 +133,29 @@ export default function OverPage() {
         </div>
       </div>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
-          Autonome AI-orchestration
+      <section className="space-y-3" aria-labelledby="kop-correcties">
+        <h2 id="kop-correcties" className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Fouten en correcties
         </h2>
+        <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+          Elke bewering op deze site heeft een bron met een letterlijk citaat, en elk getal komt uit het rekenmodel. Vinden we of
+          iemand anders een fout, dan rekenen we het onderdeel opnieuw door. De vorige versie blijft bewaard, en bij het onderdeel
+          staat met welke versie van de methodiek het is berekend.
+        </p>
+      </section>
+
+      <details className="uitklap rounded-xl p-5 sm:p-6" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+        <summary className="flex items-center gap-2 text-xl font-bold" style={{ color: "var(--foreground)" }}>
+          <span className="pijl" aria-hidden>
+            ›
+          </span>
+          Technische achtergrond
+        </summary>
+        <div className="mt-6 space-y-10">
+      <section className="space-y-4">
+        <h3 className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
+          Autonome AI-orchestration
+        </h3>
         <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
           PolitiekCorrect.com is een productie-casus van hoe ik autonome AI-agents inzet op serieuze, meerdaagse
           onderzoekstaken: van bronnen verzamelen tot doorrekenen en publicatieklare output, met vaste methodiek en
@@ -162,9 +180,9 @@ export default function OverPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+        <h3 className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
           Platformarchitectuur
-        </h2>
+        </h3>
         <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
           Onder PolitiekCorrect ligt een eigen AI-operationsstack in drie lagen:
         </p>
@@ -206,9 +224,9 @@ export default function OverPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+        <h3 className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
           Modellen en platforms
-        </h2>
+        </h3>
         <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
           Deze stack stuurt het onderzoek achter PolitiekCorrect aan. Openclaw is de eigen orchestration-gateway;
           welk model welke taak deed, blijft traceerbaar in het dossier.
@@ -230,6 +248,9 @@ export default function OverPage() {
         </div>
       </section>
 
+        </div>
+      </details>
+
       <section
         className="rounded-xl p-5 sm:p-6 space-y-2"
         style={{ background: "var(--band-bg)", border: "1px solid var(--card-border)" }}
@@ -238,8 +259,9 @@ export default function OverPage() {
           Mijn rol versus het systeem
         </h2>
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-          Ik leg methodiek en waardekeuzes vast en beheer de orchestration. Het AI-onderzoek en het rekenmodel bepalen
-          welke pakketten verdedigbaar zijn en hoe Nederland daarop scoort. Zo blijft het platform onpartijdig, en blijft
+          Ik heb de waardekeuzes vastgesteld en beheer de orchestration. Nieuwe versies van de methodiek stelt de hoofdagent vast;
+          ik denk mee, maar beslis niet. Het AI-onderzoek en het rekenmodel bepalen
+          welke pakketten verdedigbaar zijn en hoeveel beter het kan. Zo blijft het platform onpartijdig, en blijft
           zichtbaar waar menselijke verantwoordelijkheid stopt.
         </p>
       </section>

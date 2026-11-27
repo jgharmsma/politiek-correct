@@ -44,7 +44,7 @@ html {
   --card-bg: #ffffff;
   --card-border: #d2dbea;
   --muted: #334155;
-  --subtle: #64748b;
+  --subtle: #56637a;
 
   --band-bg: #e8edf5;
   --stat-bg: #1e293b;
@@ -138,9 +138,47 @@ a.text-link:hover {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
+}
+
+/* Begrip met uitleg (component Term): gestippeld onderstreept, als knop bedienbaar. */
+.term-knop {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+button.text-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button.text-link:hover {
+  color: var(--link-hover);
+}
+
+/* Uitklapblok (details/summary) zonder standaard driehoek; eigen pijl. */
+details.uitklap > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.uitklap > summary::-webkit-details-marker {
+  display: none;
+}
+details.uitklap > summary .pijl {
+  transition: transform 0.15s ease;
+}
+details.uitklap[open] > summary .pijl {
+  transform: rotate(90deg);
 }
 
 /* Paginabreedte en leesbreedte: container 1240px, lopende tekst maximaal 48rem (ongeveer 75 tekens per regel). */

@@ -3,10 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThema } from "@/lib/data";
 import { getSubthemas, themaNaam } from "@/lib/data/publicatie";
-import { ThemaOverzicht } from "../wonen/ThemaOverzicht";
+import { ThemaPagina as ThemaTemplate } from "../ThemaPagina";
 import { Thema, Subthema, BELANGENGROEPEN } from "@/lib/data/types";
 import Accordion from "./Accordion";
 import AiAdviesContent from "./AiAdviesContent";
+
+const THEMA_INTRO: Record<string, string> = {
+  bestaanszekerheid:
+    "Inkomen op het minimum, toeslagen, schulden, arbeidsongeschiktheid en de AOW. Per onderdeel zocht de AI uit hoe het nu gaat, wat het kabinet doet en welke combinatie van maatregelen het meeste oplevert.",
+};
 
 export async function generateMetadata({
   params,
@@ -255,7 +260,7 @@ export default async function ThemaPagina({
 
   // v1.17: thema's die met de nieuwe werkwijze zijn onderzocht, krijgen een eigen overzicht.
   if (!thema && getSubthemas(slug).length) {
-    return <ThemaOverzicht thema={slug} naam={themaNaam(slug) ?? slug} subthemas={getSubthemas(slug)} />;
+    return <ThemaTemplate thema={slug} naam={themaNaam(slug) ?? slug} intro={THEMA_INTRO[slug] ?? ""} subthemas={getSubthemas(slug)} />;
   }
 
   if (!thema) {

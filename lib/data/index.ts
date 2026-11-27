@@ -22,7 +22,7 @@ const THEMAS: HomepageThema[] = [
   { slug: "wonen", naam: "Wonen", status: "gepubliceerd", pagina: "/thema/wonen", subthemas: ["Betaalbaarheid huur", "Woningbouw en aanbod", "Koopmarkt en starters", "Verduurzaming", "Dakloosheid en sociale huur"] },
   { slug: "bestaanszekerheid", naam: "Bestaanszekerheid en sociale zekerheid", status: "gepubliceerd", pagina: "/thema/bestaanszekerheid", subthemas: ["Minimuminkomen en armoede", "Toeslagen", "Schulden", "Arbeidsongeschiktheid", "AOW en ouderen"] },
   { slug: "economie", naam: "Economie, werk en belastingen", status: "nog-niet-geanalyseerd", subthemas: ["Belastingen en lastendruk", "Arbeidsmarkt en flexwerk", "Ondernemerschap en regeldruk", "Pensioenen", "Concurrentiepositie"] },
-  { slug: "zorg", naam: "Zorg", status: "nog-niet-geanalyseerd", subthemas: ["Toegankelijkheid en wachttijden", "Kosten en eigen risico", "Ggz", "Ouderenzorg", "Preventie"] },
+  { slug: "zorg", naam: "Zorg", status: "in-onderzoek", subthemas: ["Toegankelijkheid en wachttijden", "Kosten en eigen risico", "Ggz", "Ouderenzorg", "Preventie"] },
   { slug: "onderwijs", naam: "Onderwijs, cultuur en media", status: "nog-niet-geanalyseerd", subthemas: ["Kansengelijkheid", "Lerarentekort", "Basisvaardigheden", "Onderwijsvrijheid", "Mbo en hoger onderwijs", "Cultuur en publieke omroep"] },
   { slug: "jeugd-gezin", naam: "Jeugd en gezin", status: "nog-niet-geanalyseerd", subthemas: ["Jeugdzorg", "Kinderopvang", "Kindregelingen", "Armoede onder kinderen"] },
   { slug: "klimaat-energie", naam: "Klimaat en energie", status: "nog-niet-geanalyseerd", subthemas: ["Energietransitie", "Netcongestie", "CO2-reductie", "Klimaatadaptatie", "Energierekening"] },

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
 import fotoJaap from "../images/jaap-harmsma.jpg";
+import { STAPPEN } from "@/lib/stappen";
+import { SubNav } from "../components/SubNav";
 
 export const metadata: Metadata = {
   title: "Hoe de AI werkt",
@@ -20,7 +22,7 @@ const ROLLEN: Rol[] = [
     wie: "Mens",
     model: "Geen",
     doet:
-      "Heeft de methodiek en de waardekeuzes één keer vastgesteld en zet het onderzoek aan. Kiest geen scores, maatregelen of uitkomsten.",
+      "Heeft de methodiek en de waardekeuzes één keer vastgesteld en zet het onderzoek aan. Kiest geen getallen, maatregelen of uitkomsten.",
     persoon: { naam: "Jaap Harmsma", foto: fotoJaap, linkedin: "https://www.linkedin.com/in/jaapharmsma/" },
   },
   {
@@ -63,45 +65,7 @@ const ROLLEN: Rol[] = [
     wie: "Code",
     model: "Geen AI",
     doet:
-      "Berekent alle scores, onzekerheidsmarges en het beste pakket maatregelen. Geen agent of mens vult een score in. Elke uitkomst is met dezelfde gegevens opnieuw te berekenen.",
-  },
-];
-
-const STAPPEN: { titel: string; tekst: string }[] = [
-  {
-    titel: "Kader",
-    tekst:
-      "Per thema legt de onderzoeker vast wat er gemeten wordt: subthema's, meetbare doelen, hoe Nederland er nu voor staat en waar het beste en zwakste deel van Europa zit.",
-  },
-  {
-    titel: "Inventaris",
-    tekst:
-      "Per subthema: wat doet het kabinet nu, en welke andere maatregelen liggen er, van alle partijen in de Tweede Kamer, planbureaus, adviesraden en het buitenland. Ook het sterkste argument van elke politieke stroming wordt opgeschreven. Toetsbare argumenten uit het publieke debat komen hierbij, zonder de afzender. Die veranderen de score pas als het rekenmodel een effect opnieuw vaststelt.",
-  },
-  {
-    titel: "Neutraal herschrijven",
-    tekst:
-      "De hoofdagent schrijft elke maatregel opnieuw op in een vast format: wat, voor wie, hoeveel, wat kost het. Zonder partijnaam en zonder politieke woordkeus.",
-  },
-  {
-    titel: "Blind beoordelen",
-    tekst:
-      "Drie aparte beoordelingsrondes schatten de effecten in, zonder te weten van wie een maatregel komt of of het huidig beleid is. Een vierde ronde test dezelfde maatregelen in omgekeerde politieke bewoordingen.",
-  },
-  {
-    titel: "Toetsen",
-    tekst:
-      "Eerst controleert het bronscript alle citaten, daarna beoordeelt de toetser het geheel. Na twee afgekeurde rondes wordt een onderwerp niet gepubliceerd, met de reden erbij.",
-  },
-  {
-    titel: "Rekenen",
-    tekst:
-      "Het rekenmodel vergelijkt huidig beleid met alle combinaties van maatregelen, inclusief kosten. Het voorstel wijkt alleen af van het huidige beleid als het met ruime marge beter uitkomt. Daarna wordt gecontroleerd of de uitkomst blijft staan bij andere redelijke keuzes.",
-  },
-  {
-    titel: "Uitleggen",
-    tekst:
-      "De hoofdagent schrijft de uitkomst in gewone taal op: wat verandert er, wie gaat erop vooruit en wie levert in. De toetser controleert of die tekst klopt met de berekening.",
+      "Berekent alle getallen, marges en het beste pakket maatregelen. Geen agent of mens vult een getal in. Elke uitkomst is met dezelfde gegevens opnieuw te berekenen.",
   },
 ];
 
@@ -109,9 +73,9 @@ const BEPERKINGEN: string[] = [
   "Een AI-model kan een voorkeur hebben die het uit zijn trainingsdata heeft overgenomen. Blind beoordelen, meerdere rondes, de omgekeerde-bewoordingstoets en controles in code verkleinen dat risico, maar nemen het niet volledig weg.",
   "Hoofdagent (Anthropic), onderzoeker (xAI) en toetser (OpenAI) komen van drie verschillende makers, zodat ze minder snel dezelfde fouten maken. De eerste toetsrondes zijn nog door Claude gedaan; welk model elke toets deed, staat in het dossier. De controles in code wegen het zwaarst.",
   "Valt het onderzoeksmodel tijdelijk uit, dan neemt een ander model het werk over. Welk model elk stuk onderzoek heeft gedaan, staat in het dossier.",
-  "Effecten van beleid in de toekomst zijn schattingen. Elke score heeft daarom een marge. Is het verschil kleiner dan de marge, dan staat er dat het verschil niet aantoonbaar is.",
+  "Effecten van beleid in de toekomst zijn schattingen. Elk getal heeft daarom een marge. Is het verschil kleiner dan de marge, dan staat er dat het verschil niet aantoonbaar is.",
   "Sommige keuzes zijn niet neutraal te maken, bijvoorbeeld dat elke persoon even zwaar telt. Die keuzes staan allemaal benoemd in de methodiek.",
-  "Wonen is het eerste thema dat volgens deze werkwijze is gepubliceerd. Een groot deel van de effecten is een onderbouwde schatting, geen meting; bij elk onderdeel staat wat geschat is en hoe breed de marge is.",
+  "Een groot deel van de effecten is een onderbouwde schatting, geen meting. Bij elk onderdeel staat wat geschat is en hoe breed de marge is.",
 ];
 
 function Kaart({ rol }: { rol: Rol }) {
@@ -168,6 +132,7 @@ function Kaart({ rol }: { rol: Rol }) {
 export default function WerkwijzePagina() {
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
+      <SubNav groep="werkt" actief="/werkwijze" />
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Hoe de AI werkt
@@ -192,7 +157,7 @@ export default function WerkwijzePagina() {
 
       <section className="space-y-4">
         <h2 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
-          Van vraag tot uitkomst
+          Van vraag tot uitkomst, in {STAPPEN.length} stappen
         </h2>
         <ol className="space-y-4" style={{ maxWidth: "none" }}>
           {STAPPEN.map((s, i) => (
@@ -227,7 +192,7 @@ export default function WerkwijzePagina() {
           oktober 2026 heeft de eigenaar versie 1.1 vastgesteld, inclusief de waardekeuzes die niet neutraal te maken
           zijn. Na de eerste toetsrondes en een eerste proefberekening is hij verder aangescherpt, en daarna in versie 1.6
           werkbaarder gemaakt: schattingen mogen, als ze eerlijk benoemd zijn. Elke wijziging krijgt een nieuw
-          versienummer en wordt door de eigenaar vastgesteld.
+          versienummer. Sinds versie 1.11.1 stelt de hoofdagent nieuwe versies vast; de eigenaar denkt mee maar beslist niet.
         </p>
       </section>
 

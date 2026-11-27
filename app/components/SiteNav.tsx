@@ -6,6 +6,7 @@ import ThemaKnop from "./ThemaKnop";
 export default function SiteNav() {
   return (
     <nav
+      aria-label="Hoofdmenu"
       className="border-b"
       style={{ borderColor: "var(--card-border)", background: "var(--card-bg)" }}
     >
@@ -27,41 +28,21 @@ export default function SiteNav() {
         </div>
 
         <div className="flex items-center gap-3 sm:gap-5">
-          <Link
-            href="/"
-            className="hidden whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)] sm:inline"
-            style={{ color: "var(--muted)" }}
-          >
-            Home
-          </Link>
-          <Link
-            href="/werkwijze"
-            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
-            style={{ color: "var(--muted)" }}
-          >
-            Werkwijze
-          </Link>
-          <Link
-            href="/argumenten"
-            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
-            style={{ color: "var(--muted)" }}
-          >
-            Argumenten
-          </Link>
-          <Link
-            href="/methodiek"
-            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
-            style={{ color: "var(--muted)" }}
-          >
-            Methodiek
-          </Link>
-          <Link
-            href="/ideeen"
-            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
-            style={{ color: "var(--muted)" }}
-          >
-            Ideeën
-          </Link>
+          {[
+            { href: "/#thema-kaarten", label: "Thema's" },
+            { href: "/werkwijze", label: "Hoe het werkt" },
+            { href: "/ideeen", label: "Meedoen" },
+            { href: "/over", label: "Over" },
+          ].map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
+              style={{ color: "var(--muted)" }}
+            >
+              {l.label}
+            </Link>
+          ))}
           <div className="hidden sm:block">
             <ThemaKnop />
           </div>

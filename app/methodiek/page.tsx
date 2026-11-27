@@ -1,18 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { STAPPEN } from "@/lib/stappen";
+import { METHODIEK_VERSIE } from "@/lib/site";
+import { SubNav } from "../components/SubNav";
+import { GRENZEN_TEKST } from "../components/scoretaal";
 
 export const metadata: Metadata = {
   title: "Methodiek",
   description:
-    "Hoe PolitiekCorrect het huidige beleid scoort ten opzichte van het AI-beleid: doelen, meetlat, beoordeling van maatregelen, harde regels, waarborgen en waardekeuzes.",
+    "Hoe PolitiekCorrect de verbeterruimte van het huidige beleid berekent: doelen, meetlat, beoordeling van maatregelen, harde regels, waarborgen en waardekeuzes.",
   alternates: { canonical: "/methodiek" },
 };
 
 // Houd deze pagina gelijk met docs/methodiek.md. Gewone taal; het jargon staat alleen in het volledige document.
-const VERSIE = "1.15";
-const VASTGESTELD = "15 november 2026";
+const VASTGESTELD = "27 november 2026";
+
+// Laatste versies; de volledige geschiedenis staat in docs/methodiek.md.
+const CHANGELOG: [string, string, string][] = [
+  ["1.17.1", "27 november 2026", "Bezoekers kunnen ideeën insturen; die gaan in het ideeënregister, met dezelfde regels als andere ideeën."],
+  ["1.17", "26 november 2026", "Ideeënregister met een wekelijkse zoektocht naar ideeën, systeemalternatieven en ideeën die de AI zelf bedenkt."],
+  ["1.16", "26 november 2026", "Eerst verkennen, eerst één proefonderdeel per thema, vaste varianten en een marge per maatregel."],
+  ["1.15", "15 november 2026", "Publieke argumententoets: toetsbare argumenten uit het debat worden onderzocht."],
+  ["1.14", "10 november 2026", "Regels over hoger recht en over kosten die van een andere maatregel afhangen."],
+  ["1.13", "9 november 2026", "Het hoofdgetal is de verbeterruimte in punten, met vaste woorden op de voorzichtige schatting."],
+];
+
+const IN_1_MINUUT: string[] = [
+  "Per onderwerp kiezen we meetbare doelen en meten we hoe Nederland ervoor staat, op een schaal van 0 tot 100.",
+  "We verzamelen alle serieuze maatregelen: van het kabinet, alle partijen, planbureaus, het buitenland en ingestuurde ideeën.",
+  "AI beoordeelt elke maatregel blind, zonder te weten van wie hij komt. Een rekenmodel, geen mens, kiest het beste pakket.",
+  "De verbeterruimte zegt hoeveel beter dat pakket uitpakt dan het huidige beleid, met een marge en een voorzichtige schatting.",
+  "Harde regels beschermen kwetsbare groepen, wet en verdragen, en de begroting. Bronnen worden in code nagelopen en een onafhankelijke toetser keurt alles goed of af.",
+];
 
 const NAV: { href: string; label: string }[] = [
+  { href: "#minuut", label: "In 1 minuut" },
   { href: "#stappen", label: "Stappen" },
   { href: "#argumenten", label: "Argumenten" },
   { href: "#beleidsscore", label: "Het getal" },
@@ -21,34 +43,6 @@ const NAV: { href: string; label: string }[] = [
   { href: "#doelen", label: "Doelen" },
   { href: "#waarborgen", label: "Waarborgen" },
   { href: "#verdieping", label: "Verdieping" },
-];
-
-const STAPPEN: { titel: string; tekst: string }[] = [
-  {
-    titel: "Meten hoe Nederland ervoor staat",
-    tekst:
-      "Per onderwerp kiezen we een paar meetbare doelen, bijvoorbeeld hoeveel huishoudens met een laag inkomen te veel aan huur kwijt zijn. We schatten waar we in 2030 en 2035 uitkomen als het huidige beleid doorloopt. Europa gebruiken we als meetlat om doelen vergelijkbaar te maken, niet als hoofdoordeel.",
-  },
-  {
-    titel: "Alle opties verzamelen",
-    tekst:
-      "We verzamelen wat het kabinet nu doet, en alle serieuze alternatieven: uit de programma's van alle partijen in de Tweede Kamer, van planbureaus en adviesraden, en wat in andere landen werkt of juist niet. Daarnaast halen we toetsbare argumenten uit het publieke debat. Dat is geen peiling. Een argument telt door wat het zegt, niet door wie het zegt of hoe vaak het terugkomt.",
-  },
-  {
-    titel: "Blind beoordelen",
-    tekst:
-      "Elke maatregel wordt opnieuw opgeschreven zonder partijnaam en zonder politieke woordkeus. Daarna schatten drie aparte beoordelingsrondes de effecten in, zonder te weten van wie een maatregel komt of of het huidig beleid is.",
-  },
-  {
-    titel: "Rekenen",
-    tekst:
-      "Een rekenmodel, geen mens en geen AI, vergelijkt het huidige beleid met alle combinaties van maatregelen, inclusief wat ze kosten en wie dat betaalt. Het best verdedigbare pakket is het AI-beleid.",
-  },
-  {
-    titel: "Ruimte voor beter beleid",
-    tekst:
-      "Het getal laat zien hoeveel beter het AI-beleid uitpakt dan het huidige beleid. Daarbij staat altijd wie erop vooruitgaat, wie inlevert en wat het kost, per bevolkingslaag.",
-  },
 ];
 
 const DOELEN: { code: string; titel: string; zin: string }[] = [
@@ -137,7 +131,7 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
   {
     titel: "Wat mensen zelf ervaren",
     tekst:
-      "Per thema zoeken we welke problemen mensen en organisaties van alle kanten zelf noemen, en of ons onderzoek die ziet. Publieke discussies leveren daarnaast onderzoeksvragen, ook als de deelnemers niet representatief zijn. We halen de emotie en de politieke formulering eraf en toetsen de hypothese. Zo'n bijdrage volgt de publieke opinie niet en zet zelf geen punten op de score. Een probleem dat breed gevoeld wordt en nergens in de berekening zit, moet eerst een plek krijgen.",
+      "Per thema zoeken we welke problemen mensen en organisaties van alle kanten zelf noemen, en of ons onderzoek die ziet. Publieke discussies leveren daarnaast onderzoeksvragen, ook als de deelnemers niet representatief zijn. We halen de emotie en de politieke formulering eraf en toetsen de hypothese. Zo'n bijdrage volgt de publieke opinie niet en verandert zelf de berekening niet. Een probleem dat breed gevoeld wordt en nergens in de berekening zit, moet eerst een plek krijgen.",
   },
   {
     titel: "Hangt het af van een keuze?",
@@ -148,7 +142,7 @@ const WAARBORGEN: { titel: string; tekst: string }[] = [
 
 const WAARDEKEUZES: string[] = [
   "De doelen volgen de Brede Welvaart-monitor van het CBS, aangevuld met vrijheid en rechtsstaat.",
-  "Het hoofdoordeel is hoe Nederland scoort ten opzichte van het AI-beleid, niet hoe Nederland in Europa scoort. Europa dient wel als meetlat, omdat je verschillende doelen anders niet tegen elkaar kunt afwegen.",
+  "Het hoofdoordeel is de verbeterruimte: hoeveel beter het AI-beleid uitpakt dan het huidige beleid, niet waar Nederland in Europa staat. Europa dient wel als meetlat, omdat je verschillende doelen anders niet tegen elkaar kunt afwegen.",
   "De meetlat loopt van het zwakste tiende tot het beste tiende van de EU-landen. Het doel dat de politiek zelf stelt, tonen we ernaast.",
   "Alle doelen binnen een onderwerp wegen even zwaar, en elke persoon telt even zwaar.",
   "Bescherming van kwetsbare groepen loopt via een harde regel, niet via een extra gewicht. Is niet bekend of een groep kwetsbaar is, dan gaan we ervan uit van wel.",
@@ -157,7 +151,7 @@ const WAARDEKEUZES: string[] = [
   "Geld heeft een prijs: 500 euro extra kosten per huishouden per jaar, samen ongeveer 4 miljard euro, weegt even zwaar als een flinke achteruitgang op één doel.",
   "Belastingen, premies en toeslagen tellen niet als kosten of opbrengst: het is geld dat van de ene groep naar de andere gaat. Wat telt, is wie erop vooruitgaat, wie inlevert en wat het betekent voor later. Zo weegt een belastingverhoging even zwaar als een even grote verlaging.",
   "Een voorstel zonder eigen dekking rekenen we door met zowel hogere lasten als bezuinigen elders.",
-  "Een realistische schatting met een ruime marge is beter dan geen oordeel. Daarom krijgt elk goedgekeurd onderzoek een score, ook als een deel van de effecten of kosten geschat is. Bij elke score leggen we uit wat geschat is, en de marge laat zien hoe zeker we zijn.",
+  "Een realistische schatting met een ruime marge is beter dan geen oordeel. Daarom krijgt elk goedgekeurd onderzoek een verbeterruimte, ook als een deel van de effecten of kosten geschat is. Bij elk getal leggen we uit wat geschat is, en de marge laat zien hoe zeker we zijn.",
   "Klimaat, vrijheid en regeldruk, houdbaarheid en kwetsbaarheid worden bij elke maatregel apart gecontroleerd.",
   "Wie op een regeling heeft gebouwd, krijgt tijd: het voorstel bouwt zo'n regeling af in plaats van haar direct af te schaffen.",
 ];
@@ -174,7 +168,7 @@ const NIET: { titel: string; tekst: string }[] = [
   },
   {
     titel: "Geen zekerheid",
-    tekst: "Effecten zijn schattingen; elke score heeft een marge. Is het verschil kleiner dan die marge, dan zeggen we dat.",
+    tekst: "Effecten zijn schattingen; elk getal heeft een marge. Is het verschil kleiner dan die marge, dan zeggen we dat.",
   },
   {
     titel: "Niet alles meetbaar",
@@ -224,6 +218,7 @@ function Lijst({ items }: { items: string[] }) {
 export default function MethodiekPagina() {
   return (
     <div className="pagina min-h-full py-12 space-y-12" style={{ background: "var(--background)" }}>
+      <SubNav groep="werkt" actief="/methodiek" />
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-bold" style={{ color: "var(--foreground)" }}>
           Hoe we beleid beoordelen
@@ -234,7 +229,8 @@ export default function MethodiekPagina() {
           en welke keuzes vastliggen.
         </p>
         <p className="text-sm" style={{ color: "var(--subtle)", maxWidth: "none" }}>
-          Methodiek versie {VERSIE}, vastgesteld op {VASTGESTELD}. Versie 1.14 voegde regels toe over hoger recht en kosten die van een andere maatregel afhangen. Versie 1.15 voegt de publieke argumententoets toe. Doelen, gewichten en scorelogica blijven gelijk. Wie wat doet staat op{" "}
+          Methodiek versie {METHODIEK_VERSIE}, vastgesteld op {VASTGESTELD}. Elke analyse vermeldt met welke versie ze is
+          berekend. Wie wat doet staat op{" "}
           <Link href="/werkwijze" className="text-link">
             Hoe de AI werkt
           </Link>
@@ -258,31 +254,42 @@ export default function MethodiekPagina() {
         </nav>
       </header>
 
-      <Sectie titel="In vijf stappen" id="stappen">
-        <ol className="space-y-4" style={{ maxWidth: "none" }}>
-          {STAPPEN.map((s, i) => (
-            <li key={s.titel} className="flex gap-4">
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-                style={{
-                  background: "var(--card-bg)",
-                  border: "1px solid var(--card-border)",
-                  color: "var(--foreground)",
-                }}
-              >
-                {i + 1}
+      <Sectie titel="Methodiek in 1 minuut" id="minuut">
+        <ul className="space-y-3">
+          {IN_1_MINUUT.map((t) => (
+            <li key={t} className="flex gap-3 leading-relaxed" style={{ color: "var(--muted)" }}>
+              <span aria-hidden className="shrink-0 font-bold" style={{ color: "var(--subtle)" }}>
+                ·
               </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
-                  {s.titel}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-                  {s.tekst}
-                </p>
-              </div>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </Sectie>
+
+      <Sectie titel={`In ${STAPPEN.length} stappen`} id="stappen">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {STAPPEN.map((s, i) => (
+            <li key={s.titel} className="rounded-xl p-4" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+              <p className="text-xs font-semibold" style={{ color: "var(--subtle)" }}>
+                Stap {i + 1}
+              </p>
+              <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
+                {s.titel}
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+                {s.kort}
+              </p>
             </li>
           ))}
         </ol>
+        <p className="text-sm" style={{ color: "var(--muted)" }}>
+          Wat er in elke stap gebeurt en welke AI het doet:{" "}
+          <Link href="/werkwijze" className="text-link">
+            Werkwijze
+          </Link>
+          . De woorden bij de verbeterruimte volgen vaste grenzen: {GRENZEN_TEKST}.
+        </p>
       </Sectie>
 
       <Sectie titel="Publieke argumenten" id="argumenten">
@@ -295,7 +302,7 @@ export default function MethodiekPagina() {
             ["Geen peiling", "Deelnemers hoeven niet representatief te zijn. Hoe vaak een argument terugkomt, telt niet."],
             ["Geen personen", "Politieke achtergrond en identiteit spelen geen rol. We onderzoeken het argument, niet de auteur."],
             ["Eerst neutraliseren", "De AI haalt emotie en politieke formulering eraf en houdt de inhoudelijke claim over."],
-            ["Geen directe score", "Een bijdrage zet zelf geen punten. Alleen een vastgesteld effect of een gecorrigeerde aanname kan de berekening veranderen."],
+            ["Geen directe invloed", "Een bijdrage zet zelf geen punten. Alleen een vastgesteld effect of een gecorrigeerde aanname kan de berekening veranderen."],
             ["Ook als het niet klopt", "Een serieus onderzocht argument levert kennis op, ook wanneer het wordt weerlegd."],
             ["Zelfde regels", "De acht doelen, de gewichten en de harde regels blijven. Nieuwe inzichten gaan door het bestaande onderzoek."],
           ].map(([titel, tekst]) => (
@@ -328,7 +335,7 @@ export default function MethodiekPagina() {
                 "Uit een lang bericht halen we de toetsbare zin. Beledigingen en politieke labels blijven buiten de hypothese. Een praktijkverhaal kan wel een reëel probleem beschrijven.",
                 "Gelijke argumenten worden samengevoegd. Een verschil in reikwijdte, bijvoorbeeld alleen kleine ondernemers of alle bedrijven, blijft apart. Eén uniek argument is genoeg om te onderzoeken.",
                 "Een hypothese wordt nieuw onderzoek, een herbeoordeling, al onderzocht, te mager, buiten het domein, of niet empirisch toetsbaar. Die klasse is na te lezen.",
-                "Klopt een inzicht, dan herberekent het rekenmodel het dossier. De vorige versie blijft staan. Een onbewezen hypothese of een morele voorkeur verandert de score niet.",
+                "Klopt een inzicht, dan herberekent het rekenmodel het dossier. De vorige versie blijft staan. Een onbewezen hypothese of een morele voorkeur verandert de berekening niet.",
                 "Een bericht aan de auteur is een onderzoeksupdate, wordt door een mens gecontroleerd en handmatig geplaatst. We noemen de auteur niet in het openbaar zonder grondslag.",
               ]}
             />
@@ -382,7 +389,7 @@ export default function MethodiekPagina() {
             </p>
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
               De woorden volgen vaste grenzen, op de voorzichtige schatting. Die grenzen liggen vast en schuiven niet mee met de
-              uitkomsten. Hoe Nederland in Europa scoort, verandert het getal niet. Daarom staat bij elk onderwerp eerst hoe het
+              uitkomsten. Waar Nederland in Europa staat, verandert het getal niet. Daarom staat bij elk onderwerp eerst hoe het
               ervoor staat.
             </p>
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
@@ -433,7 +440,7 @@ export default function MethodiekPagina() {
               </p>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 Doelen, gewichten, harde regels en meetlat. Eenmaal vastgesteld kiest de eigenaar geen uitkomsten,
-                scores of maatregelen meer.
+                getallen of maatregelen meer.
               </p>
             </Kaart>
             <Kaart>
@@ -444,11 +451,11 @@ export default function MethodiekPagina() {
                 Uitgevoerd door AI en rekenmodel
               </p>
               <p className="font-semibold mb-2" style={{ color: "var(--foreground)" }}>
-                Onderzoek en score
+                Onderzoek en uitkomst
               </p>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 AI verzamelt en beoordeelt blind. Het rekenmodel, geen mens, bepaalt welk pakket het AI-beleid is en hoe
-                Nederland scoort.
+                groot de verbeterruimte is.
               </p>
             </Kaart>
             <Kaart className="sm:col-span-2">
@@ -481,7 +488,7 @@ export default function MethodiekPagina() {
 
       <Sectie titel="Harde regels" id="harde-regels">
         <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
-          Een voorstel dat een van deze regels schendt, kan nooit het AI-beleid worden, hoe goed het verder ook scoort:
+          Een voorstel dat een van deze regels schendt, kan nooit het AI-beleid worden, hoe goed het verder ook uitpakt:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {HARDE_REGELS.map((regel) => (
@@ -545,8 +552,8 @@ export default function MethodiekPagina() {
 
       <Sectie titel="Verdieping" id="verdieping">
         <p className="leading-relaxed" style={{ color: "var(--muted)" }}>
-          De details hieronder zijn voor wie dieper wil lezen. Ze veranderen niets aan het hoofdordeel: de score van
-          Nederland ten opzichte van het AI-beleid.
+          De details hieronder zijn voor wie dieper wil lezen. Ze veranderen niets aan het hoofdordeel: de verbeterruimte van
+          het huidige beleid ten opzichte van het AI-beleid.
         </p>
 
         <details
@@ -614,6 +621,24 @@ export default function MethodiekPagina() {
             </p>
             <Lijst items={WAARDEKEUZES} />
           </div>
+        </details>
+        <details className="uitklap rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
+          <summary className="flex items-center gap-2 font-semibold" style={{ color: "var(--foreground)" }}>
+            <span className="pijl" aria-hidden>
+              ›
+            </span>
+            Versiegeschiedenis
+          </summary>
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+            {CHANGELOG.map(([v, d, t]) => (
+              <li key={v}>
+                <strong style={{ color: "var(--foreground)" }}>
+                  {v}
+                </strong>{" "}
+                ({d}): {t}
+              </li>
+            ))}
+          </ul>
         </details>
       </Sectie>
 

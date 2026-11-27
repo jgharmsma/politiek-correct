@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import SiteNav from "./components/SiteNav";
 import SiteFooter from "./components/SiteFooter";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { OWNER, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -58,6 +58,14 @@ const jsonLd = {
       url: SITE_URL,
       description: SITE_TAGLINE,
       logo: `${SITE_URL}/og-image.png`,
+      founder: { "@id": `${OWNER.url}/#jaap` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${OWNER.url}/#jaap`,
+      name: OWNER.name,
+      url: OWNER.url,
+      sameAs: [OWNER.github, OWNER.linkedin],
     },
   ],
 };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MENU } from "./SubNav";
+import { OWNER } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -50,7 +51,12 @@ export default function SiteFooter() {
           ))}
         </nav>
         <p className="text-xs" style={{ color: "var(--subtle)" }}>
-          {new Date().getFullYear()} PolitiekCorrect.com. Gepubliceerd: Wonen en Bestaanszekerheid.
+          {new Date().getFullYear()} PolitiekCorrect.com. Gepubliceerd: Wonen en Bestaanszekerheid.{" "}
+          Gebouwd door{" "}
+          <a href={OWNER.url} className="text-link" rel="author">
+            {OWNER.name}
+          </a>
+          .
         </p>
       </div>
     </footer>

@@ -120,6 +120,22 @@ export default function OverPage() {
               >
                 LinkedIn
               </a>
+              <a
+                href="https://github.com/jgharmsma"
+                target="_blank"
+                rel="noopener noreferrer me"
+                className="text-link"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://jaapharmsma.nl"
+                target="_blank"
+                rel="noopener noreferrer author"
+                className="text-link"
+              >
+                jaapharmsma.nl
+              </a>
               <Link href="/werkwijze" className="text-link">
                 Hoe de rollen werken
               </Link>

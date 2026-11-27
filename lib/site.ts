@@ -11,3 +11,11 @@ export const SITE_TAGLINE =
 
 /** Huidige versie van de methodiek (docs/methodiek.md). scripts/consistentie.ts controleert dat deze gelijk is aan de laatste versie daar. */
 export const METHODIEK_VERSIE = "1.17.2";
+
+/** Eigenaar en bouwer. Persoonlijke site en profielen voor entiteitskoppeling (JSON-LD sameAs). */
+export const OWNER = {
+  name: "Jaap Harmsma",
+  url: "https://jaapharmsma.nl",
+  github: "https://github.com/jgharmsma",
+  linkedin: "https://www.linkedin.com/in/jaapharmsma/",
+};

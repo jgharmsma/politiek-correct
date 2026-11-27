@@ -11,7 +11,8 @@
       "id": "S01",
       "doelgroepen": [
         "geen-huisarts",
-        "onvervuld-te-ver-laag-inkomen"
+        "onvervuld-te-ver-laag-inkomen",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -83,6 +84,32 @@
             }
           ],
           "toelichting": "Eerste kwintiel meldt 0,2 procent te ver als hoofdreden. Behoud van streekziekenhuizen en huisartsenposten voorkomt dat dit oploopt. Verwacht effect dichtst bij klein. Gezocht via SearXNG naar CPB/Zorgkeuzes in Kaart, IBO, NZa, Nivel, RIVM en OECD/Siciliani op deze indicator. Geen doorrekening gevonden die het Eurostat-percentage zelf raamt."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-3-019",
+              "citaat": "Econometric estimates suggest that a marginal increase of 0.1 practising physicians and specialists (per 1 000 population) is associated respectively with a marginal reduction of mean waiting times of 8.3 and 6.4 days (at the sample mean)",
+              "vindplaats": "Siciliani en Hurst, OECD Health Working Papers 7, samenvatting punt 5, pagina 7"
+            }
+          ],
+          "toelichting": "Behoud van streekziekenhuizen houdt lokale polikliniekslots in stand. OESO: meer ziekenhuiscapaciteit hangt samen met kortere wachttijden. De VZinfo-maat weegt kleine afdelingen even zwaar als grote; spreiding kan lokale overschrijding in stand houden. Geen doorrekening van deze maatregel op 50,6 procent. Klasse klein ligt het dichtst bij het verwachte effect. Richting volgt uit het capaciteitsmechanisme, niet uit een meting van deze maatregel."
         }
       ],
       "overlapMet": [
@@ -283,6 +310,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.1667,
           "toelichting": "Tabelcel: onvervuld-wachtlijst x geen-huisarts op onvervuld-laag-inkomen, overlapfactorRichtlijn=0.1667."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [
@@ -410,7 +521,8 @@
       "doelgroepen": [
         "onvervuld-wachtlijst",
         "ggz-wachtlijst",
-        "geen-huisarts"
+        "geen-huisarts",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -459,6 +571,32 @@
             }
           ],
           "toelichting": "Laagste kwintiel heeft hogere WLIST (0,6 tegen 0,2 landelijk). Zelfde orde: klein. Richting uit het mechanisme."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-019",
+              "citaat": "Econometric estimates suggest that a marginal increase of 0.1 practising physicians and specialists (per 1 000 population) is associated respectively with a marginal reduction of mean waiting times of 8.3 and 6.4 days (at the sample mean)",
+              "vindplaats": "Siciliani en Hurst, OECD Health Working Papers 7, samenvatting punt 5, pagina 7"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Supply-side waiting time policies, by themselves, are usually not successful. In the earlier OECD study on waiting time policies, the most common policy was to provide increased funding to health providers to decrease waiting times, and this type of policy continues to be a common approach. It has almost invariably been unsuccessful in bringing down waiting times over the long term.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 12"
+            }
+          ],
+          "toelichting": "0,2 miljard arbeidsmarkt voor de hele zorg, niet alleen MSZ-specialisten. Siciliani/Hurst: 0,1 arts per 1.000 inwoners hangt samen met 8,3 dagen kortere gemiddelde wachttijd. Omzetting naar aandeel slots boven vier weken is niet gemeten. De verwachte daling ligt het dichtst bij klein (ongeveer 1,72 procentpunt), niet bij 0. Gezocht naar CPB/NZa-raming van deze post op de Treeknorm-polikliniek; niet gevonden."
         }
       ],
       "overlapMet": [
@@ -821,6 +959,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [],
@@ -1007,6 +1229,45 @@
             }
           ],
           "toelichting": "Ernstige problematiek komt vaker voor bij lager inkomen (aanname, geen kruistabel). Verwacht klein op de QU1-cel."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -1565,6 +1826,50 @@
             }
           ],
           "toelichting": "0,6 procent van het eerste kwintiel meldt WLIST. Voorrang kan een groot deel van díe cel helpen, niet de reden te duur (0,5) of te ver (0,2). Verwacht effect op de drierekenen-cel ongeveer 0,4 procentpunt, dichtst bij middel (0,427). Geen extra volume."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Wettelijke voorrang in de bemiddelingsrij herverdeelt wie het slot krijgt, niet hoeveel gerapporteerde slots langer zijn dan vier weken. De indicator is ongevoelig voor wie wacht. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "toelichting": "Wettelijke voorrang in de bemiddelingsrij herverdeelt wie het slot krijgt, niet hoeveel gerapporteerde slots langer zijn dan vier weken. De indicator is ongevoelig voor wie wacht. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -1885,7 +2190,8 @@
     {
       "id": "S05",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "rapportage-per-specialisme"
       ],
       "effecten": [
         {
@@ -1942,6 +2248,27 @@
           ],
           "toelichting": "Keuze-informatie is niet inkomensgericht. QU1 reist minder vaak; verwacht onder de helft van klein.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "The Portuguese model has been particularly effective in decreasing waiting times. The model entails a unified information system containing data on waiting times for all public and private providers, and vouchers allowing free choice of any provider which are issued to patients when 75% of the waiting time guarantee is reached.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 11"
+            }
+          ],
+          "toelichting": "Openbare wacht- en kwaliteitsinformatie maakt keuze voor een kortere slot mogelijk. OESO: een landelijk wachttijdenregister plus keuze (Portugal) verlaagde wachttijden; informatie alleen is zwakker dan dat pakket. Geen Nederlandse meting van het effect op 50,6 procent. Verwacht effect dichtst bij klein."
         }
       ],
       "overlapMet": [
@@ -2100,6 +2427,84 @@
           "subdoel": "onvervuld-wachttijd",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-wachttijd."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtlijstbemiddeling-msz op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtlijstbemiddeling-msz op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtlijstbemiddeling-msz op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
         }
       ],
       "conflicteertMet": [
@@ -2304,6 +2709,45 @@
             }
           ],
           "toelichting": "Mensen zonder huisarts in QU1 raken vooral de redenen te ver en de toegangspoort, niet per se WLIST. Verwacht klein op de QU1-cel via TFAR en uitgestelde verwijzing. Gezocht via SearXNG naar CPB/Zorgkeuzes in Kaart, IBO, NZa, Nivel, RIVM en OECD/Siciliani op deze indicator. Geen doorrekening gevonden die het Eurostat-percentage zelf raamt."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -2703,6 +3147,45 @@
           ],
           "toelichting": "Zelfde horizonlogica: kas 0, geen blijvend volume.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Op de horizon 2030 en 2035 is er geen extra MSZ-volume uit deze tijdelijke kas. OESO: tijdelijke extra financiering verlaagt wachttijden meestal niet blijvend. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Supply-side waiting time policies, by themselves, are usually not successful. In the earlier OECD study on waiting time policies, the most common policy was to provide increased funding to health providers to decrease waiting times, and this type of policy continues to be a common approach. It has almost invariably been unsuccessful in bringing down waiting times over the long term.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 12"
+            }
+          ],
+          "toelichting": "Op de horizon 2030 en 2035 is er geen extra MSZ-volume uit deze tijdelijke kas. OESO: tijdelijke extra financiering verlaagt wachttijden meestal niet blijvend. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -2810,7 +3293,8 @@
     {
       "id": "S08",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -2854,6 +3338,27 @@
             }
           ],
           "toelichting": "Wijkposten verkorten afstand voor QU1 (TFAR 0,2). Verwacht klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-019",
+              "citaat": "Econometric estimates suggest that a marginal increase of 0.1 practising physicians and specialists (per 1 000 population) is associated respectively with a marginal reduction of mean waiting times of 8.3 and 6.4 days (at the sample mean)",
+              "vindplaats": "Siciliani en Hurst, OECD Health Working Papers 7, samenvatting punt 5, pagina 7"
+            }
+          ],
+          "toelichting": "Eenvoudige MSZ in wijkposten haalt vraag uit de ziekenhuispolikliniek. Dat kan het aandeel slots boven vier weken verlagen als die vraag nu in overschrijdende specialismen zit. Geen volume- of Treeknormraming gevonden. Verwacht effect dichtst bij klein."
         }
       ],
       "overlapMet": [
@@ -3216,6 +3721,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [],
@@ -3410,6 +3999,45 @@
             }
           ],
           "toelichting": "Zelfde instrument als S28. Extra huisarts en wijkverpleging helpt QU1 via inschrijving en verwijzing. Verwacht klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -3785,6 +4413,45 @@
             }
           ],
           "toelichting": "QU1-WLIST 0,6 procent; overlap ggz-wachtlijst factor 0,25 tot 0,50. Verwacht klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -4327,6 +4994,45 @@
             }
           ],
           "toelichting": "Overheidshuisvesting plus extra huisartsen in tekortregio's. Verwacht klein op QU1 via inschrijving en TFAR."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -4657,7 +5363,8 @@
     {
       "id": "S12",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -4706,6 +5413,32 @@
             }
           ],
           "toelichting": "Minder vrije artsenkeuze raakt wie nu ongecontracteerd gaat, vaker bij ggz. QU1 kan lastiger uitwijken. Klein negatief."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "middel",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "The Netherlands successfully eliminated waiting times by a combination of ABF, lifting a cap on hospital spending, allowing choice and competition, and introducing waiting time norms.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 12"
+            },
+            {
+              "id": "SCR-3-021",
+              "citaat": "As a result, from 2000 to 2006 average waiting times for elective surgery were reduced by about 50%.",
+              "vindplaats": "OECD 2013, hoofdstuk The Netherlands, pagina over financieringswijziging 2000-2006"
+            }
+          ],
+          "toelichting": "Gereguleerde concurrentie, meerjarige contracten en een sterkere inkoper lijken op het Nederlandse pakket dat wachttijden in 2000-2011 sterk verlaagde (ABF, keuze, geen plafond). OESO: dat pakket werkte; ABF of extra geld alleen meestal niet. Deze variant tilt het ziekenhuisplafond niet expliciet op. Geen doorrekening op 50,6 procent. Verwacht effect dichter bij middel (4,3) dan bij klein. Richting volgt uit het historische pakket, niet uit een meting van precies deze variant."
         }
       ],
       "overlapMet": [
@@ -5044,6 +5777,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [
@@ -5179,7 +5996,8 @@
       "id": "S13",
       "doelgroepen": [
         "onvervuld-wachtlijst",
-        "ggz-buiten-treeknorm"
+        "ggz-buiten-treeknorm",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -5233,6 +6051,32 @@
             }
           ],
           "toelichting": "Minimumnorm voor toegankelijkheid trekt middelen naar achterstanden, vaker QU1. Verwacht klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "middel",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-019",
+              "citaat": "Econometric estimates suggest that a marginal increase of 0.1 practising physicians and specialists (per 1 000 population) is associated respectively with a marginal reduction of mean waiting times of 8.3 and 6.4 days (at the sample mean)",
+              "vindplaats": "Siciliani en Hurst, OECD Health Working Papers 7, samenvatting punt 5, pagina 7"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Over the past decade, waiting time guarantees have become the most common and effective policy tool to tackle long waiting times, but are only effective if enforced.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 11"
+            }
+          ],
+          "toelichting": "Herallocatie naar sectoren onder de minimumnorm voor toegankelijkheid. 50,6 procent van de polikliniekslots zit boven de Treeknorm, dus MSZ-polikliniek valt onder die noemer. Extra slots daar verlagen de indicator; groeibeperking elders kan MSZ ook raken. Geen fiche dat het percentage raamt. Verwacht effect dichtst bij middel. Richting volgt uit de minimumnorm, met onzekerheid over de sectorale verdeling."
         }
       ],
       "overlapMet": [
@@ -5583,6 +6427,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [
@@ -5787,6 +6715,50 @@
           ],
           "toelichting": "Geen inkomenswerking.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Verwijsdatum op de declaratie verbetert meting en bemiddeling, voegt geen polikliniekslots toe. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            },
+            {
+              "id": "SCR-3-022",
+              "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht.",
+              "vindplaats": "NZa, vraag-en-antwoord zorgverzekeraars, alinea 1-2"
+            }
+          ],
+          "toelichting": "Verwijsdatum op de declaratie verbetert meting en bemiddeling, voegt geen polikliniekslots toe. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -5968,6 +6940,45 @@
             }
           ],
           "toelichting": "Zelfde overlap naar QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -6513,6 +7524,45 @@
           ],
           "toelichting": "Zelfde horizon: 0.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Op de horizon 2030 en 2035 is er geen extra MSZ-volume uit deze tijdelijke kas. OESO: tijdelijke extra financiering verlaagt wachttijden meestal niet blijvend. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Supply-side waiting time policies, by themselves, are usually not successful. In the earlier OECD study on waiting time policies, the most common policy was to provide increased funding to health providers to decrease waiting times, and this type of policy continues to be a common approach. It has almost invariably been unsuccessful in bringing down waiting times over the long term.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 12"
+            }
+          ],
+          "toelichting": "Op de horizon 2030 en 2035 is er geen extra MSZ-volume uit deze tijdelijke kas. OESO: tijdelijke extra financiering verlaagt wachttijden meestal niet blijvend. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -6676,6 +7726,45 @@
             }
           ],
           "toelichting": "Jeugd zit niet in de QU1-16-plus-cel. Ggz-deel voor 16-plus QU1 onder de helft van klein.",
+          "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt). Jeugdzorg zit niet in deze noemer."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt). Jeugdzorg zit niet in deze noemer.",
           "aanname": true
         }
       ],
@@ -7020,6 +8109,45 @@
             }
           ],
           "toelichting": "Toeslag in krimpgebieden raakt TFAR in QU1. Verwacht klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -7417,6 +8545,45 @@
           ],
           "toelichting": "Geen inkomenswerking.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator blijft het aandeel gerapporteerde polikliniekslots langer dan vier weken. Alleen een andere veldnorm, zonder extra slots, verschuift die telling niet. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "De indicator blijft het aandeel gerapporteerde polikliniekslots langer dan vier weken. Alleen een andere veldnorm, zonder extra slots, verschuift die telling niet. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -7613,6 +8780,45 @@
           ],
           "toelichting": "Geen extra slots voor QU1.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator blijft het aandeel gerapporteerde polikliniekslots langer dan vier weken. Alleen een andere veldnorm, zonder extra slots, verschuift die telling niet. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "De indicator blijft het aandeel gerapporteerde polikliniekslots langer dan vier weken. Alleen een andere veldnorm, zonder extra slots, verschuift die telling niet. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -7772,6 +8978,27 @@
             }
           ],
           "toelichting": "Langere consulten helpen complexe, vaak lagere inkomens. Verwacht klein op QU1, richting uit mechanisme."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Meer tijd per huisartsconsult kan onnodige MSZ-verwijzingen beperken (vraagkant). Het kan ook meer aandoeningen vinden en verwijzingen verhogen. Geen meting op de Treeknorm-polikliniek. Verwacht netto-effect dichtst bij klein, richting alleen uit het substitutiemechanisme."
         }
       ],
       "overlapMet": [
@@ -8110,6 +9337,60 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.1667,
           "toelichting": "Tabelcel: onvervuld-wachtlijst x geen-huisarts op onvervuld-laag-inkomen, overlapfactorRichtlijn=0.1667."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
         }
       ],
       "conflicteertMet": [
@@ -8241,7 +9522,8 @@
     {
       "id": "S22",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -8285,6 +9567,32 @@
             }
           ],
           "toelichting": "Publieke sturing op onderbediende regio's helpt QU1 via afstand. Klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Supply-side waiting time policies, by themselves, are usually not successful. In the earlier OECD study on waiting time policies, the most common policy was to provide increased funding to health providers to decrease waiting times, and this type of policy continues to be a common approach. It has almost invariably been unsuccessful in bringing down waiting times over the long term.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 12"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "The Netherlands successfully eliminated waiting times by a combination of ABF, lifting a cap on hospital spending, allowing choice and competition, and introducing waiting time norms.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 12"
+            }
+          ],
+          "toelichting": "Regionale capaciteitssturing kan slots verschuiven naar overschrijdende specialismen. Zonder extra volume blijft het effect beperkt (OESO: extra geld of sturing alleen houdt zelden stand). Geen raming op 50,6 procent. Verwacht effect dichtst bij klein."
         }
       ],
       "overlapMet": [
@@ -8635,6 +9943,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [
@@ -8841,6 +10233,45 @@
             }
           ],
           "toelichting": "Zware problematiek en QU1 overlappen deels (factor circa 0,4). Voorrang helpt die cel klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -9155,7 +10586,8 @@
     {
       "id": "S24",
       "doelgroepen": [
-        "geen-huisarts"
+        "geen-huisarts",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -9222,6 +10654,32 @@
             }
           ],
           "toelichting": "Versterken eerstelijn en kleinschalige voorzieningen. Incrementeel klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-3-019",
+              "citaat": "Econometric estimates suggest that a marginal increase of 0.1 practising physicians and specialists (per 1 000 population) is associated respectively with a marginal reduction of mean waiting times of 8.3 and 6.4 days (at the sample mean)",
+              "vindplaats": "Siciliani en Hurst, OECD Health Working Papers 7, samenvatting punt 5, pagina 7"
+            }
+          ],
+          "toelichting": "Behoud van kleinschalige regionale voorzieningen raakt deels dezelfde polikliniekslots als streekziekenhuizen. Extra eerstelijn alleen is te klein voor deze indicator. Verwacht MSZ-spreidingseffect dichtst bij klein. Geen doorrekening gevonden."
         }
       ],
       "overlapMet": [
@@ -9422,6 +10880,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.1667,
           "toelichting": "Tabelcel: onvervuld-wachtlijst x geen-huisarts op onvervuld-laag-inkomen, overlapfactorRichtlijn=0.1667."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [],
@@ -9626,6 +11168,45 @@
           ],
           "toelichting": "Zelfde schaal: onder de helft van klein op QU1.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "8 miljoen euro eerstelijnssubsidie is te klein om het landelijke aandeel MSZ-polikliniekslots boven vier weken meetbaar te verplaatsen. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "8 miljoen euro eerstelijnssubsidie is te klein om het landelijke aandeel MSZ-polikliniekslots boven vier weken meetbaar te verplaatsen. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -9750,7 +11331,8 @@
     {
       "id": "S26",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "wachtlijstbemiddeling-msz"
       ],
       "effecten": [
         {
@@ -9799,6 +11381,32 @@
             }
           ],
           "toelichting": "Wie niet vraagt, vaak lager inkomen, valt buiten. Toch een deel van QU1-WLIST 0,6. Klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-022",
+              "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht.",
+              "vindplaats": "NZa, vraag-en-antwoord zorgverzekeraars, alinea 1-2"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Over the past decade, waiting time guarantees have become the most common and effective policy tool to tackle long waiting times, but are only effective if enforced.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 11"
+            }
+          ],
+          "toelichting": "Reactieve bemiddeling bij overschrijding van de Treeknorm stuurt patienten naar een korter slot als dat bestaat. NZa verplicht dat; een gekwantificeerd effect op 50,6 procent is niet gepubliceerd. OESO: keuze van een andere aanbieder werkt als de garantie wordt afgedwongen, zwakker als de patient zelf moet vragen. Verwacht effect dichtst bij klein, niet 0."
         }
       ],
       "overlapMet": [
@@ -10149,6 +11757,84 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtlijstbemiddeling-msz op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel wachtlijstbemiddeling-msz op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel wachtlijstbemiddeling-msz op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
         }
       ],
       "conflicteertMet": [
@@ -10320,6 +12006,45 @@
             }
           ],
           "toelichting": "Matching helpt QU1 niet extra boven het landelijke effect."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -10876,6 +12601,45 @@
             }
           ],
           "toelichting": "0,2 miljard huisarts en wijkverpleging, doel vaste huisarts. Verwacht klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -11258,6 +13022,45 @@
             }
           ],
           "toelichting": "Lagere administratie en tarieven voor praktijkhouderschap. Verwacht klein op inschrijving QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Huisartsenzorg en inschrijving staan buiten de noemer van gerapporteerde MSZ-polikliniekslots. Een extra verwijzing of een voorkomen verwijzing verandert het aandeel slots boven vier weken alleen indirect. Gezocht naar een gekwantificeerd effect van huisartscapaciteit op de Treeknorm-polikliniek; niet gevonden. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -11617,6 +13420,45 @@
             }
           ],
           "toelichting": "Acute ggz treft ook QU1. Klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -12035,7 +13877,8 @@
       "id": "S31",
       "doelgroepen": [
         "onvervuld-wachtlijst",
-        "ggz-wachtlijst"
+        "ggz-wachtlijst",
+        "wachtlijstbemiddeling-msz"
       ],
       "effecten": [
         {
@@ -12089,6 +13932,32 @@
             }
           ],
           "toelichting": "Proactief bereikt ook wie niet zelf vraagt, vaker QU1. Klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "middel",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-022",
+              "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht.",
+              "vindplaats": "NZa, vraag-en-antwoord zorgverzekeraars, alinea 1-2"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "The Portuguese model has been particularly effective in decreasing waiting times. The model entails a unified information system containing data on waiting times for all public and private providers, and vouchers allowing free choice of any provider which are issued to patients when 75% of the waiting time guarantee is reached.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 11"
+            }
+          ],
+          "toelichting": "Proactieve bemiddeling boven de veldnorm plus het vullen van ongebruikte MSZ-slots. NZa: bij Treeknorm-overschrijding moet de verzekeraar een alternatief zoeken. OESO/Portugal: actief toewijzen als de garantie in zicht komt, verlaagt wachttijden sterker dan afwachten. Een deel van de maatregel is ggz (buiten deze indicator). Geen landelijke telling van geslaagde MSZ-bemiddelingen. Verwacht effect op 50,6 procent dichtst bij middel."
         }
       ],
       "overlapMet": [
@@ -12427,6 +14296,84 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtlijstbemiddeling-msz op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel wachtlijstbemiddeling-msz op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel wachtlijstbemiddeling-msz op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
         }
       ],
       "conflicteertMet": [
@@ -12562,7 +14509,8 @@
       "id": "S32",
       "doelgroepen": [
         "onvervuld-wachtlijst",
-        "ggz-buiten-treeknorm"
+        "ggz-buiten-treeknorm",
+        "wachtnorm-polikliniek"
       ],
       "effecten": [
         {
@@ -12626,6 +14574,37 @@
             }
           ],
           "toelichting": "Harde garantie helpt ook QU1-WLIST 0,6. Blijft klein op de drierekenen-cel omdat te duur en te ver blijven."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "zeer-groot",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-015",
+              "citaat": "The standard has not been met since 2015/16. Currently, only 59% of patients have been waiting 18 weeks or less",
+              "vindplaats": "Health Foundation, kop Where are we now?, alinea over NHS Constitution"
+            },
+            {
+              "id": "SCR-3-015",
+              "citaat": "To meet the government’s pledge, the percentage of patients waiting 18 weeks or less will need to increase from 59% in October 2024 to 92% by July 2029.",
+              "vindplaats": "Health Foundation, kop How much does activity need to increase, eerste alinea"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Over the past decade, waiting time guarantees have become the most common and effective policy tool to tackle long waiting times, but are only effective if enforced.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 11"
+            }
+          ],
+          "toelichting": "Harde wettelijke garantie binnen de veldnorm (polikliniek vier weken) met recht op een andere aanbieder. OESO: afgedwongen wachtgaranties zijn het meest effectieve instrument; in Engeland en Finland daalden wachttijden. Health Foundation: de Engelse 18-wekennorm ging van gehaald naar 59 procent binnen de norm, een gat van 33 procentpunt; herstel naar 92 procent is diezelfde orde. De Nederlandse indicator start op 50,6 procent boven vier weken. Extra productie van 1,5 miljard maakt een daling in de orde zeer-groot (ongeveer 17 procentpunt) de beste schatting, niet middel. Vier weken is strenger dan 18 weken, dus volledige naleving is onzeker."
         }
       ],
       "overlapMet": [
@@ -12952,6 +14931,84 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.7995,
           "toelichting": "Tabelcel: ggz-buiten-treeknorm x ggz-patient-zvw op onvervuld-laag-inkomen, overlapfactorRichtlijn=0.7995."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
         }
       ],
       "conflicteertMet": [
@@ -13134,6 +15191,45 @@
             }
           ],
           "toelichting": "Klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -13672,6 +15768,45 @@
           ],
           "toelichting": "Geen gerichte QU1-toegang.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Preventie van mentale gezondheid raakt de ggz-vraag, niet de MSZ-polikliniekslots. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "Preventie van mentale gezondheid raakt de ggz-vraag, niet de MSZ-polikliniekslots. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -13849,6 +15984,45 @@
             }
           ],
           "toelichting": "POH is laagdrempelig, helpt QU1 klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -14410,6 +16584,45 @@
           ],
           "toelichting": "Zelfde: QU1 16-plus wordt nauwelijks geraakt.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator is polikliniek MSZ, geen jeugdhulp. Verwacht effect onder de helft van klein."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "De indicator is polikliniek MSZ, geen jeugdhulp. Verwacht effect onder de helft van klein.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -14590,6 +16803,45 @@
             }
           ],
           "toelichting": "Voorrang ernstig plus extra ggz: klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -15120,6 +17372,45 @@
             }
           ],
           "toelichting": "QU1 gebruikt vaker ongecontracteerde ggz als uitwijk als gecontracteerd vol is. Verwacht klein negatief op toegang."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -15583,7 +17874,8 @@
     {
       "id": "S39",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "wachtlijstbemiddeling-msz"
       ],
       "effecten": [
         {
@@ -15627,6 +17919,32 @@
             }
           ],
           "toelichting": "Reizen naar een slot elders is lastiger voor QU1. Netto toch klein positief als het slot anders leeg bleef."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "middel",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "The Portuguese model has been particularly effective in decreasing waiting times. The model entails a unified information system containing data on waiting times for all public and private providers, and vouchers allowing free choice of any provider which are issued to patients when 75% of the waiting time guarantee is reached.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 11"
+            }
+          ],
+          "toelichting": "Landelijke wachtrij per prestatie vult elders vrije slots. Dat is het Portugese register plus toewijzing, zonder extra productie. OESO noemt dat model bijzonder effectief. De VZinfo-maat midelt instellingen gelijk, dus verschuiving van lange naar korte slots verlaagt het aandeel boven vier weken. Geen Nederlandse telling van ongebruikte MSZ-slots. Verwacht effect dichtst bij middel, niet bij zeer-groot (geen extra capaciteit in de orde van S32/S47)."
         }
       ],
       "overlapMet": [
@@ -15977,6 +18295,84 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1.0,
           "toelichting": "Tabelcel: zelfde tabelcel onvervuld-wachtlijst op onvervuld-laag-inkomen."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x wachtlijstbemiddeling-msz op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel wachtlijstbemiddeling-msz op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel wachtlijstbemiddeling-msz op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
         }
       ],
       "conflicteertMet": [
@@ -16159,6 +18555,45 @@
             }
           ],
           "toelichting": "Klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -16671,6 +19106,45 @@
             }
           ],
           "toelichting": "Klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -17145,7 +19619,8 @@
     {
       "id": "S42",
       "doelgroepen": [
-        "geen-huisarts"
+        "geen-huisarts",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -17189,6 +19664,32 @@
             }
           ],
           "toelichting": "Klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-019",
+              "citaat": "Econometric estimates suggest that a marginal increase of 0.1 practising physicians and specialists (per 1 000 population) is associated respectively with a marginal reduction of mean waiting times of 8.3 and 6.4 days (at the sample mean)",
+              "vindplaats": "Siciliani en Hurst, OECD Health Working Papers 7, samenvatting punt 5, pagina 7"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "toelichting": "Heropenen van regionale ziekenhuizen voegt polikliniekslots toe; de consulttijd-huisarts niet. De kostenpost is 45 miljoen, ver onder S47. OESO-capaciteitsverband wijst op een kleine daling van wachttijden. Verwacht effect dichtst bij klein."
         }
       ],
       "overlapMet": [
@@ -17527,6 +20028,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.1667,
           "toelichting": "Tabelcel: onvervuld-wachtlijst x geen-huisarts op onvervuld-laag-inkomen, overlapfactorRichtlijn=0.1667."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S47",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [
@@ -17728,6 +20313,45 @@
           ],
           "toelichting": "Geen eigen toegangseffect.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Alleen de begrotingsregel, zonder de volumeherallocatie van S13. Geen extra of minder polikliniekslots op deze post. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Alleen de begrotingsregel, zonder de volumeherallocatie van S13. Geen extra of minder polikliniekslots op deze post. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -17905,6 +20529,45 @@
             }
           ],
           "toelichting": "Klein op QU1."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -18433,6 +21096,45 @@
             }
           ],
           "toelichting": "Meer bereik, ook QU1. Klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt)."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-017",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "VZinfo, kop Polikliniek, lijst onder Bron Mediquest/NZa, derde bullet"
+            }
+          ],
+          "toelichting": "De indicator telt gerapporteerde polikliniekslots in ziekenhuizen en ZBC's. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee; het effect daarvan op deze maat is verwaarloosbaar. Deze maatregel raakt vooral ggz. Verwacht effect onder de helft van klein (0,86 procentpunt).",
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -18987,6 +21689,45 @@
           ],
           "toelichting": "Geen eigen toegangseffect.",
           "aanname": true
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {},
+            "aannames": [
+              "Een burgerforum produceert geen polikliniekslots. Volume-effect van prioritering staat op S13. Verwacht effect 0."
+            ],
+            "formule2030": "0",
+            "formule2035": "0"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-018",
+              "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm.",
+              "vindplaats": "VZinfo, Verantwoordingstabel, rij Berekening"
+            }
+          ],
+          "toelichting": "Een burgerforum produceert geen polikliniekslots. Volume-effect van prioritering staat op S13. Verwacht effect 0.",
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -19119,7 +21860,8 @@
     {
       "id": "S47",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -19183,6 +21925,42 @@
             }
           ],
           "toelichting": "Electieve hubs helpen ook QU1-WLIST. Te duur en te ver blijven. Klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "zeer-groot",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-3-016",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 50,6",
+              "vindplaats": "VZinfo, tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-3-015",
+              "citaat": "The standard has not been met since 2015/16. Currently, only 59% of patients have been waiting 18 weeks or less",
+              "vindplaats": "Health Foundation, kop Where are we now?, alinea over NHS Constitution"
+            },
+            {
+              "id": "SCR-3-015",
+              "citaat": "To meet the government’s pledge, the percentage of patients waiting 18 weeks or less will need to increase from 59% in October 2024 to 92% by July 2029.",
+              "vindplaats": "Health Foundation, kop How much does activity need to increase, eerste alinea"
+            },
+            {
+              "id": "SCR-3-021",
+              "citaat": "As a result, from 2000 to 2006 average waiting times for elective surgery were reduced by about 50%.",
+              "vindplaats": "OECD 2013, hoofdstuk The Netherlands, pagina over financieringswijziging 2000-2006"
+            },
+            {
+              "id": "SCR-3-020",
+              "citaat": "Over the past decade, waiting time guarantees have become the most common and effective policy tool to tackle long waiting times, but are only effective if enforced.",
+              "vindplaats": "OECD 2013, Executive summary, pagina 11"
+            }
+          ],
+          "toelichting": "Wettelijke 92 procent binnen 18 weken plus kapitaal voor diagnostiek- en operatiehubs. Extra MSZ-volume 2,5 miljard. Health Foundation: van 59 naar 92 procent binnen 18 weken is 33 procentpunt bij extra behandelingen. Dat is de orde zeer-groot op een wachtaandeel. De Nederlandse polikliniekmaat is vier weken, strenger dan 18 weken, maar extra hubs raken ook eerste consulten. OESO: afgedwongen doelen plus extra productie verlaagden NL-wachttijden rond 2000-2006 met ongeveer 50 procent. Beste schatting zeer-groot (ongeveer 17 procentpunt), niet middel."
         }
       ],
       "overlapMet": [
@@ -19533,6 +22311,90 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.51,
           "toelichting": "Tabelcel: onvervuld-wachtlijst x ggz-patient-zvw op onvervuld-laag-inkomen, overlapfactorRichtlijn=0.51."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S02",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S05",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: rapportage-per-specialisme x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S12",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S21",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel: geen-huisarts x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=0.4."
+        },
+        {
+          "maatregel": "S22",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S24",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
+        },
+        {
+          "maatregel": "S26",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S31",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: treeknorm-polikliniek-overschrijding x wachtnorm-polikliniek op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: wachtlijstbemiddeling-msz x treeknorm-polikliniek-overschrijding op treeknorm-polikliniek, overlapfactorRichtlijn=1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel: zelfde tabelcel treeknorm-polikliniek-overschrijding op treeknorm-polikliniek."
         }
       ],
       "conflicteertMet": [

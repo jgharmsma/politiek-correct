@@ -11,7 +11,8 @@
       "id": "S01",
       "doelgroepen": [
         "geen-huisarts",
-        "onvervuld-te-ver-laag-inkomen"
+        "onvervuld-te-ver-laag-inkomen",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -82,6 +83,32 @@
             }
           ],
           "toelichting": "Te ver is 0,2 procentpunt van het eerste kwintiel. Behoud van streekziekenhuizen kan die cel raken. Geen doorrekening gevonden; klasse klein. Gezocht: CPB, RIVM, NZa, Nivel."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-S-036",
+              "citaat": "Landelijk is een lichte daling zichtbaar in de wachttijden voor behandeling in de medisch-specialistische zorg. Er zijn wel regionale verschillen.",
+              "vindplaats": "Kop Meer mensen geholpen in het ziekenhuis, eerste twee zinnen"
+            }
+          ],
+          "toelichting": "Behoud van streekziekenhuizen houdt lokale polikliniekslots in de ongewogen NZa-reeks. Geen doorrekening in procentpunten Treeknorm. Klasse klein (ongeveer 1,72). Gezocht: NZa, VZinfo, CPB, PAC."
         }
       ],
       "overlapMet": [
@@ -222,6 +249,36 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.167,
           "toelichting": "Tabelcel geen-huisarts × onvervuld-wachtlijst op onvervuld-laag-inkomen in doelgroepoverlap.json, overlapfactorRichtlijn 0.167."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel treeknorm-polikliniek-overschrijding × wachtnorm-polikliniek op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
         }
       ],
       "conflicteertMet": [
@@ -521,6 +578,59 @@
               "vindplaats": "Nieuwsbericht 11-02-2025, kop Cijfers"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-024",
+                  "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+                  "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+                }
+              }
+            },
+            "aannames": [
+              "Extra programma's of arbeid zonder uitkomststuring: NAO/PAC tonen extra capaciteit zonder lagere wachttijden. Horizon 2030/2035: geen bron die dit instrument in procentpunten Treeknorm-polikliniek zet. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-023",
+              "citaat": "the transformation programmes have not yet met their goals to support elective recovery.",
+              "vindplaats": "Conclusions, tweede alinea"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -760,6 +870,54 @@
             }
           ],
           "toelichting": "Ernstige ggz is niet hetzelfde als eerste kwintiel. Verwacht klein op de QU1-wachtcel."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -1300,6 +1458,60 @@
             }
           ],
           "aanname": true
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-032",
+                  "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht. De zorgverzekeraar bekijkt dan waar de verzekerde snel(ler) terecht kan.",
+                  "vindplaats": "Eerste alinea na de kop, zinnen 3 tot 5"
+                }
+              }
+            },
+            "aannames": [
+              "Bemiddeling verplaatst patienten naar een andere aanbieder. De indicator telt ongewogen gerapporteerde wachttijden per afdeling (derde agendaoptie), geen unieke personen. Verplaatsen laat de gerapporteerde slotduur van de oude afdeling staan. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-032",
+              "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht. De zorgverzekeraar bekijkt dan waar de verzekerde snel(ler) terecht kan.",
+              "vindplaats": "Eerste alinea na de kop, zinnen 3 tot 5"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -1719,6 +1931,59 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Informatie, declaratievelden of herijking van veldnormen veranderen de teller en noemer van gerapporteerde slots van meer dan vier weken niet. De indicator blijft vier weken, ook als de veldnorm wijzigt. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-033",
+              "citaat": "Teller: aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm. Noemer: totaal aantal wachttijden voor polikliniek/behandeling/diagnostiek.",
+              "vindplaats": "Verantwoordingstabel, rij Berekening"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -1999,6 +2264,55 @@
             }
           ],
           "toelichting": "Tekortregio's en 45.000-194.000 zonder huisarts. Te ver in QU1 is 0,2 procentpunt. Extra huisvesting kan die cel raken. Geen planbureau-effect op de indicator. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -2425,6 +2739,59 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-024",
+                  "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+                  "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+                }
+              }
+            },
+            "aannames": [
+              "Extra programma's of arbeid zonder uitkomststuring: NAO/PAC tonen extra capaciteit zonder lagere wachttijden. Horizon 2030/2035: geen bron die dit instrument in procentpunten Treeknorm-polikliniek zet. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-023",
+              "citaat": "the transformation programmes have not yet met their goals to support elective recovery.",
+              "vindplaats": "Conclusions, tweede alinea"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -2599,7 +2966,8 @@
       "id": "S08",
       "doelgroepen": [
         "geen-huisarts",
-        "onvervuld-te-ver-laag-inkomen"
+        "onvervuld-te-ver-laag-inkomen",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -2660,6 +3028,27 @@
             }
           ],
           "toelichting": "Wijkposten kunnen reden te ver in QU1 (0,2) raken. Geen doorrekening. Klasse klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "toelichting": "Substitutie van eenvoudige MSZ naar wijkposten kan de derde agendaoptie in ziekenhuizen vervroegen, of juist langere restvragen overlaten. Geen bron in de NZa-eenheid. Klasse klein. Gezocht: NZa, VZinfo, CPB."
         }
       ],
       "overlapMet": [
@@ -2800,6 +3189,36 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.167,
           "toelichting": "Tabelcel geen-huisarts × onvervuld-wachtlijst op onvervuld-laag-inkomen in doelgroepoverlap.json, overlapfactorRichtlijn 0.167."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
         }
       ],
       "conflicteertMet": [],
@@ -3064,6 +3483,55 @@
             }
           ],
           "toelichting": "Zelfde orde als andere eerstelijnsintensivering. Te ver/QU1. Geen planbureau-getal. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -3439,6 +3907,54 @@
             }
           ],
           "toelichting": "QU1-wachtcel 0,6. Extra ggz raakt die cel deels. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -3929,6 +4445,55 @@
             }
           ],
           "toelichting": "Huisvesting plus extra huisartsen in tekortregio's kan te ver in QU1 (0,2) raken. Verbod private equity is eigendomsregel, geen extra consult. Geen CPB-effect. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -4369,6 +4934,59 @@
               "vindplaats": "Position paper juli 2026, kop Effectiviteit van AZWA-maatregelen"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-024",
+                  "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+                  "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+                }
+              }
+            },
+            "aannames": [
+              "Contractering, stelselregels of een burgerforum zonder extra MSZ-slots. PAC: extra programma's zonder uitkomststuring laten wachttijden staan. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-023",
+              "citaat": "the transformation programmes have not yet met their goals to support elective recovery.",
+              "vindplaats": "Conclusions, tweede alinea"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -4572,7 +5190,8 @@
     {
       "id": "S13",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -4621,6 +5240,32 @@
             }
           ],
           "toelichting": "Zelfde herallocatie, uitkomst voor QU1 hangt af van welke sectoren onder de norm zitten. Klasse klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "?",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-036",
+              "citaat": "Landelijk is een lichte daling zichtbaar in de wachttijden voor behandeling in de medisch-specialistische zorg. Er zijn wel regionale verschillen.",
+              "vindplaats": "Kop Meer mensen geholpen in het ziekenhuis, eerste twee zinnen"
+            },
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            }
+          ],
+          "toelichting": "Herallocatie naar sectoren onder de minimumnorm kan MSZ extra slots geven of juist onttrekken. Beide kanten zijn aannemelijk. Klasse klein. Gezocht: NZa, CPB, IBO."
         }
       ],
       "overlapMet": [
@@ -4833,6 +5478,36 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 1,
           "toelichting": "Tabelcel onvervuld-wachtlijst × onvervuld-wachtlijst op onvervuld-laag-inkomen in doelgroepoverlap.json, overlapfactorRichtlijn 1."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
         }
       ],
       "conflicteertMet": [
@@ -5130,6 +5805,59 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Informatie, declaratievelden of herijking van veldnormen veranderen de teller en noemer van gerapporteerde slots van meer dan vier weken niet. De indicator blijft vier weken, ook als de veldnorm wijzigt. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-033",
+              "citaat": "Teller: aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm. Noemer: totaal aantal wachttijden voor polikliniek/behandeling/diagnostiek.",
+              "vindplaats": "Verantwoordingstabel, rij Berekening"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -5379,6 +6107,54 @@
             }
           ],
           "toelichting": "Regionale extra ggz raakt QU1 deels. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -5874,6 +6650,55 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Specifieke uitkering sociaal domein en sport raakt MSZ-polikliniekslots niet rechtstreeks. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -6138,6 +6963,54 @@
               "id": "SCR-S-003",
               "citaat": "\"value\":{\"0\":1.3}",
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+            }
+          ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
             }
           ]
         }
@@ -6408,6 +7281,55 @@
             }
           ],
           "toelichting": "Krimpgebieden overlappen met afstand. Klasse klein op te ver."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -6835,6 +7757,59 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Informatie, declaratievelden of herijking van veldnormen veranderen de teller en noemer van gerapporteerde slots van meer dan vier weken niet. De indicator blijft vier weken, ook als de veldnorm wijzigt. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-033",
+              "citaat": "Teller: aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm. Noemer: totaal aantal wachttijden voor polikliniek/behandeling/diagnostiek.",
+              "vindplaats": "Verantwoordingstabel, rij Berekening"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -7110,6 +8085,59 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Informatie, declaratievelden of herijking van veldnormen veranderen de teller en noemer van gerapporteerde slots van meer dan vier weken niet. De indicator blijft vier weken, ook als de veldnorm wijzigt. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-033",
+              "citaat": "Teller: aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm. Noemer: totaal aantal wachttijden voor polikliniek/behandeling/diagnostiek.",
+              "vindplaats": "Verantwoordingstabel, rij Berekening"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -7379,6 +8407,55 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -7622,6 +8699,59 @@
             }
           ],
           "toelichting": "Regionale regie kan te ver in QU1 raken. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-024",
+                  "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+                  "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+                }
+              }
+            },
+            "aannames": [
+              "Contractering, stelselregels of een burgerforum zonder extra MSZ-slots. PAC: extra programma's zonder uitkomststuring laten wachttijden staan. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-023",
+              "citaat": "the transformation programmes have not yet met their goals to support elective recovery.",
+              "vindplaats": "Conclusions, tweede alinea"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -8126,6 +9256,54 @@
             }
           ],
           "toelichting": "Ernstige problematiek overlapt deels met laag inkomen, niet identiek. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -8517,6 +9695,55 @@
             }
           ],
           "toelichting": "Kleinschalige regionale voorzieningen kunnen te ver raken. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -8940,6 +10167,55 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -9236,6 +10512,60 @@
               "vindplaats": "Nieuwsbericht 11-02-2025, kop Zorgbemiddeling"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-032",
+                  "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht. De zorgverzekeraar bekijkt dan waar de verzekerde snel(ler) terecht kan.",
+                  "vindplaats": "Eerste alinea na de kop, zinnen 3 tot 5"
+                }
+              }
+            },
+            "aannames": [
+              "Bemiddeling verplaatst patienten naar een andere aanbieder. De indicator telt ongewogen gerapporteerde wachttijden per afdeling (derde agendaoptie), geen unieke personen. Verplaatsen laat de gerapporteerde slotduur van de oude afdeling staan. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-032",
+              "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht. De zorgverzekeraar bekijkt dan waar de verzekerde snel(ler) terecht kan.",
+              "vindplaats": "Eerste alinea na de kop, zinnen 3 tot 5"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [],
@@ -9525,6 +10855,54 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -9790,6 +11168,55 @@
             }
           ],
           "toelichting": "Vaste huisarts kan uitstel (1 op 4) en te ver in QU1 beperken. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -10193,6 +11620,55 @@
             }
           ],
           "toelichting": "Meer praktijkhouders in tekortregio's, klasse klein op te ver."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-029",
+                  "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+                  "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+                }
+              }
+            },
+            "aannames": [
+              "Huisartsenzorg en inschrijving sturen verwijzingen, niet de derde agendaoptie per MSZ-afdeling. Geen bron die huisartscapaciteit omzet in het aandeel boven vier weken. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -10613,6 +12089,54 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -10864,6 +12388,60 @@
             }
           ],
           "toelichting": "Proactief bereikt meer dan reactief; QU1-dekking onbekend. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-032",
+                  "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht. De zorgverzekeraar bekijkt dan waar de verzekerde snel(ler) terecht kan.",
+                  "vindplaats": "Eerste alinea na de kop, zinnen 3 tot 5"
+                }
+              }
+            },
+            "aannames": [
+              "Bemiddeling verplaatst patienten naar een andere aanbieder. De indicator telt ongewogen gerapporteerde wachttijden per afdeling (derde agendaoptie), geen unieke personen. Verplaatsen laat de gerapporteerde slotduur van de oude afdeling staan. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-032",
+              "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht. De zorgverzekeraar bekijkt dan waar de verzekerde snel(ler) terecht kan.",
+              "vindplaats": "Eerste alinea na de kop, zinnen 3 tot 5"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ],
+          "aanname": true
         }
       ],
       "overlapMet": [
@@ -11272,7 +12850,9 @@
     {
       "id": "S32",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "wachtlijstbemiddeling-msz",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -11326,6 +12906,37 @@
             }
           ],
           "toelichting": "Garantie geldt voor alle verzekerden, dus ook QU1. Klasse klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "middel",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-S-032",
+              "citaat": "Is er sprake van een wachttijd die langer is dan de Treeknorm? Dan kan de verzekerde dus meteen om zorgbemiddeling vragen bij de zorgverzekeraar. De zorgverzekeraar moet zijn verzekerde, welke polis hij ook heeft, helpen aan een alternatieve zorgaanbieder om te voldoen aan zijn zorgplicht. De zorgverzekeraar bekijkt dan waar de verzekerde snel(ler) terecht kan.",
+              "vindplaats": "Eerste alinea na de kop, zinnen 3 tot 5"
+            },
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "toelichting": "Een harde garantie binnen de veldnorm dwingt extra inkoop of opening van slots, niet alleen verplaatsing. PAC: doelen van 18 weken werden gemist; de Nederlandse Treeknorm is vier weken. Verwacht dichter bij middel (4,3) dan bij klein. Gezocht: NZa, PAC, NAO, VZinfo."
         }
       ],
       "overlapMet": [
@@ -11526,6 +13137,36 @@
           "subdoel": "onvervuld-wachttijd",
           "factor": 0.1,
           "toelichting": "Tabelcel onvervuld-wachtlijst × ggz-patient-zvw op onvervuld-wachttijd in doelgroepoverlap.json, overlapfactorRichtlijn 0.1."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
         }
       ],
       "conflicteertMet": [
@@ -11776,6 +13417,54 @@
             }
           ],
           "toelichting": "Klasse klein op QU1-wachtcel."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -12269,6 +13958,54 @@
               "vindplaats": "Samenvatting, pagina 6"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -12570,6 +14307,54 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -12846,6 +14631,54 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Het instrument raakt jeugdzorg of preventie van mentale klachten, niet gerapporteerde MSZ-polikliniekwachttijden. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -13093,6 +14926,54 @@
             }
           ],
           "toelichting": "Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -13561,6 +15442,54 @@
             }
           ],
           "toelichting": "Wie nu ongecontracteerd gebruikt kan bijbetalen of uitvallen; QU1 is kwetsbaarder. Tegelijk kan gecontracteerd aanbod voor iedereen opengaan. Beide kanten. Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -13971,7 +15900,9 @@
     {
       "id": "S39",
       "doelgroepen": [
-        "onvervuld-wachtlijst"
+        "onvervuld-wachtlijst",
+        "wachtlijstbemiddeling-msz",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -14037,6 +15968,37 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
             }
           ]
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "groot",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "bronnen": [
+            {
+              "id": "SCR-S-034",
+              "citaat": "All of the included studies reported an absolute reduction in WT1 after implementation of the single-entry model. The average percent reduction in WT1 across specialties was greatest for surgical referrals (57%) and urgent internal medicine referrals (40%).",
+              "vindplaats": "Abstract, Results"
+            },
+            {
+              "id": "SCR-S-035",
+              "citaat": "The effect estimates from all included studies were at high risk of bias.",
+              "vindplaats": "Abstract, Results, laatste zin van Results"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ],
+          "toelichting": "Een landelijke wachtrij per prestatie is een single-entry-model. Review: 57% kortere WT1 bij chirurgische verwijzingen, alle studies hoog biasrisico. De NZa-indicator is ongewogen slots, geen wachttijd in dagen. Na die kloof is de verwachte daling van het aandeel boven vier weken ongeveer groot (8,6), niet zeer-groot. Gezocht: NZa, VZinfo, CMAJ Open, PAC."
         }
       ],
       "overlapMet": [
@@ -14117,6 +16079,36 @@
           "subdoel": "onvervuld-wachttijd",
           "factor": 1,
           "toelichting": "Tabelcel onvervuld-wachtlijst × onvervuld-wachtlijst op onvervuld-wachttijd in doelgroepoverlap.json, overlapfactorRichtlijn 1."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S42",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
         }
       ],
       "conflicteertMet": [
@@ -14367,6 +16359,54 @@
             }
           ],
           "toelichting": "Klasse klein."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -14837,6 +16877,54 @@
               "vindplaats": "Samenvatting, pagina 6"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -15107,7 +17195,8 @@
     {
       "id": "S42",
       "doelgroepen": [
-        "geen-huisarts"
+        "geen-huisarts",
+        "treeknorm-polikliniek-overschrijding"
       ],
       "effecten": [
         {
@@ -15178,6 +17267,32 @@
             }
           ],
           "toelichting": "Heropenen regionale ziekenhuizen kan te ver (0,2) raken. Klasse klein."
+        },
+        {
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "indicatief",
+          "klasse": "klein",
+          "richting": "positief",
+          "richtingOnzeker": true,
+          "bronnen": [
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            },
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-031",
+              "citaat": "De omvang van het specialisme en de zorgaanbieder (in termen van hoeveelheid personeel, voorzieningen zoals bedden of productie) worden in deze indicator niet meegewogen. De wachttijd van een kleine afdeling in een perifeer ziekenhuis heeft evenveel invloed op deze indicator als een grote afdeling in een universitair medisch centrum. Daarnaast is deze indicator ongevoelig voor de duur van de wachttijd boven of onder de Treeknorm.",
+              "vindplaats": "Verantwoordingstabel, rij Kanttekening"
+            }
+          ],
+          "toelichting": "Heropenen van regionale ziekenhuizen voegt rapporterende poliklinieken toe. Volume onbekend (centrale 45 miljoen). PAC: extra hubs zonder uitkomststuring lieten wachttijden staan. Klasse klein. Gezocht: PAC, VZinfo, NZa."
         }
       ],
       "overlapMet": [
@@ -15318,6 +17433,36 @@
           "subdoel": "onvervuld-laag-inkomen",
           "factor": 0.167,
           "toelichting": "Tabelcel geen-huisarts × onvervuld-wachtlijst op onvervuld-laag-inkomen in doelgroepoverlap.json, overlapfactorRichtlijn 0.167."
+        },
+        {
+          "maatregel": "S01",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel treeknorm-polikliniek-overschrijding × wachtnorm-polikliniek op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S08",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.4,
+          "toelichting": "Tabelcel geen-huisarts × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.4."
+        },
+        {
+          "maatregel": "S13",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 0.5,
+          "toelichting": "Tabelcel onvervuld-wachtlijst × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 0.5."
+        },
+        {
+          "maatregel": "S32",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
+        },
+        {
+          "maatregel": "S39",
+          "subdoel": "treeknorm-polikliniek",
+          "factor": 1.0,
+          "toelichting": "Tabelcel wachtlijstbemiddeling-msz × treeknorm-polikliniek-overschrijding op treeknorm-polikliniek in doelgroepoverlap.json, overlapfactorRichtlijn 1.0."
         }
       ],
       "conflicteertMet": [
@@ -15607,6 +17752,59 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-024",
+                  "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+                  "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+                }
+              }
+            },
+            "aannames": [
+              "Contractering, stelselregels of een burgerforum zonder extra MSZ-slots. PAC: extra programma's zonder uitkomststuring laten wachttijden staan. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-023",
+              "citaat": "the transformation programmes have not yet met their goals to support elective recovery.",
+              "vindplaats": "Conclusions, tweede alinea"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -15894,6 +18092,54 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -16153,6 +18399,54 @@
               "id": "SCR-S-003",
               "citaat": "\"value\":{\"0\":1.3}",
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+            }
+          ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-030",
+                  "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+                  "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+                }
+              }
+            },
+            "aannames": [
+              "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in de polikliniekreeks. Het instrument werkt via ggz. Verwacht effect onder 0,86 procentpunt."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-030",
+              "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders. Het effect hiervan op de wachttijd tot poliklinisch consult is verwaarloosbaar.",
+              "vindplaats": "Kop Polikliniek, kop Trend, derde opsommingspunt"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
             }
           ]
         }
@@ -16522,6 +18816,59 @@
               "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
             }
           ]
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-024",
+                  "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+                  "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+                }
+              }
+            },
+            "aannames": [
+              "Contractering, stelselregels of een burgerforum zonder extra MSZ-slots. PAC: extra programma's zonder uitkomststuring laten wachttijden staan. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-023",
+              "citaat": "the transformation programmes have not yet met their goals to support elective recovery.",
+              "vindplaats": "Conclusions, tweede alinea"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [],
@@ -16775,6 +19122,59 @@
             }
           ],
           "toelichting": "Electieve MSZ is niet inkomensgericht. Klasse klein op de QU1-wachtcel."
+        },
+        {
+          "2030": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "2035": {
+            "waarde": 0,
+            "laag": 0,
+            "hoog": 0
+          },
+          "subdoel": "treeknorm-polikliniek",
+          "basis": "zonder-deze-maatregel",
+          "soort": "afgeleid",
+          "richting": "positief",
+          "richtingOnzeker": false,
+          "afleiding": {
+            "variabelen": {
+              "nuleffect": {
+                "waarde": 0,
+                "laag": 0,
+                "hoog": 0,
+                "bron": {
+                  "id": "SCR-S-024",
+                  "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+                  "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+                }
+              }
+            },
+            "aannames": [
+              "Extra programma's of arbeid zonder uitkomststuring: NAO/PAC tonen extra capaciteit zonder lagere wachttijden. Horizon 2030/2035: geen bron die dit instrument in procentpunten Treeknorm-polikliniek zet. Verwacht onder 0,86."
+            ],
+            "formule2030": "nuleffect",
+            "formule2035": "nuleffect"
+          },
+          "bronnen": [
+            {
+              "id": "SCR-S-024",
+              "citaat": "While these programmes delivered additional capacity, they did not reduce waiting times as intended.",
+              "vindplaats": "Summary, alinea over diagnostiek en surgical hubs"
+            },
+            {
+              "id": "SCR-S-023",
+              "citaat": "the transformation programmes have not yet met their goals to support elective recovery.",
+              "vindplaats": "Conclusions, tweede alinea"
+            },
+            {
+              "id": "SCR-S-029",
+              "citaat": "Polikliniek (> 4 Weken) Verslagjaar: 2025 | 50,6",
+              "vindplaats": "Tabel Wachttijden medisch specialistische zorg langer dan de Treeknorm, rij Polikliniek (> 4 Weken), kolom Percentage, verslagjaar 2025"
+            }
+          ]
         }
       ],
       "overlapMet": [
@@ -17188,6 +19588,8 @@
     "Geen CPB-, RIVM- of NZa-doorrekening gevonden die een van deze instrumenten uitdrukt in Eurostat hlth_silc_08 (procentpunten onvervulde behoefte).",
     "Geen unieke personen op de ggz-wachtlijst, alleen wachtplekken (NZa).",
     "Geen kruistabel Eurostat-onvervuld maal NZa-wachtplek of huisartsinschrijving.",
-    "Wetten.nl artikel 11 Zvw was in deze run niet als tekst te openen (browsercontrole); zorgplicht is geciteerd uit NZa."
+    "Wetten.nl artikel 11 Zvw was in deze run niet als tekst te openen (browsercontrole); zorgplicht is geciteerd uit NZa.",
+    "Geen CPB-, NZa- of planbureaudoorrekening gevonden die een van deze instrumenten uitdrukt in procentpunten aandeel gerapporteerde polikliniekwachttijden boven vier weken.",
+    "S13 op treeknorm-polikliniek: herallocatie tussen sectoren kan MSZ slots toevoegen of onttrekken; geen kruistabel van minimumnorm maal NZa-polikliniekreeks."
   ]
 }

@@ -170,7 +170,7 @@ for r in dos["scoringen"]:
 for (mid, sd), runs_e in per_paar.items():
     # Een onderbouwde nul (v1.17, zorg 27-11): de toelichting zegt waarom het effect onder de drempel of nul is.
     nulzin = re.compile(
-        r"expliciete 0|expliciete nul|geen (meetbaar |aantoonbaar )?effect|verwaarloos|onder (de )?(helft van )?klein|\bnul\b|= ?0\b"
+        r"expliciete? 0|expliciete? nul|geen (meetbaar |aantoonbaar )?effect|verwaarloos|onder (de )?(helft van )?klein|\bnul\b|= ?0\b"
         r"|onder 0[,.]\d|daalt niet|niet aannemelijk|niet aantoonbaar|geen [a-z-]*(kanaal|instrument|volume)|geen volume"
         r"|verschuift .{0,40}\bniet\b|verandert .{0,40}\bniet\b|produceert geen|horizon(kas)? ?0|kolom leeg|zelfde (horizon|schaal|populatie)"
         r"|helft van klein|te klein (om|voor)|geen .{0,30}kanaal",

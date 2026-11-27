@@ -3,43 +3,43 @@
   "subthema": "toegankelijkheid-wachttijden",
   "iteraties": 1000,
   "seed": 20261030,
-  "nu": 95.22299998706121,
+  "nu": 77.20293022393228,
   "huidigBeleid": {
-    "p10": 89.30607453495556,
-    "p50": 90.98150200021814,
-    "p90": 92.34482992290317
+    "p10": 68.20425692574615,
+    "p50": 71.06643965424355,
+    "p90": 73.37217391874691
   },
   "aiVoorstel": {
-    "p10": 88.82740174736176,
-    "p50": 90.85065764510878,
-    "p90": 92.52455152915745
+    "p10": 68.1205272846519,
+    "p50": 71.05953499311116,
+    "p90": 73.40921978521096
   },
   "verschil": {
-    "p10": -1.2217159953255985,
-    "p50": -0.017788903983394277,
-    "p90": 0.7244739233327682
+    "p10": -0.7684080677837244,
+    "p50": 0,
+    "p90": 0.5824343848555629
   },
   "verschilAantoonbaar": false,
   "beleidsscore": {
-    "p10": 89.41500824987925,
-    "p50": 92.30588278967403,
-    "p90": 95.50747448732892
+    "p10": 92.27938433907326,
+    "p50": 95.06643587467698,
+    "p90": 97.94113762740047
   },
   "achterstand": {
-    "p10": 4.492525512671077,
-    "p50": 7.69411721032597,
-    "p90": 10.584991750120748
+    "p10": 2.058862372599532,
+    "p50": 4.9335641253230165,
+    "p90": 7.720615660926734
   },
   "maat": "som",
-  "onderdelen": 3,
+  "onderdelen": 4,
   "duiding": "klein",
   "voorstel": {
     "maatregelIds": [
       "m-wrr-prioritering",
+      "m-azwa-c3",
       "m-huisarts-huisvesting",
       "m-iza-transformatiemiddelen",
       "m-verwijsdatum",
-      "m-zorgplicht-bemiddeling",
       "m-ggz-groep-hybride",
       "m-ggz-hic-iht",
       "m-ggz-niet-gecontracteerd",
@@ -55,17 +55,17 @@
       "m-fvd-huisarts-tijd"
     ],
     "geschrapt": [
-      "m-azwa-c3",
       "m-azwa-c4",
       "m-eerstelijn-subsidie",
-      "m-treeknormen"
+      "m-treeknormen",
+      "m-zorgplicht-bemiddeling"
     ],
     "afgebouwd": []
   },
   "kostenPerHuishouden": {
-    "p10": -79.96199678746119,
-    "p50": -60.64094554552295,
-    "p90": -43.07373702473659
+    "p10": -59.38095945901725,
+    "p50": -38.497851326969766,
+    "p90": -22.630575434603404
   },
   "breedte": {
     "positief": 0,
@@ -123,28 +123,42 @@
       "id": "onvervuld-laag-inkomen",
       "nu": 93.20843091334895,
       "huidigBeleid": {
-        "p10": 84.95872139347209,
-        "p50": 88.23143005739263,
-        "p90": 90.33880557160937
+        "p10": 84.98113437820865,
+        "p50": 88.00141589791224,
+        "p90": 90.32162014603739
       },
       "aiVoorstel": {
-        "p10": 84.62196774737873,
-        "p50": 87.98142537840687,
-        "p90": 90.41929104525728
+        "p10": 84.96906652591446,
+        "p50": 88.0324771636329,
+        "p90": 90.53238539504252
       }
     },
     {
       "id": "onvervuld-wachttijd",
       "nu": 97.23756906077348,
       "huidigBeleid": {
-        "p10": 92.29531325129913,
-        "p50": 94.00817128743157,
-        "p90": 95.33052684582404
+        "p10": 92.43502142821194,
+        "p50": 94.05297343427574,
+        "p90": 95.27432053418943
       },
       "aiVoorstel": {
-        "p10": 91.63712648745167,
-        "p50": 93.83685472225032,
-        "p90": 95.68042922534015
+        "p10": 92.01813445920486,
+        "p50": 93.8990793745449,
+        "p90": 95.52414225398357
+      }
+    },
+    {
+      "id": "treeknorm-polikliniek",
+      "nu": 41.16279069767442,
+      "huidigBeleid": {
+        "p10": 23.427082241955,
+        "p50": 31.662074106988822,
+        "p90": 37.62315276190001
+      },
+      "aiVoorstel": {
+        "p10": 23.1555744956217,
+        "p50": 31.6308366362186,
+        "p90": 37.6069092632795
       }
     }
   ],
@@ -154,6 +168,7 @@
       "variant": "schaal P25-P75",
       "voorstel": [
         "m-wrr-prioritering",
+        "m-azwa-c3",
         "m-huisarts-huisvesting",
         "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
@@ -168,37 +183,16 @@
         "m-spuk-azwa",
         "m-fvd-huisarts-tijd"
       ],
-      "overlap": 1,
+      "overlap": 0.8333333333333334,
       "beter": true
     },
     {
       "variant": "zonder subdoel onvervuld-laag-inkomen",
       "voorstel": [
         "m-wrr-prioritering",
-        "m-huisarts-huisvesting",
+        "m-azwa-c3",
         "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "overlap": 1,
-      "beter": true
-    },
-    {
-      "variant": "zonder subdoel onvervuld-wachttijd",
-      "voorstel": [
-        "m-wrr-prioritering",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
         "m-ggz-groep-hybride",
         "m-ggz-hic-iht",
         "m-ggz-niet-gecontracteerd",
@@ -211,25 +205,65 @@
       ],
       "overlap": 0.8571428571428571,
       "beter": true
+    },
+    {
+      "variant": "zonder subdoel onvervuld-wachttijd",
+      "voorstel": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "overlap": 0.8571428571428571,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel treeknorm-polikliniek",
+      "voorstel": [
+        "m-wrr-prioritering",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "overlap": 0.7142857142857143,
+      "beter": true
     }
   ],
   "controle": {
-    "voorzichtig": 5.307293695945975,
-    "verwacht": 7.6292923988614945
+    "voorzichtig": 3.1185050149848963,
+    "verwacht": 4.87103131715611
   },
   "bewijs": {
     "aandeelGekwantificeerd": 0,
     "label": "zwak"
   },
-  "aantalPakkettenBekeken": 193,
+  "aantalPakkettenBekeken": 187,
   "kandidaten": [
     {
       "maatregelIds": [
         "m-wrr-prioritering",
-        "m-huisarts-huisvesting",
+        "m-azwa-c3",
         "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
         "m-ggz-groep-hybride",
         "m-ggz-hic-iht",
         "m-ggz-niet-gecontracteerd",
@@ -240,15 +274,16 @@
         "m-spuk-azwa",
         "m-fvd-huisarts-tijd"
       ],
-      "voorzichtig": 5.595731245325379,
-      "verwacht": 7.69411721032597
+      "voorzichtig": 2.9459361000953552,
+      "verwacht": 4.952783919282169
     },
     {
       "maatregelIds": [
         "m-wrr-prioritering",
+        "m-azwa-c3",
         "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
         "m-ggz-groep-hybride",
         "m-ggz-hic-iht",
         "m-ggz-niet-gecontracteerd",
@@ -259,16 +294,96 @@
         "m-spuk-azwa",
         "m-fvd-huisarts-tijd"
       ],
-      "voorzichtig": 5.595731245325379,
-      "verwacht": 7.69411721032597
+      "voorzichtig": 3.20555053348462,
+      "verwacht": 4.9335641253230165
     },
     {
       "maatregelIds": [
         "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-huisarts-huisvesting",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 3.20555053348462,
+      "verwacht": 4.9335641253230165
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-eerstelijn-subsidie",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 2.8292742322400044,
+      "verwacht": 4.843830751671021
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-eerstelijn-subsidie",
         "m-huisarts-huisvesting",
         "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 3.10073605775317,
+      "verwacht": 4.808378827480965
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-eerstelijn-subsidie",
+        "m-huisarts-huisvesting",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 3.10073605775317,
+      "verwacht": 4.808378827480965
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
         "m-ggz-groep-hybride",
         "m-ggz-hic-iht",
         "m-ggz-niet-gecontracteerd",
@@ -280,17 +395,17 @@
         "m-fvd-huisarts-tijd",
         "m-wrr-begroting"
       ],
-      "voorzichtig": 5.4456102835525595,
-      "verwacht": 7.6066488490913855
+      "voorzichtig": 3.03826525849139,
+      "verwacht": 4.807472600204193
     },
     {
       "maatregelIds": [
         "m-wrr-prioritering",
+        "m-azwa-c3",
         "m-azwa-c4",
         "m-huisarts-huisvesting",
         "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
         "m-ggz-groep-hybride",
         "m-ggz-hic-iht",
         "m-ggz-niet-gecontracteerd",
@@ -301,97 +416,16 @@
         "m-spuk-azwa",
         "m-fvd-huisarts-tijd"
       ],
-      "voorzichtig": 5.456510883640749,
-      "verwacht": 7.59050664179675
+      "voorzichtig": 3.0453066858766875,
+      "verwacht": 4.806078562938524
     },
     {
       "maatregelIds": [
         "m-wrr-prioritering",
-        "m-eerstelijn-subsidie",
+        "m-azwa-c3",
         "m-huisarts-huisvesting",
         "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.482690494686148,
-      "verwacht": 7.587005368098531
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-eerstelijn-subsidie",
-        "m-huisarts-huisvesting",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.482690494686148,
-      "verwacht": 7.587005368098531
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.3780947737523945,
-      "verwacht": 7.571410666675234
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-huisarts-huisvesting",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd",
-        "m-wrr-burgerforum"
-      ],
-      "voorzichtig": 5.3808324789379585,
-      "verwacht": 7.5305073769224435
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-huisarts-huisvesting",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
         "m-ggz-groep-hybride",
         "m-ggz-hic-iht",
         "m-ggz-niet-gecontracteerd",
@@ -403,124 +437,16 @@
         "m-fvd-huisarts-tijd",
         "m-treeknormen"
       ],
-      "voorzichtig": 5.391628353485482,
-      "verwacht": 7.52640709701987
+      "voorzichtig": 2.954800191574418,
+      "verwacht": 4.756248060036
     },
     {
       "maatregelIds": [
         "m-wrr-prioritering",
-        "m-wrr-begroting",
-        "m-eerstelijn-subsidie",
+        "m-azwa-c3",
         "m-huisarts-huisvesting",
         "m-iza-transformatiemiddelen",
         "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.348128347924489,
-      "verwacht": 7.487615352746502
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-wrr-begroting",
-        "m-azwa-c4",
-        "m-huisarts-huisvesting",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.337211905039578,
-      "verwacht": 7.476805910492487
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-azwa-c4",
-        "m-eerstelijn-subsidie",
-        "m-huisarts-huisvesting",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.3630663959617895,
-      "verwacht": 7.474184867121323
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-azwa-c4",
-        "m-eerstelijn-subsidie",
-        "m-huisarts-huisvesting",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.3630663959617895,
-      "verwacht": 7.474184867121323
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-eerstelijn-subsidie",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
-        "m-ggz-groep-hybride",
-        "m-ggz-hic-iht",
-        "m-ggz-niet-gecontracteerd",
-        "m-ggz-praktijktoets-acuut",
-        "m-ggz-prikkels-epa",
-        "m-ggz-voorkomen-samenleving",
-        "m-iza-mgn",
-        "m-spuk-azwa",
-        "m-fvd-huisarts-tijd"
-      ],
-      "voorzichtig": 5.266863845376406,
-      "verwacht": 7.458883528346831
-    },
-    {
-      "maatregelIds": [
-        "m-wrr-prioritering",
-        "m-eerstelijn-subsidie",
-        "m-huisarts-huisvesting",
-        "m-iza-transformatiemiddelen",
-        "m-verwijsdatum",
-        "m-zorgplicht-bemiddeling",
         "m-ggz-groep-hybride",
         "m-ggz-hic-iht",
         "m-ggz-niet-gecontracteerd",
@@ -532,8 +458,116 @@
         "m-fvd-huisarts-tijd",
         "m-wrr-burgerforum"
       ],
-      "voorzichtig": 5.28101166537229,
-      "verwacht": 7.403581055138147
+      "voorzichtig": 2.9574477140482944,
+      "verwacht": 4.752141360974548
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-azwa-c4",
+        "m-eerstelijn-subsidie",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 2.704120927350937,
+      "verwacht": 4.740556884395019
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-azwa-c4",
+        "m-eerstelijn-subsidie",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 2.9501089420622293,
+      "verwacht": 4.69146281378886
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c3",
+        "m-azwa-c4",
+        "m-eerstelijn-subsidie",
+        "m-huisarts-huisvesting",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 2.9501089420622293,
+      "verwacht": 4.69146281378886
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-begroting",
+        "m-azwa-c3",
+        "m-azwa-c4",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 2.889604995642492,
+      "verwacht": 4.689896750509007
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-begroting",
+        "m-azwa-c3",
+        "m-eerstelijn-subsidie",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-ggz-groep-hybride",
+        "m-ggz-hic-iht",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-ggz-voorkomen-samenleving",
+        "m-iza-mgn",
+        "m-spuk-azwa",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 2.9277244963776186,
+      "verwacht": 4.684153270500019
     }
   ],
   "uitgesloten": [
@@ -720,26 +754,26 @@
   ],
   "vastPakketScore": null,
   "uitsplitsing": {
-    "totaal": 7.6941172103259845,
+    "totaal": 4.9335641253230165,
     "meetcijfers": 0,
-    "kosten": 5.911132143312486,
-    "bijeffecten": 1.7829850670134988
+    "kosten": 3.86953620923137,
+    "bijeffecten": 1.0640279160916464
   },
   "varianten": {
     "begrensd": {
       "achterstand": {
-        "p10": 4.492525512671077,
-        "p50": 7.6941172103259845,
-        "p90": 10.584991750120748
+        "p10": 2.058862372599583,
+        "p50": 4.941046496217069,
+        "p90": 7.720615660926734
       },
-      "voorzichtig": 5.595731245325385,
+      "voorzichtig": 3.20555053348462,
       "duiding": "klein"
     },
     "zonderBijeffecten": {
       "achterstand": {
-        "p10": 3.2528056724701573,
-        "p50": 5.911132143312486,
-        "p90": 8.422013765164966
+        "p10": 1.222393645856215,
+        "p50": 3.86953620923137,
+        "p90": 6.774870632800527
       }
     }
   },
@@ -747,42 +781,42 @@
     {
       "id": "m-wrr-prioritering",
       "wijziging": "toegevoegd",
-      "marge": 2.852738371148507,
+      "marge": 2.491851586322002,
       "randje": false
     },
     {
       "id": "m-fvd-huisarts-tijd",
       "wijziging": "toegevoegd",
-      "marge": 0.4845605532425221,
+      "marge": 0.7225288230468658,
       "randje": true
-    },
-    {
-      "id": "m-azwa-c3",
-      "wijziging": "geschrapt",
-      "marge": 2.8887649174472925,
-      "randje": false
     },
     {
       "id": "m-azwa-c4",
       "wijziging": "geschrapt",
-      "marge": 0.13922036168463592,
+      "marge": 0.16024384760793264,
       "randje": true
     },
     {
       "id": "m-eerstelijn-subsidie",
       "wijziging": "geschrapt",
-      "marge": 0.1130407506392368,
+      "marge": 0.10481447573144997,
       "randje": true
     },
     {
       "id": "m-treeknormen",
       "wijziging": "geschrapt",
-      "marge": 0.20410289183990304,
+      "marge": 0.25075034191020196,
+      "randje": true
+    },
+    {
+      "id": "m-zorgplicht-bemiddeling",
+      "wijziging": "geschrapt",
+      "marge": 0.659256423870795,
       "randje": true
     }
   ],
-  "berekend": "2026-11-27T13:00:59.050Z",
-  "kaderVersie": 3,
+  "berekend": "2026-11-27T14:18:50.011Z",
+  "kaderVersie": 4,
   "methodiek": "1.14",
   "dossierMethodiek": "1.17",
   "mengvorm": false,

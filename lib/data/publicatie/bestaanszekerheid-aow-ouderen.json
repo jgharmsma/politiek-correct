@@ -1,0 +1,1227 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "aow-ouderen",
+  "naam": "AOW en ouderen",
+  "peildatum": "2026-11-27T01:43:55.843Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "beleidsscore": {
+    "p10": 28.149282379494114,
+    "p50": 45.486144343561435,
+    "p90": 73.85594319009249
+  },
+  "uitsplitsing": {
+    "totaal": 54.513855656438565,
+    "meetcijfers": 38.62063952038362,
+    "kosten": -0.9312717986854722,
+    "bijeffecten": 16.824487934740418
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 26.144056809907514,
+        "p50": 54.513855656438565,
+        "p90": 71.85071762050589
+      },
+      "voorzichtig": 37.63294318231308,
+      "duiding": "duidelijk"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 7.966130198499951,
+        "p50": 37.68936772169815,
+        "p90": 50.779237775813264
+      }
+    }
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0.016666666666666666,
+    "label": "zwak"
+  },
+  "nuEuropa": 61.78306485799067,
+  "maat": "som",
+  "onderdelen": 3,
+  "achterstand": {
+    "p10": 26.144056809907514,
+    "p50": 54.513855656438565,
+    "p90": 71.85071762050589
+  },
+  "duiding": "duidelijk",
+  "huidigBeleid": {
+    "p10": 42.93064016218816,
+    "p50": 48.52230094193766,
+    "p90": 54.23403216781686
+  },
+  "aiVoorstel": {
+    "p10": 52.9365400362759,
+    "p50": 67.18065300851109,
+    "p90": 76.54544764195663
+  },
+  "verschilAantoonbaar": true,
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-leefvormen",
+        "m-aow-flex-later-3j",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-ouderenkortring"
+      ],
+      "overlap": 0.8181818181818182,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel armoederisico-65plus",
+      "voorstel": [
+        "m-aio-ambtshalve",
+        "m-zorgtoeslag-ouderen",
+        "m-aftrek-zorgkosten-ouderen",
+        "m-aio-armoedegrens",
+        "m-ahk-aow-afschaffen",
+        "m-aow-leefvormen",
+        "m-aow-flex-later-3j",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "overlap": 0.6,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel niet-gebruik-aio",
+      "voorstel": [
+        "m-ahk-aow-afschaffen",
+        "m-aio",
+        "m-aow-uitkering",
+        "m-rvu-drempel",
+        "m-aow-leefvormen",
+        "m-aow-flex-later-5j"
+      ],
+      "overlap": 0.45454545454545453,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 36.931037529005906,
+    "verwacht": 55.34725348999466
+  },
+  "kostenPerHuishouden": {
+    "p10": 8.774715754642619,
+    "p50": 14.09095302534821,
+    "p90": 22.290142961997482
+  },
+  "breedte": {
+    "positief": 0.03190705188761004,
+    "negatief": 0.5822298509335976,
+    "neutraal": 0.3858630971787924,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": -1
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": 0
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": 0
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": 2
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": 0
+      },
+      {
+        "groep": "pensioen",
+        "netto": -1
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": 0
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": 0
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "armoederisico-65plus",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de personen van 65 jaar of ouder",
+      "indicator": "At-risk-of-poverty rate van personen van 65 jaar of ouder (ilc_li02, age Y_GE65, MED_EI, B_60)",
+      "huidig": {
+        "waarde": 15.2,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-036",
+          "citaat": "15.2",
+          "vindplaats": "ilc_li02, age=Y_GE65, statinfo=MED_EI, rskpovth=B_60, unit=PC, sex=T, geo=NL, time=2025"
+        }
+      },
+      "schaalBasis": "eu27",
+      "nu": 76.78041543026706,
+      "huidigBeleid": {
+        "p10": 59.832938637453275,
+        "p50": 66.14827037966491,
+        "p90": 70.83161798869848
+      },
+      "aiVoorstel": {
+        "p10": 59.745674098601405,
+        "p50": 66.0663732978203,
+        "p90": 71.00378380490443
+      },
+      "waardeHuidigBeleid": 18.066426305642338,
+      "waardeVoorstel": 18.088505758907644
+    },
+    {
+      "id": "niet-gebruik-aio",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "% van de rechthebbenden",
+      "indicator": "Niet-gebruik van de Aanvullende inkomensvoorziening ouderen: aandeel (potentieel) rechthebbende huishoudens dat de AIO niet ontvangt. CBS/SVB-methode, peildatum 1 januari 2018. De Rekenkamer publiceert een andere schatting voor 2017.",
+      "huidig": {
+        "waarde": 29.8,
+        "jaar": 2018,
+        "bron": {
+          "id": "BES-057",
+          "citaat": "een geschat niet-gebruik van 29,8% van de (potentieel) rechthebbenden. Bij het niet-gebruik gaat het om",
+          "vindplaats": "SZW-notitie bijstand/AIO (open.overheid ronl-57ba2a75), bijlage, CBS Recht en gebruik AIO, peildatum 1 januari 2018"
+        }
+      },
+      "schaalBasis": "anker",
+      "nu": 46.785714285714285,
+      "huidigBeleid": {
+        "p10": 21.300383178374705,
+        "p50": 31.690904476830575,
+        "p90": 41.041067235031306
+      },
+      "aiVoorstel": {
+        "p10": 40.46713543006193,
+        "p50": 69.19464266190795,
+        "p90": 86.79549614426226
+      },
+      "waardeHuidigBeleid": 38.253093492974884,
+      "waardeVoorstel": 17.25100010933155
+    },
+    {
+      "id": "relatief-mediaaninkomen-65plus",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "verhouding",
+      "indicator": "Relative median income ratio (65+): verhouding van het mediane gestandaardiseerde besteedbare inkomen van 65-plussers tot dat van mensen jonger dan 65 (ilc_pnp2). De glossary zegt aged above 65 en aged below 65. De dataset gebruikt leeftijdsklasse Y_GE65, label 65 years or over. Of die grens precies dezelfde personen dekt, is niet vastgesteld.",
+      "huidig": {
+        "waarde": 0.76,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-038",
+          "citaat": "0.76",
+          "vindplaats": "ilc_pnp2, sex=T, statinfo=R_MED_I, age=Y_GE65, geo=NL, time=2025. De dataset heeft geen unit=PC. De verhouding is de eenheid."
+        }
+      },
+      "schaalBasis": "eu27"
+    },
+    {
+      "id": "arbeidsparticipatie-ouderen",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "niet vastgesteld",
+      "indicator": "Aandeel ouderen met betaald werk. Leeftijdsafbakening en reeks niet vastgelegd. Of een hoger aandeel beter is, hangt samen met de AOW-leeftijd en is politiek omstreden.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null,
+      "schaalBasis": null
+    },
+    {
+      "id": "aow-leeftijd",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "jaar",
+      "indicator": "Wettelijke AOW-leeftijd. Niet als reeks uitgewerkt in deze run.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "werknemer",
+      "naam": "Werknemer",
+      "aantalPersonen": 7099700,
+      "kwetsbaar": false
+    },
+    {
+      "id": "zelfstandige",
+      "naam": "Zelfstandige",
+      "aantalPersonen": 1474300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "werkloosheidsuitkering",
+      "naam": "Ontvanger van een werkloosheidsuitkering",
+      "aantalPersonen": 72200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "sociale-voorziening",
+      "naam": "Ontvanger van een sociale voorziening",
+      "aantalPersonen": 572500,
+      "kwetsbaar": false
+    },
+    {
+      "id": "arbeidsongeschikt",
+      "naam": "Arbeidsongeschikte",
+      "aantalPersonen": 544300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "pensioen",
+      "naam": "Pensioenontvanger",
+      "aantalPersonen": 3347100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "schoolkind-student",
+      "naam": "Schoolkind of student",
+      "aantalPersonen": 3993300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "overig-zonder-inkomen",
+      "naam": "Overige personen zonder inkomen",
+      "aantalPersonen": 408100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-buiten-statistiek",
+      "naam": "Overige inwoners buiten de armoedestatistiek en buiten institutionele huishoudens",
+      "aantalPersonen": 142242,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [],
+  "wijzigingen": [
+    {
+      "id": "m-aio-ambtshalve",
+      "actie": "toevoegen",
+      "naam": "Ambtshalve of vereenvoudigde toekenning van de AIO",
+      "instrument": {
+        "instrument": "AIO zonder hoge aanvraagdrempel: de SVB kent toe op beschikbare inkomensgegevens. AOW-niet-gebruik 0,04 procent (2017), AIO 30 procent (2018). Extra uitkeringen vullen een deel van het niet-gebruik. Uitvoering kan dalen per dossier maar stijgt in volume.",
+        "doelgroep": "AOW-gerechtigden met recht op AIO die nu geen aanvraag doen.",
+        "omvang": "30 procent niet-gebruik. Extra uitkeringen vullen een deel daarvan. Vervangt S18. Conflict met S21.",
+        "looptijd": "Doorlopend na wetswijziging en gegevenskoppeling."
+      },
+      "kosten": {
+        "waarde": 90,
+        "laag": 22,
+        "hoog": 360
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 350,
+        "laag": 88,
+        "hoog": 1400
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": -1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-aio-armoedegrens",
+      "actie": "toevoegen",
+      "naam": "AIO verhogen tot de armoedegrens (Kansrijk O4)",
+      "instrument": {
+        "instrument": "De AIO verhogen tot de armoedegrens. Het sociaal minimum voor ouderen lag in 2017 onder die grens: 31 euro per maand voor een alleenstaande en 47 euro voor een paar. Dit wijzigt de hoogte van het sociaal minimum, niet de toegang (ambtshalve AIO).",
+        "doelgroep": "Huishoudens met AIO.",
+        "omvang": "Gebruik 36.900 tot 39.600 huishoudens in 2017. Armoede onder AIO-huishoudens daalt volgens de bron met meer dan 30 procent van 105.000 arme ouderen; armoede in personen daalt met 0,5 procent. Het budgettair beslag is in de bron niet doorgerekend (beperkt). Vervangt S18. Conflict met S26.",
+        "looptijd": "Doorlopend na parameterwijziging."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 2,
+        "hoog": 32
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 30,
+        "laag": 15,
+        "hoog": 60
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": -1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": "m-aio",
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-ahk-aow-afschaffen",
+      "actie": "toevoegen",
+      "naam": "Algemene heffingskorting voor AOW-gerechtigden afschaffen",
+      "instrument": {
+        "instrument": "De algemene heffingskorting voor AOW-gerechtigden wordt afgeschaft. Lastenverzwaring 4,7 miljard.",
+        "doelgroep": "AOW-gerechtigden die nu de algemene heffingskorting ontvangen.",
+        "omvang": "Lastenverzwaring 4,7 miljard euro.",
+        "looptijd": "Doorlopend na wetswijziging."
+      },
+      "kosten": {
+        "waarde": 15,
+        "laag": 4,
+        "hoog": 60
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -4685,
+        "laag": -9370,
+        "hoog": -2342
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": -2
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 11.440968945048493,
+      "randje": false
+    },
+    {
+      "id": "m-aow-flex-later-5j",
+      "actie": "toevoegen",
+      "naam": "AOW tot vijf jaar later actuarieel neutraal laten ingaan",
+      "instrument": {
+        "instrument": "Mogelijkheid de AOW tot maximaal vijf jaar later actuarieel neutraal in te laten gaan. Ombuiging 0,3 miljard in 2030 doordat een deel later instroomt. Uitvoeringstechnisch complex. Leefvormen blijven een apart instrument (S32).",
+        "doelgroep": "AOW-gerechtigden die later willen instromen.",
+        "omvang": "Ombuiging 0,3 miljard euro in 2030. Conflict met S36.",
+        "looptijd": "Doorlopend na invoering."
+      },
+      "kosten": {
+        "waarde": 40,
+        "laag": 10,
+        "hoog": 160
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -300,
+        "laag": -600,
+        "hoog": -150
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 2.0320553183381875,
+      "randje": false
+    },
+    {
+      "id": "m-aow-leefvormen",
+      "actie": "toevoegen",
+      "naam": "Vereenvoudigen van de 21 leefvormen in de AOW",
+      "instrument": {
+        "instrument": "Vereenvoudigen van de 21 leefvormen in de AOW zodat er geen controles aan huis meer nodig zijn, en werken aan uniformering van het partnerbegrip. Geen eurobedrag in de geopende tekst.",
+        "doelgroep": "AOW-gerechtigden van wie de leefvorm nu wordt getoetst, en de uitvoering.",
+        "omvang": "Geen uitkeringsraming. Minder huiscontroles.",
+        "looptijd": "Doorlopend na wetswijziging."
+      },
+      "kosten": {
+        "waarde": -10,
+        "laag": -40,
+        "hoog": -2.5
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -10,
+        "laag": -40,
+        "hoog": -2.5
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 1.8075703250715804,
+      "randje": true
+    },
+    {
+      "id": "m-overlijdensuitkering-aow-afschaffen",
+      "actie": "toevoegen",
+      "naam": "Overlijdensuitkering AOW afschaffen",
+      "instrument": {
+        "instrument": "De uitkering bij overlijden van AOW-gerechtigden en de bijbehorende vakantietoeslag aan nabestaanden worden afgeschaft. Ombuiging 0,3 miljard.",
+        "doelgroep": "Nabestaanden van AOW-gerechtigden.",
+        "omvang": "Ombuiging 0,3 miljard euro.",
+        "looptijd": "Doorlopend na afschaffing."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -300,
+        "laag": -600,
+        "hoog": -150
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": -1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 1.4296941225332205,
+      "randje": true
+    },
+    {
+      "id": "m-aio",
+      "actie": "schrappen",
+      "naam": "Aanvullende inkomensvoorziening ouderen met inkomenstoets",
+      "instrument": {
+        "instrument": "De AIO vult het inkomen van AOW-gerechtigden in Nederland aan tot bijstandsniveau, met vermogenstoets en kostendelersnorm, uitgevoerd door de SVB op aanvraag. Maximum netto inclusief vakantietoeslag per 1 juli 2026: 1.587,34 euro alleenstaande en 2.176,10 euro gehuwd of samenwonend.",
+        "doelgroep": "AOW-gerechtigden in Nederland met inkomen onder de bijstandsnorm.",
+        "omvang": "Uitkeringslasten 581,6 miljoen in 2027, plus 89,6 miljoen tot 2031. Volume 59 duizend huishoudens in 2027. Horizon: lineair 648,8 miljoen in 2030 en 760,8 miljoen in 2035, gemiddelde 705 miljoen. Niet-gebruik 29,8 procent op 1 januari 2018; 30 procent in 2018.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 55,
+        "laag": 27,
+        "hoog": 110
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 705,
+        "laag": 352,
+        "hoog": 1410
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-aow-leeftijd-23",
+      "actie": "schrappen",
+      "naam": "AOW-leeftijd met twee-derde-koppeling aan de levensverwachting",
+      "instrument": {
+        "instrument": "De AOW-leeftijd is 67 jaar in 2026 en 2027, en 67 jaar en 3 maanden van 2028 tot en met 2032. Zij wordt vijf jaar van tevoren vastgesteld met de wettelijke twee-derde-koppeling: een jaar extra resterende levensverwachting vanaf 65 leidt tot acht maanden hogere AOW-leeftijd.",
+        "doelgroep": "Toekomstige AOW-gerechtigden via de leeftijdsformule.",
+        "omvang": "Leeftijd 67 jaar in 2026-2027 en 67 jaar en 3 maanden in 2028-2032. De leeftijdsformule zelf is geen aparte uitgave; het volume-effect zit in S11. Conflict met S10, S34, S13, S31, S12, S15 en S04.",
+        "looptijd": "Doorlopend; leeftijd vijf jaar van tevoren vastgesteld."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.05475427964006485,
+      "randje": true
+    },
+    {
+      "id": "m-aow-partnertoeslag",
+      "actie": "schrappen",
+      "naam": "AOW-partnertoeslag voor instroom van voor 1 april 2015",
+      "instrument": {
+        "instrument": "AOW-gerechtigden die vóór 1 april 2015 de AOW-leeftijd bereikten, kunnen partnertoeslag krijgen als de jongere partner nog geen AOW heeft en weinig inkomen. Nieuwe instroom is gesloten. Afschaffen voor de bestaande doelgroep heeft structureel geen budgettaire gevolgen. Op de horizon 2030/2035 is het kasbedrag daarom 0; de regeling bestaat nog als uitdovend recht.",
+        "doelgroep": "AOW-gerechtigden met instroom vóór 1 april 2015 en een jongere partner zonder AOW en met weinig inkomen.",
+        "omvang": "Uitdovend bestand. Structureel geen budgettaire gevolgen bij afschaffen. Kasbedrag op de horizon 0.",
+        "looptijd": "Uitdovend; geen nieuwe instroom sinds 1 april 2015."
+      },
+      "kosten": {
+        "waarde": 2,
+        "laag": 0.5,
+        "hoog": 8
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 50
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": 10,
+      "marge": 0.010823392797831843,
+      "randje": true
+    },
+    {
+      "id": "m-rvu-drempel",
+      "actie": "schrappen",
+      "naam": "RVU-drempelvrijstelling tot drie jaar voor de AOW-leeftijd",
+      "instrument": {
+        "instrument": "Fiscale vrijstelling van de RVU-heffing voor uitkeringen tot 36 maanden voor de AOW-leeftijd, tot het drempelbedrag. Instroom ongeveer 4.800 personen in 2021 en circa 9.700 in 2022 (55 jaar tot AOW-leeftijd). Sectorregelingen (cao) vullen de fiscale ruimte. Geen eurobedrag voor de vrijstelling in de geopende SZW-tabellen.",
+        "doelgroep": "Werknemers die 36 maanden of minder voor de AOW-leeftijd stoppen via een RVU-uitkering.",
+        "omvang": "Instroom ongeveer 4.800 in 2021 en circa 9.700 in 2022. Drempelbedrag 2.657 euro per maand in 2026 in openbare toelichtingen.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 20,
+        "laag": 5,
+        "hoog": 80
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 310,
+        "laag": 78,
+        "hoog": 1240
+      },
+      "effecten": [
+        {
+          "subdoel": "armoederisico-65plus",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-aio",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "afgeleid"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 2.8467462208050165,
+      "randje": false
+    }
+  ],
+  "aantalMaatregelen": 36,
+  "aantalPakketten": 253,
+  "uitgesloten": 4,
+  "buitenBeoordeling": [],
+  "publiek": null
+}

@@ -1,0 +1,1235 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "toeslagenstelsel",
+  "naam": "Toeslagenstelsel",
+  "peildatum": "2026-11-27T01:42:19.306Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "beleidsscore": {
+    "p10": 23.02891550438804,
+    "p50": 43.874537352119724,
+    "p90": 95.82360298030864
+  },
+  "uitsplitsing": {
+    "totaal": 56.125462647880276,
+    "meetcijfers": 55.149492895545905,
+    "kosten": 1.87170727893038,
+    "bijeffecten": -0.8957375265960081
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 4.176397019691361,
+        "p50": 56.125462647880276,
+        "p90": 76.97108449561196
+      },
+      "voorzichtig": null,
+      "duiding": "geen"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 4.835064169149459,
+        "p50": 57.021200174476284,
+        "p90": 77.82827453912951
+      }
+    }
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0.03333333333333333,
+    "label": "zwak"
+  },
+  "nuEuropa": 40.76850984067478,
+  "maat": "som",
+  "onderdelen": 3,
+  "achterstand": {
+    "p10": 4.176397019691361,
+    "p50": 56.125462647880276,
+    "p90": 76.97108449561196
+  },
+  "duiding": "geen",
+  "huidigBeleid": {
+    "p10": 25.718851174776425,
+    "p50": 30.96699536574244,
+    "p90": 35.57951469668682
+  },
+  "aiVoorstel": {
+    "p10": 32.390829140470714,
+    "p50": 57.86977281399692,
+    "p90": 69.67017159423719
+  },
+  "verschilAantoonbaar": false,
+  "robuust": true,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-volt-huishoudtoelage",
+        "m-automatisch-uitkeren",
+        "m-harmoniseren-begrippen",
+        "m-kot-directe-financiering"
+      ],
+      "overlap": 0.9,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel niet-gebruik-zorgtoeslag",
+      "voorstel": [
+        "m-volt-huishoudtoelage",
+        "m-kot-directe-financiering",
+        "m-automatisch-uitkeren"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel niet-gebruik-huurtoeslag",
+      "voorstel": [
+        "m-cu-huursubsidie-t2",
+        "m-cu-verzilverbare-basiskorting",
+        "m-kot-directe-financiering",
+        "m-d66-huur-onzelfstandig",
+        "m-automatisch-uitkeren"
+      ],
+      "overlap": 0.6923076923076923,
+      "beter": true
+    }
+  ],
+  "controle": null,
+  "kostenPerHuishouden": {
+    "p10": -50.06685753032769,
+    "p50": -34.0020576643668,
+    "p90": -16.218986742961594
+  },
+  "breedte": {
+    "positief": 0.6963038313764975,
+    "negatief": 0.22255795686077412,
+    "neutraal": 0.08113821176272835,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": 1
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": 1
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": 0
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": 2
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": 0
+      },
+      {
+        "groep": "pensioen",
+        "netto": 2
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": -1
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": 0
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "niet-gebruik-zorgtoeslag",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "% van de rechthebbende personen",
+      "indicator": "Niet-gebruik van de zorgtoeslag: aandeel rechthebbende personen dat de toeslag niet ontvangt. CPB, 2018-2021. Panteia/Leiden telt toeslagpartners als 1 en komt voor 2021 op 11,8 procent.",
+      "huidig": {
+        "waarde": 12.4,
+        "jaar": 2021,
+        "bron": {
+          "id": "BES-054",
+          "citaat": "Het aantal niet-gebruikers in de zorgtoeslag ligt met 12,4% aanzienlijk hoger bij het CPB.",
+          "vindplaats": "Panteia/Universiteit Leiden, Monitor niet-gebruik toeslagen 2021, par. 2.8, vergelijking met CPB"
+        }
+      },
+      "schaalBasis": "anker",
+      "nu": 36.082474226804116,
+      "huidigBeleid": {
+        "p10": 20.50804549819015,
+        "p50": 27.454743930593025,
+        "p90": 33.311938231690306
+      },
+      "aiVoorstel": {
+        "p10": 27.67122083991824,
+        "p50": 57.531053740513485,
+        "p90": 71.6898746830469
+      },
+      "waardeHuidigBeleid": 14.073779677464952,
+      "waardeVoorstel": 8.238975574340383
+    },
+    {
+      "id": "niet-gebruik-huurtoeslag",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de rechthebbende huishoudens",
+      "indicator": "Niet-gebruik van de huurtoeslag: aandeel rechthebbende huishoudens dat de toeslag niet ontvangt. CPB, 2018-2021. Panteia/Leiden komt voor 2021 op 11,0 procent.",
+      "huidig": {
+        "waarde": 12.0,
+        "jaar": 2021,
+        "bron": {
+          "id": "BES-054",
+          "citaat": "Het percentage niet-gebruikers in de huurtoeslag is in de monitor 11,0%, terwijl het in de CPB-rapportage op 12,0% ligt.",
+          "vindplaats": "Panteia/Universiteit Leiden, Monitor niet-gebruik toeslagen 2021, par. 2.8"
+        }
+      },
+      "schaalBasis": "anker",
+      "nu": 45.45454545454545,
+      "huidigBeleid": {
+        "p10": 26.109035335544583,
+        "p50": 35.3273331141008,
+        "p90": 41.55814391622079
+      },
+      "aiVoorstel": {
+        "p10": 36.75924701320256,
+        "p50": 56.968585543703874,
+        "p90": 70.5783255125336
+      },
+      "waardeHuidigBeleid": 14.227986714897824,
+      "waardeVoorstel": 9.466911180385146
+    },
+    {
+      "id": "niet-gebruik",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de rechthebbenden",
+      "indicator": "Niet-gebruik van het kindgebonden budget. CPB: 8,5 procent in 2021, bijna 15 procent in 2016. Snapshot SZW-synthese: 7 procent in 2020 (Athmer et al.). Context zodat zorg- en huurtoeslag de meetellende set vormen zonder drie overlappende niet-gebruikpercentages (H11.38, H11.33).",
+      "huidig": {
+        "waarde": 8.5,
+        "jaar": 2021,
+        "bron": {
+          "id": "BES-053",
+          "citaat": "Bij het kindgebonden budget nam het niet-gebruik in de periode 2016 tot en met 2021 af van bijna 15% naar 8,5%.",
+          "vindplaats": "CPB Onbenut recht, p. 3"
+        }
+      },
+      "schaalBasis": null
+    },
+    {
+      "id": "terugvorderingen-toeslagen",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "niet vastgesteld",
+      "indicator": "Omvang of aandeel huishoudens met een terugvordering van huurtoeslag, zorgtoeslag of kindgebonden budget. Niet gemeten in deze run.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null,
+      "schaalBasis": null
+    },
+    {
+      "id": "uitvoeringslast-toeslagen",
+      "naam": null,
+      "rol": "vrijheid",
+      "eenheid": "niet vastgesteld",
+      "indicator": "Administratieve lasten van aanvraag, wijziging en terugvordering van toeslagen voor huishoudens en uitvoerders, bij gelijk doelbereik. Niet gemeten.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "werknemer",
+      "naam": "Werknemer",
+      "aantalPersonen": 7099700,
+      "kwetsbaar": false
+    },
+    {
+      "id": "zelfstandige",
+      "naam": "Zelfstandige",
+      "aantalPersonen": 1474300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "werkloosheidsuitkering",
+      "naam": "Ontvanger van een werkloosheidsuitkering",
+      "aantalPersonen": 72200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "sociale-voorziening",
+      "naam": "Ontvanger van een sociale voorziening",
+      "aantalPersonen": 572500,
+      "kwetsbaar": false
+    },
+    {
+      "id": "arbeidsongeschikt",
+      "naam": "Arbeidsongeschikte",
+      "aantalPersonen": 544300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "pensioen",
+      "naam": "Pensioenontvanger",
+      "aantalPersonen": 3347100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "schoolkind-student",
+      "naam": "Schoolkind of student",
+      "aantalPersonen": 3993300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "overig-zonder-inkomen",
+      "naam": "Overige personen zonder inkomen",
+      "aantalPersonen": 408100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-buiten-statistiek",
+      "naam": "Overige inwoners buiten de armoedestatistiek en buiten institutionele huishoudens",
+      "aantalPersonen": 142242,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [],
+  "wijzigingen": [
+    {
+      "id": "m-volt-huishoudtoelage",
+      "actie": "toevoegen",
+      "naam": "Inkomensonafhankelijke huishoudtoelage in plaats van toeslagen (Volt)",
+      "instrument": {
+        "instrument": "Inkomensonafhankelijke huishoudtoelage: 3.240 euro plus 1.262 per volwassene, 3.137 per kind, 3.974 voor een alleenstaande ouder; studenten uitgezonderd. Zorg-, huur- en kindtoeslag vervallen. Groot deel dient breder inkomen dan dit subthema; hier omdat het de toeslagen vervangt.",
+        "doelgroep": "Huishoudens, studenten uitgezonderd.",
+        "omvang": "Intensivering 59,9 miljard euro. Vervangt S08, S33, S44. Conflict met S38, S35, S31, S21, S45, S12.",
+        "looptijd": "Doorlopend na stelselwijziging."
+      },
+      "kosten": {
+        "waarde": 200,
+        "laag": 50,
+        "hoog": 800
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 60100,
+        "laag": 30050,
+        "hoog": 120200
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 2
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": -1
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": [
+        "m-zorgtoeslag",
+        "m-huurtoeslag",
+        "m-wkb"
+      ],
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-dienst-toeslagen",
+      "actie": "schrappen",
+      "naam": "Uitvoering Dienst Toeslagen (Awir-loket)",
+      "instrument": {
+        "instrument": "Eén uitvoeringsorganisatie voor huurtoeslag, zorgtoeslag, kindgebonden budget en kinderopvangtoeslag, inclusief voorschotten en definitieve vaststelling.",
+        "doelgroep": "Aanvragers en ontvangers van die vier regelingen.",
+        "omvang": "Apparaatsuitgaven 215,9 miljoen euro in 2030 en 210,0 miljoen in 2031; toegerekende uitgaven Belastingdienst 211,4 miljoen in 2030. Horizon: 216 plus 211 is 427 miljoen. Het piekbedrag 2027 (2.128 miljoen) bevat hersteloperatie; dat kaspad telt niet als jaarbedrag 2030/2035.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 427,
+        "laag": 210,
+        "hoog": 658
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 427,
+        "laag": 210,
+        "hoog": 658
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-harmoniseren-begrippen",
+      "actie": "schrappen",
+      "naam": "Harmoniseren van begrippen en voorwaarden van inkomensregelingen",
+      "instrument": {
+        "instrument": "Harmoniseren van begrippen en voorwaarden van inkomensondersteunende regelingen, inclusief sociale zekerheid en toeslagen.",
+        "doelgroep": "Ontvangers van inkomensregelingen en toeslagen, en uitvoerders.",
+        "omvang": "Geen eurobedrag.",
+        "looptijd": "Doorlopend na wetswijziging."
+      },
+      "kosten": {
+        "waarde": 20,
+        "laag": 5,
+        "hoog": 80
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 20,
+        "laag": 5,
+        "hoog": 80
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-huur-eigen-bijdrage-plus",
+      "actie": "schrappen",
+      "naam": "Hogere eigen bijdrage huurtoeslag met 0,58 euro per maand",
+      "instrument": {
+        "instrument": "De eigen bijdrage in de huurtoeslag gaat 0,58 euro per maand omhoog.",
+        "doelgroep": "Ontvangers van huurtoeslag.",
+        "omvang": "Circa 1,6 miljoen huishoudens. Mediaan inkomenseffect 0,0 procent. Volume 1,6 miljoen keer 0,58 keer 12 is ongeveer 11 miljoen ombuiging. Aanname dat de parameter blijft. Vervangt S33. Conflict met S05, S10.",
+        "looptijd": "Doorlopend na 2027."
+      },
+      "kosten": {
+        "waarde": 2,
+        "laag": 0.5,
+        "hoog": 8
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -11,
+        "laag": -22,
+        "hoog": -5.5
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": [
+        "m-huurtoeslag"
+      ],
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-huurtoeslag",
+      "actie": "schrappen",
+      "naam": "Huurtoeslag (Wet op de huurtoeslag)",
+      "instrument": {
+        "instrument": "Huurtoeslag voor huurders met een hoge huur ten opzichte van het inkomen. In 2026 onder meer afschaffen van de maximale huurgrens en plus 7,58 euro per maand.",
+        "doelgroep": "Huurders tot de inkomens- en huurgrenzen van de regeling.",
+        "omvang": "Circa 1,6 miljoen huishoudens. Uitgaven 6.746,0 miljoen euro in 2027 en 7.330,7 miljoen in 2030. Horizon 7.331 miljoen. Uitvoering in S40. Conflict met S43, S18, S03, S27, S14, S46, S38, S35, S10, S05, S13, S11, S26, S29.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1.25,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 7331,
+        "laag": 6746,
+        "hoog": 7550
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "direct-gemeten"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 2
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-kinderopvangtoeslag",
+      "actie": "schrappen",
+      "naam": "Kinderopvangtoeslag",
+      "instrument": {
+        "instrument": "Inkomensafhankelijke tegemoetkoming in de kosten van formele kinderopvang, als voorschot. Hoofddoel is betaalbare opvang en arbeidsparticipatie; dat meet dit subthema niet.",
+        "doelgroep": "Ouders met formele kinderopvang tot de inkomensgrens.",
+        "omvang": "Uitgaven 6.606,8 miljoen euro in 2027 en 8.743,2 miljoen in 2030. Directe financiering staat als S07. Conflict met S07.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 10,
+        "laag": 2.5,
+        "hoog": 40
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 8743,
+        "laag": 6607,
+        "hoog": 8810
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-kindregeling-samenvoeging",
+      "actie": "schrappen",
+      "naam": "Samenvoegen kinderbijslag en kindgebonden budget",
+      "instrument": {
+        "instrument": "Kinderbijslag en kindgebonden budget worden samengevoegd tot één kindregeling met een hoger vast en een lager variabel bedrag, bij één uitvoerder, met maandelijkse gezamenlijke storting.",
+        "doelgroep": "Huishoudens met kinderen die kinderbijslag of kindgebonden budget ontvangen.",
+        "omvang": "Geen eurobedrag voor de overdracht in de aankondiging. 3,3 miljoen euro in 2027 voor uitwerking (incidenteel, horizon 0). De structurele overdracht blijft die van kinderbijslag plus kindgebonden budget. Kinderbijslag zelf hoort bij een ander subthema. Vervangt S44. Conflict met S22, S19, S20, S30, S25, S12.",
+        "looptijd": "Meerjarige samenvoeging; geen eindjaar genoemd."
+      },
+      "kosten": {
+        "waarde": 40,
+        "laag": 10,
+        "hoog": 160
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 40,
+        "laag": 0,
+        "hoog": 160
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": [
+        "m-wkb"
+      ],
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-vermogensgrens-zorg-wkb",
+      "actie": "schrappen",
+      "naam": "Lagere vermogensgrens zorgtoeslag en kindgebonden budget",
+      "instrument": {
+        "instrument": "De vermogensgrens van zorgtoeslag en kindgebonden budget daalt in 2027 met 30.686 euro. Vanaf 2028 gaat de grens van de zorgtoeslag naar het heffingvrije vermogen.",
+        "doelgroep": "Aanvragers van zorgtoeslag en kindgebonden budget met vermogen rond de grens.",
+        "omvang": "Geen eurototaal in de geopende alinea. Dekking van extra toeslaguitgaven door het partnerbegrip. Conflict met S01.",
+        "looptijd": "Stap in 2027; verdere verlaging zorgtoeslag vanaf 2028."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1.25,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -200,
+        "laag": -800,
+        "hoog": -50
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": -1
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": -1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-wkb",
+      "actie": "schrappen",
+      "naam": "Kindgebonden budget",
+      "instrument": {
+        "instrument": "Inkomensafhankelijk kindgebonden budget als voorschot.",
+        "doelgroep": "Huishoudens met kinderen tot de inkomensgrens van de regeling.",
+        "omvang": "Uitgaven 4.985,1 miljoen euro in 2027 en 4.575,0 miljoen in 2030. Horizon 4.575 miljoen. Uitvoering in S40. Conflict met S25, S18, S03, S30, S27, S17, S22, S19, S20, S01, S16, S37, S46, S38, S15, S35, S12.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1.25,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 4575,
+        "laag": 4541,
+        "hoog": 4985
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 2
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 1
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-zorgtoeslag",
+      "actie": "schrappen",
+      "naam": "Zorgtoeslag (Awir)",
+      "instrument": {
+        "instrument": "Inkomensafhankelijke zorgtoeslag als tegemoetkoming in de nominale Zvw-premie en het eigen risico, als voorschot. Maximaal 1.680 euro voor een alleenstaande en 3.223 euro voor een paar in 2027.",
+        "doelgroep": "Huishoudens met recht op zorgtoeslag tot de inkomens- en vermogensgrens.",
+        "omvang": "Uitgaven 8.119,6 miljoen euro in 2027 en 8.560,8 miljoen in 2030. Horizon 8.561 miljoen (kolom 2030); 2035 ontbreekt en is gelijk gehouden. Uitvoering in S40. Conflict met S42, S04, S18, S03, S27, S36, S32, S34, S46, S38, S35, S24, S45.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1.25,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 8561,
+        "laag": 8120,
+        "hoog": 8791
+      },
+      "effecten": [
+        {
+          "subdoel": "niet-gebruik-zorgtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "direct-gemeten"
+          ]
+        },
+        {
+          "subdoel": "niet-gebruik-huurtoeslag",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 1
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 2
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 1
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 1
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 2,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    }
+  ],
+  "aantalMaatregelen": 46,
+  "aantalPakketten": 29,
+  "uitgesloten": 4,
+  "buitenBeoordeling": [
+    {
+      "id": "m-kinderopvangtoeslag",
+      "naam": "Kinderopvangtoeslag",
+      "thema": "jeugd-gezin",
+      "reden": "Meer dan de helft van het geld dient betaalbare kinderopvang en arbeidsparticipatie, die dit kader niet meet. Het subthema meet niet-gebruik van zorg- en huurtoeslag."
+    },
+    {
+      "id": "m-kot-directe-financiering",
+      "naam": "Afschaffen kinderopvangtoeslag door directe financiering",
+      "thema": "jeugd-gezin",
+      "reden": "Variant van de kinderopvangtoeslag; hoofddoel blijft betaalbare opvang, niet de meetellende niet-gebruikindicatoren."
+    }
+  ],
+  "publiek": null
+}

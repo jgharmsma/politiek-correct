@@ -1,6 +1,6 @@
 {
   "thema": "zorg",
-  "versie": 3,
+  "versie": 4,
   "status": "goedgekeurd",
   "peildatum": "2026-11-27",
   "huishoudens": {
@@ -301,7 +301,7 @@
     {
       "id": "toegankelijkheid-wachttijden",
       "naam": "Toegankelijkheid en wachttijden",
-      "status": "goedgekeurd",
+      "status": "concept",
       "volledigheid": "uitgewerkt",
       "subdoelen": [
         {
@@ -548,7 +548,7 @@
           "uitkomstdoelen": [
             "D4"
           ],
-          "toelichting": "Alleen de hoofdreden wachtlijst, hele bevolking 16+. NL 2025: 0,2%. P10 is 0,1 en P90 is 3,72. De schaal is bruikbaar maar de Nederlandse reeks ligt dicht bij nul. 2017 is 0,0 met vlag n (not significant). Die waarde blijft in de tienjaarsreeks. Ter vergelijking, eerste kwintiel,zelfde reden, NL 2025: 0,6% (ZRG-004). Dat is geen apart subdoel, om binnen de grens van vijf subdoelen te blijven. Samenstellingswaarschuwing: als mensen van reden wisselen (wachtlijst naar te duur of omgekeerd) verandert dit percentage zonder dat vaststaat dat zij de zorg alsnog kregen. Laag 2: het aandeel volwassenen dat een nodig medisch onderzoek niet kreeg omdat er een wachtlijst was. Geen wachttijd in weken (KL-ZRG-006). Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6).",
+          "toelichting": "Alleen de hoofdreden wachtlijst, hele bevolking 16+. NL 2025: 0,2%. P10 is 0,1 en P90 is 3,72. De schaal is bruikbaar maar de Nederlandse reeks ligt dicht bij nul. 2017 is 0,0 met vlag n (not significant). Die waarde blijft in de tienjaarsreeks. Ter vergelijking, eerste kwintiel,zelfde reden, NL 2025: 0,6% (ZRG-004). Dat is geen apart subdoel, om binnen de grens van vijf subdoelen te blijven. Samenstellingswaarschuwing: als mensen van reden wisselen (wachtlijst naar te duur of omgekeerd) verandert dit percentage zonder dat vaststaat dat zij de zorg alsnog kregen. Laag 2: het aandeel volwassenen dat een nodig medisch onderzoek niet kreeg omdat er een wachtlijst was. Deze maat blijft meetellen (H11.21): zij ziet wie de zorg niet kreeg. De duur van wachten tot een poliklinisch consult staat in treeknorm-polikliniek. Uitkomstdoel alleen D4. D2 is verwijderd: de indicator meet toegang, niet gezondheid (H11.20, H11.6).",
           "vergelijkingEersteKwintiel": {
             "waarde": 0.6,
             "jaar": 2025,
@@ -558,6 +558,97 @@
               "vindplaats": "hlth_silc_08, quant_inc=QU1, reason=WLIST, age=Y_GE16, sex=T, geo=NL, time=2025"
             }
           },
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
+        },
+        {
+          "id": "treeknorm-polikliniek",
+          "rol": "doel",
+          "omschrijving": "Wie een poliklinisch consult in de medisch-specialistische zorg nodig heeft, wacht niet langer dan de Treeknorm",
+          "indicator": "Aandeel gerapporteerde wachttijden tot een poliklinisch consult in de medisch-specialistische zorg (ziekenhuizen en zelfstandige behandelcentra) dat langer is dan vier weken (Treeknorm polikliniek). Teller en noemer zijn wachttijden, geen unieke personen. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee.",
+          "eenheid": "% van de gerapporteerde wachttijden tot een poliklinisch consult",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
+            },
+            "aanvullend": [
+              {
+                "id": "ZRG-008",
+                "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
+                "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              },
+              {
+                "id": "ZRG-051",
+                "citaat": "De Treeknorm voor poliklinische zorg en diagnostiek is 4 weken.",
+                "vindplaats": "VZinfo, prestatie-indicatoren wachttijden msz, interpretatie, verslagjaar 2025"
+              }
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft, niet dit percentage. De Treeknorm is een veldnorm, geen wettelijke maximumtermijn. De NZa-beleidsregel draagt tijdige toegang. Uitkomstdoel alleen D4: de indicator meet of een gerapporteerde wachttijd de veldnorm overschrijdt, niet de gezondheid (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
+          },
+          "huidig": {
+            "waarde": 50.6,
+            "jaar": 2025,
+            "bron": {
+              "id": "ZRG-050",
+              "citaat": "In 2025 was ruim de helft (50,6 procent) van de wachttijden tot een poliklinisch consult in de medisch specialistische zorg langer dan de geaccepteerde duur van vier weken.",
+              "vindplaats": "CBS Monitor brede welvaart, SDG 3, alinea Wachttijden, peiljaar 2025, pagina bijgewerkt 20-5-2026"
+            }
+          },
+          "schaal": {
+            "p10": 0,
+            "p90": 86,
+            "basis": "anker",
+            "jaar": 2025,
+            "bron": {
+              "id": "ZRG-051",
+              "citaat": "Wachttijd poliklinisch consult langer dan de Treeknorm 2010-2025",
+              "vindplaats": "VZinfo, tekst bij de grafiek polikliniek (sla de grafiek over). Anker 100 bij 0 procent (het probleem bestaat niet, H11.50). Anker 0 bij 86: max van de gemeten reeks na de methodebreuk (50,6 in 2025) en de bovenkant van de basislijn in 2035 (86)."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 21.5,
+            "p75": 64.5
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 50.6,
+              "laag": 50.6,
+              "hoog": 68.3
+            },
+            "2035": {
+              "waarde": 50.6,
+              "laag": 50.6,
+              "hoog": 86
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "ZRG-051",
+              "citaat": "Door meerdere veranderingen van de bron en methode zijn de percentages van 2010-2018, 2019-2020 en 2021-2025 niet goed met elkaar te vergelijken.",
+              "vindplaats": "VZinfo, toelichting onder de grafiek polikliniek. Reeks na de breuk van 2021, uit de geopende grafiekdata: 41,1 (2021), 44,5 (2022), 47,5 (2023), 49,1 (2024), 50,6 (2025). OLS-helling +2,36 procentpunt per jaar. Onbegrensde trend: 62,4 in 2030 en 74,2 in 2035. Gemeten bereik 41,1 tot 50,6. Midden begrensd op 50,6 (H11.23). Laag = geen verandering (50,6). Hoog = helling maal 1,5: 68,3 en 86,0 (H11.27), binnen bereik 0 tot 100. CBS (ZRG-050) noemt 2025 ruim 9 procentpunt hoger dan 2021."
+            }
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "Medisch-specialistische zorg, geen ggz (H11.30): ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in deze reeks (ZRG-051). NL 2025: 50,6%. Geen EU-27 (VZinfo: internationale vergelijking niet beschikbaar). Geen tien vergelijkbare meetjaren: methodebreuken 2019 en 2021 (H11.12, H11.16, H11.22). Ankerschaal H11.50: 100 bij 0 procent, 0 bij 86. Vijf metingen 2021-2025, standaardtrend. CBS: 9 procentpunt hoger dan 2021. De indicator telt wachttijden, niet personen, en weegt kleine en grote afdelingen gelijk. Zij is ongevoelig voor hoe ver boven of onder de vier weken iemand wacht (ZRG-051). Alleen D4. H11.21: wie geen afspraak maakt ontbreekt; dat deel meet onvervuld-wachttijd. Overlap met onvervuld-wachttijd is klein: EU-SILC telt wie de zorg niet kreeg, deze maat telt hoe lang gerapporteerde wachttijden duren. Behandeling boven zeven weken (42,0% in 2025, dalend) is niet als tweede meetellend doel opgenomen (H11.33, dezelfde aanbieders).",
+          "definitie": {
+            "id": "ZRG-051",
+            "citaat": "aantal wachttijden voor polikliniek/diagnostiek/behandeling langer dan de Treeknorm",
+            "vindplaats": "VZinfo verantwoordingstabel, rij Berekening, teller. Noemer op dezelfde rij: totaal aantal wachttijden voor polikliniek/behandeling/diagnostiek."
+          },
+          "afbakeningGgz": {
+            "id": "ZRG-051",
+            "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders.",
+            "vindplaats": "VZinfo, toelichting onder de grafiek polikliniek"
+          },
+          "kennislacune": "KL-ZRG-021",
           "bereik": {
             "min": 0,
             "max": 100
@@ -1557,13 +1648,13 @@
     },
     {
       "id": "KL-ZRG-005",
-      "omschrijving": "H11.30, binnen één subthema: onvervuld-totaal is context omdat het de wachtlijstreden (zelfde bevolking) en het eerste kwintiel (zelfde kenmerk, deelgroep) bevat. onvervuld-te-duur-totaal is context omdat het het eerste kwintiel van dezelfde reden bevat. Meetellend blijven onvervuld-wachttijd, onvervuld-laag-inkomen en onvervuld-te-duur-laag-inkomen. Die drie zijn niet elkaars totaal, maar overlappen deels. Scoringsruns tellen een persoon met één hoofdreden één keer: de reden te duur op onvervuld-te-duur-laag-inkomen, de reden wachtlijst op onvervuld-wachttijd, en op onvervuld-laag-inkomen alleen het deel dat daar nog niet in zit (vooral de reden te ver, en wat niet al op de andere twee is gezet). De toetser controleert die afbakening (H11.6). De redenen sluiten elkaar uit per persoon. Over subthema's: de cel eerste kwintiel x te duur zit in onvervuld-laag-inkomen en in onvervuld-te-duur-laag-inkomen. H11.30 geldt binnen één subthema. De themascore telt die cel twee keer. Scoringsruns zetten overlapMet over de subthema's.",
+      "omschrijving": "H11.30, binnen één subthema: onvervuld-totaal is context omdat het de wachtlijstreden (zelfde bevolking) en het eerste kwintiel (zelfde kenmerk, deelgroep) bevat. onvervuld-te-duur-totaal is context omdat het het eerste kwintiel van dezelfde reden bevat. Meetellend in toegankelijkheid-wachttijden: onvervuld-wachttijd, onvervuld-laag-inkomen en treeknorm-polikliniek. De eerste twee zijn EU-SILC (personen, onvervulde behoefte). De derde is NZa-wachttijden (gerapporteerde slots, duur boven de Treeknorm). Dat zijn verschillende eenheden; H11.33 geldt niet als meer-dan-helft-overlap van dezelfde populatie. Scoringsruns tellen een persoon met één hoofdreden één keer op de SILC-subdoelen: de reden te duur op onvervuld-te-duur-laag-inkomen (ander subthema), de reden wachtlijst op onvervuld-wachttijd, en op onvervuld-laag-inkomen alleen het deel dat daar nog niet in zit (vooral de reden te ver). Een effect op treeknorm-polikliniek is geen SILC-effect. De toetser controleert die afbakening (H11.6). Over subthema's: de cel eerste kwintiel x te duur zit in onvervuld-laag-inkomen en in onvervuld-te-duur-laag-inkomen. H11.30 geldt binnen één subthema. De themascore telt die cel twee keer. Scoringsruns zetten overlapMet over de subthema's. Ggz-wachtplekken horen bij wachtenden-ggz, niet bij treeknorm-polikliniek.",
       "benodigdeData": "Geen extra bron voor de samenhang. In de scoring wel een afbakening per maatregel, zoals hier beschreven."
     },
     {
       "id": "KL-ZRG-006",
-      "omschrijving": "Geen politiek doel in de eenheid van de Eurostat-indicator. De NZa sluit voor wachttijden aan bij veldnormen zoals de Treeknormen (ZRG-008). Die normen zijn termijnen in weken, niet een percentage onvervulde behoefte. politiekDoel blijft leeg.",
-      "benodigdeData": "Alleen invullen als een wet, kabinet of parlement een doel in dezelfde eenheid vaststelt (percentage personen met onvervulde behoefte)."
+      "omschrijving": "Geen politiek doel in de eenheid van de Eurostat-indicator. Voor treeknorm-polikliniek is de veldnorm vier weken (ZRG-051). Dat is geen wet, kabinetsdoel of parlementair getal in procent wachttijden, daarom blijft politiekDoel leeg (4.2, H11.25). De NZa-beleidsregel sluit voor wachttijden aan bij veldnormen (ZRG-008).",
+      "benodigdeData": "Alleen invullen als een wet, kabinet of parlement een doel in dezelfde eenheid vaststelt (percentage wachttijden boven de Treeknorm, of percentage personen met onvervulde behoefte)."
     },
     {
       "id": "KL-ZRG-007",
@@ -1639,6 +1730,11 @@
       "id": "KL-ZRG-020",
       "omschrijving": "CBS-signaal P-11 noemt overgewicht, roken en overmatig alcoholgebruik. Het kader meet roken direct (leefstijl-laag-inkomen, EHIS eerste kwintiel) en de gezondheidsuitkomst via vermijdbare-sterfte. Overgewicht en alcohol hebben geen eigen meetellende indicator. Alcoholgerelateerde oorzaken staan op de preventable-lijst (ZRG-048); overgewicht heeft geen inkomensreeks die aan H11.22 voldoet. Ze tellen dus alleen indirect mee via vermijdbare-sterfte, niet als aparte leefstijluitkomst.",
       "benodigdeData": "EU-vergelijkbare reeks van overgewicht en van overmatig alcoholgebruik naar inkomen, met minstens tien meetjaren of zes metingen over vijftien jaar (H11.22, H11.26)."
+    },
+    {
+      "id": "KL-ZRG-021",
+      "omschrijving": "treeknorm-polikliniek telt gerapporteerde wachttijden, niet unieke personen, en weegt afdelingen niet naar omvang. De maat is ongevoelig voor de duur boven of onder vier weken. Geen inkomensuitsplitsing. Geen EU-27. Reeksbreuken in 2019 en 2021; de trend gebruikt 2021-2025. 2021 dekt alleen augustus-december. Wie geen afspraak maakt of acute zorg nodig heeft, ontbreekt.",
+      "benodigdeData": "Unieke wachtenden tot een poliklinisch consult, bij voorkeur naar inkomen, met tien vergelijkbare meetjaren of een EU-reeks in dezelfde definitie."
     }
   ]
 }

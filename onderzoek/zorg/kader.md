@@ -1,7 +1,15 @@
-# Kader Zorg (versie 3, herstel na kader.toets-2)
+# Kader Zorg (versie 4, herstel wachtmaat toegankelijkheid-wachttijden)
 
-Peildatum: 2026-11-27. Bronnen gecontroleerd: 2026-11-27. Status kader: goedgekeurd. Subthema's: toegankelijkheid-wachttijden, kosten-eigen-risico en ouderenzorg goedgekeurd; ggz en preventie concept na herstel.
-Methode: `docs/methodiek.md` v1.17, hoofdstuk 4, 9 en H11. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ZRG-001 t/m ZRG-049, met gaten). Voorbeeld van de kostentekst: `onderzoek/bestaanszekerheid/kader.json` versie 3.
+Peildatum: 2026-11-27. Bronnen gecontroleerd: 2026-11-27. Status kader: goedgekeurd. Subthema's: kosten-eigen-risico en ouderenzorg goedgekeurd; toegankelijkheid-wachttijden, ggz en preventie concept.
+Methode: `docs/methodiek.md` v1.17, hoofdstuk 4, 9 en H11. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ZRG-001 t/m ZRG-051, met gaten). Voorbeeld van de kostentekst: `onderzoek/bestaanszekerheid/kader.json` versie 3.
+
+## Wat er veranderde in versie 4 (herstelronde dossiertoets toegankelijkheid-wachttijden)
+
+Blokkerend punt uit `onderzoek/zorg/toegankelijkheid-wachttijden/dossier.toets.md`: de EU-SILC-wachtlijstreden meet niet de duur of omvang van wachten. Daardoor zag het rekenmodel de werking van wachtlijstbemiddeling, wachtnormen en capaciteit niet (H11.20, H11.24, les 35).
+
+1. **Nieuwe meetellende uitkomst `treeknorm-polikliniek`.** Aandeel gerapporteerde wachttijden tot een poliklinisch consult in de medisch-specialistische zorg langer dan vier weken. 50,6 procent in 2025 (CBS SDG 3, ZRG-050; reeks VZinfo/NZa, ZRG-051). Geen ggz: ziekenhuispsychiatrie zit vanaf 1 juli 2023 in de ggz-cijfers (H11.30). Geen EU-27. Vijf vergelijkbare meetjaren 2021-2025 na de methodebreuk van augustus 2021. Ankerschaal 0 tot 86 procent (H11.50). Basislijn 2030 en 2035: midden 50,6, band tot 68,3 en 86,0. Alleen D4. Subthema op `concept`.
+2. **EU-SILC blijft meetellen waar dat de andere kant van toegang is (H11.21).** `onvervuld-wachttijd` (0,2 procent, reden wachtlijst) telt wie de zorg niet kreeg. `onvervuld-laag-inkomen` blijft de verdeling. `onvervuld-totaal` blijft context (H11.30). SILC naar context zetten zou de kant "zorg gemist" weghalen terwijl de nieuwe maat alleen gerapporteerde wachttijden ziet. Nederland staat bij SILC nabij P10; bij de Treeknorm-maat op 50,6 procent. Dat is dezelfde les 35: de Europese toegangsvraag toont geen groot probleem, de wachtnorm wel.
+3. **Niet gekozen.** Gemiddelde wachttijd in weken (grafieken per specialisme, geen landelijk totaal in de geopende tabel). Aandeel behandeling boven zeven weken (42,0 procent in 2025, dalend): zelfde aanbieders als de polikliniekreeks, H11.33. OECD electieve chirurgie (heup, knie, staar): geen volledige EU-27, reeksbreuken in de Nederlandse aanlevering, en de OESO-API gaf in deze run 403. NZa-ggz-wachtplekken horen bij `wachtenden-ggz`.
 
 ## Wat er veranderde in versie 3 (herstelronde)
 
@@ -25,7 +33,7 @@ Versie 1 (31-10-2026, methodiek 1.2) hield twee uitgewerkte Eurostat-subthema's 
 
 | Subthema | Volledigheid | Wat er ligt |
 |---|---|---|
-| `toegankelijkheid-wachttijden` | uitgewerkt | Eurostat onvervulde zorg, zoals versie 1. Kosten hernoemd. Onverzekerden ingevuld als context. |
+| `toegankelijkheid-wachttijden` | uitgewerkt | Eurostat onvervulde zorg plus Treeknorm-polikliniek (50,6 procent in 2025). Kosten hernoemd. Onverzekerden context. |
 | `kosten-eigen-risico` | uitgewerkt | Eurostat reden te duur. Eigen risico blijft context (middel). |
 | `ggz` | uitgewerkt | 108.878 wachtplekken (okt 2024), ankerschaal. Verdeling naar inkomen leeg (terugval 4.1). |
 | `ouderenzorg` | uitgewerkt | 18.175 Wlz-wachtenden VV (1 jan 2026), ankerschaal. Ernstige mantelzorgbelasting 11 procent (2024). Verdeling Wlz naar inkomen leeg. |
@@ -37,15 +45,25 @@ De startlijst uit methodiek H3 is aangehouden.
 
 Eurostat-toegang (versie 1) is ongewijzigd: P10/P90 van de EU-27 in 2025, tien meetjaren 2016-2025, standaardtrend met begrenzing H11.23 en H11.27. Rekentabel: zie versie 1 en `kader.toets.md` ronde 2.
 
-Nieuwe EU-27-schalen: preventable sterfte 2023 en EHIS-rokers eerste kwintiel 2019. Ankersschalen (H11.50) voor ggz-wachtplekken, Wlz-wachtenden en ernstige mantelzorgbelasting: 100 bij nul (het probleem bestaat niet), 0 bij het maximum van de slechtste meting en de bovenkant van de basislijn in 2030 en 2035.
+Nieuwe EU-27-schalen: preventable sterfte 2023 en EHIS-rokers eerste kwintiel 2019. Ankersschalen (H11.50) voor ggz-wachtplekken, Wlz-wachtenden, ernstige mantelzorgbelasting en (vanaf versie 4) het aandeel polikliniek-wachttijden boven de Treeknorm: 100 bij nul (het probleem bestaat niet), 0 bij het maximum van de slechtste meting en de bovenkant van de basislijn in 2030 en 2035.
 
 Het kosten-subdoel heeft geen waarde en geen schaal (H11.1). Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (ZRG-015).
 
 ## 2. Toegankelijkheid en wachttijden
 
-Ongewijzigd in de Eurostat-cellen (versie 1). `maatschappelijke-kosten` vervangt `netto-budgettaire-last`.
+Eurostat-cellen ongewijzigd. `maatschappelijke-kosten` vervangt `netto-budgettaire-last`. `verzekeringsplicht` toont 19.560 onverzekerden eind 2025 (ZRG-038), context (H11.14).
 
-`verzekeringsplicht` toont 19.560 onverzekerden eind 2025 (ZRG-038). Dat is de uitkomst, niet de plicht. Context: of de plicht moet blijven is omstreden (H11.14). De bron onderschat mensen zonder BRP-adres.
+**Versie 4, wachtmaat.** Meetellend:
+
+1. `onvervuld-laag-inkomen` (verdeling): 1,3 procent in 2025, EU-27. Blijft meetellen: lage inkomens en de drie toegangsredenen, inclusief wachtlijst (4.1, H11.21).
+2. `onvervuld-wachttijd` (doel): 0,2 procent, reden wachtlijst. Blijft meetellen: wie de zorg niet kreeg (H11.21). Nederland ligt nabij P10; dat is geen reden om de maat te schrappen, wel om er een wachtnorm naast te zetten (les 35).
+3. `treeknorm-polikliniek` (doel, nieuw): 50,6 procent van de gerapporteerde wachttijden tot een poliklinisch consult langer dan vier weken (ZRG-050, ZRG-051). Reeks na de breuk van augustus 2021: 41,1; 44,5; 47,5; 49,1; 50,6. OLS +2,36 procentpunt per jaar. Midden 2030 en 2035: 50,6 (begrensd). Hoog: 68,3 en 86,0. Anker 0 tot 86. Alleen D4. Geen ggz (ziekenhuispsychiatrie vanaf 1 juli 2023 bij ggz-aanbieders). Geen unieke personen.
+4. `maatschappelijke-kosten`.
+5. `onvervuld-totaal` en `verzekeringsplicht` blijven context.
+
+H11.38: drie meetellende uitkomsten plus kosten. Behandeling boven zeven weken (42,0 procent in 2025, dalend) is niet als vierde doel opgenomen: dezelfde aanbieders als de polikliniekreeks (H11.33). OECD-wachttijden electieve chirurgie: geen volledige EU-27 in de geopende publicatie, Nederlandse reeksbreuken, API in deze run 403.
+
+Percentielen van de ankerschaal: p25 = 21,5 en p75 = 64,5 (een kwart van 86 naar binnen).
 
 ## 3. Kosten en eigen risico
 
@@ -109,6 +127,7 @@ KL-ZRG-001 tot KL-ZRG-012 blijven, met bijgewerkte tekst waar een reeks is ingev
 - KL-ZRG-018 vaccinatiegraad informed consent
 - KL-ZRG-019 zoeklacune beleving 0-15, institutioneel, restgroep
 - KL-ZRG-020 overgewicht en alcohol uit P-11, alleen indirect via vermijdbare sterfte
+- KL-ZRG-021 treeknorm-polikliniek: geen personen, geen inkomen, geen EU-27, reeksbreuken
 
 ## 10. Verdeling gezocht, niet gevonden
 

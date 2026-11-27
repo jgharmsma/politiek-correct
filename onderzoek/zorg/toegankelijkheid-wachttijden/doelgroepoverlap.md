@@ -4,15 +4,15 @@ Status: concept. Peildatum 27 november 2026. Gedeelde invoer voor scoringsruns (
 
 ## Conclusie
 
-De meetellende subdoelen zijn **onvervuld-wachttijd** (0,2 procent van de 16-plus met hoofdreden wachtlijst, Eurostat 2025) en **onvervuld-laag-inkomen** (1,3 procent van het eerste kwintiel, drie toegangsredenen). Binnen het eerste kwintiel is de wachtlijstreden 0,6 procent. Onder gelijke kwintielgrootte zit daarmee ongeveer **60 procent** van de landelijke Eurostat-wachtlijstgroep in het eerste kwintiel. De drie toegangsredenen sluiten elkaar uit per persoon (een hoofdreden).
+De meetellende subdoelen zijn **onvervuld-wachttijd** (0,2 procent van de 16-plus met hoofdreden wachtlijst, Eurostat 2025), **onvervuld-laag-inkomen** (1,3 procent van het eerste kwintiel, drie toegangsredenen) en **treeknorm-polikliniek** (50,6 procent van de gerapporteerde wachttijden tot een poliklinisch consult boven vier weken, CBS/VZinfo 2025). Binnen het eerste kwintiel is de wachtlijstreden 0,6 procent. Onder gelijke kwintielgrootte zit daarmee ongeveer **60 procent** van de landelijke Eurostat-wachtlijstgroep in het eerste kwintiel. De drie toegangsredenen sluiten elkaar uit per persoon (een hoofdreden).
 
 NZa-wachtplekken ggz (ruim 100.000, waarvan 62.598 buiten de Treeknorm in 2024) en de schatting zonder huisarts (45.000 tot 194.000) zijn andere grootheden: puntmeting van wachtplekken of inschrijving, geen unieke personen, geen medisch-onderzoek-vraag. Die aandelen van de 16-plus (ongeveer 0,66 procent en 0,30 tot 1,28 procent) mogen niet bij 0,2 procent Eurostat-WLIST worden opgeteld. Overlap daartussen is aanname met Frechet-band.
 
-Zekerheid: hoog voor de Eurostat-cellen, de CAK-onverzekerden (19.560 in 2025) en de VWS-telling 62.598; midden voor de NZa-orde 100.000; laag voor elke kruising van zorgsoort maal inkomen.
+Zekerheid: hoog voor de Eurostat-cellen, de CAK-onverzekerden (19.560 in 2025), de VWS-telling 62.598 en de 50,6 procent polikliniek-Treeknorm; midden voor de NZa-orde 100.000; laag voor elke kruising van zorgsoort of slots maal inkomen, en voor het aantal geslaagde bemiddelingen.
 
 ## Wat deze file doet
 
-Scoringsruns moeten overlap op onvervuld-wachttijd en onvervuld-laag-inkomen paarsgewijs onderbouwen. Deze file is de gedeelde feitelijke basis: groepen en regelingen, geen maatregelnamen en geen partijen. Het rekenmodel leest haar niet zelf; de hoofdagent zet de cijfers in het sjabloon.
+Scoringsruns moeten overlap op onvervuld-wachttijd, onvervuld-laag-inkomen en treeknorm-polikliniek paarsgewijs onderbouwen. Deze file is de gedeelde feitelijke basis: groepen en regelingen, geen maatregelnamen en geen partijen. Het rekenmodel leest haar niet zelf; de hoofdagent zet de cijfers in het sjabloon.
 
 Het kostensubdoel heeft geen persoonsgroep.
 
@@ -52,6 +52,26 @@ Kwintielen zijn een partitie. De drie Eurostat-hoofdredenen in het eerste kwinti
 | Geen huisarts | 0,039 (band ruim) | aanname |
 | Onverzekerd | 0,006 (0-0,02) | aanname |
 
+## Bereik: aandeel van gerapporteerde polikliniekslots (treeknorm-polikliniek)
+
+Noemer: gerapporteerde wachttijden tot een poliklinisch consult (derde vrije plek, tweewekelijks, ziekenhuizen en zbc). Geen unieke personen. Geen openbare telling van het aantal slots. Acute zorg en herhaalconsulten zitten er niet in. Ziekenhuispsychiatrie vanaf 1 juli 2023 niet.
+
+| Groep | Aandeel | Soort |
+|---|---|---|
+| Boven Treeknorm (indicator) | 0,506 | bron |
+| Binnen Treeknorm | 0,494 | bron (complement) |
+| Wachtnorm vier weken | 1,00 | bron |
+| Rapportage per specialisme | 1,00 | bron |
+| Bemiddelingsplicht (Treeknorm overschreden) | 0,506 | bron (plicht, niet gebruik) |
+| Eerste kwintiel | 0,20 (0,10-0,35) | aanname |
+| Overige kwintielen | 0,80 (0,65-0,90) | aanname |
+| Ggz-wachtlijst / ggz buiten Treeknorm | 0 (0-0,02) | bron (afbakening) |
+| Onverzekerd | 0 (0-0,01) | aanname |
+| Geen huisarts | 0,005 (0-0,02) | aanname |
+| Eurostat-wachtlijst | 0,01 (0-0,05) | aanname |
+
+Overschrijding en binnen-norm zijn een partitie. Bemiddelingsplicht dekt in deze file dezelfde slots als overschrijding; het aantal uitgevoerde bemiddelingen is niet gevonden.
+
 ## Overlapmatrix (kernparen)
 
 Elk paar staat in `doelgroepoverlap.json` onder `overlap`, met `subdoel`, `aandeel`, `laag`, `hoog` en `bronOfAanname`. Factor: `aandeel_beide / min(bereikA, bereikB)`.
@@ -67,6 +87,12 @@ Elk paar staat in `doelgroepoverlap.json` onder `overlap`, met `subdoel`, `aande
 | Geen huisarts en onverzekerd | 0 | 0 | bron (definitie Rekenkamer) |
 | Ggz-wachtlijst en Eurostat-wachtlijst | 0,0006 (0,0001-0,002) | 0,30 | aanname |
 | Kwintiel 1 en Eurostat-wachtlijst | 0,0012 | 0,60 | aanname |
+| Overschrijding en binnen-norm (slots) | 0 | 0 | bron (partitie) |
+| Overschrijding en wachtnorm | 0,506 | 1,00 | bron (deelverzameling) |
+| Bemiddelingsplicht en overschrijding | 0,506 | 1,00 | bron (zelfde drempel) |
+| Ggz-wachtlijst en overschrijding | 0 (0-0,02) | 0 | bron (afbakening) |
+| Kwintiel 1 en overschrijding | 0,1506 (0,05-0,20) | 0,75 | aanname |
+| Eurostat-wachtlijst en overschrijding | 0,005 (0-0,01) | 0,50 | aanname |
 
 Overige paren: Frechet-interval. Bij inkomens- en toegangsachterstanden ligt het midden tussen onafhankelijkheid en de bovengrens.
 
@@ -77,6 +103,10 @@ Overige paren: Frechet-interval. Bij inkomens- en toegangsachterstanden ligt het
 3. Inkomensvoorrang raakt de QU1-wachtlijstcel (0,6 procent van QU1, 60 procent van landelijke WLIST). Op onvervuld-laag-inkomen telt daarnaast te ver; te duur hoort bij het zustersubthema.
 4. Huisartsinschrijving verschuift de Eurostat-wachtlijstindicator alleen als mensen daardoor een nodig onderzoek wel kregen. Dat is een andere drempel; overlapfactor laag.
 5. Overlap in doelgroep is een bovengrens van overlap in effect.
+6. Capaciteit of bemiddeling MSZ-polikliniek en ggz-wachtlijst raken grotendeels verschillende wachttijden (factor richtlijn 0). Tel ze niet op.
+7. Treeknorm, wachtinformatie en bemiddelingsplicht MSZ raken dezelfde polikliniekslots boven vier weken (factor 1 op treeknorm-polikliniek). Gebruik is onbekend; de plicht dekt de overschrijding.
+8. Extra slots in één specialisme raken niet automatisch alle slots: de reeks is per specialisme aangeleverd maar niet naar omvang gewogen. Zonder volumedeling blijft de overlap tussen twee specialismen onbekend (kennislacune).
+9. Een effect op treeknorm-polikliniek is geen SILC-effect. Lage overlapfactor met onvervuld-wachttijd.
 
 ## Niet gevonden
 
@@ -87,6 +117,11 @@ Overige paren: Frechet-interval. Bij inkomens- en toegangsachterstanden ligt het
 - Inkomensverdeling van ggz-wachtplekken, huisartsinschrijving of CAK-onverzekerden.
 - SCP- of RIVM-kruising van onvervulde medische behoefte maal deze groepen in een geopende tabel.
 - Gratis microdata (CBS Remote Access, EU-SILC UDB).
+- Openbare telling van het aantal gerapporteerde polikliniekslots (noemer van 50,6 procent).
+- Naar omvang gewogen aandeel boven de Treeknorm per specialisme.
+- Landelijk aantal gevraagde of geslaagde wachtlijstbemiddelingen MSZ.
+- Inkomensverdeling van NZa-polikliniekslots.
+- Vektis-tabel unieke verzekerden boven de Treeknorm polikliniek (gratis open data niet gevonden).
 
 ## Gebruik in een volgende scoringsrun
 
@@ -95,3 +130,4 @@ Overige paren: Frechet-interval. Bij inkomens- en toegangsachterstanden ligt het
 3. Hoofdredenen niet optellen.
 4. Ggz-wachtplekken niet optellen bij Eurostat-WLIST.
 5. Geen maatregel- of partijnamen in deze file houden.
+6. Op treeknorm-polikliniek: bemiddeling en Treeknorm als dezelfde 50,6 procent slots, tenzij een bron het gebruik van bemiddeling raamt.

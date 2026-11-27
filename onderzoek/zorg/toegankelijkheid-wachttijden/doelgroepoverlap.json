@@ -47,6 +47,21 @@
       "definitie": "Geen persoonsgroep. Kostenoverlap volgt de maatregelen, niet deze file.",
       "aantalPersonen": null,
       "toelichting": "Het kostensubdoel heeft geen doelgroepaandeel. Gedeelde uitvoering telt eenmaal (methodiek 4.4)."
+    },
+    {
+      "subdoel": "treeknorm-polikliniek",
+      "rol": "doel",
+      "definitie": "Gerapporteerde wachttijden tot een poliklinisch consult in de medisch-specialistische zorg (ziekenhuizen en zelfstandige behandelcentra). Teller en noemer zijn wachttijden, geen unieke personen. Elke twee weken de derde vrije plek in de agenda. Geen spoed, geen herhaalconsult. Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee.",
+      "aantalPersonen": null,
+      "jaar": 2025,
+      "statusCijfer": "geen personentelling; eenheid is gerapporteerde wachttijden",
+      "huidigPercentage": 50.6,
+      "bronPercentage": {
+        "id": "ZRG-DO-TW-027",
+        "citaat": "In 2025 was ruim de helft (50,6 procent) van de wachttijden tot een poliklinisch consult in de medisch specialistische zorg langer dan de geaccepteerde duur van vier weken.",
+        "vindplaats": "CBS Monitor brede welvaart, SDG 3, alinea Wachttijden, peiljaar 2025"
+      },
+      "toelichting": "CBS en VZinfo geven beide 50,6 procent in 2025. De noemer (aantal gerapporteerde slots) is niet als openbare telling geopend. Kleine en grote afdelingen wegen gelijk (VZinfo kanttekening)."
     }
   ],
   "gebruikVoorScoring": {
@@ -127,6 +142,31 @@
       "id": "verzekerd-zvw",
       "naam": "Overige ingezetenen tegenover de getelde onverzekerden (restgroep)",
       "type": "verzekering"
+    },
+    {
+      "id": "treeknorm-polikliniek-overschrijding",
+      "naam": "Gerapporteerde wachttijden tot een poliklinisch consult langer dan vier weken",
+      "type": "wachtstatus-zorgsoort"
+    },
+    {
+      "id": "treeknorm-polikliniek-binnen-norm",
+      "naam": "Gerapporteerde wachttijden tot een poliklinisch consult van hoogstens vier weken",
+      "type": "wachtstatus-zorgsoort"
+    },
+    {
+      "id": "wachtlijstbemiddeling-msz",
+      "naam": "Wachttijden waarbij de aanbieder moet wijzen op bemiddeling door de zorgverzekeraar (Treeknorm overschreden)",
+      "type": "wachtstatus-zorgsoort"
+    },
+    {
+      "id": "wachtnorm-polikliniek",
+      "naam": "Veldnorm van vier weken tot een poliklinisch consult (Treeknorm)",
+      "type": "wachtstatus-zorgsoort"
+    },
+    {
+      "id": "rapportage-per-specialisme",
+      "naam": "Wachttijden tot een poliklinisch consult, aangeleverd per specialisme",
+      "type": "wachtstatus-zorgsoort"
     }
   ],
   "bereik": [
@@ -562,6 +602,308 @@
         "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
       },
       "aanname": "Complement."
+    },
+    {
+      "regeling": "eerste-kwintiel",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.2,
+      "laag": 0.1,
+      "hoog": 0.35,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Geen inkomensuitsplitsing van NZa-wachttijden. Midden 0,20 alsof elke gerapporteerde wachttijd een persoon 16-plus is en kwintielen even groot zijn. Band ruimer dan bij SILC, omdat slots geen personen zijn en grote afdelingen niet zwaarder wegen.",
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielaandeel 0,20 toegepast op wachttijdslots. Eenheden verschillen."
+    },
+    {
+      "regeling": "overige-kwintielen",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.8,
+      "laag": 0.65,
+      "hoog": 0.9,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Complement van het eerste kwintiel in dezelfde slots-noemer.",
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Complement van aandeel eerste kwintiel."
+    },
+    {
+      "regeling": "onvervuld-wachtlijst",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.01,
+      "laag": 0.0,
+      "hoog": 0.05,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "EU-SILC telt wie een nodig onderzoek niet kreeg. Deze populatie telt hoe lang wie al een afspraak maakt moet wachten. Dat zijn verschillende drempels. Geen kruistabel. Midden laag: de meeste gerapporteerde slots horen bij mensen die wel een afspraak hebben.",
+      "bron": {
+        "id": "ZRG-DO-TW-001",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=TOTAL, reason=WLIST, celwaarde 0.2"
+      },
+      "aanname": "Geen koppeling SILC maal NZa-slot. Midden 0,01 van de slots."
+    },
+    {
+      "regeling": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.013,
+      "laag": 0.0,
+      "hoog": 0.05,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Zelfde eenheidsverschil. 1,3 procent is een personengraad in QU1, geen aandeel van MSZ-slots.",
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      },
+      "aanname": "Personengraad als ruwe bovenkant van het slot-aandeel."
+    },
+    {
+      "regeling": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.006,
+      "laag": 0.0,
+      "hoog": 0.03,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "0,6 procent van QU1 is een andere grootheid dan slots boven de Treeknorm.",
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Geen kruising SILC-QU1-WLIST maal NZa-polikliniekslot."
+    },
+    {
+      "regeling": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.005,
+      "laag": 0.0,
+      "hoog": 0.03,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Hoofdreden te duur sluit wachtlijst uit in SILC. Op slots is de kruising onbekend en naar verwachting klein.",
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      },
+      "aanname": "Geen kruising te duur maal polikliniekslot."
+    },
+    {
+      "regeling": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Hoofdreden te ver is een andere drempel dan wachtduur tot een consult.",
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      },
+      "aanname": "Geen kruising te ver maal polikliniekslot."
+    },
+    {
+      "regeling": "ggz-wachtlijst",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Ziekenhuispsychiatrie telt vanaf 1 juli 2023 niet mee in het jaarcijfer poliklinisch consult. Het effect op dat cijfer is volgens VZinfo verwaarloosbaar. Bovenkant 0,02 vangt restoverlap van mensen die zowel een ggz-wachtplek als een MSZ-slot hebben; het slot zelf blijft een MSZ-slot.",
+      "bron": {
+        "id": "ZRG-DO-TW-031",
+        "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult.",
+        "vindplaats": "VZinfo, toelichting onder de grafiek polikliniek"
+      },
+      "aanname": "Restoverlap personen ggz en MSZ is geen overlap van dezelfde wachttijd."
+    },
+    {
+      "regeling": "ggz-buiten-treeknorm",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Zelfde afbakening: ggz-Treeknormplekken zitten niet in de polikliniekreeks MSZ.",
+      "bron": {
+        "id": "ZRG-DO-TW-031",
+        "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult.",
+        "vindplaats": "VZinfo, toelichting onder de grafiek polikliniek"
+      },
+      "aanname": "Ggz-wachtplekken zijn een andere reeks."
+    },
+    {
+      "regeling": "ggz-patient-zvw",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.1,
+      "laag": 0.0,
+      "hoog": 0.25,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Ongeveer 10 procent van de 16-plus is ggz-patient Zvw. Of dat aandeel ook onder MSZ-polikliniekslots geldt, is niet geteld. Het slot blijft een MSZ-wachttijd.",
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Personenaandeel ggz toegepast op slots. Eenheden verschillen."
+    },
+    {
+      "regeling": "geen-huisarts",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.005,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Zonder huisarts is verwijzing naar de specialist lastiger. Wie in de NZa-reeks zit, heeft al een afspraak gemaakt. Ondervertegenwoordiging is aannemelijk. Geen kruistabel.",
+      "bron": {
+        "id": "ZRG-DO-TW-018",
+        "citaat": "Tussen de 45.000 en 194.000 mensen in Nederland hebben geen huisarts",
+        "vindplaats": "Algemene Rekenkamer, webrapport huisartsen, pagina inschrijving huisartsenpraktijk"
+      },
+      "aanname": "Geen kruising huisartsinschrijving maal polikliniekslot."
+    },
+    {
+      "regeling": "onverzekerd",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Aanlevering geldt voor instellingen MSZ over electieve zorg. CAK-onverzekerden vallen buiten de Zvw-verzekerdenkring. Passantenzorg is niet geteld. Bovenkant 0,01.",
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Geen telling onverzekerden in NZa-wachttijden."
+    },
+    {
+      "regeling": "verzekerd-zvw",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.995,
+      "laag": 0.98,
+      "hoog": 1.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Complement van de aanname onverzekerd in dezelfde slots-noemer.",
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Complement van onverzekerd."
+    },
+    {
+      "regeling": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.506,
+      "laag": 0.506,
+      "hoog": 0.506,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Dit is de meetellende indicator: 50,6 procent van de gerapporteerde wachttijden tot een poliklinisch consult langer dan vier weken, 2025.",
+      "bron": {
+        "id": "ZRG-DO-TW-027",
+        "citaat": "In 2025 was ruim de helft (50,6 procent) van de wachttijden tot een poliklinisch consult in de medisch specialistische zorg langer dan de geaccepteerde duur van vier weken.",
+        "vindplaats": "CBS Monitor brede welvaart, SDG 3, alinea Wachttijden, peiljaar 2025"
+      }
+    },
+    {
+      "regeling": "treeknorm-polikliniek-binnen-norm",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.494,
+      "laag": 0.494,
+      "hoog": 0.494,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Complement: 1 - 0,506 = 0,494. Partitie van dezelfde noemer.",
+      "bron": {
+        "id": "ZRG-DO-TW-027",
+        "citaat": "In 2025 was ruim de helft (50,6 procent) van de wachttijden tot een poliklinisch consult in de medisch specialistische zorg langer dan de geaccepteerde duur van vier weken.",
+        "vindplaats": "CBS Monitor brede welvaart, SDG 3, alinea Wachttijden, peiljaar 2025"
+      },
+      "aanname": "Complement van 50,6 procent."
+    },
+    {
+      "regeling": "wachtlijstbemiddeling-msz",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.506,
+      "laag": 0.506,
+      "hoog": 0.506,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Bij overschrijding van de Treeknorm moet de instelling wijzen op bemiddeling. ZN gebruikt dezelfde drempel van vier weken voor MSZ. Dit is het bereik van de plicht/het aanbod, niet het aantal geslaagde bemiddelingen. Dat aantal is niet landelijk geopend.",
+      "bron": {
+        "id": "ZRG-DO-TW-041",
+        "citaat": "In aanvulling op het eerste lid geldt, dat een instelling de patiënt mondeling of schriftelijk informeert over de mogelijkheid van wachtlijstbemiddeling door diens zorgverzekeraar, indien haar wachttijden voor behandeling, polikliniekbezoek of diagnostiek de Treeknorm overschrijden.",
+        "vindplaats": "NZa NR/REG-2421, artikel 6 lid 2"
+      }
+    },
+    {
+      "regeling": "wachtnorm-polikliniek",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 1.0,
+      "laag": 1.0,
+      "hoog": 1.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "De veldnorm van vier weken geldt voor de toegang tot de polikliniek. Alle gerapporteerde polikliniekslots in deze populatie worden daaraan getoetst.",
+      "bron": {
+        "id": "ZRG-DO-TW-029",
+        "citaat": "De Treeknorm voor poliklinische zorg en diagnostiek is 4 weken.",
+        "vindplaats": "VZinfo, interpretatie indicator, verslagjaar 2025"
+      }
+    },
+    {
+      "regeling": "rapportage-per-specialisme",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 1.0,
+      "laag": 1.0,
+      "hoog": 1.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Aanlevering van polikliniekbezoek is per specialisme. Elk slot in de populatie valt onder een specialisme. Het volume per specialisme (welk aandeel van de slots) is niet openbaar gewogen naar omvang.",
+      "bron": {
+        "id": "ZRG-DO-TW-036",
+        "citaat": "Het aanleveren van de wachttijd voor polikliniekbezoek geschiedt op het niveau van de specialismen, weergegeven met een cijfer in bijlage 1 bij deze regeling",
+        "vindplaats": "NZa NR/REG-2421, artikel 4, polikliniekbezoek"
+      }
     }
   ],
   "overlap": [
@@ -3830,6 +4172,619 @@
         "citaat": "19.560 personen",
         "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
       }
+    },
+    {
+      "regelingA": "treeknorm-polikliniek-overschrijding",
+      "regelingB": "treeknorm-polikliniek-binnen-norm",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Partitie van dezelfde noemer: langer dan vier weken of niet.",
+      "bronOfAanname": "Een wachttijd is of boven of op/onder de Treeknorm.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-027",
+        "citaat": "In 2025 was ruim de helft (50,6 procent) van de wachttijden tot een poliklinisch consult in de medisch specialistische zorg langer dan de geaccepteerde duur van vier weken.",
+        "vindplaats": "CBS Monitor brede welvaart, SDG 3, alinea Wachttijden, peiljaar 2025"
+      }
+    },
+    {
+      "regelingA": "treeknorm-polikliniek-overschrijding",
+      "regelingB": "wachtnorm-polikliniek",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.506,
+      "laag": 0.506,
+      "hoog": 0.506,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De overschrijding is een deelverzameling van alle slots waarop de veldnorm van vier weken wordt toegepast. Factor 1: 0,506/0,506.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-029",
+        "citaat": "De Treeknorm voor poliklinische zorg en diagnostiek is 4 weken.",
+        "vindplaats": "VZinfo, interpretatie indicator, verslagjaar 2025"
+      }
+    },
+    {
+      "regelingA": "treeknorm-polikliniek-binnen-norm",
+      "regelingB": "wachtnorm-polikliniek",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.494,
+      "laag": 0.494,
+      "hoog": 0.494,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Deelverzameling van alle slots onder de veldnorm. Factor 1.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-029",
+        "citaat": "De Treeknorm voor poliklinische zorg en diagnostiek is 4 weken.",
+        "vindplaats": "VZinfo, interpretatie indicator, verslagjaar 2025"
+      }
+    },
+    {
+      "regelingA": "wachtlijstbemiddeling-msz",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.506,
+      "laag": 0.506,
+      "hoog": 0.506,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De informatieplicht bemiddeling geldt indien de Treeknorm wordt overschreden. Zelfde 50,6 procent. Factor 1. Dit is niet het bereik van feitelijk gebruikte bemiddeling.",
+      "bronOfAanname": "Zelfde drempel: Treeknorm overschreden.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-041",
+        "citaat": "In aanvulling op het eerste lid geldt, dat een instelling de patiënt mondeling of schriftelijk informeert over de mogelijkheid van wachtlijstbemiddeling door diens zorgverzekeraar, indien haar wachttijden voor behandeling, polikliniekbezoek of diagnostiek de Treeknorm overschrijden.",
+        "vindplaats": "NZa NR/REG-2421, artikel 6 lid 2"
+      }
+    },
+    {
+      "regelingA": "wachtlijstbemiddeling-msz",
+      "regelingB": "treeknorm-polikliniek-binnen-norm",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De plicht om op bemiddeling te wijzen geldt bij overschrijding, niet bij slots binnen de norm.",
+      "bronOfAanname": "Partitie tegenover overschrijding.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-041",
+        "citaat": "In aanvulling op het eerste lid geldt, dat een instelling de patiënt mondeling of schriftelijk informeert over de mogelijkheid van wachtlijstbemiddeling door diens zorgverzekeraar, indien haar wachttijden voor behandeling, polikliniekbezoek of diagnostiek de Treeknorm overschrijden.",
+        "vindplaats": "NZa NR/REG-2421, artikel 6 lid 2"
+      }
+    },
+    {
+      "regelingA": "wachtlijstbemiddeling-msz",
+      "regelingB": "wachtnorm-polikliniek",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.506,
+      "laag": 0.506,
+      "hoog": 0.506,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Bemiddelingsplicht is het deel van de veldnormpopulatie boven vier weken. Factor 1 op de kleinere groep.",
+      "bronOfAanname": "Deelverzameling van de veldnorm.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-035",
+        "citaat": "de Treeknorm) bedraagt voor de toegang tot de polikliniek en diagnostiek 4 weken.",
+        "vindplaats": "NZa NR/REG-2421, artikel 6, verplichte website tekst"
+      }
+    },
+    {
+      "regelingA": "rapportage-per-specialisme",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.506,
+      "laag": 0.506,
+      "hoog": 0.506,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Elk slot is per specialisme aangeleverd. De overschrijding is 50,6 procent van die slots, niet gewogen naar omvang van het specialisme.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-036",
+        "citaat": "Het aanleveren van de wachttijd voor polikliniekbezoek geschiedt op het niveau van de specialismen, weergegeven met een cijfer in bijlage 1 bij deze regeling",
+        "vindplaats": "NZa NR/REG-2421, artikel 4, polikliniekbezoek"
+      }
+    },
+    {
+      "regelingA": "rapportage-per-specialisme",
+      "regelingB": "wachtnorm-polikliniek",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 1.0,
+      "laag": 1.0,
+      "hoog": 1.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Beide dekken de hele populatie gerapporteerde polikliniekslots.",
+      "bronOfAanname": "Zelfde noemer.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-036",
+        "citaat": "Het aanleveren van de wachttijd voor polikliniekbezoek geschiedt op het niveau van de specialismen, weergegeven met een cijfer in bijlage 1 bij deze regeling",
+        "vindplaats": "NZa NR/REG-2421, artikel 4, polikliniekbezoek"
+      }
+    },
+    {
+      "regelingA": "rapportage-per-specialisme",
+      "regelingB": "wachtlijstbemiddeling-msz",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.506,
+      "laag": 0.506,
+      "hoog": 0.506,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Bemiddelingsplicht bij overschrijding, aangeleverd per specialisme. Factor 1.",
+      "bronOfAanname": "Deelverzameling.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-036",
+        "citaat": "Het aanleveren van de wachttijd voor polikliniekbezoek geschiedt op het niveau van de specialismen, weergegeven met een cijfer in bijlage 1 bij deze regeling",
+        "vindplaats": "NZa NR/REG-2421, artikel 4, polikliniekbezoek"
+      }
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Ggz-wachtplekken horen niet in de MSZ-polikliniekreeks. Midden 0. Band tot 0,02 voor personen die in beide stelsels wachten; dat is geen dezelfde wachttijd.",
+      "bronOfAanname": "Afbakening ziekenhuispsychiatrie uit de reeks.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-031",
+        "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult.",
+        "vindplaats": "VZinfo, toelichting onder de grafiek polikliniek"
+      },
+      "aanname": "Restoverlap personen, niet slots."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Ggz buiten Treeknorm is een andere reeks (andere normduur, andere aanbieders).",
+      "bronOfAanname": "Afbakening ggz uit MSZ-polikliniek.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-031",
+        "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult.",
+        "vindplaats": "VZinfo, toelichting onder de grafiek polikliniek"
+      },
+      "aanname": "Andere Treeknorm en andere aanbieders."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "wachtlijstbemiddeling-msz",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Bemiddeling MSZ bij polikliniekslots boven vier weken is niet de ggz-wachtlijst. ZN noemt ggz apart (14 weken).",
+      "bronOfAanname": "Gescheiden drempels MSZ 4 weken en ggz 14 weken.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-040",
+        "citaat": "Wanneer de verzekerde een verwijzing krijgt maar de wachttijd lang is - langer dan 4 weken bij medisch specialistische zorg en langer dan 14 weken bij geestelijke gezondheidszorg - kan de zorgverzekeraar helpen bij het vinden van een plek waar de patiënt eerder terechtkan.",
+        "vindplaats": "Zorgverzekeraars Nederland, bericht proactieve zorgbemiddeling, 20 april 2026"
+      },
+      "aanname": "Gescheiden zorgsoorten."
+    },
+    {
+      "regelingA": "onverzekerd",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Onverzekerden zitten naar verwachting nauwelijks in de electieve MSZ-aanlevering. Band tot 0,01.",
+      "bronOfAanname": "Geen telling in NZa-wachttijden.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Geen kruising CAK maal NZa-slot."
+    },
+    {
+      "regelingA": "onverzekerd",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement: CAK-onverzekerd versus rest.",
+      "bronOfAanname": "Partitie.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "overige-kwintielen",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Kwintielen sluiten elkaar uit, ook als aanname op slots.",
+      "bronOfAanname": "Partitie.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielen sluiten elkaar uit."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.1506,
+      "laag": 0.0506,
+      "hoog": 0.2,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruising inkomen maal overschrijding. Onafhankelijkheid 0,20 keer 0,506 = 0,1012. Bij toegangsachterstand midden tussen onafhankelijkheid en Frechet-bovengrens 0,20: 0,1506. Factor 0,1506/0,20 = 0,75.",
+      "bronOfAanname": "Midden tussen onafhankelijkheid en Frechet-bovengrens.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.753,
+        "laag": 0.253,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Geen inkomensuitsplitsing van NZa-polikliniekslots."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.3554,
+      "laag": 0.306,
+      "hoog": 0.456,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Complement binnen de overschrijding: 0,506 - 0,1506 = 0,3554. Band volgt de band van het QU1-kruis.",
+      "bronOfAanname": "Complement van QU1 binnen de overschrijding.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.702,
+        "laag": 0.3825,
+        "hoog": 0.9012,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Complement van de QU1-aanname."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "wachtlijstbemiddeling-msz",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.1506,
+      "laag": 0.0506,
+      "hoog": 0.2,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfde kruising als QU1 maal overschrijding, omdat bemiddelingsplicht diezelfde slots dekt.",
+      "bronOfAanname": "Bemiddeling = overschrijding in deze file.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.753,
+        "laag": 0.253,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-041",
+        "citaat": "In aanvulling op het eerste lid geldt, dat een instelling de patiënt mondeling of schriftelijk informeert over de mogelijkheid van wachtlijstbemiddeling door diens zorgverzekeraar, indien haar wachttijden voor behandeling, polikliniekbezoek of diagnostiek de Treeknorm overschrijden.",
+        "vindplaats": "NZa NR/REG-2421, artikel 6 lid 2"
+      },
+      "aanname": "Zelfde aanname als QU1 maal overschrijding."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.005,
+      "laag": 0.0,
+      "hoog": 0.01,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "SILC-onvervuld en NZa-slot zijn verschillende drempels. Onafhankelijkheid 0,01 keer 0,506 = 0,005. Bovenkant min(0,01; 0,506)=0,01. Lage overlap: wie de zorg niet kreeg, heeft vaak geen gerapporteerde derde agenda-plek.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band, lage inschatting.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-001",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=TOTAL, reason=WLIST, celwaarde 0.2"
+      },
+      "aanname": "Geen kruistabel SILC maal NZa-slot."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.003,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Nog smaller: QU1-WLIST is 0,6 procent van QU1. Midden 0,003 van de slots. Factor 0,003/0,006 = 0,50.",
+      "bronOfAanname": "Geen kruistabel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "geen-huisarts",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Wie geen huisarts heeft, maakt minder vaak een specialistenafspraak. Midden onder onafhankelijkheid (0,005 keer 0,506). Bovenkant het hele aandeel zonder huisarts in de slots.",
+      "bronOfAanname": "Onder onafhankelijkheid, Frechet-bovengrens 0,005.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.4,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-018",
+        "citaat": "Tussen de 45.000 en 194.000 mensen in Nederland hebben geen huisarts",
+        "vindplaats": "Algemene Rekenkamer, webrapport huisartsen, pagina inschrijving huisartsenpraktijk"
+      },
+      "aanname": "Geen kruising huisartsinschrijving maal overschrijding."
+    },
+    {
+      "regelingA": "geen-huisarts",
+      "regelingB": "onverzekerd",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De Rekenkamer-band zonder huisarts geldt alleen voor mensen met een zorgverzekering.",
+      "bronOfAanname": "Definitie Rekenkamer.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-020",
+        "citaat": "Dit betreft alleen mensen die een zorgverzekering hebben",
+        "vindplaats": "Algemene Rekenkamer, alinea Geen zorgverzekering of huisarts, wel zorg nodig"
+      }
+    },
+    {
+      "regelingA": "ggz-patient-zvw",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0506,
+      "laag": 0.0,
+      "hoog": 0.1,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Onafhankelijkheid 0,10 keer 0,506. Bovenkant min(0,10; 0,506)=0,10. Het slot blijft MSZ. Lage tot middel overlap in effect van ggz-capaciteit op deze indicator.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.506,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Personenaandeel ggz op MSZ-slots."
+    },
+    {
+      "regelingA": "wachtnorm-polikliniek",
+      "regelingB": "eerste-kwintiel",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.2,
+      "laag": 0.1,
+      "hoog": 0.35,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "De veldnorm dekt alle slots, dus ook het (onbekende) QU1-deel. Factor 1 op het kleinere bereik.",
+      "bronOfAanname": "Deelverzameling van de veldnorm.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-029",
+        "citaat": "De Treeknorm voor poliklinische zorg en diagnostiek is 4 weken.",
+        "vindplaats": "VZinfo, interpretatie indicator, verslagjaar 2025"
+      },
+      "aanname": "Kwintielaandeel op slots."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.0025,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "SILC-hoofdredenen sluiten elkaar uit. Te duur is geen wachttijdslot. Midden klein.",
+      "bronOfAanname": "Verschillende drempels.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "treeknorm-polikliniek-overschrijding",
+      "subdoel": "treeknorm-polikliniek",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van gerapporteerde wachttijden tot een poliklinisch consult dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Te ver is een andere drempel dan wachtduur.",
+      "bronOfAanname": "Verschillende drempels.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      },
+      "aanname": "Geen kruistabel."
     }
   ],
   "kennislacunes": [
@@ -3857,6 +4812,26 @@
       "id": "KL-DO-TW-005",
       "omschrijving": "Geen inkomensverdeling van ggz-wachtplekken, huisartsinschrijving of CAK-onverzekerden volgens het EU-SILC-kwintiel.",
       "benodigdeData": "Kruising met inkomenskwintiel, bij voorkeur hetzelfde als hlth_silc_08."
+    },
+    {
+      "id": "KL-DO-TW-006",
+      "omschrijving": "Geen openbare telling van het aantal gerapporteerde wachttijden (noemer) tot een poliklinisch consult, alleen het percentage boven de Treeknorm.",
+      "benodigdeData": "NZa-telling aantal aangeleverde polikliniekslots per jaar, bij voorkeur uniek naar verzekerde."
+    },
+    {
+      "id": "KL-DO-TW-007",
+      "omschrijving": "Geen naar omvang gewogen aandeel van slots boven de Treeknorm per specialisme. VZinfo midelt instellingen gelijk.",
+      "benodigdeData": "NZa-microdata of gewogen tabel specialisme maal overschrijding, met volume."
+    },
+    {
+      "id": "KL-DO-TW-008",
+      "omschrijving": "Geen landelijke telling van het aantal geslaagde of gevraagde wachtlijstbemiddelingen MSZ. Deze file gebruikt de plicht bij overschrijding, niet het gebruik.",
+      "benodigdeData": "NZa- of verzekeraarsrapportage aantal bemiddelingen MSZ, unieke verzekerden."
+    },
+    {
+      "id": "KL-DO-TW-009",
+      "omschrijving": "Geen inkomensuitsplitsing van NZa-polikliniekslots (EU-SILC-kwintiel of CBS).",
+      "benodigdeData": "Kruising wachttijdslot maal inkomenskwintiel."
     }
   ]
 }

@@ -6,6 +6,7 @@ Gebruik:
   python3 scripts/blind.py check <thema> <subthema>          controleert sjabloon.json op doorgelekte herkomst en volledigheid
   python3 scripts/blind.py repo <thema> <subthema> <map>     zet een blinde repo op met sjabloon, kader en werkwijze
   python3 scripts/blind.py overlap <thema> <subthema> <map>  zet de compacte doelgroepoverlap in een bestaande blinde repo
+  python3 scripts/blind.py bijwerken <thema> <subthema> <map> ververst kader, methodiek-uittreksel en overlap (na een kaderherstel)
 
 Compacte invoer (sinds 2026-11-27): de blinde repo krijgt een uittreksel van de methodiek (alleen de secties waar
 OPDRACHT.md en de scoringsopdracht naar verwijzen), het kader van het subthema zonder bronvelden, en de doelgroepoverlap
@@ -166,6 +167,25 @@ if actie == "check":
     print(f"blind check {thema}/{subthema}: {len(s['maatregelen'])} maatregelen, {len(fouten)} fouten")
     sys.exit(1 if fouten else 0)
 
+def schrijf_kader(doel):
+    kader = json.load(open(D.parent / "kader.json", encoding="utf8"))
+    st = next(x for x in kader["subthemas"] if x["id"] == subthema)
+    json.dump(zonder_bronnen({"thema": thema, "subthema": subthema, "naam": st.get("naam"), "versie": kader.get("versie"),
+               "huishoudens": kader["huishoudens"], "groepsindeling": kader["groepsindeling"], "subdoelen": st["subdoelen"],
+               "kennislacunes": [k for k in kader.get("kennislacunes", []) if subthema in json.dumps(k)]}),
+              open(doel / "kader-subthema.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+
+
+if actie == "bijwerken":
+    doel = Path(sys.argv[4])
+    schrijf_kader(doel)
+    (doel / "docs" / "methodiek.md").write_text(methodiek_uittreksel(Path("scripts/blind-opdracht.md").read_text(encoding="utf8")), encoding="utf8")
+    zet_overlap(doel)
+    subprocess.run(["git", "add", "kader-subthema.json", "docs/methodiek.md", "doelgroepoverlap.json"], cwd=doel, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "Kader, methodiek-uittreksel en overlap bijgewerkt"], cwd=doel, check=True)
+    print(f"blinde repo {doel} bijgewerkt")
+    sys.exit(0)
+
 if actie in ("repo", "overlap"):
     doel = Path(sys.argv[4])
     if actie == "overlap":
@@ -185,12 +205,7 @@ if actie in ("repo", "overlap"):
     (doel / "docs" / "methodiek.md").write_text(methodiek_uittreksel(opdracht), encoding="utf8")
     shutil.copy(Path("docs") / "bronarchitectuur.md", doel / "docs" / "bronarchitectuur.md")
     shutil.copy(D / "sjabloon.json", doel / "sjabloon.json")
-    kader = json.load(open(D.parent / "kader.json", encoding="utf8"))
-    st = next(x for x in kader["subthemas"] if x["id"] == subthema)
-    json.dump(zonder_bronnen({"thema": thema, "subthema": subthema, "naam": st.get("naam"), "versie": kader.get("versie"),
-               "huishoudens": kader["huishoudens"], "groepsindeling": kader["groepsindeling"], "subdoelen": st["subdoelen"],
-               "kennislacunes": [k for k in kader.get("kennislacunes", []) if subthema in json.dumps(k)]}),
-              open(doel / "kader-subthema.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    schrijf_kader(doel)
     zet_overlap(doel)
     (doel / "OPDRACHT.md").write_text(opdracht, encoding="utf8")
     (doel / "README.md").write_text("Blinde werkmap voor het beoordelen van maatregelen. Bevat bewust geen herkomst van maatregelen.\n", encoding="utf8")

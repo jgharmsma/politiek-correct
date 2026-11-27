@@ -2,7 +2,9 @@
 # Haalt ideeën op die bezoekers via politiekcorrect.com/ideeen instuurden (methodiek H11.66, v1.17.1).
 #
 # Leest data/inzendingen.jsonl uit de deploymap op Homelab1 (alleen lezen, als cursor-admin) en voegt nieuwe codes toe
-# aan onderzoek/ideeen/inzendingen.json met status `ontvangen`. Bestaande inzendingen blijven ongewijzigd. Wijzigt
+# aan onderzoek/ideeen/inzendingen.json met status `ontvangen`, of `quarantaine` als scripts/injectie.py tekst vindt die
+# zich tot een AI richt. Een inzending in quarantaine gaat pas naar de radar als een mens haar vrijgeeft
+# (scripts/inzending.py vrijgeven <code>). Bestaande inzendingen blijven ongewijzigd. Wijzigt
 # verder niets en commit niet; scripts/radar.sh roept dit aan en commit. Exitcode 0 ook als er niets nieuws is.
 set -uo pipefail
 REPO=/data/jgharmsma/projects/politiek-correct
@@ -12,8 +14,9 @@ ruw=$(ssh -i ~/.ssh/cursor_homelab -o BatchMode=yes -o ConnectTimeout=20 cursor-
   echo "inzendingen: Homelab1 niet bereikbaar" >&2
   exit 1
 }
-printf '%s\n' "$ruw" | python3 -c '
+printf '%s\n' "$ruw" | PYTHONPATH=scripts python3 -c '
 import json, sys
+from injectie import scan
 p = "onderzoek/ideeen/inzendingen.json"
 d = json.load(open(p, encoding="utf8"))
 bekend = {i["code"] for i in d["inzendingen"]}
@@ -28,8 +31,12 @@ for regel in sys.stdin:
         continue
     if not isinstance(x, dict) or x.get("code") in bekend or not str(x.get("code", "")).startswith("PC-"):
         continue
-    d["inzendingen"].append({k: x.get(k, "") for k in ("code", "ontvangen", "thema", "instrument", "probleem", "mechanisme", "bron")}
-                            | {"status": "ontvangen", "idee": None, "reden": None})
+    rij = {k: x.get(k, "") for k in ("code", "ontvangen", "thema", "instrument", "probleem", "mechanisme", "bron")}
+    signalen = sorted({t for v in ("instrument", "probleem", "mechanisme", "bron") for t in scan(rij[v])})
+    rij |= {"status": "quarantaine" if signalen else "ontvangen", "idee": None, "reden": None}
+    if signalen:
+        rij["signalen"] = signalen
+    d["inzendingen"].append(rij)
     bekend.add(x["code"])
     nieuw += 1
 json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, indent=2)

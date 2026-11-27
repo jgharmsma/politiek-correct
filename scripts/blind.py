@@ -8,7 +8,8 @@ Gebruik:
 
 De sleutel blijft in de hoofdrepo en gaat nooit naar een blinde repo. De volgorde is geschud (vaste seed per subthema),
 zodat huidig beleid niet vooraan staat. De check meldt FOUT bij partijnamen, kabinet of coalitie, maatregel-ID's,
-herkomstnamen uit de inventaris en ontbrekende of dubbele maatregelen. Exitcode 1 bij een FOUT.
+herkomstnamen uit de inventaris, tekst die zich tot een AI richt (scripts/injectie.py) en ontbrekende of dubbele
+maatregelen. Exitcode 1 bij een FOUT.
 """
 import hashlib
 import json
@@ -18,6 +19,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from injectie import scan_object  # noqa: E402
 
 actie, thema, subthema = sys.argv[1], sys.argv[2], sys.argv[3]
 D = Path("onderzoek") / thema / subthema
@@ -61,6 +65,8 @@ if actie == "check":
                 fouten.append(f"{m['id']}: verwijst naar onbekende {ander}")
         if chr(0x2014) in tekst:
             fouten.append(f"{m['id']}: em dash")
+        for veldpad, treffers in scan_object(m):
+            fouten.append(f"{m['id']}: {veldpad} lijkt een instructie aan een AI ({', '.join(treffers)})")
     for k in sleutel:
         if gezien.get(k) != 1:
             fouten.append(f"{k} staat {gezien.get(k, 0)} keer in het sjabloon")

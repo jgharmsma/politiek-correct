@@ -11,6 +11,9 @@ import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from injectie import scan_object  # noqa: E402
+
 THEMAS = {"wonen", "bestaanszekerheid", "economie", "zorg", "onderwijs", "jeugd-gezin", "klimaat-energie", "landbouw-natuur",
           "mobiliteit", "veiligheid", "migratie", "europa-defensie", "digitalisering", "democratie"}
 SOORT = {"bijstelling", "systeemalternatief"}
@@ -29,8 +32,8 @@ ideeIds = {x.get("id") for x in reg["ideeen"]}
 fouten, signalen = [], []
 for z in inzendingen:
     c = z.get("code", "?")
-    if z.get("status") not in ("ontvangen", "verwerkt", "afgewezen"):
-        fouten.append(f"inzending {c}: status {z.get('status')} niet in ontvangen, verwerkt, afgewezen")
+    if z.get("status") not in ("ontvangen", "quarantaine", "verwerkt", "afgewezen"):
+        fouten.append(f"inzending {c}: status {z.get('status')} niet in ontvangen, quarantaine, verwerkt, afgewezen")
     if z.get("status") == "verwerkt" and z.get("idee") not in ideeIds:
         fouten.append(f"inzending {c}: verwerkt, maar idee {z.get('idee')} staat niet in het register")
     if z.get("status") == "afgewezen" and not z.get("reden"):
@@ -68,6 +71,8 @@ for x in reg["ideeen"]:
         fouten.append(f"{i}: idee uit een inzending moet herkomst burger hebben")
     if chr(0x2014) in json.dumps(x, ensure_ascii=False):
         fouten.append(f"{i}: bevat een em dash")
+    for veldpad, treffers in scan_object({k: x.get(k) for k in ("instrument", "probleem", "mechanisme", "bewijs", "reden")}):
+        fouten.append(f"{i}: {veldpad} lijkt een instructie aan een AI ({', '.join(treffers)}); hoofdagent kijkt")
 
 norm = lambda t: re.sub(r"[^a-z0-9 ]", "", (t or "").lower())
 lijst = reg["ideeen"]

@@ -142,6 +142,22 @@ export default function OverPage() {
         </p>
       </section>
 
+      <section className="space-y-3" aria-labelledby="kop-financiering">
+        <h2 id="kop-financiering" className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Financiering
+        </h2>
+        <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+          PolitiekCorrect.com is een privéproject van Jaap Harmsma. Hij betaalt alle kosten zelf, zoals de AI-modellen, de servers
+          en de domeinnaam. Er zijn geen andere geldgevers: geen subsidies, sponsors, donateurs of opdrachtgevers. Het project
+          verdient niets: geen advertenties, geen betaalde rapporten, geen adviesopdrachten. Er is geen band met een bedrijf.
+        </p>
+        <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+          Later kunnen we een bijdrage aannemen om de kosten te dekken, in geld of als gedoneerde AI-capaciteit. Een bijdrage
+          geeft nooit invloed op de methodiek, de onderwerpen of de uitkomsten. Neemt PolitiekCorrect ooit geld of capaciteit aan,
+          dan staat hier van wie.
+        </p>
+      </section>
+
       <section id="contact" className="scroll-mt-24 space-y-3" aria-labelledby="kop-contact">
         <h2 id="kop-contact" className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
           Contact

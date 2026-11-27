@@ -115,6 +115,8 @@ export interface SubthemaResultaat {
   /** Maatregelen waarvan het hoofddoel buiten het subthema ligt; vast op huidig beleid (H11.54). */
   buitenBeoordeling: string[];
   waarschuwingen: string[];
+  /** Score van het vaste pakket (opties.vastPakket), of null als het pakket een harde regel schendt. */
+  vastPakketScore?: { voorzichtig: number; verwacht: number } | null;
 }
 
 /** Schaalscore. Met begrens=false loopt de score door buiten 0-100, zodat effecten buiten de schaal meetellen (H11.15). */
@@ -451,6 +453,9 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
 
   // Kandidaten en harde regels.
   let kandidaten: string[][];
+  // v1.17: de sleutel van het vaste pakket zoals het werkelijk wordt doorgerekend (met bevroren maatregelen erbij),
+  // zodat controle, varianten en marges het terugvinden, ook als het voorstel een bevroren regeling vervangt.
+  let vastSleutel = opties.vastPakket ? [...opties.vastPakket].sort().join("|") : null;
   if (opties.vastPakket) kandidaten = [huidigLijst, opties.vastPakket];
   else if (M <= VOLLEDIG_ZOEKEN_MAX) kandidaten = deelverzamelingen(ids);
   else {
@@ -482,6 +487,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     ];
     const uniek = new Map(kandidaten.map(vast).map((k) => [[...k].sort().join("|"), k]));
     kandidaten = [...uniek.values()];
+    if (opties.vastPakket) vastSleutel = [...vast(opties.vastPakket)].sort().join("|");
   }
   if (kostenOnbekend.size) waarschuwingen.push(`Kosten onbekend, stand vast op huidig beleid: ${[...kostenOnbekend].join(", ")}.`);
   if (verplicht.length) waarschuwingen.push(`Verplicht door hoger recht, stand vast op huidig beleid: ${verplicht.join(", ")}.`);
@@ -520,6 +526,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   // Keuze: hoogste voorzichtige verbetering ten opzichte van huidig beleid.
   const waardeHuidig = Array.from({ length: N }, (_, i) => pakketwaarde(i, huidigLijst));
   const kandidaatScores: { maatregelIds: string[]; voorzichtig: number; verwacht: number }[] = [];
+  let vastScore: { voorzichtig: number; verwacht: number } | null = null;
   let beste = huidigLijst;
   let besteVoorzichtig = 0;
   let besteKosten = 0;
@@ -527,6 +534,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     const d = Array.from({ length: N }, (_, i) => pakketwaarde(i, set) - waardeHuidig[i]);
     const voorzichtig = percentiel(d, VOORZICHTIG_PERCENTIEL);
     kandidaatScores.push({ maatregelIds: set, voorzichtig, verwacht: mediaan(d) });
+    if (vastSleutel && [...set].sort().join("|") === vastSleutel) vastScore = { voorzichtig, verwacht: mediaan(d) };
     const kosten = mediaan(Array.from({ length: N }, (_, i) => kostenPerHh(i, set)));
     if (voorzichtig > besteVoorzichtig + 1e-9 || (Math.abs(voorzichtig - besteVoorzichtig) <= 1e-9 && kosten < besteKosten)) {
       beste = set;
@@ -647,6 +655,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
     uitgesloten,
     buitenBeoordeling,
     waarschuwingen: [...new Set(waarschuwingen)],
+    vastPakketScore: vastScore,
   };
 
   if (opties.gevoeligheid !== false) {
@@ -673,7 +682,7 @@ export function berekenSubthema(kader: Kader, dossier: Dossier, opties: Opties =
   // Controle op toevalstreffer: het gekozen pakket opnieuw beoordelen met onafhankelijke trekkingen.
   if (opties.controle !== false && !opties.vastPakket && resultaat.voorstel.toegevoegd.length + resultaat.voorstel.geschrapt.length > 0) {
     const r = berekenSubthema(kader, dossier, { ...opties, seed: seed + 7919, vastPakket: beste, gevoeligheid: false, controle: false });
-    const k = r.kandidaten.find((x) => x.maatregelIds.length === beste.length && x.maatregelIds.every((id) => beste.includes(id)));
+    const k = r.vastPakketScore ?? null;
     resultaat.controle = k ? { voorzichtig: k.voorzichtig, verwacht: k.verwacht } : null;
     if (!k || k.voorzichtig <= 0) {
       resultaat.verschilAantoonbaar = false;
@@ -720,8 +729,7 @@ export function varianten(
   opties: Opties = {}
 ): { begrensd: { achterstand: Verdeling; voorzichtig: number | null; duiding: Duiding }; zonderBijeffecten: { achterstand: Verdeling } } {
   const opt: Opties = { ...opties, gevoeligheid: false, controle: false, vastPakket: voorstel };
-  const voorzichtigVan = (r: SubthemaResultaat) =>
-    r.kandidaten.find((k) => k.maatregelIds.length === voorstel.length && k.maatregelIds.every((id) => voorstel.includes(id)))?.voorzichtig ?? null;
+  const voorzichtigVan = (r: SubthemaResultaat) => r.vastPakketScore?.voorzichtig ?? null;
   const b = berekenSubthema(kader, dossier, { ...opt, begrensPakket: true });
   const zonderNeven: Dossier = structuredClone(dossier);
   for (const r of zonderNeven.scoringen) for (const m of r.maatregelen) { m.neveneffecten = []; m.checks = {}; }
@@ -748,8 +756,7 @@ export function marges(
   const opt: Opties = { ...opties, gevoeligheid: false, controle: false };
   const voorzichtig = (set: string[]): { v: number | null; reden?: string } => {
     const r = berekenSubthema(kader, dossier, { ...opt, vastPakket: set });
-    const k = r.kandidaten.find((x) => x.maatregelIds.length === set.length && x.maatregelIds.every((id) => set.includes(id)));
-    if (k) return { v: k.voorzichtig };
+    if (r.vastPakketScore) return { v: r.vastPakketScore.voorzichtig };
     return { v: null, reden: r.uitgesloten.find((u) => u.maatregelIds.length === set.length && u.maatregelIds.every((id) => set.includes(id)))?.reden };
   };
   const basis = voorzichtig(voorstel.maatregelIds).v;

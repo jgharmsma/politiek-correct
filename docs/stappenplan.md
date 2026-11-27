@@ -92,6 +92,7 @@ Dagelijkse user-timer `politiekcorrect-radar.timer` (06:20) op Homelab3 draait `
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-27 | Rekenmodel hersteld: controle, varianten en marges vonden het voorstel niet terug als een vastgezette regeling door een variant werd vervangen (toeslagen: "geen" werd "beperkt", aantoonbaar). Alleen toeslagenstelsel geraakt; Wonen en de andere onderdelen ongewijzigd. Test toegevoegd. |
 | 2026-11-26 | Pilot minimuminkomen-armoede gepubliceerd na dossiertoets 3 (goedgekeurd) en publiekstoets (goedgekeurd, kernzin hersteld als redactie). Toetsers op Luna; onderzoek, sjabloon en publiekstekst door Harvey. |
 | 2026-11-26 | Pilot: dossiertoets 2 afgekeurd op samenloop (overlapfactoren per run geschat, zonder onderbouwing per paar). Besluit hoofdagent: doelgroepoverlap als gedeelde, onderbouwde invoer voor alle runs (feit over de bevolking, geen oordeel over een maatregel). Laatste herstelronde volgens 7 stap 5; bij een derde afkeuring wordt het subthema niet gepubliceerd, met de reden op de site. |
 | 2026-11-26 | Toetser op GPT-6 Luna via Codex in plaats van GPT-6.1 Sol: Sol gebruikte te veel van de Codex-pool (81% na vier toetsen). |

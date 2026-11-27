@@ -754,3 +754,20 @@ test("v1.16: variant begrensd telt het deel voorbij de schaal niet, zonder bijef
   assert.ok(v.begrensd.achterstand.p50 < r.achterstand.p50 - 5, `begrensd ${v.begrensd.achterstand.p50} tegen ${r.achterstand.p50}`);
   assert.ok(v.zonderBijeffecten.achterstand.p50 < r.achterstand.p50 - 5);
 });
+
+test("v1.17: controle en marges vinden het voorstel terug als een bevroren regeling door een variant wordt vervangen", () => {
+  const d = dossier(
+    [
+      { id: "a", onderdeelHuidigBeleid: true, kosten: gratis, doelBuitenSubthema: { reden: "elders" } },
+      { id: "v", onderdeelHuidigBeleid: false, kosten: gratis, vervangt: "a" },
+      { id: "b", onderdeelHuidigBeleid: false, kosten: gratis },
+    ],
+    [maatregel("a", 0), maatregel("v", 0), maatregel("b", 20)]
+  );
+  const r = berekenSubthema(kader, d, { iteraties: 300 });
+  assert.deepEqual(r.voorstel.toegevoegd, ["b"]);
+  assert.ok(r.controle !== null, "controle gevonden");
+  assert.ok(r.verschilAantoonbaar);
+  const m = marges(kader, d, r.voorstel, opties).find((x) => x.id === "b");
+  assert.ok(m && m.marge !== null && m.marge > 0, `marge ${m?.marge}`);
+});

@@ -1,7 +1,15 @@
-# Kader Zorg (versie 4, herstel wachtmaat toegankelijkheid-wachttijden)
+# Kader Zorg (versie 5, aanvulling ggz-wachttijd)
 
 Peildatum: 2026-11-27. Bronnen gecontroleerd: 2026-11-27. Status kader: goedgekeurd. Subthema's: kosten-eigen-risico en ouderenzorg goedgekeurd; toegankelijkheid-wachttijden, ggz en preventie concept.
-Methode: `docs/methodiek.md` v1.17, hoofdstuk 4, 9 en H11. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ZRG-001 t/m ZRG-051, met gaten). Voorbeeld van de kostentekst: `onderzoek/bestaanszekerheid/kader.json` versie 3.
+Methode: `docs/methodiek.md` v1.17, hoofdstuk 4, 9 en H11. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ZRG-001 t/m ZRG-054, met gaten). Voorbeeld van de kostentekst: `onderzoek/bestaanszekerheid/kader.json` versie 3.
+
+## Wat er veranderde in versie 5 (aanvulling ggz, les 35)
+
+Inventaris ggz: `wachtenden-ggz` telt wachtplekken, niet weken. Groeps- en hybride zorg, mix, doorstroom en matching werken vooral op duur; matching kan het aantal slots zelfs verhogen. Zonder duurmaat ziet het rekenmodel alleen de kosten van die instrumenten.
+
+1. **Nieuwe meetellende uitkomst `treeknorm-ggz`.** Aandeel landelijke ggz-wachtplekken (18+, basis- en specialistische ggz) waarvan de wachttijd tot aanmeldgesprek of behandeling buiten de Treeknorm valt. 57,5 procent in oktober 2024 (NZa-tabel 62.598 van 108.878, ZRG-052; Trimbos 57,5 procent, ZRG-054). Geen medisch-specialistische polikliniek: die reeks sluit ziekenhuispsychiatrie vanaf 1 juli 2023 uit (ZRG-051, H11.30). Geen EU-27. Vier peilingen 2022-2024, drie jaarpeilingen voor de trend. Ankerschaal 0 tot 100 procent (H11.50: 100 bij nul, 0 bij de 2035-bovenkant die het fysieke bereik raakt). Basislijn 2030 en 2035: midden 57,5, band tot 88,1 en 100. Alleen D4. Subthema op `concept`.
+2. **Volume blijft meetellen.** `wachtenden-ggz` (108.878 slots) telt hoe groot de lijst is. Omschrijving aangepast naar volume, zodat het label de teller volgt (H11.20). H11.33: procent buiten de veldnorm versus aantal slots. Tussen december 2023 en oktober 2024 steeg het aantal slots met 10,5 procent, het aandeel buiten Treek met 0,7 procentpunt (ZRG-054).
+3. **Niet gekozen.** Landelijke gemiddelde wachttijd in weken tot behandeling: NZa en Trimbos publiceren weken per hoofddiagnose, geen totaal over alle ggz in de geopende tabellen (oktober 2025: basis-ggz 18 weken, ZRG-054). Alleen aanmeldwacht boven 4 weken of alleen behandelwacht boven 10 weken: dat laat de andere fase weg; het zwaartepunt ligt bij aanmelding (67,0 procent buiten Treek in oktober 2024).
 
 ## Wat er veranderde in versie 4 (herstelronde dossiertoets toegankelijkheid-wachttijden)
 
@@ -35,7 +43,7 @@ Versie 1 (31-10-2026, methodiek 1.2) hield twee uitgewerkte Eurostat-subthema's 
 |---|---|---|
 | `toegankelijkheid-wachttijden` | uitgewerkt | Eurostat onvervulde zorg plus Treeknorm-polikliniek (50,6 procent in 2025). Kosten hernoemd. Onverzekerden context. |
 | `kosten-eigen-risico` | uitgewerkt | Eurostat reden te duur. Eigen risico blijft context (middel). |
-| `ggz` | uitgewerkt | 108.878 wachtplekken (okt 2024), ankerschaal. Verdeling naar inkomen leeg (terugval 4.1). |
+| `ggz` | uitgewerkt | 108.878 wachtplekken (okt 2024) plus 57,5 procent buiten de Treeknorm. Ankersschalen. Verdeling naar inkomen leeg (terugval 4.1). |
 | `ouderenzorg` | uitgewerkt | 18.175 Wlz-wachtenden VV (1 jan 2026), ankerschaal. Ernstige mantelzorgbelasting 11 procent (2024). Verdeling Wlz naar inkomen leeg. |
 | `preventie` | uitgewerkt | EHIS-rokers eerste kwintiel 24,4 procent (2019, EU-27). Preventable sterfte 123,09 per 100.000 (2023, EU-27). Vaccinatiegraad context. |
 
@@ -45,7 +53,7 @@ De startlijst uit methodiek H3 is aangehouden.
 
 Eurostat-toegang (versie 1) is ongewijzigd: P10/P90 van de EU-27 in 2025, tien meetjaren 2016-2025, standaardtrend met begrenzing H11.23 en H11.27. Rekentabel: zie versie 1 en `kader.toets.md` ronde 2.
 
-Nieuwe EU-27-schalen: preventable sterfte 2023 en EHIS-rokers eerste kwintiel 2019. Ankersschalen (H11.50) voor ggz-wachtplekken, Wlz-wachtenden, ernstige mantelzorgbelasting en (vanaf versie 4) het aandeel polikliniek-wachttijden boven de Treeknorm: 100 bij nul (het probleem bestaat niet), 0 bij het maximum van de slechtste meting en de bovenkant van de basislijn in 2030 en 2035.
+Nieuwe EU-27-schalen: preventable sterfte 2023 en EHIS-rokers eerste kwintiel 2019. Ankersschalen (H11.50) voor ggz-wachtplekken, het aandeel ggz-wachtplekken buiten de Treeknorm (vanaf versie 5), Wlz-wachtenden, ernstige mantelzorgbelasting en (vanaf versie 4) het aandeel polikliniek-wachttijden boven de Treeknorm: 100 bij nul (het probleem bestaat niet), 0 bij het maximum van de slechtste meting en de bovenkant van de basislijn in 2030 en 2035.
 
 Het kosten-subdoel heeft geen waarde en geen schaal (H11.1). Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (ZRG-015).
 
@@ -71,14 +79,15 @@ Ongewijzigd in de Eurostat-cellen. `hoogte-eigen-risico` blijft 385 euro in 2026
 
 ## 4. Ggz
 
-Uitgewerkt voor het landelijk aantal wachtplekken. Geen EU-27.
+Uitgewerkt voor het landelijk aantal wachtplekken en het aandeel buiten de Treeknorm. Geen EU-27.
 
 1. **wachtenden-ggz-laag-inkomen** (verdeling, telt niet mee). Geen inkomensreeks. Terugvalregel 4.1: gezocht in NZa-informatiekaarten 2023-2024, RIVM-wachtplekken, MIND. Die bronnen geven geen kwintiel. Kennislacune KL-ZRG-001. De laagste inkomensgroep blijft beschermd via inkomenseffecten (H11.13).
-2. **wachtenden-ggz** (doel, telt mee). 108.878 wachtplekken in oktober 2024 (ZRG-039). Reeks: 87.114 (dec 2022) tot 108.878 (okt 2024). Anker 0 tot 288.328 (H11.50: max van historische uiterste 108.878, 2030-hoog 206.816 en 2035-hoog 288.328). Basislijn 2030 en 2035: midden 108.878 (begrensd), hoog 206.816 en 288.328. Alleen D4. Geen unieke personen.
-3. **maatschappelijke-kosten**.
-4. **verplichte-ggz** (context). Gebod, omstreden richting.
+2. **wachtenden-ggz** (doel, telt mee). 108.878 wachtplekken in oktober 2024 (ZRG-039). Reeks: 87.114 (dec 2022) tot 108.878 (okt 2024). Anker 0 tot 288.328. Basislijn 2030 en 2035: midden 108.878 (begrensd), hoog 206.816 en 288.328. Alleen D4. Volume van slots, geen unieke personen.
+3. **treeknorm-ggz** (doel, telt mee, nieuw). 57,5 procent van de wachtplekken buiten de Treeknorm in oktober 2024 (ZRG-052, ZRG-054). Reeks jaarpeilingen: 50,7; 56,8; 57,5. Extra peiling mei 2023: 55,5 (ZRG-053). OLS/helling +3,4 procentpunt per jaar over de drie jaarpeilingen. Midden 2030 en 2035: 57,5 (begrensd). Hoog: 88,1 en 100. Anker 0 tot 100. Alleen D4. Geen unieke personen. Geen MSZ.
+4. **maatschappelijke-kosten**.
+5. **verplichte-ggz** (context). Gebod, omstreden richting.
 
-H11.38: één meetellende uitkomst tot er een tweede, niet-overlappende reeks is. Verkenning a-ggz-01 (matching versus volume) is in dit kader niet te meten; de teller is het landelijk aantal wachtplekken.
+H11.38: twee meetellende uitkomsten (volume en duur) plus kosten. Verkenning a-ggz-01 (matching versus volume): matching kan slots verhogen terwijl het aandeel buiten Treek daalt of gelijk blijft.
 
 ## 5. Ouderenzorg
 
@@ -128,6 +137,7 @@ KL-ZRG-001 tot KL-ZRG-012 blijven, met bijgewerkte tekst waar een reeks is ingev
 - KL-ZRG-019 zoeklacune beleving 0-15, institutioneel, restgroep
 - KL-ZRG-020 overgewicht en alcohol uit P-11, alleen indirect via vermijdbare sterfte
 - KL-ZRG-021 treeknorm-polikliniek: geen personen, geen inkomen, geen EU-27, reeksbreuken
+- KL-ZRG-022 treeknorm-ggz: geen personen, geen inkomen, geen EU-27, NZa stopt wachtplekkentelling
 
 ## 10. Verdeling gezocht, niet gevonden
 

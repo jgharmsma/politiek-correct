@@ -1,6 +1,6 @@
 {
   "thema": "zorg",
-  "versie": 4,
+  "versie": 5,
   "status": "goedgekeurd",
   "peildatum": "2026-11-27",
   "huishoudens": {
@@ -951,7 +951,7 @@
     {
       "id": "ggz",
       "naam": "Ggz",
-      "status": "goedgekeurd",
+      "status": "concept",
       "volledigheid": "uitgewerkt",
       "subdoelen": [
         {
@@ -1011,7 +1011,7 @@
         {
           "id": "wachtenden-ggz",
           "rol": "doel",
-          "omschrijving": "Wie geestelijke gezondheidszorg nodig heeft, krijgt die binnen de geldende wachtnorm",
+          "omschrijving": "Het landelijk aantal wachtplekken voor geestelijke gezondheidszorg is laag",
           "indicator": "Landelijk actueel aantal wachtplekken voor basis- en specialistische ggz (18+), aanmeldgesprek plus behandeling. Een persoon kan op meerdere lijsten staan.",
           "eenheid": "wachtplekken",
           "richting": "lager-beter",
@@ -1088,7 +1088,99 @@
             "min": 0,
             "max": 2000000
           },
-          "toelichting": "Ankerschaal, gemeten tegen 0 wachtplekken, geen Europese vergelijking (H11.50). p90 is 288328: de slechtste van de gemeten reeks (108878) en de bovenkant van de basislijn in 2030 (206816) en 2035 (288328). Alleen D4. H11.21: wie niet op een lijst komt ontbreekt. Dubbeltelling van personen. Aanlevering hangt af van welke aanbieders rapporteren. Verdeling naar inkomen ontbreekt (wachtenden-ggz-laag-inkomen)."
+          "toelichting": "Ankerschaal, gemeten tegen 0 wachtplekken, geen Europese vergelijking (H11.50). p90 is 288328: de slechtste van de gemeten reeks (108878) en de bovenkant van de basislijn in 2030 (206816) en 2035 (288328). Alleen D4. Telt het volume van slots, niet de duur (dat meet treeknorm-ggz). H11.21: wie niet op een lijst komt ontbreekt. Dubbeltelling van personen. Aanlevering hangt af van welke aanbieders rapporteren. Verdeling naar inkomen ontbreekt (wachtenden-ggz-laag-inkomen)."
+        },
+        {
+          "id": "treeknorm-ggz",
+          "rol": "doel",
+          "omschrijving": "Wie geestelijke gezondheidszorg nodig heeft, wacht niet langer dan de Treeknorm",
+          "indicator": "Aandeel landelijke wachtplekken voor basis- en specialistische ggz (18+) waarvan de wachttijd tot aanmeldgesprek of tot behandeling buiten de Treeknorm valt (4 weken aanmelding, 10 weken behandeling; 14 weken totaal). Teller en noemer zijn wachtplekken, geen unieke personen. Medisch-specialistische polikliniek hoort bij treeknorm-polikliniek.",
+          "eenheid": "% van de gerapporteerde ggz-wachtplekken",
+          "richting": "lager-beter",
+          "richtingOnderbouwing": {
+            "soort": "consensus",
+            "bron": {
+              "id": "ZRG-019",
+              "citaat": "De zorgverzekeraar heeft jegens zijn verzekerden een zorgplicht die zodanig wordt vormgegeven, dat de verzekerde bij wie het verzekerde risico zich voordoet, krachtens de zorgverzekering recht heeft op prestaties bestaande uit: a. de zorg of de overige diensten waaraan hij behoefte heeft",
+              "vindplaats": "Zorgverzekeringswet, BWBR0018450, geldend op 2026-01-01, artikel 11 lid 1"
+            },
+            "aanvullend": [
+              {
+                "id": "ZRG-008",
+                "citaat": "Dat verzekerden moeten kunnen rekenen op tijdige toegang tot verzekerde zorg als zij die zorg nodig hebben, is een belangrijke pijler in de Zvw.",
+                "vindplaats": "Beleidsregel toezicht zorgplicht zorgverzekeraars, BWBR0053078, geldend van 05-09-2026, inleiding"
+              },
+              {
+                "id": "ZRG-052",
+                "citaat": "Dit is in totaal maximaal 14 weken: 4 weken voor een eerste intakegesprek en 10 weken voordat de behandeling begint.",
+                "vindplaats": "Informatiekaart oktober 2024, inleiding, Treeknorm"
+              }
+            ],
+            "toelichting": "H11.25: soort is consensus, niet wet. Artikel 11 noemt het recht op de zorg waaraan de verzekerde behoefte heeft, niet dit percentage. De Treeknorm is een veldnorm, geen wettelijke maximumtermijn. De NZa-beleidsregel draagt tijdige toegang. Uitkomstdoel alleen D4: de indicator meet of een wachtplek de veldnorm overschrijdt, niet de gezondheid (H11.20). Gezondheidseffecten tellen als neveneffect op D2 (H11.6)."
+          },
+          "huidig": {
+            "waarde": 57.5,
+            "jaar": 2024,
+            "bron": {
+              "id": "ZRG-054",
+              "citaat": "het in ruim de helft van de gevallen (57,5%) ging om een totale wachttijd (d.w.z. van aanmelding bij een ggz-aanbieder tot de start van de behandeling) die langer was dan de vastgestelde maximaal aanvaardbare Treeknorm van veertien weken",
+              "vindplaats": "Trimbos, Wachttijden in de ggz, par. 2.1 Wachtplekken, oktober 2024 naar NZa 2025a"
+            },
+            "toelichting": "NZa-tabel 1 oktober 2024: 62.598 wachtplekken buiten Treek op 108.878 totaal (ZRG-052) is 57,5 procent na afronding op een decimaal. Trimbos noemt 57,5 procent letterlijk."
+          },
+          "schaal": {
+            "p10": 0,
+            "p90": 100,
+            "basis": "anker",
+            "jaar": 2024,
+            "bron": {
+              "id": "ZRG-052",
+              "citaat": "Tabel 1: Landelijk actueel aantal wachtplekken oktober 2024",
+              "vindplaats": "NZa informatiekaart oktober 2024, tabel 1. Anker 100 bij 0 procent (het probleem bestaat niet, H11.50). Anker 0 bij 100: max van de gemeten reeks (57,5 in oktober 2024) en de bovenkant van de basislijn in 2035 (100, fysiek begrensd)."
+            }
+          },
+          "schaalAlternatief": {
+            "p25": 25,
+            "p75": 75
+          },
+          "politiekDoel": null,
+          "basislijn": {
+            "2030": {
+              "waarde": 57.5,
+              "laag": 57.5,
+              "hoog": 88.1
+            },
+            "2035": {
+              "waarde": 57.5,
+              "laag": 57.5,
+              "hoog": 100
+            },
+            "methode": "standaardtrend",
+            "bron": {
+              "id": "ZRG-053",
+              "citaat": "50,7%",
+              "vindplaats": "Tabel 1a, rij 2022-12-01, kolom Totaal Buiten treek. Reeks jaarpeilingen: 50,7 (dec 2022, ZRG-053), 56,8 (dec 2023, ZRG-053), 57,5 (okt 2024, ZRG-054). Helling (57,5-50,7)/2 = 3,4 procentpunt per jaar, dezelfde drie peilmomenten als wachtenden-ggz. Onbegrensde trend: 77,9 in 2030 en 94,9 in 2035. Gemeten bereik 50,7 tot 57,5. Midden begrensd op 57,5 (H11.23). Laag = geen verandering (57,5). Hoog = helling maal 1,5: 88,1 en 113,6, begrensd op 100 (H11.27)."
+            }
+          },
+          "uitkomstdoelen": [
+            "D4"
+          ],
+          "toelichting": "Ggz, geen medisch-specialistische polikliniek (H11.30): treeknorm-polikliniek sluit ziekenhuispsychiatrie vanaf 1 juli 2023 uit (ZRG-051). NL okt 2024: 57,5%. Geen EU-27. Vier peilingen 2022-2024, geen tien vergelijkbare meetjaren (H11.22). Ankerschaal H11.50: 100 bij 0 procent, 0 bij 100. Drie jaarpeilingen voor de standaardtrend. Alleen D4. Telt duur (aandeel buiten de veldnorm), niet het volume; dat meet wachtenden-ggz. H11.33: andere eenheid (procent versus aantal slots). Trimbos: tussen dec 2023 en okt 2024 steeg het aantal slots met 10,5 procent, het aandeel buiten Treek met 0,7 procentpunt. H11.21: wie geen plek op een lijst krijgt ontbreekt. Dubbeltelling van personen. Aanlevering hangt af van welke aanbieders rapporteren. NZa is gestopt met het verzamelen van wachtplekken (ZRG-054); wachttijden in weken per diagnose lopen door. Geen inkomensuitsplitsing.",
+          "definitie": {
+            "id": "ZRG-052",
+            "citaat": "Buiten Treek",
+            "vindplaats": "Tabel 1, rij Buiten Treek. Teller 62.598 (totaalkolom), noemer 108.878. Aanmeldgesprek 4 weken, behandeling 10 weken."
+          },
+          "afbakeningMsz": {
+            "id": "ZRG-051",
+            "citaat": "De wachttijden voor het specialisme ziekenhuispsychiatrie dragen vanaf 1 juli 2023 niet meer bij aan het jaarcijfer wachttijd tot poliklinisch consult. Vanaf dat moment wordt de wachttijdinformatie van dit specialisme meegenomen met de wachttijdinformatie van ggz-aanbieders.",
+            "vindplaats": "VZinfo, toelichting onder de grafiek polikliniek"
+          },
+          "kennislacune": "KL-ZRG-022",
+          "bereik": {
+            "min": 0,
+            "max": 100
+          }
         },
         {
           "id": "maatschappelijke-kosten",
@@ -1628,7 +1720,7 @@
   "kennislacunes": [
     {
       "id": "KL-ZRG-001",
-      "omschrijving": "Ggz-wachtplekken hebben een ankerschaal op het landelijk totaal (108.878 in oktober 2024), geen EU-27 en geen inkomensuitsplitsing. H11.21: wie de ggz niet bereikt ontbreekt. H11.38: er is één meetellende ggz-uitkomst zolang de verdeling leeg is. Dubbeltelling van personen (één op de vijf op meerdere lijsten, NZa).",
+      "omschrijving": "Ggz-wachtplekken hebben een ankerschaal op het landelijk totaal (108.878 in oktober 2024), geen EU-27 en geen inkomensuitsplitsing. H11.21: wie de ggz niet bereikt ontbreekt. Meetellend naast het volume is treeknorm-ggz (aandeel buiten de Treeknorm). Dubbeltelling van personen (één op de vijf op meerdere lijsten, NZa).",
       "benodigdeData": "Inkomensuitsplitsing van wachtplekken of Treeknorm-overschrijding, plus een reeks van unieke personen."
     },
     {
@@ -1648,12 +1740,12 @@
     },
     {
       "id": "KL-ZRG-005",
-      "omschrijving": "H11.30, binnen één subthema: onvervuld-totaal is context omdat het de wachtlijstreden (zelfde bevolking) en het eerste kwintiel (zelfde kenmerk, deelgroep) bevat. onvervuld-te-duur-totaal is context omdat het het eerste kwintiel van dezelfde reden bevat. Meetellend in toegankelijkheid-wachttijden: onvervuld-wachttijd, onvervuld-laag-inkomen en treeknorm-polikliniek. De eerste twee zijn EU-SILC (personen, onvervulde behoefte). De derde is NZa-wachttijden (gerapporteerde slots, duur boven de Treeknorm). Dat zijn verschillende eenheden; H11.33 geldt niet als meer-dan-helft-overlap van dezelfde populatie. Scoringsruns tellen een persoon met één hoofdreden één keer op de SILC-subdoelen: de reden te duur op onvervuld-te-duur-laag-inkomen (ander subthema), de reden wachtlijst op onvervuld-wachttijd, en op onvervuld-laag-inkomen alleen het deel dat daar nog niet in zit (vooral de reden te ver). Een effect op treeknorm-polikliniek is geen SILC-effect. De toetser controleert die afbakening (H11.6). Over subthema's: de cel eerste kwintiel x te duur zit in onvervuld-laag-inkomen en in onvervuld-te-duur-laag-inkomen. H11.30 geldt binnen één subthema. De themascore telt die cel twee keer. Scoringsruns zetten overlapMet over de subthema's. Ggz-wachtplekken horen bij wachtenden-ggz, niet bij treeknorm-polikliniek.",
+      "omschrijving": "H11.30, binnen één subthema: onvervuld-totaal is context omdat het de wachtlijstreden (zelfde bevolking) en het eerste kwintiel (zelfde kenmerk, deelgroep) bevat. onvervuld-te-duur-totaal is context omdat het het eerste kwintiel van dezelfde reden bevat. Meetellend in toegankelijkheid-wachttijden: onvervuld-wachttijd, onvervuld-laag-inkomen en treeknorm-polikliniek. De eerste twee zijn EU-SILC (personen, onvervulde behoefte). De derde is NZa-wachttijden (gerapporteerde slots, duur boven de Treeknorm). Dat zijn verschillende eenheden; H11.33 geldt niet als meer-dan-helft-overlap van dezelfde populatie. Scoringsruns tellen een persoon met één hoofdreden één keer op de SILC-subdoelen: de reden te duur op onvervuld-te-duur-laag-inkomen (ander subthema), de reden wachtlijst op onvervuld-wachttijd, en op onvervuld-laag-inkomen alleen het deel dat daar nog niet in zit (vooral de reden te ver). Een effect op treeknorm-polikliniek is geen SILC-effect. De toetser controleert die afbakening (H11.6). Over subthema's: de cel eerste kwintiel x te duur zit in onvervuld-laag-inkomen en in onvervuld-te-duur-laag-inkomen. H11.30 geldt binnen één subthema. De themascore telt die cel twee keer. Scoringsruns zetten overlapMet over de subthema's. Ggz-wachtplekken horen bij wachtenden-ggz (volume) en treeknorm-ggz (duur), niet bij treeknorm-polikliniek.",
       "benodigdeData": "Geen extra bron voor de samenhang. In de scoring wel een afbakening per maatregel, zoals hier beschreven."
     },
     {
       "id": "KL-ZRG-006",
-      "omschrijving": "Geen politiek doel in de eenheid van de Eurostat-indicator. Voor treeknorm-polikliniek is de veldnorm vier weken (ZRG-051). Dat is geen wet, kabinetsdoel of parlementair getal in procent wachttijden, daarom blijft politiekDoel leeg (4.2, H11.25). De NZa-beleidsregel sluit voor wachttijden aan bij veldnormen (ZRG-008).",
+      "omschrijving": "Geen politiek doel in de eenheid van de Eurostat-indicator. Voor treeknorm-polikliniek is de veldnorm vier weken (ZRG-051). Voor treeknorm-ggz is de veldnorm 14 weken (ZRG-052). Dat is geen wet, kabinetsdoel of parlementair getal in procent wachtplekken, daarom blijft politiekDoel leeg (4.2, H11.25). Het AZWA noemt dat in 2028 alle patiënten binnen de herijkte Treeknorm zorg ontvangen; herijkt is een andere grootheid, dus geen markering op deze schaal. De NZa-beleidsregel sluit voor wachttijden aan bij veldnormen (ZRG-008).",
       "benodigdeData": "Alleen invullen als een wet, kabinet of parlement een doel in dezelfde eenheid vaststelt (percentage wachttijden boven de Treeknorm, of percentage personen met onvervulde behoefte)."
     },
     {
@@ -1735,6 +1827,11 @@
       "id": "KL-ZRG-021",
       "omschrijving": "treeknorm-polikliniek telt gerapporteerde wachttijden, niet unieke personen, en weegt afdelingen niet naar omvang. De maat is ongevoelig voor de duur boven of onder vier weken. Geen inkomensuitsplitsing. Geen EU-27. Reeksbreuken in 2019 en 2021; de trend gebruikt 2021-2025. 2021 dekt alleen augustus-december. Wie geen afspraak maakt of acute zorg nodig heeft, ontbreekt.",
       "benodigdeData": "Unieke wachtenden tot een poliklinisch consult, bij voorkeur naar inkomen, met tien vergelijkbare meetjaren of een EU-reeks in dezelfde definitie."
+    },
+    {
+      "id": "KL-ZRG-022",
+      "omschrijving": "treeknorm-ggz telt gerapporteerde wachtplekken, niet unieke personen, en weegt aanmeld- en behandelplekken gelijk. De maat is ongevoelig voor hoe ver boven of onder de Treeknorm iemand wacht. Geen inkomensuitsplitsing. Geen EU-27. Vier peilingen dec 2022 tot okt 2024; de NZa is gestopt met het verzamelen van wachtplekken (ZRG-054). Wachttijden in weken per hoofddiagnose lopen door, maar vormen geen landelijk totaal over alle ggz. Wie geen afspraak maakt, ontbreekt.",
+      "benodigdeData": "Voortgezette landelijke reeks van het aandeel ggz-wachtplekken of unieke wachtenden buiten de Treeknorm, bij voorkeur naar inkomen, of een landelijk gemiddelde wachttijd in weken tot behandeling in dezelfde definitie."
     }
   ]
 }

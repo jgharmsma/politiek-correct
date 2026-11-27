@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { getWonenAlle, getWonenSubthemas } from "@/lib/data/publicatie";
 import { ThemaPagina } from "../ThemaPagina";
+import { THEMA_TITEL } from "@/lib/seo";
 
 // Themapagina Wonen (methodiek H10, laag 1), op het gedeelde template.
 
 const BESCHRIJVING = "Kan het woonbeleid beter? Vijf onderdelen, door AI onderzocht en doorgerekend, met wie erop vooruit en achteruit gaat.";
 
 export const metadata: Metadata = {
-  title: "Wonen",
+  title: THEMA_TITEL.wonen,
   description: BESCHRIJVING,
   alternates: { canonical: "/thema/wonen" },
-  openGraph: { title: "Wonen | PolitiekCorrect.com", description: BESCHRIJVING, url: "/thema/wonen" },
+  openGraph: { title: THEMA_TITEL.wonen, description: BESCHRIJVING, url: "/thema/wonen" },
 };
 
 export default function WonenPagina() {

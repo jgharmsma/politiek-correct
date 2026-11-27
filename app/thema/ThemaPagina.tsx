@@ -2,6 +2,7 @@ import Link from "next/link";
 import { standSubdoelen, themaRuimte, type SubthemaPublicatie } from "@/lib/data/publicatie";
 import { duidingLabel, fmt, LabelVerdeling, plus, RuimteUitleg, StandMeter, StandUitleg, VerbeterMeter, GRENZEN_TEKST } from "@/app/components/scoretaal";
 import { concreteWinst } from "./winst";
+import { jsonLd, themaSchema } from "@/lib/seo";
 import { Term } from "@/app/components/Term";
 import { Blok, Kaart, Label, standWoord, SUBDOEL, Tekst } from "./wonen/onderdelen";
 
@@ -37,6 +38,12 @@ export function ThemaPagina({
 
   return (
     <div className="pagina min-h-full py-12 space-y-14" style={{ background: "var(--background)" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(themaSchema({ thema, naam, intro, onderdelen: subthemas.map((s) => ({ subthema: s.subthema, naam: s.publiek?.naam ?? s.naam })) })),
+        }}
+      />
       <nav aria-label="Kruimelpad" className="text-sm" style={{ color: "var(--subtle)" }}>
         <Link href="/" className="text-link">
           Home

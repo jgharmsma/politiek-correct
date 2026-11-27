@@ -9,6 +9,7 @@ import { getSubthemas, getWonenSubthemas, standSubdoelen, SubthemaPublicatie, Wi
 import { maakTermen } from "@/lib/termen";
 import { Blok, GROEP, Kaart, Label, meetlatUitleg, standWoord, SUBDOEL, Tekst } from "./onderdelen";
 import { VoorstelTabs } from "./VoorstelTabs";
+import { jsonLd, onderdeelSchema } from "@/lib/seo";
 
 // Inhoud van een onderdeelpagina (methodiek H10, laag 2), voor elk thema. Getallen uit
 // lib/data/publicatie/<thema>-<subthema>.json (scripts/publicatie.py), teksten uit het veld `publiek`
@@ -191,6 +192,12 @@ export function SubthemaInhoud({ s, thema, themaNaam }: { s: SubthemaPublicatie;
 
   return (
     <div className="pagina min-h-full py-12" style={{ background: "var(--background)" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(onderdeelSchema({ thema, themaNaam, subthema: s.subthema, naam: p.naam, vraag: p.vraag, peildatum: s.peildatum, methodiek: s.methodiek })),
+        }}
+      />
       <nav aria-label="Kruimelpad" className="mb-6 text-sm" style={{ color: "var(--subtle)" }}>
         <Link href="/" className="text-link">
           Home

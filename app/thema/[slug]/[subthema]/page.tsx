@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ONDERDEEL_TITEL } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getSubthema, getSubthemas, getThemasMetSubthemas, themaNaam } from "@/lib/data/publicatie";
 import { SubthemaInhoud } from "../../wonen/SubthemaInhoud";
@@ -18,10 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!s?.publiek) return { title: "Niet gevonden" };
   const pad = `/thema/${slug}/${s.subthema}`;
   return {
-    title: `${s.publiek.naam} | ${themaNaam(slug)}`,
+    title: ONDERDEEL_TITEL[s.subthema] ?? `${s.publiek.naam} | ${themaNaam(slug)}`,
     description: s.publiek.vraag.slice(0, 155),
     alternates: { canonical: pad },
-    openGraph: { title: `${s.publiek.naam} | PolitiekCorrect.com`, description: s.publiek.vraag.slice(0, 155), url: pad },
+    openGraph: { title: ONDERDEEL_TITEL[s.subthema] ?? `${s.publiek.naam} | ${themaNaam(slug)}`, description: s.publiek.vraag.slice(0, 155), url: pad },
   };
 }
 

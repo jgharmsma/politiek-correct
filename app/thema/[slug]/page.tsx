@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getThema } from "@/lib/data";
 import { getSubthemas, themaNaam } from "@/lib/data/publicatie";
 import { ThemaPagina as ThemaTemplate } from "../ThemaPagina";
+import { THEMA_TITEL } from "@/lib/seo";
 import { Thema, Subthema, BELANGENGROEPEN } from "@/lib/data/types";
 import Accordion from "./Accordion";
 import AiAdviesContent from "./AiAdviesContent";
@@ -22,7 +23,13 @@ export async function generateMetadata({
   const thema = getThema(slug);
   if (!thema && getSubthemas(slug).length) {
     const naam = themaNaam(slug) ?? slug;
-    return { title: naam, description: `Wat de AI vond voor ${naam}: per onderdeel de ruimte voor beter beleid.`, alternates: { canonical: `/thema/${slug}` } };
+    const beschrijving = (THEMA_INTRO[slug] ?? `Wat de AI vond voor ${naam}: per onderdeel hoeveel beter het kan.`).split(". ")[0] + ".";
+    return {
+      title: THEMA_TITEL[slug] ?? naam,
+      description: beschrijving,
+      alternates: { canonical: `/thema/${slug}` },
+      openGraph: { title: THEMA_TITEL[slug] ?? naam, description: beschrijving, url: `/thema/${slug}` },
+    };
   }
   if (!thema) {
     return { title: "Thema niet gevonden" };

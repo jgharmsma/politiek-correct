@@ -157,6 +157,30 @@ for r in dos["scoringen"]:
 for paar, rs in sorted(hoog.items(), key=lambda x: sorted(x[0])):
     signalen.append(f"overlap 0,7 of meer tussen {' en '.join(sorted(paar))} (run {', '.join(sorted(rs))}): conflict (H11.45)?")
 
+# v1.17: een indicatief effect zonder klasse telt als 0; geven andere runs voor dezelfde maatregel en hetzelfde subdoel wel
+# een effect, dan is de nul waarschijnlijk een vergissing (dossiertoets toeslagen, 27-11).
+def heeft_effect(e):
+    w = (e.get("2030") or {}).get("waarde")
+    return bool(e.get("klasse")) or (isinstance(w, (int, float)) and w != 0) or bool(e.get("afleiding"))
+per_paar = defaultdict(list)
+for r in dos["scoringen"]:
+    for m in r["maatregelen"]:
+        for e in m.get("effecten") or []:
+            per_paar[(m["id"], e.get("subdoel"))].append((r["run"]["nummer"], e))
+for (mid, sd), runs_e in per_paar.items():
+    nulzin = re.compile(r"expliciete 0|expliciete nul|geen (meetbaar |aantoonbaar )?effect|verwaarloos|onder (de )?helft van klein|\bnul\b|= ?0\b", re.I)
+    nul = [n for n, e in runs_e if e.get("soort") == "indicatief" and not e.get("klasse") and e.get("richting") != "?" and not nulzin.search(e.get("toelichting") or "")]
+    anders = [n for n, e in runs_e if heeft_effect(e)]
+    if nul and anders:
+        fouten.append(f"{mid} op {sd}: run {nul} telt als 0 (indicatief zonder klasse), run {anders} geeft een effect; klasse vergeten?")
+
+# Een lokaal bestand of een eigen formule is geen bron.
+for r in dos["scoringen"]:
+    for m in r["maatregelen"]:
+        t = json.dumps(m, ensure_ascii=False)
+        if "file://" in t or re.search(r'"citaat": "[^"]*(overlapfactor|aandeel_beide|min\(bereik)', t):
+            fouten.append(f"run {r['run']['nummer']} {m['id']}: verwijst naar een lokaal bestand of citeert een eigen formule als bron")
+
 # v1.17: samenloop. Veel maatregelen met een positief effect op hetzelfde subdoel zonder onderlinge overlap tellen in een
 # pakket op alsof ze andere huishoudens raken (dossiertoets pilot bestaanszekerheid, 26-11).
 for r in normaal:

@@ -70,11 +70,16 @@ In volgorde van belang.
    2. Les (methodiek 1.18 kandidaat): overlap in doelgroep is een bovengrens van overlap in effect; bij een vaste grens hoort een tussenregel.
    3. Publiekstoets arbeidsongeschiktheid stelde een zin voor die de data tegensprak (bestaande IVA blijft); de hoofdagent volgde de data. Toetsersvoorstellen voor zinnen altijd naast de data leggen.
    4. Volgende thema: kies uit zorg of onderwijs (kaders goedgekeurd onder de oude methodiek) en volg dezelfde keten: signalering en verkenning, kader, pilot, rest.
-2. **Woningbouw naar 1.14.** Met de huidige rekencode kiest het model bij woningbouw een ander pakket dan gepubliceerd (het dossier staat onder 1.13 en is sinds de 1.14-rekenregels niet herrekend). Daarom heeft woningbouw nog geen varianten en marges op de pagina. De voorcheck meldt twee maatregelen zonder budgettair effect (`m-atad-corporaties`, `m-de-grundsteuer-c`). Nagaan wat het verschil veroorzaakt, budgettair aanvullen, herrekenen, gerichte dossiertoets en publiekstekst bijwerken.
-3. **Argumententoets en ijkpunt.** Bronkoppelingen, een steekproef door mensen op de classificaties, een herberekening van een echt dossier. `onderzoek/wonen/*/ijkpunt.json` staat nog op concept.
-4. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; afronding 0,2 tegenover 0,3 bij woningbouw.
-5. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
-6. **Doorlooptijd meten** (uit de externe review): bij het pilot-subthema per fase bijhouden hoeveel tijd naar nieuw inzicht ging en hoeveel naar herstel.
+2. **Zorg: twee pilots niet gepubliceerd in deze ronde** (27-11). Kader (v4) en signalering goedgekeurd voor alle vijf onderdelen.
+   1. kosten-eigen-risico: inventaris na twee herstelrondes afgekeurd (overdracht en remgeld door elkaar in kosten). Les 34.
+   2. toegankelijkheid-wachttijden: dossier na twee herstelrondes afgekeurd. Ronde 1: de meetlat (EU-SILC, zorg gemist door een wachtlijst) zag de werking van wachttijdmaatregelen niet; kader kreeg `treeknorm-polikliniek` (les 35). Ronde 2: expliciete nullen zonder klasse; nu eenduidig als `klasse: "geen"`, voorcheck meldt een ontbrekende klasse als fout. Ronde 3: een samengestelde maatregel (huisartsconsulttijd plus heropenen van ziekenhuizen) werd door de runs verschillend gelezen (les 36). Conceptuitkomst was klein verschil, voorzichtig 3,1.
+   3. Beide onderdelen komen terug in een nieuwe ronde, met de lessen. Bij publicatie van het thema staat de reden op de site.
+   4. Nog niet gestart: ggz, ouderenzorg, preventie (kader goedgekeurd).
+3. **Woningbouw naar 1.14.** Met de huidige rekencode kiest het model bij woningbouw een ander pakket dan gepubliceerd (het dossier staat onder 1.13 en is sinds de 1.14-rekenregels niet herrekend). Daarom heeft woningbouw nog geen varianten en marges op de pagina. De voorcheck meldt twee maatregelen zonder budgettair effect (`m-atad-corporaties`, `m-de-grundsteuer-c`). Nagaan wat het verschil veroorzaakt, budgettair aanvullen, herrekenen, gerichte dossiertoets en publiekstekst bijwerken.
+4. **Argumententoets en ijkpunt.** Bronkoppelingen, een steekproef door mensen op de classificaties, een herberekening van een echt dossier. `onderzoek/wonen/*/ijkpunt.json` staat nog op concept.
+5. **Weergavepunten van Sofie (niet blokkerend):** naamgeving van geschrapte maatregelen op de kaarten; herhaalde standaardtekst op de verduurzamingspagina; "33 x 1.000 personen" leesbaarder; afronding 0,2 tegenover 0,3 bij woningbouw.
+6. **Test som tegenover gemiddelde:** de pakketkeuze moet gelijk blijven tussen de som (1.13) en het oude gemiddelde.
+7. **Doorlooptijd meten** (uit de externe review): bij het pilot-subthema per fase bijhouden hoeveel tijd naar nieuw inzicht ging en hoeveel naar herstel.
 
 Afgerond: omslagpunt-proef en gerichte herscoring huur (`docs/proef-omslagpunt-huur.md`); methodiek 1.16 met vaste varianten en marge per maatregel in het rekenmodel en live op vier Wonen-pagina's (26-11, back-up `politiek-correct-20261126-133354`), uitgebreide voorcheck, `scripts/getallencheck.py`, verkenningsmodus en zelfcontrole in `pc-onderzoeker.md`, toetsroutes in `pc-toetser.md`.
 
@@ -92,6 +97,7 @@ Dagelijkse user-timer `politiekcorrect-radar.timer` (06:20) op Homelab3 draait `
 
 | Datum | Besluit |
 |---|---|
+| 2026-11-27 | Zorg: kosten-eigen-risico en toegankelijkheid-wachttijden niet gepubliceerd in deze ronde (derde afkeuring volgens 7 stap 5). Lessen 34 tot en met 36; expliciete 0 als `klasse: "geen"`; blinde repo's met compacte invoer; runner alleen-lezen op de checkouts. |
 | 2026-11-27 | Bestaanszekerheid gepubliceerd met themaoverzicht. Doelgroepoverlap vanaf de eerste scoringsronde; voorcheck vangt vergeten klassen en lokale bronnen; scripts/wacht.sh voor runner-taken. |
 | 2026-11-27 | Rekenmodel hersteld: controle, varianten en marges vonden het voorstel niet terug als een vastgezette regeling door een variant werd vervangen (toeslagen: "geen" werd "beperkt", aantoonbaar). Alleen toeslagenstelsel geraakt; Wonen en de andere onderdelen ongewijzigd. Test toegevoegd. |
 | 2026-11-26 | Pilot minimuminkomen-armoede gepubliceerd na dossiertoets 3 (goedgekeurd) en publiekstoets (goedgekeurd, kernzin hersteld als redactie). Toetsers op Luna; onderzoek, sjabloon en publiekstekst door Harvey. |

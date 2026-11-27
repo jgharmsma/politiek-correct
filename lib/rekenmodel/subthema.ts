@@ -157,9 +157,9 @@ export const GEDEELDE_ONZEKERHEID = 0.5;
 
 function trekEffect(e: Effect, sd: Subdoel, h: (typeof HORIZONNEN)[number], rng: () => number, gedeeld: number): number {
   if (e.soort === "indicatief") {
-    // Een onbekende klasse, of "?" zonder klasse, telt als 0, met kennislacune in de run.
-    if (!sd.schaal || !e.klasse || !(e.klasse in INDICATIEF_KLASSE)) return 0;
-    const k = INDICATIEF_KLASSE[e.klasse] * Math.abs(sd.schaal.p90 - sd.schaal.p10);
+    // Klasse "geen" is een expliciete 0. Een onbekende of ontbrekende klasse telt ook als 0, maar de voorcheck meldt die als fout.
+    if (!sd.schaal || !e.klasse || e.klasse === "geen" || !(e.klasse in INDICATIEF_KLASSE)) return 0;
+    const k = INDICATIEF_KLASSE[e.klasse as keyof typeof INDICATIEF_KLASSE] * Math.abs(sd.schaal.p90 - sd.schaal.p10);
     let waarde: number;
     if (e.richting === "positief" || e.richting === "negatief") {
       // Kwantiel deels gedeeld over alle indicatieve effecten in deze trekking (H11.58).

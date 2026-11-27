@@ -167,6 +167,14 @@ for r in dos["scoringen"]:
     for m in r["maatregelen"]:
         for e in m.get("effecten") or []:
             per_paar[(m["id"], e.get("subdoel"))].append((r["run"]["nummer"], e))
+# Sinds 27-11 heeft een expliciete 0 de vorm klasse "geen"; een indicatief effect zonder klasse is onvolledig.
+for r in dos["scoringen"]:
+    for m in r["maatregelen"]:
+        for e in m.get("effecten") or []:
+            if e.get("soort") == "indicatief" and not e.get("klasse") and e.get("richting") != "?":
+                melding = f"run {r['run']['nummer']} {m['id']} op {e.get('subdoel')}: indicatief zonder klasse; geef een klasse of \"geen\" (expliciete 0)"
+                # Al goedgekeurde dossiers van vóór deze regel: signaal; bij een nieuwe versie van het dossier een fout.
+                (signalen if dos.get("status") == "goedgekeurd" else fouten).append(melding)
 for (mid, sd), runs_e in per_paar.items():
     # Een onderbouwde nul (v1.17, zorg 27-11): de toelichting zegt waarom het effect onder de drempel of nul is.
     nulzin = re.compile(

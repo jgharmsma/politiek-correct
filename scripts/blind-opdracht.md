@@ -12,6 +12,7 @@ Lees `docs/methodiek.md` (v1.17; vooral 4.4, 5.3, 5.4, 5.5 en hoofdstuk 11, punt
 - Zoek per maatregel eerst een gekwantificeerd effect (methodiek H11.41): doorrekeningen van planbureaus (bijv. CPB/PBL 'Kansrijk woonbeleid', CPB Keuzes in Kaart), IBO-rapporten met fiches, evaluaties en peer-reviewed studies met elasticiteiten. Gebruik `direct-gemeten` als de bron precies dit effect meet, en `afgeleid` met volledige afleiding (bronparameter met bandbreedte, aannames, formule) als je een effect moet omrekenen naar de indicator. Pas als er aantoonbaar geen bruikbare bron is: `indicatief` met klasse en richting, en noem in de toelichting welke bronnen je zocht. Geen schijnprecisie: een afleiding met brede band is beter dan een smal getal zonder onderbouwing.
 - **Beste schatting, niet de voorzichtigste (H11.57, v1.12).** Kies bij `indicatief` de klasse die het dichtst bij het verwachte effect ligt. De voorzichtigheid zit al in de pakketkeuze van het rekenmodel; wie bij twijfel "klein" kiest, telt de onzekerheid dubbel. De opdracht noemt de klassen in de eenheid van elke indicator. `zeer-groot` (20% van de schaal) mag met een bron voor die orde van grootte, bijvoorbeeld een vergelijkbare hervorming in het buitenland. Te optimistisch is net zo fout als te voorzichtig: groot of zeer groot alleen met een bron of een concreet getal dat die orde draagt.
 - **Richting.** Kies de richting die bronnen of het mechanisme het meest aannemelijk maken. Volgt de richting alleen uit het mechanisme en niet uit een bron, zet dan `"richtingOnzeker": true`: het rekenmodel telt dan de kans op het andere teken mee. Een effect dat kleiner is dan de helft van klein, geef je als expliciete 0.
+- **Vorm van een expliciete 0 (27-11):** `"soort": "indicatief"`, `"klasse": "geen"`, geen `richting`, en in `toelichting` de reden. Een indicatief effect zonder `klasse` is onvolledig en wordt als fout gemeld; gebruik nooit een lege klasse voor een nul.
 - Geef overlap en conflicten met andere maatregelen, groepseffecten voor elke groep (inclusief wie de dekking betaalt), inkomenseffecten, incidentie van organisatiekosten naar mensen, neveneffecten, de vier checks, toetsen en zekerheid.
 - `?` alleen als het mechanisme aantoonbaar beide kanten op kan werken, met de reden en een kennislacune. Geef dan wel een klasse: het rekenmodel trekt een `?` symmetrisch rond nul in die grootte. Raakt een maatregel een indicator niet, geef dan een expliciete 0 met een korte reden, geen `?`.
 - **Neveneffecten en de vier checks (H11.56, v1.12):** 1 betekent een effect zo groot als een klein effect (2% van de schaal) op een gemeten doel, 2 zo groot als een groot effect (10%). Gebruik 2 alleen voor een effect van die orde en zeg in de toelichting waarom. Scoor alleen het deel dat geen subdoel al meet (H11.6).
@@ -84,7 +85,7 @@ Lees `docs/methodiek.md` (v1.17; vooral 4.4, 5.3, 5.4, 5.5 en hoofdstuk 11, punt
           "soort": "direct-gemeten | afgeleid | indicatief",
           "2030": { "waarde": 0, "laag": 0, "hoog": 0 },
           "2035": { "waarde": 0, "laag": 0, "hoog": 0 },
-          "klasse": "klein | middel | groot | zeer-groot",
+          "klasse": "geen | klein | middel | groot | zeer-groot",
           "richting": "positief | negatief | ?",
           "richtingOnzeker": false,
           "afleiding": {

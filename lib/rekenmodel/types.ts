@@ -73,7 +73,8 @@ export interface Effect {
   soort: "direct-gemeten" | "afgeleid" | "indicatief";
   "2030"?: Band;
   "2035"?: Band;
-  klasse?: "klein" | "middel" | "groot" | "zeer-groot";
+  /** "geen" is een expliciete 0 (27-11); een ontbrekende klasse is onvolledig. */
+  klasse?: "geen" | "klein" | "middel" | "groot" | "zeer-groot";
   richting?: "positief" | "negatief" | "?";
   /** v1.12 (H11.57): richting gekozen op het mechanisme, niet uit een bron; trekt uit -1x tot 2x de klasse. */
   richtingOnzeker?: boolean;

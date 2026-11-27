@@ -7,10 +7,12 @@
 # (scripts/inzending.py vrijgeven <code>). Bestaande inzendingen blijven ongewijzigd. Wijzigt
 # verder niets en commit niet; scripts/radar.sh roept dit aan en commit. Exitcode 0 ook als er niets nieuws is.
 set -uo pipefail
-REPO=/data/jgharmsma/projects/politiek-correct
-BRON=/home/jgharmsma/projects/prive/politiek-correct/data/inzendingen.jsonl
+# Lokale instellingen (niet in git): zie scripts/lokaal.env.voorbeeld
+[ -f "$(dirname "${BASH_SOURCE[0]}")/lokaal.env" ] && . "$(dirname "${BASH_SOURCE[0]}")/lokaal.env"
+REPO=${PC_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+BRON=${PC_INZENDINGEN_BRON:?zet PC_INZENDINGEN_BRON in scripts/lokaal.env}
 cd "$REPO" || exit 1
-ruw=$(ssh -i ~/.ssh/cursor_homelab -o BatchMode=yes -o ConnectTimeout=20 cursor-admin@192.168.178.119 "cat $BRON 2>/dev/null || true") || {
+ruw=$(ssh -i "${PC_DEPLOY_SSH_KEY:?zet PC_DEPLOY_SSH_KEY in scripts/lokaal.env}" -o BatchMode=yes -o ConnectTimeout=20 "${PC_DEPLOY_SSH_TARGET:?zet PC_DEPLOY_SSH_TARGET in scripts/lokaal.env}" "cat $BRON 2>/dev/null || true") || {
   echo "inzendingen: Homelab1 niet bereikbaar" >&2
   exit 1
 }

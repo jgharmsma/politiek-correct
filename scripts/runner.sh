@@ -6,9 +6,11 @@
 #
 # Het bearer-token wordt alleen gelezen, nooit getoond. Zie AGENTS.md voor de regels.
 set -euo pipefail
+# Lokale instellingen (niet in git): zie scripts/lokaal.env.voorbeeld
+[ -f "$(dirname "${BASH_SOURCE[0]}")/lokaal.env" ] && . "$(dirname "${BASH_SOURCE[0]}")/lokaal.env"
 
-API=http://127.0.0.1:3015/v1
-TOKEN_FILE=/data/jgharmsma/specialist-runner/token
+API=${PC_RUNNER_API:?zet PC_RUNNER_API in scripts/lokaal.env}
+TOKEN_FILE=${PC_RUNNER_TOKEN:?zet PC_RUNNER_TOKEN in scripts/lokaal.env}
 LOG="$(cd "$(dirname "$0")/.." && pwd)/onderzoek/runner/doorstuur.log"
 
 auth() { echo "Authorization: Bearer $(cat "$TOKEN_FILE")"; }

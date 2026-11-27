@@ -12,15 +12,17 @@
 #
 # Status buiten de repo: ~/.local/state/politiekcorrect-radar/. Het bearer-token wordt alleen gelezen, nooit getoond.
 set -uo pipefail
+# Lokale instellingen (niet in git): zie scripts/lokaal.env.voorbeeld
+[ -f "$(dirname "${BASH_SOURCE[0]}")/lokaal.env" ] && . "$(dirname "${BASH_SOURCE[0]}")/lokaal.env"
 
-REPO=/data/jgharmsma/projects/politiek-correct
-API=http://127.0.0.1:3015/v1
+REPO=${PC_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+API=${PC_RUNNER_API:?zet PC_RUNNER_API in scripts/lokaal.env}
 STATE="$HOME/.local/state/politiekcorrect-radar"
 LOG="$STATE/radar.log"
 mkdir -p "$STATE"
 cd "$REPO" || exit 1
 log() { echo "$(date '+%F %H:%M') $*" >>"$LOG"; }
-auth() { echo "Authorization: Bearer $(cat /data/jgharmsma/specialist-runner/token)"; }
+auth() { echo "Authorization: Bearer $(cat "${PC_RUNNER_TOKEN:?zet PC_RUNNER_TOKEN in scripts/lokaal.env}")"; }
 veld() { python3 -c "import sys, json; d=json.load(sys.stdin); print(eval(sys.argv[1]))" "$1"; }
 
 open_taak=$(cat "$STATE/open-taak" 2>/dev/null || true)

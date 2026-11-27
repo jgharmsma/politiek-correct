@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import fotoJaap from "../images/jaap-harmsma.jpg";
-import { SubNav } from "../components/SubNav";
 
 export const metadata: Metadata = {
   title: "Over",
@@ -74,7 +73,6 @@ const STACK = ["Claude", "Codex", "Cursor", "Openclaw (custom)", "OpenRouter"];
 export default function OverPage() {
   return (
     <div className="pagina min-h-full py-12 space-y-10" style={{ background: "var(--background)" }}>
-      <SubNav groep="over" actief="/over" />
       <header className="space-y-4">
         <h1 className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
           Over PolitiekCorrect.com
@@ -141,6 +139,27 @@ export default function OverPage() {
           Elke bewering op deze site heeft een bron met een letterlijk citaat, en elk getal komt uit het rekenmodel. Vinden we of
           iemand anders een fout, dan rekenen we het onderdeel opnieuw door. De vorige versie blijft bewaard, en bij het onderdeel
           staat met welke versie van de methodiek het is berekend.
+        </p>
+      </section>
+
+      <section id="contact" className="scroll-mt-24 space-y-3" aria-labelledby="kop-contact">
+        <h2 id="kop-contact" className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
+          Contact
+        </h2>
+        <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
+          Een vast contactadres volgt. Heb je een idee voor beter beleid, stuur het dan in via{" "}
+          <Link href="/ideeen" className="text-link">
+            ideeën insturen
+          </Link>
+          . Vragen over hoe we rekenen, staan meestal beantwoord in de{" "}
+          <Link href="/methodiek" className="text-link">
+            methodiek
+          </Link>{" "}
+          en bij de{" "}
+          <Link href="/begrippen" className="text-link">
+            begrippen
+          </Link>
+          .
         </p>
       </section>
 

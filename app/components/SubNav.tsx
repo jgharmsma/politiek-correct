@@ -21,7 +21,7 @@ export const MENU = {
     label: "Over",
     links: [
       { href: "/over", label: "Over PolitiekCorrect" },
-      { href: "/contact", label: "Contact" },
+      { href: "/over#contact", label: "Contact" },
     ],
   },
 } as const;

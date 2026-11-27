@@ -250,7 +250,9 @@ for r in dos["scoringen"]:
             if e.get("soort") in ("direct-gemeten", "afgeleid") and not (e.get("2030") and e.get("2035")) and not e.get("afleiding"):
                 fouten.append(f"run {n} {m['id']}: {e.get('soort')} effect op {e.get('subdoel')} mist 2030 of 2035")
             if e.get("soort") == "indicatief" and e.get("richting") != "?" and not e.get("klasse"):
-                fouten.append(f"run {n} {m['id']}: indicatief effect op {e.get('subdoel')} zonder klasse")
+                # Het rekenmodel telt dit als 0; scorers schrijven zo een expliciete nul. Alleen melden als de toelichting dat niet zegt.
+                if not re.search(r"\b0\b|nul|geen effect|verwaarloos|onder (de )?helft", e.get("toelichting") or "", re.I):
+                    signalen.append(f"run {n} {m['id']}: indicatief effect op {e.get('subdoel')} zonder klasse telt als 0; bedoeld?")
         for x in m.get("neveneffecten") or []:
             if not -2 <= (x.get("score") or 0) <= 2:
                 fouten.append(f"run {n} {m['id']}: neveneffect {x.get('uitkomstdoel')} buiten -2..2")

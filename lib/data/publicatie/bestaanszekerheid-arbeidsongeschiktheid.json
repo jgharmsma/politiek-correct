@@ -1,0 +1,937 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "arbeidsongeschiktheid",
+  "naam": "Arbeidsongeschiktheid",
+  "peildatum": "2026-11-27T02:07:27.261Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "beleidsscore": {
+    "p10": 76.74058695732153,
+    "p50": 87.45686295350065,
+    "p90": 95.30912673037301
+  },
+  "uitsplitsing": {
+    "totaal": 12.543137046499353,
+    "meetcijfers": 12.33474541828619,
+    "kosten": -0.02010459227680883,
+    "bijeffecten": 0.22849622048997276
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 4.6908732696269855,
+        "p50": 12.543137046499353,
+        "p90": 23.25941304267847
+      },
+      "voorzichtig": 7.1455202548059225,
+      "duiding": "klein"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 5.779241052664489,
+        "p50": 12.31464082600938,
+        "p90": 22.00975202285282
+      }
+    }
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "nuEuropa": 35.19553072625698,
+  "maat": "som",
+  "onderdelen": 3,
+  "achterstand": {
+    "p10": 4.6908732696269855,
+    "p50": 12.543137046499353,
+    "p90": 23.25941304267847
+  },
+  "duiding": "klein",
+  "huidigBeleid": {
+    "p10": 39.98187024562292,
+    "p50": 43.17733883801412,
+    "p90": 46.7923013373113
+  },
+  "aiVoorstel": {
+    "p10": 44.841496429575194,
+    "p50": 49.64192425202568,
+    "p90": 55.54580817950475
+  },
+  "verschilAantoonbaar": true,
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-reintegratie-eerst",
+        "m-fleksjob",
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-drempel-15"
+      ],
+      "overlap": 0.5,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel armoede-arbeidsongeschikten",
+      "voorstel": [
+        "m-wia-drempel-15",
+        "m-wajong-hoger",
+        "m-wachtdagen-afschaffen",
+        "m-terugvaloptie",
+        "m-iva-afschaffen-nieuw",
+        "m-crtv-lao",
+        "m-arbeidsinspectie-preventie"
+      ],
+      "overlap": 0.42857142857142855,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel participatie-wga-gedeeltelijk",
+      "voorstel": [
+        "m-arbeidsinspectie-preventie",
+        "m-baz",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-reintegratie-korting",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-wga"
+      ],
+      "overlap": 0.5714285714285714,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 7.168268141995174,
+    "verwacht": 12.32215451564474
+  },
+  "kostenPerHuishouden": {
+    "p10": -5.201570306756617,
+    "p50": 1.7543988896889267,
+    "p90": 6.448705631340862
+  },
+  "breedte": {
+    "positief": 0.3956864563955721,
+    "negatief": 0.08216692855528994,
+    "neutraal": 0.522146615049138,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": 1
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": -1
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": 0
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": 0
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": 0
+      },
+      {
+        "groep": "pensioen",
+        "netto": 0
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": 0
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": 0
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "armoede-arbeidsongeschikten",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de arbeidsongeschikten in de armoedestatistiek",
+      "indicator": "CBS-aandeel personen met sociaaleconomische categorie arbeidsongeschikte dat in een arm huishouden woont (86127NED, Leeftijd 10000, Geslacht T001038). CBS/SCP/Nibud-grens, niet het Eurostat-armoederisico.",
+      "huidig": {
+        "waarde": 4.8,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-044",
+          "citaat": "\"PersonenArmRelatief_22\":4.8",
+          "vindplaats": "86127NED, kenmerk 2017350, Perioden=2025JJ00 (voorlopig), Leeftijd=10000, Geslacht=T001038, PersonenArmRelatief_22"
+        }
+      },
+      "schaalBasis": "anker",
+      "nu": 66.66666666666667,
+      "huidigBeleid": {
+        "p10": 72.71630741788994,
+        "p50": 78.73590702325126,
+        "p90": 86.1247561904936
+      },
+      "aiVoorstel": {
+        "p10": 71.31396829336595,
+        "p50": 78.48189051885497,
+        "p90": 86.55904424591506
+      },
+      "waardeHuidigBeleid": 3.062029388651819,
+      "waardeVoorstel": 3.098607765284884
+    },
+    {
+      "id": "participatie-wga-gedeeltelijk",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "% van de WGA-gedeeltelijk-gerechtigden",
+      "indicator": "Aandeel werkenden einde jaar onder gedeeltelijk arbeidsgeschikten WGA (35-80 procent), UWV Monitor arbeidsparticipatie. Dit is geen WIA-drempel (H11.24).",
+      "huidig": {
+        "waarde": 48.3,
+        "jaar": 2024,
+        "bron": {
+          "id": "BES-055",
+          "citaat": "Gedeeltelijk arbeidsgeschikt WGA               47,2%           46,3%           47,9%          49,2%           48,8%           48,3%           -0,5%",
+          "vindplaats": "UWV Monitor arbeidsparticipatie van mensen met een arbeidsbeperking 2025, tabel 1.2, rij Gedeeltelijk arbeidsgeschikt WGA, kolom 2024"
+        }
+      },
+      "schaalBasis": "anker",
+      "nu": 3.7243947858472994,
+      "huidigBeleid": {
+        "p10": 5.628618202952709,
+        "p50": 7.250788465293296,
+        "p90": 9.667895426390603
+      },
+      "aiVoorstel": {
+        "p10": 13.288941621004664,
+        "p50": 19.89160485437654,
+        "p90": 30.897158912703084
+      },
+      "waardeHuidigBeleid": 50.1936734058625,
+      "waardeVoorstel": 56.9817918068002
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null,
+      "schaalBasis": null
+    },
+    {
+      "id": "wia-toegang",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "niet vastgesteld",
+      "indicator": "Strengheid van de toegang tot WIA, WAO of Wajong (keuring, wachttijd, drempel). Niet gemeten.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "werknemer",
+      "naam": "Werknemer",
+      "aantalPersonen": 7099700,
+      "kwetsbaar": false
+    },
+    {
+      "id": "zelfstandige",
+      "naam": "Zelfstandige",
+      "aantalPersonen": 1474300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "werkloosheidsuitkering",
+      "naam": "Ontvanger van een werkloosheidsuitkering",
+      "aantalPersonen": 72200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "sociale-voorziening",
+      "naam": "Ontvanger van een sociale voorziening",
+      "aantalPersonen": 572500,
+      "kwetsbaar": false
+    },
+    {
+      "id": "arbeidsongeschikt",
+      "naam": "Arbeidsongeschikte",
+      "aantalPersonen": 544300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "pensioen",
+      "naam": "Pensioenontvanger",
+      "aantalPersonen": 3347100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "schoolkind-student",
+      "naam": "Schoolkind of student",
+      "aantalPersonen": 3993300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "overig-zonder-inkomen",
+      "naam": "Overige personen zonder inkomen",
+      "aantalPersonen": 408100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-buiten-statistiek",
+      "naam": "Overige inwoners buiten de armoedestatistiek en buiten institutionele huishoudens",
+      "aantalPersonen": 142242,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [],
+  "wijzigingen": [
+    {
+      "id": "m-fleksjob",
+      "actie": "toevoegen",
+      "naam": "Loon plus publiek loonkostensupplement bij beperkte verdiencapaciteit (fleksjob)",
+      "instrument": {
+        "instrument": "Loon plus publiek loonkostensupplement bij beperkte verdiencapaciteit: de werkgever betaalt alleen het uitgevoerde werk; de gemeente vult aan tot maximaal het loon voor een volle werkweek in die functie.",
+        "doelgroep": "Mensen met beperkte verdiencapaciteit die werken, en hun werkgevers.",
+        "omvang": "Geen Nederlandse raming. Supplement tot het loon voor een volle werkweek voor WGA-gedeeltelijk (participatie 48,3 procent). Conflict met S33.",
+        "looptijd": "Doorlopend na invoering."
+      },
+      "kosten": {
+        "waarde": 80,
+        "laag": 20,
+        "hoog": 320
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 1500,
+        "laag": 375,
+        "hoog": 6000
+      },
+      "effecten": [
+        {
+          "subdoel": "armoede-arbeidsongeschikten",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "participatie-wga-gedeeltelijk",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 2
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-baz",
+      "actie": "schrappen",
+      "naam": "Voortzetting behandeling wet BAZ met private opt-out",
+      "instrument": {
+        "instrument": "Verplichte basisverzekering arbeidsongeschiktheid voor zelfstandigen, met de mogelijkheid privaat te verzekeren (opt-out). Nog geen inwerkingtreding of tarief in de geopende begroting.",
+        "doelgroep": "Zelfstandigen.",
+        "omvang": "Geen tarief in de geopende begroting. Conflict met S04, S37 en S22.",
+        "looptijd": "Nog geen inwerkingtreding genoemd."
+      },
+      "kosten": {
+        "waarde": 50,
+        "laag": 12.5,
+        "hoog": 200
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 100,
+        "laag": 25,
+        "hoog": 400
+      },
+      "effecten": [
+        {
+          "subdoel": "armoede-arbeidsongeschikten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "participatie-wga-gedeeltelijk",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 1
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 2.07049189956013,
+      "randje": false
+    },
+    {
+      "id": "m-herbeoordeling-voorwaarden",
+      "actie": "schrappen",
+      "naam": "Voorwaarden aan WIA-herbeoordelingen",
+      "instrument": {
+        "instrument": "Werkgevers of hun uitvoerders moeten een WIA-herbeoordeling inhoudelijk motiveren of een vergoeding betalen. Sinds 1 april 2026 is een standaard aanvraagformulier verplicht.",
+        "doelgroep": "Werkgevers en hun uitvoerders die een herbeoordeling aanvragen, en WIA-gerechtigden.",
+        "omvang": "Volume van herbeoordelingen daalt. Geen aparte begrotingsregel.",
+        "looptijd": "Formulier sinds 1 april 2026; doorlopend."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 2,
+        "hoog": 32
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 8,
+        "laag": 2,
+        "hoog": 32
+      },
+      "effecten": [
+        {
+          "subdoel": "armoede-arbeidsongeschikten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "participatie-wga-gedeeltelijk",
+          "soorten": [
+            "indicatief",
+            "afgeleid",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 1.1695579216799672,
+      "randje": true
+    },
+    {
+      "id": "m-reintegratie-korting",
+      "actie": "schrappen",
+      "naam": "Korting van 100 miljoen op UWV-re-integratiemiddelen vanaf 2028",
+      "instrument": {
+        "instrument": "Vanaf 2028 structureel 100 miljoen euro minder re-integratiebudget. Voorlopig geboekt op de premiegefinancierde re-integratiemiddelen van artikel 3. Trajecten en voorzieningen voor onder meer WIA, WAO, WAZ en ZW (en WW). De verdeling over die regelingen is nog niet ingevuld. Tegenover de ombuiging staat een verhoging van Leven Lang Ontwikkelen op de Aanvullende Post bij Financiën, buiten dit subthema.",
+        "doelgroep": "Uitkeringsgerechtigden met re-integratietrajecten in onder meer WIA, WAO, WAZ en ZW.",
+        "omvang": "100 miljoen euro per jaar vanaf 2028, structureel.",
+        "looptijd": "Vanaf 2028, doorlopend."
+      },
+      "kosten": {
+        "waarde": -100,
+        "laag": -100,
+        "hoog": -50
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": -100,
+        "laag": -100,
+        "hoog": -100
+      },
+      "effecten": [
+        {
+          "subdoel": "armoede-arbeidsongeschikten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "participatie-wga-gedeeltelijk",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": -1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 1.2323397508100413,
+      "randje": true
+    },
+    {
+      "id": "m-taakherschikking",
+      "actie": "schrappen",
+      "naam": "Taakherschikking bij sociaal-medische beoordelingen UWV",
+      "instrument": {
+        "instrument": "Verzekeringsartsen krijgen een smaller takenpakket; hbo-professionals nemen taken over, te beginnen bij de Ziektewet. Doel: de wachtrij bij de WIA-beoordeling verlagen.",
+        "doelgroep": "De uitvoerder van sociaal-medische beoordelingen, en wachtenden op keuring.",
+        "omvang": "Geen aparte euroregel na 2030. Taakherschikking is uitvoering van de WIA-claimbeoordeling (S42).",
+        "looptijd": "Invoering vanaf de Ziektewet; daarna doorlopend."
+      },
+      "kosten": {
+        "waarde": 40,
+        "laag": 10,
+        "hoog": 160
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 40,
+        "laag": 10,
+        "hoog": 160
+      },
+      "effecten": [
+        {
+          "subdoel": "armoede-arbeidsongeschikten",
+          "soorten": [
+            "indicatief",
+            "afgeleid",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "participatie-wga-gedeeltelijk",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.26048692694168984,
+      "randje": true
+    },
+    {
+      "id": "m-tegemoetkoming-ao",
+      "actie": "schrappen",
+      "naam": "Tegemoetkoming arbeidsongeschikten tot 2029",
+      "instrument": {
+        "instrument": "Jaarlijkse tegemoetkoming voor IVA- en WGA-gerechtigden, in 2026 netto 226,28 euro. Afschaffing uitgesteld van 2028 naar 2029.",
+        "doelgroep": "IVA- en WGA-gerechtigden tot 2029.",
+        "omvang": "Incidenteel 311 miljoen euro in 2028. Op de horizon 2030 en 2035 is de post 0. Conflict met S01.",
+        "looptijd": "Tot 2029; daarna 0."
+      },
+      "kosten": {
+        "waarde": 2,
+        "laag": 0.5,
+        "hoog": 8
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 311
+      },
+      "effecten": [
+        {
+          "subdoel": "armoede-arbeidsongeschikten",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "participatie-wga-gedeeltelijk",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 0,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.017808295683948927,
+      "randje": true
+    },
+    {
+      "id": "m-wia-iva",
+      "actie": "schrappen",
+      "naam": "IVA: uitkering bij volledige duurzame arbeidsongeschiktheid",
+      "instrument": {
+        "instrument": "WIA-regime voor wie volledig en duurzaam arbeidsongeschikt is. Uitkering 75 procent van het (maximum)dagloon. Bestaande IVA-gerechtigden houden hun recht als nieuwe instroom later stopt.",
+        "doelgroep": "Volledig en duurzaam arbeidsongeschikten.",
+        "omvang": "Bestand raming 2027: 203 duizend. Premiegefinancierde uitgaven IVA 7.375,291 miljoen in 2030 plus IVA nominaal 1.091,281 miljoen. Conflict met S24 en S34.",
+        "looptijd": "Doorlopend voor het zittend recht; nieuwe instroom hangt af van S16."
+      },
+      "kosten": {
+        "waarde": 80,
+        "laag": 20,
+        "hoog": 320
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 8466,
+        "laag": 6916,
+        "hoog": 8821
+      },
+      "effecten": [
+        {
+          "subdoel": "armoede-arbeidsongeschikten",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "aanname"
+          ]
+        },
+        {
+          "subdoel": "participatie-wga-gedeeltelijk",
+          "soorten": [
+            "aanname",
+            "afgeleid",
+            "aanname"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": -1
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 0
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": 10,
+      "marge": 4.1676054144062675,
+      "randje": false
+    }
+  ],
+  "aantalMaatregelen": 42,
+  "aantalPakketten": 183,
+  "uitgesloten": 10,
+  "buitenBeoordeling": [],
+  "publiek": null
+}

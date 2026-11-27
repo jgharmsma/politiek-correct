@@ -1,0 +1,917 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "schulden",
+  "naam": "Schulden",
+  "peildatum": "2026-11-27T02:10:32.470Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "beleidsscore": {
+    "p10": 95.36955392636803,
+    "p50": 97.3634529059337,
+    "p90": 98.82591825951523
+  },
+  "uitsplitsing": {
+    "totaal": 2.6365470940663016,
+    "meetcijfers": 1.3230067355395505,
+    "kosten": 0.7608174825190019,
+    "bijeffecten": 0.5527228760077492
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 0.8736945588578067,
+        "p50": 1.8334405154264033,
+        "p90": 3.393174965855238
+      },
+      "voorzichtig": 1.1901882970867121,
+      "duiding": "klein"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 0.8582264406610108,
+        "p50": 2.0838242180585524,
+        "p90": 3.7797543203100843
+      }
+    }
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "nuEuropa": 48.687910028116214,
+  "maat": "som",
+  "onderdelen": 3,
+  "achterstand": {
+    "p10": 1.174081740484766,
+    "p50": 2.6365470940663016,
+    "p90": 4.630446073631967
+  },
+  "duiding": "klein",
+  "huidigBeleid": {
+    "p10": 49.85617729085395,
+    "p50": 50,
+    "p90": 50
+  },
+  "aiVoorstel": {
+    "p10": 49.98908593914634,
+    "p50": 50.10876342461616,
+    "p90": 50.870437214457475
+  },
+  "verschilAantoonbaar": false,
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-een-overheidsincasso",
+        "m-een-schuldentraject",
+        "m-bnpl-leeftijd",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-financiele-educatie",
+        "m-vroegsignalering",
+        "m-wgs-schuldhulp",
+        "m-verjaring-beperken",
+        "m-preferentie-afschaffen",
+        "m-schuldenpardon"
+      ],
+      "overlap": 0.42857142857142855,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel betalingsachterstand-lage-inkomens",
+      "voorstel": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-pauzeknop-landelijk",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-verjaring-beperken",
+        "m-preferentie-afschaffen"
+      ],
+      "overlap": 0.8571428571428571,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel problematische-schulden-register",
+      "voorstel": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-pauzeknop-landelijk",
+        "m-vroegsignalering",
+        "m-verjaring-beperken",
+        "m-skuldsanering-besluit"
+      ],
+      "overlap": 0.5555555555555556,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 1.6251217658009467,
+    "verwacht": 2.5811342476691834
+  },
+  "kostenPerHuishouden": {
+    "p10": -11.953633294501703,
+    "p50": -8.616110395603938,
+    "p90": -6.514036302008264
+  },
+  "breedte": {
+    "positief": 0,
+    "negatief": 0.08901092151913013,
+    "neutraal": 0.9109890784808699,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": 0
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": 0
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": -1
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": -1
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": -1
+      },
+      {
+        "groep": "pensioen",
+        "netto": 0
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": 0
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": -1
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "betalingsachterstand",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de personen",
+      "indicator": "Aandeel personen in huishoudens met een achterstand op hypotheek of huur, energierekeningen of afbetaling (Eurostat ilc_mdes05, hhcomp TOTAL, rskpovth TOTAL)",
+      "huidig": {
+        "waarde": 3.5,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-032",
+          "citaat": "3.5",
+          "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=TOTAL, geo=NL, time=2025. H11.31: zonder geo en zonder rskpovth komt 3.5 vaker voor."
+        }
+      },
+      "schaalBasis": "eu27"
+    },
+    {
+      "id": "betalingsachterstand-lage-inkomens",
+      "naam": null,
+      "rol": "verdeling",
+      "eenheid": "% van de personen onder 60% mediaan",
+      "indicator": "Zelfde achterstand als betalingsachterstand, beperkt tot personen onder 60 procent van de mediaan (ilc_mdes05, hhcomp TOTAL, rskpovth B_60)",
+      "huidig": {
+        "waarde": 11.2,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-034",
+          "citaat": "11.2",
+          "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025"
+        }
+      },
+      "schaalBasis": "eu27",
+      "nu": 97.37582005623243,
+      "huidigBeleid": {
+        "p10": 99.7123545817079,
+        "p50": 100,
+        "p90": 100
+      },
+      "aiVoorstel": {
+        "p10": 99.69145605615543,
+        "p50": 100,
+        "p90": 100
+      },
+      "waardeHuidigBeleid": 10.64,
+      "waardeVoorstel": 10.64
+    },
+    {
+      "id": "toegang-schuldhulp",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "niet vastgesteld",
+      "indicator": "Wachttijd of aandeel mensen met problematische schulden dat geen schuldhulp bereikt. Niet gemeten.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    },
+    {
+      "id": "rondkomen-subjectief",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de personen in particuliere huishoudens",
+      "indicator": "Som van Eurostat ilc_mdes09, personen (persoonsweging RB050a), lev_diff GRT + DIF + SOME (grote moeite, moeite, enige moeite). De vraag is een huishoudensantwoord; de noemer is personen in particuliere huishoudens. Andere definitie dan betalingsachterstand (ilc_mdes05).",
+      "huidig": {
+        "waarde": 19.8,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-049",
+          "citaat": "\"0\":1.7",
+          "vindplaats": "ilc_mdes09, geo=NL, unit=PC, hhcomp=TOTAL, rskpovth=TOTAL, time=2025, lev_diff GRT=1,7; SOME=12,5; DIF=5,6. Som 19,8 procent van de personen in particuliere huishoudens (BES-052). Nibud 38 procent (P-04) is een andere vraag en populatie, niet optellen."
+        }
+      },
+      "schaalBasis": null
+    },
+    {
+      "id": "financiele-zorgen",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "% van de bevolking 18+",
+      "indicator": "CBS SDG 1, aandeel van de bevolking van 18+ met veel zorgen over de financiële toekomst.",
+      "huidig": {
+        "waarde": 28.1,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-048",
+          "citaat": "In 2025 nam het aandeel van de bevolking dat zich veel zorgen maakt over de financiële toekomst weer toe tot 28,1 procent.",
+          "vindplaats": "CBS SDG 1 Geen armoede, alinea Beleving"
+        }
+      },
+      "schaalBasis": null
+    },
+    {
+      "id": "problematische-schulden-register",
+      "naam": null,
+      "rol": "doel",
+      "eenheid": "% van de huishoudens",
+      "indicator": "Aandeel particuliere huishoudens met geregistreerde problematische schulden op 1 januari (CBS). Andere definitie dan ilc_mdes05 (enqueteachterstand onder 60 procent van de mediaan).",
+      "huidig": {
+        "waarde": 8.6,
+        "jaar": 2025,
+        "bron": {
+          "id": "BES-048",
+          "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
+          "vindplaats": "CBS SDG 1 Geen armoede, alinea over geregistreerde problematische schulden"
+        }
+      },
+      "schaalBasis": "anker",
+      "nu": 0,
+      "huidigBeleid": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      },
+      "aiVoorstel": {
+        "p10": 0,
+        "p50": 0.2757946002919206,
+        "p90": 1.7982181351717115
+      },
+      "waardeHuidigBeleid": 8.6,
+      "waardeVoorstel": 8.576281664374894
+    },
+    {
+      "id": "maatschappelijke-kosten",
+      "naam": null,
+      "rol": "kosten",
+      "eenheid": "euro per huishouden per jaar",
+      "indicator": "Maatschappelijke kosten per huishouden per jaar ten opzichte van huidig beleid: overheidsuitgaven plus verplichte kosten voor huishoudens en bedrijven, min besparingen; belastingen, premies en toeslagen tellen niet (overdrachten). Waarde berekent het rekenmodel uit het veld kosten van de maatregelen.",
+      "huidig": null,
+      "schaalBasis": null
+    },
+    {
+      "id": "voorwaarden-schuldhulp",
+      "naam": null,
+      "rol": "context",
+      "eenheid": "niet vastgesteld",
+      "indicator": "Mate van voorwaarden, wachttijd of verplichtingen in schuldhulpverlening en de Wsnp. Niet gemeten.",
+      "huidig": {
+        "waarde": null,
+        "jaar": null,
+        "bron": null
+      },
+      "schaalBasis": null
+    }
+  ],
+  "groepen": [
+    {
+      "id": "werknemer",
+      "naam": "Werknemer",
+      "aantalPersonen": 7099700,
+      "kwetsbaar": false
+    },
+    {
+      "id": "zelfstandige",
+      "naam": "Zelfstandige",
+      "aantalPersonen": 1474300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "werkloosheidsuitkering",
+      "naam": "Ontvanger van een werkloosheidsuitkering",
+      "aantalPersonen": 72200,
+      "kwetsbaar": false
+    },
+    {
+      "id": "sociale-voorziening",
+      "naam": "Ontvanger van een sociale voorziening",
+      "aantalPersonen": 572500,
+      "kwetsbaar": false
+    },
+    {
+      "id": "arbeidsongeschikt",
+      "naam": "Arbeidsongeschikte",
+      "aantalPersonen": 544300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "pensioen",
+      "naam": "Pensioenontvanger",
+      "aantalPersonen": 3347100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "schoolkind-student",
+      "naam": "Schoolkind of student",
+      "aantalPersonen": 3993300,
+      "kwetsbaar": false
+    },
+    {
+      "id": "overig-zonder-inkomen",
+      "naam": "Overige personen zonder inkomen",
+      "aantalPersonen": 408100,
+      "kwetsbaar": false
+    },
+    {
+      "id": "institutioneel",
+      "naam": "Bewoners van institutionele huishoudens",
+      "aantalPersonen": 289000,
+      "kwetsbaar": true
+    },
+    {
+      "id": "overig-buiten-statistiek",
+      "naam": "Overige inwoners buiten de armoedestatistiek en buiten institutionele huishoudens",
+      "aantalPersonen": 142242,
+      "kwetsbaar": true
+    }
+  ],
+  "extraGroepen": [],
+  "wijzigingen": [
+    {
+      "id": "m-verjaring-beperken",
+      "actie": "toevoegen",
+      "naam": "Verjaring van consumentenvorderingen verkorten",
+      "instrument": {
+        "instrument": "De verjaringstermijn van consumentenvorderingen wordt verkort. Stuiten wordt beperkt met een wettelijke vervaltermijn, zodat vorderingen niet eindeloos doorlopen.",
+        "doelgroep": "Consumenten met oude vorderingen, en hun schuldeisers.",
+        "omvang": "Budgettair 0 in alle jaren volgens de bron.",
+        "looptijd": "Doorlopend na wetswijziging, met overgangsrecht voor lopende vorderingen."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "betalingsachterstand-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "problematische-schulden-register",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 1
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-preferentie-afschaffen",
+      "actie": "toevoegen",
+      "naam": "Preferente positie van de overheid afschaffen",
+      "instrument": {
+        "instrument": "De preferente positie van overheidsvorderingen vervalt, zodat een regeling eerder mogelijk is.",
+        "doelgroep": "Schuldenaren met publieke en private schuldeisers.",
+        "omvang": "Geen raming van de verschuiving van inning. Vervangt S26. Conflict met S29.",
+        "looptijd": "Doorlopend na wetswijziging."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 2,
+        "hoog": 32
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 40,
+        "laag": 10,
+        "hoog": 160
+      },
+      "effecten": [
+        {
+          "subdoel": "betalingsachterstand-lage-inkomens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "problematische-schulden-register",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 1
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": "m-preferentie-publiek",
+      "afbouwJaren": null,
+      "marge": 0.06676472120583976,
+      "randje": true
+    },
+    {
+      "id": "m-integraal-schuldenoverzicht",
+      "actie": "schrappen",
+      "naam": "Integraal schuldenoverzicht voor huishoudens",
+      "instrument": {
+        "instrument": "Eén overzicht van schulden, toegankelijk voor het huishouden, hulpverleners en deurwaarders, ook voor vroegsignalering.",
+        "doelgroep": "Huishoudens met schulden, hulpverleners en deurwaarders.",
+        "omvang": "30 tot 50 miljoen euro in 2030 en 10 tot 20 miljoen structureel.",
+        "looptijd": "Opbouw tot 2030, daarna structureel lager."
+      },
+      "kosten": {
+        "waarde": 27.5,
+        "laag": 20,
+        "hoog": 35
+      },
+      "kostenStatus": "bron",
+      "budgettair": {
+        "waarde": 27.5,
+        "laag": 20,
+        "hoog": 35
+      },
+      "effecten": [
+        {
+          "subdoel": "betalingsachterstand-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "problematische-schulden-register",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 1
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.40186413189464365,
+      "randje": true
+    },
+    {
+      "id": "m-preferentie-publiek",
+      "actie": "schrappen",
+      "naam": "Preferente positie van publieke schuldeisers",
+      "instrument": {
+        "instrument": "Publieke vorderingen gaan bij aflossing en beslag voor op concurrente schuldeisers.",
+        "doelgroep": "Publieke en private schuldeisers, en schuldenaren in aflossing of beslag.",
+        "omvang": "Geen uitgave. Andere schuldeisers krijgen daardoor vaak niets. Conflict met S29 en S35.",
+        "looptijd": "Doorlopend."
+      },
+      "kosten": {
+        "waarde": 5,
+        "laag": 1,
+        "hoog": 20
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "betalingsachterstand-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "problematische-schulden-register",
+          "soorten": [
+            "indicatief",
+            "aanname",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 0
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": -1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 0
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 0
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": -1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": null,
+      "randje": false
+    },
+    {
+      "id": "m-wki",
+      "actie": "schrappen",
+      "naam": "Wet kwaliteit incassodienstverlening",
+      "instrument": {
+        "instrument": "Kwaliteitseisen voor incassodienstverlening, met toezicht en vergunning, sinds 1 april 2024.",
+        "doelgroep": "Incassodienstverleners en hun debiteuren.",
+        "omvang": "Geen eurobedrag in de geopende begroting van sociale zaken.",
+        "looptijd": "Doorlopend sinds 1 april 2024."
+      },
+      "kosten": {
+        "waarde": 8,
+        "laag": 2,
+        "hoog": 32
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 8,
+        "laag": 2,
+        "hoog": 32
+      },
+      "effecten": [
+        {
+          "subdoel": "betalingsachterstand-lage-inkomens",
+          "soorten": [
+            "indicatief",
+            "indicatief",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "problematische-schulden-register",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 1
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": null,
+      "marge": 0.3989117621687568,
+      "randje": true
+    },
+    {
+      "id": "m-wsnp",
+      "actie": "schrappen",
+      "naam": "Wettelijke schuldsanering natuurlijke personen (Wsnp)",
+      "instrument": {
+        "instrument": "Een natuurlijke persoon die voorziet dat hij niet kan voortgaan met betalen, of is opgehouden te betalen, kan de rechtbank verzoeken de schuldsaneringsregeling uit te spreken. Ook burgemeester en wethouders kunnen verzoeken. Dit is het wettelijke spoor naast de gemeentelijke minnelijke hulp.",
+        "doelgroep": "Natuurlijke personen die niet kunnen voortgaan met betalen.",
+        "omvang": "Geen rijksuitkeringslast. De schone lei is geen uitkering. Conflict met S18 en S41.",
+        "looptijd": "Doorlopend. Lopende trajecten zijn gerechtelijke regelingen."
+      },
+      "kosten": {
+        "waarde": 80,
+        "laag": 20,
+        "hoog": 320
+      },
+      "kostenStatus": "geschat",
+      "budgettair": {
+        "waarde": 0,
+        "laag": 0,
+        "hoog": 0
+      },
+      "effecten": [
+        {
+          "subdoel": "betalingsachterstand-lage-inkomens",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        },
+        {
+          "subdoel": "problematische-schulden-register",
+          "soorten": [
+            "aanname",
+            "aanname",
+            "indicatief"
+          ]
+        }
+      ],
+      "groepen": [
+        {
+          "groep": "werknemer",
+          "netto": 0
+        },
+        {
+          "groep": "zelfstandige",
+          "netto": 0
+        },
+        {
+          "groep": "werkloosheidsuitkering",
+          "netto": 1
+        },
+        {
+          "groep": "sociale-voorziening",
+          "netto": 1
+        },
+        {
+          "groep": "arbeidsongeschikt",
+          "netto": 1
+        },
+        {
+          "groep": "pensioen",
+          "netto": 0
+        },
+        {
+          "groep": "schoolkind-student",
+          "netto": 0
+        },
+        {
+          "groep": "overig-zonder-inkomen",
+          "netto": 1
+        },
+        {
+          "groep": "institutioneel",
+          "netto": 0
+        },
+        {
+          "groep": "overig-buiten-statistiek",
+          "netto": 0
+        }
+      ],
+      "laagsteInkomens": 1,
+      "ijkpunt": null,
+      "vervangt": null,
+      "afbouwJaren": 10,
+      "marge": 0.5210399968423531,
+      "randje": true
+    }
+  ],
+  "aantalMaatregelen": 49,
+  "aantalPakketten": 239,
+  "uitgesloten": 7,
+  "buitenBeoordeling": [],
+  "publiek": null
+}

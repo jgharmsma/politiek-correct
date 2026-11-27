@@ -1,0 +1,3862 @@
+{
+  "thema": "zorg",
+  "subthema": "toegankelijkheid-wachttijden",
+  "status": "concept",
+  "versie": 1,
+  "peildatum": "2026-11-27",
+  "methodiek": "H11.45 doelgroepoverlap, gedeelde invoer voor scoringsruns",
+  "populaties": [
+    {
+      "subdoel": "onvervuld-wachttijd",
+      "rol": "doel",
+      "definitie": "Personen van 16 jaar of ouder. De Eurostat-indicator is een percentage van deze groep (SILC, particuliere huishoudens). De personenteller 15.144.750 is de som van de eenjarige klassen vanaf 16 jaar in demo_pjan, Nederland, 1 januari 2025, en dient om NZa- en CAK-aantallen tot een aandeel te herleiden. SILC sluit instellingen grotendeels uit.",
+      "aantalPersonen": 15144750,
+      "jaar": 2025,
+      "statusCijfer": "afgeleid uit demo_pjan",
+      "huidigPercentage": 0.2,
+      "bronPercentage": {
+        "id": "ZRG-DO-TW-001",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=TOTAL, reason=WLIST, celwaarde 0.2"
+      },
+      "bronBevolkingTotaal": {
+        "id": "ZRG-DO-TW-023",
+        "citaat": "\"Bevolking_1\":18044027",
+        "vindplaats": "7461BEV, Perioden=2025JJ00, Geslacht=T001038, BurgerlijkeStaat=T001019, Leeftijd=10000, 1 januari 2025"
+      },
+      "toelichting": "CBS 7461BEV en Eurostat demo_pjan geven beide 18.044.027 inwoners op 1 januari 2025. 16-plus is niet als cel geopend; 15.144.750 is de som Y16 en ouder in de in deze run geopende demo_pjan-tabel."
+    },
+    {
+      "subdoel": "onvervuld-laag-inkomen",
+      "rol": "verdeling",
+      "definitie": "Personen van 16 jaar of ouder in het eerste kwintiel van het EU-SILC-gestandaardiseerd inkomen. Aandeel bij constructie ongeveer 20 procent van de SILC-16-plus, niet het CBS-besteedbaar-inkomenkwintiel (KL-ZRG-010).",
+      "aantalPersonen": 3028950,
+      "jaar": 2025,
+      "statusCijfer": "aanname gelijke kwintielen maal 16-plus",
+      "huidigPercentage": 1.3,
+      "bronPercentage": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      },
+      "toelichting": "3,028,950 personen als 0,20 keer 15.144.750. Dat is een rekenhulp, geen SILC-gewogen telling."
+    },
+    {
+      "subdoel": "maatschappelijke-kosten",
+      "rol": "kosten",
+      "definitie": "Geen persoonsgroep. Kostenoverlap volgt de maatregelen, niet deze file.",
+      "aantalPersonen": null,
+      "toelichting": "Het kostensubdoel heeft geen doelgroepaandeel. Gedeelde uitvoering telt eenmaal (methodiek 4.4)."
+    }
+  ],
+  "gebruikVoorScoring": {
+    "regel": "H11.45: bij twee maatregelen op hetzelfde subdoel wordt het kleinste effect verminderd met de overlapfactor. Overlap in doelgroep is een bovengrens van overlap in effect.",
+    "formuleOverlapfactor": "overlapfactor ≈ aandeel_beide / min(bereikA, bereikB)",
+    "afbakeningSubdoelen": {
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      },
+      "toelichting": "Een persoon heeft een hoofdreden. Wachtlijst telt op onvervuld-wachttijd. Te duur in het eerste kwintiel telt op het zustersubthema, niet hier, maar zit wel in onvervuld-laag-inkomen. Op onvervuld-laag-inkomen telt alleen het deel dat nog niet op onvervuld-wachttijd is gezet (vooral te ver, plus wat niet elders staat). Zet overlapfactor 1 tussen een wachtlijstmaatregel en een inkomensvoorrangsmaatregel op onvervuld-wachttijd voor het QU1-deel (richtlijn 0,60 van de landelijke WLIST-groep)."
+    },
+    "toelichting": "Gebruik dezelfde bereik- en overlapcijfers in alle scoringsruns. Tel ggz-wachtplekken niet op bij huisarts-zonder-inschrijving of bij Eurostat-WLIST alsof het dezelfde mensen zijn. Treeknorm-overschrijding is deel van de ggz-wachtplekken. NZa-wachtplekken zijn geen unieke personen."
+  },
+  "regelingen": [
+    {
+      "id": "eerste-kwintiel",
+      "naam": "Personen van 16 jaar of ouder in het eerste inkomenskwintiel (EU-SILC)",
+      "type": "inkomensgroep"
+    },
+    {
+      "id": "overige-kwintielen",
+      "naam": "Personen van 16 jaar of ouder buiten het eerste inkomenskwintiel",
+      "type": "inkomensgroep"
+    },
+    {
+      "id": "onvervuld-wachtlijst",
+      "naam": "Onvervulde behoefte aan medisch onderzoek, hoofdreden wachtlijst (16+)",
+      "type": "onvervuld-reden"
+    },
+    {
+      "id": "onvervuld-drie-redenen-laag-inkomen",
+      "naam": "Onvervulde behoefte, drie toegangsredenen, eerste kwintiel",
+      "type": "onvervuld-reden"
+    },
+    {
+      "id": "onvervuld-wachtlijst-laag-inkomen",
+      "naam": "Onvervulde behoefte, hoofdreden wachtlijst, eerste kwintiel",
+      "type": "onvervuld-reden"
+    },
+    {
+      "id": "onvervuld-te-duur-laag-inkomen",
+      "naam": "Onvervulde behoefte, hoofdreden te duur, eerste kwintiel",
+      "type": "onvervuld-reden"
+    },
+    {
+      "id": "onvervuld-te-ver-laag-inkomen",
+      "naam": "Onvervulde behoefte, hoofdreden te ver, eerste kwintiel",
+      "type": "onvervuld-reden"
+    },
+    {
+      "id": "ggz-wachtlijst",
+      "naam": "Wachtplekken geestelijke gezondheidszorg (niet unieke personen)",
+      "type": "wachtstatus-zorgsoort"
+    },
+    {
+      "id": "ggz-buiten-treeknorm",
+      "naam": "Wachtplekken ggz langer dan de Treeknorm",
+      "type": "wachtstatus-zorgsoort"
+    },
+    {
+      "id": "ggz-patient-zvw",
+      "naam": "Patienten curatieve ggz uit de Zorgverzekeringswet, inclusief poh-ggz",
+      "type": "zorggebruik"
+    },
+    {
+      "id": "geen-huisarts",
+      "naam": "Personen zonder inschrijving bij een huisartsenpraktijk, met zorgverzekering",
+      "type": "toegang-eerstelijn"
+    },
+    {
+      "id": "onverzekerd",
+      "naam": "Onverzekerde verzekeringsplichtigen met BRP-adres",
+      "type": "verzekering"
+    },
+    {
+      "id": "verzekerd-zvw",
+      "naam": "Overige ingezetenen tegenover de getelde onverzekerden (restgroep)",
+      "type": "verzekering"
+    }
+  ],
+  "bereik": [
+    {
+      "regeling": "eerste-kwintiel",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.2,
+      "laag": 0.18,
+      "hoog": 0.22,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "EU-SILC-kwintielen van het gestandaardiseerd inkomen zijn bij constructie ongeveer even groot. Aandeel 0,20 van de 16-plus. Band 0,18-0,22 vangt dat SILC particuliere huishoudens telt, niet de institutionele bevolking. Geen open telling van de SILC-noemer in personen.",
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielen zijn bij benadering elk een vijfde van de SILC-bevolking 16-plus."
+    },
+    {
+      "regeling": "overige-kwintielen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.8,
+      "laag": 0.78,
+      "hoog": 0.82,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Complement van het eerste kwintiel. 0,80 = 1 - 0,20.",
+      "bron": {
+        "id": "ZRG-DO-TW-008",
+        "citaat": "\"value\":{\"0\":0.0}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU5, reason=WLIST, celwaarde 0.0"
+      },
+      "aanname": "Complement van het eerste kwintiel."
+    },
+    {
+      "regeling": "onvervuld-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.002,
+      "laag": 0.001,
+      "hoog": 0.003,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,2 procent van de personen van 16 jaar of ouder, Nederland 2025. Dit is de meetellende indicator onvervuld-wachttijd. Het is zelfrapportage over 12 maanden, geen NZa-wachtplek.",
+      "bron": {
+        "id": "ZRG-DO-TW-001",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=TOTAL, reason=WLIST, celwaarde 0.2"
+      }
+    },
+    {
+      "regeling": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0026,
+      "laag": 0.00198,
+      "hoog": 0.0033,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "1,3 procent van het eerste kwintiel. Als aandeel van alle 16-plus: 0,20 keer 0,013 = 0,0026. Dit is de meetellende indicator onvervuld-laag-inkomen.",
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      },
+      "aanname": "Omrekening naar de 16-plus-noemer met kwintielaandeel 0,20."
+    },
+    {
+      "regeling": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0012,
+      "laag": 0.00072,
+      "hoog": 0.00176,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,6 procent van het eerste kwintiel. Als aandeel van alle 16-plus: 0,0012. Deelverzameling van onvervuld-wachtlijst en van het eerste kwintiel.",
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Omrekening naar de 16-plus-noemer met kwintielaandeel 0,20."
+    },
+    {
+      "regeling": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.001,
+      "laag": 0.00054,
+      "hoog": 0.00154,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,5 procent van het eerste kwintiel. Hoofdreden te duur, dus disjunct met wachtlijst in dezelfde enquete. Telt in onvervuld-laag-inkomen, niet in onvervuld-wachttijd.",
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      },
+      "aanname": "Omrekening naar de 16-plus-noemer met kwintielaandeel 0,20."
+    },
+    {
+      "regeling": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0004,
+      "laag": 0.0,
+      "hoog": 0.00088,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,2 procent van het eerste kwintiel. Hoofdreden te ver. Residual in onvervuld-laag-inkomen nadat te duur en wachtlijst zijn afgesplitst (kader KL-ZRG-005).",
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      },
+      "aanname": "Omrekening naar de 16-plus-noemer met kwintielaandeel 0,20."
+    },
+    {
+      "regeling": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0066,
+      "laag": 0.0033,
+      "hoog": 0.00726,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "NZa: ruim 100.000 mensen op een ggz-wachtlijst in 2024. Gedeeld door 15,144,750 personen van 16-plus (som eenjarige klassen in demo_pjan 2025) geeft 0,0066. De informatiekaart zegt dat wachtplekken geen unieke personen zijn. Onderkant: helft uniek. Bovenkant: 110.000.",
+      "bron": {
+        "id": "ZRG-DO-TW-011",
+        "citaat": "ruim 100.000 mensen op een wachtlijst, waarvan meer dan 62.500 langer dan de maximale toegestane wachttijd",
+        "vindplaats": "NZa, Stand van de zorg 2025, pagina toegankelijke en betaalbare zorg, alinea over ggz"
+      },
+      "aanname": "Noemer 16-plus is een som over leeftijdsklassen, niet een cel. Wachtplekken zijn geen unieke personen."
+    },
+    {
+      "regeling": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00413,
+      "laag": 0.00205,
+      "hoog": 0.00462,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "VWS-begroting 2027 tabel 25: 62.598 wachtplekken ggz buiten Treeknorm in 2024. NZa noemt meer dan 62.500. Zelfde noemer 16-plus. Onderkant halveert vanwege dubbeltelling.",
+      "bron": {
+        "id": "ZRG-DO-TW-014",
+        "citaat": "Aantal wachtplekken 44.179 50.904 62.598",
+        "vindplaats": "Begroting VWS 2027, tabel 25, kolommen 2022 / 2023 / 2024, aantal wachtplekken ggz buiten Treeknorm"
+      },
+      "aanname": "Noemer 16-plus is een som. Wachtplekken zijn geen unieke personen."
+    },
+    {
+      "regeling": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.10197,
+      "laag": 0.07924,
+      "hoog": 0.10197,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "1.544.288 patienten in 2024 (voorlopig), inclusief poh-ggz van alle leeftijden en geneeskundige ggz vanaf 18. Delen door 16-plus overschat het aandeel in de Eurostat-noemer. Onderkant 1,2 miljoen.",
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Noemer sluit niet aan op de teller (leeftijd en poh-ggz)."
+    },
+    {
+      "regeling": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00789,
+      "laag": 0.00297,
+      "hoog": 0.01281,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "NZa en Rekenkamer: 45.000 tot 194.000. Midden is het midden van de band. Nivel-onderkant 36.800 volwassenen, omgerekend 45.000 alle leeftijden. Vektis-bovenkant 194.000 buiten instellingen. Alleen verzekerden.",
+      "bron": {
+        "id": "ZRG-DO-TW-012",
+        "citaat": "Naar schatting hadden 45.000 tot 194.000 mensen geen huisarts",
+        "vindplaats": "NZa, Stand van de zorg 2025, dezelfde pagina, zin na de ggz-wachtlijst"
+      },
+      "aanname": "Midden van de gepubliceerde band; noemer 16-plus."
+    },
+    {
+      "regeling": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00129,
+      "laag": 0.00129,
+      "hoog": 0.00145,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "19.560 personen in 2025. Aandeel van 16-plus 0.00129. CAK telt met BRP-adres, alle leeftijden, dus een lichte overschatting in de 16-plus-noemer. Rekenkamer noemt bijna 22.000 voor 2024 als bovenkant.",
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      }
+    },
+    {
+      "regeling": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.99871,
+      "laag": 0.99855,
+      "hoog": 0.99871,
+      "eenheid": "aandeel van personen van 16 jaar of ouder",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Complement van de CAK-onverzekerden in dezelfde 16-plus-noemer. Geen telling van Zvw-verzekerden 16-plus geopend.",
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Complement van de CAK-onverzekerden."
+    },
+    {
+      "regeling": "eerste-kwintiel",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 1.0,
+      "laag": 1.0,
+      "hoog": 1.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Dit is de hele noemer van onvervuld-laag-inkomen.",
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      }
+    },
+    {
+      "regeling": "overige-kwintielen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "Buiten de noemer van dit subdoel. Aandeel 0.",
+      "bron": {
+        "id": "ZRG-DO-TW-008",
+        "citaat": "\"value\":{\"0\":0.0}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU5, reason=WLIST, celwaarde 0.0"
+      }
+    },
+    {
+      "regeling": "onvervuld-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.006,
+      "laag": 0.004,
+      "hoog": 0.008,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Binnen het eerste kwintiel is de WLIST-graad 0,6 procent. Dat is het deel van de laag-inkomen-noemer dat ook in de landelijke WLIST-groep zit, als de landelijke WLIST-groep de QU1-WLIST volledig bevat (hoofdreden, dus ja).",
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regeling": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.013,
+      "laag": 0.011,
+      "hoog": 0.015,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "1,3 procent van het eerste kwintiel, de indicator zelf.",
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      }
+    },
+    {
+      "regeling": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.006,
+      "laag": 0.004,
+      "hoog": 0.008,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,6 procent van het eerste kwintiel.",
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regeling": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.005,
+      "laag": 0.003,
+      "hoog": 0.007,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,5 procent van het eerste kwintiel.",
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      }
+    },
+    {
+      "regeling": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.004,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "bron",
+      "toelichting": "0,2 procent van het eerste kwintiel.",
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      }
+    },
+    {
+      "regeling": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.033,
+      "laag": 0.01,
+      "hoog": 0.08,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen inkomensuitsplitsing van NZa-wachtplekken. Als de wachtplekken als de 16-plus verdeeld zijn: 0,0066/0,20 = 0,033. De WLIST-graad is in QU1 driemaal het landelijk cijfer, dus een hogere concentratie is mogelijk. Band 0,01-0,08.",
+      "bron": {
+        "id": "ZRG-DO-TW-011",
+        "citaat": "ruim 100.000 mensen op een wachtlijst, waarvan meer dan 62.500 langer dan de maximale toegestane wachttijd",
+        "vindplaats": "NZa, Stand van de zorg 2025, pagina toegankelijke en betaalbare zorg, alinea over ggz"
+      },
+      "aanname": "Geen kruising wachtplek maal kwintiel. Band dekt gelijke verdeling tot sterke concentratie in QU1."
+    },
+    {
+      "regeling": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0207,
+      "laag": 0.005,
+      "hoog": 0.05,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Zelfde onbekende inkomensverdeling als de hele ggz-wachtlijst, toegepast op 62.598 plekken.",
+      "bron": {
+        "id": "ZRG-DO-TW-014",
+        "citaat": "Aantal wachtplekken 44.179 50.904 62.598",
+        "vindplaats": "Begroting VWS 2027, tabel 25, kolommen 2022 / 2023 / 2024, aantal wachtplekken ggz buiten Treeknorm"
+      },
+      "aanname": "Geen kruising Treeknorm maal kwintiel."
+    },
+    {
+      "regeling": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.5098,
+      "laag": 0.05,
+      "hoog": 0.25,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen kwintielverdeling van ggz-gebruik in de geopende tabellen. Band ruim.",
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Geen kruising ggz-patient maal EU-SILC-kwintiel."
+    },
+    {
+      "regeling": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0395,
+      "laag": 0.0135,
+      "hoog": 0.0712,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Geen inkomensuitsplitsing. Midden: zelfde aandeel als in de 16-plus, gedeeld door 0,20.",
+      "bron": {
+        "id": "ZRG-DO-TW-018",
+        "citaat": "Tussen de 45.000 en 194.000 mensen in Nederland hebben geen huisarts",
+        "vindplaats": "Algemene Rekenkamer, webrapport huisartsen, pagina inschrijving huisartsenpraktijk"
+      },
+      "aanname": "Geen kruising huisartsinschrijving maal kwintiel."
+    },
+    {
+      "regeling": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00646,
+      "laag": 0.0,
+      "hoog": 0.02,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2025,
+      "soort": "aanname",
+      "toelichting": "Onverzekerden zijn naar verwachting oververtegenwoordigd in het eerste kwintiel, maar CAK publiceert geen kwintiel. Band 0 tot 2 procent van QU1.",
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Geen kruising onverzekerd maal EU-SILC-kwintiel."
+    },
+    {
+      "regeling": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.9935,
+      "laag": 0.98,
+      "hoog": 1.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder in het eerste inkomenskwintiel",
+      "peiljaar": 2024,
+      "soort": "aanname",
+      "toelichting": "Complement van onverzekerd binnen QU1.",
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Complement."
+    }
+  ],
+  "overlap": [
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "overige-kwintielen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Partitie van de 16-plus naar kwintiel.",
+      "bronOfAanname": "Kwintielen sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielen sluiten elkaar uit."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0012,
+      "laag": 0.00072,
+      "hoog": 0.00176,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Aandeel van de 16-plus dat in QU1 zit en WLIST als hoofdreden heeft: 0,20 keer 0,006 = 0,0012. Overlapfactor richtlijn 0,0012/0,002 = 0,60.",
+      "bronOfAanname": "Kwintielgrootte 0,20.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.6,
+        "laag": 0.36,
+        "hoog": 0.88,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielgrootte 0,20."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0026,
+      "laag": 0.00198,
+      "hoog": 0.0033,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Deelverzameling van het eerste kwintiel. 0,5+0,2+0,6=1,3.",
+      "bronOfAanname": "Deelverzameling van het eerste kwintiel. 0,5+0,2+0,6=1,3.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.7615,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0012,
+      "laag": 0.00072,
+      "hoog": 0.00176,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Alle QU1-WLIST zitten in het eerste kwintiel. Overlap gelijk aan het kleinere bereik.",
+      "bronOfAanname": "Alle QU1-WLIST zitten in het eerste kwintiel. Overlap gelijk aan het kleinere bereik.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.001,
+      "laag": 0.00054,
+      "hoog": 0.00154,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Deelverzameling van het eerste kwintiel.",
+      "bronOfAanname": "Deelverzameling van het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.54,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0004,
+      "laag": 0.0,
+      "hoog": 0.00088,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Deelverzameling van het eerste kwintiel.",
+      "bronOfAanname": "Deelverzameling van het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00264,
+      "laag": 0.00059,
+      "hoog": 0.0066,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen inkomensverdeling van wachtplekken. Midden: 40 procent van de wachtplekken in QU1 (meer dan 20 procent, minder dan alle). WLIST-graad QU1 is driemaal landelijk, dat ondersteunt concentratie maar meet een andere grootheid.",
+      "bronOfAanname": "40 procent van de ggz-wachtplekken in het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.4,
+        "laag": 0.0894,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "40 procent van de ggz-wachtplekken in het eerste kwintiel."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00083,
+      "laag": 0.0,
+      "hoog": 0.00413,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.201,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.02039,
+      "laag": 0.0,
+      "hoog": 0.10197,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.2,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00237,
+      "laag": 0.00053,
+      "hoog": 0.01281,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen inkomensverdeling. Midden 30 procent van de groep zonder huisarts in QU1.",
+      "bronOfAanname": "30 procent van de groep zonder huisarts in het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.3004,
+        "laag": 0.0672,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-018",
+        "citaat": "Tussen de 45.000 en 194.000 mensen in Nederland hebben geen huisarts",
+        "vindplaats": "Algemene Rekenkamer, webrapport huisartsen, pagina inschrijving huisartsenpraktijk"
+      },
+      "aanname": "30 procent van de groep zonder huisarts in het eerste kwintiel."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00065,
+      "laag": 0.0,
+      "hoog": 0.00129,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Onverzekerd zijn hangt samen met laag inkomen, maar CAK splitst niet. Midden: helft van de 19.560 in QU1.",
+      "bronOfAanname": "Helft van de CAK-onverzekerden in het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5039,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Helft van de CAK-onverzekerden in het eerste kwintiel."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.19974,
+      "laag": 0.19871,
+      "hoog": 0.2,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9987,
+        "laag": 0.9935,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0016,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De drie-redenen-cel QU1 zit niet in de overige kwintielen.",
+      "bronOfAanname": "De drie-redenen-cel QU1 zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "QU1-WLIST zit niet in de overige kwintielen.",
+      "bronOfAanname": "QU1-WLIST zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "QU1-te-duur zit niet in de overige kwintielen.",
+      "bronOfAanname": "QU1-te-duur zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "QU1-te-ver zit niet in de overige kwintielen.",
+      "bronOfAanname": "QU1-te-ver zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00528,
+      "laag": 0.0,
+      "hoog": 0.0066,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0033,
+      "laag": 0.0,
+      "hoog": 0.00413,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.799,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.08158,
+      "laag": 0.0,
+      "hoog": 0.10197,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00631,
+      "laag": 0.0,
+      "hoog": 0.00789,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.7997,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00103,
+      "laag": 0.0,
+      "hoog": 0.00129,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.7984,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.79897,
+      "laag": 0.79871,
+      "hoog": 0.8,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9987,
+        "laag": 0.9984,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0012,
+      "laag": 0.00072,
+      "hoog": 0.00176,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De overlap is precies de QU1-wachtlijstcel, omdat de andere twee redenen een andere hoofdreden hebben.",
+      "bronOfAanname": "De overlap is precies de QU1-wachtlijstcel, omdat de andere twee redenen een andere hoofdreden hebben.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.6,
+        "laag": 0.36,
+        "hoog": 0.88,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0012,
+      "laag": 0.00072,
+      "hoog": 0.00176,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "QU1-WLIST is deel van landelijke WLIST. 0,0012 / 0,002 = 0,60 van de landelijke WLIST-groep zit in het eerste kwintiel, onder gelijke kwintielgrootte. Afronding: kwintielgraden 0,6+0,2+0,1+0,2+0,0 = 1,1 tegen landelijk 0,2 keer vijf.",
+      "bronOfAanname": "Kwintielgrootte 0,20; QU1-WLIST is een deelverzameling van landelijke WLIST.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielgrootte 0,20; QU1-WLIST is een deelverzameling van landelijke WLIST."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden wachtlijst (landelijk) sluit hoofdreden te duur uit.",
+      "bronOfAanname": "Hoofdreden wachtlijst (landelijk) sluit hoofdreden te duur uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden wachtlijst sluit hoofdreden te ver uit.",
+      "bronOfAanname": "Hoofdreden wachtlijst sluit hoofdreden te ver uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0006,
+      "laag": 0.0001,
+      "hoog": 0.002,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Eurostat telt wie 12 maanden een nodig medisch onderzoek niet kreeg door een wachtlijst. NZa telt ggz-wachtplekken, ook wie later wel zorg krijgt. Frechet-bovengrens is heel WLIST (0,002). Midden 0,0006: ongeveer 30 procent van de Eurostat-WLIST-groep zou ggz kunnen zijn. Geen kruistabel.",
+      "bronOfAanname": "Ongeveer 30 procent van de Eurostat-wachtlijstgroep valt onder ggz-wachtplekken; band tot de hele WLIST-groep.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.3,
+        "laag": 0.05,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      },
+      "aanname": "Ongeveer 30 procent van de Eurostat-wachtlijstgroep valt onder ggz-wachtplekken; band tot de hele WLIST-groep."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0004,
+      "laag": 0.0001,
+      "hoog": 0.002,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfde mechanisme, iets lager midden omdat niet alle wachtplekken de Treeknorm overschrijden.",
+      "bronOfAanname": "Geen kruistabel Eurostat maal Treeknorm.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.2,
+        "laag": 0.05,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-015",
+        "citaat": "De Treeknorm is de maximum aanvaardbare wachttijd; 4 weken voor een eerste intakegesprek en 10 weken voor",
+        "vindplaats": "Begroting VWS 2027, noot 1 bij tabel 25"
+      },
+      "aanname": "Geen kruistabel Eurostat maal Treeknorm."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0002,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0002,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Eurostat gaat over medisch onderzoek, meestal specialistisch, niet over het ontbreken van een huisartsinschrijving. Lage overlap. Bovengrens Frechet.",
+      "bronOfAanname": "Huisartsinschrijving is een andere drempel dan de Eurostat-wachtlijstreden.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-012",
+        "citaat": "Naar schatting hadden 45.000 tot 194.000 mensen geen huisarts",
+        "vindplaats": "NZa, Stand van de zorg 2025, dezelfde pagina, zin na de ggz-wachtlijst"
+      },
+      "aanname": "Huisartsinschrijving is een andere drempel dan de Eurostat-wachtlijstreden."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.00129,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.002,
+      "laag": 0.00071,
+      "hoog": 0.002,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.355,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0012,
+      "laag": 0.00072,
+      "hoog": 0.00176,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wachtlijst is een van de drie gebundelde redenen.",
+      "bronOfAanname": "Wachtlijst is een van de drie gebundelde redenen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-010",
+        "citaat": "\"Reasons of barriers of access\" combines the following three reasons",
+        "vindplaats": "hlth_silc_01_esms, alinea Reasons of barriers of access: too expensive, waiting list, too far"
+      }
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.001,
+      "laag": 0.00054,
+      "hoog": 0.00154,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Te duur is een van de drie gebundelde redenen.",
+      "bronOfAanname": "Te duur is een van de drie gebundelde redenen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.54,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-010",
+        "citaat": "\"Reasons of barriers of access\" combines the following three reasons",
+        "vindplaats": "hlth_silc_01_esms, alinea Reasons of barriers of access: too expensive, waiting list, too far"
+      }
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0004,
+      "laag": 0.0,
+      "hoog": 0.00088,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Te ver is een van de drie gebundelde redenen.",
+      "bronOfAanname": "Te ver is een van de drie gebundelde redenen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-010",
+        "citaat": "\"Reasons of barriers of access\" combines the following three reasons",
+        "vindplaats": "hlth_silc_01_esms, alinea Reasons of barriers of access: too expensive, waiting list, too far"
+      }
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00131,
+      "laag": 0.0,
+      "hoog": 0.0026,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5038,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 1e-05,
+      "laag": 0.0,
+      "hoog": 0.0026,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0038,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00027,
+      "laag": 0.0,
+      "hoog": 0.0026,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1038,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00131,
+      "laag": 0.0,
+      "hoog": 0.0026,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5038,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00065,
+      "laag": 0.0,
+      "hoog": 0.00129,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5039,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0026,
+      "laag": 0.00131,
+      "hoog": 0.0026,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.5038,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Een persoon heeft een hoofdreden. Wachtlijst en te duur sluiten elkaar uit.",
+      "bronOfAanname": "Een persoon heeft een hoofdreden. Wachtlijst en te duur sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden: wachtlijst en te ver sluiten elkaar uit.",
+      "bronOfAanname": "Hoofdreden: wachtlijst en te ver sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0003,
+      "laag": 0.0,
+      "hoog": 0.0012,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Bovengrens: heel QU1-WLIST. Midden lager omdat Eurostat medisch onderzoek is.",
+      "bronOfAanname": "Geen kruistabel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0012,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00012,
+      "laag": 0.0,
+      "hoog": 0.0012,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0006,
+      "laag": 0.0,
+      "hoog": 0.0012,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0006,
+      "laag": 0.0,
+      "hoog": 0.0012,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0012,
+      "laag": 0.0,
+      "hoog": 0.0012,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden: te duur en te ver sluiten elkaar uit.",
+      "bronOfAanname": "Hoofdreden: te duur en te ver sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0005,
+      "laag": 0.0,
+      "hoog": 0.001,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.001,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0001,
+      "laag": 0.0,
+      "hoog": 0.001,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0005,
+      "laag": 0.0,
+      "hoog": 0.001,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0005,
+      "laag": 0.0,
+      "hoog": 0.001,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.001,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0004,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0004,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 4e-05,
+      "laag": 0.0,
+      "hoog": 0.0004,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0004,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0004,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0004,
+      "laag": 0.0,
+      "hoog": 0.0004,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00413,
+      "laag": 0.00205,
+      "hoog": 0.00413,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Buiten Treeknorm is een deel van de wachtplekken. NZa: meer dan 62.500 van ruim 100.000, factor ongeveer 0,63. VWS 62.598 voor 2024. Onderkant: helft unieke personen.",
+      "bronOfAanname": "De 62.598 zijn een deelverzameling van de ggz-wachtplekken.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.4964,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-011",
+        "citaat": "ruim 100.000 mensen op een wachtlijst, waarvan meer dan 62.500 langer dan de maximale toegestane wachttijd",
+        "vindplaats": "NZa, Stand van de zorg 2025, pagina toegankelijke en betaalbare zorg, alinea over ggz"
+      },
+      "aanname": "De 62.598 zijn een deelverzameling van de ggz-wachtplekken."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00528,
+      "laag": 0.00198,
+      "hoog": 0.0066,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Wachtenden op intake staan niet altijd in de patiententeller van hetzelfde jaar. Midden: 80 procent van de wachtplekken valt in de Zvw-patientengroep. Band 30-100 procent.",
+      "bronOfAanname": "Geen kruistabel wachtplek maal Zvw-patient in hetzelfde jaar.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8,
+        "laag": 0.3,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Geen kruistabel wachtplek maal Zvw-patient in hetzelfde jaar."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0004,
+      "laag": 0.0,
+      "hoog": 0.0066,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Ggz-verwijzing loopt meestal via de huisarts. Wie geen huisarts heeft, staat minder vaak op een ggz-wachtlijst. Lage tot middel overlap. Frechet als band.",
+      "bronOfAanname": "Geen kruistabel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0606,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-018",
+        "citaat": "Tussen de 45.000 en 194.000 mensen in Nederland hebben geen huisarts",
+        "vindplaats": "Algemene Rekenkamer, webrapport huisartsen, pagina inschrijving huisartsenpraktijk"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00065,
+      "laag": 0.0,
+      "hoog": 0.00129,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5039,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00659,
+      "laag": 0.00531,
+      "hoog": 0.0066,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9985,
+        "laag": 0.8045,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00331,
+      "laag": 0.00124,
+      "hoog": 0.00413,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfde aanname als wachtlijst maal patient, toegepast op de Treeknorm-overschrijding.",
+      "bronOfAanname": "Geen kruistabel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8015,
+        "laag": 0.3002,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 3e-05,
+      "laag": 0.0,
+      "hoog": 0.00413,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0073,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 1e-05,
+      "laag": 0.0,
+      "hoog": 0.00129,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0078,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00412,
+      "laag": 0.00284,
+      "hoog": 0.00413,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9976,
+        "laag": 0.6877,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-patient-zvw",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0008,
+      "laag": 0.0,
+      "hoog": 0.00789,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1014,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-patient-zvw",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zvw-patienten hebben een verzekering. CAK-onverzekerden zitten daar buiten. Uitzondering passantenzorg is niet geteld.",
+      "bronOfAanname": "Zvw-gebruik veronderstelt een verzekering.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Zvw-gebruik veronderstelt een verzekering."
+    },
+    {
+      "regelingA": "ggz-patient-zvw",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.10184,
+      "laag": 0.10068,
+      "hoog": 0.10197,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9987,
+        "laag": 0.9873,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "geen-huisarts",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De band 45.000-194.000 geldt volgens de Rekenkamer alleen voor mensen met een zorgverzekering.",
+      "bronOfAanname": "De band 45.000-194.000 geldt volgens de Rekenkamer alleen voor mensen met een zorgverzekering.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-020",
+        "citaat": "Dit betreft alleen mensen die een zorgverzekering hebben",
+        "vindplaats": "Algemene Rekenkamer, alinea Geen zorgverzekering of huisarts, wel zorg nodig"
+      }
+    },
+    {
+      "regelingA": "geen-huisarts",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.00788,
+      "laag": 0.0066,
+      "hoog": 0.00789,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9987,
+        "laag": 0.8365,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onverzekerd",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-wachttijd",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van personen van 16 jaar of ouder dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement: wie bij CAK als onverzekerd telt, zit niet in de restgroep verzekerd.",
+      "bronOfAanname": "Complement: wie bij CAK als onverzekerd telt, zit niet in de restgroep verzekerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "overige-kwintielen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Partitie van de 16-plus naar kwintiel.",
+      "bronOfAanname": "Kwintielen sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielen sluiten elkaar uit."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.006,
+      "laag": 0.0036,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Aandeel van de 16-plus dat in QU1 zit en WLIST als hoofdreden heeft: 0,20 keer 0,006 = 0,0012. Overlapfactor richtlijn 0,0012/0,002 = 0,60. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Kwintielgrootte 0,20.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielgrootte 0,20."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.013,
+      "laag": 0.0099,
+      "hoog": 0.013,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Deelverzameling van het eerste kwintiel. 0,5+0,2+0,6=1,3. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Deelverzameling van het eerste kwintiel. 0,5+0,2+0,6=1,3. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.7615,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.006,
+      "laag": 0.0036,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Alle QU1-WLIST zitten in het eerste kwintiel. Overlap gelijk aan het kleinere bereik. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Alle QU1-WLIST zitten in het eerste kwintiel. Overlap gelijk aan het kleinere bereik. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.005,
+      "laag": 0.0027,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Deelverzameling van het eerste kwintiel. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Deelverzameling van het eerste kwintiel. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.54,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Deelverzameling van het eerste kwintiel. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Deelverzameling van het eerste kwintiel. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      }
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0132,
+      "laag": 0.00295,
+      "hoog": 0.033,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen inkomensverdeling van wachtplekken. Midden: 40 procent van de wachtplekken in QU1 (meer dan 20 procent, minder dan alle). WLIST-graad QU1 is driemaal landelijk, dat ondersteunt concentratie maar meet een andere grootheid. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "40 procent van de ggz-wachtplekken in het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.4,
+        "laag": 0.0894,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "40 procent van de ggz-wachtplekken in het eerste kwintiel."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0207,
+      "laag": 0.0207,
+      "hoog": 0.0207,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.5098,
+      "laag": 0.5098,
+      "hoog": 0.5098,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.01185,
+      "laag": 0.00265,
+      "hoog": 0.0395,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen inkomensverdeling. Midden 30 procent van de groep zonder huisarts in QU1. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "30 procent van de groep zonder huisarts in het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.3,
+        "laag": 0.0671,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-018",
+        "citaat": "Tussen de 45.000 en 194.000 mensen in Nederland hebben geen huisarts",
+        "vindplaats": "Algemene Rekenkamer, webrapport huisartsen, pagina inschrijving huisartsenpraktijk"
+      },
+      "aanname": "30 procent van de groep zonder huisarts in het eerste kwintiel."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00325,
+      "laag": 0.0,
+      "hoog": 0.00645,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Onverzekerd zijn hangt samen met laag inkomen, maar CAK splitst niet. Midden: helft van de 19.560 in QU1. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Helft van de CAK-onverzekerden in het eerste kwintiel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5031,
+        "laag": 0.0,
+        "hoog": 0.9985,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      },
+      "aanname": "Helft van de CAK-onverzekerden in het eerste kwintiel."
+    },
+    {
+      "regelingA": "eerste-kwintiel",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.9935,
+      "laag": 0.9935,
+      "hoog": 0.9935,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 1.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De drie-redenen-cel QU1 zit niet in de overige kwintielen.",
+      "bronOfAanname": "De drie-redenen-cel QU1 zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-003",
+        "citaat": "\"value\":{\"0\":1.3}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP_TFAR_WLIST, celwaarde 1.3"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "QU1-WLIST zit niet in de overige kwintielen.",
+      "bronOfAanname": "QU1-WLIST zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "QU1-te-duur zit niet in de overige kwintielen.",
+      "bronOfAanname": "QU1-te-duur zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-004",
+        "citaat": "\"value\":{\"0\":0.5}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TXP, celwaarde 0.5"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "QU1-te-ver zit niet in de overige kwintielen.",
+      "bronOfAanname": "QU1-te-ver zit niet in de overige kwintielen.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-005",
+        "citaat": "\"value\":{\"0\":0.2}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=TFAR, celwaarde 0.2"
+      }
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "overige-kwintielen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-drie-redenen-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.006,
+      "laag": 0.0036,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De overlap is precies de QU1-wachtlijstcel, omdat de andere twee redenen een andere hoofdreden hebben. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "De overlap is precies de QU1-wachtlijstcel, omdat de andere twee redenen een andere hoofdreden hebben. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.006,
+      "laag": 0.0036,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "QU1-WLIST is deel van landelijke WLIST. 0,0012 / 0,002 = 0,60 van de landelijke WLIST-groep zit in het eerste kwintiel, onder gelijke kwintielgrootte. Afronding: kwintielgraden 0,6+0,2+0,1+0,2+0,0 = 1,1 tegen landelijk 0,2 keer vijf. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Kwintielgrootte 0,20; QU1-WLIST is een deelverzameling van landelijke WLIST.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Kwintielgrootte 0,20; QU1-WLIST is een deelverzameling van landelijke WLIST."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden wachtlijst (landelijk) sluit hoofdreden te duur uit.",
+      "bronOfAanname": "Hoofdreden wachtlijst (landelijk) sluit hoofdreden te duur uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden wachtlijst sluit hoofdreden te ver uit.",
+      "bronOfAanname": "Hoofdreden wachtlijst sluit hoofdreden te ver uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.003,
+      "laag": 0.0005,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Eurostat telt wie 12 maanden een nodig medisch onderzoek niet kreeg door een wachtlijst. NZa telt ggz-wachtplekken, ook wie later wel zorg krijgt. Frechet-bovengrens is heel WLIST (0,002). Midden 0,0006: ongeveer 30 procent van de Eurostat-WLIST-groep zou ggz kunnen zijn. Geen kruistabel. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Ongeveer 30 procent van de Eurostat-wachtlijstgroep valt onder ggz-wachtplekken; band tot de hele WLIST-groep.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5,
+        "laag": 0.0833,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      },
+      "aanname": "Ongeveer 30 procent van de Eurostat-wachtlijstgroep valt onder ggz-wachtplekken; band tot de hele WLIST-groep."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.002,
+      "laag": 0.0005,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfde mechanisme, iets lager midden omdat niet alle wachtplekken de Treeknorm overschrijden. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Geen kruistabel Eurostat maal Treeknorm.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.3333,
+        "laag": 0.0833,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-015",
+        "citaat": "De Treeknorm is de maximum aanvaardbare wachttijd; 4 weken voor een eerste intakegesprek en 10 weken voor",
+        "vindplaats": "Begroting VWS 2027, noot 1 bij tabel 25"
+      },
+      "aanname": "Geen kruistabel Eurostat maal Treeknorm."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00306,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.51,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.001,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Eurostat gaat over medisch onderzoek, meestal specialistisch, niet over het ontbreken van een huisartsinschrijving. Lage overlap. Bovengrens Frechet. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Huisartsinschrijving is een andere drempel dan de Eurostat-wachtlijstreden.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.1667,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-012",
+        "citaat": "Naar schatting hadden 45.000 tot 194.000 mensen geen huisarts",
+        "vindplaats": "NZa, Stand van de zorg 2025, dezelfde pagina, zin na de ggz-wachtlijst"
+      },
+      "aanname": "Huisartsinschrijving is een andere drempel dan de Eurostat-wachtlijstreden."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 4e-05,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0067,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00596,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9933,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onvervuld-wachtlijst-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.006,
+      "laag": 0.0036,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Wachtlijst is een van de drie gebundelde redenen. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Wachtlijst is een van de drie gebundelde redenen. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.6,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-010",
+        "citaat": "\"Reasons of barriers of access\" combines the following three reasons",
+        "vindplaats": "hlth_silc_01_esms, alinea Reasons of barriers of access: too expensive, waiting list, too far"
+      }
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.005,
+      "laag": 0.0027,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Te duur is een van de drie gebundelde redenen. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Te duur is een van de drie gebundelde redenen. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.54,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-010",
+        "citaat": "\"Reasons of barriers of access\" combines the following three reasons",
+        "vindplaats": "hlth_silc_01_esms, alinea Reasons of barriers of access: too expensive, waiting list, too far"
+      }
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Te ver is een van de drie gebundelde redenen. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Te ver is een van de drie gebundelde redenen. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 1.0,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-010",
+        "citaat": "\"Reasons of barriers of access\" combines the following three reasons",
+        "vindplaats": "hlth_silc_01_esms, alinea Reasons of barriers of access: too expensive, waiting list, too far"
+      }
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00671,
+      "laag": 0.0,
+      "hoog": 0.013,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5162,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00027,
+      "laag": 0.0,
+      "hoog": 0.013,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0208,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00663,
+      "laag": 0.0,
+      "hoog": 0.013,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.51,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00676,
+      "laag": 0.0,
+      "hoog": 0.013,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.52,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00327,
+      "laag": 0.0,
+      "hoog": 0.00646,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5062,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-drie-redenen-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.01292,
+      "laag": 0.0065,
+      "hoog": 0.013,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9938,
+        "laag": 0.5,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "onvervuld-te-duur-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Een persoon heeft een hoofdreden. Wachtlijst en te duur sluiten elkaar uit.",
+      "bronOfAanname": "Een persoon heeft een hoofdreden. Wachtlijst en te duur sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden: wachtlijst en te ver sluiten elkaar uit.",
+      "bronOfAanname": "Hoofdreden: wachtlijst en te ver sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0015,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Bovengrens: heel QU1-WLIST. Midden lager omdat Eurostat medisch onderzoek is. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Geen kruistabel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.25,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-002",
+        "citaat": "\"value\":{\"0\":0.6}",
+        "vindplaats": "hlth_silc_08, geo=NL, time=2025, unit=PC, sex=T, age=Y_GE16, quant_inc=QU1, reason=WLIST, celwaarde 0.6"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00012,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.02,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00306,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.51,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00312,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.52,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00302,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5033,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-wachtlijst-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00596,
+      "laag": 0.0,
+      "hoog": 0.006,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9933,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "onvervuld-te-ver-laag-inkomen",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Hoofdreden: te duur en te ver sluiten elkaar uit.",
+      "bronOfAanname": "Hoofdreden: te duur en te ver sluiten elkaar uit.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-009",
+        "citaat": "if so what was the main reason of not having it",
+        "vindplaats": "hlth_silc_01_esms, sectie over unmet needs for health care, een hoofdreden per persoon"
+      }
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00258,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.516,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0001,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.02,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00255,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.51,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0026,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.52,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00252,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.504,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "onvervuld-te-duur-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00497,
+      "laag": 0.0,
+      "hoog": 0.005,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.994,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "ggz-wachtlijst",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 7e-05,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.035,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 4e-05,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.02,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00102,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.51,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 8e-05,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.04,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 1e-05,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.005,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onvervuld-te-ver-laag-inkomen",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00199,
+      "laag": 0.0,
+      "hoog": 0.002,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.995,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "ggz-buiten-treeknorm",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.02065,
+      "laag": 0.01025,
+      "hoog": 0.02065,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Buiten Treeknorm is een deel van de wachtplekken. NZa: meer dan 62.500 van ruim 100.000, factor ongeveer 0,63. VWS 62.598 voor 2024. Onderkant: helft unieke personen. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "De 62.598 zijn een deelverzameling van de ggz-wachtplekken.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9976,
+        "laag": 0.4952,
+        "hoog": 0.9976,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-011",
+        "citaat": "ruim 100.000 mensen op een wachtlijst, waarvan meer dan 62.500 langer dan de maximale toegestane wachttijd",
+        "vindplaats": "NZa, Stand van de zorg 2025, pagina toegankelijke en betaalbare zorg, alinea over ggz"
+      },
+      "aanname": "De 62.598 zijn een deelverzameling van de ggz-wachtplekken."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0264,
+      "laag": 0.0099,
+      "hoog": 0.033,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Wachtenden op intake staan niet altijd in de patiententeller van hetzelfde jaar. Midden: 80 procent van de wachtplekken valt in de Zvw-patientengroep. Band 30-100 procent. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Geen kruistabel wachtplek maal Zvw-patient in hetzelfde jaar.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.8,
+        "laag": 0.3,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Geen kruistabel wachtplek maal Zvw-patient in hetzelfde jaar."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.002,
+      "laag": 0.0,
+      "hoog": 0.033,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Ggz-verwijzing loopt meestal via de huisarts. Wie geen huisarts heeft, staat minder vaak op een ggz-wachtlijst. Lage tot middel overlap. Frechet als band. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Geen kruistabel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0606,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-018",
+        "citaat": "Tussen de 45.000 en 194.000 mensen in Nederland hebben geen huisarts",
+        "vindplaats": "Algemene Rekenkamer, webrapport huisartsen, pagina inschrijving huisartsenpraktijk"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00334,
+      "laag": 0.0,
+      "hoog": 0.00646,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden tussen onafhankelijkheid en Frechet-bovengrens, omdat inkomens- en toegangsachterstanden positief samenhangen.",
+      "bronOfAanname": "Positieve samenhang: midden tussen product en min(pA,pB).",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.517,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Positieve samenhang: midden tussen product en min(pA,pB)."
+    },
+    {
+      "regelingA": "ggz-wachtlijst",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.03279,
+      "laag": 0.0265,
+      "hoog": 0.033,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9936,
+        "laag": 0.803,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "ggz-patient-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.01655,
+      "laag": 0.0062,
+      "hoog": 0.02065,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zelfde aanname als wachtlijst maal patient, toegepast op de Treeknorm-overschrijding. Omgezet naar de QU1-noemer door deling door 0,20 waar de cel op 16-plus was gedefinieerd.",
+      "bronOfAanname": "Geen kruistabel.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.7995,
+        "laag": 0.2995,
+        "hoog": 0.9976,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Geen kruistabel."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00082,
+      "laag": 0.0,
+      "hoog": 0.0207,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0396,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.00013,
+      "laag": 0.0,
+      "hoog": 0.00646,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0201,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-buiten-treeknorm",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.02057,
+      "laag": 0.0142,
+      "hoog": 0.0207,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9937,
+        "laag": 0.686,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-patient-zvw",
+      "regelingB": "geen-huisarts",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.02014,
+      "laag": 0.0,
+      "hoog": 0.0395,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.5099,
+        "laag": 0.0,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "ggz-patient-zvw",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Zvw-patienten hebben een verzekering. CAK-onverzekerden zitten daar buiten. Uitzondering passantenzorg is niet geteld.",
+      "bronOfAanname": "Zvw-gebruik veronderstelt een verzekering.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-022",
+        "citaat": "1.544.288",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer ggz-patienten Zvw, verslagjaar 2024 voorlopig, NZa en Vektis"
+      },
+      "aanname": "Zvw-gebruik veronderstelt een verzekering."
+    },
+    {
+      "regelingA": "ggz-patient-zvw",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.50649,
+      "laag": 0.5033,
+      "hoog": 0.5098,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9935,
+        "laag": 0.9872,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "geen-huisarts",
+      "regelingB": "onverzekerd",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "De band 45.000-194.000 geldt volgens de Rekenkamer alleen voor mensen met een zorgverzekering.",
+      "bronOfAanname": "De band 45.000-194.000 geldt volgens de Rekenkamer alleen voor mensen met een zorgverzekering.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-020",
+        "citaat": "Dit betreft alleen mensen die een zorgverzekering hebben",
+        "vindplaats": "Algemene Rekenkamer, alinea Geen zorgverzekering of huisarts, wel zorg nodig"
+      }
+    },
+    {
+      "regelingA": "geen-huisarts",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.03924,
+      "laag": 0.033,
+      "hoog": 0.0395,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "aanname",
+      "toelichting": "Geen kruistabel. Midden is het product van de bereikaandelen (onafhankelijkheid). Band is het Frechet-interval.",
+      "bronOfAanname": "Onafhankelijkheid als midden, Frechet als band.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.9934,
+        "laag": 0.8354,
+        "hoog": 1.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "aanname": "Onafhankelijkheid als midden, Frechet als band."
+    },
+    {
+      "regelingA": "onverzekerd",
+      "regelingB": "verzekerd-zvw",
+      "subdoel": "onvervuld-laag-inkomen",
+      "aandeel": 0.0,
+      "laag": 0.0,
+      "hoog": 0.0,
+      "eenheid": "aandeel van het eerste kwintiel (16-plus) dat tot beide groepen behoort",
+      "soort": "bron",
+      "toelichting": "Complement: wie bij CAK als onverzekerd telt, zit niet in de restgroep verzekerd.",
+      "bronOfAanname": "Complement: wie bij CAK als onverzekerd telt, zit niet in de restgroep verzekerd.",
+      "overlapfactorRichtlijn": {
+        "waarde": 0.0,
+        "laag": 0.0,
+        "hoog": 0.0,
+        "formule": "aandeel_beide / min(bereikA, bereikB); dit is het deel van de kleinste groep dat ook de andere groep heeft, bruikbaar als overlapMet-factor (H11.45)"
+      },
+      "bron": {
+        "id": "ZRG-DO-TW-021",
+        "citaat": "19.560 personen",
+        "vindplaats": "Staat van Volksgezondheid en Zorg, kerncijfer onverzekerden, verslagjaar 2025, CAK Verzekerdenadministratie"
+      }
+    }
+  ],
+  "kennislacunes": [
+    {
+      "id": "KL-DO-TW-001",
+      "omschrijving": "Geen openbare kruistabel van Eurostat-onvervulde behoefte (reden of kwintiel) maal NZa-wachtplekken ggz of MSZ, of maal huisartsinschrijving.",
+      "benodigdeData": "Koppeling EU-SILC of CBS-gezondheidsenquete met Vektis/NZa-wachtlijsten."
+    },
+    {
+      "id": "KL-DO-TW-002",
+      "omschrijving": "NZa-wachtplekken zijn geen unieke personen; dubbele inschrijving bij meerdere aanbieders is mogelijk.",
+      "benodigdeData": "Unieke burgerservicenummers of een correctie van de NZa."
+    },
+    {
+      "id": "KL-DO-TW-003",
+      "omschrijving": "Geen open telling van het aantal unieke wachtenden in de medisch-specialistische zorg in dezelfde eenheid als Eurostat.",
+      "benodigdeData": "NZa- of Vektis-telling unieke verzekerden boven de Treeknorm MSZ, bij voorkeur naar inkomen."
+    },
+    {
+      "id": "KL-DO-TW-004",
+      "omschrijving": "De 16-plus-personenteller is een som over eenjarige klassen, geen SILC-gewogen noemer. Institutionele bevolking zit in demo_pjan wel en in SILC grotendeels niet.",
+      "benodigdeData": "Officiele SILC-noemer personen 16-plus Nederland 2025."
+    },
+    {
+      "id": "KL-DO-TW-005",
+      "omschrijving": "Geen inkomensverdeling van ggz-wachtplekken, huisartsinschrijving of CAK-onverzekerden volgens het EU-SILC-kwintiel.",
+      "benodigdeData": "Kruising met inkomenskwintiel, bij voorkeur hetzelfde als hlth_silc_08."
+    }
+  ]
+}

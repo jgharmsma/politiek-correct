@@ -66,3 +66,8 @@ Richting: `breedte.perGroep` (begrensd -2 tot +2). Aantallen: `groepen[].aantalP
 ## Getallencheck
 
 Na schrijven: `python3 scripts/getallencheck.py bestaanszekerheid arbeidsongeschiktheid` meldde `0 getallen niet in de data`.
+
+
+## Herstel na publiekstoets (hoofdagent, 2026-11-27)
+
+IVA-zinnen in kernzin, `maatregelen.m-wia-iva` en `kosten` herschreven. Bron: `resultaat.json` `voorstel.geschrapt` en `voorstel.afgebouwd` (m-wia-iva, 10 jaar); `dossier.json` `m-wia-iva.afbouw.reden`; WGA 70 procent en 2030 voor nieuwe gevallen: `inventaris.json` `m-iva-afschaffen-nieuw` (huidig beleid). De door de toetser voorgestelde zin dat bestaande IVA-gerechtigden hun recht houden, is niet overgenomen: dat geldt onder het huidige beleid, maar het voorstel schrapt de regeling met afbouw, dus ook bestaande uitkeringen worden geraakt.

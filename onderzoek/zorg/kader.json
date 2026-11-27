@@ -1,6 +1,6 @@
 {
   "thema": "zorg",
-  "versie": 2,
+  "versie": 3,
   "status": "goedgekeurd",
   "peildatum": "2026-11-27",
   "huishoudens": {
@@ -860,7 +860,7 @@
     {
       "id": "ggz",
       "naam": "Ggz",
-      "status": "afgekeurd",
+      "status": "concept",
       "volledigheid": "uitgewerkt",
       "subdoelen": [
         {
@@ -956,7 +956,7 @@
           },
           "schaal": {
             "p10": 0,
-            "p90": 206816,
+            "p90": 288328,
             "basis": "anker",
             "jaar": 2024,
             "bron": {
@@ -966,8 +966,8 @@
             }
           },
           "schaalAlternatief": {
-            "p25": 51704,
-            "p75": 155112
+            "p25": 72082,
+            "p75": 216246
           },
           "politiekDoel": null,
           "basislijn": {
@@ -987,7 +987,7 @@
               "citaat": "varieert van 87.114 wachtplekken in 2022 tot 108.878 wachtplekken in 2024",
               "vindplaats": "alinea Trend"
             },
-            "toelichting": "Drie peilingen (dec 2022 87.114, dec 2023 97.450 bij NZa, okt 2024 108.878). Geen EU-27. Ankerschaal H11.50: 100 bij 0 wachtplekken (probleem afwezig), 0 bij de bovenkant van de 2035-band. Helling (108878-87114)/2 = 10882 per jaar. Midden begrensd op het gemeten maximum 108878 (H11.23). Band: geen verandering tot onbegrensde trend maal 1,5. 2035 hoog = 108878 + 10882*11*1,5 = 288328. Geen planbureauprognose voor deze teller."
+            "toelichting": "Drie peilingen (dec 2022 87.114, dec 2023 97.450 bij NZa, okt 2024 108.878). Geen EU-27. Ankerschaal H11.50: 100 bij 0 wachtplekken (probleem afwezig), 0 bij max(historische uiterste 108878, 2030-hoog 206816, 2035-hoog 288328) = 288328. Helling (108878-87114)/2 = 10882 per jaar. Midden begrensd op het gemeten maximum 108878 (H11.23). Band: geen verandering tot onbegrensde trend maal 1,5. 2030 hoog = 108878 + 10882*6*1,5 = 206816. 2035 hoog = 108878 + 10882*11*1,5 = 288328. Geen planbureauprognose voor deze teller."
           },
           "uitkomstdoelen": [
             "D4"
@@ -997,7 +997,7 @@
             "min": 0,
             "max": 2000000
           },
-          "toelichting": "Ankerschaal, gemeten tegen 0 wachtplekken, geen Europese vergelijking (H11.50). Alleen D4. H11.21: wie niet op een lijst komt ontbreekt. Dubbeltelling van personen. Aanlevering hangt af van welke aanbieders rapporteren. Verdeling naar inkomen ontbreekt (wachtenden-ggz-laag-inkomen)."
+          "toelichting": "Ankerschaal, gemeten tegen 0 wachtplekken, geen Europese vergelijking (H11.50). p90 is 288328: de slechtste van de gemeten reeks (108878) en de bovenkant van de basislijn in 2030 (206816) en 2035 (288328). Alleen D4. H11.21: wie niet op een lijst komt ontbreekt. Dubbeltelling van personen. Aanlevering hangt af van welke aanbieders rapporteren. Verdeling naar inkomen ontbreekt (wachtenden-ggz-laag-inkomen)."
         },
         {
           "id": "maatschappelijke-kosten",
@@ -1192,10 +1192,10 @@
             "soort": "consensus",
             "bron": {
               "id": "ZRG-040",
-              "citaat": "Uit ons onderzoek blijkt dat 11% van de mantelzorgers zich ernstig belast voelt",
-              "vindplaats": "hoofdstuk 8, 11% van mantelzorgers is ernstig belast"
+              "citaat": "Dit onderzoek laat zien dat het bieden van regelingen voor en ondersteuning van mantelzorgers relevanter is dan ooit om overbelasting te voorkomen.",
+              "vindplaats": "samenvatting, alinea Mantelzorgondersteuning belangrijker dan ooit"
             },
-            "toelichting": "H11.25: consensus, niet wet. De wet noemt dit percentage niet. Ernstige belasting is een uitkomst voor helpers, niet de wachtlijst van ontvangers. Geen D2: dit meet belasting van helpers, niet ziekte (H11.20). D4 hoort bij toegang tot zorg voor de ontvanger; dit subdoel krijgt geen D4."
+            "toelichting": "H11.25: consensus, niet wet. De wet noemt dit percentage niet. De SCP-passage koppelt ondersteuning van mantelzorgers aan het voorkomen van overbelasting; lager is beter volgt uit die richting, niet uit de 11-procentmeting. Ernstige belasting is een uitkomst voor helpers, niet de wachtlijst van ontvangers. Geen D2: dit meet belasting van helpers, niet ziekte (H11.20). D4 hoort bij toegang tot zorg voor de ontvanger; dit subdoel krijgt geen D4."
           },
           "huidig": {
             "waarde": 11,
@@ -1247,7 +1247,7 @@
             "min": 0,
             "max": 100
           },
-          "toelichting": "Klassen in 2024: ernstig 10,9, matig 31,9, licht 20,6, niet 36,6 procent. Dit subdoel gebruikt de ernstige klasse, niet de som. Geen D1 of D2: het meet belasting van helpers. H11.38: ouderenzorg heeft hiermee twee meetellende uitkomsten (wacht-wlz en deze), plus kosten."
+          "toelichting": "Klassen in 2024: ernstig 10,9, matig 31,9, licht 20,6, niet 36,6 procent. Dit subdoel gebruikt de ernstige klasse, niet de som. Richting lager-beter hangt aan de SCP-passage dat ondersteuning relevanter is dan ooit om overbelasting te voorkomen. Geen D1 of D2: het meet belasting van helpers. H11.38: ouderenzorg heeft hiermee twee meetellende uitkomsten (wacht-wlz en deze), plus kosten."
         },
         {
           "id": "maatschappelijke-kosten",
@@ -1316,7 +1316,7 @@
     {
       "id": "preventie",
       "naam": "Preventie",
-      "status": "afgekeurd",
+      "status": "concept",
       "volledigheid": "uitgewerkt",
       "subdoelen": [
         {
@@ -1385,7 +1385,7 @@
             "min": 0,
             "max": 100
           },
-          "toelichting": "Geen D2. CBS-reeksen naar opleiding (21,5 procent laagopgeleid in 2024) zijn een andere grootheid; die staan in signalering P-11. H11.10: Eurostat-kwintiel is niet H11.18."
+          "toelichting": "Geen D2. CBS-reeksen naar opleiding (21,5 procent laagopgeleid in 2024) zijn een andere grootheid; die staan in signalering P-11. P-11 noemt overgewicht, roken en alcohol. Alleen dagelijkse rokers in het eerste kwintiel zijn hier direct gemeten. Overgewicht en alcohol lopen indirect via vermijdbare-sterfte (KL-ZRG-020). H11.10: Eurostat-kwintiel is niet H11.18."
         },
         {
           "id": "vermijdbare-sterfte",
@@ -1397,11 +1397,23 @@
           "richtingOnderbouwing": {
             "soort": "consensus",
             "bron": {
-              "id": "ZRG-032",
-              "citaat": "Treatable and preventable mortality of residents by cause and sex",
-              "vindplaats": "datasetlabel hlth_cd_apr, JSON-veld label"
+              "id": "ZRG-048",
+              "citaat": "policies in avoiding premature mortality from preventable and treatable causes of death.",
+              "vindplaats": "inleiding, alinea Assessing the performance of health systems, januari 2022"
             },
-            "toelichting": "H11.25: consensus, niet wet. De bron definieert deze sterfte als preventable. Lager is beter volgt uit die definitie. De wet noemt het cijfer 123,09 niet."
+            "aanvullend": [
+              {
+                "id": "ZRG-049",
+                "citaat": "It is used to monitor progress towards SDG 3 on good health and well-being",
+                "vindplaats": "paragraaf 3 Relevance, sdg_03_42 metadata"
+              },
+              {
+                "id": "ZRG-049",
+                "citaat": "SDG 3 also calls for reducing behavioural and environmental health risk factors.",
+                "vindplaats": "paragraaf 3 Relevance, zin over SDG 3"
+              }
+            ],
+            "toelichting": "H11.25: consensus, niet wet. De wet noemt het cijfer 123,09 niet. De OESO/Eurostat-lijst (dezelfde lijst als hlth_cd_apr) zet preventable sterfte in als maat voor beleid dat vroegtijdige sterfte voorkomt. Eurostat gebruikt de gecombineerde SDG-indicator om voortgang naar SDG 3 te volgen, inclusief het terugdringen van risicofactoren. Dat draagt lager-beter, niet het datasetlabel. De waarde blijft de PRVT-cel, niet de som PRVT+TRT."
           },
           "huidig": {
             "waarde": 123.09,
@@ -1535,7 +1547,7 @@
     },
     {
       "id": "KL-ZRG-003",
-      "omschrijving": "Preventie is deels gemeten: EHIS dagelijkse rokers eerste kwintiel 2019 (24,4 procent) en preventable sterfte 2023 (123,09 per 100.000). EHIS heeft geen tien meetjaren. Sterfte heeft een COVID-piek zonder breukvlag. CBS-rookcijfers naar opleiding zijn een andere grootheid. Geen inkomensreeks van overgewicht die aan H11.22 voldoet.",
+      "omschrijving": "Preventie is deels gemeten: EHIS dagelijkse rokers eerste kwintiel 2019 (24,4 procent) en preventable sterfte 2023 (123,09 per 100.000). EHIS heeft geen tien meetjaren. Sterfte heeft een COVID-piek zonder breukvlag. CBS-rookcijfers naar opleiding zijn een andere grootheid. Overgewicht en alcohol uit P-11 hebben geen eigen meetellende indicator (KL-ZRG-020). Geen inkomensreeks van overgewicht die aan H11.22 voldoet.",
       "benodigdeData": "EHIS-golf na 2019 of een jaarlijkse EU-vergelijkbare rookreeks naar inkomen, plus een toelichting van Eurostat op 2020-2021."
     },
     {
@@ -1622,6 +1634,11 @@
       "id": "KL-ZRG-019",
       "omschrijving": "Zoeklacune signalering: geen representatieve beleving van leeftijd 0-15, institutionele bewoners en de restgroep over zorgtoegang. NIB en Nivel starten bij 18, Eurostat bij 16, IHO-mantelzorg bij 18.",
       "benodigdeData": "Peiling of registratie waarin deze drie groepen zelf zorgproblemen noemen."
+    },
+    {
+      "id": "KL-ZRG-020",
+      "omschrijving": "CBS-signaal P-11 noemt overgewicht, roken en overmatig alcoholgebruik. Het kader meet roken direct (leefstijl-laag-inkomen, EHIS eerste kwintiel) en de gezondheidsuitkomst via vermijdbare-sterfte. Overgewicht en alcohol hebben geen eigen meetellende indicator. Alcoholgerelateerde oorzaken staan op de preventable-lijst (ZRG-048); overgewicht heeft geen inkomensreeks die aan H11.22 voldoet. Ze tellen dus alleen indirect mee via vermijdbare-sterfte, niet als aparte leefstijluitkomst.",
+      "benodigdeData": "EU-vergelijkbare reeks van overgewicht en van overmatig alcoholgebruik naar inkomen, met minstens tien meetjaren of zes metingen over vijftien jaar (H11.22, H11.26)."
     }
   ]
 }

@@ -1,14 +1,21 @@
-# Kader Zorg (versie 2, herziening methodiek 1.17)
+# Kader Zorg (versie 3, herstel na kader.toets-2)
 
-Peildatum: 2026-11-27. Bronnen gecontroleerd: 2026-11-27. Status: concept (kader en elk subthema).
-Methode: `docs/methodiek.md` v1.17, hoofdstuk 4, 9 en H11. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ZRG-001 t/m ZRG-047, met gaten). Voorbeeld van de kostentekst: `onderzoek/bestaanszekerheid/kader.json` versie 3.
+Peildatum: 2026-11-27. Bronnen gecontroleerd: 2026-11-27. Status kader: goedgekeurd. Subthema's: toegankelijkheid-wachttijden, kosten-eigen-risico en ouderenzorg goedgekeurd; ggz en preventie concept na herstel.
+Methode: `docs/methodiek.md` v1.17, hoofdstuk 4, 9 en H11. Formaat: `onderzoek/README.md`. Bron-ID's: `bronnen.json` (ZRG-001 t/m ZRG-049, met gaten). Voorbeeld van de kostentekst: `onderzoek/bestaanszekerheid/kader.json` versie 3.
+
+## Wat er veranderde in versie 3 (herstelronde)
+
+1. **ggz, `wachtenden-ggz`:** anker-p90 van 206.816 naar 288.328, het maximum van de historische uiterste waarde (108.878) en de bovenkant van de basislijn in 2030 (206.816) en 2035 (288.328) (H11.50). p25 72.082, p75 216.246. Subthema op `concept`.
+2. **preventie, `vermijdbare-sterfte`:** richting lager-beter blijft meetellen. Onderbouwing is OESO/Eurostat (ZRG-048) over beleid dat vroegtijdige sterfte voorkomt, plus Eurostat SDG-metadata (ZRG-049). Niet meer het datasetlabel van ZRG-032 (H11.25). Subthema op `concept`.
+3. **preventie, P-11:** overgewicht en alcohol hebben geen eigen meetellende indicator. Ze lopen indirect via vermijdbare-sterfte. Kennislacune KL-ZRG-020.
+4. **ouderenzorg, `ernstige-mantelzorgbelasting`:** richting hangt aan de SCP-passage dat ondersteuning relevanter is dan ooit om overbelasting te voorkomen (ZRG-040). Overige velden van dit goedgekeurde subthema ongewijzigd.
 
 ## Wat er veranderde ten opzichte van versie 1
 
 Versie 1 (31-10-2026, methodiek 1.2) hield twee uitgewerkte Eurostat-subthema's en drie lege concept-subthema's. Deze herziening bouwt daarop voort.
 
 1. Het kostensubdoel heet overal `maatschappelijke-kosten`. De tekst volgt 4.4 en H11.1 (maatschappelijke kosten, geen netto budgettaire last). Uitkomstdoelen D1 en D8 zijn van dit subdoel af (H11.20). Premies blijven overdrachten.
-2. Ggz, ouderenzorg en preventie hebben waarden, schalen of een onderbouwde leemte. Status blijft concept (opdracht).
+2. Ggz, ouderenzorg en preventie hebben waarden, schalen of een onderbouwde leemte. Ggz en preventie blijven `concept` tot hertoets; de andere drie subthema's zijn goedgekeurd.
 3. Instrumenten: `verzekeringsplicht` toont de uitkomst onverzekerden (19.560, context). `hoogte-eigen-risico` blijft context omdat de uitkomst al in `onvervuld-te-duur-laag-inkomen` zit (H11.24). `leveringsvorm` is middel; de uitkomsten zijn Wlz-wacht en mantelzorgbelasting. `vaccinatieplicht` is vervangen door `vaccinatiegraad` (context, H11.24, KL-ZRG-018).
 4. P-07 (ernstige mantelzorgbelasting) is subdoel `ernstige-mantelzorgbelasting` in ouderenzorg. P-10 is gesplitst in huisarts (P-10, KL-ZRG-014), tandzorg (P-19, KL-ZRG-015) en medicijnen (P-20, KL-ZRG-016).
 5. Zoeklacune 0-15, institutioneel en restgroep: KL-ZRG-019. `genoemdDoor` in de signalering heeft een toelichting als de bron geen uitsplitsing geeft.
@@ -30,7 +37,7 @@ De startlijst uit methodiek H3 is aangehouden.
 
 Eurostat-toegang (versie 1) is ongewijzigd: P10/P90 van de EU-27 in 2025, tien meetjaren 2016-2025, standaardtrend met begrenzing H11.23 en H11.27. Rekentabel: zie versie 1 en `kader.toets.md` ronde 2.
 
-Nieuwe EU-27-schalen: preventable sterfte 2023 en EHIS-rokers eerste kwintiel 2019. Ankersschalen (H11.50) voor ggz-wachtplekken, Wlz-wachtenden en ernstige mantelzorgbelasting: 100 bij nul (het probleem bestaat niet), 0 bij de slechtste meting of de bovenkant van de basislijn.
+Nieuwe EU-27-schalen: preventable sterfte 2023 en EHIS-rokers eerste kwintiel 2019. Ankersschalen (H11.50) voor ggz-wachtplekken, Wlz-wachtenden en ernstige mantelzorgbelasting: 100 bij nul (het probleem bestaat niet), 0 bij het maximum van de slechtste meting en de bovenkant van de basislijn in 2030 en 2035.
 
 Het kosten-subdoel heeft geen waarde en geen schaal (H11.1). Noemer: 8.474.674 particuliere huishoudens op 1 januari 2026 (ZRG-015).
 
@@ -49,7 +56,7 @@ Ongewijzigd in de Eurostat-cellen. `hoogte-eigen-risico` blijft 385 euro in 2026
 Uitgewerkt voor het landelijk aantal wachtplekken. Geen EU-27.
 
 1. **wachtenden-ggz-laag-inkomen** (verdeling, telt niet mee). Geen inkomensreeks. Terugvalregel 4.1: gezocht in NZa-informatiekaarten 2023-2024, RIVM-wachtplekken, MIND. Die bronnen geven geen kwintiel. Kennislacune KL-ZRG-001. De laagste inkomensgroep blijft beschermd via inkomenseffecten (H11.13).
-2. **wachtenden-ggz** (doel, telt mee). 108.878 wachtplekken in oktober 2024 (ZRG-039). Reeks: 87.114 (dec 2022) tot 108.878 (okt 2024). Anker 0 tot 206.816 (bovenkant 2030-band). Basislijn 2030 en 2035: midden 108.878 (begrensd), hoog 206.816 en 288.328. Alleen D4. Geen unieke personen.
+2. **wachtenden-ggz** (doel, telt mee). 108.878 wachtplekken in oktober 2024 (ZRG-039). Reeks: 87.114 (dec 2022) tot 108.878 (okt 2024). Anker 0 tot 288.328 (H11.50: max van historische uiterste 108.878, 2030-hoog 206.816 en 2035-hoog 288.328). Basislijn 2030 en 2035: midden 108.878 (begrensd), hoog 206.816 en 288.328. Alleen D4. Geen unieke personen.
 3. **maatschappelijke-kosten**.
 4. **verplichte-ggz** (context). Gebod, omstreden richting.
 
@@ -59,7 +66,7 @@ H11.38: één meetellende uitkomst tot er een tweede, niet-overlappende reeks is
 
 1. **wacht-wlz-lage-inkomens** (verdeling, telt niet mee). Geen inkomen in de ZN-rapportage. Terugval 4.1, KL-ZRG-002.
 2. **wacht-wlz** (doel, telt mee). 18.175 wachtenden VV op 1 januari 2026 (ZRG-041). 95 procent overbrugging. Anker 0 tot 21.762 (1 januari 2024). Dalende trend; midden blijft 18.175. Verkenning a-oud-01: de lijst meet deels voorkeur.
-3. **ernstige-mantelzorgbelasting** (doel, telt mee). 11 procent van de mantelzorgers 18+ in 2024, tegen 9,6 procent in 2014 (ZRG-040). Ongeveer 600.000 mensen. Anker 0 tot 13,31. Geen D2 en geen D4: belasting van helpers. P-07 hangt hier.
+3. **ernstige-mantelzorgbelasting** (doel, telt mee). 11 procent van de mantelzorgers 18+ in 2024, tegen 9,6 procent in 2014 (ZRG-040). Ongeveer 600.000 mensen. Anker 0 tot 13,31. Richting lager-beter: SCP koppelt ondersteuning van mantelzorgers aan het voorkomen van overbelasting (samenvatting). Geen D2 en geen D4: belasting van helpers. P-07 hangt hier.
 4. **maatschappelijke-kosten**.
 5. **leveringsvorm** (context, middel). Uitkomsten: wacht-wlz en mantelzorg.
 
@@ -67,8 +74,8 @@ Verkenning a-oud-02 (meer Wlz-thuis zonder extra last bij mensen zonder netwerk)
 
 ## 6. Preventie
 
-1. **leefstijl-laag-inkomen** (verdeling, telt mee). EHIS 2019: 24,4 procent dagelijkse sigarettenrokers in het eerste kwintiel, 15+ (ZRG-035). EU-27 P10 14,32, P25 17,55, P75 23,85, P90 26,38 (ZRG-036). Richting lager-beter: WHO, geen veilig niveau van tabak (ZRG-043). Geen D2. Twee EHIS-golven, geen tien meetjaren: basislijn is de laatste waarde. CBS 18,2 procent rokers 18+ in 2024 is een andere vraag (P-11).
-2. **vermijdbare-sterfte** (doel, telt mee). 123,09 per 100.000 in 2023 (ZRG-032). EU-27 P10 104,998, P25 124,515, P75 214,435, P90 264,356 (ZRG-033). NL-reeks 2011-2023 (ZRG-044). Tien meetjaren 2014-2023, helling -0,0167. Midden 123,09. COVID 2020-2021 hoger, geen breukvlag. D2.
+1. **leefstijl-laag-inkomen** (verdeling, telt mee). EHIS 2019: 24,4 procent dagelijkse sigarettenrokers in het eerste kwintiel, 15+ (ZRG-035). EU-27 P10 14,32, P25 17,55, P75 23,85, P90 26,38 (ZRG-036). Richting lager-beter: WHO, geen veilig niveau van tabak (ZRG-043). Geen D2. Twee EHIS-golven, geen tien meetjaren: basislijn is de laatste waarde. CBS 18,2 procent rokers 18+ in 2024 is een andere vraag (P-11). P-11 noemt ook overgewicht en alcohol; die staan niet in deze indicator, zie KL-ZRG-020.
+2. **vermijdbare-sterfte** (doel, telt mee). 123,09 per 100.000 in 2023 (ZRG-032). EU-27 P10 104,998, P25 124,515, P75 214,435, P90 264,356 (ZRG-033). NL-reeks 2011-2023 (ZRG-044). Tien meetjaren 2014-2023, helling -0,0167. Midden 123,09. COVID 2020-2021 hoger, geen breukvlag. D2. Richting lager-beter: OESO/Eurostat, beleid dat vroegtijdige sterfte voorkomt (ZRG-048); Eurostat volgt hiermee voortgang naar SDG 3 (ZRG-049). Overgewicht en alcohol uit P-11 lopen alleen indirect via deze uitkomst.
 3. **maatschappelijke-kosten**.
 4. **vaccinatiegraad** (context). Uitkomst van een eventuele plicht, zelf een middel naar sterfte (H11.24). Geen reeks: informed consent (KL-ZRG-018).
 
@@ -101,6 +108,7 @@ KL-ZRG-001 tot KL-ZRG-012 blijven, met bijgewerkte tekst waar een reeks is ingev
 - KL-ZRG-017 voordeelkant eigen risico
 - KL-ZRG-018 vaccinatiegraad informed consent
 - KL-ZRG-019 zoeklacune beleving 0-15, institutioneel, restgroep
+- KL-ZRG-020 overgewicht en alcohol uit P-11, alleen indirect via vermijdbare sterfte
 
 ## 10. Verdeling gezocht, niet gevonden
 

@@ -46,7 +46,7 @@ Scorebare huidige maatregelen: `m-er-verplicht`, `m-er-vrijwillig`, `m-er-gespre
 | `m-er-twotier` | Two-tier eigen risico naar Zwitsers model | nee | markt / vernieuwend | -95 (-190 tot -47) | 50 (geschat) |
 | `m-er-inkomen` | Inkomensafhankelijk verplicht eigen risico | nee | overheid / vernieuwend | 0 (-55 tot 50) | 60 (geschat) |
 | `m-er-dbc-150` | Vaste eigen bijdrage 150 euro per dbc naast eigen risico 385 euro | nee | markt / vernieuwend | -50 (-100 tot -25) | 40 (geschat) |
-| `m-er-huisarts-onder` | Huisartsenzorg onder het verplicht eigen risico | nee | markt / behoudend | -810 (-1620 tot -405) | -730 (geschat) |
+| `m-er-huisarts-onder` | Huisartsenzorg onder het verplicht eigen risico | nee | markt / behoudend | -810 (-1620 tot -405) | -200 (geschat) |
 | `m-er-hap-bijdrage` | Eigen bijdrage voor bezoek aan de huisartsenpost | nee | markt / behoudend | -95 (-190 tot -47) | 15 (geschat) |
 | `m-er-recept-bijdrage` | Vaste eigen bijdrage per receptregel extramurale geneesmiddelen | nee | markt / behoudend | -340 (-680 tot -170) | 25 (geschat) |
 | `m-er-noclaim` | Herintroductie verplichte no-claimkorting | nee | markt / behoudend | 800 (400 tot 1600) | 800 (bron) |

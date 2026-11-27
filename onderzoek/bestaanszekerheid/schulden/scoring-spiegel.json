@@ -618,29 +618,36 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Dwangakkoord versnelt regelingen, niet de SILC-huur/energieachterstand van mensen onder 60 procent mediaan die buiten de minnelijke caseload blijven. Onder de helft van klein.",
+          "toelichting": "Dwangakkoord met wettelijke reactietermijn trekt de omzetting van aanmelding naar minnelijke regeling omhoog. IBO: nu een op de vijf tot zes aanmeldingen. NVVK: 82.120 aanmeldingen en 17.179 regelingen in 2024. Extra regelingen in de orde van enkele duizenden. SILC-B60: klein is 0,43 procentpunt; de nulgrens is 0,21. Beste schatting: klasse klein. Aanname: een merkelijk deel van de extra regelingen zit bij personen onder 60 procent mediaan met huur- of energielast.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-002",
+              "citaat": "Uiteindelijk leidt slechts één op de vijf tot zes",
+              "vindplaats": "IBO Problematische schulden 2024, samenvatting, alinea over uitval naar minnelijke regeling"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+              "id": "SCR-S-003",
+              "citaat": "82.120",
+              "vindplaats": "NVVK Jaarverslag 2024, De cijfers, tabel Aantal aanmeldingen, kolom 2024"
+            },
+            {
+              "id": "SCR-S-003",
+              "citaat": "17.179",
+              "vindplaats": "NVVK Jaarverslag 2024, De cijfers, tabel Schulden oplossen, totaal 2024"
+            },
+            {
+              "id": "SCR-S-013",
+              "citaat": "13.4",
+              "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          }
+          "klasse": "klein",
+          "aanname": true
         },
         {
           "subdoel": "problematische-schulden-register",
@@ -1023,29 +1030,31 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Wsnp is 8.381 zaken op 8,5 miljoen huishoudens. Dat volume ligt onder de helft van klein op SILC onder 60 procent mediaan.",
+          "toelichting": "Wsnp-voorraad 8.381 lopende zaken in 2024. CBS: 15,8 procent van de bevolking is 2,8 miljoen mensen; 13,4 procent onder 60 procent mediaan is daarmee circa 2,4 miljoen personen. 8.381 is 0,35 procentpunt. Nulgrens 0,21; klein 0,43. Beste schatting: klasse klein, niet nul. Aanname: de Wsnp-populatie valt grotendeels in de B60-groep; zonder dit spoor blijven die huur- en energielasten langer in SILC.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-005",
+              "citaat": "In 2024 liepen er totaal 8.381 schuldsaneringszaken.",
+              "vindplaats": "Monitor Wsnp 2024, paragraaf 3.2 Lopende zaken, pagina 21"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+              "id": "SCR-S-001",
+              "citaat": "was 15,8 procent van de bevolking in 2025 (2,8 miljoen mensen).",
+              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, risico op armoede of sociale uitsluiting"
+            },
+            {
+              "id": "SCR-S-013",
+              "citaat": "13.4",
+              "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          }
+          "klasse": "klein",
+          "aanname": true
         },
         {
           "subdoel": "problematische-schulden-register",
@@ -1450,12 +1459,22 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": true,
-          "toelichting": "Registervoorraad is vooral langdurige BKR/zorg/belasting. Schoolse educatie schuift die voorraad niet merkelijk vóór 2035. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Registervoorraad is vooral langdurige BKR-, zorg- en belastingposten. Schoolse educatie (cohort 10-18) schuift die voorraad niet merkelijk voor 2035: 0,09 SD op gedrag (Kaiser) op een instroom van nieuwe volwassenen blijft onder de helft van klein (0,086 procentpunt van de huishoudens).",
           "bronnen": [
             {
               "id": "SCR-S-004",
               "citaat": "Financiële educatie voor kinderen op school of toegankelijke en voor de participanten relevante educatie voor volwassenen kunnen financiële vaardigheden significant verbeteren, terwijl meer algemene “lichte” interventies weinig effectief blijken te zijn.",
               "vindplaats": "IBO fiches, On5 Financiële educatie, Doelmatigheid en doeltreffendheid"
+            },
+            {
+              "id": "SCR-S-009",
+              "citaat": "The unweighted average effect on financial behaviors is 0.0898",
+              "vindplaats": "NBER w27057, pagina met Figure 2, alinea unweighted average effect"
+            },
+            {
+              "id": "SCR-S-001",
+              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
+              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
             }
           ],
           "2030": {
@@ -1606,12 +1625,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Toetsgrens 100 euro raakt nieuwe kleine kredieten, niet de SILC-huur/energie van mensen onder 60 procent mediaan. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Toetsgrens 100 euro raakt nieuwe kleine kredieten (IBO: BNPL, telefoon, verzendhuis onder 1.000 euro). SILC-B60 meet huur, hypotheek, energie en huurkoop van mensen onder 60 procent mediaan. Het huurkoopdeel is een snede; verwacht effect onder 0,21 procentpunt van de B60-personen.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-004",
+              "citaat": "Deze kleinere vorderingen vormen daarmee een substantieel aandeel van de problematische vorderingen.",
+              "vindplaats": "IBO fiches, On3 Verlagen verificatiegrens, Achtergrond/rationale"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             },
             {
               "id": "SCR-S-002",
@@ -3641,17 +3665,22 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Spiegelrun: kortere registratie na afbetaald faillissement plus een jaar vermogenstoetsvrijstelling. Aantal gevallen onbekend en klein t.o.v. personen onder 60 procent mediaan. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. CBS 2025: 470 faillissementen van natuurlijke personen zonder eenmanszaak en 409 met eenmanszaak. Alleen de smalle snede die schuldeisers volledig afbetaalt krijgt kortere registratie plus een jaar vermogenstoetsvrijstelling. Dat volume ligt ver onder 0,21 procentpunt van de B60-personen.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-016",
+              "citaat": "\"UitgesprokenFaillissementen_1\":470.0",
+              "vindplaats": "82242NED, TypeGefailleerde=A041718 (Natuurlijke personen zonder eenmanszaak), Perioden=2025JJ00"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+              "id": "SCR-S-018",
+              "citaat": "\"UitgesprokenFaillissementen_1\":409.0",
+              "vindplaats": "82242NED, TypeGefailleerde=A028820 (Natuurlijke personen met eenmanszaak), Perioden=2025JJ00"
+            },
+            {
+              "id": "SCR-S-013",
+              "citaat": "13.4",
+              "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
             }
           ],
           "2030": {
@@ -3671,8 +3700,18 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Faillissementen met volledige afbetaling zijn een smalle snede van de registervoorraad. Kortere BKR-duur schuift 8,6 procent niet merkelijk. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. 879 faillissementen van natuurlijke personen in 2025, waarvan een onbekend en kleiner deel volledig is afbetaald. De registervoorraad is 8,6 procent van de huishoudens; de nulgrens is 0,086 procentpunt. Kortere BKR-duur na afbetaling schuift die voorraad niet tot de helft van klein.",
           "bronnen": [
+            {
+              "id": "SCR-S-016",
+              "citaat": "\"UitgesprokenFaillissementen_1\":470.0",
+              "vindplaats": "82242NED, TypeGefailleerde=A041718 (Natuurlijke personen zonder eenmanszaak), Perioden=2025JJ00"
+            },
+            {
+              "id": "SCR-S-018",
+              "citaat": "\"UitgesprokenFaillissementen_1\":409.0",
+              "vindplaats": "82242NED, TypeGefailleerde=A028820 (Natuurlijke personen met eenmanszaak), Perioden=2025JJ00"
+            },
             {
               "id": "SCR-S-001",
               "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
@@ -3681,7 +3720,7 @@
             {
               "id": "SCR-S-002",
               "citaat": "Het aantal huishoudens met problematische schulden is onverminderd hoog; instroom en uitstroom houden elkaar in evenwicht (726.210 huishoudens op 1 januari 2023).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullets"
+              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullet over voorraad"
             }
           ],
           "2030": {
@@ -3825,17 +3864,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Aanmaningskosten bij verkeersboetes zijn geen huur/energie/huurkoop in SILC. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Aanmaningskosten bij Wet Mulder-boetes (CJIB) zitten niet in SILC-huur, hypotheek, energie of huurkoop. CJIB is 17 procent van de registervoorraad (123.680 huishoudens in 2023), maar dat is een andere indicator. Effect op SILC-B60 onder 0,21 procentpunt.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-017",
+              "citaat": "Wet Mulder-boetes (CJIB)",
+              "vindplaats": "Aanhangsel Handelingen 2023-2024 nr. 934, tabel Aandeel huishoudens met geregistreerde problematische schulden per schuldregistratie 2023-01, rij Wet Mulder-boetes (CJIB), kolom 17 en 123.680"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
           "2030": {
@@ -4680,17 +4719,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": true,
-          "toelichting": "Informatie over wie int helpt hulpverleners, meet SILC niet direct. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Een landelijk register van wie int helpt hulpverleners, meet SILC-achterstand van mensen onder 60 procent mediaan niet direct. Geen gekwantificeerde daling van huur- of energieachterstand tot 0,21 procentpunt gevonden.",
           "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
-            },
             {
               "id": "SCR-S-002",
               "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
               "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
           "2030": {
@@ -5614,7 +5653,7 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": true,
-          "toelichting": "Informeel lost zelden de registergronden (BKR, zorg, CJIB) af. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Informele hulp verlaagt drempels, lost zelden zelf de registergronden (BKR, zorgpremie, CJIB, belasting) af. Verschuiving van 20 procent van het schuldenbudget blijft onder 0,086 procentpunt van de CBS-voorraad.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -5624,7 +5663,12 @@
             {
               "id": "SCR-S-002",
               "citaat": "Het aantal huishoudens met problematische schulden is onverminderd hoog; instroom en uitstroom houden elkaar in evenwicht (726.210 huishoudens op 1 januari 2023).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullets"
+              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullet over voorraad"
+            },
+            {
+              "id": "SCR-S-017",
+              "citaat": "Betalingsachterstand geregistreerd bij BKR",
+              "vindplaats": "Aanhangsel Handelingen 2023-2024 nr. 934, tabel per schuldregistratie 2023-01; de rijen zijn belasting, BKR, Zvw, toeslagen, CJIB, DUO, bijstand, Wsnp; hypotheekrestschuld staat er niet bij"
             }
           ],
           "2030": {
@@ -8194,17 +8238,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Restschuld boven woningwaarde is geen SILC-huurachterstand van armen. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Afschrijving van restschuld boven 110 procent woningwaarde raakt eigenaren-bewoners, niet de SILC-huurachterstand van personen onder 60 procent mediaan. Hypotheekachterstand zit wel in SILC, maar de B60-groep met restschuld boven de woningwaarde is een dunne snede, onder 0,21 procentpunt.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+              "id": "SCR-S-013",
+              "citaat": "13.4",
+              "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
             }
           ],
           "2030": {
@@ -8224,17 +8268,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Hypotheekrestschuld is geen CBS-registergrond (BKR/zorg/CJIB/belasting). Onder de helft van klein.",
+          "toelichting": "Expliciete 0. De CBS-registergronden in de Kamerstuktabel zijn belasting, BKR, zorgpremie, CJIB, DUO, bijstand en Wsnp. Hypotheekrestschuld is geen aparte registergrond. Effect op 8,6 procent onder de helft van klein.",
           "bronnen": [
+            {
+              "id": "SCR-S-017",
+              "citaat": "Betalingsachterstand geregistreerd bij BKR",
+              "vindplaats": "Aanhangsel Handelingen 2023-2024 nr. 934, tabel per schuldregistratie 2023-01; de rijen zijn belasting, BKR, Zvw, toeslagen, CJIB, DUO, bijstand, Wsnp; hypotheekrestschuld staat er niet bij"
+            },
             {
               "id": "SCR-S-001",
               "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
               "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "Het aantal huishoudens met problematische schulden is onverminderd hoog; instroom en uitstroom houden elkaar in evenwicht (726.210 huishoudens op 1 januari 2023).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullets"
             }
           ],
           "2030": {
@@ -8800,12 +8844,12 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Herexecutie-kosten zijn geen SILC-huur/energie. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Verbod op verdienen aan onbetaalde herexecutie-kosten kapt oploop in deurwaardersdossiers, niet de SILC-huur- of energiepost van mensen onder 60 procent mediaan. Onder 0,21 procentpunt.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             },
             {
               "id": "SCR-S-002",
@@ -9108,7 +9152,7 @@
           "soort": "indicatief",
           "richting": "?",
           "richtingOnzeker": true,
-          "toelichting": "Hogere voet kan inning vertragen (langer in register) of nieuwe achterstand voorkomen. Beide kanten aannemelijk. Effect op voorraad onder de helft van klein; expliciete 0 met ? zou het model om nul trekken. Daarom 0.",
+          "toelichting": "Expliciete 0. Hogere beslagvrije voet kan inning vertragen (langer in het register) of nieuwe achterstand voorkomen. Beide kanten aannemelijk. Verwacht netto-effect op de voorraad onder 0,086 procentpunt. Richting blijft ?; een klasse bij ? zou het model om nul trekken, daarom geen klasse.",
           "bronnen": [
             {
               "id": "SCR-S-001",
@@ -9118,7 +9162,7 @@
             {
               "id": "SCR-S-002",
               "citaat": "Het aantal huishoudens met problematische schulden is onverminderd hoog; instroom en uitstroom houden elkaar in evenwicht (726.210 huishoudens op 1 januari 2023).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullets"
+              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullet over voorraad"
             }
           ],
           "2030": {
@@ -9767,12 +9811,12 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Renteplafond op krediet is geen SILC-huur/energie. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. Renteplafond op krediet (3 procentpunt boven de kapitaalmarktrente) raakt kredietlast, niet SILC-huur of energie. Huurkoop is een snede van de indicator; verwacht effect onder 0,21 procentpunt.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             },
             {
               "id": "SCR-S-002",
@@ -10048,24 +10092,26 @@
           "soort": "indicatief",
           "richting": "negatief",
           "richtingOnzeker": true,
-          "toelichting": "Spiegelrun: publieke vorderingen gaan voor. Dat maakt minnelijke regelingen met private schuldeisers moeilijker (IBO: preferentie verlengt de keten). SILC-huur/energie is private last; verdringing kan huurachterstand laten oplopen. Verwacht effect onder de helft van klein; expliciete 0. Richting onzeker als overheden juist soepeler innen.",
+          "toelichting": "Publieke vorderingen gaan voor. IBO: preferente status verlengt het incassoproces. SILC-B60 meet private huur- en energielast; verdringing maakt minnelijke plannen met verhuurders en nutsbedrijven moeilijker. Beste schatting: klasse klein, richting negatief. RichtingOnzeker: overheden kunnen ook soepeler innen. Aanname: de verdringing is groot genoeg voor de nulgrens 0,21 procentpunt.",
           "bronnen": [
             {
               "id": "SCR-S-002",
               "citaat": "Ook de overheid draagt bij aan een lang en duur incassoproces door de preferente status bij bepaalde vorderingen en de sterk oplopende boetestructuur.",
               "vindplaats": "IBO Problematische schulden 2024, samenvatting, knelpunten invordering"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
+            },
+            {
+              "id": "SCR-S-013",
+              "citaat": "13.4",
+              "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
             }
           ],
-          "2030": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          },
-          "2035": {
-            "waarde": 0,
-            "laag": 0,
-            "hoog": 0
-          }
+          "klasse": "klein",
+          "aanname": true
         },
         {
           "subdoel": "problematische-schulden-register",
@@ -11064,12 +11110,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": true,
-          "toelichting": "Verdeling tussen preferent en concurrent raakt SILC niet merkelijk. 0.",
+          "toelichting": "Expliciete 0. Dubbel percentage voor preferente schuldeisers in plaats van 100 procent eerst is een verdeling tussen crediteuren. Dat raakt SILC-huur en energie van mensen onder 60 procent mediaan niet merkelijk (onder 0,21 procentpunt).",
           "bronnen": [
             {
               "id": "SCR-S-002",
               "citaat": "Ook de overheid draagt bij aan een lang en duur incassoproces door de preferente status bij bepaalde vorderingen en de sterk oplopende boetestructuur.",
               "vindplaats": "IBO Problematische schulden 2024, samenvatting, knelpunten invordering"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
           "2030": {
@@ -11337,17 +11388,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Kortere verjaring van consumentenvorderingen is geen SILC-huur/energie. 0.",
+          "toelichting": "Expliciete 0. Kortere verjaring van consumentenvorderingen met beperking van stuiten is geen huur- of energiepost in SILC. Onder 0,21 procentpunt op B60.",
           "bronnen": [
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
+            },
             {
               "id": "SCR-S-001",
               "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
               "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
-            },
-            {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
             }
           ],
           "2030": {
@@ -11942,7 +11993,7 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": true,
-          "toelichting": "Hulp aan scholen, envelop loopt af naar 0 op de horizon. Lichte interventie: IBO noemt lichte educatie weinig effectief. Onder de helft van klein op 2030/2035.",
+          "toelichting": "Expliciete 0. Hulp aan scholen bij geldlessen; de envelop geldzorgen loopt op de horizon naar 0. IBO: lichte interventies weinig effectief. Kaiser: 0,09 SD op gedrag. Op 2030 en 2035 onder 0,21 procentpunt op SILC-B60.",
           "bronnen": [
             {
               "id": "SCR-S-004",
@@ -11951,8 +12002,13 @@
             },
             {
               "id": "SCR-S-009",
-              "citaat": "The unweighted average effect on financial behaviors is 0.0898 SD units, and the unweighted average effect on financial knowledge is 0.187 SD units.",
-              "vindplaats": "Kaiser, Lusardi, Menkhoff, Urban, NBER w27057, resultaten ruwe effecten op gedrag versus kennis"
+              "citaat": "The unweighted average effect on financial behaviors is 0.0898",
+              "vindplaats": "NBER w27057, pagina met Figure 2, alinea unweighted average effect"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
           "2030": {
@@ -11972,12 +12028,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": true,
-          "toelichting": "Geen merkbare registerverschuiving op de horizon. 0.",
+          "toelichting": "Expliciete 0. Lichte schooleducatie zonder structurele envelop op de horizon schuift de CBS-registervoorraad (8,6 procent) niet tot 0,086 procentpunt.",
           "bronnen": [
             {
               "id": "SCR-S-004",
               "citaat": "Financiële educatie voor kinderen op school of toegankelijke en voor de participanten relevante educatie voor volwassenen kunnen financiële vaardigheden significant verbeteren, terwijl meer algemene “lichte” interventies weinig effectief blijken te zijn.",
               "vindplaats": "IBO fiches, On5 Financiële educatie, Doelmatigheid en doeltreffendheid"
+            },
+            {
+              "id": "SCR-S-001",
+              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
+              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
             }
           ],
           "2030": {
@@ -13075,12 +13136,12 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Registratiegrens 50 euro voorkomt geen SILC-huur. 0.",
+          "toelichting": "Expliciete 0. Registratiegrens 50 euro maakt kleine kredieten zichtbaar bij BKR, voorkomt geen SILC-huur- of energieachterstand van mensen onder 60 procent mediaan. Onder 0,21 procentpunt.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             },
             {
               "id": "SCR-S-002",
@@ -14147,17 +14208,22 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Begeleiding in Wsnp: 2.355 instroom. Onder de helft van klein op SILC-B60.",
+          "toelichting": "Expliciete 0. Begeleiding in de Wsnp: instroom 2.355 in 2024. Zelfs als iedereen in SILC-B60 zit, blijft dat onder de nulgrens van 0,21 procentpunt.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-005",
+              "citaat": "in 2024 waren dat er 2.355. Dat is een stijging van 24%.",
+              "vindplaats": "Monitor Wsnp 2024, samenvatting, alinea Instroom stijgt licht"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+              "id": "SCR-S-013",
+              "citaat": "13.4",
+              "vindplaats": "sdg_01_20, geo=NL, time=2025, unit=PC, sex=T, age=TOTAL, rskpovth=B_60, veld value 0"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
           "2030": {
@@ -14859,17 +14925,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": true,
-          "toelichting": "Onvolledig vorderingenoverzicht Rijk, Belastingdienst later. SILC-private lasten nauwelijks. 0.",
+          "toelichting": "Expliciete 0. Onvolledig rijksvorderingenoverzicht, Belastingdienst later. SILC meet private huur, energie en huurkoop. Gezamenlijke publieke regeling schuift die private lasten niet tot 0,21 procentpunt.",
           "bronnen": [
-            {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
-            },
             {
               "id": "SCR-S-002",
               "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
               "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+            },
+            {
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
           "2030": {
@@ -15285,17 +15351,17 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Leeftijdsverificatie bij BNPL: minderjarigen zijn een kleine snede van SILC-B60-personen. Onder de helft van klein.",
+          "toelichting": "Expliciete 0. AFM/IBO: circa 600.000 iDEAL-BNPL-transacties via rekeningen van minderjarigen in 2023, gemiddeld 50 euro. Minderjarigen zijn een kleine snede van SILC-B60-personen (huishoudensantwoord). Leeftijdsverificatie voorkomt nieuwe kleine posten, niet 0,21 procentpunt huur- of energieachterstand.",
           "bronnen": [
             {
-              "id": "SCR-S-001",
-              "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
-              "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
+              "id": "SCR-S-004",
+              "citaat": "Uit de analyse blijkt dat er in 2023 via rekeningen op naam van minderjarigen ongeveer 600.000 iDEAL transacties zijn verricht die te linken zijn aan BNPL-aanbieders.",
+              "vindplaats": "IBO fiches, On4 Leeftijdsverificatie bij BNPL, Omschrijving maatregel"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Slechts een klein deel van mensen met schulden meldt zich bij gemeenten voor hulp (80.000 per jaar).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting, pagina over niet-gebruik schuldhulp"
+              "id": "SCR-S-012",
+              "citaat": "11.2",
+              "vindplaats": "ilc_mdes05, unit=PC, hhcomp=TOTAL, rskpovth=B_60, geo=NL, time=2025, veld value 0"
             }
           ],
           "2030": {
@@ -15315,17 +15381,22 @@
           "soort": "indicatief",
           "richting": "positief",
           "richtingOnzeker": false,
-          "toelichting": "Minderjarigen zijn geen merkbare registervoorraad. 0.",
+          "toelichting": "Expliciete 0. Minderjarigen vormen geen merkbare CBS-registervoorraad (BKR, zorgpremie, CJIB, belasting). 600.000 transacties van 50 euro zijn geen 0,086 procentpunt van de huishoudens in het register.",
           "bronnen": [
+            {
+              "id": "SCR-S-004",
+              "citaat": "Uit de analyse blijkt dat er in 2023 via rekeningen op naam van minderjarigen ongeveer 600.000 iDEAL transacties zijn verricht die te linken zijn aan BNPL-aanbieders.",
+              "vindplaats": "IBO fiches, On4 Leeftijdsverificatie bij BNPL, Omschrijving maatregel"
+            },
             {
               "id": "SCR-S-001",
               "citaat": "Op 1 januari 2025 had 8,6 procent van de huishoudens een geregistreerde problematische schuld.",
               "vindplaats": "CBS SDG 1 Geen armoede, alinea Uitkomsten, geregistreerde problematische schulden"
             },
             {
-              "id": "SCR-S-002",
-              "citaat": "Het aantal huishoudens met problematische schulden is onverminderd hoog; instroom en uitstroom houden elkaar in evenwicht (726.210 huishoudens op 1 januari 2023).",
-              "vindplaats": "IBO Problematische schulden 2024, samenvatting feiten, bullets"
+              "id": "SCR-S-017",
+              "citaat": "Betalingsachterstand geregistreerd bij BKR",
+              "vindplaats": "Aanhangsel Handelingen 2023-2024 nr. 934, tabel per schuldregistratie 2023-01; de rijen zijn belasting, BKR, Zvw, toeslagen, CJIB, DUO, bijstand, Wsnp; hypotheekrestschuld staat er niet bij"
             }
           ],
           "2030": {

@@ -111,6 +111,18 @@ Gedekt: overheid/behoudend (IVA, WGA, Wajong), overheid/vernieuwend (drempel, é
 
 Nul kosten als bron: nergens `kostenStatus: bron` met exact 0.
 
+**H11.60 en 4.4 (herstel 2026-11-27, dossiertoets blokkerend punt 1).** `kostenAfhankelijkVan` is alleen voor een maatschappelijke besparing die al in `kosten` zit en vervalt als de andere maatregel uit het pakket gaat. Het rekenmodel boekt bij afwezigheid `-mlnPerJaar`, dus een positief bedrag wordt een kostenverlaging. Vijf velden deden dat ten onrechte met een budgettaire overdracht of met uitvoeringskosten die geen besparing op een andere regeling zijn:
+
+| Maatregel | Was `kostenAfhankelijkVan` | Fout | Herstel |
+|---|---|---|---|
+| `m-ao-einduitkering` | `m-reintegratie-eerst`, +3000 | Uitkeringslast is overdracht (`budgettair` 3000); `kosten` blijven 40. Bij afwezigheid van het traject boekte het model 3 mld lagere maatschappelijke kosten. | Veld `null`. Harde koppeling: `dekking.vereist` = `m-reintegratie-eerst` (H11.52c). Geen `conflicteertMet`: de twee horen bij elkaar (OCTAS Werk staat voorop, `p-expert-octas-2`). |
+| `m-iva-afschaffen-nieuw` | `m-wia-iva`, -602 | De 602 is dezelfde budgettaire besparing als in `budgettair`, geen post in `kosten` (25, uitvoering). | Veld `null`. Bestaande `conflicteertMet` met `m-wia-een-regime`; `m-reintegratie-eerst` conflicteert al met deze maatregel. |
+| `m-taakherschikking` | `m-wia-wga`, +40 | Uitvoeringskosten van deze maatregel zelf, geen besparing op WGA. | Veld `null`. Geen `vereist`: taakherschikking kan ook bij andere beoordelingen (Ziektewet, latere keuring). |
+| `m-voorschot-geen-terugvordering` | `m-wia-wga`, +400 | 400 is uitkeringsoverdracht (`budgettair`); `kosten` 25. | Veld `null`. Geen `vereist` naar WGA: `p-stelsel-letsel` koppelt het voorschot aan ACC. |
+| `m-terugvaloptie` | `m-wia-wga`, +80 | 80 is uitkeringsoverdracht; `kosten` 20. | Veld `null`. Blijft huidig beleid naast IVA en WGA; geen extra harde koppeling. |
+
+Geen andere `kostenAfhankelijkVan` in deze inventaris.
+
 ## 7. Twijfel en niet gevonden
 
 - IBO WIA-fichebundel met aparte euro's per doen-maatregel: de geopende hoofdtekst heeft het pakket, niet alle fichebedragen.

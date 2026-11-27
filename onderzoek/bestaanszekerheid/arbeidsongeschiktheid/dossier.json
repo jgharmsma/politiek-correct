@@ -1,10 +1,10 @@
 {
   "thema": "bestaanszekerheid",
   "subthema": "arbeidsongeschiktheid",
-  "versie": 1,
+  "versie": 2,
   "methodiekVersie": "1.17",
-  "status": "afgekeurd",
-  "toelichting": "Methodiek 1.17: drie blinde runs en een spiegelrun, overlap uit gedeelde doelgroepoverlap.",
+  "status": "concept",
+  "toelichting": "Methodiek 1.17: herstel na dossiertoets 1.",
   "kostenOnbekend": [],
   "samengevoegd": [],
   "maatregelen": [
@@ -66,19 +66,16 @@
         "hoog": 12000
       },
       "dekking": {
-        "omschrijving": "Geen bronraming.",
+        "omschrijving": "Uitkeringen zijn overdracht (budgettair 3 mld), geen maatschappelijke kost. De einduitkering bestaat alleen na het re-integratietraject (H11.52c, OCTAS Werk staat voorop).",
         "eigen": false,
-        "vereist": []
+        "vereist": [
+          "m-reintegratie-eerst"
+        ]
       },
       "conflicteertMet": [
         "m-wia-een-regime",
         "m-basisverzekering-werkenden"
       ],
-      "kostenAfhankelijkVan": {
-        "id": "m-reintegratie-eerst",
-        "mlnPerJaar": 3000,
-        "reden": "De einduitkering volgt alleen als de re-integratieperiode bestaat."
-      },
       "instrument": {
         "instrument": "Na de re-integratieperiode een formele beoordeling. Einduitkering alleen bij volledige arbeidsongeschiktheid of structureel inkomensverlies. Hoogte hangt af van het AO-percentage; zelfstandigen maximaal het sociaal minimum.",
         "doelgroep": "Wie na de re-integratieperiode van S30 blijvend volledig arbeidsongeschikt is of structureel inkomensverlies heeft.",
@@ -694,11 +691,6 @@
       "conflicteertMet": [
         "m-wia-een-regime"
       ],
-      "kostenAfhankelijkVan": {
-        "id": "m-wia-iva",
-        "mlnPerJaar": -602,
-        "reden": "De besparing bestaat alleen zolang er een WIA-regime is waarop nieuwe gevallen geen IVA meer krijgen."
-      },
       "instrument": {
         "instrument": "Vanaf 2030 geen nieuwe IVA. Volledig arbeidsongeschikten (80 tot 100 procent) krijgen een WGA-uitkering van 70 procent in plaats van 75 procent. Bestaande IVA blijft. Het duurzaamheidscriterium vervalt voor nieuwe gevallen.",
         "doelgroep": "Nieuwe volledig arbeidsongeschikten vanaf 2030; zittende IVA-gerechtigden blijven.",
@@ -1227,11 +1219,6 @@
         "eigen": false,
         "vereist": []
       },
-      "kostenAfhankelijkVan": {
-        "id": "m-wia-wga",
-        "mlnPerJaar": 40,
-        "reden": "Taakherschikking is uitvoering van de WIA-claimbeoordeling."
-      },
       "instrument": {
         "instrument": "Verzekeringsartsen krijgen een smaller takenpakket; hbo-professionals nemen taken over, te beginnen bij de Ziektewet. Doel: de wachtrij bij de WIA-beoordeling verlagen.",
         "doelgroep": "De uitvoerder van sociaal-medische beoordelingen, en wachtenden op keuring.",
@@ -1364,11 +1351,6 @@
         "eigen": false,
         "vereist": []
       },
-      "kostenAfhankelijkVan": {
-        "id": "m-wia-wga",
-        "mlnPerJaar": 80,
-        "reden": "De terugvaloptie hangt aan een bestaande WIA-uitkering."
-      },
       "instrument": {
         "instrument": "Terugvaloptie: wie vanuit de WIA werk hervat, kan bij terugval het recht herleven. Belemmeringen tot werken of bijverdienen gaan eruit.",
         "doelgroep": "WIA-gerechtigden die werk hervatten of bijverdienen.",
@@ -1453,11 +1435,6 @@
         "omschrijving": "Geen bronraming.",
         "eigen": false,
         "vereist": []
-      },
-      "kostenAfhankelijkVan": {
-        "id": "m-wia-wga",
-        "mlnPerJaar": 400,
-        "reden": "Het voorschot is een WGA-basisuitkering tot het besluit."
       },
       "instrument": {
         "instrument": "Vanaf week 105 een voorlopige uitkering op WGA-basis tot de claimbeoordeling. Bij uitkomst onder de drempel geen terugvordering.",

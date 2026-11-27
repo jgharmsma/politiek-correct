@@ -1,0 +1,681 @@
+{
+  "thema": "zorg",
+  "subthema": "toegankelijkheid-wachttijden",
+  "iteraties": 1000,
+  "seed": 20261030,
+  "nu": 95.22299998706121,
+  "huidigBeleid": {
+    "p10": 89.30607453495556,
+    "p50": 90.98150200021814,
+    "p90": 92.34482992290317
+  },
+  "aiVoorstel": {
+    "p10": 88.51322977035714,
+    "p50": 90.58010670780538,
+    "p90": 92.28648736984434
+  },
+  "verschil": {
+    "p10": -1.6864315493012072,
+    "p50": -0.355291217551688,
+    "p90": 0.6677347534866612
+  },
+  "verschilAantoonbaar": false,
+  "beleidsscore": {
+    "p10": 77.41715963090724,
+    "p50": 82.89938179100953,
+    "p90": 88.10643978813827
+  },
+  "achterstand": {
+    "p10": 11.893560211861722,
+    "p50": 17.10061820899047,
+    "p90": 22.582840369092764
+  },
+  "maat": "som",
+  "onderdelen": 3,
+  "duiding": "beperkt",
+  "voorstel": {
+    "maatregelIds": [
+      "m-wrr-prioritering",
+      "m-ggz-hic-iht",
+      "m-ggz-praktijktoets-acuut",
+      "m-ggz-prikkels-epa",
+      "m-iza-transformatiemiddelen",
+      "m-verwijsdatum",
+      "m-zorgplicht-bemiddeling",
+      "m-ggz-voorkomen-samenleving",
+      "m-zik-maxwacht-jeugd",
+      "m-fvd-huisarts-tijd"
+    ],
+    "toegevoegd": [
+      "m-wrr-prioritering",
+      "m-zik-maxwacht-jeugd",
+      "m-fvd-huisarts-tijd"
+    ],
+    "geschrapt": [
+      "m-azwa-c3",
+      "m-azwa-c4",
+      "m-eerstelijn-subsidie",
+      "m-ggz-groep-hybride",
+      "m-ggz-niet-gecontracteerd",
+      "m-huisarts-huisvesting",
+      "m-iza-mgn",
+      "m-spuk-azwa",
+      "m-treeknormen"
+    ],
+    "afgebouwd": []
+  },
+  "kostenPerHuishouden": {
+    "p10": -122.28641877996752,
+    "p50": -98.18003190493144,
+    "p90": -77.32114574839369
+  },
+  "breedte": {
+    "positief": 0,
+    "negatief": 0.85035898795192,
+    "neutraal": 0.14964101204807997,
+    "perGroep": [
+      {
+        "groep": "leeftijd-0-15",
+        "netto": 0
+      },
+      {
+        "groep": "leeftijd-15-25",
+        "netto": -2
+      },
+      {
+        "groep": "leeftijd-25-35",
+        "netto": -2
+      },
+      {
+        "groep": "leeftijd-35-45",
+        "netto": -2
+      },
+      {
+        "groep": "leeftijd-45-55",
+        "netto": -1
+      },
+      {
+        "groep": "leeftijd-55-65",
+        "netto": -1
+      },
+      {
+        "groep": "leeftijd-65-75",
+        "netto": -1
+      },
+      {
+        "groep": "leeftijd-75-85",
+        "netto": -1
+      },
+      {
+        "groep": "leeftijd-85-plus",
+        "netto": -1
+      },
+      {
+        "groep": "institutioneel",
+        "netto": -1
+      },
+      {
+        "groep": "overig",
+        "netto": -1
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "onvervuld-laag-inkomen",
+      "nu": 93.20843091334895,
+      "huidigBeleid": {
+        "p10": 84.95872139347209,
+        "p50": 88.23143005739263,
+        "p90": 90.33880557160937
+      },
+      "aiVoorstel": {
+        "p10": 84.33474251718577,
+        "p50": 87.78351866050599,
+        "p90": 90.40746050719203
+      }
+    },
+    {
+      "id": "onvervuld-wachttijd",
+      "nu": 97.23756906077348,
+      "huidigBeleid": {
+        "p10": 92.29531325129913,
+        "p50": 94.00817128743157,
+        "p90": 95.33052684582404
+      },
+      "aiVoorstel": {
+        "p10": 91.10402903141342,
+        "p50": 93.40217814401375,
+        "p90": 95.53499277047982
+      }
+    }
+  ],
+  "robuust": true,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "overlap": 0.9166666666666666,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel onvervuld-laag-inkomen",
+      "voorstel": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "overlap": 1,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel onvervuld-wachttijd",
+      "voorstel": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "overlap": 1,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 13.77440196571132,
+    "verwacht": 17.346444671948817
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "aantalPakkettenBekeken": 501,
+  "kandidaten": [
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd",
+        "m-huisarts-huisvesting"
+      ],
+      "voorzichtig": 13.60940793726515,
+      "verwacht": 17.2252392298508
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c4",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.495591971956737,
+      "verwacht": 17.10554251382601
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.73603752714194,
+      "verwacht": 17.10061820899047
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.73603752714194,
+      "verwacht": 17.10061820899047
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-begroting",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.49251153261697,
+      "verwacht": 17.09091899167872
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c4",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.64509494976561,
+      "verwacht": 17.00327636464509
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c4",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.64509494976561,
+      "verwacht": 17.00327636464509
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd",
+        "m-eerstelijn-subsidie"
+      ],
+      "voorzichtig": 13.604317280458503,
+      "verwacht": 17.00129627405562
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-begroting",
+        "m-azwa-c4",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.38694316412275,
+      "verwacht": 16.99514021180812
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-begroting",
+        "m-azwa-c4",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-huisarts-huisvesting",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.38694316412275,
+      "verwacht": 16.99514021180812
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-azwa-c4",
+        "m-eerstelijn-subsidie",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.360058561237384,
+      "verwacht": 16.988768721191036
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-begroting",
+        "m-eerstelijn-subsidie",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-huisarts-huisvesting",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.369754863810034,
+      "verwacht": 16.98147621385671
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-begroting",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd"
+      ],
+      "voorzichtig": 13.609902378634997,
+      "verwacht": 16.977290124884632
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd",
+        "m-wrr-burgerforum"
+      ],
+      "voorzichtig": 13.565792314176122,
+      "verwacht": 16.930610656219613
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-prikkels-epa",
+        "m-iza-transformatiemiddelen",
+        "m-verwijsdatum",
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-voorkomen-samenleving",
+        "m-zik-maxwacht-jeugd",
+        "m-fvd-huisarts-tijd",
+        "m-treeknormen"
+      ],
+      "voorzichtig": 13.572744636180925,
+      "verwacht": 16.903204477842692
+    }
+  ],
+  "uitgesloten": [
+    {
+      "maatregelIds": [
+        "m-d66-huisarts-akkoord",
+        "m-d66-arbeidsmarkt-wacht",
+        "m-cu-poh-ggz",
+        "m-volt-huisarts-krimp",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-pro-ggz-wacht",
+        "m-cu-poh-ggz",
+        "m-sgp-ggz-wacht",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-wettelijke-wachtgarantie",
+        "m-verwijsdatum",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-engeland-18weken",
+        "m-verwijsdatum",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-bmh-concurrentie",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-bmh-samenwerking",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-wrr-prioritering",
+        "m-wrr-burgerforum",
+        "m-wrr-begroting",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-landelijke-wachtrij",
+        "m-verwijsdatum",
+        "m-vvd-wachtinfo",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-voorrang-laag-inkomen",
+        "m-pro-huisarts",
+        "m-verwijsdatum",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-ggz-groep-hybride",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-prikkels-epa",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut",
+        "m-ggz-voorkomen-samenleving"
+      ],
+      "reden": "kwetsbare groep institutioneel gaat er sterk op achteruit"
+    }
+  ],
+  "buitenBeoordeling": [
+    "m-ggz-voorkomen-samenleving"
+  ],
+  "waarschuwingen": [
+    "Hoofddoel buiten het subthema, stand vast op huidig beleid: m-ggz-voorkomen-samenleving."
+  ],
+  "vastPakketScore": null,
+  "uitsplitsing": {
+    "totaal": 17.10061820899047,
+    "meetcijfers": 0,
+    "kosten": 9.115443487586973,
+    "bijeffecten": 7.985174721403496
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 11.893560211861722,
+        "p50": 17.086924224432693,
+        "p90": 22.582840369092764
+      },
+      "voorzichtig": 13.73603752714194,
+      "duiding": "beperkt"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 5.740789048637143,
+        "p50": 9.115443487586973,
+        "p90": 12.359027813649892
+      }
+    }
+  },
+  "marges": [
+    {
+      "id": "m-wrr-prioritering",
+      "wijziging": "toegevoegd",
+      "marge": 4.0085289516893905,
+      "randje": false
+    },
+    {
+      "id": "m-zik-maxwacht-jeugd",
+      "wijziging": "toegevoegd",
+      "marge": null,
+      "randje": false,
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "id": "m-fvd-huisarts-tijd",
+      "wijziging": "toegevoegd",
+      "marge": null,
+      "randje": false,
+      "reden": "kwetsbare groep overig gaat er sterk op achteruit"
+    },
+    {
+      "id": "m-azwa-c3",
+      "wijziging": "geschrapt",
+      "marge": 3.316816164171355,
+      "randje": false
+    },
+    {
+      "id": "m-azwa-c4",
+      "wijziging": "geschrapt",
+      "marge": 0.09094257737632994,
+      "randje": true
+    },
+    {
+      "id": "m-eerstelijn-subsidie",
+      "wijziging": "geschrapt",
+      "marge": 0.13172024668343774,
+      "randje": true
+    },
+    {
+      "id": "m-ggz-groep-hybride",
+      "wijziging": "geschrapt",
+      "marge": 1.176508697346133,
+      "randje": true
+    },
+    {
+      "id": "m-ggz-niet-gecontracteerd",
+      "wijziging": "geschrapt",
+      "marge": 5.465491645824825,
+      "randje": false
+    },
+    {
+      "id": "m-huisarts-huisvesting",
+      "wijziging": "geschrapt",
+      "marge": 0.1266295898767904,
+      "randje": true
+    },
+    {
+      "id": "m-iza-mgn",
+      "wijziging": "geschrapt",
+      "marge": 1.4458625271825323,
+      "randje": true
+    },
+    {
+      "id": "m-spuk-azwa",
+      "wijziging": "geschrapt",
+      "marge": 0.6619697177908961,
+      "randje": true
+    },
+    {
+      "id": "m-treeknormen",
+      "wijziging": "geschrapt",
+      "marge": 0.1632928909610154,
+      "randje": true
+    }
+  ],
+  "berekend": "2026-11-27T12:38:11.633Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "dossierMethodiek": "1.17",
+  "mengvorm": false,
+  "concept": true
+}

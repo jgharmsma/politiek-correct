@@ -47,19 +47,24 @@ function StatusBadge({ status }: { status: HomepageThema["status"] }) {
   );
 }
 
+// Zeven rijen per kaart, via CSS subgrid gedeeld met de buurkaarten: badge, naam, getal, marge, conclusie, onderdelen, link.
+// Zo staan getal, uitleg en onderdelen in alle kaarten op dezelfde hoogte, ook bij een naam over twee regels.
 function ThemaKaart({ thema, index, samen }: { thema: HomepageThema; index: number; samen?: ThemaSamenvatting | null }) {
   return (
-    <FadeInCard index={index}>
-      <div className="flex h-full flex-col rounded-xl p-6" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
-        <div className="mb-3">
+    <FadeInCard index={index} className="row-span-7 grid grid-rows-subgrid gap-y-0">
+      <div
+        className="row-span-7 grid grid-rows-subgrid gap-y-2 rounded-xl p-6"
+        style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
+      >
+        <div className="mb-1">
           <StatusBadge status={thema.status} />
         </div>
-        <h3 className="text-lg sm:text-xl font-semibold leading-snug mb-2" style={{ color: "var(--foreground)" }}>
+        <h3 className="text-lg sm:text-xl font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
           {thema.naam}
         </h3>
         {samen ? (
-          <div className="mb-3 space-y-1">
-            <p className="tabular-nums">
+          <>
+            <p className="tabular-nums self-end">
               <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
                 {samen.ruimte}
               </span>{" "}
@@ -73,12 +78,20 @@ function ThemaKaart({ thema, index, samen }: { thema: HomepageThema; index: numb
             <p className="text-sm leading-relaxed" style={{ color: "var(--foreground)" }}>
               {samen.conclusie}
             </p>
-          </div>
-        ) : null}
+          </>
+        ) : (
+          <>
+            <p className="self-end text-sm" style={{ color: "var(--muted)" }}>
+              {thema.status === "in-onderzoek" ? "Wordt nu onderzocht. De verbeterruimte volgt bij publicatie." : "Nog niet geanalyseerd."}
+            </p>
+            <span aria-hidden />
+            <span aria-hidden />
+          </>
+        )}
         <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
           {thema.subthemas.join(" · ")}
         </p>
-        <div className="mt-auto pt-4">
+        <div className="self-end pt-2">
           {thema.pagina ? (
             <Link href={thema.pagina} className="text-sm font-semibold text-link">
               Bekijk de analyse<span className="sr-only"> van {thema.naam}</span> →
@@ -250,7 +263,7 @@ export function HomePage({
         <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--foreground)" }}>
           Thema&apos;s
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-4">
           {uitgelicht.map((thema, i) => (
             <ThemaKaart key={thema.slug} thema={thema} index={i} samen={samenvatting[thema.slug]} />
           ))}

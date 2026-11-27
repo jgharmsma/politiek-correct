@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function FadeInCard({ index, children }: { index: number; children: ReactNode }) {
+export function FadeInCard({ index, children, className = "" }: { index: number; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function FadeInCard({ index, children }: { index: number; children: React
   }, [index]);
 
   return (
-    <div ref={ref} className="home-card-enter opacity-0 translate-y-3">
+    <div ref={ref} className={`home-card-enter opacity-0 translate-y-3 ${className}`}>
       {children}
     </div>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getHomepageThemas } from "@/lib/data";
 import { getSubthemas, getWonenSubthemas, themaRuimte } from "@/lib/data/publicatie";
 import { METHODIEK_VERSIE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
-import { duidingLabel, fmt, GroepEffect, plus, RuimteBalk, StandMeter } from "./components/scoretaal";
+import { DUIDING, duidingLabel, DUIDING_STAP, GroepEffect, StandMeter, VerbeterMeter, type Duiding } from "./components/scoretaal";
 import { HomePage, type ThemaSamenvatting } from "./components/home/HomePage";
 
 export const metadata: Metadata = {
@@ -13,18 +13,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Per gepubliceerd thema: gemiddelde verbeterruimte, en hoeveel onderdelen beter beleid hebben (label per onderdeel). */
+/** Per gepubliceerd thema: hoeveel onderdelen per label (meter met vier stappen), en een conclusie in één zin. */
 function samenvatting(slug: string): ThemaSamenvatting | null {
   const subs = slug === "wonen" ? getWonenSubthemas() : getSubthemas(slug);
-  const ruimte = themaRuimte(subs);
-  if (!subs.length || !ruimte) return null;
+  if (!subs.length || !themaRuimte(subs)) return null;
   const labels = subs.map((s) => duidingLabel(s.controle?.voorzichtig).duiding);
   const metBeter = labels.filter((d) => d !== "geen").length;
-  const sterk = labels.filter((d) => d === "veel" || d === "duidelijk").length;
+  const verdeling = (["veel", "duidelijk", "beperkt", "klein", "geen"] as Duiding[])
+    .map((d) => ({ stap: DUIDING_STAP[d], tekst: DUIDING[d], aantal: labels.filter((x) => x === d).length }))
+    .filter((x) => x.aantal);
   return {
-    ruimte: plus(ruimte.p50),
-    marge: `${fmt(ruimte.p10)} tot ${fmt(ruimte.p90)}`,
-    conclusie: `${metBeter === subs.length ? `Bij alle ${subs.length}` : `Bij ${metBeter} van de ${subs.length}`} onderdelen vond de AI beter beleid, bij ${sterk} duidelijk of veel beter.`,
+    verdeling,
+    conclusie: `${metBeter === subs.length ? `Bij alle ${subs.length}` : `Bij ${metBeter} van de ${subs.length}`} onderdelen vond de AI beter beleid.`,
   };
 }
 
@@ -58,15 +58,9 @@ function ZoLeesJe() {
       <Stap
         nummer={2}
         titel="Verbeterruimte"
-        tekst="Hoeveel beter het beste beleid dat de AI vond uitpakt dan het huidige beleid, in punten. Hoe hoger, hoe meer het huidige beleid kan verbeteren. Geen rapportcijfer."
+        tekst="Hoeveel beter het beste beleid dat de AI vond uitpakt dan het huidige beleid, in vier stappen: van geen aantoonbaar beter beleid tot veel beter beleid. Daaronder staat wat er concreet verandert."
       >
-        <p className="mb-2 tabular-nums">
-          <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
-            +31
-          </span>{" "}
-          <span style={{ color: "var(--muted)" }}>punten</span>
-        </p>
-        <RuimteBalk band={{ p10: 22, p50: 31, p90: 41 }} max={100} />
+        <VerbeterMeter duiding="duidelijk" grootte="klein" />
       </Stap>
       <Stap
         nummer={3}

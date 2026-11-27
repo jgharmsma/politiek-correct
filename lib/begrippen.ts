@@ -17,7 +17,7 @@ export const BEGRIPPEN: Begrip[] = [
     term: "Verbeterruimte",
     soort: "schaal",
     uitleg:
-      "Hoeveel beter het beste beleid dat de AI vond uitpakt dan het huidige beleid, in punten. Hoe hoger, hoe meer het huidige beleid kan verbeteren. Het is geen rapportcijfer en kan boven de 100 uitkomen.",
+      "Hoeveel beter het beste beleid dat de AI vond uitpakt dan het huidige beleid. We tonen het als meter in vier stappen: van geen aantoonbaar beter beleid tot veel beter beleid, met daaronder wat er concreet verandert. Achter de meter zit een puntentotaal zonder maximum; dat is geen rapportcijfer.",
   },
   {
     id: "effect-per-groep",

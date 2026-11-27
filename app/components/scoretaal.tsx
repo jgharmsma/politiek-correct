@@ -1,6 +1,7 @@
 // Eén scoretaal voor de hele site: drie schalen, elk met een vaste naam, kleur, richting en uitleg.
 //   1. Stand van Nederland: 0-100, hoger is beter (meter met markers voor nu, kabinetsbeleid en voorstel).
-//   2. Verbeterruimte: "+X punten", open schaal, hoger is meer te verbeteren; label op de voorzichtige schatting.
+//   2. Verbeterruimte: een meter in vier stappen met label (geen tot veel beter beleid), op de voorzichtige schatting;
+//      daaronder de concrete winst in gewone eenheden; de punten (open schaal) alleen als detail (v1.17.2).
 //   3. Effect per groep: vijf stappen van sterk achteruit tot sterk vooruit.
 // Gebruik deze componenten overal; schrijf geen eigen weergave van deze getallen.
 import { duidingVan, DUIDING_GRENZEN } from "@/lib/rekenmodel/subthema";
@@ -106,7 +107,8 @@ export const GRENZEN_TEKST = `onder ${DUIDING_GRENZEN[0]} klein verschil, ${DUID
 export function RuimteUitleg() {
   return (
     <Uitleg label="Verbeterruimte" titel="Verbeterruimte">
-      {begrip("verbeterruimte").uitleg} Het woord erbij hoort bij de voorzichtige schatting: {GRENZEN_TEKST}.
+      {begrip("verbeterruimte").uitleg} De meter heeft vier stappen, gekozen met vaste grenzen op de voorzichtige schatting in
+      punten: {GRENZEN_TEKST}.
     </Uitleg>
   );
 }
@@ -114,63 +116,112 @@ export function RuimteUitleg() {
 type Band = { p10: number; p50: number; p90: number };
 
 /**
- * Verbeterruimte: "+X punten" met vaste subregel, label en marge. `schaalMax` tekent een balk met de marge als band.
- * `voorzichtig` is de voorzichtige schatting (controle.voorzichtig); daarop is het label gebaseerd.
+ * Verbeterruimte op een onderdeelpagina: eerst de meter met het label, dan wat er concreet beter wordt (in gewone eenheden),
+ * en de punten met marge als detail. `voorzichtig` is de voorzichtige schatting (controle.voorzichtig).
  */
 export function Verbeterruimte({
   band,
   voorzichtig,
-  grootte = "groot",
-  schaalMax,
+  winst = [],
   uitleg = true,
-  subregel = true,
-  titel = "Verbeterruimte",
+  titel = "Hoeveel beter kan het",
 }: {
-  titel?: string;
   band: Band;
   voorzichtig: number | null | undefined;
-  grootte?: "groot" | "middel" | "klein";
-  schaalMax?: number;
+  winst?: string[];
   uitleg?: boolean;
-  subregel?: boolean;
+  titel?: string;
 }) {
-  // Zonder voorzichtige schatting (bijvoorbeeld een themagemiddelde) geen label: de woorden horen bij één onderdeel.
-  const label = voorzichtig === undefined ? null : duidingLabel(voorzichtig).tekst;
-  const cijfer = grootte === "groot" ? "text-5xl sm:text-6xl" : grootte === "middel" ? "text-3xl" : "text-xl";
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-3">
       <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
         {titel}
         {uitleg ? <RuimteUitleg /> : null}
       </p>
-      <p className="flex items-baseline gap-2 tabular-nums">
-        <span className={`${cijfer} font-bold`} style={{ color: "var(--foreground)" }}>
-          {plus(band.p50)}
-        </span>
-        <span className={grootte === "klein" ? "text-sm" : "text-lg"} style={{ color: "var(--muted)" }}>
-          punten
-        </span>
+      <VerbeterMeter voorzichtig={voorzichtig} />
+      {winst.length ? (
+        <ul className="space-y-1 text-sm leading-relaxed" style={{ color: "var(--foreground)" }}>
+          {winst.map((w) => (
+            <li key={w} className="flex gap-2">
+              <span aria-hidden style={{ color: "var(--subtle)" }}>
+                ·
+              </span>
+              <span>{w}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="text-xs leading-relaxed" style={{ color: "var(--subtle)" }}>
+        In punten: {plus(band.p50)} (marge {fmt(band.p10)} tot {fmt(band.p90)}
+        {voorzichtig != null ? `, voorzichtige schatting ${fmt(voorzichtig)}` : ""}). Punten tellen op over doelen, kosten en
+        bijeffecten en hebben geen maximum; het is geen rapportcijfer.
       </p>
-      {subregel ? (
-        <p className="text-sm" style={{ color: "var(--muted)" }}>
-          Hoe hoger, hoe meer het huidige beleid kan verbeteren. Geen rapportcijfer.
-        </p>
-      ) : null}
-      {schaalMax ? <RuimteBalk band={band} max={schaalMax} /> : null}
-      <p className="text-sm" style={{ color: "var(--muted)" }}>
-        Marge {fmt(band.p10)} tot {fmt(band.p90)} punten
-      </p>
-      {label ? (
-        <p className="font-semibold" style={{ color: "var(--foreground)" }}>
-          {label}
-        </p>
-      ) : null}
-      {voorzichtig != null ? (
-        <p className="text-xs" style={{ color: "var(--subtle)" }}>
-          Op basis van de voorzichtige schatting: {fmt(voorzichtig)} punten
-        </p>
-      ) : null}
     </div>
+  );
+}
+
+/** Volgorde van de labels: aantal gevulde stappen op de meter (0 tot 4). */
+export const DUIDING_STAP: Record<Duiding, number> = { geen: 0, klein: 1, beperkt: 2, duidelijk: 3, veel: 4 };
+
+/**
+ * Hoofdmaat van de verbeterruimte (v1.17.2): een meter in vier stappen met het label erbij. Geen stap gevuld is "geen
+ * aantoonbaar beter beleid", vier stappen is "veel beter beleid". Het label komt uit de vaste grenzen op de voorzichtige
+ * schatting; de punten zijn een detail.
+ */
+export function VerbeterMeter({
+  voorzichtig,
+  duiding: vast,
+  grootte = "groot",
+  metTekst = true,
+}: {
+  voorzichtig?: number | null;
+  duiding?: Duiding;
+  grootte?: "groot" | "klein";
+  metTekst?: boolean;
+}) {
+  const duiding = vast ?? duidingLabel(voorzichtig).duiding;
+  const tekst = DUIDING[duiding];
+  const n = DUIDING_STAP[duiding];
+  const blok = grootte === "groot" ? "h-3 w-10 sm:w-12" : "h-2.5 w-6";
+  return (
+    <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="inline-flex gap-1" role="img" aria-label={`${tekst}: stap ${n} van 4`}>
+        {[1, 2, 3, 4].map((i) => (
+          <span
+            key={i}
+            className={`${blok} rounded-sm`}
+            style={{ background: i <= n ? "var(--link)" : "var(--band-bg)", border: "1px solid var(--card-border)" }}
+          />
+        ))}
+      </span>
+      {metTekst ? (
+        <span className={grootte === "groot" ? "text-lg font-bold" : "text-sm font-semibold"} style={{ color: "var(--foreground)" }}>
+          {tekst}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+const VOLGORDE: Duiding[] = ["veel", "duidelijk", "beperkt", "klein", "geen"];
+
+/** Verdeling van de labels over de onderdelen van een thema: per label een meter en het aantal onderdelen. */
+export function LabelVerdeling({ voorzichtig }: { voorzichtig: (number | null | undefined)[] }) {
+  const tel = VOLGORDE.map((d) => [d, voorzichtig.filter((v) => duidingLabel(v).duiding === d).length] as const).filter(([, n]) => n);
+  return (
+    <ul className="space-y-1.5">
+      {tel.map(([d, n]) => (
+        <li key={d} className="flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 text-sm" style={{ color: "var(--foreground)" }}>
+            <VerbeterMeter duiding={d} grootte="klein" metTekst={false} />
+            {DUIDING[d].replace(" gevonden", "")}
+          </span>
+          <span className="shrink-0 text-sm tabular-nums" style={{ color: "var(--muted)" }}>
+            {n} {n === 1 ? "onderdeel" : "onderdelen"}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

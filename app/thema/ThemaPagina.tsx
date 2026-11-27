@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { standSubdoelen, themaRuimte, type SubthemaPublicatie } from "@/lib/data/publicatie";
-import { duidingLabel, fmt, plus, RuimteBalk, RuimteUitleg, StandMeter, StandUitleg, Verbeterruimte, GRENZEN_TEKST } from "@/app/components/scoretaal";
+import { duidingLabel, fmt, LabelVerdeling, plus, RuimteUitleg, StandMeter, StandUitleg, VerbeterMeter, GRENZEN_TEKST } from "@/app/components/scoretaal";
+import { concreteWinst } from "./winst";
 import { Term } from "@/app/components/Term";
 import { Blok, Kaart, Label, standWoord, SUBDOEL, Tekst } from "./wonen/onderdelen";
 
@@ -25,7 +26,6 @@ export function ThemaPagina({
   const ruimte = themaRuimte(subthemas);
   const onderdelen = [...subthemas].sort((a, b) => b.achterstand.p50 - a.achterstand.p50);
   const metBeter = subthemas.filter((s) => duidingLabel(s.controle?.voorzichtig).duiding !== "geen").length;
-  const schaalMax = Math.max(100, Math.ceil(Math.max(...subthemas.map((s) => s.achterstand.p90)) / 20) * 20);
   const meetpunten = subthemas.flatMap(standSubdoelen);
   const slecht = meetpunten.filter((d) => d.nu < 20).length;
   const conclusie =
@@ -57,14 +57,18 @@ export function ThemaPagina({
           </p>
           <Tekst>{intro}</Tekst>
         </div>
-        {ruimte ? (
-          <Kaart>
-            <Verbeterruimte band={ruimte} voorzichtig={undefined} grootte="middel" titel="Gemiddelde verbeterruimte" />
-            <p className="mt-2 text-xs" style={{ color: "var(--subtle)" }}>
-              Gemiddelde van {subthemas.length} onderdelen. Het label staat per onderdeel hieronder.
+        <Kaart className="space-y-3">
+          <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
+            Hoeveel beter kan het, per onderdeel
+            <RuimteUitleg />
+          </p>
+          <LabelVerdeling voorzichtig={subthemas.map((s) => s.controle?.voorzichtig)} />
+          {ruimte ? (
+            <p className="text-xs" style={{ color: "var(--subtle)" }}>
+              Gemiddeld {plus(ruimte.p50)} punten (marge {fmt(ruimte.p10)} tot {fmt(ruimte.p90)}); punten hebben geen maximum.
             </p>
-          </Kaart>
-        ) : null}
+          ) : null}
+        </Kaart>
       </header>
 
       <details className="uitklap rounded-xl p-5" style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}>
@@ -77,12 +81,12 @@ export function ThemaPagina({
         <div className="mt-3 space-y-3 text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
           <p>
             Per onderdeel zocht de AI de beste combinatie van maatregelen die met cijfers te onderbouwen is, en zette die naast wat
-            het kabinet nu doet. De <strong style={{ color: "var(--foreground)" }}>verbeterruimte</strong> zegt hoeveel beter die
-            combinatie uitpakt, in punten. Hoe hoger, hoe meer het huidige beleid kan verbeteren. Het is geen rapportcijfer: 0 betekent
-            dat de AI niets aantoonbaar beters vond, en het getal kan boven de 100 komen.
+            het kabinet nu doet. De meter zegt hoeveel beter die combinatie uitpakt, en daaronder staat wat er concreet verandert.
+            In punten opgeteld heeft de verbeterruimte geen maximum; het is geen rapportcijfer.
           </p>
           <p>
-            Het woord bij elk onderdeel hoort bij de <Term id="voorzichtige-schatting" tekst="voorzichtige schatting" />: {GRENZEN_TEKST}.
+            De meter bij elk onderdeel heeft vier stappen, van geen aantoonbaar beter beleid tot veel beter beleid. De stap volgt
+            vaste grenzen op de <Term id="voorzichtige-schatting" tekst="voorzichtige schatting" /> in punten: {GRENZEN_TEKST}.
             De <Term id="marge" tekst="marge" /> laat zien hoe zeker het getal is.
           </p>
           <p>
@@ -103,41 +107,28 @@ export function ThemaPagina({
         </div>
       </details>
 
-      <Blok titel="Verbeterruimte per onderdeel">
-        <Kaart className="space-y-6">
-          {onderdelen.map((s) => {
-            const label = duidingLabel(s.controle?.voorzichtig);
-            return (
-              <div key={s.subthema} className="space-y-1.5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
+      <Blok titel="Hoeveel beter kan het, per onderdeel">
+        <Kaart className="divide-y" >
+          {onderdelen.map((s) => (
+            <div key={s.subthema} className="space-y-2 py-4 first:pt-0 last:pb-0" style={{ borderColor: "var(--card-border)" }}>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <h3 className="font-semibold" style={{ color: "var(--foreground)" }}>
+                  <Link href={`/thema/${thema}/${s.subthema}`} className="hover:underline">
                     {s.publiek!.naam}
-                  </h3>
-                  <span className="shrink-0 tabular-nums">
-                    <span className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
-                      {plus(s.achterstand.p50)}
-                    </span>{" "}
-                    <span className="text-sm" style={{ color: "var(--muted)" }}>
-                      punten
-                    </span>
-                  </span>
-                </div>
-                <RuimteBalk band={s.achterstand} max={schaalMax} />
-                <p className="text-sm" style={{ color: "var(--foreground)" }}>
-                  <strong>{label.tekst}</strong>
-                  <span style={{ color: "var(--muted)" }}>
-                    {" "}
-                    · voorzichtige schatting {fmt(s.controle?.voorzichtig ?? 0)} · marge {fmt(s.achterstand.p10)} tot {fmt(s.achterstand.p90)}
-                    {s.robuust === false ? " · gevoelig voor keuzes" : ""}
-                  </span>
-                </p>
+                  </Link>
+                </h3>
+                <VerbeterMeter voorzichtig={s.controle?.voorzichtig ?? null} grootte="klein" />
               </div>
-            );
-          })}
-          <p className="text-xs" style={{ color: "var(--subtle)" }}>
-            De balk loopt tot {schaalMax} punten; de lichte band is de marge.
-            <RuimteUitleg />
-          </p>
+              <p className="text-sm" style={{ color: "var(--muted)" }}>
+                {concreteWinst(s, 1)[0]}.
+              </p>
+              <p className="text-xs" style={{ color: "var(--subtle)" }}>
+                {plus(s.achterstand.p50)} punten · marge {fmt(s.achterstand.p10)} tot {fmt(s.achterstand.p90)} · voorzichtige schatting{" "}
+                {fmt(s.controle?.voorzichtig ?? 0)}
+                {s.robuust === false ? " · gevoelig voor keuzes" : ""}
+              </p>
+            </div>
+          ))}
         </Kaart>
       </Blok>
 
@@ -181,21 +172,11 @@ export function ThemaPagina({
           {onderdelen.map((s) => (
             <Kaart key={s.subthema} className="flex h-full flex-col gap-4">
               <div className="space-y-2">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
-                    {s.publiek!.naam}
-                  </h3>
-                  <span className="shrink-0 tabular-nums">
-                    <span className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
-                      {plus(s.achterstand.p50)}
-                    </span>{" "}
-                    <span className="text-sm" style={{ color: "var(--muted)" }}>
-                      punten
-                    </span>
-                  </span>
-                </div>
+                <h3 className="text-lg font-semibold leading-snug" style={{ color: "var(--foreground)" }}>
+                  {s.publiek!.naam}
+                </h3>
+                <VerbeterMeter voorzichtig={s.controle?.voorzichtig ?? null} grootte="klein" />
                 <div className="flex flex-wrap gap-1.5">
-                  <Label>{duidingLabel(s.controle?.voorzichtig).tekst}</Label>
                   <Label>{s.verschilAantoonbaar ? "aantoonbaar op de meetcijfers" : "niet aantoonbaar op de meetcijfers"}</Label>
                   <Label>{s.robuust ? "robuust" : "gevoelig voor keuzes"}</Label>
                 </div>

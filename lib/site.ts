@@ -10,4 +10,4 @@ export const SITE_TAGLINE =
   "PolitiekCorrect.com is een onafhankelijk platform dat overheidsbeleid analyseert en doorrekent op impact per belangengroep, op basis van openbare bronnen en transparante methodiek.";
 
 /** Huidige versie van de methodiek (docs/methodiek.md). scripts/consistentie.ts controleert dat deze gelijk is aan de laatste versie daar. */
-export const METHODIEK_VERSIE = "1.17.1";
+export const METHODIEK_VERSIE = "1.17.2";

@@ -23,7 +23,17 @@ function SlotIcoon({ className }: { className?: string }) {
   );
 }
 
-export type ThemaSamenvatting = { ruimte: string; marge: string; conclusie: string };
+export type ThemaSamenvatting = { verdeling: { stap: number; tekst: string; aantal: number }[]; conclusie: string };
+
+function Stappen({ n }: { n: number }) {
+  return (
+    <span className="inline-flex gap-0.5" aria-hidden>
+      {[1, 2, 3, 4].map((i) => (
+        <span key={i} className="h-2.5 w-5 rounded-sm" style={{ background: i <= n ? "var(--link)" : "var(--band-bg)", border: "1px solid var(--card-border)" }} />
+      ))}
+    </span>
+  );
+}
 
 const STATUS_LABEL: Record<HomepageThema["status"], string> = {
   "nog-niet-geanalyseerd": "Nog niet geanalyseerd",
@@ -47,13 +57,13 @@ function StatusBadge({ status }: { status: HomepageThema["status"] }) {
   );
 }
 
-// Zeven rijen per kaart, via CSS subgrid gedeeld met de buurkaarten: badge, naam, getal, marge, conclusie, onderdelen, link.
-// Zo staan getal, uitleg en onderdelen in alle kaarten op dezelfde hoogte, ook bij een naam over twee regels.
+// Zes rijen per kaart, via CSS subgrid gedeeld met de buurkaarten: badge, naam, conclusie, verdeling per label, onderdelen, link.
+// Zo staan conclusie, verdeling en onderdelen in alle kaarten op dezelfde hoogte, ook bij een naam over twee regels.
 function ThemaKaart({ thema, index, samen }: { thema: HomepageThema; index: number; samen?: ThemaSamenvatting | null }) {
   return (
-    <FadeInCard index={index} className="row-span-7 grid grid-rows-subgrid gap-y-0">
+    <FadeInCard index={index} className="row-span-6 grid grid-rows-subgrid gap-y-0">
       <div
-        className="row-span-7 grid grid-rows-subgrid gap-y-2 rounded-xl p-6"
+        className="row-span-6 grid grid-rows-subgrid gap-y-2 rounded-xl p-6"
         style={{ background: "var(--card-bg)", border: "1px solid var(--card-border)" }}
       >
         <div className="mb-1">
@@ -64,27 +74,26 @@ function ThemaKaart({ thema, index, samen }: { thema: HomepageThema; index: numb
         </h3>
         {samen ? (
           <>
-            <p className="tabular-nums self-end">
-              <span className="text-3xl font-bold" style={{ color: "var(--foreground)" }}>
-                {samen.ruimte}
-              </span>{" "}
-              <span className="text-sm" style={{ color: "var(--muted)" }}>
-                punten gemiddelde verbeterruimte
-              </span>
-            </p>
-            <p className="text-xs" style={{ color: "var(--subtle)" }}>
-              Marge {samen.marge}. Hoe hoger, hoe meer het huidige beleid kan verbeteren.
-            </p>
-            <p className="text-sm leading-relaxed" style={{ color: "var(--foreground)" }}>
+            <p className="self-end text-sm font-semibold" style={{ color: "var(--foreground)" }}>
               {samen.conclusie}
             </p>
+            <ul className="space-y-1 text-sm" aria-label="Hoeveel beter het kan, per onderdeel">
+              {samen.verdeling.map((v) => (
+                <li key={v.tekst} className="flex items-center justify-between gap-2" style={{ color: "var(--muted)" }}>
+                  <span className="flex items-center gap-2">
+                    <Stappen n={v.stap} />
+                    <span>{v.tekst.replace(" gevonden", "")}</span>
+                  </span>
+                  <span className="tabular-nums">{v.aantal}</span>
+                </li>
+              ))}
+            </ul>
           </>
         ) : (
           <>
             <p className="self-end text-sm" style={{ color: "var(--muted)" }}>
               {thema.status === "in-onderzoek" ? "Wordt nu onderzocht. De verbeterruimte volgt bij publicatie." : "Nog niet geanalyseerd."}
             </p>
-            <span aria-hidden />
             <span aria-hidden />
           </>
         )}
@@ -181,8 +190,8 @@ export function HomePage({
                 Verbeterruimte
               </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
-                Per onderdeel: hoeveel beter het beste beleid dat de AI vond uitpakt dan het huidige, in punten. Hoe hoger, hoe meer te
-                verbeteren.
+                Per onderdeel: hoeveel beter het beste beleid dat de AI vond uitpakt dan het huidige, in vier stappen, met wat er
+                concreet verandert.
               </p>
             </div>
             <div className="text-center md:text-left">

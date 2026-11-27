@@ -3,7 +3,7 @@ import Link from "next/link";
 import { STAPPEN } from "@/lib/stappen";
 import { METHODIEK_VERSIE } from "@/lib/site";
 import { SubNav } from "../components/SubNav";
-import { GRENZEN_TEKST } from "../components/scoretaal";
+import { GRENZEN_TEKST, VerbeterMeter } from "../components/scoretaal";
 
 export const metadata: Metadata = {
   title: "Methodiek",
@@ -17,6 +17,7 @@ const VASTGESTELD = "27 november 2026";
 
 // Laatste versies; de volledige geschiedenis staat in docs/methodiek.md.
 const CHANGELOG: [string, string, string][] = [
+  ["1.17.2", "27 november 2026", "De verbeterruimte staat als meter in vier stappen, met daaronder wat er concreet verandert; de punten zijn een detail."],
   ["1.17.1", "27 november 2026", "Bezoekers kunnen ideeën insturen; die gaan in het ideeënregister, met dezelfde regels als andere ideeën."],
   ["1.17", "26 november 2026", "Ideeënregister met een wekelijkse zoektocht naar ideeën, systeemalternatieven en ideeën die de AI zelf bedenkt."],
   ["1.16", "26 november 2026", "Eerst verkennen, eerst één proefonderdeel per thema, vaste varianten en een marge per maatregel."],
@@ -350,16 +351,10 @@ export default function MethodiekPagina() {
               <p className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: "var(--subtle)" }}>
                 Voorbeeld
               </p>
-              <p className="flex items-baseline gap-2">
-                <span className="text-4xl sm:text-5xl font-bold tabular-nums" style={{ color: "var(--foreground)" }}>
-                  40
-                </span>
-                <span className="text-lg" style={{ color: "var(--muted)" }}>
-                  punten
-                </span>
-              </p>
-              <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
-                Ruimte voor beter beleid (marge 31 tot 51): duidelijk beter beleid gevonden
+              <VerbeterMeter duiding="duidelijk" />
+              <p className="text-sm mt-2" style={{ color: "var(--muted)" }}>
+                Bijvoorbeeld: 8 procentpunt minder lage inkomens met te hoge woonlasten, en ongeveer 20 euro per huishouden per jaar
+                goedkoper. In punten: +40 (marge 31 tot 51).
               </p>
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm max-w-sm" style={{ color: "var(--muted)" }}>
@@ -381,14 +376,16 @@ export default function MethodiekPagina() {
           </div>
           <div className="space-y-3">
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-              Het getal zegt hoeveel beter het AI-beleid uitpakt dan het huidige beleid, opgeteld over de doelen van een onderwerp,
+              De meter zegt in vier stappen hoeveel beter het AI-beleid uitpakt dan het huidige beleid; daaronder staat wat er
+              concreet verandert. Achter de meter zit een puntentotaal: hoeveel beter het AI-beleid uitpakt, opgeteld over de doelen van een onderwerp,
               met kosten en bijeffecten meegerekend. <strong style={{ color: "var(--foreground)" }}>Eén punt</strong> is één punt op
               de meetlat van één doel. Ter vergelijking: een klein effect op één doel is 2 punten, een groot effect 10, en 100 euro
               per huishouden per jaar ook 10. <strong style={{ color: "var(--foreground)" }}>0</strong> betekent dat we geen
               alternatief vonden dat met voldoende zekerheid beter is. Dat is iets anders dan perfect beleid.
             </p>
             <p className="leading-relaxed" style={{ color: "var(--muted)", maxWidth: "none" }}>
-              De woorden volgen vaste grenzen, op de voorzichtige schatting. Die grenzen liggen vast en schuiven niet mee met de
+              De stap op de meter volgt vaste grenzen in punten, op de voorzichtige schatting (zie de tabel). We tonen de punten niet
+              als hoofdgetal, omdat een totaal zonder maximum toch als rapportcijfer gelezen wordt. Die grenzen liggen vast en schuiven niet mee met de
               uitkomsten. Waar Nederland in Europa staat, verandert het getal niet. Daarom staat bij elk onderwerp eerst hoe het
               ervoor staat.
             </p>

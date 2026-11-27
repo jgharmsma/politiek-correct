@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArgumentenBlok } from "@/app/components/ArgumentenBlok";
-import { duidingLabel, EffectUitleg, fmt, GroepEffect, plus, StandMeter, StandUitleg, Verbeterruimte, DUIDING } from "@/app/components/scoretaal";
+import { duidingLabel, EffectUitleg, fmt, GroepEffect, plus, StandMeter, StandUitleg, Verbeterruimte, VerbeterMeter, DUIDING } from "@/app/components/scoretaal";
+import { concreteWinst } from "../winst";
 import { Term } from "@/app/components/Term";
 import { argumentenVoorSubthema, type PubliekBestand } from "@/lib/argumenten/publiek";
 import argumentenBestand from "@/lib/data/argumenten/proef.json";
@@ -249,8 +250,8 @@ export function SubthemaInhoud({ s, thema, themaNaam }: { s: SubthemaPublicatie;
                 <li>
                   <strong style={{ color: "var(--foreground)" }}>Wat het voorstel verandert:</strong> {p.kernzin}
                 </li>
-                <li>
-                  <strong style={{ color: "var(--foreground)" }}>Verbeterruimte:</strong> {plus(ach.p50)} punten, {label.tekst.toLowerCase()}.
+                <li className="flex flex-wrap items-center gap-x-2">
+                  <strong style={{ color: "var(--foreground)" }}>Hoeveel beter kan het:</strong> <VerbeterMeter voorzichtig={s.controle?.voorzichtig ?? null} grootte="klein" />
                 </li>
                 <li>
                   <strong style={{ color: "var(--foreground)" }}>Wie gaat erop vooruit of achteruit:</strong>{" "}
@@ -317,7 +318,7 @@ export function SubthemaInhoud({ s, thema, themaNaam }: { s: SubthemaPublicatie;
           <Sectie id="ruimte" titel="Hoeveel beter kan het">
             <div className="grid gap-4 md:grid-cols-3 md:items-start">
               <Kaart className="md:col-span-1">
-                <Verbeterruimte band={ach} voorzichtig={s.controle?.voorzichtig ?? null} />
+                <Verbeterruimte band={ach} voorzichtig={s.controle?.voorzichtig ?? null} winst={concreteWinst(s)} />
                 {drager && ach.p50 > 0.5 ? (
                   <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
                     Vooral door {drager}
@@ -329,7 +330,7 @@ export function SubthemaInhoud({ s, thema, themaNaam }: { s: SubthemaPublicatie;
                 <Tekst>
                   {ach.p50 <= 0.5
                     ? "We vonden geen pakket dat met voldoende zekerheid beter is dan het huidige beleid. Dat betekent niet dat het beleid perfect is."
-                    : `Het huidige beleid laat ongeveer ${fmt(ach.p50)} punten liggen ten opzichte van het beste pakket dat de AI vond. De punten van de doelen van dit onderdeel, de kosten en de bijeffecten tellen daarvoor bij elkaar op.`}{" "}
+                    : `${label.tekst}. Het huidige beleid laat ongeveer ${fmt(ach.p50)} punten liggen ten opzichte van het beste pakket dat de AI vond. De punten van de doelen van dit onderdeel, de kosten en de bijeffecten tellen daarvoor bij elkaar op; ze hebben geen maximum.`}{" "}
                   {s.verschilAantoonbaar ? (
                     ""
                   ) : s.controle && s.controle.voorzichtig > 0 ? (
@@ -353,8 +354,8 @@ export function SubthemaInhoud({ s, thema, themaNaam }: { s: SubthemaPublicatie;
                 {s.varianten && s.duiding && s.varianten.begrensd.duiding !== label.duiding ? (
                   <Tekst>
                     <strong style={{ color: "var(--foreground)" }}>Als het deel voorbij de schaal niet meetelt:</strong> een deel van de winst ligt voorbij het
-                    beste tiende van Europa. Telt dat deel niet mee, dan is de verbeterruimte ongeveer {plus(s.varianten.begrensd.achterstand.p50)} punten:{" "}
-                    {DUIDING[s.varianten.begrensd.duiding].toLowerCase()}.
+                    beste tiende van Europa. Telt dat deel niet mee, dan wordt het oordeel {DUIDING[s.varianten.begrensd.duiding].toLowerCase()} (ongeveer{" "}
+                    {plus(s.varianten.begrensd.achterstand.p50)} punten).
                   </Tekst>
                 ) : null}
                 {s.wijzigingen.some((w) => w.randje) ? (

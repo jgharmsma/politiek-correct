@@ -55,6 +55,13 @@ export default function SiteNav() {
           >
             Methodiek
           </Link>
+          <Link
+            href="/ideeen"
+            className="whitespace-nowrap text-sm font-semibold transition-colors hover:text-[var(--foreground)]"
+            style={{ color: "var(--muted)" }}
+          >
+            Ideeën
+          </Link>
           <div className="hidden sm:block">
             <ThemaKnop />
           </div>

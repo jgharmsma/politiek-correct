@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Controle op het ideeënregister (v1.17): formaat, verplichte velden, dubbele ID's en mogelijke dubbele ideeën.
+"""Controle op het ideeënregister (v1.17) en de website-inzendingen (v1.17.1): formaat, verplichte velden, dubbele ID's en mogelijke dubbele ideeën.
 
 Gebruik: python3 scripts/ideeencheck.py
 
@@ -22,12 +22,25 @@ VERPLICHT = ("id", "datum", "thema", "instrument", "probleem", "mechanisme", "so
 map_ = Path("onderzoek/ideeen")
 reg = json.load(open(map_ / "register.json", encoding="utf8"))
 bronIds = {b["id"] for b in json.load(open(map_ / "bronnen-ideeen.json", encoding="utf8"))["bronnen"]}
+pInz = map_ / "inzendingen.json"
+inzendingen = json.load(open(pInz, encoding="utf8"))["inzendingen"] if pInz.exists() else []
+inzCodes = {z["code"] for z in inzendingen}
+ideeIds = {x.get("id") for x in reg["ideeen"]}
 fouten, signalen = [], []
+for z in inzendingen:
+    c = z.get("code", "?")
+    if z.get("status") not in ("ontvangen", "verwerkt", "afgewezen"):
+        fouten.append(f"inzending {c}: status {z.get('status')} niet in ontvangen, verwerkt, afgewezen")
+    if z.get("status") == "verwerkt" and z.get("idee") not in ideeIds:
+        fouten.append(f"inzending {c}: verwerkt, maar idee {z.get('idee')} staat niet in het register")
+    if z.get("status") == "afgewezen" and not z.get("reden"):
+        fouten.append(f"inzending {c}: afgewezen zonder reden")
 gezien = set()
 for x in reg["ideeen"]:
     i = x.get("id", "?")
+    zonderBron = (x.get("herkomst") or {}).get("soort") == "ai" or bool(x.get("inzending"))
     for v in VERPLICHT:
-        if x.get(v) in (None, "", []) and not (v == "bronnen" and (x.get("herkomst") or {}).get("soort") == "ai"):
+        if x.get(v) in (None, "", []) and not (v == "bronnen" and zonderBron):
             fouten.append(f"{i}: {v} ontbreekt")
     if not re.fullmatch(r"IDEE-\d{4}", i):
         fouten.append(f"{i}: id heeft niet de vorm IDEE-nnnn")
@@ -49,6 +62,10 @@ for x in reg["ideeen"]:
             fouten.append(f"{i}: bron {b.get('id')} staat niet in bronnen-ideeen.json")
         if not b.get("citaat") or not b.get("vindplaats"):
             fouten.append(f"{i}: bron {b.get('id')} zonder citaat of vindplaats")
+    if x.get("inzending") and x["inzending"] not in inzCodes:
+        fouten.append(f"{i}: inzending {x['inzending']} staat niet in inzendingen.json")
+    if x.get("inzending") and (x.get("herkomst") or {}).get("soort") != "burger":
+        fouten.append(f"{i}: idee uit een inzending moet herkomst burger hebben")
     if chr(0x2014) in json.dumps(x, ensure_ascii=False):
         fouten.append(f"{i}: bevat een em dash")
 

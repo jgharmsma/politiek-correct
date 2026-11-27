@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Haalt ideeën op die bezoekers via politiekcorrect.com/ideeen instuurden (methodiek H11.66, v1.17.1).
+#
+# Leest data/inzendingen.jsonl uit de deploymap op Homelab1 (alleen lezen, als cursor-admin) en voegt nieuwe codes toe
+# aan onderzoek/ideeen/inzendingen.json met status `ontvangen`. Bestaande inzendingen blijven ongewijzigd. Wijzigt
+# verder niets en commit niet; scripts/radar.sh roept dit aan en commit. Exitcode 0 ook als er niets nieuws is.
+set -uo pipefail
+REPO=/data/jgharmsma/projects/politiek-correct
+BRON=/home/jgharmsma/projects/prive/politiek-correct/data/inzendingen.jsonl
+cd "$REPO" || exit 1
+ruw=$(ssh -i ~/.ssh/cursor_homelab -o BatchMode=yes -o ConnectTimeout=20 cursor-admin@192.168.178.119 "cat $BRON 2>/dev/null || true") || {
+  echo "inzendingen: Homelab1 niet bereikbaar" >&2
+  exit 1
+}
+printf '%s\n' "$ruw" | python3 -c '
+import json, sys
+p = "onderzoek/ideeen/inzendingen.json"
+d = json.load(open(p, encoding="utf8"))
+bekend = {i["code"] for i in d["inzendingen"]}
+nieuw = 0
+for regel in sys.stdin:
+    regel = regel.strip()
+    if not regel:
+        continue
+    try:
+        x = json.loads(regel)
+    except ValueError:
+        continue
+    if not isinstance(x, dict) or x.get("code") in bekend or not str(x.get("code", "")).startswith("PC-"):
+        continue
+    d["inzendingen"].append({k: x.get(k, "") for k in ("code", "ontvangen", "thema", "instrument", "probleem", "mechanisme", "bron")}
+                            | {"status": "ontvangen", "idee": None, "reden": None})
+    bekend.add(x["code"])
+    nieuw += 1
+json.dump(d, open(p, "w", encoding="utf8"), ensure_ascii=False, indent=2)
+open(p, "a", encoding="utf8").write("\n")
+print("inzendingen: %d nieuw, %d totaal" % (nieuw, len(d["inzendingen"])))
+'

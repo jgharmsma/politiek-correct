@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,6 +18,13 @@ export default function ContactPage() {
         Vragen over de methodiek, bronnen of een specifieke analyse? Een vast contactkanaal volgt
         zodra analyses openbaar gaan. Tot die tijd kun je de methodiek en werkwijze op deze site
         nalezen via de knoppen onderaan de pagina.
+      </p>
+      <p className="leading-relaxed mt-4" style={{ color: "var(--muted)", maxWidth: "none" }}>
+        Heb je een idee voor beter beleid? Stuur het in via{" "}
+        <Link href="/ideeen" className="text-link">
+          ideeën insturen
+        </Link>
+        .
       </p>
     </div>
   );

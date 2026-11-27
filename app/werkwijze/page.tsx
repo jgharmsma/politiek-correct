@@ -40,7 +40,7 @@ const ROLLEN: Rol[] = [
   {
     naam: "Toetser",
     wie: "AI",
-    model: "GPT-6.1 Sol (OpenAI)",
+    model: "GPT-6 Luna (OpenAI)",
     doet:
       "Controleert het werk van de onderzoeker en de teksten op deze site: kloppen de bronnen, ontbreken er opties of groepen, en wordt elke politieke kant even streng beoordeeld? Keurt goed of af.",
   },

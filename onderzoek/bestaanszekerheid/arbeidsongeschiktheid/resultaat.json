@@ -1,0 +1,664 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "arbeidsongeschiktheid",
+  "iteraties": 1000,
+  "seed": 20261030,
+  "nu": 35.19553072625698,
+  "huidigBeleid": {
+    "p10": 39.98187024562292,
+    "p50": 43.17733883801412,
+    "p90": 46.7923013373113
+  },
+  "aiVoorstel": {
+    "p10": 45.30245697024635,
+    "p50": 50.38330419654055,
+    "p90": 56.56943840757856
+  },
+  "verschil": {
+    "p10": 3.2673722413938964,
+    "p50": 6.804863025571109,
+    "p90": 12.246144942766989
+  },
+  "verschilAantoonbaar": true,
+  "beleidsscore": {
+    "p10": 48.59448177434917,
+    "p50": 58.32930791000473,
+    "p90": 65.9238131789652
+  },
+  "achterstand": {
+    "p10": 34.076186821034796,
+    "p50": 41.67069208999527,
+    "p90": 51.40551822565083
+  },
+  "maat": "som",
+  "onderdelen": 3,
+  "duiding": "duidelijk",
+  "voorstel": {
+    "maatregelIds": [
+      "m-arbeidsinspectie-preventie",
+      "m-crtv-lao",
+      "m-iva-afschaffen-nieuw",
+      "m-loondoorbetaling-104",
+      "m-taakherschikking",
+      "m-terugvaloptie",
+      "m-wajong",
+      "m-wao",
+      "m-wia-iva",
+      "m-wia-wga",
+      "m-ao-einduitkering",
+      "m-fleksjob"
+    ],
+    "toegevoegd": [
+      "m-ao-einduitkering",
+      "m-fleksjob"
+    ],
+    "geschrapt": [
+      "m-baz",
+      "m-herbeoordeling-voorwaarden",
+      "m-reintegratie-korting",
+      "m-tegemoetkoming-ao"
+    ],
+    "afgebouwd": []
+  },
+  "kostenPerHuishouden": {
+    "p10": -340.666746548752,
+    "p50": -337.02742977114053,
+    "p90": -332.0708821033728
+  },
+  "breedte": {
+    "positief": 0.0303353857509627,
+    "negatief": 0.08216692855528994,
+    "neutraal": 0.8874976856937473,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": 0
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": -2
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": 0
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": 0
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": 1
+      },
+      {
+        "groep": "pensioen",
+        "netto": 0
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": 0
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": 0
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "armoede-arbeidsongeschikten",
+      "nu": 66.66666666666667,
+      "huidigBeleid": {
+        "p10": 72.71630741788994,
+        "p50": 78.73590702325126,
+        "p90": 86.1247561904936
+      },
+      "aiVoorstel": {
+        "p10": 71.21219494847122,
+        "p50": 78.89387799948862,
+        "p90": 87.61173939463217
+      }
+    },
+    {
+      "id": "participatie-wga-gedeeltelijk",
+      "nu": 3.7243947858472994,
+      "huidigBeleid": {
+        "p10": 5.628618202952709,
+        "p50": 7.250788465293296,
+        "p90": 9.667895426390603
+      },
+      "aiVoorstel": {
+        "p10": 13.572203233333921,
+        "p50": 20.948045037312085,
+        "p90": 32.33291970372282
+      }
+    }
+  ],
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-wga",
+        "m-reintegratie-wia-plus",
+        "m-wia-drempel-15",
+        "m-uwv-capaciteit"
+      ],
+      "overlap": 0.5,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel armoede-arbeidsongeschikten",
+      "voorstel": [
+        "m-wia-drempel-15",
+        "m-wajong-hoger",
+        "m-terugvaloptie",
+        "m-ao-einduitkering",
+        "m-voorschot-geen-terugvordering",
+        "m-crtv-lao",
+        "m-arbeidsinspectie-preventie"
+      ],
+      "overlap": 0.3125,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel participatie-wga-gedeeltelijk",
+      "voorstel": [
+        "m-arbeidsinspectie-preventie",
+        "m-baz",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-reintegratie-korting",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering"
+      ],
+      "overlap": 0.42857142857142855,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 36.2646345112408,
+    "verwacht": 41.316049853717445
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "aantalPakkettenBekeken": 164,
+  "kandidaten": [
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-wia-drempel-15"
+      ],
+      "voorzichtig": 36.177036743496856,
+      "verwacht": 41.83185807608137
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-wia-drempel-15"
+      ],
+      "voorzichtig": 36.15187593645856,
+      "verwacht": 41.799642129103034
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-uwv-capaciteit"
+      ],
+      "voorzichtig": 36.02768337166439,
+      "verwacht": 41.789322182192535
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-uwv-capaciteit"
+      ],
+      "voorzichtig": 36.003774079639435,
+      "verwacht": 41.76935421025128
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-reintegratie-wia-plus"
+      ],
+      "voorzichtig": 36.34002679203927,
+      "verwacht": 41.73510449187263
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-reintegratie-wia-plus"
+      ],
+      "voorzichtig": 36.323998736766285,
+      "verwacht": 41.71161264553059
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob"
+      ],
+      "voorzichtig": 36.68911594258198,
+      "verwacht": 41.67069208999527
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob"
+      ],
+      "voorzichtig": 36.663186795610656,
+      "verwacht": 41.646600003259394
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-octas-max-maatman"
+      ],
+      "voorzichtig": 36.590186814022175,
+      "verwacht": 41.62723328673691
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-octas-max-maatman"
+      ],
+      "voorzichtig": 36.56872099670984,
+      "verwacht": 41.61023678336642
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob"
+      ],
+      "voorzichtig": 36.4615215805614,
+      "verwacht": 41.41784589093612
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob"
+      ],
+      "voorzichtig": 36.42770618199106,
+      "verwacht": 41.40319021370436
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-maxdagloon-min75"
+      ],
+      "voorzichtig": 36.12043498335051,
+      "verwacht": 41.39137052182582
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-voorschot-geen-terugvordering"
+      ],
+      "voorzichtig": 36.46253027754584,
+      "verwacht": 41.37694370672631
+    },
+    {
+      "maatregelIds": [
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-iva-afschaffen-nieuw",
+        "m-loondoorbetaling-104",
+        "m-taakherschikking",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga",
+        "m-ao-einduitkering",
+        "m-fleksjob",
+        "m-maxdagloon-min75"
+      ],
+      "voorzichtig": 36.101355107402924,
+      "verwacht": 41.37407663475814
+    }
+  ],
+  "uitgesloten": [
+    {
+      "maatregelIds": [
+        "m-taakherschikking",
+        "m-herbeoordeling-voorwaarden",
+        "m-uwv-capaciteit",
+        "m-terugvaloptie",
+        "m-arbeidsinspectie-preventie"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-wia-drempel-25",
+        "m-tegemoetkoming-terug",
+        "m-reintegratie-wia-plus",
+        "m-aov-zzp-100wml"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-functiebestand-deeltijd",
+        "m-loondoorbetaling-1jaar-klein",
+        "m-ao-korting-ja21",
+        "m-fvd-geen-verplichte-aov"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-reintegratie-eerst",
+        "m-ao-einduitkering",
+        "m-fleksjob"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-acc-nofault",
+        "m-voorschot-geen-terugvordering"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-wia-een-regime",
+        "m-wia-drempel-25",
+        "m-octas-max-maatman",
+        "m-octas-aov-zzp-min"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-reintegratie-eerst",
+        "m-ao-einduitkering"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-basisverzekering-werkenden"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-taakherschikking",
+        "m-herbeoordeling-voorwaarden",
+        "m-iva-afschaffen-nieuw"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-functiebestand-deeltijd",
+        "m-loondoorbetaling-1jaar-klein",
+        "m-ao-korting-ja21",
+        "m-fvd-geen-verplichte-aov",
+        "m-arbeidsinspectie-preventie",
+        "m-crtv-lao",
+        "m-herbeoordeling-voorwaarden",
+        "m-iva-afschaffen-nieuw",
+        "m-reintegratie-korting",
+        "m-taakherschikking",
+        "m-tegemoetkoming-ao",
+        "m-terugvaloptie",
+        "m-wajong",
+        "m-wao",
+        "m-wia-iva",
+        "m-wia-wga"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    }
+  ],
+  "buitenBeoordeling": [],
+  "waarschuwingen": [],
+  "uitsplitsing": {
+    "totaal": 41.67069208999527,
+    "meetcijfers": 13.725728769961293,
+    "kosten": 33.5792734170075,
+    "bijeffecten": -5.634310096973522
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 34.076186821034796,
+        "p50": 41.67069208999527,
+        "p90": 51.40551822565083
+      },
+      "voorzichtig": 36.68911594258198,
+      "duiding": "duidelijk"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 40.11532303149621,
+        "p50": 47.30500218696879,
+        "p90": 58.24587665615132
+      }
+    }
+  },
+  "marges": [
+    {
+      "id": "m-ao-einduitkering",
+      "wijziging": "toegevoegd",
+      "marge": 33.83085804996594,
+      "randje": false
+    },
+    {
+      "id": "m-fleksjob",
+      "wijziging": "toegevoegd",
+      "marge": null,
+      "randje": false,
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "id": "m-baz",
+      "wijziging": "geschrapt",
+      "marge": 2.070216295871006,
+      "randje": false
+    },
+    {
+      "id": "m-herbeoordeling-voorwaarden",
+      "wijziging": "geschrapt",
+      "marge": 1.3229781721506555,
+      "randje": true
+    },
+    {
+      "id": "m-reintegratie-korting",
+      "wijziging": "geschrapt",
+      "marge": 1.3782016759359124,
+      "randje": true
+    },
+    {
+      "id": "m-tegemoetkoming-ao",
+      "wijziging": "geschrapt",
+      "marge": 0.02592914697132187,
+      "randje": true
+    }
+  ],
+  "berekend": "2026-11-27T00:37:02.011Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "dossierMethodiek": "1.17",
+  "mengvorm": false,
+  "concept": true
+}

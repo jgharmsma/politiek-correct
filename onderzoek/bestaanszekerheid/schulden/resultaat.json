@@ -1,0 +1,655 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "schulden",
+  "iteraties": 1000,
+  "seed": 20261030,
+  "nu": 48.687910028116214,
+  "huidigBeleid": {
+    "p10": 49.92140632097203,
+    "p50": 50,
+    "p90": 50
+  },
+  "aiVoorstel": {
+    "p10": 50,
+    "p50": 50.12630921111514,
+    "p90": 50.86169828378129
+  },
+  "verschil": {
+    "p10": 7.105427357601002e-15,
+    "p50": 0.6328896843508574,
+    "p90": 1.468056413714099
+  },
+  "verschilAantoonbaar": true,
+  "beleidsscore": {
+    "p10": 95.29218630569294,
+    "p50": 97.28550158543395,
+    "p90": 98.77281562135201
+  },
+  "achterstand": {
+    "p10": 1.2271843786479877,
+    "p50": 2.7144984145660516,
+    "p90": 4.7078136943070605
+  },
+  "maat": "som",
+  "onderdelen": 3,
+  "duiding": "klein",
+  "voorstel": {
+    "maatregelIds": [
+      "m-basisdienstverlening",
+      "m-beslagvrije-voet",
+      "m-betaalmomenten",
+      "m-clustering-rijksincasso",
+      "m-financiele-educatie",
+      "m-pauzeknop-landelijk",
+      "m-vroegsignalering",
+      "m-wet-schuldregelen",
+      "m-wgs-schuldhulp",
+      "m-verjaring-beperken",
+      "m-preferentie-afschaffen"
+    ],
+    "toegevoegd": [
+      "m-verjaring-beperken",
+      "m-preferentie-afschaffen"
+    ],
+    "geschrapt": [
+      "m-integraal-schuldenoverzicht",
+      "m-preferentie-publiek",
+      "m-wki",
+      "m-wsnp"
+    ],
+    "afgebouwd": [
+      {
+        "id": "m-wsnp",
+        "jaren": 10
+      }
+    ]
+  },
+  "kostenPerHuishouden": {
+    "p10": -12.481045851308211,
+    "p50": -8.940337419268918,
+    "p90": -6.531857599411078
+  },
+  "breedte": {
+    "positief": 0,
+    "negatief": 0.08901092151913013,
+    "neutraal": 0.9109890784808699,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": 0
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": 0
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": -1
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": -1
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": -1
+      },
+      {
+        "groep": "pensioen",
+        "netto": 0
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": 0
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": -1
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "betalingsachterstand-lage-inkomens",
+      "nu": 97.37582005623243,
+      "huidigBeleid": {
+        "p10": 99.84281264194406,
+        "p50": 100,
+        "p90": 100
+      },
+      "aiVoorstel": {
+        "p10": 99.81043966140577,
+        "p50": 100,
+        "p90": 100
+      }
+    },
+    {
+      "id": "problematische-schulden-register",
+      "nu": 0,
+      "huidigBeleid": {
+        "p10": 0,
+        "p50": 0,
+        "p90": 0
+      },
+      "aiVoorstel": {
+        "p10": 0,
+        "p50": 0.2996075047912452,
+        "p90": 1.7368942679952526
+      }
+    }
+  ],
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-een-overheidsincasso",
+        "m-een-schuldentraject",
+        "m-bnpl-leeftijd",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-financiele-educatie",
+        "m-vroegsignalering",
+        "m-wgs-schuldhulp",
+        "m-verjaring-beperken",
+        "m-schuldenpardon",
+        "m-preferentie-afschaffen"
+      ],
+      "overlap": 0.42857142857142855,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel betalingsachterstand-lage-inkomens",
+      "voorstel": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-pauzeknop-landelijk",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-verjaring-beperken",
+        "m-preferentie-afschaffen"
+      ],
+      "overlap": 0.8571428571428571,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel problematische-schulden-register",
+      "voorstel": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-pauzeknop-landelijk",
+        "m-vroegsignalering",
+        "m-verjaring-beperken",
+        "m-skuldsanering-besluit"
+      ],
+      "overlap": 0.5555555555555556,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 1.636683556986219,
+    "verwacht": 2.618749359513231
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0,
+    "label": "zwak"
+  },
+  "aantalPakkettenBekeken": 239,
+  "kandidaten": [
+    {
+      "maatregelIds": [
+        "m-een-overheidsincasso",
+        "m-een-schuldentraject",
+        "m-integraal-schuldenoverzicht",
+        "m-bnpl-leeftijd",
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-financiele-educatie",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki"
+      ],
+      "voorzichtig": -0.58932015572762,
+      "verwacht": 1.2725151167725528
+    },
+    {
+      "maatregelIds": [
+        "m-wgs-schuldhulp",
+        "m-wsnp",
+        "m-vroegsignalering",
+        "m-clustering-rijksincasso",
+        "m-basisdienstverlening",
+        "m-pauzeknop-landelijk",
+        "m-betaalmomenten",
+        "m-financiele-educatie",
+        "m-beslagvrije-voet",
+        "m-wet-schuldregelen",
+        "m-integraal-schuldenoverzicht",
+        "m-preferentie-publiek",
+        "m-wki"
+      ],
+      "voorzichtig": 0,
+      "verwacht": 0
+    },
+    {
+      "maatregelIds": [
+        "m-integraal-schuldenoverzicht",
+        "m-een-overheidsincasso",
+        "m-zorgplicht-deurwaarders",
+        "m-collectief-afbetalingsplan",
+        "m-kwaliteitskader-wettelijk",
+        "m-een-schuldentraject"
+      ],
+      "voorzichtig": -5.03294951145183,
+      "verwacht": -0.632374272228347
+    },
+    {
+      "maatregelIds": [
+        "m-integraal-schuldenoverzicht",
+        "m-een-overheidsincasso",
+        "m-zorgplicht-deurwaarders",
+        "m-collectief-afbetalingsplan",
+        "m-kwaliteitskader-wettelijk",
+        "m-een-schuldentraject",
+        "m-betaalmomenten",
+        "m-bkr-ondergrens-50",
+        "m-verificatiegrens-krediet",
+        "m-bnpl-leeftijd",
+        "m-ibo-educatie-23",
+        "m-wsnp-begeleiding",
+        "m-aanmaning-verkeer",
+        "m-kosteloze-herinnering",
+        "m-verbod-verdienen-doorverkoop",
+        "m-herijking-invorderingskosten",
+        "m-pauzeknop-landelijk",
+        "m-verjaring-beperken",
+        "m-preferentie-variant2",
+        "m-ibo-vroegsignalering-25"
+      ],
+      "voorzichtig": null,
+      "verwacht": null
+    },
+    {
+      "maatregelIds": [
+        "m-integraal-schuldenoverzicht",
+        "m-een-overheidsincasso",
+        "m-zorgplicht-deurwaarders",
+        "m-collectief-afbetalingsplan",
+        "m-kwaliteitskader-wettelijk",
+        "m-een-schuldentraject",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-financiele-educatie",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki"
+      ],
+      "voorzichtig": -0.8476489695818542,
+      "verwacht": 0.6567616424017757
+    },
+    {
+      "maatregelIds": [
+        "m-integraal-schuldenoverzicht",
+        "m-een-overheidsincasso",
+        "m-zorgplicht-deurwaarders",
+        "m-collectief-afbetalingsplan",
+        "m-kwaliteitskader-wettelijk",
+        "m-een-schuldentraject",
+        "m-betaalmomenten",
+        "m-bkr-ondergrens-50",
+        "m-verificatiegrens-krediet",
+        "m-bnpl-leeftijd",
+        "m-ibo-educatie-23",
+        "m-wsnp-begeleiding",
+        "m-aanmaning-verkeer",
+        "m-kosteloze-herinnering",
+        "m-verbod-verdienen-doorverkoop",
+        "m-herijking-invorderingskosten",
+        "m-pauzeknop-landelijk",
+        "m-verjaring-beperken",
+        "m-preferentie-variant2",
+        "m-ibo-vroegsignalering-25",
+        "m-beslagvrije-voet",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki"
+      ],
+      "voorzichtig": null,
+      "verwacht": null
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-een-schuldentraject"
+      ],
+      "voorzichtig": -0.25928693035785955,
+      "verwacht": 1.3372197590212807
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki"
+      ],
+      "voorzichtig": 0.39862852434886237,
+      "verwacht": 0.5949086736206652
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-bkr-failliet-ondernemer"
+      ],
+      "voorzichtig": 0.3663625559906848,
+      "verwacht": 0.5611625768214452
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki"
+      ],
+      "voorzichtig": -0.048667378289275046,
+      "verwacht": 0.554538118318959
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-wsnp",
+        "m-verjaring-beperken"
+      ],
+      "voorzichtig": 0.18899687239028254,
+      "verwacht": 0.5432600089213793
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-bkr-ondergrens-50"
+      ],
+      "voorzichtig": 0.16402483483721544,
+      "verwacht": 0.4542923006634396
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-collectief-afbetalingsplan"
+      ],
+      "voorzichtig": 0.13911015100277382,
+      "verwacht": 0.4111212649566056
+    },
+    {
+      "maatregelIds": [
+        "m-bnpl-winkels-21",
+        "m-deurwaarders-overheid",
+        "m-beslagvrije-voet-omhoog",
+        "m-incassokosten-plafond",
+        "m-schuldenpardon",
+        "m-basisdienstverlening",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-wsnp"
+      ],
+      "voorzichtig": -2.031420999562812,
+      "verwacht": 0.37576800216479
+    },
+    {
+      "maatregelIds": [
+        "m-basisdienstverlening",
+        "m-beslagvrije-voet",
+        "m-betaalmomenten",
+        "m-clustering-rijksincasso",
+        "m-financiele-educatie",
+        "m-integraal-schuldenoverzicht",
+        "m-pauzeknop-landelijk",
+        "m-preferentie-publiek",
+        "m-vroegsignalering",
+        "m-wet-schuldregelen",
+        "m-wgs-schuldhulp",
+        "m-wki",
+        "m-aanmaning-verkeer"
+      ],
+      "voorzichtig": -0.006080983483656155,
+      "verwacht": 0.37190491542335735
+    }
+  ],
+  "uitgesloten": [
+    {
+      "maatregelIds": [
+        "m-bnpl-winkels-21",
+        "m-deurwaarders-overheid",
+        "m-beslagvrije-voet-omhoog",
+        "m-incassokosten-plafond",
+        "m-schuldenpardon"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-een-overheidsincasso",
+        "m-een-schuldentraject",
+        "m-integraal-schuldenoverzicht",
+        "m-bnpl-leeftijd"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-bnpl-verbod",
+        "m-preferentie-afschaffen",
+        "m-kwaliteitskader-wettelijk",
+        "m-kredietrente-plafond",
+        "m-informele-schuldhulp-20pct",
+        "m-zorgplicht-deurwaarders"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-schuldenpardon",
+        "m-afschrijfdag-salaris",
+        "m-boetes-draagkracht",
+        "m-bnpl-verbod"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-skuldsanering-besluit",
+        "m-hypotheek-ltv110",
+        "m-breathing-space",
+        "m-invorderingsregisters"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-rijksuitvoerder",
+        "m-inkomensbodem-schone-lei",
+        "m-breathing-space"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-bkr-ondergrens-50",
+        "m-verificatiegrens-krediet",
+        "m-bnpl-leeftijd",
+        "m-bkr-failliet-ondernemer",
+        "m-verjaring-beperken"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    }
+  ],
+  "buitenBeoordeling": [],
+  "waarschuwingen": [],
+  "uitsplitsing": {
+    "totaal": 2.7144984145660516,
+    "meetcijfers": 1.313026151145806,
+    "kosten": 0.8861617336526706,
+    "bijeffecten": 0.5153105297675751
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 0.9931802954401376,
+        "p50": 1.86447397120277,
+        "p90": 3.4463964788874195
+      },
+      "voorzichtig": 1.250033037543585,
+      "duiding": "klein"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 0.8690824764353096,
+        "p50": 2.1991878847984765,
+        "p90": 3.8428509460187996
+      }
+    }
+  },
+  "marges": [
+    {
+      "id": "m-verjaring-beperken",
+      "wijziging": "toegevoegd",
+      "marge": null,
+      "randje": false,
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "id": "m-preferentie-afschaffen",
+      "wijziging": "toegevoegd",
+      "marge": 0.11412484038061166,
+      "randje": true
+    },
+    {
+      "id": "m-integraal-schuldenoverzicht",
+      "wijziging": "geschrapt",
+      "marge": 0.4150765298475221,
+      "randje": true
+    },
+    {
+      "id": "m-preferentie-publiek",
+      "wijziging": "geschrapt",
+      "marge": null,
+      "randje": false,
+      "reden": "vervangen door variant m-preferentie-afschaffen"
+    },
+    {
+      "id": "m-wki",
+      "wijziging": "geschrapt",
+      "marge": 0.4085937836382185,
+      "randje": true
+    },
+    {
+      "id": "m-wsnp",
+      "wijziging": "geschrapt",
+      "marge": 0.5292518241168296,
+      "randje": true
+    }
+  ],
+  "berekend": "2026-11-27T00:39:48.243Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "dossierMethodiek": "1.17",
+  "mengvorm": false,
+  "concept": true
+}

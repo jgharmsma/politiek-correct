@@ -1,0 +1,556 @@
+{
+  "thema": "bestaanszekerheid",
+  "subthema": "aow-ouderen",
+  "iteraties": 1000,
+  "seed": 20261030,
+  "nu": 61.78306485799067,
+  "huidigBeleid": {
+    "p10": 42.93064016218816,
+    "p50": 48.52230094193766,
+    "p90": 54.23403216781686
+  },
+  "aiVoorstel": {
+    "p10": 52.9365400362759,
+    "p50": 67.18065300851109,
+    "p90": 76.54544764195663
+  },
+  "verschil": {
+    "p10": 4.861655144108227,
+    "p50": 19.5228697151224,
+    "p90": 26.079722418561573
+  },
+  "verschilAantoonbaar": true,
+  "beleidsscore": {
+    "p10": 28.149282379494114,
+    "p50": 45.486144343561435,
+    "p90": 73.85594319009249
+  },
+  "achterstand": {
+    "p10": 26.144056809907514,
+    "p50": 54.513855656438565,
+    "p90": 71.85071762050589
+  },
+  "maat": "som",
+  "onderdelen": 3,
+  "duiding": "duidelijk",
+  "voorstel": {
+    "maatregelIds": [
+      "m-aio-ambtshalve",
+      "m-aio-armoedegrens",
+      "m-aow-uitkering",
+      "m-ahk-aow-afschaffen",
+      "m-aow-flex-later-5j",
+      "m-aow-leefvormen",
+      "m-overlijdensuitkering-aow-afschaffen",
+      "m-ouderenkortring"
+    ],
+    "toegevoegd": [
+      "m-aio-ambtshalve",
+      "m-aio-armoedegrens",
+      "m-ahk-aow-afschaffen",
+      "m-aow-flex-later-5j",
+      "m-aow-leefvormen",
+      "m-overlijdensuitkering-aow-afschaffen"
+    ],
+    "geschrapt": [
+      "m-aio",
+      "m-aow-leeftijd-23",
+      "m-aow-partnertoeslag",
+      "m-rvu-drempel"
+    ],
+    "afgebouwd": [
+      {
+        "id": "m-aow-partnertoeslag",
+        "jaren": 10
+      }
+    ]
+  },
+  "kostenPerHuishouden": {
+    "p10": 8.774715754642619,
+    "p50": 14.09095302534821,
+    "p90": 22.290142961997482
+  },
+  "breedte": {
+    "positief": 0.03190705188761004,
+    "negatief": 0.5822298509335976,
+    "neutraal": 0.3858630971787924,
+    "perGroep": [
+      {
+        "groep": "werknemer",
+        "netto": -1
+      },
+      {
+        "groep": "zelfstandige",
+        "netto": 0
+      },
+      {
+        "groep": "werkloosheidsuitkering",
+        "netto": 0
+      },
+      {
+        "groep": "sociale-voorziening",
+        "netto": 2
+      },
+      {
+        "groep": "arbeidsongeschikt",
+        "netto": 0
+      },
+      {
+        "groep": "pensioen",
+        "netto": -1
+      },
+      {
+        "groep": "schoolkind-student",
+        "netto": 0
+      },
+      {
+        "groep": "overig-zonder-inkomen",
+        "netto": 0
+      },
+      {
+        "groep": "institutioneel",
+        "netto": 0
+      },
+      {
+        "groep": "overig-buiten-statistiek",
+        "netto": 0
+      }
+    ]
+  },
+  "subdoelen": [
+    {
+      "id": "armoederisico-65plus",
+      "nu": 76.78041543026706,
+      "huidigBeleid": {
+        "p10": 59.832938637453275,
+        "p50": 66.14827037966491,
+        "p90": 70.83161798869848
+      },
+      "aiVoorstel": {
+        "p10": 59.745674098601405,
+        "p50": 66.0663732978203,
+        "p90": 71.00378380490443
+      }
+    },
+    {
+      "id": "niet-gebruik-aio",
+      "nu": 46.785714285714285,
+      "huidigBeleid": {
+        "p10": 21.300383178374705,
+        "p50": 31.690904476830575,
+        "p90": 41.041067235031306
+      },
+      "aiVoorstel": {
+        "p10": 40.46713543006193,
+        "p50": 69.19464266190795,
+        "p90": 86.79549614426226
+      }
+    }
+  ],
+  "robuust": false,
+  "gevoeligheid": [
+    {
+      "variant": "schaal P25-P75",
+      "voorstel": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-leefvormen",
+        "m-aow-flex-later-3j",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-ouderenkortring"
+      ],
+      "overlap": 0.8181818181818182,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel armoederisico-65plus",
+      "voorstel": [
+        "m-aio-ambtshalve",
+        "m-zorgtoeslag-ouderen",
+        "m-aftrek-zorgkosten-ouderen",
+        "m-aio-armoedegrens",
+        "m-ahk-aow-afschaffen",
+        "m-aow-leefvormen",
+        "m-aow-flex-later-3j",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "overlap": 0.6,
+      "beter": true
+    },
+    {
+      "variant": "zonder subdoel niet-gebruik-aio",
+      "voorstel": [
+        "m-ahk-aow-afschaffen",
+        "m-aio",
+        "m-aow-uitkering",
+        "m-rvu-drempel",
+        "m-aow-leefvormen",
+        "m-aow-flex-later-5j"
+      ],
+      "overlap": 0.45454545454545453,
+      "beter": true
+    }
+  ],
+  "controle": {
+    "voorzichtig": 36.931037529005906,
+    "verwacht": 55.34725348999466
+  },
+  "bewijs": {
+    "aandeelGekwantificeerd": 0.016666666666666666,
+    "label": "zwak"
+  },
+  "aantalPakkettenBekeken": 253,
+  "kandidaten": [
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "voorzichtig": 37.61115096180131,
+      "verwacht": 54.75685506088159
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "voorzichtig": 37.59725038863519,
+      "verwacht": 54.73805602786628
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-leeftijd-23",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "voorzichtig": 37.50700544471163,
+      "verwacht": 54.70309961522152
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-leeftijd-23",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "voorzichtig": 37.49310487154553,
+      "verwacht": 54.68193859875379
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-aow-leeftijd-bevriezen"
+      ],
+      "voorzichtig": 37.53740494202429,
+      "verwacht": 54.66400141110573
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-aow-leeftijd-1op1"
+      ],
+      "voorzichtig": 37.37690639985339,
+      "verwacht": 54.5914779280302
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-aow-leeftijd-8op10"
+      ],
+      "voorzichtig": 37.393850841039104,
+      "verwacht": 54.58269656256945
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-aow-leeftijd-plus1"
+      ],
+      "voorzichtig": 37.34969545026117,
+      "verwacht": 54.556892902953905
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-zorgtoeslag-ouderen"
+      ],
+      "voorzichtig": 37.26787530401679,
+      "verwacht": 54.536350206541144
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-ouderenkortring"
+      ],
+      "voorzichtig": 37.63294318231308,
+      "verwacht": 54.513855656438565
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aftrek-zorgkosten-ouderen",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "voorzichtig": 37.2853879816679,
+      "verwacht": 54.50738085722554
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-ouderenkortring"
+      ],
+      "voorzichtig": 37.622119789515246,
+      "verwacht": 54.500809166166206
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-aow-gat-suriname"
+      ],
+      "voorzichtig": 37.18730705035123,
+      "verwacht": 54.48855507803776
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-aio-armoedegrens",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-ao-korting-plus"
+      ],
+      "voorzichtig": 37.31343131761953,
+      "verwacht": 54.47050529040888
+    },
+    {
+      "maatregelIds": [
+        "m-aio-ambtshalve",
+        "m-zorgtoeslag-ouderen",
+        "m-aio-armoedegrens",
+        "m-aow-leeftijd-23",
+        "m-aow-partnertoeslag",
+        "m-aow-uitkering",
+        "m-ahk-aow-afschaffen",
+        "m-aow-flex-later-5j",
+        "m-aow-leefvormen",
+        "m-overlijdensuitkering-aow-afschaffen"
+      ],
+      "voorzichtig": 37.19371528596521,
+      "verwacht": 54.46860487070204
+    }
+  ],
+  "uitgesloten": [
+    {
+      "maatregelIds": [
+        "m-aow-leeftijd-1op1",
+        "m-aow-flex-later-5j",
+        "m-compensatie-zwaar"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-ouderenvoordeel",
+        "m-ahk-aow-afschaffen"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-aow-arbeidsjaren"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "maatregelIds": [
+        "m-aow-leeftijd-1op1",
+        "m-overlijdensuitkering-aow-afschaffen",
+        "m-aow-fiscaliseren"
+      ],
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    }
+  ],
+  "buitenBeoordeling": [],
+  "waarschuwingen": [],
+  "uitsplitsing": {
+    "totaal": 54.513855656438565,
+    "meetcijfers": 38.62063952038362,
+    "kosten": -0.9312717986854722,
+    "bijeffecten": 16.824487934740418
+  },
+  "varianten": {
+    "begrensd": {
+      "achterstand": {
+        "p10": 26.144056809907514,
+        "p50": 54.513855656438565,
+        "p90": 71.85071762050589
+      },
+      "voorzichtig": 37.63294318231308,
+      "duiding": "duidelijk"
+    },
+    "zonderBijeffecten": {
+      "achterstand": {
+        "p10": 7.966130198499951,
+        "p50": 37.68936772169815,
+        "p90": 50.779237775813264
+      }
+    }
+  },
+  "marges": [
+    {
+      "id": "m-aio-ambtshalve",
+      "wijziging": "toegevoegd",
+      "marge": null,
+      "randje": false,
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "id": "m-aio-armoedegrens",
+      "wijziging": "toegevoegd",
+      "marge": null,
+      "randje": false,
+      "reden": "laagste inkomensgroep gaat er sterk op achteruit"
+    },
+    {
+      "id": "m-ahk-aow-afschaffen",
+      "wijziging": "toegevoegd",
+      "marge": 11.440968945048493,
+      "randje": false
+    },
+    {
+      "id": "m-aow-flex-later-5j",
+      "wijziging": "toegevoegd",
+      "marge": 2.0320553183381875,
+      "randje": false
+    },
+    {
+      "id": "m-aow-leefvormen",
+      "wijziging": "toegevoegd",
+      "marge": 1.8075703250715804,
+      "randje": true
+    },
+    {
+      "id": "m-overlijdensuitkering-aow-afschaffen",
+      "wijziging": "toegevoegd",
+      "marge": 1.4296941225332205,
+      "randje": true
+    },
+    {
+      "id": "m-aio",
+      "wijziging": "geschrapt",
+      "marge": null,
+      "randje": false,
+      "reden": "vervangen door variant m-aio-armoedegrens"
+    },
+    {
+      "id": "m-aow-leeftijd-23",
+      "wijziging": "geschrapt",
+      "marge": 0.05475427964006485,
+      "randje": true
+    },
+    {
+      "id": "m-aow-partnertoeslag",
+      "wijziging": "geschrapt",
+      "marge": 0.010823392797831843,
+      "randje": true
+    },
+    {
+      "id": "m-rvu-drempel",
+      "wijziging": "geschrapt",
+      "marge": 2.8467462208050165,
+      "randje": false
+    }
+  ],
+  "berekend": "2026-11-27T00:36:30.189Z",
+  "kaderVersie": 3,
+  "methodiek": "1.14",
+  "dossierMethodiek": "1.17",
+  "mengvorm": false,
+  "concept": true
+}

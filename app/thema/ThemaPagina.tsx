@@ -45,7 +45,7 @@ export function ThemaPagina({
       </nav>
 
       <header className="grid gap-8 md:grid-cols-3 md:items-start">
-        <div className="space-y-4 md:col-span-2">
+        <div className="min-w-0 space-y-4 md:col-span-2">
           <p className="text-sm font-semibold" style={{ color: "var(--subtle)" }}>
             Thema
           </p>
@@ -57,8 +57,8 @@ export function ThemaPagina({
           </p>
           <Tekst>{intro}</Tekst>
         </div>
-        <Kaart className="space-y-3">
-          <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>
+        <Kaart className="min-w-0 space-y-3 overflow-hidden">
+          <p className="text-sm font-semibold leading-snug" style={{ color: "var(--muted)" }}>
             Hoeveel beter kan het, per onderdeel
             <RuimteUitleg />
           </p>

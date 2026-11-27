@@ -212,14 +212,17 @@ const VOLGORDE: Duiding[] = ["veel", "duidelijk", "beperkt", "klein", "geen"];
 export function LabelVerdeling({ voorzichtig }: { voorzichtig: (number | null | undefined)[] }) {
   const tel = VOLGORDE.map((d) => [d, voorzichtig.filter((v) => duidingLabel(v).duiding === d).length] as const).filter(([, n]) => n);
   return (
-    <ul className="space-y-1.5">
+    <ul className="min-w-0 space-y-2">
       {tel.map(([d, n]) => (
-        <li key={d} className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 whitespace-nowrap text-sm" style={{ color: "var(--foreground)" }}>
-            <VerbeterMeter duiding={d} grootte="klein" metTekst={false} />
+        <li
+          key={d}
+          className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1"
+        >
+          <VerbeterMeter duiding={d} grootte="klein" metTekst={false} />
+          <span className="min-w-0 text-sm leading-snug" style={{ color: "var(--foreground)" }}>
             {DUIDING[d].replace(" gevonden", "")}
           </span>
-          <span className="shrink-0 text-sm tabular-nums" style={{ color: "var(--muted)" }}>
+          <span className="shrink-0 text-sm tabular-nums whitespace-nowrap" style={{ color: "var(--muted)" }}>
             {n} {n === 1 ? "onderdeel" : "onderdelen"}
           </span>
         </li>

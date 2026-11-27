@@ -77,14 +77,16 @@ function ThemaKaart({ thema, index, samen }: { thema: HomepageThema; index: numb
             <p className="self-end text-sm font-semibold" style={{ color: "var(--foreground)" }}>
               {samen.conclusie}
             </p>
-            <ul className="space-y-1 text-sm" aria-label="Hoeveel beter het kan, per onderdeel">
+            <ul className="min-w-0 space-y-1.5 text-sm" aria-label="Hoeveel beter het kan, per onderdeel">
               {samen.verdeling.map((v) => (
-                <li key={v.tekst} className="flex items-center justify-between gap-2" style={{ color: "var(--muted)" }}>
-                  <span className="flex items-center gap-2">
-                    <Stappen n={v.stap} />
-                    <span>{v.tekst.replace(" gevonden", "")}</span>
-                  </span>
-                  <span className="tabular-nums">{v.aantal}</span>
+                <li
+                  key={v.tekst}
+                  className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2"
+                  style={{ color: "var(--muted)" }}
+                >
+                  <Stappen n={v.stap} />
+                  <span className="min-w-0 leading-snug">{v.tekst.replace(" gevonden", "")}</span>
+                  <span className="shrink-0 tabular-nums">{v.aantal}</span>
                 </li>
               ))}
             </ul>

@@ -2,10 +2,10 @@
   "thema": "zorg",
   "subthema": "toegankelijkheid-wachttijden",
   "methodiekVersie": "1.17",
-  "status": "afgekeurd",
+  "status": "concept",
   "peildatum": "2026-11-27",
   "huidigBeleid": {
-    "omschrijving": "Op 27 november 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA), minister van VWS is Sophie Hermans. De Tweede Kamer telt 17 fracties, waaronder PRO (20) en Groep-Markuszower. Toegang tot Zvw-zorg loopt via de zorgplicht: bemiddeling is tot AZWA vooral op verzoek. Treeknormen zijn veldnormen (ggz 4 plus 10 weken); in 2024 stonden 62.598 ggz-wachtplekken buiten de norm. Het IZA (2022) regelde mentale gezondheidsnetwerken en transfertafels, met 2,8 mld transformatiemiddelen tot 2027 (daarna 0). Het AZWA (ondertekend 8 september 2025) voegt proactieve bemiddeling (C3), herijking van wachtnormen (C4) en SPUK-middelen toe. Vanaf 2026 is de verwijsdatum verplicht op de declaratie. Het coalitieakkoord bevat huisartsentekort en huisvesting. Kleinere post: 6,4 mln eerstelijnssubsidie plus 2 mln AZWA-monitoring in 2027.",
+    "omschrijving": "Op 27 november 2026 regeert het minderheidskabinet-Jetten (D66, VVD, CDA), minister van VWS is Sophie Hermans. De Tweede Kamer telt 17 fracties, waaronder PRO (20) en Groep-Markuszower. Toegang tot Zvw-zorg loopt via de zorgplicht: bemiddeling is tot AZWA vooral op verzoek. Treeknormen zijn veldnormen (ggz 4 plus 10 weken); in 2024 stonden 62.598 ggz-wachtplekken buiten de norm. Het IZA (2022) regelde mentale gezondheidsnetwerken en transfertafels, met 2,8 mld transformatiemiddelen tot 2027 (daarna 0). Het AZWA (ondertekend 8 september 2025) voegt proactieve bemiddeling (C3), herijking van wachtnormen (C4) en SPUK-middelen toe. Vanaf 2026 is de verwijsdatum verplicht op de declaratie. Het coalitieakkoord bevat huisartsentekort en huisvesting. Kleinere post: 6,4 mln eerstelijnssubsidie plus 2 mln AZWA-monitoring in 2027. Op 2 oktober 2026 kondigde het kabinet een samenhangende inzet voor mentale gezondheid en ggz aan: groeps- en hybride behandeling voorliggend, afschaffen vergoeding niet-gecontracteerde zorg, financiele prikkels voor ernstige problematiek, budgetbekostiging HIC/IHT, en praktijktoetsen acute ggz. De preventielijn (richtlijn, GEM, expertisecentrum) hoort bij ggz/preventie en is bevroren.",
     "maatregelIds": [
       "m-zorgplicht-bemiddeling",
       "m-treeknormen",
@@ -16,7 +16,13 @@
       "m-verwijsdatum",
       "m-huisarts-huisvesting",
       "m-eerstelijn-subsidie",
-      "m-spuk-azwa"
+      "m-spuk-azwa",
+      "m-ggz-groep-hybride",
+      "m-ggz-niet-gecontracteerd",
+      "m-ggz-prikkels-epa",
+      "m-ggz-hic-iht",
+      "m-ggz-praktijktoets-acuut",
+      "m-ggz-voorkomen-samenleving"
     ],
     "bronnen": [
       {
@@ -43,6 +49,16 @@
         "id": "ZRG-INV-TW-003",
         "citaat": "Aantal wachtplekken ggz buiten Treeknorm",
         "vindplaats": "Tabel 25"
+      },
+      {
+        "id": "ZRG-INV-TW-029",
+        "citaat": "Kabinet presenteert maatregelen voor mentale gezondheid en ggz",
+        "vindplaats": "titel nieuwsbericht"
+      },
+      {
+        "id": "ZRG-INV-TW-030",
+        "citaat": "Er ligt een breed pakket aan maatregelen, waarin alle partijen aan zet",
+        "vindplaats": "Stap naar voren in de ggz"
       }
     ]
   },
@@ -660,7 +676,7 @@
     {
       "id": "m-spuk-azwa",
       "naam": "SPUK AZWA voor samenwerking zorg en sociaal domein",
-      "omschrijving": "Specifieke uitkering AZWA: investeren in samenwerking medisch en sociaal domein en sociale basisinfrastructuur. Tabel: 443 mln, 547 mln en 532 mln (duizenden euro's in de begrotingstabel). Doel volgens de tabel: beweging naar de voorkant, gelijkwaardiger toegang, lager arbeidsmarkttekort. Deel dient wijken en welzijn (buiten het subthema); het toegangseffect is het deel dat hier meetelt. Geen doelBuitenSubthema: de bron noemt toegang tot zorg als doel, meer dan de helft van het geld is niet uitsluitend een ander thema.",
+      "omschrijving": "Specifieke uitkering AZWA vanaf 2027 voor D5/D6: samenwerking medisch en sociaal domein en versterking van de gezonde en sociale basisinfrastructuur, waaronder sport en bewegen in wijken. Tabel 114 (x 1000 euro): 443.000, 547.000 en 532.000 in de kolommen 2027-2029; de kolommen 2030 zijn leeg. Maatschappelijk effect volgens de tabel: beweging naar de voorkant, gelijkwaardiger toegang tot zorg, lager arbeidsmarkttekort. Van het middenjaar 547 mln is circa 200 mln geschat als inzet die toegang of substitutie in dit subthema raakt; de rest circa 347 mln is D5/D6 welzijn, lokale teams, valpreventie, sport en buurt (doelen van artikel 3 / sociale basis, buiten de Eurostat-wachtindicator). Geen doelBuitenSubthema: de bron noemt toegang tot zorg als effect en splitst het bedrag niet.",
       "herkomst": [
         {
           "soort": "kabinet",
@@ -687,29 +703,34 @@
         "behoudend-vernieuwend": "vernieuwend"
       },
       "kosten": {
-        "mlnPerJaar": 200,
-        "laag": 50,
-        "hoog": 800,
+        "mlnPerJaar": 0,
+        "laag": 0,
+        "hoog": 200,
         "kostenStatus": "geschat",
-        "toelichting": "Budgettair circa 547 mln in het middenjaar. Een deel is welzijn/sport/sociale basis (geen reele zorgproductie van dit subthema). Schatting 200 mln reele inzet die toegang of substitutie raakt. Band onbekende splitsing: kwart tot vier keer. Extra zorggebruik door betere toeleiding zit in deze 200, niet nog eens apart.",
+        "toelichting": "Horizon 2030/2035: tabel 114 laat na 2029 geen bedrag zien, dus de kas is 0 zonder nieuw besluit (zelfde logica als IZA-transformatiemiddelen). Hoog 200 is de geschatte toegangsschijf als de SPUK op het middenjaar 547 wordt voortgezet. De overige circa 347 mln van dat middenjaar hoort bij D5/D6 sociale basis, sport en lokale teams; dat is geen reele zorgproductie van dit subthema. Les 34: geen eigen-betalingsfiche. Band onbekende splitsing en onbekende doorloop.",
         "bronnen": [
           {
             "id": "ZRG-INV-TW-003",
             "citaat": "het gelijkwaardiger toegankelijk maken van de zorg",
-            "vindplaats": "SPUK AZWA"
+            "vindplaats": "SPUK AZWA, maatschappelijke effecten"
+          },
+          {
+            "id": "ZRG-INV-TW-003",
+            "citaat": "2027 zijn de middelen vanuit het AZWA beschikbaar voor gemeenten",
+            "vindplaats": "AZWA, SPUK AZWA"
           }
         ]
       },
       "budgettair": {
-        "mlnPerJaar": 547,
-        "laag": 274,
-        "hoog": 1094,
-        "toelichting": "Kolommen 443 / 547 / 532 (x 1.000 euro = mln). Midden 547 voor 2030/2035 bij ontbrekend 2035-kaspad. Band helft tot dubbel. Als de SPUK afloopt is 2035 lager; de bron noemt geen eindjaar na 532.",
+        "mlnPerJaar": 0,
+        "laag": 0,
+        "hoog": 547,
+        "toelichting": "Tabel 114: 443 / 547 / 532 (x 1.000 euro = mln) in 2027-2029; kolommen 2030 leeg. Zonder nieuw besluit is 2030/2035 0. Hoog 547 is voortzetting op het middenjaar. Van 547 mln in een lopend jaar blijft circa 347 mln buiten de kostenschatting van dit subthema (D5/D6 welzijn, sport, lokale teams); 200 mln is de toegangsschijf in kosten.hoog.",
         "bronnen": [
           {
             "id": "ZRG-INV-TW-003",
             "citaat": "Naam                  SPUK AZWA                                                             443.000   547.000   532.000",
-            "vindplaats": "tabel specifieke uitkeringen"
+            "vindplaats": "Tabel 114 Overzicht specifieke uitkeringen"
           }
         ]
       },
@@ -722,6 +743,388 @@
       "conflicteertMet": [],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-ggz-groep-hybride",
+      "naam": "Groeps- en hybride behandeling voorliggend in de ggz",
+      "omschrijving": "Kabinetsaankondiging 2 oktober 2026: groepsbehandeling en hybride behandeling krijgen de voorkeur waar dat kan; de Kamerbrief maakt hybride zorg en groepsbehandeling voorliggend, als aanvulling op de AZWA-afspraak. Instrument: normering van de behandelvorm zodat schaarse behandelminuten meer mensen bereiken. Werkt op wachttijd en onvervulde zorg.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Nieuwsbericht 2 oktober 2026",
+          "bron": {
+            "id": "ZRG-INV-TW-029",
+            "citaat": "Ook krijgen groepsbehandeling en hybride behandeling de voorkeur als dat kan",
+            "vindplaats": "Beschikbare zorg wanneer die nodig is"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Toekomstbrief mentale gezondheid en ggz",
+          "bron": {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "Het voorliggend maken van hybride zorg en groepsbehandeling",
+            "vindplaats": "AZWA-afspraken toegankelijkheid ggz"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "midden",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 40,
+        "laag": 10,
+        "hoog": 160,
+        "kostenStatus": "geschat",
+        "toelichting": "Geen euro in de brief. Uitvoering van richtlijnen, digitalisering en ombouw van agenda's. Groepscontacten verlagen de kostprijs per patient maar kunnen extra volume losmaken; saldo geschat 40 mln reele inzet op de horizon. Band onbekend volume. Les 34: geen splitsing eigen betaling/remgeld in de bron.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "door groeps- en hybride behandeling voorliggend te maken",
+            "vindplaats": "Prioriteren en sturen"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 0,
+        "laag": -80,
+        "hoog": 80,
+        "toelichting": "Substitutie binnen het Zvw-kader; geen aparte begrotingsregel. Band beide kanten.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "Het voorliggend maken van hybride zorg en groepsbehandeling",
+            "vindplaats": "AZWA-afspraken toegankelijkheid ggz"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Binnen bestaand Zvw-kader ggz.",
+        "eigen": true,
+        "vereist": []
+      }
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [
+        "m-wettelijke-wachtgarantie",
+        "m-bmh-concurrentie"
+      ],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-ggz-niet-gecontracteerd",
+      "naam": "Afschaffen vergoeding van niet-gecontracteerde ggz",
+      "omschrijving": "Kabinetsaankondiging 2 oktober 2026: de vergoeding van niet-gecontracteerde zorg wordt afgeschaft, met daartegenover een duidelijke zorgplicht. Doel in de brief: verzekeraars kunnen beter sturen in de contractering en zo een toegankelijkere ggz. Wettelijke wijziging, aangekondigd, nog niet in werking op de peildatum. Raakt toegang en matching; de patientenrichtlijn EU kan de ruimte begrenzen, dat is niet in deze run juridisch vastgesteld.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Nieuwsbericht 2 oktober 2026",
+          "bron": {
+            "id": "ZRG-INV-TW-029",
+            "citaat": "en wordt de vergoeding van niet-gecontracteerde zorg afgeschaft",
+            "vindplaats": "Beschikbare zorg wanneer die nodig is"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Toekomstbrief mentale gezondheid en ggz",
+          "bron": {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "Het afschaffen van de vergoeding voor niet-gecontracteerde zorg, zodat",
+            "vindplaats": "Wettelijk borgen van passende zorg"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 25,
+        "laag": 6,
+        "hoog": 100,
+        "kostenStatus": "geschat",
+        "toelichting": "Uitvoering wetswijziging, hercontractering en klachten. Geen euro in de brief. Verschuiving van ongecontracteerd naar gecontracteerd is vooral overdracht plus andere prijs; extra EPA-volume boeken we bij m-ggz-prikkels-epa, niet hier dubbel. Les 34: geen eigen-betalingsfiche.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "Het afschaffen van de vergoeding voor niet-gecontracteerde zorg, zodat",
+            "vindplaats": "Wettelijk borgen van passende zorg"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": -50,
+        "laag": -200,
+        "hoog": 50,
+        "toelichting": "Ongecontracteerde ggz is volgens de brief vaak duurder bij lichtere vragen. Schatting besparing 50 mln collectief, onzeker. Band kwart tot vier keer plus tekenwissel.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "Er zijn signalen dat ongecontracteerde",
+            "vindplaats": "Prioriteren en sturen"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Zvw; aangekondigde wetswijziging.",
+        "eigen": true,
+        "vereist": []
+      }
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-ggz-prikkels-epa",
+      "naam": "Financiele prikkels voor ernstige psychische problematiek",
+      "omschrijving": "Kabinetsaankondiging 2 oktober 2026: financiele prikkels zodat aanbieders en verzekeraars mensen met ernstige psychische problemen helpen. In de brief: tijdelijke verruiming van de hogekostencompensatie vanaf 2027 van 0,5% naar 1,5% hoogste ggz-kosten (90% verevening), en bij positieve zorgvraagtypering tariefdifferentiatie op zorgzwaarte. Werkt op wie de schaarse ggz-capaciteit krijgt, en daarmee op wachttijd.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Nieuwsbericht 2 oktober 2026",
+          "bron": {
+            "id": "ZRG-INV-TW-029",
+            "citaat": "Voor zorgaanbieders en zorgverzekeraars wordt het dankzij financiële prikkels aantrekkelijker gemaakt om mensen met ernstige psychische problemen te helpen",
+            "vindplaats": "Beschikbare zorg wanneer die nodig is"
+          }
+        },
+        {
+          "soort": "kabinet",
+          "naam": "Toekomstbrief mentale gezondheid en ggz",
+          "bron": {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "verruimt het kabinet de hogekostencompensatie met ingang van 2027 tijdelijk",
+            "vindplaats": "Risicoverevening ggz"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "midden",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 120,
+        "laag": 30,
+        "hoog": 480,
+        "kostenStatus": "geschat",
+        "toelichting": "Hogekostencompensatie is een overdracht tussen verzekeraars (niet in kosten). Extra productie voor ernstige problematiek is reeel zorggebruik: schatting 120 mln. Uitvoering NZa/verzekeraars zit in dit bedrag. Band onbekend volume. Les 34: de bron splitst geen eigen betaling en remgeld.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "verruimt het kabinet de hogekostencompensatie met ingang van 2027 tijdelijk",
+            "vindplaats": "Risicoverevening ggz"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 80,
+        "laag": 20,
+        "hoog": 320,
+        "toelichting": "Verevening zelf is budgettair 0 voor het Rijk. Extra Zvw-ggz door prikkels geschat 80 mln. De HIC/IHT-budgetbekostiging staat op m-ggz-hic-iht.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "1,5% hoogste kosten in de ggz",
+            "vindplaats": "Risicoverevening ggz"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Zvw-premie en risicoverevening.",
+        "eigen": false,
+        "vereist": []
+      }
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-ggz-hic-iht",
+      "naam": "Budgetbekostiging HIC en IHT met inkoop in representatie",
+      "omschrijving": "Aangekondigd in de Toekomstbrief: zorgvuldig invoeren van budgetbekostiging voor High and Intensive Care en Intensive Home Treatment, met inkoop in representatie per 2028, afhankelijk van NZa-advies. Doel: beschikbaarheid van acute intensieve ggz. Eigen instrument naast de prikkels in de risicoverevening.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Toekomstbrief mentale gezondheid en ggz",
+          "bron": {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "zorgvuldig invoeren van budgetbekostiging voor de High & Intensive Care (HIC)",
+            "vindplaats": "Voortzetten van inzet HIC en IHT"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 90,
+        "laag": 22,
+        "hoog": 360,
+        "kostenStatus": "geschat",
+        "toelichting": "Geen euro in de brief. Budgetbekostiging van HIC/IHT kan duurder zijn dan stukprijs en extra acute productie mogelijk maken. Schatting 90 mln reele inzet. Band onbekend volume. Les 34: geen eigen-betalingsfiche.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "en de Intensive Home Treatment (IHT) met inkoop in representatie per 2028",
+            "vindplaats": "HIC en IHT"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 90,
+        "laag": 22,
+        "hoog": 360,
+        "toelichting": "Collectieve Zvw-ggz, inkoop in representatie.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "zorgvuldig invoeren van budgetbekostiging voor de High & Intensive Care (HIC)",
+            "vindplaats": "HIC en IHT"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Zvw-ggz.",
+        "eigen": false,
+        "vereist": []
+      }
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-ggz-praktijktoets-acuut",
+      "naam": "Praktijktoetsen acute ggz, beveiligde bedden en lichte zorgvragen",
+      "omschrijving": "Toekomstbrief: vanaf 2027 praktijktoets zonder omzetplafonds in de acute ggz en bij beveiligde bedden; landelijke toets centrale inkoop beveiligde bedden; datagedreven behandelaanbod voor lichte zorgvragen eind 2027. Doel: tijdige toegang tot acute en beveiligde zorg en minder langdurige lichte behandeling, zodat capaciteit vrijkomt. Vormgeving voorjaar 2027, start in 2027; opschaling alleen bij positief resultaat.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Toekomstbrief mentale gezondheid en ggz",
+          "bron": {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "start vanaf 2027 met de praktijktoets om voor de acute ggz en beveiligde bedden",
+            "vindplaats": "Praktijktoets afschaffen omzetplafonds"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 70,
+        "laag": 17,
+        "hoog": 280,
+        "kostenStatus": "geschat",
+        "toelichting": "Geen euro voor de toetsen in de brief. Op de horizon: uitvoering plus extra acute beschikbaarheid als de toets landelijk wordt, minus minder lange lichte trajecten. Saldo 70 mln. Band onbekend volume. Les 34: geen eigen-betalingsfiche.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "niet langer te werken met omzetplafonds. Hierdoor wordt voorkomen dat",
+            "vindplaats": "Praktijktoets omzetplafonds"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 50,
+        "laag": 12,
+        "hoog": 200,
+        "toelichting": "Uitvoering toetsen plus eventuele extra acute Zvw-inkoop.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "financiële grenzen de toegang tot deze zorg beperken",
+            "vindplaats": "Praktijktoets omzetplafonds"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Zvw en betrokken keten (DJI/Wlz bij beveiligde bedden).",
+        "eigen": false,
+        "vereist": []
+      }
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-ggz-voorkomen-samenleving",
+      "naam": "Richtlijn, expertisecentrum, GEM en leefomgeving mentale gezondheid",
+      "omschrijving": "Lijn 1 en 2 van de Toekomstbrief: Richtlijn Mentale Gezondheid, structurele financiering Expertisecentrum Trimbos vanaf 2027, doorontwikkeling Landelijke Beweging Mentale Gezondheid, praktijktoets Ecosysteem Mentale Gezondheid. Hoofddoel is mentale gezondheid in de samenleving en minder onnodige ggz-vraag, niet de Eurostat-wachtindicator van dit subthema.",
+      "herkomst": [
+        {
+          "soort": "kabinet",
+          "naam": "Toekomstbrief mentale gezondheid en ggz",
+          "bron": {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "Het ontwikkelen van een Richtlijn Mentale Gezondheid",
+            "vindplaats": "Aanvullende inzet langs drie lijnen, voorkomen"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": true,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 40,
+        "laag": 10,
+        "hoog": 160,
+        "kostenStatus": "geschat",
+        "aanname": true,
+        "toelichting": "Geen totaalbedrag in de brief. Aanname alleen voor het veld: uitvoering richtlijn, expertisecentrum en GEM-toets circa 40 mln. Band onbekend volume. Dit is geen raming van de opbrengst op wachttijd; die opbrengst meet dit kader niet.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "Het doorontwikkelen van het Expertisecentrum Mentale Gezondheid",
+            "vindplaats": "Voorkomen"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 40,
+        "laag": 10,
+        "hoog": 160,
+        "toelichting": "VWS-subsidies; brief noemt structurele financiering Expertisecentrum vanaf 2027 zonder euro.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-030",
+            "citaat": "2027 ontvangt het Expertisecentrum structurele financiering",
+            "vindplaats": "Expertisecentrum Mentale Gezondheid"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Begroting VWS.",
+        "eigen": true,
+        "vereist": []
+      },
+      "doelBuitenSubthema": {
+        "reden": "Hoofddoel is collectieve mentale gezondheid, preventie in leefomgevingen en domeinoverstijgende ondersteuning buiten de ggz. Dat hoort bij het subthema ggz (en preventie), niet bij de Eurostat-indicator onvervulde medische zorg door wachtlijst. De brief zet deze posten onder de lijnen voorkomen en verbreden, niet onder prioriteren op wachttijd. Meer dan de helft van de werking is dus een doel dat dit kader niet meet.",
+        "thema": "ggz",
+        "bron": {
+          "id": "ZRG-INV-TW-030",
+          "citaat": "Van zorg naar gezondheid: collectieve mentale",
+          "vindplaats": "drie samenhangende inhoudelijke lijnen"
+        }
+      }
     },
     {
       "id": "m-pro-huisarts",
@@ -1981,7 +2384,8 @@
         "m-engeland-18weken",
         "m-treeknormen",
         "m-zik-maxwacht-jeugd",
-        "m-zorgplicht-bemiddeling"
+        "m-zorgplicht-bemiddeling",
+        "m-ggz-niet-gecontracteerd"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -1989,7 +2393,7 @@
     {
       "id": "m-wrr-prioritering",
       "naam": "Prioritering van schaarse zorg op gezondheidswinst en minimumnormen",
-      "omschrijving": "Verkenning o-tw-02. WRR 2021: groei begrenzen (minder meer), mensen en middelen naar sectoren onder de minimumnorm, kiezen waar gezondheidswinst het grootst is. Geen eurobedrag voor de strategie als geheel.",
+      "omschrijving": "Verkenning o-tw-02, deel prioritering. WRR 104 aanbeveling 6 / derde hoofdboodschap: mensen en middelen naar sectoren onder de minimumnorm voor kwaliteit en toegankelijkheid, groei begrenzen (minder meer) en kiezen waar gezondheidswinst het grootst is. Dit is niet het hele WRR-voorstel; burgerforum en begrotingssystematiek staan apart.",
       "herkomst": [
         {
           "soort": "adviesorgaan",
@@ -2011,7 +2415,7 @@
         "laag": -800,
         "hoog": 200,
         "kostenStatus": "geschat",
-        "toelichting": "Begrenzing van groei verlaagt reele zorgproductie t.o.v. trend (negatieve kosten = besparing op inzet). Uitvoering van keuze-instituties (burgerforum, pakket) positief klein. Saldo schatting -200 mln per jaar op de horizon t.o.v. onbegrensde groei. Band breed: kan ook kosten als minimumnormen extra capaciteit eisen. Extra toegang onder de norm is reeel gebruik, minder volume elders is reele besparing.",
+        "toelichting": "Begrenzing van groei verlaagt reele zorgproductie t.o.v. trend (negatieve kosten = besparing op inzet). Uitvoering van het burgerforum en de begrotingsregel staan op m-wrr-burgerforum en m-wrr-begroting, niet hier dubbel. Saldo schatting -200 mln per jaar op de horizon t.o.v. onbegrensde groei. Band breed: minimumnormen kunnen extra capaciteit eisen. Extra toegang onder de norm is reeel gebruik.",
         "bronnen": [
           {
             "id": "ZRG-INV-TW-026",
@@ -2045,6 +2449,120 @@
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-wrr-burgerforum",
+      "naam": "Burgerforum over keuzes en prioriteiten in de zorg",
+      "omschrijving": "WRR 104 aanbeveling 3: een breed burgerforum over keuzes en prioriteiten in de zorg, met scholing en voorlichting, dat de politiek adviseert over verdeling van mensen en middelen over sectoren en preventie. Eigen instrument naast inhoudelijke prioritering. De WRR noemt de drie pijlers als samenhangend, parallel op te pakken.",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "WRR rapport 104",
+          "bron": {
+            "id": "ZRG-INV-TW-031",
+            "citaat": "bijvoorbeeld door een breed burgerforum over keuzes en prioriteiten in de zorg",
+            "vindplaats": "aanbeveling 3, hoofdstuk 10"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 15,
+        "laag": 4,
+        "hoog": 60,
+        "kostenStatus": "geschat",
+        "toelichting": "Geen euro in WRR 104. Uitvoering van een landelijk deliberatief forum (organisatie, scholing, secretariaat), geen zorgproductie. Schatting 15 mln per jaar bij herhaalde rondes. Band onbekend volume. Volume-effect van prioritering staat op m-wrr-prioritering.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-031",
+            "citaat": "Zorg ervoor dat keuzes over de zorg maatschappelijk gelegitimeerd zijn",
+            "vindplaats": "aanbeveling 3"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 15,
+        "laag": 4,
+        "hoog": 60,
+        "toelichting": "Rijksuitvoering van het forum.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-026",
+            "citaat": "bijvoorbeeld via een burgerforum",
+            "vindplaats": "pijler 1, aanbeveling 3"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Begroting algemeen / VWS.",
+        "eigen": false,
+        "vereist": []
+      }
+    },
+    {
+      "vervangt": null,
+      "conflicteertMet": [],
+      "verplichtDoor": null,
+      "kostenAfhankelijkVan": null,
+      "id": "m-wrr-begroting",
+      "naam": "Begrotingssystematiek zorg zoals in andere publieke sectoren",
+      "omschrijving": "WRR 104 aanbeveling 5: de begrotingssystematiek voor de zorg inrichten zoals in andere publieke sectoren, zodat de omvang van collectieve zorguitgaven een politieke afweging is en geen automatisme. Voorbeeld in het rapport: demografische volumegroei wel automatisch, kwaliteitsverbetering en pakketuitbreiding alleen na expliciet besluit. Eigen instrument naast inhoudelijke prioritering; het volume-effect van 'minder meer' blijft op m-wrr-prioritering.",
+      "herkomst": [
+        {
+          "soort": "adviesorgaan",
+          "naam": "WRR rapport 104",
+          "bron": {
+            "id": "ZRG-INV-TW-031",
+            "citaat": "Richt daarom de begrotingssystematiek voor de zorg in zoals",
+            "vindplaats": "aanbeveling 5, hoofdstuk 10"
+          }
+        }
+      ],
+      "onderdeelHuidigBeleid": false,
+      "kwadrant": {
+        "markt-overheid": "overheid",
+        "behoudend-vernieuwend": "vernieuwend"
+      },
+      "kosten": {
+        "mlnPerJaar": 10,
+        "laag": 2,
+        "hoog": 40,
+        "kostenStatus": "geschat",
+        "toelichting": "Geen euro in WRR 104. Alleen uitvoering van een andere ramings- en begrotingsregel (CPB/VWS/Financien). De begrenzing van reele zorggroei is geboekt op m-wrr-prioritering, niet nog eens hier. Band onbekend volume van de regelgeving zelf.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-031",
+            "citaat": "in andere publieke sectoren",
+            "vindplaats": "aanbeveling 5"
+          }
+        ]
+      },
+      "budgettair": {
+        "mlnPerJaar": 10,
+        "laag": 2,
+        "hoog": 40,
+        "toelichting": "Uitvoering stelselregel. Het kas-effect van een lagere zorggroei staat bij m-wrr-prioritering.",
+        "bronnen": [
+          {
+            "id": "ZRG-INV-TW-026",
+            "citaat": "Richt daarom de begrotingssystematiek voor de zorg in",
+            "vindplaats": "pijler 2, aanbeveling 5"
+          }
+        ]
+      },
+      "dekking": {
+        "omschrijving": "Begrotingsregel, geen aparte dekking van zorgvolume.",
+        "eigen": true,
+        "vereist": []
+      }
     },
     {
       "id": "m-bmh-concurrentie",
@@ -2100,7 +2618,8 @@
       },
       "vervangt": null,
       "conflicteertMet": [
-        "m-bmh-samenwerking"
+        "m-bmh-samenwerking",
+        "m-ggz-niet-gecontracteerd"
       ],
       "verplichtDoor": null,
       "kostenAfhankelijkVan": null
@@ -2498,9 +3017,14 @@
         "m-verwijsdatum",
         "m-huisarts-huisvesting",
         "m-eerstelijn-subsidie",
-        "m-spuk-azwa"
+        "m-spuk-azwa",
+        "m-ggz-groep-hybride",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-prikkels-epa",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut"
       ],
-      "toelichting": "Wettelijk en akkoordbeleid op de peildatum, inclusief AZWA C3/C4. Zonder IZA-transformatiemiddelen (horizon 0)."
+      "toelichting": "Wettelijk en akkoordbeleid op de peildatum, inclusief AZWA C3/C4 en de aangekondigde ggz-wachtinstrumenten van 2 oktober 2026. Zonder IZA-transformatiemiddelen (horizon 0) en zonder de bevroren preventielijn m-ggz-voorkomen-samenleving."
     },
     {
       "id": "p-eerstelijn",
@@ -2554,9 +3078,11 @@
     {
       "id": "p-expert-wrr",
       "maatregelIds": [
-        "m-wrr-prioritering"
+        "m-wrr-prioritering",
+        "m-wrr-burgerforum",
+        "m-wrr-begroting"
       ],
-      "toelichting": "WRR-strategie minder meer en prioritering. Geen extra maatregelen toegevoegd."
+      "toelichting": "WRR-rapport 104 noemt de aanbevelingen binnen de drie pijlers als samenhangend en parallel. Voor dit subthema: prioritering (aanbeveling 6), burgerforum (aanbeveling 3) en begrotingssystematiek (aanbeveling 5). Geen preventie-aanbeveling 7 (hoort bij preventie)."
     },
     {
       "id": "p-matching-landelijk",
@@ -2575,6 +3101,17 @@
         "m-verwijsdatum"
       ],
       "toelichting": "Inkomensvoorrang bij Treeknorm-overschrijding plus huisarts voor wie nu geen praktijk heeft."
+    },
+    {
+      "id": "p-huidig-ggz-okt2026",
+      "maatregelIds": [
+        "m-ggz-groep-hybride",
+        "m-ggz-niet-gecontracteerd",
+        "m-ggz-prikkels-epa",
+        "m-ggz-hic-iht",
+        "m-ggz-praktijktoets-acuut"
+      ],
+      "toelichting": "Samenhangende kabinetsinzet 2 oktober 2026 langs de lijn prioriteren en sturen, voor zover die op wachttijd en matching van dit subthema werkt. Preventie/GEM niet erbij."
     }
   ],
   "steelman": [

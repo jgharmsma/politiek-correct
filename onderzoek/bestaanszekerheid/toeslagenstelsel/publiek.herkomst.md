@@ -10,7 +10,7 @@ Getallen uit `doelgroepoverlap.md` (niet in de JSON-bronnen van `getallencheck.p
 
 - Vraag: parafrase van de twee meetellende subdoelen in `kader.json` `subthemas[toeslagenstelsel].subdoelen` niet-gebruik-zorgtoeslag en niet-gebruik-huurtoeslag, plus de instrumenten in `resultaat.json` `voorstel`.
 - Situatie: 12,4 (2021) `kader.json` / publicatie `subdoelen.niet-gebruik-zorgtoeslag.huidig`; 12,0 `niet-gebruik-huurtoeslag.huidig`; schaal 0 tot 19,4 en 0 tot 22 `schaal.p10` / `p90`, basis anker (geen EU-27).
-- Kernzin: toegevoegd en geschrapt uit `resultaat.json` `voorstel.toegevoegd` / `.geschrapt`. Vervanging zorg, huur en kindgebonden budget: `wijzigingen.m-volt-huishoudtoelage.vervangt` en `marges.reden`. Kinderopvangtoeslag vervangen door directe financiering: `marges.m-kinderopvangtoeslag.reden`; telt niet mee: `buitenBeoordeling` en `waarschuwingen`. Groepen `breedte.perGroep`: sociale-voorziening +2, pensioen +2, werknemer +1, zelfstandige +1, schoolkind-student -1. Duiding `geen` (`resultaat.json` / publicatie `duiding`, op `controle` null). Begrensde variant `varianten.begrensd.duiding` `geen` (H11.63: geen andere duiding, dus geen extra zin). `verschilAantoonbaar` false.
+- Kernzin: toegevoegd en geschrapt uit `resultaat.json` `voorstel.toegevoegd` / `.geschrapt`. Vervanging zorg, huur en kindgebonden budget: `wijzigingen.m-volt-huishoudtoelage.vervangt` en `marges.reden`. Kinderopvangtoeslag vervangen door directe financiering: `marges.m-kinderopvangtoeslag.reden`; telt niet mee: `buitenBeoordeling` en `waarschuwingen`. Groepen `breedte.perGroep`: sociale-voorziening +2, pensioen +2, werknemer +1, zelfstandige +1, schoolkind-student -1. Duiding `beperkt` (`resultaat.json` / publicatie `duiding`, op `controle.voorzichtig` 13,44). Begrensde variant `varianten.begrensd.duiding` ook `beperkt` (H11.63: geen andere duiding, daarom geen contrastzin over omslaan). `verschilAantoonbaar` true. `robuust` true.
 
 ## watWeMeten en watMensenErvaren
 
@@ -28,15 +28,15 @@ Bron: `inventaris.json` `huidigBeleid.omschrijving` en de maatregelen in `huidig
 
 ## maatregelen
 
-Alle 1 toegevoegde en 9 geschrapte (`voorstel.toegevoegd`, `.geschrapt`). Namen zonder partijnamen. `randje` overal false (H11.64: geen zin "dicht bij omslaan" per maatregel). `vervangt` zichtbaar in de tekst, naar het herstelpunt bij minimuminkomen-armoede.
-- volt-huishoudtoelage: `instrument` 3.240 / 1.262 / 3.137 / 3.974; studenten uitgezonderd; `vervangt` zorg, huur, wkb; kosten 200 (50-800); budgettair 60100 (30050-120200); 59,9 miljard: `instrument.omvang`. `dekking.eigen` false. `randje` false.
-- dienst-toeslagen: 215,9 / 210,0 / 211,4 / 427 (210-658). `randje` false.
-- harmoniseren: geen eurobedrag; kosten/budgettair 20 (5-80). `randje` false.
-- huur-eigen-bijdrage-plus: 0,58; 1,6 miljoen; budgettair -11 (-22 tot -5,5), in de tekst 11 miljoen ombuiging (5,5 tot 22); kosten 2 (0,5-8); `vervangt` m-huurtoeslag. `randje` false.
+Alle 1 toegevoegde en 9 geschrapte (`voorstel.toegevoegd`, `.geschrapt`). Namen zonder partijnamen. "Dicht bij omslaan" alleen bij `randje` true (H11.64). `vervangt` zichtbaar in de tekst, naar het herstelpunt bij minimuminkomen-armoede.
+- volt-huishoudtoelage: `instrument` 3.240 / 1.262 / 3.137 / 3.974; studenten uitgezonderd; `vervangt` zorg, huur, wkb; kosten 200 (50-800); budgettair 60100 (30050-120200); 59,9 miljard: `instrument.omvang`. `dekking.eigen` false. `marge` null zonder reden. `randje` false.
+- dienst-toeslagen: 215,9 / 210,0 / 211,4 / 427 (210-658). `marge` 4,66. `randje` false.
+- harmoniseren: geen eurobedrag; kosten/budgettair 20 (5-80). `marge` 0,043. `randje` true.
+- huur-eigen-bijdrage-plus: 0,58; 1,6 miljoen; budgettair -11 (-22 tot -5,5), in de tekst 11 miljoen ombuiging (5,5 tot 22); kosten 2 (0,5-8); `vervangt` m-huurtoeslag. `marge` null zonder reden. `randje` false.
 - huurtoeslag: 7,58; 6.746,0 / 7.330,7; kosten 5 (1,25-20); `marges.reden` vervangen door m-volt-huishoudtoelage. `randje` false.
 - kinderopvangtoeslag: 6.606,8 / 8.743,2; `marges.reden` vervangen door m-kot-directe-financiering; telt niet mee: `buitenBeoordeling`. `randje` false.
-- kindregeling-samenvoeging: `instrument`; 3,3 miljoen in 2027; kosten 40 (10-160); `vervangt` m-wkb. `randje` false.
-- vermogensgrens: 30.686; budgettair -200 (-800 tot -50), in de tekst 200 miljoen ombuiging (50 tot 800); kosten 5 (1,25-20); groepen zelfstandige -1 en pensioen -1. `randje` false.
+- kindregeling-samenvoeging: `instrument`; 3,3 miljoen in 2027; kosten 40 (10-160); `vervangt` m-wkb. `marge` null zonder reden. `randje` false.
+- vermogensgrens: 30.686; budgettair -200 (-800 tot -50), in de tekst 200 miljoen ombuiging (50 tot 800); kosten 5 (1,25-20); groepen zelfstandige -1 en pensioen -1. `marge` 0,072. `randje` true.
 - wkb: 4.985,1 / 4.575,0; `marges.reden` vervangen door m-volt-huishoudtoelage. `randje` false.
 - zorgtoeslag: 1.680 / 3.223; 8.119,6 / 8.560,8; `marges.reden` vervangen door m-volt-huishoudtoelage. `randje` false.
 
@@ -56,10 +56,10 @@ Richting: `breedte.perGroep` (begrensd -2 tot +2). Aantallen: `groepen[].aantalP
 
 ## zekerheid
 
-- Duiding geen: publicatie/resultaat `duiding`. `controle` null. `verschilAantoonbaar` false. Waarschuwing controle: `resultaat.json` `waarschuwingen`. Begrensd geen: `varianten.begrensd.duiding` (H11.63). 14,1 en 8,2: publicatie `waardeHuidigBeleid` 14,074 en `waardeVoorstel` 8,239 (één decimaal). Huur 14,2 en 9,5: 14,228 en 9,467. Ander pakket zonder huurindicator: `gevoeligheid` variant `zonder subdoel niet-gebruik-huurtoeslag`, overlap 0,69.
+- Duiding beperkt: publicatie/resultaat `duiding`. Voorzichtig 13,44: `controle.voorzichtig` 13,445. `verschilAantoonbaar` true. `robuust` true. Geen waarschuwing over mislukte controle in `resultaat.json` `waarschuwingen`. Begrensd beperkt: `varianten.begrensd.duiding` (zelfde woord, H11.63). 14,1 en 8,2: publicatie `waardeHuidigBeleid` 14,074 en `waardeVoorstel` 8,239 (één decimaal). Huur 14,2 en 9,5: 14,228 en 9,467. Ander pakket zonder huurindicator: `gevoeligheid` variant `zonder subdoel niet-gebruik-huurtoeslag`, overlap 0,69.
 - 12,4 / 19,4 en 12,0 / 22: kader huidig en schaal. Overlap 6,8 en 21,4: `doelgroepoverlap.md` (hierboven herhaald).
 - Bewijs zwak, aandeel 3,3 procent: publicatie `bewijs.aandeelGekwantificeerd` 0,0333. Soorten aanname/indicatief: scoringsruns / dossiertoets. Geen ijkpunt: alle `ijkpunt` null.
-- Randje: alle `marges.randje` false. Redenen null-marge: vervanging volt (zorg, huur, wkb) en vervanging kot-directe (kinderopvangtoeslag).
+- Randje true: `m-harmoniseren-begrippen` (marge 0,043) en `m-vermogensgrens-zorg-wkb` (marge 0,072). Berekende marge, niet randje: `m-dienst-toeslagen` (4,66). Null-marge met reden vervanging: zorg, huur, wkb (volt) en kinderopvangtoeslag (kot-directe). Null-marge zonder reden: volt-huishoudtoelage, huur-eigen-bijdrage-plus, kindregeling-samenvoeging. Geen zin "stevig" bij ontbrekende marge (publiek.toets.md).
 - Uitsplitsing 56,13 / 55,15 / 1,87 / -0,90: publicatie `uitsplitsing`, in de tekst 56,1 / 55,1 / 1,9 / -0,9. KOT bevroren: `waarschuwingen`.
 
 ## totstandkoming

@@ -117,7 +117,7 @@ export function ThemaPagina({
                     {s.publiek!.naam}
                   </Link>
                 </h3>
-                <VerbeterMeter voorzichtig={s.controle?.voorzichtig ?? null} grootte="klein" />
+                <VerbeterMeter voorzichtig={s.controle?.voorzichtig ?? null} grootte="klein" tekstKlasse="sm:w-64" />
               </div>
               <p className="text-sm" style={{ color: "var(--muted)" }}>
                 {concreteWinst(s, 1)[0]}.

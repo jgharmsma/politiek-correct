@@ -173,11 +173,14 @@ export function VerbeterMeter({
   duiding: vast,
   grootte = "groot",
   metTekst = true,
+  tekstKlasse = "",
 }: {
   voorzichtig?: number | null;
   duiding?: Duiding;
   grootte?: "groot" | "klein";
   metTekst?: boolean;
+  /** Extra klassen voor het label, bijvoorbeeld een vaste breedte zodat meters in een lijst gelijk starten. */
+  tekstKlasse?: string;
 }) {
   const duiding = vast ?? duidingLabel(voorzichtig).duiding;
   const tekst = DUIDING[duiding];
@@ -195,7 +198,7 @@ export function VerbeterMeter({
         ))}
       </span>
       {metTekst ? (
-        <span className={grootte === "groot" ? "text-lg font-bold" : "text-sm font-semibold"} style={{ color: "var(--foreground)" }}>
+        <span className={`${grootte === "groot" ? "text-lg font-bold" : "text-sm font-semibold"} ${tekstKlasse}`} style={{ color: "var(--foreground)" }}>
           {tekst}
         </span>
       ) : null}
@@ -212,7 +215,7 @@ export function LabelVerdeling({ voorzichtig }: { voorzichtig: (number | null | 
     <ul className="space-y-1.5">
       {tel.map(([d, n]) => (
         <li key={d} className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 text-sm" style={{ color: "var(--foreground)" }}>
+          <span className="flex items-center gap-2 whitespace-nowrap text-sm" style={{ color: "var(--foreground)" }}>
             <VerbeterMeter duiding={d} grootte="klein" metTekst={false} />
             {DUIDING[d].replace(" gevonden", "")}
           </span>

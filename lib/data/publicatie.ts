@@ -6,6 +6,10 @@ import koopmarkt from "./publicatie/wonen-koopmarkt-starters.json";
 import dakloosheid from "./publicatie/wonen-dakloosheid-sociale-huur.json";
 import verduurzaming from "./publicatie/wonen-verduurzaming-woningvoorraad.json";
 import minimuminkomen from "./publicatie/bestaanszekerheid-minimuminkomen-armoede.json";
+import toeslagen from "./publicatie/bestaanszekerheid-toeslagenstelsel.json";
+import schulden from "./publicatie/bestaanszekerheid-schulden.json";
+import arbeidsongeschiktheid from "./publicatie/bestaanszekerheid-arbeidsongeschiktheid.json";
+import aowOuderen from "./publicatie/bestaanszekerheid-aow-ouderen.json";
 
 export interface Band {
   p10: number;
@@ -118,7 +122,10 @@ export function getWonenSubthema(id: string): SubthemaPublicatie | undefined {
 
 // Overige thema's (v1.17): per thema de berekende subthema's in de volgorde van het kader. Wonen heeft eigen pagina's.
 const THEMAS: Record<string, { naam: string; subthemas: SubthemaPublicatie[] }> = {
-  bestaanszekerheid: { naam: "Bestaanszekerheid", subthemas: [minimuminkomen] as unknown as SubthemaPublicatie[] },
+  bestaanszekerheid: {
+    naam: "Bestaanszekerheid",
+    subthemas: [minimuminkomen, toeslagen, schulden, arbeidsongeschiktheid, aowOuderen] as unknown as SubthemaPublicatie[],
+  },
 };
 
 export function themaNaam(thema: string): string | undefined {

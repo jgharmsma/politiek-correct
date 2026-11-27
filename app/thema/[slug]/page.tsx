@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getThema } from "@/lib/data";
-import { getSubthemas } from "@/lib/data/publicatie";
+import { getSubthemas, themaNaam } from "@/lib/data/publicatie";
+import { ThemaOverzicht } from "../wonen/ThemaOverzicht";
 import { Thema, Subthema, BELANGENGROEPEN } from "@/lib/data/types";
 import Accordion from "./Accordion";
 import AiAdviesContent from "./AiAdviesContent";
@@ -14,6 +15,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const thema = getThema(slug);
+  if (!thema && getSubthemas(slug).length) {
+    const naam = themaNaam(slug) ?? slug;
+    return { title: naam, description: `Wat de AI vond voor ${naam}: per onderdeel de ruimte voor beter beleid.`, alternates: { canonical: `/thema/${slug}` } };
+  }
   if (!thema) {
     return { title: "Thema niet gevonden" };
   }
@@ -247,6 +252,11 @@ export default async function ThemaPagina({
 }) {
   const { slug } = await params;
   const thema = getThema(slug);
+
+  // v1.17: thema's die met de nieuwe werkwijze zijn onderzocht, krijgen een eigen overzicht.
+  if (!thema && getSubthemas(slug).length) {
+    return <ThemaOverzicht thema={slug} naam={themaNaam(slug) ?? slug} subthemas={getSubthemas(slug)} />;
+  }
 
   if (!thema) {
     notFound();

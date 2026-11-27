@@ -115,6 +115,7 @@ Lees eerst, elke run:
 
 33. **Neveneffect telt niet wat een subdoel al meet (huur, 18-11):** verreken in een neveneffect nooit een voordeel of nadeel dat een meetellend subdoel al telt, ook niet als tegenwicht ("netto", "deels gecompenseerd"). Zeg in de toelichting in één zin welk deel geen subdoel meet.
 34. **Eigen betalingen splitsen (zorg, 27-11):** splitst een bron (zoals een fiche uit Zorgkeuzes in Kaart of een begrotingstabel) het effect van een eigen betaling in opbrengst eigen betalingen en remgeld- of gedragseffect, dan is de opbrengst een overdracht (alleen in `budgettair`) en het remgeldeffect een reële verandering van zorggebruik (in `kosten`, naast uitvoering). Pas dit toe op elke maatregel met zo'n fiche, niet alleen op de eerste; citeer de regel van de splitsing.
+35. **Beleidsgevoelige meetlat (zorg, 27-11):** controleer bij elk meetellend subdoel of de belangrijkste huidige instrumenten en voorstellen er via hun mechanisme op werken. Meet de indicator iets anders dan waar het beleid op stuurt (zorg gemist door een wachtlijst tegenover wachttijd in weken of het aantal wachtenden), of staat Nederland al bij het beste tiende van Europa terwijl het debat over een groot probleem gaat, voeg dan een uitkomstmaat toe die die werking wel ziet. Anders ziet het rekenmodel alleen de kosten van die instrumenten en schrapt het ze.
 
 ## Praktisch
 
